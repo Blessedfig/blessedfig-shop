@@ -120,8 +120,10 @@ def main():
         outlook[str(e['id'])] = {'o': e['outlook'], 'hope': e['hope'], 'hh': 1}
         g, w, a, c = e['F']['Techno-Puritan']; tp[str(e['id'])] = {'frame': 'Techno-Puritan', 'grade': g, 'aligns': a, 'concerns': c}
         p = []
+        if e.get('copyright'):
+            p.append({'src': 'shop', 'url': '../#visit', 'note': e.get('copyright_note')}); pg = None
         if pg: p.append({'src': 'gutenberg', 'url': f'https://www.gutenberg.org/ebooks/{pg}'})
-        if ol.get('id_standard_ebooks'): p.append({'src': 'standard', 'url': 'https://standardebooks.org/ebooks/' + ol['id_standard_ebooks'][0]})
+        if ol.get('id_standard_ebooks') and not e.get('copyright'): p.append({'src': 'standard', 'url': 'https://standardebooks.org/ebooks/' + ol['id_standard_ebooks'][0]})
         if p: prev[str(e['id'])] = p
         t = talking_for(e)
         if t: talking[e['slug']] = {'talking': t}
