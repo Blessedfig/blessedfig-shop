@@ -3,6 +3,9 @@
    divisions, one Nesco roaster per team, meat cooked on site, sampling at dusk, cookies at Fifth and Clermont, then the
    Christmas parade). Every person in it is invented. Christian's brief: it is about the choices you take and the doom you
    can't dodge: every ending goes wrong, and every ending turns out to be a good time anyway.
+   Values (Dec 1): Virginian folkways as David Hackett Fischer describes them in Albion's Seed: open-handed hospitality and
+   a full table; honor and keeping your word; courtesy to every rank, from Doreen to the judges; kin first; sport and friendly
+   wagers; composure and good cheer in the face of fortune (fatalism). Winning matters less than how you lose and who you feed.
    Format: id: {title, text, set: 'flags', choices: [{label, to, need: 'flag !flag'}], ending: [ribbon text, 'gold'|'bad'|''], simmer}. */
 const POCKET = {card: "Gram's recipe card", bacon: "Uncle Dale's bacon theory", cookbook: 'a 1987 Antigo cookbook', spuds: 'a sack of Antigo potatoes', pip: 'Pip (somewhere)'};
 const STORY = {
@@ -39,7 +42,9 @@ You take the card off the fridge. It reads:
 
 The coffee ring has eaten the last word. You can make out a "g" and maybe an "o." Or it's a "c" and a smudge.
 
-"Good garlic," says Pip. "Good gravy. Good grief." She is no help.`,
+"Good garlic," says Pip. "Good gravy. Good grief." She is no help.
+
+On the back of the card, smaller, Gram wrote the thing she always said when a cake fell or a storm took the power out: <em>What the pot does, the pot does. Set a good table anyway.</em>`,
  choices: [{label: 'Call Uncle Dale. He ate this chili for fifty years.', to: 'dale_call'}, {label: 'Put the card in your pocket and go.', to: 'van'}]},
 
 dale_call: {title: 'Uncle Dale on the phone', set: 'bacon', text: `
@@ -81,7 +86,9 @@ Inside the cooler, wrapped in foil and still warm, is an entire smoked brisket. 
 
 Doreen appears behind you like weather. She looks at the brisket. She looks at her clipboard. She reads the rule out loud: meat may not be cooked before the cook-off. "I'm so sorry," she says, and she means it.
 
-You're disqualified by 8:15.
+You're disqualified by 8:15. Dale goes red. You shake Doreen's hand and thank her for doing her job, because Gram would have, and because rules are rules even when they cost you.
+
+What the pot does, the pot does.
 
 But here's the thing about a disqualified team with a whole brisket: it has nothing to do all day but make sandwiches. By noon there is a line down the block. Arlo and Gus trade you potatoes for brisket. Doreen eats two. At dusk, when the sampling starts, nobody can find your booth on the judges' map, but half of Fifth Avenue can find it by smell. Dale tells the story of the brisket eleven times before the parade, and it gets better every time.`,
  ending: ['Disqualified with honors', 'bad']},
@@ -100,6 +107,8 @@ Arlo and Gus Vrana nod at you like old soldiers. Their roaster is already going;
 "You're Ruth's grandkid," says Gus. It isn't a question. He hands you a sack of potatoes without being asked. "Antigo silt loam. Best dirt in the state. It's the state soil, you know."
 
 "He tells everybody that," says Arlo.
+
+Then Arlo offers you a gentleman's bet, the same one he made with Gram every year: whoever places lower buys the other team's coffee at the parade. You shake on it.
 
 Then Gus leans in close and lowers his voice. "Your Gram judged this thing in '94. Beat us in '96. We know what her secret was."`,
  choices: [{label: '"Tell me. Please."', to: 'spuds_tell'}, {label: '"No thanks. I want to find it myself."', to: 'onions'}]},
@@ -149,7 +158,7 @@ You pull out one with a potato on the cover: <em>Langlade County Kitchens, 1987.
 secret: {title: 'The secret', text: `
 The last line says:
 
-<em>Then the secret is a good long simmer, and somebody to stir it with you.</em>
+<em>Then the secret is a good long simmer, and a pot big enough that nobody who comes by gets turned away.</em>
 
 That's it. That's the whole secret. Not a spice, not a pepper, not bacon. You can't buy it and you can't borrow it from the Spud Brothers.
 
@@ -163,6 +172,6 @@ pip_run: {title: 'Pip runs', text: `"On it," Pip texts, followed by eleven runni
 lid_borrow: {title: 'Borrowing a lid', text: `You go booth to booth asking about lids. Every team guards its lid like a crown.`, simmer: true},
 pan: {title: 'The baking sheet', text: `The cookie volunteers hand over a baking sheet, still warm and smelling faintly of chocolate chips. It fits almost perfectly.`, simmer: true},
 later: {title: 'No time to read', text: `You tuck the cookbook under your arm and run back up the block.`, simmer: true},
-stir: {title: 'Somebody to stir it with', text: `You walk back up Fifth Avenue with the cookbook under your arm, looking for an eleven-year-old and a wooden spoon.`, simmer: true},
+stir: {title: 'A bigger pot', text: `You walk back up Fifth Avenue with the cookbook under your arm, looking for Pip, and for a bigger pot.`, simmer: true},
 real_secret: {title: 'A real secret', text: `You refuse to believe it. There has to be something else: a pepper, a spice, a trick.`, simmer: true}
 };
