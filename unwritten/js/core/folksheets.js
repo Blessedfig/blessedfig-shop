@@ -91,7 +91,7 @@ function tfsDraw(pick, x, y, dir, fr) {
 // ---- people indoors (clerks, servers, family at home, Cecil, Tanner ...): the same sheets, so inside matches the street ----
 // Picked from the person's own record: children, elders (grey hair), hard hats, headsets, Tanner's flannel; everyone else one
 // of the townsman/townswoman sheets, recoloured by name so two clerks in one shop don't match. Named friends keep one look.
-const TFS_IN = { tanner: 'hiker', cecil: 'gamer' };
+const TFS_IN = { tanner: 'hiker', cecil: 'gamer', wiseman: 'elder_m' };   // wiseman: a stand-in until his own sheet is drawn
 function tfsFolkPick(who) {
   const S = typeof FOLKS !== 'undefined' && FOLKS[who]; if (!S || !TFS.length) return null;
   const by = id => TFS.find(d => d.id === id), h = SPR.strHash(who);

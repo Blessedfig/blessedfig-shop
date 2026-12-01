@@ -346,6 +346,7 @@ const SPR = (() => {
     if (who === 'cecil') { L.hs = 'messy'; }
     if (who === 'admin') { L.neck = 'lanyard'; L.hold = 'clip'; L.top = 'open'; }
     if (who === 'robe') { L.top = 'dress'; }
+    if (S.look) Object.assign(L, S.look);   // Dec 1: a folk can set any generator part directly (the Wise Old Man)
     if (!L.hat && !L.beard && age === 'adult' && /short|buzz|side|bald/.test(L.hs) && r() < 0.25) L.beard = r() < 0.4 ? 2 : 1;
     if (age === 'kid') L.blush = 1;
     const out = norm(L); FL.set(who, { S, L: out }); return out;
