@@ -25,6 +25,28 @@ function eventState(ev) {   // 'live' on the day (an hour early to set up, until
   if (days === 0) return n.hr >= ev.from - 1 && n.hr < 19.5 ? 'live' : n.hr < ev.from - 1 ? 'soon' : null;
   return days > 0 && days <= (ev.lead || 0) ? 'soon' : null;
 }
+// ---------- Christian's REDHOT20 coupon (Dec 1): 20% off in the store through Dec 31, 2026, hidden in the Palace lobby ----------
+// It hangs on the antler of the second mounted deer head (lobby wall, x 4). Hints come from the cook-off volunteer and booths.
+const REDHOT = { code: 'REDHOT20', last: '2026-12-31' };
+const redhotOn = () => antigoNow().day <= REDHOT.last;
+const REDHOT_HINTS = ['Rumor going around: somebody hid a coupon for the bookstore on Fifth Avenue. Somewhere you go to see a picture show.',
+  'Check the Palace lobby. The ones on the wall have been watching the popcorn for years.',
+  'Antlers make a pretty good coat hook. Or a ticket hook.',
+  'Count the deer heads in the theater lobby, left to right. The second one is wearing something.'];
+{ const _pl = palLook; palLook = function (x, y) {
+    if (redhotOn() && y === 36 && x === 4 && palT(x, y) === 'W') {
+      const first = !G.redhot; G.redhot = 1; saveGame();
+      return say([['', 'A mounted deer head. Somebody has hung a ticket stub on one antler.'], ['', 'You lift it off. On the back, in pen: REDHOT20.'],
+        ['', 'Show it at The Blessed Fig Tree, 800 Fifth Avenue, for 20% off. In the store only, good through December 31, 2026.']]
+        .concat(first ? [['', 'You hang the stub back on the antler for the next person. You will remember the code.']] : []));
+    }
+    return _pl(x, y); }; }
+if (typeof FIG_FLOORS !== 'undefined' && FIG_FLOORS.palace) FIG_FLOORS.palace.look = palLook;   // the floor keeps its own reference
+// Dec 1: the lady at the front counter of the Palace (Christian: "a lady tending to the theater upfront")
+window.addEventListener('load', () => { if (typeof TFS_IN !== 'undefined') TFS_IN.usher = 'townwoman'; });   // folksheets.js loads after this file
+{ const _pa = palAttendant; palAttendant = function () {
+    if (!redhotOn() || G.redhot || G._ushHint) return _pa();
+    G._ushHint = 1; say([['Attendant', 'Welcome in! Funny thing. All week, people have been coming in to stare at our deer heads.'], ['Attendant', 'Must be something going around at the chili cook-off.']], _pa); }; }
 itemDef('chili_cup', { name: 'Cup of chili', kind: 'food', note: 'Hot, red and full of beans. From a booth at the cook-off.' });
 const CHILI_TEAMS = [   // invented teams; no real business or person
   ['The Spud Brothers', 'Traditional', 'Antigo potatoes, diced small. Same recipe since before you were born.'],
@@ -64,9 +86,11 @@ function drawBooth(p) {   // a folding table, a red roaster and steam, with a li
 { const _nt = npcTalk; npcTalk = function (n) {
     if (!n.ev) return _nt(n);
     n.talking = true; const back = () => { n.talking = false; }, ev = TOWN_EVENTS[0], st = EV_ST;
-    if (n.id === 'chamber') return say((st === 'live' ? ev.live : ev.soon).map(l => ['Chamber volunteer', l])
+    const hint = redhotOn() && !G.redhot;
+    if (n.id === 'chamber') return say((st === 'live' ? ev.live : ev.soon).concat(hint ? [REDHOT_HINTS[0]] : []).map(l => ['Chamber volunteer', l])
       .concat(st === 'live' && !G.chiliCup ? [['', 'The volunteer hands you a little paper cup. "Sample. Don\'t tell the judges."'], ['', 'You got a cup of chili.']] : []), () => {
         if (st === 'live' && !G.chiliCup) { G.chiliCup = 1; bagAdd('chili_cup'); saveGame(); } back(); });
     const [team, div, line] = CHILI_TEAMS[n.team];
-    return say([['', `${team} (${div} division)`], [team, line], ['', 'Steam rolls off the roaster into the cold air. It smells like cumin and onions and December.']], back);
+    return say([['', `${team} (${div} division)`], [team, line], ['', 'Steam rolls off the roaster into the cold air. It smells like cumin and onions and December.']]
+      .concat(hint ? [[team, REDHOT_HINTS[1 + n.team % 3]]] : []), back);
   }; }
