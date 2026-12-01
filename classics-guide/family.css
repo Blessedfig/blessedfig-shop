@@ -111,3 +111,8 @@ a{color:var(--cloth)}
 .fam-why p{margin:0 0 10px;line-height:1.6}
 
 .howmade{background:var(--warm-soft);border-left:4px solid var(--lamp);border-radius:8px;padding:10px 14px;font-size:.92rem;line-height:1.5;margin:0 0 14px;max-width:72ch}
+
+.authorbox{background:#fff;border:1px solid var(--rule);border-left:4px solid var(--cloth);border-radius:12px;padding:16px 18px;margin:0 0 18px;max-width:72ch}
+.authorbox h3{font-size:1.25rem;margin:4px 0 6px}.authorbox .yrs{font:400 .95rem var(--f-body);color:var(--muted)}
+.authorbox h4{font:700 1rem var(--f-body);margin:12px 0 4px;color:var(--ink)}
+.authorbox p{margin:0 0 8px;line-height:1.6}
