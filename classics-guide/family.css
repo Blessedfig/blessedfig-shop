@@ -81,3 +81,13 @@ a{color:var(--cloth)}
 .eras .when{margin:0;font-weight:700;color:var(--muted);font-size:.95rem}
 .eras h2{font-size:1.45rem;margin:2px 0 8px}
 .eras p{line-height:1.6;margin:0 0 10px;font-size:1.04rem}
+
+/* Dec 1 UX pass (aesthetic-usability): a clothbound stand-in under every cover, so a missing or slow picture never looks broken */
+.fbook .cv{width:78px;height:116px}
+.fbook .cloth{position:absolute;inset:0;border-radius:4px 8px 8px 4px;color:#fff8e6;font:400 .78rem/1.15 "Young Serif",Georgia,serif;display:flex;align-items:center;justify-content:center;text-align:center;padding:8px 6px;box-shadow:inset 6px 0 0 rgba(0,0,0,.18),inset 0 0 0 3px rgba(242,193,78,.55)}
+.fbook .cv img{position:relative}
+.fbook .cv img:not([src]){visibility:hidden}
+.cloth.c0{background:#2f4a7a}.cloth.c1{background:#c5574b}.cloth.c2{background:#5f8f73}.cloth.c3{background:#6b4f7a}.cloth.c4{background:#3d3d4a}
+@media (max-width:640px){.fbook .cv{width:64px;height:96px}.fbook .cloth{font-size:.68rem}}
+.fbook .cv span.cover{display:none}.fbook .cv img{background:transparent}
+.fbook .cloth{hyphens:auto;overflow-wrap:anywhere}

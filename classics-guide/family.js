@@ -14,7 +14,7 @@
   function fcard(s) {
     const b = ageBand(s), f = state.profile && s.entry ? fitFor(s.entry, state.profile) : null;
     const hope = s.hope && HOPE[s.hope] ? (s.hope === 'N' ? 'A tragedy' : 'Hope in ' + (s.hope === 'G' ? HOPE.G[0] : HOPE[s.hope][0].charAt(0).toLowerCase() + HOPE[s.hope][0].slice(1))) : '';
-    return `<a class="fbook" href="${link(s)}"><span class="cv">${coverImg(s, 'cover', 'medium', true)}${f ? gradeTile(f.g, f.prov, 'sm') : ''}</span>
+    return `<a class="fbook" href="${link(s)}"><span class="cv"><span class="cloth c${s.id % 5}" aria-hidden="true">${esc(s.title)}</span>${coverImg(s, 'cover', 'medium', true)}${f ? gradeTile(f.g, f.prov, 'sm') : ''}</span>
       <span><h3>${esc(s.title)}</h3><p class="by">${esc(s.native || '')}${s.year ? ', ' + esc(s.yearLabel || s.year) : ''}</p>
       ${s.entry && s.entry.life_message ? `<p class="msg">${esc(s.entry.life_message)}</p>` : ''}
       <span class="tags">${b ? `<span class="tag age">${esc(AGE_WORDS[b] || 'Ages ' + b)}</span>` : ''}${hope ? `<span class="tag hope">${esc(hope)}</span>` : ''}${f ? `<span class="tag">${esc(GRADE_TEXT[f.g][0])}</span>` : ''}</span></span></a>`;
