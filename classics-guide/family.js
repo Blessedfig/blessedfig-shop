@@ -59,10 +59,23 @@
     if (e.target.closest('#fammore')) { state.famN = (state.famN || 12) + 12; save(); render(); }
   });
 
+  // Dec 1: every book page says plainly how its review was made (IFCN-style transparency of method)
+  const _vs = window.viewSeries;
+  if (_vs) window.viewSeries = function (s) {
+    return `<p class="howmade"><strong>How this review was made:</strong> written with an AI model (Claude) from its knowledge of the book and of what has been written about it, using the same questions for every book. It has not yet been checked line by line against the text, and no second reader has reviewed it yet. <a href="#about-method">How we review, and our limits</a></p>` + _vs(s);
+  };
   // Book page: plain names for the jargon labels
   const PLAIN_LABELS = [['Its main function as a vehicle for ideas', 'What it teaches'], ['Also carries', 'Other ideas in it']];
   new MutationObserver(() => {
     document.querySelectorAll('.fnbox .eyebrow, .carry .eyebrow').forEach(el => { const m = PLAIN_LABELS.find(([a]) => el.textContent === a); if (m) el.textContent = m[1]; });
   }).observe(document.getElementById('app'), {childList: true, subtree: true});
   if (typeof D !== 'undefined' && D && (location.hash.slice(1) || 'start') === 'start') render();
+})();
+// #about-method opens the About page at "How we review, and our limits"
+(function () {
+  const base = window.viewStart;
+  window.viewStart = function () {
+    if (location.hash === '#about-method' && window.viewAbout) { setTimeout(() => { const el = document.getElementById('about-method'); if (el) el.scrollIntoView(); }, 30); return window.viewAbout(); }
+    return base();
+  };
 })();

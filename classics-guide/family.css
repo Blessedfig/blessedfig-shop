@@ -109,3 +109,5 @@ a{color:var(--cloth)}
 .fam-why{background:#fff;border:1px solid var(--rule);border-radius:16px;padding:18px 20px;max-width:68ch}
 .fam-why h2{font-size:1.4rem;margin:0 0 8px}
 .fam-why p{margin:0 0 10px;line-height:1.6}
+
+.howmade{background:var(--warm-soft);border-left:4px solid var(--lamp);border-radius:8px;padding:10px 14px;font-size:.92rem;line-height:1.5;margin:0 0 14px;max-width:72ch}
