@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Great Fifth Avenue Chili Cook-Off: a choose-your-path book | The Blessed Fig Tree</title>
+<meta name="description" content="A choose-your-path story for all ages, set in Antigo, Wisconsin. Find Gram's missing secret ingredient before the judges taste.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rye&family=Literata:opsz,wght@7..72,400;7..72,600&display=swap">
+<style>
+/* Chili cook-off book (Dec 1, 2026). Christian asked for a choose-your-own chili cook-off ebook: everyone, web page, Antigo with an
+   invented cast, long. County-fair look: wood-type headings like a fair poster, ribbon colors, a recipe card for the story. */
+:root{--page:#eef1e8;--ink:#2a2320;--muted:#6a625c;--chili:#a8281f;--corn:#e8b23a;--ribbon:#2d5ba8;--card:#fffdf8;--line:#d9d3c7}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--page);color:var(--ink);font:400 1.1rem/1.65 "Literata",Georgia,serif}
+a{color:var(--ribbon)}
+.wrap{max-width:640px;margin:0 auto;padding:20px 18px 60px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:.9rem;margin-bottom:18px}
+header a{font-weight:600;text-decoration:none}
+h1,h2{font-family:"Rye",Georgia,serif;font-weight:400;color:var(--chili);line-height:1.15;margin:0}
+.cover{text-align:center;padding:26px 8px 10px}
+.cover h1{font-size:clamp(2rem,8vw,3rem)}
+.cover .sub{margin:12px auto 22px;max-width:30ch;color:var(--muted)}
+.pot{width:120px;height:auto;margin:0 auto 14px;display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:22px 22px 18px;box-shadow:0 2px 0 var(--line);
+  background-image:repeating-linear-gradient(transparent 0 31px,#e7edf6 31px 32px);background-position:0 58px}
+.card h2{font-size:1.5rem;margin-bottom:4px;border-bottom:2px solid var(--chili);padding-bottom:8px}
+.card p{margin:12px 0}
+.choices{display:flex;flex-direction:column;gap:10px;margin-top:20px}
+.choices button,.start{font:600 1.02rem/1.35 "Literata",Georgia,serif;text-align:left;background:#fff;color:var(--ink);border:2px solid var(--ink);border-radius:8px;padding:12px 14px;cursor:pointer;min-height:48px}
+.choices button:hover,.choices button:focus-visible{background:var(--corn)}
+.start{display:inline-block;text-align:center;background:var(--chili);color:#fff;border-color:var(--chili);padding:14px 26px}
+:focus-visible{outline:3px solid var(--ribbon);outline-offset:2px}
+.ending{margin-top:18px;text-align:center}
+.ribbon{display:inline-block;background:var(--ribbon);color:#fff;font:400 1.05rem "Rye",serif;padding:10px 18px;border-radius:4px;position:relative}
+.ribbon.bad{background:#6a625c}.ribbon.gold{background:var(--corn);color:var(--ink)}
+.simmer{border:2px dashed var(--line);border-radius:8px;padding:12px 14px;color:var(--muted);font-size:.98rem}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:18px;font-size:.92rem;color:var(--muted)}
+.bar button{font:inherit;background:none;border:0;color:var(--ribbon);text-decoration:underline;cursor:pointer;padding:8px 0;min-height:44px}
+.pocket{font-size:.92rem;color:var(--muted);margin-top:6px}
+.found{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:14px}
+.found span{font-size:.8rem;padding:4px 9px;border-radius:999px;background:#fff;border:1px solid var(--line)}
+.found span.on{background:var(--corn);border-color:var(--corn)}
+footer{margin-top:40px;font-size:.85rem;color:var(--muted);text-align:center}
+@media (prefers-reduced-motion:no-preference){.card{animation:in .25s ease-out}@keyframes in{from{opacity:0;transform:translateY(6px)}}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><a href="../">The Blessed Fig Tree</a><span id="count"></span></header>
+<main id="book" aria-live="polite"></main>
+<footer>A choose-your-path story set in Antigo, Wisconsin. Every person in it is made up. Written for The Blessed Fig Tree, 800 5th Ave. Your place is saved on this device.</footer>
+</div>
+<script src="story.js"></script>
+<script>
+(function () {
+  const KEY = 'chili-book-1';
+  let st = {at: null, flags: {}, trail: [], endings: {}};
+  try { Object.assign(st, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const ENDS = Object.values(STORY).filter(s => s.ending);
+  const book = document.getElementById('book');
+  const has = f => !f || f.split(' ').every(x => x[0] === '!' ? !st.flags[x.slice(1)] : st.flags[x]);
+  function count() { const n = Object.keys(st.endings).length; document.getElementById('count').textContent = n ? `Endings found: ${n} of ${ENDS.length}` : ''; }
+  function cover() {
+    book.innerHTML = `<section class="cover"><svg class="pot" viewBox="0 0 120 100" aria-hidden="true"><path d="M30 14c4 6-4 10 0 16M58 6c5 7-5 12 0 19M86 14c4 6-4 10 0 16" stroke="#6a625c" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="10" y="40" width="100" height="10" rx="4" fill="#2a2320"/><path d="M16 50h88l-8 40H24z" fill="#a8281f"/><rect x="4" y="54" width="14" height="6" rx="3" fill="#2a2320"/><rect x="102" y="54" width="14" height="6" rx="3" fill="#2a2320"/></svg>
+      <h1>The Great Fifth Avenue Chili Cook-Off</h1><p class="sub">A story where you choose what happens. Find Gram's missing secret ingredient before the judges taste.</p>
+      <button class="start" id="go">${st.at ? 'Keep reading' : 'Start the story'}</button>
+      ${st.at ? '<div class="bar" style="justify-content:center"><button id="restart">Start over from the beginning</button></div>' : ''}
+      ${ENDS.length ? `<div class="found" aria-label="Endings">${ENDS.map(e => `<span class="${st.endings[e.id] ? 'on' : ''}">${st.endings[e.id] ? esc(e.ending[0]) : '?'}</span>`).join('')}</div>` : ''}</section>`;
+    document.getElementById('go').onclick = () => show(st.at || 'start');
+    const r = document.getElementById('restart'); if (r) r.onclick = () => { st.at = null; st.flags = {}; st.trail = []; save(); show('start'); };
+  }
+  function show(id, back) {
+    const s = STORY[id]; if (!s) return;
+    if (!back && st.at && st.at !== id) st.trail.push({at: st.at, flags: {...st.flags}});
+    st.at = id; (s.set || '').split(' ').filter(Boolean).forEach(f => st.flags[f] = 1);
+    if (s.ending) st.endings[id] = 1;
+    save(); count();
+    const text = (typeof s.text === 'function' ? s.text(st.flags) : s.text).trim().split(/\n\s*\n/).map(p => `<p>${p}</p>`).join('');
+    const ch = (s.choices || []).filter(c => has(c.need));
+    const pocket = Object.keys(st.flags).filter(f => POCKET[f]).map(f => POCKET[f]);
+    book.innerHTML = `<article class="card"><h2>${esc(s.title)}</h2>${text}
+      ${s.ending ? `<div class="ending"><span class="ribbon ${s.ending[1] || ''}">${esc(s.ending[0])}</span></div>` : ''}
+      ${s.simmer ? `<p class="simmer">This path is still simmering. The next chapters are being written; go back and try another way for now.</p>` : ''}
+      <div class="choices">${ch.map((c, i) => `<button data-i="${i}">${esc(c.label)}</button>`).join('')}${s.ending ? '<button data-end="1">Back to the cover to find another ending</button>' : ''}</div>
+      ${pocket.length ? `<p class="pocket">In your pocket: ${pocket.map(esc).join(', ')}.</p>` : ''}</article>
+      <div class="bar">${st.trail.length ? '<button id="back">Go back one step</button>' : '<span></span>'}<button id="home">Cover</button></div>`;
+    book.querySelectorAll('[data-i]').forEach(b => b.onclick = () => show(ch[+b.dataset.i].to));
+    const e = book.querySelector('[data-end]'); if (e) e.onclick = () => { st.at = null; st.flags = {}; st.trail = []; save(); cover(); };
+    const bk = document.getElementById('back'); if (bk) bk.onclick = () => { const p = st.trail.pop(); st.flags = p.flags; show(p.at, true); };
+    document.getElementById('home').onclick = cover;
+    book.querySelector('h2').setAttribute('tabindex', '-1'); book.querySelector('h2').focus({preventScroll: true}); window.scrollTo(0, 0);
+  }
+  count(); cover();
+})();
+</script>
+</body>
+</html>
