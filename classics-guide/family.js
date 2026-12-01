@@ -33,7 +33,7 @@
       <section class="fam-shelf"><h2>${esc(SHELF_NAME[age] || SHELF_NAME[''])}</h2>
         <p>${pool.length} ${pool.length === 1 ? 'book' : 'books'}${band ? ' suited to this age' : ''}, most-read first. Tap one for what it teaches and why.</p>
         <div class="fam-list">${pool.slice(0, show).map(fcard).join('')}</div>
-        ${pool.length < 6 && band ? `<p class="note" style="margin-top:12px">More read-aloud classics are being added to this shelf now, starting with Anne of Green Gables, The Secret Garden and Winnie-the-Pooh.</p>` : ''}
+        ${pool.length < 6 && band ? `<p class="note" style="margin-top:12px">More read-aloud classics are being added to this shelf now, starting with Winnie-the-Pooh, Peter Rabbit and The Velveteen Rabbit. For a little more story, try the 10 to 12 shelf.</p>` : ''}
         ${pool.length > show ? `<p style="margin-top:16px"><button type="button" class="fam-more" id="fammore">Show ${Math.min(12, pool.length - show)} more</button></p>` : ''}</section>`;
     const hc = {}; pool.forEach(s => { if (s.hope) hc[s.hope] = (hc[s.hope] || 0) + 1; });
     if (Object.keys(hc).length > 1) h += `<section class="fam-shelf"><h2>Where these stories find hope</h2><p>Every book is tagged with what it holds out as the way through hard times.</p>
