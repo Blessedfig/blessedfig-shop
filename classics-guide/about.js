@@ -37,6 +37,10 @@
     return '<div class="stack about" style="max-width:72ch">' +
       '<h1>About the Classics Worldview Guide</h1>' +
       '<p class="lede">The great old books still shape how people think about love, duty, God, money and freedom. This guide says plainly what each one holds up as a good life, so your family can choose and talk about them with open eyes.</p>' +
+      '<h2>Why we made this guide</h2>' +
+      '<p>Every story is an argument. A novel does not just pass the time. It shows you a world and quietly tells you how to live in it: who is good, what is worth wanting, what is to be feared, and what happens to people who choose wrong. That is what makes stories powerful, and why one book can stay with a reader for life.</p>' +
+      '<p>Most of that teaching happens under the surface. A reader caught up in a story takes in its picture of the world without stopping to weigh it, and children do this most of all. That is no reason to fear books. It is a reason to read them awake.</p>' +
+      '<p>So the guide does one simple thing. It names the ideas each classic carries, plainly and the same way for every family, so you can choose what your children read, talk with them about it, and notice when a story is asking you to believe something. The goal is not fewer books. It is readers who can lose themselves in a story and still come back to their own lives, their own judgment and the real world around them.</p>' +
       '<h2>What the guide is for</h2>' +
       '<ul class="ab-list">' +
       '<li><b>The message, not just warnings.</b> Most guides list what is on the page. This one starts with what the book argues: who it rewards, who it punishes, and what it holds out as the way to live.</li>' +

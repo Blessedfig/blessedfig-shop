@@ -26,7 +26,7 @@
     const show = state.famN || 12;
     let h = `<div class="fam">
       <section class="fam-hero"><h1>What does this classic teach?</h1>
-        <p>Pick who's reading. You'll see the classics that suit that age, what each one holds up as good, and what's on the page before you start.</p></section>
+        <p>Pick who's reading to see the classics that suit their age, and what each one teaches.</p></section>
       <section><p class="fam-ask" id="ask">Who's reading?</p>
         <div class="spines" role="group" aria-labelledby="ask">${SPINES.map(([v, t, a, c]) => `<button type="button" class="spine ${c}" data-fage="${esc(v)}" aria-pressed="${age === v}"><b>${esc(t)}</b><small>${esc(a)}</small></button>`).join('')}</div></section>
       <section class="fam-find">${findBox()}</section>
@@ -38,6 +38,9 @@
     const hc = {}; pool.forEach(s => { if (s.hope) hc[s.hope] = (hc[s.hope] || 0) + 1; });
     if (Object.keys(hc).length > 1) h += `<section class="fam-shelf"><h2>Where these stories find hope</h2><p>Every book is tagged with what it holds out as the way through hard times.</p>
       <nav class="morelinks hopes" aria-label="Browse by where a story finds hope">${HOPE_ORDER.filter(k => hc[k]).map(k => `<a href="#see-hope-${k}" title="${esc(HOPE[k][1])}">${esc(k === 'N' ? 'Little hope (tragedies)' : HOPE[k][0])} <span>${hc[k]}</span></a>`).join('')}</nav></section>`;
+    h += `<section class="fam-why"><h2>Why a guide to what books teach</h2>
+      <p>Every story is an argument. It shows you a world and quietly tells you how to live in it: who is good, what is worth wanting, what happens to people who choose wrong. That is what makes a great book powerful.</p>
+      <p>Most of that teaching happens under the surface, while we are caught up in the story. This guide names it plainly, the same way for every family, so you can read with open eyes, talk about it together and come back to your own judgment. <a href="#about">Read more about why</a></p></section>`;
     h += `<details class="fam-trad" ${p ? 'open' : ''}><summary>${p ? 'Grading for ' + esc(p === 'Christian (any)' ? 'Christian families' : p) : 'Grade books for your faith or values (optional)'}</summary>
       <p>Pick your family's tradition and each book gets a grade from that tradition's own teaching. Leave it blank and every book is simply described.</p>
       <label for="profile" class="trad">Your tradition${profileSelect('profile', p)}</label></details>

@@ -91,3 +91,21 @@ a{color:var(--cloth)}
 @media (max-width:640px){.fbook .cv{width:64px;height:96px}.fbook .cloth{font-size:.68rem}}
 .fbook .cv span.cover{display:none}.fbook .cv img{background:transparent}
 .fbook .cloth{hyphens:auto;overflow-wrap:anywhere}
+
+/* Dec 1, second look (Christian: "Don't love how this looks"): the age picker becomes a stack of books lying flat,
+   titles read left to right, each a full-width tap target; the picked one slides out of the stack. Smaller headline. */
+.fam-hero h1{font-size:clamp(1.75rem,6vw,2.5rem)}
+.fam-hero p{font-size:1.05rem}
+.spines{flex-direction:column;align-items:flex-start;gap:5px;min-height:0;padding:0 0 0;border-bottom:8px solid #b48a5a;box-shadow:0 5px 0 -1px #8f6a42;max-width:540px;overflow:visible}
+.spine{width:100%;height:auto!important;min-height:52px;flex-direction:row;align-items:center;justify-content:space-between;padding:10px 18px 10px 34px;border-radius:3px 10px 10px 3px;
+  box-shadow:inset 0 -5px 0 rgba(0,0,0,.14),inset 0 4px 0 rgba(255,255,255,.08);transition:transform .18s ease}
+.spine::before,.spine::after{top:7px;bottom:7px;height:auto;width:3px;right:auto}
+.spine::before{left:12px}.spine::after{left:19px}
+.spine b{writing-mode:horizontal-tb;transform:none;margin:0;font-size:1.12rem;white-space:nowrap}
+.spine small{font-size:.9rem;white-space:nowrap}
+.spine:hover{transform:translateX(6px)}
+.spine[aria-pressed="true"],.spine[aria-pressed="true"]:hover{transform:translateX(14px);outline:3px solid var(--lamp);outline-offset:-3px}
+.sp1{width:86%}.sp2{width:100%}.sp3{width:93%}.sp4{width:97%}.sp5{width:89%}
+.fam-why{background:#fff;border:1px solid var(--rule);border-radius:16px;padding:18px 20px;max-width:68ch}
+.fam-why h2{font-size:1.4rem;margin:0 0 8px}
+.fam-why p{margin:0 0 10px;line-height:1.6}
