@@ -1,0 +1,12 @@
+# Classics Worldview Guide: working notes (Dec 1, 2026)
+Christian: "begin an alternative to manga page for the classics. So similar in all respects, but it goes into the ideology of each classic book."
+- App: classics-guide/ in the shop repo, forked from manga-guide by scripts/classics_fork.py (re-runnable). About page: classics-guide/about.js (hand-written).
+- Entries: /home/claude/classics/entries/*.json (also copied to repo scripts/classics/entries/). Build: scripts/classics_build.py -> classics-guide/{data,realign,reasons,outlook,technopuritan,previews}.json (+ .slim copies).
+- Entry format (compact): slug,id(900001+),title,author,year,lang,native?,pg (Gutenberg no.),genres,premise,life,overall,hope(G R F L E S P K J N),outlook(h m b),
+  content [[cat,score,framing,note]x8], lenses [[lens,strength,stance]], axes [econ,social,cultural,community], found [care,loyalty,fairness,sanctity,authority,liberty],
+  delivery [style,preachiness,opposing,evidence,[[char,ideology,role,treatment]]], winners, verify[], sources[],
+  G {CH,PR,JW,MU,DH,SE: [grade,weight,aligns,concerns]}, F {frame: [...]} overrides incl. Wiccan / Pagan, Scientologist, Satanist, Conservative / traditional, Techno-Puritan, Bahá'í,
+  talk {group or frame: question}.
+- Groups: CH = 15 Christian traditions incl. Historically Black Protestant; PR = Mainline progressive Protestant, Reform Jewish, Unitarian Universalist, Secular progressive;
+  JW = Orthodox + Conservative Jewish; MU = Muslim; DH = Hindu, Buddhist, Sikh, Shinto; SE = Secular humanist, Atheist, Agnostic, Nothing in particular.
+- House rules: neutral words, grade the message (not intensity), quotes under 15 words, no critical-theory framing, evenhanded.
