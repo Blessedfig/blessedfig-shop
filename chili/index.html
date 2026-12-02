@@ -6,6 +6,7 @@
 <title>The Great Fifth Avenue Chili Cook-Off: a choose-your-path book | The Blessed Fig Tree</title>
 <meta name="description" content="A choose-your-path story for all ages, set in Antigo, Wisconsin. Find Gram's missing secret ingredient before the judges taste.">
 <meta name="robots" content="noindex">
+<meta property="og:image" content="https://www.theblessedfigtree.com/chili/img/og.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rye&family=Literata:opsz,wght@7..72,400;7..72,600&display=swap">
 <style>
@@ -22,7 +23,7 @@ h1,h2{font-family:"Rye",Georgia,serif;font-weight:400;color:var(--chili);line-he
 .cover{text-align:center;padding:26px 8px 10px}
 .cover h1{font-size:clamp(2rem,8vw,3rem)}
 .cover .sub{margin:12px auto 22px;max-width:30ch;color:var(--muted)}
-.pot{width:120px;height:auto;margin:0 auto 14px;display:block}
+.coverart{display:block;width:100%;height:auto;border-radius:6px;margin:0 0 18px;border:3px solid var(--ink);image-rendering:pixelated}
 .card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:22px 22px 18px;box-shadow:0 2px 0 var(--line);
   background-image:repeating-linear-gradient(transparent 0 31px,#e7edf6 31px 32px);background-position:0 58px}
 .card h2{font-size:1.5rem;margin-bottom:4px;border-bottom:2px solid var(--chili);padding-bottom:8px}
@@ -65,7 +66,7 @@ footer{margin-top:40px;font-size:.85rem;color:var(--muted);text-align:center}
   const has = f => !f || f.split(' ').every(x => x[0] === '!' ? !st.flags[x.slice(1)] : st.flags[x]);
   function count() { const n = Object.keys(st.endings).length; document.getElementById('count').textContent = n ? `Endings found: ${n} of ${ENDS.length}` : ''; }
   function cover() {
-    book.innerHTML = `<section class="cover"><svg class="pot" viewBox="0 0 120 100" aria-hidden="true"><path d="M30 14c4 6-4 10 0 16M58 6c5 7-5 12 0 19M86 14c4 6-4 10 0 16" stroke="#6a625c" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="10" y="40" width="100" height="10" rx="4" fill="#2a2320"/><path d="M16 50h88l-8 40H24z" fill="#a8281f"/><rect x="4" y="54" width="14" height="6" rx="3" fill="#2a2320"/><rect x="102" y="54" width="14" height="6" rx="3" fill="#2a2320"/></svg>
+    book.innerHTML = `<section class="cover"><img class="coverart" src="img/cover-800.webp" srcset="img/cover-800.webp 800w, img/cover.webp 1185w" sizes="(max-width: 640px) 100vw, 604px" width="1185" height="889" alt="A snowy small-town main street at dusk, with steaming roasters on folding tables down the middle, team flags, string lights and a lit tree at the far end.">
       <h1>The Great Fifth Avenue Chili Cook-Off</h1><p class="sub">A story where you choose what happens. Find Gram's missing secret ingredient before the judges taste.</p>
       <button class="start" id="go">${st.at ? 'Keep reading' : 'Start the story'}</button>
       ${st.at ? '<div class="bar" style="justify-content:center"><button id="restart">Start over from the beginning</button></div>' : ''}

@@ -116,3 +116,5 @@ a{color:var(--cloth)}
 .authorbox h3{font-size:1.25rem;margin:4px 0 6px}.authorbox .yrs{font:400 .95rem var(--f-body);color:var(--muted)}
 .authorbox h4{font:700 1rem var(--f-body);margin:12px 0 4px;color:var(--ink)}
 .authorbox p{margin:0 0 8px;line-height:1.6}
+
+.fam-art{display:block;width:100%;height:auto;border-radius:16px;margin:0 0 20px;box-shadow:0 2px 0 var(--rule)}

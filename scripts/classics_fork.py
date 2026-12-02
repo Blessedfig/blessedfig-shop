@@ -125,6 +125,7 @@ h = h.replace('</head>', '<link rel="stylesheet" href="https://fonts.googleapis.
 h = swap(h, '<script src="explained.js"></script>', '<script src="explained.js"></script>\n<script src="authors.js"></script>\n<script src="family.js"></script>\n<script src="history.js"></script>', 'family.js')
 h = h.replace('placeholder="Search a classic, e.g. Jane Eyre or Dickens"', 'placeholder="Search a title or author, e.g. Little Women"')
 h = h.replace('class="eyebrow">Search any classic to see what it teaches</label>', 'class="fam-ask">Looking for a particular book?</label>')
+h = h.replace('<meta property="og:image" content="https://www.theblessedfigtree.com/og.png">', '<meta property="og:image" content="https://www.theblessedfigtree.com/classics-guide/img/og.jpg">')
 (DST / 'index.html').write_text(h)
 
 for f in ['deep.js', 'explained.js']:

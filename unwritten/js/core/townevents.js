@@ -72,7 +72,12 @@ let EV_ST, EV_AT = -1e9;   // checked about every ten seconds, not every frame
     CHILI_TEAMS.forEach((tm, i) => { const b = fronts[Math.min(fronts.length - 1, i * step)], [x, y] = spot(b, 2);
       NPCS.push({ id: 'booth' + i, ev: 1, team: i, g: 'booth', x, y, dir: 'down', face0: 'down', hx: x, hy: y, r: 0, t: 0, mx: 0, my: 0, wait: 9999 }); });
   }; }
-function drawBooth(p) {   // a folding table, a red roaster and steam, with a little team flag (drawn at the people's scale)
+const BOOTH_IMG = new Image(); BOOTH_IMG.src = 'assets/booth.png';   // Dec 1: ChatGPT sprite, 3 frames of 67 x 61 (steam moves)
+function drawBooth(p) {
+  if (BOOTH_IMG.complete && BOOTH_IMG.naturalWidth) {
+    const f = (frame >> 4) % 3, dw = 56, dh = 51, x = Math.round(p.x * T), y = Math.round(p.y * T);
+    ctx.imageSmoothingEnabled = false; ctx.drawImage(BOOTH_IMG, f * 67, 0, 67, 61, x - dw / 2, y - dh + 4, dw, dh); return;
+  }   // a folding table, a red roaster and steam, with a little team flag (drawn at the people's scale)
   const x = Math.round(p.x * T), y = Math.round(p.y * T) - 1, s = (frame >> 4) % 3, k = 2;
   const R = (c, a, b, w, h) => F(c, x + a * k, y + b * k, w * k, h * k);
   R('rgba(0,0,0,.25)', -11, -2, 22, 3);

@@ -25,7 +25,7 @@
     const pool = D.series.filter(s => s.entry && !isAdult(s) && (!band || BANDS.indexOf(ageBand(s)) <= BANDS.indexOf(band))).sort(pop);
     const show = state.famN || 12;
     let h = `<div class="fam">
-      <section class="fam-hero"><h1>What does this classic teach?</h1>
+      <section class="fam-hero"><img class="fam-art" src="img/reading-corner-800.webp" srcset="img/reading-corner-800.webp 800w, img/reading-corner.webp 1456w" sizes="(max-width: 1000px) 100vw, 980px" width="1456" height="819" alt="A lamp-lit reading corner on a snowy night: a shelf of clothbound books, an armchair with a knitted blanket and an open book on its arm."><h1>What does this classic teach?</h1>
         <p>Pick who's reading to see the classics that suit their age, and what each one teaches.</p></section>
       <section><p class="fam-ask" id="ask">Who's reading?</p>
         <div class="spines" role="group" aria-labelledby="ask">${SPINES.map(([v, t, a, c]) => `<button type="button" class="spine ${c}" data-fage="${esc(v)}" aria-pressed="${age === v}"><b>${esc(t)}</b><small>${esc(a)}</small></button>`).join('')}</div></section>
