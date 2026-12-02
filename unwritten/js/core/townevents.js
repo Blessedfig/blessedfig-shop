@@ -70,7 +70,7 @@ const SIDEWALK_TEAMS = [   // invented, like the street teams
     if (st !== EV_ST) { for (let i = NPCS.length - 1; i >= 0; i--) if (NPCS[i].ev) NPCS.splice(i, 1); EV_ST = st; }
     if (!st || NPCS.some(n => n.ev)) return;
     if (typeof roomDoors === 'function' && BLD.some(b => /^(8|9)\d\d 5TH AVE$/.test(b.addr || '') && !b.door)) roomDoors();
-    const fronts = BLD.filter(b => /^(8|9)\d\d 5TH AVE$/.test(b.addr || '') && b.door).sort((a, b) => parseInt(a.addr) - parseInt(b.addr));
+    const fronts = BLD.filter(b => /^(8|9)\d\d 5TH AVE$/.test(b.addr || '') && b.door && (b.face === 'N' || b.face === 'S')).sort((a, b) => parseInt(a.addr) - parseInt(b.addr));
     if (!fronts.length) return;
     const spot = (b, k) => { const [dx, dy] = outsideDoorM(b), f = FDIR[b.face] || [0, 1], side = [-f[1], f[0]];
       let x = dx + f[0] * 2 + side[0] * k, y = dy + f[1] * 2 + side[1] * k; if (solidM(x, y)) [x, y] = freeNearM(x, y); return [x, y]; };
@@ -78,7 +78,10 @@ const SIDEWALK_TEAMS = [   // invented, like the street teams
     NPCS.push({ id: 'chamber', ev: 1, g: 'dad', x: vx, y: vy, dir: 'down', face0: 'down', hx: vx, hy: vy, r: 0, t: 0, mx: 0, my: 0, wait: 9999 });
     if (st !== 'live') return;
     const step = Math.max(1, Math.floor(fronts.length / CHILI_TEAMS.length));
-    CHILI_TEAMS.forEach((tm, i) => { const b = fronts[Math.min(fronts.length - 1, i * step)], [x, y] = spot(b, 2);
+    // Dec 1: every booth stands on the sidewalk against the shop fronts, none in the street (Christian: "they are all up by the buildings")
+    const curb = (b, s) => { const [dx, dy] = outsideDoorM(b), f = FDIR[b.face] || [0, 1], side = [-f[1], f[0]];
+      for (const o of (b.face === "N" ? [1.9, 1.6, 1.3] : [0.1, 0.4, 0.7])) { const x = dx + f[0] * o + side[0] * s, y = dy + f[1] * o + side[1] * s; if (!solidM(x, y)) return [x, y]; } return null; };
+    CHILI_TEAMS.forEach((tm, i) => { const b = fronts[Math.min(fronts.length - 1, i * step)], at = curb(b, -1.8) || curb(b, 1.8); if (!at) return; const [x, y] = at;
       NPCS.push({ id: 'booth' + i, ev: 1, team: i, g: 'booth', x, y, dir: 'down', face0: 'down', hx: x, hy: y, r: 0, t: 0, mx: 0, my: 0, wait: 9999 }); });
     // Dec 1 (Christian: "The vendors are usually in front of the buildings too"): sidewalk booths beside the shop doors
     const used = new Set(CHILI_TEAMS.map((_, i) => Math.min(fronts.length - 1, i * step)));
@@ -87,16 +90,19 @@ const SIDEWALK_TEAMS = [   // invented, like the street teams
       if (used.has(j) || j % 2) return;
       const [dx, dy] = outsideDoorM(b), f = FDIR[b.face] || [0, 1], side = [-f[1], f[0]];
       let x, y, ok = false;
-      for (const o of [0.1, 0.4, 0.7]) { x = dx + f[0] * o + side[0] * 1.8; y = dy + f[1] * o + side[1] * 1.8; if (!solidM(x, y)) { ok = true; break; } }
+      for (const o of (b.face === "N" ? [1.9, 1.6, 1.3] : [0.1, 0.4, 0.7])) { x = dx + f[0] * o + side[0] * 1.8; y = dy + f[1] * o + side[1] * 1.8; if (!solidM(x, y)) { ok = true; break; } }
       if (!ok) return;
       NPCS.push({ id: 'walk' + j, ev: 1, team: CHILI_TEAMS.length + (k++), g: 'booth', x, y, dir: 'down', face0: 'down', hx: x, hy: y, r: 0, t: 0, mx: 0, my: 0, wait: 9999 });
     });
   }; }
-const BOOTH_IMG = new Image(); BOOTH_IMG.src = 'assets/booth.png';   // Dec 1: ChatGPT sprite, 3 frames of 67 x 61 (steam moves)
+const BOOTH_IMG = new Image(); BOOTH_IMG.src = 'assets/booth.png';        // Dec 1: ChatGPT sprites, 3 frames each (steam moves)
+const TENT_IMG = new Image(); TENT_IMG.src = 'assets/booth-tent.png';      // pop-up canopy, as in photos of the real cook-off
 function drawBooth(p) {
-  if (BOOTH_IMG.complete && BOOTH_IMG.naturalWidth) {
-    const f = (frame >> 4) % 3, dw = 56, dh = 51, x = Math.round(p.x * T), y = Math.round(p.y * T);
-    ctx.imageSmoothingEnabled = false; ctx.drawImage(BOOTH_IMG, f * 67, 0, 67, 61, x - dw / 2, y - dh + 4, dw, dh); return;
+  const tent = p.n.team % 3 !== 2, im = tent ? TENT_IMG : BOOTH_IMG;
+  if (im.complete && im.naturalWidth) {
+    const f = (frame >> 4) % 3, x = Math.round(p.x * T), y = Math.round(p.y * T);
+    const [sw, sh, dw, dh] = tent ? [73, 82, 58, 65] : [67, 61, 56, 51];
+    ctx.imageSmoothingEnabled = false; ctx.drawImage(im, f * sw, 0, sw, sh, x - dw / 2, y - dh + 4, dw, dh); return;
   }   // a folding table, a red roaster and steam, with a little team flag (drawn at the people's scale)
   const x = Math.round(p.x * T), y = Math.round(p.y * T) - 1, s = (frame >> 4) % 3, k = 2;
   const R = (c, a, b, w, h) => F(c, x + a * k, y + b * k, w * k, h * k);
