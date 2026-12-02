@@ -56,6 +56,15 @@ const CHILI_TEAMS = [   // invented teams; no real business or person
   ['Fire Hall Four-Alarm', 'Roughneck', 'Sign the waiver before you taste it. Kidding. Mostly.'],
   ['Clermont Corner Crew', 'Traditional', 'Simmered since 6 a.m. Stir slow, and nobody gets turned away.']];
 let EV_ST, EV_AT = -1e9;   // checked about every ten seconds, not every frame
+const SIDEWALK_TEAMS = [   // invented, like the street teams
+  ['Front Step Fire', 'Roughneck', 'We set up right outside the door so the shop can keep an eye on the pot.'],
+  ['Sidewalk Simmer Society', 'Traditional', 'Mild, with oyster crackers. My kids would not eat it any other way.'],
+  ['The Heat Lamp Gang', 'Roughneck', 'Habaneros. You were warned.'],
+  ['Corner Booth Grandmas', 'Traditional', 'Three grandmothers, one recipe, a great deal of arguing.'],
+  ['Brick Wall Bean Co.', 'Traditional', 'Three kinds of beans, because two kinds is not a chili.'],
+  ['Upstairs Neighbors', 'Roughneck', 'We live above the shop. We have been smelling this since five a.m.'],
+  ['Awning Avengers', 'Roughneck', 'Brisket burnt ends. Do not tell Doreen.'],
+  ['Window Display Chili', 'Traditional', 'Simmered slow, the way you are supposed to.']];
 { const _ns = npcSetup; npcSetup = function () {
     _ns(); let st = EV_ST; if (frame - EV_AT > 600 || frame < EV_AT) { EV_AT = frame; st = eventState(TOWN_EVENTS[0]); }
     if (st !== EV_ST) { for (let i = NPCS.length - 1; i >= 0; i--) if (NPCS[i].ev) NPCS.splice(i, 1); EV_ST = st; }
@@ -71,6 +80,17 @@ let EV_ST, EV_AT = -1e9;   // checked about every ten seconds, not every frame
     const step = Math.max(1, Math.floor(fronts.length / CHILI_TEAMS.length));
     CHILI_TEAMS.forEach((tm, i) => { const b = fronts[Math.min(fronts.length - 1, i * step)], [x, y] = spot(b, 2);
       NPCS.push({ id: 'booth' + i, ev: 1, team: i, g: 'booth', x, y, dir: 'down', face0: 'down', hx: x, hy: y, r: 0, t: 0, mx: 0, my: 0, wait: 9999 }); });
+    // Dec 1 (Christian: "The vendors are usually in front of the buildings too"): sidewalk booths beside the shop doors
+    const used = new Set(CHILI_TEAMS.map((_, i) => Math.min(fronts.length - 1, i * step)));
+    let k = 0;
+    fronts.forEach((b, j) => {
+      if (used.has(j) || j % 2) return;
+      const [dx, dy] = outsideDoorM(b), f = FDIR[b.face] || [0, 1], side = [-f[1], f[0]];
+      let x, y, ok = false;
+      for (const o of [0.1, 0.4, 0.7]) { x = dx + f[0] * o + side[0] * 1.8; y = dy + f[1] * o + side[1] * 1.8; if (!solidM(x, y)) { ok = true; break; } }
+      if (!ok) return;
+      NPCS.push({ id: 'walk' + j, ev: 1, team: CHILI_TEAMS.length + (k++), g: 'booth', x, y, dir: 'down', face0: 'down', hx: x, hy: y, r: 0, t: 0, mx: 0, my: 0, wait: 9999 });
+    });
   }; }
 const BOOTH_IMG = new Image(); BOOTH_IMG.src = 'assets/booth.png';   // Dec 1: ChatGPT sprite, 3 frames of 67 x 61 (steam moves)
 function drawBooth(p) {
@@ -95,7 +115,7 @@ function drawBooth(p) {
     if (n.id === 'chamber') return say((st === 'live' ? ev.live : ev.soon).concat(hint ? [REDHOT_HINTS[0]] : []).map(l => ['Chamber volunteer', l])
       .concat(st === 'live' && !G.chiliCup ? [['', 'The volunteer hands you a little paper cup. "Sample. Don\'t tell the judges."'], ['', 'You got a cup of chili.']] : []), () => {
         if (st === 'live' && !G.chiliCup) { G.chiliCup = 1; bagAdd('chili_cup'); saveGame(); } back(); });
-    const [team, div, line] = CHILI_TEAMS[n.team];
+    const [team, div, line] = CHILI_TEAMS[n.team] || SIDEWALK_TEAMS[(n.team - CHILI_TEAMS.length) % SIDEWALK_TEAMS.length];
     return say([['', `${team} (${div} division)`], [team, line], ['', 'Steam rolls off the roaster into the cold air. It smells like cumin and onions and December.']]
       .concat(hint ? [[team, REDHOT_HINTS[1 + n.team % 3]]] : []), back);
   }; }
