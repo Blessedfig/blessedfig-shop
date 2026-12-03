@@ -4,6 +4,14 @@
    and what in their life or world it answered. Written with Claude from its knowledge of the authors' lives and statements;
    quotes are kept short and come from the author's own prefaces, letters or essays. Each links to the author's Wikipedia page. */
 window.AUTHORS = {
+  'S. E. Hinton': ['1948–', 'Susan Eloise Hinton grew up in Tulsa, Oklahoma, and wrote The Outsiders in high school, from what she saw between the greasers and Socs at her own school. Her publisher used her initials so readers would not guess a girl wrote it.', 'S._E._Hinton'],
+  'John Knowles': ['1926–2001', 'A West Virginia boy who went to Phillips Exeter Academy in the war years, the model for Devon, and later served briefly in the Army Air Forces.', 'John_Knowles'],
+  'Richard Adams': ['1920–2016', 'A British civil servant who fought at Arnhem in the Second World War. Officers he served with became models for the rabbits.', 'Richard_Adams'],
+  'Anne Frank': ['1929–1945', 'A German-Jewish girl whose family fled to Amsterdam in 1934 and went into hiding in 1942. She died of typhus in Bergen-Belsen at fifteen.', 'Anne_Frank'],
+  'Elie Wiesel': ['1928–2016', 'A Hungarian-speaking Jew from Sighet, Romania, survivor of Auschwitz and Buchenwald, who became a writer, professor and human-rights advocate. He won the Nobel Peace Prize in 1986.', 'Elie_Wiesel'],
+  'Stephen Crane': ['1871–1900', 'The fourteenth child of a New Jersey Methodist minister, he rejected his family\'s faith, worked as a reporter, and wrote his war novel before he had ever seen a battle. He died of tuberculosis at 28.', 'Stephen_Crane'],
+  'Fred Gipson': ['1908–1973', 'A Texas Hill Country farm boy and newspaperman who drew on his grandfather\'s frontier stories.', 'Fred_Gipson'],
+  'Esther Forbes': ['1891–1967', 'A Massachusetts historian who won the Pulitzer Prize for a biography of Paul Revere; the research led her to Johnny Tremain.', 'Esther_Forbes'],
   "Madeleine L'Engle": ['1918–2007', 'A New York writer raised partly in European boarding schools, a lifelong Episcopalian and writer-in-residence at the Cathedral of St. John the Divine. She called herself a Christian who held her faith with questions.', 'Madeleine_L%27Engle'],
   'Katherine Paterson': ['1932–', 'Born in China to Presbyterian missionary parents, she became a missionary in Japan herself before marrying a pastor and writing for children. She twice won the Newbery Medal.', 'Katherine_Paterson'],
   'Gary Paulsen': ['1939–2021', 'Grew up neglected by alcoholic parents and found refuge in the woods and the public library. He trapped, ran the Iditarod sled race twice, and wrote over 200 books.', 'Gary_Paulsen'],
@@ -64,6 +72,14 @@ window.AUTHORS = {
   'Wilson Rawls': ['1913–1984', 'Grew up poor on a farm in the Oklahoma Ozarks with little schooling; his mother taught him to read. He drifted as a labourer and burned his early manuscripts, ashamed of his spelling; his wife urged him to rewrite this one.', 'Wilson_Rawls']
 };
 window.WHY = {
+  'the-outsiders': 'Hinton began it at fifteen, angry after a greaser friend was beaten up walking home, and because she could find no books that showed teenagers as they really were. It is often called the first young adult novel.',
+  'a-separate-peace': 'Knowles drew on his own summer session at Exeter in 1943 and a real accident, when he fell from a tree after a friend jounced the branch. He said the book is about the war inside each of us.',
+  'watership-down': 'Began as stories Adams told his two daughters on long car rides. He insisted it was not an allegory, just a rabbit story, though he drew Hazel and Bigwig from officers he knew at war.',
+  'the-diary-of-a-young-girl': 'Anne began rewriting her diary in 1944 after a Dutch minister urged people on the radio to keep their wartime diaries for a future archive. She hoped to publish a book called Het Achterhuis. Her father published it after the war, at first with some passages left out.',
+  'night': 'Wiesel kept a ten-year vow of silence about the camps, then wrote a long Yiddish account that was cut into this short book. He said he wrote it so the dead would not be forgotten, and that to forget them would be to kill them a second time.',
+  'the-red-badge-of-courage': 'Crane said he wrote it to see if he could imagine war accurately, drawing on veterans\' memoirs in Century Magazine. Veterans later wrote to him sure he had fought at Chancellorsville.',
+  'old-yeller': 'Gipson drew on his grandfather\'s stories of frontier life and a family dog. He wrote it as a plain record of a boy becoming a man.',
+  'johnny-tremain': 'Forbes wrote it during the Second World War after her Paul Revere research, to show young readers what a free people are willing to fight for.',
   'a-wrinkle-in-time': 'Rejected by more than two dozen publishers for being too strange and too hard for children. L\'Engle said she wrote it out of her reading of physics and her faith, and that she wanted to show that love is stronger than the forces that make everyone the same.',
   'bridge-to-terabithia': 'Paterson wrote it after her eight-year-old son David\'s best friend, Lisa Hill, was killed by lightning. She said she wrote it to make sense of that death for herself and for him.',
   'hatchet': 'Drawn from Paulsen\'s own years in the northern woods and a time he survived alone after a plane crash scare. He said readers\' letters asking what Brian would have done next led to four more Brian books.',
