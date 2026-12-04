@@ -25,7 +25,7 @@
     const pool = D.series.filter(s => s.entry && !isAdult(s) && (!band || BANDS.indexOf(ageBand(s)) <= BANDS.indexOf(band))).sort(pop);
     const show = state.famN || 12;
     let h = `<div class="fam">
-      <section class="fam-hero"><img class="fam-art" src="img/reading-corner-800.webp" srcset="img/reading-corner-800.webp 800w, img/reading-corner.webp 1456w" sizes="(max-width: 1000px) 100vw, 980px" width="1456" height="819" alt="A lamp-lit reading corner on a snowy night: a shelf of clothbound books, an armchair with a knitted blanket and an open book on its arm."><h1>What does this classic teach?</h1>
+      <section class="fam-hero"><img class="fam-art" src="img/library-800.webp" srcset="img/library-800.webp 800w, img/library-1456.webp 1456w" sizes="(max-width: 1000px) 100vw, 966px" width="1456" height="819" fetchpriority="high" alt="An old country-house library on a winter evening: walnut bookcases of leather-bound books, a rolling ladder, a globe, a fire in a carved stone fireplace, a red leather wingback chair, and a reading table with a green-shaded lamp and an open book. Snow falls past the tall window."><h1>What does this classic teach?</h1>
         <p>Pick who's reading to see the classics that suit their age, and what each one teaches.</p></section>
       <section><p class="fam-ask" id="ask">Who's reading?</p>
         <div class="spines" role="group" aria-labelledby="ask">${SPINES.map(([v, t, a, c]) => `<button type="button" class="spine ${c}" data-fage="${esc(v)}" aria-pressed="${age === v}"><b>${esc(t)}</b><small>${esc(a)}</small></button>`).join('')}</div></section>
@@ -44,6 +44,8 @@
     h += `<details class="fam-trad" ${p ? 'open' : ''}><summary>${p ? 'Grading for ' + esc(p === 'Christian (any)' ? 'Christian families' : p) : 'Grade books for your faith or values (optional)'}</summary>
       <p>Pick your family's tradition and each book gets a grade from that tradition's own teaching. Leave it blank and every book is simply described.</p>
       <label for="profile" class="trad">Your tradition${profileSelect('profile', p)}</label></details>
+    <section class="fam-close"><img src="img/ladder-640.webp" srcset="img/ladder-640.webp 640w, img/ladder-960.webp 960w" sizes="(max-width: 720px) 100vw, 480px" width="960" height="640" loading="lazy" decoding="async" alt="A quiet corner of the library at night: a rolling ladder against shelves of leather-bound books, a green-shaded lamp on a small round table with a stack of books and reading glasses, and a red leather chair with a cream blanket over its arm.">
+      <div><h2>Come find one on our shelves</h2><p>The Blessed Fig Tree keeps classics new and used, from school paperbacks to old clothbound hardcovers. Bring a list from this guide and we'll help you choose.</p><p><a class="go" href="../#visit">Hours and directions</a></p></div></section>
     <section class="fam-promise">
       <div><h3>Described, not judged</h3><p>Every book is described the same way for every family. The grade is only there if you ask for one.</p></div>
       <div><h3>Most are free to read</h3><p>Older classics are in the public domain. Each page links to a free copy you can read tonight.</p></div>

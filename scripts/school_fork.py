@@ -42,6 +42,9 @@ h = swap(h, '<link rel="stylesheet" href="family.css">',
 # Mark this site as current in the shared "More from The Blessed Fig Tree" list
 h = h.replace('href="https://www.theblessedfigtree.com/classics-guide/" aria-current="page"', 'href="https://www.theblessedfigtree.com/classics-guide/"')
 h = words(h)
+h = re.sub(r'\n<link rel="stylesheet" href="https://fonts.googleapis.com/css2\?family=IM\+Fell[^>]*>\n<link rel="stylesheet" href="library.css">', '', h)
+h = re.sub(r'\n<link rel="preload" as="image" href="img/library-800.webp"[^>]*>', '', h)
+assert 'library' not in h.split('</head>')[0], 'school guide still links the classics library look'
 (DST / 'index.html').write_text(h, encoding='utf-8')
 
 for name in ('deep.js', 'explained.js'):

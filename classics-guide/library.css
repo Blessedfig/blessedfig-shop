@@ -1,0 +1,114 @@
+/* Classics guide: the noble library (Dec 4, 2026). Christian: "Redesign the bookstore's classics section to look like a
+   beautiful old noble library. Keep following the UX standards. Use ChatGPT to make the graphics at exact, specific
+   measurements for each spot they go."
+   Loaded after family.css (classics-guide only; scripts/school_fork.py leaves it out of the School Reading guide).
+   Palette: walnut #2b1a12, vellum #f4ead6, folio #fbf6ea, iron-gall ink #2a1d14, oxblood #7a2222, library green #2f4a3a,
+   gilt #c9a44c (rules only on light; #e6c873 for text on walnut). Type: IM Fell English (headings), Source Serif 4 (reading).
+   Graphics (ChatGPT, exact slots): img/library-1456|800.webp (hero 16:9), img/walnut-512.webp (masthead/footer tile),
+   img/leather-512.webp (spine grain, multiplied over each colour), img/fleuron-640.png (gilt rule, shown 320 x 31),
+   img/ladder-960|640.webp (closing picture 3:2).
+   UX floors kept: 13 px minimum text, 44 px taps, text contrast 4.5:1 or more (checked), visible focus, reduced motion. */
+:root{
+  --paper:#f4ead6; --panel:#fbf6ea; --ink:#2a1d14; --muted:#6b5844; --rule:#dccbaa; --line:#cfbb95; --tone:#ebdfc6;
+  --accent:#7a2222; --accent-soft:#f1e2d3; --fig:#7a2222; --cloth:#7a2222; --lamp:#c9a44c; --gold:#c9a44c;
+  --warm:#8a6a24; --warm-soft:#f3e7c9; --warm-ink:#5e4712; --sage:#2f4a3a; --sage-soft:#e2e8dc;
+  --walnut:#2b1a12; --gilt:#c9a44c; --gilt-on-dark:#e6c873; --green:#2f4a3a;
+  --f-body:"Source Serif 4","Iowan Old Style",Georgia,serif; --f-display:"IM Fell English",Georgia,serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#1d130d; --panel:#2a1c14; --ink:#f1e6d0; --muted:#b8a48a; --rule:#4a3424; --line:#5a4230; --tone:#3a2818;
+  --accent:#d9b0a0; --accent-soft:#3a2218; --fig:#d9b0a0; --cloth:#e6c873; --warm-soft:#3a2c14; --warm-ink:#e6c873; --sage-soft:#22302a}}
+:root[data-theme="dark"]{--paper:#1d130d; --panel:#2a1c14; --ink:#f1e6d0; --muted:#b8a48a; --rule:#4a3424; --line:#5a4230; --tone:#3a2818;
+  --accent:#d9b0a0; --accent-soft:#3a2218; --fig:#d9b0a0; --cloth:#e6c873; --warm-soft:#3a2c14; --warm-ink:#e6c873; --sage-soft:#22302a}
+
+html,body{background:var(--paper)!important;color:var(--ink)}
+body{font-size:17px;line-height:1.6}
+body,input,select,button,textarea{font-family:var(--f-body)!important}
+h1,h2,h3,.brand{font-family:var(--f-display)!important;font-weight:400!important;color:var(--ink)}
+h1{letter-spacing:.005em}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--gilt)!important;outline-offset:2px}
+
+/* the masthead: a walnut cornice with a gilt rule under it */
+header.mast{background:#2b1a12 url(img/walnut-512.webp) 0 0/256px 256px repeat!important;border-bottom:0!important;border-top:0!important;
+  box-shadow:inset 0 -2px 0 var(--gilt),0 3px 0 rgba(43,26,18,.35)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+header.mast::before{background:var(--gilt)!important}
+header.mast .brand,header.mast .brand span{color:#f4ead6!important}
+header.mast nav.tabs a,header.mast details.menu>summary{color:#e9dcc2!important}
+header.mast nav.tabs a[aria-current="page"],header.mast details.menu>summary[aria-current="page"]{color:#2b1a12!important;background:var(--gilt-on-dark)!important}
+header.mast nav.tabs a:hover,header.mast details.menu>summary:hover{color:#fff7e3!important;background:rgba(230,200,115,.14)!important}
+header.mast :focus-visible{outline-color:#f4ead6!important}
+header.mast .menu-list{background:var(--panel)!important;border:1px solid var(--line)!important}
+header.mast .menu-list a{color:var(--ink)!important}
+
+/* the hero: the one bold thing */
+.fam-hero{position:relative}
+.fam-art{border-radius:4px!important;box-shadow:0 0 0 1px #8a6a24,0 0 0 6px #2b1a12,0 0 0 7px var(--gilt),0 14px 28px rgba(43,26,18,.28)!important;margin:7px 7px 26px!important;width:calc(100% - 14px)!important}
+.fam-hero h1{font-size:clamp(2rem,6vw,3.05rem);line-height:1.08;color:var(--ink)}
+.fam-hero p{font-size:1.1rem;max-width:56ch}
+
+/* section headings carry a gilt fleuron rule */
+.fam-shelf>h2,.fam-why h2,.fam-close h2{font-size:clamp(1.55rem,4.2vw,1.95rem);margin:0 0 6px}
+.fam-shelf>h2::after,.fam-why h2::after,.fam-close h2::after{content:"";display:block;width:min(320px,80%);aspect-ratio:640/63;margin:8px 0 4px;
+  background:url(img/fleuron-640.png) left center/contain no-repeat}
+
+/* the age picker: tooled leather spines on a walnut shelf */
+.spines{border-bottom:12px solid #3a2416!important;box-shadow:0 6px 0 -1px #2b1a12,0 8px 0 -1px var(--gilt)!important}
+.spine{background-image:url(img/leather-512.webp)!important;background-size:256px 256px!important;background-blend-mode:multiply!important;
+  color:#fbf6ea!important;box-shadow:inset 0 -5px 0 rgba(0,0,0,.22),inset 0 4px 0 rgba(255,255,255,.07),0 1px 0 rgba(0,0,0,.25)!important}
+.spine::before,.spine::after{background:var(--gilt)!important;opacity:1!important}
+.spine b{font-family:var(--f-display)!important;font-size:1.22rem!important;letter-spacing:.01em}
+.spine small{color:#f4e6c4!important}
+.spine[aria-pressed="true"] small{color:#ffe7a3!important}
+.spine[aria-pressed="true"],.spine[aria-pressed="true"]:hover{outline-color:var(--gilt-on-dark)!important}
+.sp1{background-color:#7a2222!important}.sp2{background-color:#2f4a3a!important}.sp3{background-color:#5a3a22!important}
+.sp4{background-color:#3b2a4a!important}.sp5{background-color:#24303a!important}
+
+/* search */
+.fam-find input[type=search]{border-radius:4px!important;border:1px solid var(--line)!important;box-shadow:inset 0 1px 2px rgba(43,26,18,.08);background:var(--panel)!important;color:var(--ink)}
+
+/* cards become folio pages */
+.fbook,.fam-why,.fam-trad,.authorbox,.panel,.card,.finder,.fnbox,details.sect{background:var(--panel)!important;border:1px solid var(--rule)!important;border-radius:4px!important;
+  box-shadow:inset 0 0 0 4px var(--panel),inset 0 0 0 5px rgba(201,164,76,.45)}
+.fbook{padding:16px!important}
+.fbook:hover,.fbook:focus-visible{border-color:var(--accent)!important;box-shadow:inset 0 3px 0 var(--accent),inset 0 0 0 5px rgba(201,164,76,.45)}
+.fbook h3{font-size:1.2rem!important}
+.fbook img,.fbook .cover,.fbook .cloth{border-radius:2px 4px 4px 2px!important;box-shadow:3px 3px 0 rgba(43,26,18,.18)!important}
+.cloth{background-image:url(img/leather-512.webp)!important;background-size:256px 256px!important;background-blend-mode:multiply!important;font-family:var(--f-display)!important}
+.cloth.c0{background-color:#7a2222!important}.cloth.c1{background-color:#2f4a3a!important}.cloth.c2{background-color:#5a3a22!important}
+.cloth.c3{background-color:#3b2a4a!important}.cloth.c4{background-color:#24303a!important}
+.tag{border-radius:2px!important;background:var(--accent-soft)!important;color:var(--accent)!important}
+.tag.age{background:var(--warm-soft)!important;color:var(--warm-ink)!important}
+.tag.hope{background:var(--sage-soft)!important;color:var(--green)!important}
+.fam-more,.btn,button.primary{background:var(--accent)!important;color:#fbf6ea!important;border-radius:3px!important;border:1px solid #5a1818!important}
+.authorbox{border-left:4px solid var(--accent)!important}
+.fam-trad summary{color:var(--accent)!important}
+
+/* the closing picture (Peak-End) and the promises */
+.fam-close{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:22px;align-items:center;background:#2b1a12 url(img/walnut-512.webp) 0 0/256px 256px repeat;
+  color:#f1e6d0;border-radius:4px;padding:18px;box-shadow:inset 0 0 0 1px var(--gilt)}
+.fam-close img{display:block;width:100%;height:auto;border-radius:2px;box-shadow:0 0 0 1px #8a6a24}
+.fam-close h2{color:#f4ead6!important}
+.fam-close p{margin:0 0 12px;color:#e9dcc2;line-height:1.6}
+.fam-close a{color:var(--gilt-on-dark)}
+.fam-close a.go{display:inline-flex;align-items:center;min-height:44px;padding:10px 18px;background:var(--gilt-on-dark);color:#2b1a12;border-radius:3px;text-decoration:none;font-weight:700}
+@media (max-width:720px){.fam-close{grid-template-columns:1fr}}
+.fam-promise div{background:var(--panel)!important;border:1px solid var(--rule);border-radius:4px!important;border-top:3px solid var(--gilt)}
+.fam-promise h3{font-size:1.15rem!important}
+
+/* "Find them on the shelf" and the footer sit on walnut too */
+.mshelf{background:#2b1a12 url(img/walnut-512.webp) 0 0/256px 256px repeat!important;color:#e9dcc2!important;border:0!important;border-radius:4px!important;box-shadow:inset 0 0 0 1px var(--gilt)!important}
+.mshelf h2{color:#f4ead6!important}.mshelf a{color:var(--gilt-on-dark)!important}
+
+/* UX floors on phones: 13 px text, 44 px taps */
+@media (max-width:640px){body{font-size:16px}.fam-art{margin:6px 6px 20px!important;width:calc(100% - 12px)!important}.tag{font-size:.82rem!important}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* 13 px floor everywhere on this guide (items the app sets smaller) */
+.brand small,.covercap,.ends span,span>.note,.bars .v,.verb,.tagk,.chip,.ol,.intensity,.basis,table th,.whysrc,.evwhy cite,.fbook .cloth,.nb-by,.nb-p{font-size:max(13px,.8125rem)!important}
+.fbook .cloth{line-height:1.12!important;padding:6px 5px!important}
+/* inline links inside short paragraphs get a full 44 px tap band on phones */
+@media (max-width:640px){.mshelf p a,.fam-why p a,.fam-close p a:not(.go),.fam-promise a{display:inline-block;padding:11px 0;margin:-11px 0}}
+/* one closing invitation on the start page, not two (Peak-End) */
+body:has(.fam-close) .mshelf{display:none!important}
+.morelinks a,.hopes a,.hopes button,.genres button{border-radius:3px!important}
