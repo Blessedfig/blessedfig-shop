@@ -20,6 +20,20 @@
       <span class="tags">${b ? `<span class="tag age">${esc(AGE_WORDS[b] || 'Ages ' + b)}</span>` : ''}${hope ? `<span class="tag hope">${esc(hope)}</span>` : ''}${f ? `<span class="tag">${esc(GRADE_TEXT[f.g][0])}</span>` : ''}</span></span></a>`;
   }
 
+  const AGECARDS = [
+    ['7 to 9', 'Read-alouds', 'Up to age 9', 'readaloud'],
+    ['10 to 12', 'Middle grade', 'Ages 10 to 12', 'middle'],
+    ['13 to 15', 'Young teens', 'Ages 13 to 15', 'youngteen'],
+    ['16 or 17', 'Older teens', '16 and up', 'olderteen'],
+    ['', 'Every book', 'The whole library', 'every']];
+  // two well-known examples per shelf, chosen by hand so each card shows the kind of book you'd get
+  const AGE_EG = {'7 to 9': ["Charlotte's Web", 'Winnie-the-Pooh'], '10 to 12': ['The Hobbit', 'Hatchet'], '13 to 15': ['The Outsiders', 'Animal Farm'],
+    '16 or 17': ['Nineteen Eighty-Four', 'The Great Gatsby'], '': null};
+  function ageSamples(v) {
+    if (AGE_EG[v]) return AGE_EG[v].filter(t => D.series.some(s => s.title === t)).join(' and ');
+    return 'all ' + D.series.filter(s => s.entry && !isAdult(s)).length + ' classics';
+  }
+
   window.viewStart = function () {
     const p = state.profile, age = state.age || '', band = pickedBand();
     const pool = D.series.filter(s => s.entry && !isAdult(s) && (!band || BANDS.indexOf(ageBand(s)) <= BANDS.indexOf(band))).sort(pop);
@@ -27,8 +41,10 @@
     let h = `<div class="fam">
       <section class="fam-hero"><img class="fam-art" src="img/library-800.webp" srcset="img/library-800.webp 800w, img/library-1456.webp 1456w" sizes="(max-width: 1000px) 100vw, 966px" width="1456" height="819" fetchpriority="high" alt="An old country-house library on a winter evening: walnut bookcases of leather-bound books, a rolling ladder, a globe, a fire in a carved stone fireplace, a red leather wingback chair, and a reading table with a green-shaded lamp and an open book. Snow falls past the tall window."><h1>What does this classic teach?</h1>
         <p>Pick who's reading to see the classics that suit their age, and what each one teaches.</p></section>
-      <section><p class="fam-ask" id="ask">Who's reading?</p>
-        <div class="spines" role="group" aria-labelledby="ask">${SPINES.map(([v, t, a, c]) => `<button type="button" class="spine ${c}" data-fage="${esc(v)}" aria-pressed="${age === v}"><b>${esc(t)}</b><small>${esc(a)}</small></button>`).join('')}</div></section>
+      <section class="agepick"><h2 class="fam-ask" id="ask">Who's reading?</h2>
+        <div class="agecards" role="group" aria-labelledby="ask">${AGECARDS.map(([v, t, a, k]) => { const eg = ageSamples(v); return `<button type="button" class="agecard" data-fage="${esc(v)}" aria-pressed="${age === v}">
+          <img src="img/age-${k}-480.webp" srcset="img/age-${k}-480.webp 480w, img/age-${k}-720.webp 720w" sizes="(max-width: 700px) 70vw, 190px" width="720" height="480" loading="lazy" decoding="async" alt="">
+          <span class="ac-body"><b>${esc(t)}</b><small>${esc(a)}</small>${eg ? `<span class="ac-eg">Like ${esc(eg)}</span>` : ''}</span></button>`; }).join('')}</div></section>
       <section class="fam-find">${findBox()}</section>
       <section class="fam-shelf"><h2>${esc(SHELF_NAME[age] || SHELF_NAME[''])}</h2>
         <p>${pool.length} ${pool.length === 1 ? 'book' : 'books'}${band ? ' suited to this age' : ''}, most-read first. Tap one for what it teaches and why.</p>

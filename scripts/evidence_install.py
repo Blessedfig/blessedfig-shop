@@ -36,3 +36,29 @@ for name in sys.argv[1:]:
         h = h.replace('</style>', CSS + '</style>', 1)
         f.write_text(h)
     print('ok', name)
+
+# Dec 4 (Christian: "Explanations in these would help. We need arguments."): each row of "Philosophies it leans toward"
+# carries its argument: what happens in the book, how we know, where to look, a checked quote.
+ROWS_OLD = "<span class=\"v\">${l.strength}</span>`).join('')}</div>"
+ROWS_NEW = "<span class=\"v\">${l.strength}</span>${lensArg(l)}`).join('')}</div>"
+ARG_JS = r"""const lensArg = l => { const v = l.ev, k = stanceKey(l.stance);
+  if (v && v.why) { const b = BASIS[v.basis] || ['', ''];
+    return `<div class="lensarg"><p><b>${k === 'Affirmed' ? 'The case for' : k === 'Critiqued' ? 'The case against' : 'How it explores'}:</b> ${esc(v.why)}</p>${v.quote ? `<blockquote>“${esc(v.quote)}”${v.quote_where ? ` <cite>${esc(v.quote_where)}</cite>` : ''}</blockquote>` : ''}<p class="whysrc">${b[0] ? `<span class="basis" title="${esc(b[1])}">${esc(b[0])}</span> ` : ''}${v.where ? 'Where: ' + esc(v.where) : ''}${l.changed ? `. Corrected after checking (was ${esc(l.was)}): ${esc(l.changed)}` : ''}${l.added ? `. Added after checking: ${esc(l.added)}` : ''}</p></div>`; }
+  if (k === 'Explored') return `<div class="lensarg quiet"><p>Raised in the story without a clear verdict either way.</p></div>`;
+  return `<div class="lensarg quiet"><p>A smaller thread (strength under 5); its argument hasn't been checked against the text yet.</p></div>`; };
+"""
+ARG_CSS = """.bars .lensarg{grid-column:1/-1;margin:-2px 0 10px;padding:0 0 10px 2px;border-bottom:1px solid var(--rule);font-size:.95rem;line-height:1.5}
+.bars .lensarg p{margin:2px 0}.bars .lensarg.quiet p{color:var(--muted);font-size:.9rem}
+.bars .lensarg blockquote{margin:4px 0;padding-left:10px;border-left:3px solid var(--rule);font-style:italic}
+.bars .lensarg .basis{font-size:.82rem;border:1px solid var(--rule);border-radius:999px;padding:1px 8px;color:var(--muted)}
+"""
+for name in sys.argv[1:]:
+    f = ROOT / name / 'index.html'
+    h = f.read_text()
+    if 'const lensArg' not in h:
+        assert ROWS_OLD in h, name + ' rows'
+        h = h.replace(ROWS_OLD, ROWS_NEW, 1)
+        h = h.replace(ANCHOR, ARG_JS + ANCHOR, 1)
+        h = h.replace('</style>', ARG_CSS + '</style>', 1)
+        f.write_text(h)
+    print('args ok', name)
