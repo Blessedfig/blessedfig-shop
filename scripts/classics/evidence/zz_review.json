@@ -1,0 +1,64 @@
+{
+ "uncle-toms-cabin": [
+  {
+   "lens": "Traditionalism",
+   "stance": "Critiqued",
+   "strength": 3,
+   "change": {
+    "stance": "Explored",
+    "note": "The book attacks slavery as an institution (already tagged against might makes right at 8), not tradition as such."
+   },
+   "src": []
+  }
+ ],
+ "mrs-dalloway": [
+  {
+   "lens": "Christian",
+   "stance": "Critiqued",
+   "strength": 3,
+   "change": {
+    "stance": "Explored",
+    "note": "Miss Kilman's faith is seen only through Clarissa's dislike, and Woolf's passage on 'Conversion' targets coercive power rather than ordinary faith."
+   },
+   "src": []
+  }
+ ],
+ "heidi": [
+  {
+   "lens": "Naturalism",
+   "stance": "Affirmed",
+   "strength": 4,
+   "change": {
+    "stance": "Explored",
+    "note": "The tag meant closeness to the Alps; the book itself is plainly Christian, so it does not argue that only the natural world exists.",
+    "strength": 2
+   },
+   "src": []
+  }
+ ],
+ "twenty-thousand-leagues-under-the-seas": [
+  {
+   "lens": "Naturalism",
+   "stance": "Affirmed",
+   "strength": 4,
+   "change": {
+    "stance": "Explored",
+    "note": "Nemo's love of the sea is not an argument that only the natural world exists; he also prays and speaks of God.",
+    "strength": 3
+   },
+   "src": []
+  }
+ ],
+ "aint-i-a-woman": [
+  {
+   "lens": "Traditionalism",
+   "stance": "Critiqued",
+   "strength": 3,
+   "change": {
+    "stance": "Explored",
+    "note": "Truth answers the ministers who argued from Scripture against women's rights, but she argues from Scripture herself, so tradition as such is not her target."
+   },
+   "src": []
+  }
+ ]
+}

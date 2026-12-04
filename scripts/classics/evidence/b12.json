@@ -1,0 +1,139 @@
+{
+ "fahrenheit-451": [
+  {
+   "lens": "Collectivism/authoritarianism",
+   "stance": "Critiqued",
+   "strength": 7,
+   "why": "Firemen burn the old woman's house and books, and the state sends the Mechanical Hound after Montag, though Beatty says the public first gave up books by choice.",
+   "basis": "plot",
+   "where": "Part 1 (the old woman's house; Beatty's history); Part 3 (the Hound and the televised chase)",
+   "src": [
+    "https://www.litcharts.com/lit/fahrenheit-451/part-1"
+   ],
+   "change": null
+  },
+  {
+   "lens": "Hedonism",
+   "stance": "Critiqued",
+   "strength": 6,
+   "why": "Mildred overdoses on sleeping pills yet remembers nothing; Beatty says people only want to be happy, and Mildred's friends weep at 'Dover Beach' then reject it.",
+   "basis": "plot",
+   "where": "Part 1 (Mildred's overdose; Beatty's speech); Part 2 (Mrs. Phelps and Mrs. Bowles)",
+   "src": [
+    "https://www.litcharts.com/lit/fahrenheit-451/part-1",
+    "https://www.litcharts.com/lit/fahrenheit-451/part-2"
+   ],
+   "change": null
+  },
+  {
+   "lens": "Consumerism",
+   "stance": "Critiqued",
+   "strength": 6,
+   "why": "Mildred wants a costly fourth parlor wall and calls the TV cast her 'family'; on the subway a looping toothpaste ad drowns out Montag's attempt to read the Bible.",
+   "basis": "plot",
+   "where": "Part 1 (the parlor walls); Part 2 (the subway ad)",
+   "src": [
+    "https://www.litcharts.com/lit/fahrenheit-451/part-1",
+    "https://www.litcharts.com/lit/fahrenheit-451/part-2"
+   ],
+   "change": null
+  },
+  {
+   "lens": "Liberalism",
+   "stance": "Affirmed",
+   "strength": 5,
+   "why": "Faber tells Montag people need quality information, leisure to digest it, and the freedom to act on it; the book people keep banned books alive.",
+   "basis": "argued",
+   "where": "Part 2 (Faber's three things); Part 3 (the book people)",
+   "src": [
+    "https://www.litcharts.com/lit/fahrenheit-451/part-2"
+   ],
+   "change": null
+  }
+ ],
+ "the-old-man-and-the-sea": [
+  {
+   "lens": "Stoicism",
+   "stance": "Affirmed",
+   "strength": 8,
+   "why": "After the mako shark tears into the marlin, Santiago tells himself a man can be destroyed but not defeated and keeps fighting the sharks to the end.",
+   "basis": "argued",
+   "where": "No chapter divisions: the first shark attack, about an hour after he lashes the marlin to the skiff (LitCharts 'Day Four')",
+   "src": [
+    "https://www.litcharts.com/lit/the-old-man-and-the-sea/day-four",
+    "https://www.sparknotes.com/lit/oldman/summary/"
+   ],
+   "change": null
+  },
+  {
+   "lens": "Classical virtue ethics",
+   "stance": "Affirmed",
+   "strength": 5,
+   "why": "Santiago holds the line for days, honors the marlin as a brother, and afterward blames his own pride for going out too far.",
+   "basis": "plot",
+   "where": "No chapter divisions: the three days with the marlin; his reflections after the sharks (LitCharts 'Day Four')",
+   "src": [
+    "https://www.sparknotes.com/lit/oldman/summary/",
+    "https://www.litcharts.com/lit/the-old-man-and-the-sea/day-four"
+   ],
+   "change": null
+  }
+ ],
+ "the-crucible": [
+  {
+   "lens": "Collectivism/authoritarianism",
+   "stance": "Critiqued",
+   "strength": 7,
+   "why": "Danforth says a person is either with the court or against it, arrests Giles Corey for shielding a witness, and treats fear of the court as proof of a plot.",
+   "basis": "plot",
+   "where": "Act 3 (the depositions; Giles Corey's arrest; Hale denounces the court)",
+   "src": [
+    "https://www.litcharts.com/lit/the-crucible/act-3"
+   ],
+   "change": null
+  },
+  {
+   "lens": "Duty ethics (deontology)",
+   "stance": "Affirmed",
+   "strength": 6,
+   "why": "Hale urges Proctor to lie to save his life; Proctor signs, then tears up the confession rather than give up his name, and Elizabeth says he has his goodness now.",
+   "basis": "argued",
+   "where": "Act 4 (Proctor's confession and its tearing; Rebecca Nurse refuses to confess)",
+   "src": [
+    "https://blog.prepscholar.com/the-crucible-act-4-summary",
+    "https://www.sparknotes.com/lit/crucible/section6/"
+   ],
+   "change": null
+  },
+  {
+   "lens": "Liberalism",
+   "stance": "Affirmed",
+   "strength": 5,
+   "why": "The court refuses depositions and punishes those who question it; Miller wrote the play after hearing a friend name colleagues before the House Un-American Activities Committee.",
+   "basis": "plot",
+   "where": "Act 3 (depositions rejected; petition signers summoned)",
+   "src": [
+    "https://www.litcharts.com/lit/the-crucible/act-3",
+    "https://www.pbs.org/wnet/americanmasters/arthur-miller-elia-kazan-and-the-blacklist-none-without-sin-why-arthur-miller-wrote-the-crucible/5911"
+   ],
+   "change": null
+  },
+  {
+   "lens": "Traditionalism",
+   "stance": "Critiqued",
+   "strength": 4,
+   "why": "The play's target is the Salem court and its hunt for confessions; Rebecca Nurse and Proctor, plain churchgoing farmers, are its moral center.",
+   "basis": "plot",
+   "where": "Act 3 (the court); Act 4 (Rebecca Nurse and Proctor refuse false confessions)",
+   "src": [
+    "https://www.litcharts.com/lit/the-crucible/act-3",
+    "https://blog.prepscholar.com/the-crucible-act-4-summary"
+   ],
+   "change": {
+    "stance": "Explored",
+    "strength": 4,
+    "note": "Per the bias audit, the play attacks a theocratic court (already tagged Collectivism/authoritarianism), not tradition as such; its heroes are traditional believers."
+   }
+  }
+ ]
+}

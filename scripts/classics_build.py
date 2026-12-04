@@ -7,7 +7,7 @@ The traditions, philosophies, value scales and tradition guides are copied from 
 grade by the same yardstick. Book facts (cover, length, free editions, how many readers logged it) come from
 Open Library's search API, cached in scripts/classics/olcache.json so a rebuild works offline.
 """
-import json, sys, time, pathlib, urllib.request, urllib.parse, datetime
+import json, re, sys, time, pathlib, urllib.request, urllib.parse, datetime
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 MG, CG = ROOT / 'manga-guide', ROOT / 'classics-guide'
 # Default: the Classics guide. Other standalone guides reuse this build with options, e.g. School Reading:
@@ -99,6 +99,13 @@ def main():
             for e in json.load(open(f)):
                 if e['slug'] in PICK: e['_kind'] = 'book'; entries.append(e)
     ids = [e['id'] for e in entries]; assert len(ids) == len(set(ids)), 'duplicate ids'
+    EVID = {}
+    for ef in sorted((ROOT / 'scripts' / 'classics' / 'evidence').glob('*.json')):
+        for slug, rows in json.load(open(ef)).items():
+            if slug.startswith('_'): continue
+            for r in rows:  # show readers the Gutenberg book page, not the mirror file the checker downloaded
+                r['src'] = [re.sub(r'^https?://(?:aleph|gutenberg)\.pglaf\.org/.*?/(?:pg)?(\d+)(?:-\d+)?\.txt$', r'https://www.gutenberg.org/ebooks/\1', u) for u in r.get('src', [])]
+            EVID.setdefault(slug, {}).update({r['lens']: r for r in rows})
     built = datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%d %H:%M UTC')
     series, outlook, tp, prev, talking = [], {}, {}, {}, {}
     for e in entries:
@@ -111,6 +118,20 @@ def main():
         assert 'Techno-Puritan' in e.get('F', {}), (e['slug'], 'Techno-Puritan')
         for x in fr: assert x['grade'] in 'SABCDF' and x['weight'] in ('Minor', 'Discuss', 'Significant'), (e['slug'], x['frame'])
         lenses = [{'lens': l, 'strength': s, 'stance': st, 'label': l} for l, s, st in e['lenses']]
+        for r in EVID.get(e['slug'], {}).values():  # tags the evidence pass added
+            if r.get('new') and r.get('why') and not any(L['lens'] == r['lens'] for L in lenses):
+                ch = r.get('change') or {}
+                lenses.append({'lens': r['lens'], 'strength': ch.get('strength', r.get('strength', 5)), 'stance': ch.get('stance', r.get('stance', 'Critiqued')),
+                               'label': r['lens'], 'added': ch.get('note', 'Added after checking the evidence.'), 'ev': {k: r[k] for k in ('why', 'basis', 'where', 'quote', 'quote_where', 'src') if r.get(k)}})
+        for L in lenses:  # evidence pass: why each for/against tag is there (scripts/classics/evidence/)
+            x = EVID.get(e['slug'], {}).get(L['lens'])
+            if not x or L.get('added'): continue
+            ch = x.get('change') or {}
+            if ch:
+                L['was'] = f"{L['stance']} {L['strength']}"
+                L['stance'], L['strength'] = ch.get('stance', L['stance']), ch.get('strength', L['strength'])
+                L['changed'] = ch.get('note', '')
+            L['ev'] = {k: x[k] for k in ('why', 'basis', 'where', 'quote', 'quote_where', 'src') if x.get(k)}
         dom = ', '.join(l['lens'] for l in sorted([x for x in lenses if x['stance'].startswith('Affirm')], key=lambda x: -x['strength'])[:2])
         style, preach, opp, ev, pers = e['delivery']
         entry = {'anilist_id': e['id'], 'title': e['title'], 'label': 'Quick read (from summaries)', 'confidence': e.get('confidence', 'medium'),

@@ -5,7 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="A neutral guide for parents of every background: what each English-licensed manga holds up as a good life, graded S to F from your own tradition's view.">
 <link rel="canonical" href="https://www.theblessedfigtree.com/manga-guide/">
-<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}img{max-width:100%}[hidden]{display:none!important}</style>
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}img{max-width:100%}[hidden]{display:none!important}.evwhy{margin-top:10px;border-top:1px solid var(--rule);padding-top:8px}.evwhy summary{cursor:pointer;font-weight:700}
+.evwhy ul{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:14px}.evwhy li p{margin:4px 0}
+.whyhead{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.basis{font-size:.82rem;border:1px solid var(--rule);border-radius:999px;padding:1px 8px;color:var(--muted)}
+.evwhy blockquote{margin:4px 0;padding-left:10px;border-left:3px solid var(--rule);font-style:italic}.evwhy cite{font-style:normal;color:var(--muted);font-size:.85rem}
+.whysrc{font-size:.85rem;color:var(--muted)}
+</style>
 <title>Manga Worldview Guide for Parents | The Blessed Fig Tree, Antigo, WI</title>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="The Blessed Fig Tree">
@@ -1191,6 +1196,17 @@ function previewBlock(s) {
     return `<a class="pvlink" href="${esc(v.url)}" target="_blank" rel="noopener noreferrer"><span class="pvicon" aria-hidden="true">📖</span><span class="cbody"><strong>${esc(t)}</strong><span>${esc(d)}</span></span><span class="pvgo" aria-hidden="true">↗</span></a>`; }).join('')}
     <p class="note">Opens the publisher's own free preview in a new tab. We link to it and never copy pages.</p></section>`;
 }
+const BASIS = {plot: ['Shown in the story', 'What happens in the book shows it.'], argued: ['Argued in the book', 'The narrator, or a character the book sides with, makes the case.'], author: ['The author said so', 'The author stated it outside the story.'], reading: ['A common reading', 'Critics and teachers read it this way; the book itself leaves it open.']};
+const srcName = u => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch (_) { return 'source'; } };
+function evBlock(e) {
+  const xs = (e.lenses || []).filter(l => l.ev && l.ev.why).sort((a, b) => (b.strength || 0) - (a.strength || 0));
+  if (!xs.length) return '';
+  return `<details class="evwhy"><summary>Why we say so: the evidence for ${xs.length} ${xs.length === 1 ? 'tag' : 'tags'}</summary><ul>${xs.map(l => { const v = l.ev, b = BASIS[v.basis] || ['', ''], k = dirOf(l.stance);
+    return `<li><div class="whyhead"><span class="tagk k-${k}">${k === 'for' ? 'For' : k === 'against' ? 'Against' : 'Explores'}: ${esc(PLAIN[l.lens] || l.lens)}</span>${b[0] ? `<span class="basis" title="${esc(b[1])}">${esc(b[0])}</span>` : ''}</div>
+    <p>${esc(v.why)}</p>${v.quote ? `<blockquote>“${esc(v.quote)}”${v.quote_where ? ` <cite>${esc(v.quote_where)}</cite>` : ''}</blockquote>` : ''}
+    <p class="whysrc">Where: ${esc(v.where || '')}${(v.src || []).length ? `. Sources: ${(() => { const seen = {}; return v.src.map(u => { const n = srcName(u); seen[n] = (seen[n] || 0) + 1; return `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(n)}${seen[n] > 1 ? ' (' + seen[n] + ')' : ''}</a>`; }).join(', '); })()}` : ''}${l.changed ? `. Corrected after checking (was ${esc(l.was)}): ${esc(l.changed)}` : ''}</p></li>`; }).join('')}</ul>
+    <p class="whysrc">Quotes come from public-domain texts and are checked word for word. For books still in copyright we point to the chapter instead.</p></details>`;
+}
 function viewSeries(s) {
   const e = s.entry, p = state.profile;
   const facts = [['Japanese title', s.native], ['First published', s.year], ['Status', s.status && s.status.replace(/_/g,' ').toLowerCase()], ['Volumes (Japan)', s.volumes],
@@ -1205,6 +1221,7 @@ function viewSeries(s) {
       ${m ? mfLine(s, 'lg') + pushBar(m) + `<p class="how">${d.style ? `How it pushes: <b>${esc(d.style)}</b>. ` : ''}${d.opposing_views && OVW[d.opposing_views] ? `Opposing views get ${OVW[d.opposing_views]} hearing.` : ''}</p>` : ''}
       ${e.life_message ? `<p class="message">${esc(e.life_message)}</p>` : ''}
       ${others.length ? `<div class="carry"><span class="eyebrow">Also carries</span>${others.map(l => { const k = dirOf(l.stance); return `<span class="tagk k-${k}" title="${esc(l.label||l.lens)}">${k==='for'?'For':'Against'}: ${esc(PLAIN[l.lens]||l.lens)}</span>`; }).join('')}</div>` : ''}
+      ${evBlock(e)}
       ${per.length ? `<div class="scroll"><table><thead><tr><th>Who carries each idea</th><th>Idea</th><th>Role</th></tr></thead><tbody>${per.map(x=>`<tr><td><b>${esc(x.character)}</b></td><td>${esc(x.ideology)}</td><td>${esc(x.role)}${x.treatment?`, drawn ${esc(String(x.treatment).toLowerCase())}`:''}</td></tr>`).join('')}</tbody></table></div>` : ''}
       ${s.hope ? `<div class="olrow" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:.9rem;color:var(--muted)">${outlookChip(s)}<span>${esc(HOPE[s.hope][1])}${s.hopeEst ? ' Estimated from the analysis; not yet checked by hand.' : ''}</span></div>` : ''}</section>`; }
   if (s.warning) h += `<section class="note" role="note" style="border:2px solid var(--gF);border-radius:10px;padding:10px 14px;margin:10px 0"><span class="eyebrow" style="color:var(--gF)">Content warning</span><p style="margin:4px 0 0">${esc(s.warning)}</p><p class="note" style="margin:4px 0 0;font-size:.85rem">Based on published summaries and reviews; not yet checked against the printed book.</p></section>`;

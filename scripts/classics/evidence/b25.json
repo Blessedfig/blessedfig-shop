@@ -1,0 +1,168 @@
+{
+ "the-time-machine": [
+  {
+   "lens": "Hedonism",
+   "stance": "Critiqued",
+   "strength": 5,
+   "why": "The Traveller concludes that the Eloi's life of play and ease, free of all need, shrank them in strength and mind until the Morlocks could feed on them.",
+   "basis": "argued",
+   "where": "Ch. VI (The Sunset of Mankind); ch. VIII (Explanation); ch. XIII",
+   "quote": "Strength is the outcome of need; security sets a premium on feebleness.",
+   "quote_where": "Ch. VI",
+   "src": [
+    "https://gutenberg.pglaf.org/3/35/35-0.txt",
+    "https://www.gutenberg.org/ebooks/35"
+   ],
+   "change": null
+  }
+ ],
+ "the-war-of-the-worlds": [
+  {
+   "lens": "Naturalism",
+   "stance": "Affirmed",
+   "strength": 7,
+   "why": "The Martians, beaten by no weapon, die of earthly bacteria, and the narrator explains it as natural selection, though he credits God and prays in earnest.",
+   "basis": "argued",
+   "where": "Book II, ch. VIII (Dead London); Book II, ch. VII (the narrator's prayer)",
+   "quote": "man has bought his birthright of the earth",
+   "quote_where": "Book II, ch. VIII",
+   "src": [
+    "https://gutenberg.pglaf.org/3/36/36-0.txt",
+    "https://www.gutenberg.org/ebooks/36"
+   ],
+   "change": {
+    "stance": "Affirmed",
+    "strength": 5,
+    "note": "The explanation is evolutionary, but the same sentence credits 'God, in his wisdom' and the narrator prays sincerely, so a strong naturalist worldview is overstated."
+   }
+  },
+  {
+   "lens": "Might makes right",
+   "stance": "Critiqued",
+   "strength": 6,
+   "why": "The narrator compares the Martians to the Europeans who wiped out the Tasmanians; the stronger invaders still fall, and the artilleryman's plan to let the weak die comes to nothing.",
+   "basis": "argued",
+   "where": "Book I, ch. I; Book II, ch. VII–VIII",
+   "quote": "Are we such apostles of mercy as to complain",
+   "quote_where": "Book I, ch. I",
+   "src": [
+    "https://gutenberg.pglaf.org/3/36/36-0.txt",
+    "https://www.gutenberg.org/ebooks/36"
+   ],
+   "change": null
+  }
+ ],
+ "around-the-world-in-eighty-days": [
+  {
+   "lens": "Classical virtue ethics",
+   "stance": "Affirmed",
+   "strength": 5,
+   "why": "Fogg spends his spare hours rescuing Aouda from the funeral pyre, keeps his calm throughout, and the narrator calls the wife he gains the trip's real prize.",
+   "basis": "plot",
+   "where": "Ch. XII; ch. XXXVII",
+   "quote": "I have yet twelve hours to spare; I can devote them to that.",
+   "quote_where": "Ch. XII",
+   "src": [
+    "https://gutenberg.pglaf.org/1/0/103/103-0.txt",
+    "https://www.gutenberg.org/ebooks/103"
+   ],
+   "change": null
+  },
+  {
+   "lens": "Duty ethics (deontology)",
+   "stance": "Affirmed",
+   "strength": 5,
+   "why": "When the Sioux carry off Passepartout, Fogg goes after him though it may cost him the wager, because he judges it his duty.",
+   "basis": "argued",
+   "where": "Ch. XXX (In Which Phileas Fogg Simply Does His Duty)",
+   "quote": "It is my duty",
+   "quote_where": "Ch. XXX",
+   "src": [
+    "https://gutenberg.pglaf.org/1/0/103/103-0.txt",
+    "https://www.gutenberg.org/ebooks/103"
+   ],
+   "change": null
+  }
+ ],
+ "kidnapped": [
+  {
+   "lens": "Classical virtue ethics",
+   "stance": "Affirmed",
+   "strength": 6,
+   "why": "David and Alan hold the round-house together against the crew; later David sulks and quarrels, owns his fault, and the friends make up.",
+   "basis": "plot",
+   "where": "Ch. X (the siege of the round-house); ch. XXIV (the quarrel)",
+   "quote": "like a sick, silly, and bad-hearted schoolboy, feeding my anger against a fellow-man",
+   "quote_where": "Ch. XXIV",
+   "src": [
+    "https://gutenberg.pglaf.org/4/2/421/421-0.txt",
+    "https://www.gutenberg.org/ebooks/421"
+   ],
+   "change": null
+  },
+  {
+   "lens": "Christian",
+   "stance": "Affirmed",
+   "strength": 5,
+   "why": "Mr. Campbell sends David off with a Bible and prayer; stranded on the islet, David makes peace with God and forgives his uncle; later he calls Alan's ways not God's.",
+   "basis": "argued",
+   "where": "Ch. I; ch. XIV (The Islet); ch. XVIII",
+   "quote": "made my peace with God, forgiving all men, even my uncle and the fishers",
+   "quote_where": "Ch. XIV",
+   "src": [
+    "https://gutenberg.pglaf.org/4/2/421/421-0.txt",
+    "https://www.gutenberg.org/ebooks/421"
+   ],
+   "change": null
+  }
+ ],
+ "the-prince-and-the-pauper": [
+  {
+   "lens": "Christian",
+   "stance": "Affirmed",
+   "strength": 5,
+   "why": "Kindly Father Andrew teaches Tom, and gentle Baptist women comfort Edward in prison, while a mad former monk tries to kill him; the book's lesson is mercy, not doctrine.",
+   "basis": "plot",
+   "where": "Ch. II; ch. XX (The Prince and the Hermit); ch. XXVII (In Prison)",
+   "src": [
+    "https://gutenberg.pglaf.org/1/8/3/1837/1837-0.txt",
+    "https://www.gutenberg.org/ebooks/1837"
+   ],
+   "change": {
+    "stance": "Explored",
+    "strength": 5,
+    "note": "The book shows both kind and cruel religious figures and condemns persecution, but does not argue for the faith itself."
+   }
+  },
+  {
+   "lens": "Liberalism",
+   "stance": "Affirmed",
+   "strength": 5,
+   "why": "In prison Edward sees two Baptist women burned for their faith and a lawyer mutilated for a pamphlet; as king he provides for their families and rules mercifully.",
+   "basis": "plot",
+   "where": "Ch. XXVII (In Prison); ch. XXXIII (Edward as King) and closing note",
+   "quote": "Is that a crime to be shut up for in a prison?",
+   "quote_where": "Ch. XXVII",
+   "src": [
+    "https://gutenberg.pglaf.org/1/8/3/1837/1837-0.txt",
+    "https://www.gutenberg.org/ebooks/1837"
+   ],
+   "change": null
+  },
+  {
+   "lens": "Might makes right",
+   "stance": "Critiqued",
+   "strength": 6,
+   "why": "Yokel tells how beggars were whipped, branded and sold as slaves under the law, and Hugh Hendon seizes his brother's estate and bride until the crowned Edward undoes it.",
+   "basis": "plot",
+   "where": "Ch. XVII; ch. XXV–XXVI; ch. XXXIII",
+   "quote": "And still I begged again, and was sold for a slave",
+   "quote_where": "Ch. XVII",
+   "src": [
+    "https://gutenberg.pglaf.org/1/8/3/1837/1837-0.txt",
+    "https://www.gutenberg.org/ebooks/1837"
+   ],
+   "change": null
+  }
+ ]
+}

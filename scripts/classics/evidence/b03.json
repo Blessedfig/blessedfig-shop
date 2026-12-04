@@ -1,0 +1,165 @@
+{
+ "a-christmas-carol": [
+  {
+   "lens": "Christian",
+   "stance": "Affirmed",
+   "strength": 7,
+   "why": "Scrooge repents after the spirits' visits and spends Christmas morning giving to the Cratchits and the poor; Tiny Tim hopes churchgoers remember Christ healing the lame.",
+   "basis": "argued",
+   "where": "Stave I (Fred on Christmas's 'sacred name and origin'); Stave III (Cratchit dinner); Stave V",
+   "quote": "who made lame beggars walk, and blind men see.",
+   "quote_where": "Stave III",
+   "src": [
+    "https://gutenberg.pglaf.org/cache/epub/46/pg46.txt"
+   ],
+   "change": null
+  },
+  {
+   "lens": "Consumerism",
+   "stance": "Critiqued",
+   "strength": 5,
+   "why": "Belle breaks their engagement because love of gain has replaced love in young Scrooge; the book's target is hoarded money, not spending, which it celebrates.",
+   "basis": "plot",
+   "where": "Stave II (Belle and Scrooge); Stave IV (the dead man's goods sold off)",
+   "quote": "Another idol has displaced me",
+   "quote_where": "Stave II",
+   "src": [
+    "https://gutenberg.pglaf.org/cache/epub/46/pg46.txt"
+   ],
+   "change": null
+  },
+  {
+   "lens": "Utilitarianism",
+   "stance": "Critiqued",
+   "strength": 5,
+   "why": "The Ghost of Christmas Present throws Scrooge's 'decrease the surplus population' back at him over Tiny Tim, asking who may judge which lives count.",
+   "basis": "argued",
+   "where": "Stave I (Scrooge refuses the charity collectors); Stave III (the Ghost's rebuke)",
+   "quote": "Will you decide what men shall live, what men shall die?",
+   "quote_where": "Stave III",
+   "src": [
+    "https://gutenberg.pglaf.org/cache/epub/46/pg46.txt"
+   ],
+   "change": null
+  },
+  {
+   "lens": "Communitarianism",
+   "stance": "Affirmed",
+   "strength": 7,
+   "why": "Marley's ghost says his true business was the common welfare, and Fred calls all people fellow-passengers to the grave; Scrooge ends as a second father to Tiny Tim.",
+   "basis": "argued",
+   "where": "Stave I (Fred's speech; Marley's ghost); Stave V",
+   "quote": "Mankind was my business. The common welfare was my business;",
+   "quote_where": "Stave I",
+   "src": [
+    "https://gutenberg.pglaf.org/cache/epub/46/pg46.txt"
+   ],
+   "change": null
+  },
+  {
+   "lens": "Classical virtue ethics",
+   "stance": "Affirmed",
+   "strength": 5,
+   "why": "Scrooge vows to live by the lessons of Past, Present and Future, then keeps the vow in deeds, becoming a good friend, master and man.",
+   "basis": "plot",
+   "where": "Stave IV (Scrooge at his grave); Stave V (closing paragraphs)",
+   "quote": "as good a friend, as good a master, and as good a man",
+   "quote_where": "Stave V",
+   "src": [
+    "https://gutenberg.pglaf.org/cache/epub/46/pg46.txt"
+   ],
+   "change": null
+  }
+ ],
+ "the-scarlet-letter": [
+  {
+   "lens": "Traditionalism",
+   "stance": "Critiqued",
+   "strength": 5,
+   "why": "The narrator faults the Puritan crowd and magistrates, where religion and law were one, for cold, punishing judgment of Hester; he does not reject faith or custom as such.",
+   "basis": "argued",
+   "where": "'The Custom-House' (Hawthorne on his persecuting ancestors); ch. 2 (the market-place crowd); ch. 13",
+   "quote": "Meagre, indeed, and cold was the sympathy that a transgressor might look for",
+   "quote_where": "Ch. 2, 'The Market-Place'",
+   "src": [
+    "https://gutenberg.pglaf.org/cache/epub/25344/pg25344.txt"
+   ],
+   "change": {
+    "stance": "Explored",
+    "strength": 5,
+    "note": "The book's target is a theocracy's harsh public punishment, not ordinary tradition: Hester returns of her own will to wear the letter and Dimmesdale's confession is upheld, so the critique belongs under Collectivism/authoritarianism (new row below)."
+   }
+  },
+  {
+   "new": true,
+   "lens": "Collectivism/authoritarianism",
+   "stance": "Critiqued",
+   "strength": 5,
+   "why": "A theocratic town where religion and law are one punishes Hester publicly, and the gossips want her branded or hanged; the narrator says the punishment did not reform her.",
+   "basis": "argued",
+   "where": "Ch. 2, 'The Market-Place'; ch. 13, 'Another View of Hester'",
+   "quote": "The scarlet letter had not done its office.",
+   "quote_where": "Ch. 13",
+   "src": [
+    "https://gutenberg.pglaf.org/cache/epub/25344/pg25344.txt"
+   ],
+   "change": {
+    "stance": "Critiqued",
+    "strength": 5,
+    "note": "Proposed new row per the bias-audit addendum: the book targets a cruel religious authority, which fits this lens better than Traditionalism."
+   }
+  }
+ ],
+ "adventures-of-huckleberry-finn": [
+  {
+   "lens": "Expressive individualism",
+   "stance": "Affirmed",
+   "strength": 5,
+   "why": "Huck finds freedom only on the raft with Jim, follows his own judgment over the town's, and ends planning to flee Aunt Sally's 'sivilizing'.",
+   "basis": "plot",
+   "where": "Ch. 18 (raft after the feud); ch. 31; 'Chapter the Last'",
+   "quote": "I reckon I got to light out for the Territory ahead of the rest",
+   "quote_where": "Chapter the Last",
+   "src": [
+    "https://gutenberg.pglaf.org/cache/epub/76/pg76.txt"
+   ],
+   "change": null
+  },
+  {
+   "lens": "Traditionalism",
+   "stance": "Critiqued",
+   "strength": 5,
+   "why": "The Grangerfords and Shepherdsons keep an inherited feud nobody can explain and bring guns to a sermon on brotherly love; the feud kills Buck.",
+   "basis": "plot",
+   "where": "Ch. 17-18 (the Grangerford feud)",
+   "quote": "they don’t know now what the row was about in the first place",
+   "quote_where": "Ch. 18",
+   "src": [
+    "https://gutenberg.pglaf.org/cache/epub/76/pg76.txt"
+   ],
+   "change": null
+  },
+  {
+   "lens": "Secular humanism",
+   "stance": "Affirmed",
+   "strength": 5,
+   "why": "Huck's love for Jim overrides the slaveholding conscience his churchgoing town taught him; he tears up the letter believing he will go to hell for it.",
+   "basis": "author",
+   "where": "Ch. 31 (the letter to Miss Watson); ch. 33 (on conscience)",
+   "quote": "All right, then, I’ll go to hell",
+   "quote_where": "Ch. 31",
+   "src": [
+    "https://gutenberg.pglaf.org/cache/epub/76/pg76.txt",
+    "https://humanistperspectives.org/archived-issues/issue209/art3.html"
+   ],
+   "change": {
+    "stance": "Explored",
+    "strength": 5,
+    "note": "Twain framed it as 'a sound heart and a deformed conscience' in collision, and Huck still reasons in terms of prayer and hell; the book attacks a slaveholding, hypocritical religion rather than arguing for a secular worldview, so calling it secular humanism is a reader's interpretation."
+   }
+  }
+ ],
+ "_gaps": [
+  "Gutenberg main site was down for maintenance; texts fetched from the gutenberg.pglaf.org mirror (same files)"
+ ]
+}

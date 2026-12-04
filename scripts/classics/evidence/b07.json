@@ -1,0 +1,128 @@
+{
+ "romeo-and-juliet": [
+  {
+   "lens": "Traditionalism",
+   "stance": "Critiqued",
+   "strength": 5,
+   "why": "The inherited feud and Capulet's threat to throw Juliet out unless she marries Paris lead to the deaths, but Friar Laurence also warns the lovers against haste.",
+   "basis": "plot",
+   "where": "Prologue; Act II, sc. 3 (Friar: 'Wisely and slow'); Act III, sc. 5 (Capulet's ultimatum); Act V, sc. 3 (the Prince)",
+   "quote": "See what a scourge is laid upon your hate",
+   "quote_where": "Act V, sc. 3 (the Prince)",
+   "src": [
+    "https://aleph.pglaf.org/cache/epub/1513/pg1513.txt"
+   ],
+   "change": {
+    "stance": "Explored",
+    "strength": 5,
+    "note": "The play blames an inherited feud and a father's command, yet through the Friar and the Prince also blames the lovers' haste, so it weighs both rather than rejecting tradition."
+   }
+  }
+ ],
+ "macbeth": [
+  {
+   "lens": "Christian",
+   "stance": "Affirmed",
+   "strength": 7,
+   "why": "Macbeth himself foresees the 'deep damnation' of killing Duncan, cannot say 'Amen' after the murder, and Lady Macbeth's guilt drives her to sleepwalking and death.",
+   "basis": "argued",
+   "where": "Act I, sc. 7 (Macbeth's soliloquy); Act II, sc. 2 ('Amen' stuck in my throat); Act V, sc. 1 (sleepwalking)",
+   "quote": "The deep damnation of his taking-off",
+   "quote_where": "Act I, sc. 7 (Macbeth)",
+   "src": [
+    "https://aleph.pglaf.org/cache/epub/1533/pg1533.txt"
+   ],
+   "change": null
+  },
+  {
+   "lens": "Might makes right",
+   "stance": "Critiqued",
+   "strength": 8,
+   "why": "Macbeth takes the crown by murder and holds it by killing Banquo and Macduff's family; his rule collapses and Macduff kills him for Malcolm.",
+   "basis": "plot",
+   "where": "Act II, sc. 2; Act III, sc. 4 (the banquet); Act IV, sc. 2 (Macduff's family); Act V, sc. 8",
+   "quote": "I am in blood / Stepp’d in so far",
+   "quote_where": "Act III, sc. 4 (Macbeth)",
+   "src": [
+    "https://aleph.pglaf.org/cache/epub/1533/pg1533.txt"
+   ],
+   "change": null
+  },
+  {
+   "lens": "Pagan/occult",
+   "stance": "Critiqued",
+   "strength": 5,
+   "why": "Banquo warns that the witches tell truths in order to betray; Macbeth trusts their prophecies, and their double meanings lead him to his death.",
+   "basis": "argued",
+   "where": "Act I, sc. 3 (Banquo's warning); Act IV, sc. 1 (the apparitions); Act V, sc. 8 (Macduff's birth)",
+   "quote": "The instruments of darkness tell us truths",
+   "quote_where": "Act I, sc. 3 (Banquo)",
+   "src": [
+    "https://aleph.pglaf.org/cache/epub/1533/pg1533.txt"
+   ],
+   "change": null
+  },
+  {
+   "lens": "Traditionalism",
+   "stance": "Affirmed",
+   "strength": 5,
+   "why": "Macduff calls Duncan's murder sacrilege against 'the Lord's anointed temple'; nature falls into disorder until the rightful heir Malcolm, helped by saintly King Edward, is restored.",
+   "basis": "argued",
+   "where": "Act II, sc. 3 (Macduff); Act II, sc. 4 (unnatural omens); Act IV, sc. 3 (Edward the Confessor); Act V, sc. 8",
+   "quote": "Most sacrilegious murder hath broke ope / The Lord’s anointed temple",
+   "quote_where": "Act II, sc. 3 (Macduff)",
+   "src": [
+    "https://aleph.pglaf.org/cache/epub/1533/pg1533.txt"
+   ],
+   "change": null
+  }
+ ],
+ "the-pilgrims-progress": [
+  {
+   "lens": "Christian",
+   "stance": "Affirmed",
+   "strength": 10,
+   "why": "Christian flees the City of Destruction asking how to be saved, loses his burden at the cross, and after many trials crosses the river into the Celestial City.",
+   "basis": "argued",
+   "where": "Part I: opening dream; the Cross and the Sepulchre; the River and the Celestial City",
+   "quote": "his burden loosed from off his shoulders, and fell from off his back",
+   "quote_where": "Part I, the Cross",
+   "src": [
+    "https://aleph.pglaf.org/cache/epub/131/pg131.txt"
+   ],
+   "change": null
+  },
+  {
+   "lens": "Consumerism",
+   "stance": "Critiqued",
+   "strength": 5,
+   "why": "At Vanity Fair everything is for sale; Christian and Faithful answer 'We buy the truth', are mocked and tried, and Faithful is put to death.",
+   "basis": "plot",
+   "where": "Part I: Vanity Fair (the fair, the trial and death of Faithful); By-ends and his friends",
+   "quote": "We buy the truth.",
+   "quote_where": "Part I, Vanity Fair",
+   "src": [
+    "https://aleph.pglaf.org/cache/epub/131/pg131.txt"
+   ],
+   "change": null
+  },
+  {
+   "lens": "Traditionalism",
+   "stance": "Affirmed",
+   "strength": 5,
+   "why": "Formalist and Hypocrisy claim a thousand years of custom for skipping the gate, and Christian rejects them; at his trial Faithful says customs against God's Word must be opposed.",
+   "basis": "argued",
+   "where": "Part I: Formalist and Hypocrisy at the foot of the Hill Difficulty; Faithful's trial at Vanity Fair",
+   "quote": "I walk by the rule of my Master",
+   "quote_where": "Part I, Formalist and Hypocrisy (Christian)",
+   "src": [
+    "https://aleph.pglaf.org/cache/epub/131/pg131.txt"
+   ],
+   "change": {
+    "stance": "Explored",
+    "strength": 5,
+    "note": "Bunyan upholds the authority of Scripture but plainly rejects custom and long usage as a guide, so 'Affirmed' overstates the book's support for tradition as such."
+   }
+  }
+ ]
+}
