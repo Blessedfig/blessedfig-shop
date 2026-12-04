@@ -1,0 +1,85 @@
+"""Build the shared book catalog for The Book Guide (books/) from every guide's data.
+
+    python3 scripts/catalog_build.py
+
+Each guide stays a standalone site. This script reads their data files and writes:
+  books/catalog.json  one compact row per book, for the main search page
+  books/catalog.csv   the same rows as a spreadsheet anyone can download
+Add a guide by adding it to GUIDES. Re-run after any guide's data changes.
+"""
+import csv, json, pathlib
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+OUT = ROOT / 'books'
+
+# key, name, folder, data file, how its pages are linked
+GUIDES = [
+    ('manga', 'Manga Guide', 'manga-guide', 'data.slim.json'),
+    ('classics', 'Classics Guide', 'classics-guide', 'data.slim.json'),
+]
+
+# Same age bands as the guides (see BAND_CAPS in each guide's index.html)
+BANDS = ['7+', '10+', '13+', '16+', '18+']
+BAND_CAPS = {
+    '7+': {'Violence': 3, 'Fear and intensity': 3, 'Sexuality and romance': 2, 'Language': 2, 'Substances': 1, 'Mental health and self-harm': 2, 'Imitable behavior': 3},
+    '10+': {'Violence': 4, 'Fear and intensity': 5, 'Sexuality and romance': 3, 'Language': 3, 'Substances': 2, 'Mental health and self-harm': 4, 'Imitable behavior': 4},
+    '13+': {'Violence': 6, 'Fear and intensity': 6, 'Sexuality and romance': 5, 'Language': 5, 'Substances': 4, 'Mental health and self-harm': 5, 'Imitable behavior': 5},
+    '16+': {'Violence': 8, 'Fear and intensity': 8, 'Sexuality and romance': 7, 'Language': 8, 'Substances': 7, 'Mental health and self-harm': 7, 'Imitable behavior': 7},
+}
+
+
+def age_band(s):
+    e = s.get('entry')
+    if not e:
+        return ''
+    if s.get('adult') is True:
+        return '18+'
+    sc = {c.get('category'): c.get('score') or 0 for c in e.get('content') or []}
+    band = next(b for b in BANDS if b == '18+' or all(sc.get(k, 0) <= v for k, v in BAND_CAPS[b].items()))
+    floor = (s.get('band_floor') or {}).get('band')
+    if floor and BANDS.index(floor) > BANDS.index(band):
+        band = floor
+    return band
+
+
+def authors(s):
+    makers = [c for c in s.get('creators') or [] if c.get('name')]
+    main = [c for c in makers if any(w in (c.get('role') or 'Author') for w in ('Story', 'Art', 'Author', 'Original'))]
+    names = [c['name'] for c in (main or makers[:1])]
+    return ', '.join(dict.fromkeys(names))[:120]
+
+
+def main():
+    OUT.mkdir(exist_ok=True)
+    rows, counts = [], {}
+    for key, name, folder, fname in GUIDES:
+        data = json.loads((ROOT / folder / fname).read_text(encoding='utf-8'))
+        series = data.get('series', data)
+        n = 0
+        for s in series:
+            e = s.get('entry') or {}
+            if s.get('adult') is True and not e:
+                continue  # unreviewed adult titles stay inside their own guide
+            rows.append({
+                'guide': key, 'id': str(s.get('id')), 'title': s.get('title') or '',
+                'author': authors(s), 'year': str(s.get('yearLabel') or s.get('year') or ''),
+                'band': age_band(s), 'teaches': (e.get('life_message') or '')[:220],
+                'reviewed': 'yes' if e else 'no', 'cover': s.get('cover') or '',
+                'popularity': int(float(s.get('popularity') or 0)),
+                'url': f'/{folder}/#s-{s.get("id")}',
+            })
+            n += 1
+        counts[key] = {'name': name, 'url': f'/{folder}/', 'books': n,
+                       'reviewed': sum(1 for s in series if s.get('entry'))}
+    cols = ['guide', 'id', 'title', 'author', 'year', 'band', 'teaches', 'reviewed', 'cover', 'popularity', 'url']
+    compact = {'cols': cols, 'guides': counts, 'rows': [[r[c] for c in cols] for r in rows]}
+    (OUT / 'catalog.json').write_text(json.dumps(compact, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
+    with open(OUT / 'catalog.csv', 'w', newline='', encoding='utf-8') as f:
+        w = csv.DictWriter(f, fieldnames=cols)
+        w.writeheader()
+        w.writerows(rows)
+    print('catalog:', len(rows), 'books', {k: v['books'] for k, v in counts.items()})
+
+
+if __name__ == '__main__':
+    main()
