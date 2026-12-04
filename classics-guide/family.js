@@ -59,12 +59,12 @@
     if (e.target.closest('#fammore')) { state.famN = (state.famN || 12) + 12; save(); render(); }
   });
 
-  // Dec 1: every book page says plainly how its review was made (IFCN-style transparency of method)
+  // Author block near the top of each book page (how reviews are made is told once, on the About page)
   const _vs = window.viewSeries;
   if (_vs) window.viewSeries = function (s) {
     let body = _vs(s);
     if (window.authorBlock) { const ab = window.authorBlock(s), i = body.indexOf('<section class="fnbox"'); body = ab ? (i >= 0 ? body.slice(0, i) + ab + body.slice(i) : body + ab) : body; }
-    return `<p class="howmade"><strong>How this review was made:</strong> written with an AI model (Claude) from its knowledge of the book and of what has been written about it, using the same questions for every book. It has not yet been checked line by line against the text, and no second reader has reviewed it yet. <a href="#about-method">How we review, and our limits</a></p>` + body;
+    return body;
   };
   // Book page: plain names for the jargon labels
   const PLAIN_LABELS = [['Its main function as a vehicle for ideas', 'What it teaches'], ['Also carries', 'Other ideas in it']];

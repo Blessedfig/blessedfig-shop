@@ -13,7 +13,7 @@
     };
   }
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  // 2. How each review was made, and a place near the top for the creator's own words
+  // 2. A place near the top for the creator's own words (how reviews are made is told once, on the About page)
   if (typeof viewSeries === 'function') {
     const _vs = viewSeries;
     viewSeries = function (s) {
@@ -21,7 +21,7 @@
       if (!e) return body;
       const box = '<section class="creatorbox" id="creatorbox" hidden></section>', i = body.indexOf('<section class="fnbox"');
       body = i >= 0 ? body.slice(0, i) + box + body.slice(i) : body + box;
-      return `<p class="howmade"><strong>How this review was made:</strong> written with an AI model (Claude) from summaries, databases, reviews and the creator's published interviews, using the same questions for every series. No pages have been read yet (${esc(e.label || 'from summaries')}, ${esc(e.confidence || 'low')} confidence), and no second reader has reviewed it. Grades follow the story itself; the creator's own words are shown as context only. <a href="#about-method">How we review, and our limits</a></p>` + body;
+      return body;
     };
   }
   if (typeof loadMd === 'function') {
@@ -50,7 +50,7 @@
     };
   }
   const st = document.createElement('style');
-  st.textContent = '.howmade{background:var(--warm-soft);border-left:4px solid var(--warm);border-radius:8px;padding:10px 14px;font-size:.92rem;line-height:1.5;margin:0 0 14px;max-width:72ch}' +
+  st.textContent = '' +
     '.creatorbox{background:var(--panel);border:1px solid var(--rule);border-left:4px solid var(--fig);border-radius:12px;padding:14px 18px;margin:0 0 18px;max-width:72ch}' +
     '.creatorbox ul{margin:8px 0 0;padding-left:20px}.creatorbox li{margin:0 0 8px;line-height:1.55}.creatorbox .note{margin:4px 0 0}';
   document.head.appendChild(st);
