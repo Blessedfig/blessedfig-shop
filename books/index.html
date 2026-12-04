@@ -109,7 +109,7 @@ footer a{color:#f4e6c2}
   <section class="about" id="about">
     <div><h2>How the guides work</h2><p>Each book is described the same way for every family: what it holds up as good, what it pushes against, and what's on the page. Pick your family's tradition inside any guide to see a grade. "Suggested for" comes from each book's mature-content scores; it is our suggestion, not a publisher's rating.</p></div>
     <div><h2>The whole catalog, as a spreadsheet</h2><p>Every book in every guide, with author, year, suggested age, what it teaches and a link to its review. Free to use.</p><p><a href="catalog.csv" download>Download the catalog (CSV)</a></p></div>
-    <div><h2>Coming next</h2><p>School reading by grade (assigned books, newer school books and short works), First Books for babies to second grade, kids' and teen books, comics and superheroes, and adult genres such as romance, romantasy and dark romance (adults only, labeled).</p></div>
+    <div><h2>Coming next</h2><p>First Books for babies to second grade, kids' and teen books, comics and superheroes, and adult genres such as romance, romantasy and dark romance (adults only, labeled).</p></div>
   </section>
 </div>
 <footer><div class="wrap">Everything here is free. Come see us at 800 5th Ave, Antigo, Wisconsin · <a href="/#visit">Hours and directions</a></div></footer>
@@ -118,7 +118,6 @@ footer a{color:#f4e6c2}
 (function(){
   'use strict';
   var SOON = [
-    ['school','School Reading','Assigned books, newer school books and short works, by grade'],
     ['first','First Books','Board books, picture books and early readers'],
     ['kids','Kids','Chapter books and middle grade'],
     ['teen','Teen & YA','Young adult fiction'],
@@ -126,7 +125,7 @@ footer a{color:#f4e6c2}
     ['romance','Romance','Contemporary, romantasy and dark romance (adults)'],
     ['genres','More for Adults','Fantasy, thrillers, Christian fiction and more']
   ];
-  var BLURB = {manga:'Manga, what each series teaches', classics:'The great books, with their authors'};
+  var BLURB = {manga:'Manga, what each series teaches', classics:'The great books, with their authors', school:'What schools assign, by grade, with short works'};
   var BANDS = ['7+','10+','13+','16+','18+'];
   var esc = function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});};
   var norm = function(s){return String(s||'').toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9぀-ヿ一-鿿 ]+/g,' ').replace(/\s+/g,' ').trim();};

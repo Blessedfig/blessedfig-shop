@@ -16,6 +16,7 @@ OUT = ROOT / 'books'
 GUIDES = [
     ('manga', 'Manga Guide', 'manga-guide', 'data.slim.json'),
     ('classics', 'Classics Guide', 'classics-guide', 'data.slim.json'),
+    ('school', 'School Reading Guide', 'school-guide', 'data.slim.json'),
 ]
 
 # Same age bands as the guides (see BAND_CAPS in each guide's index.html)

@@ -10,7 +10,17 @@ Open Library's search API, cached in scripts/classics/olcache.json so a rebuild 
 import json, sys, time, pathlib, urllib.request, urllib.parse, datetime
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 MG, CG = ROOT / 'manga-guide', ROOT / 'classics-guide'
-EDIR = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / 'scripts' / 'classics' / 'entries'
+# Default: the Classics guide. Other standalone guides reuse this build with options, e.g. School Reading:
+#   python3 scripts/classics_build.py --out school-guide --dirs scripts/classics/newer,scripts/classics/short \
+#       --pick scripts/school/classics_grades.json --grades scripts/school/notes_grades.json
+def _opt(name, default=None):
+    return sys.argv[sys.argv.index(name) + 1] if name in sys.argv else default
+_pos = [a for i, a in enumerate(sys.argv[1:], 1) if not a.startswith('--') and not sys.argv[i - 1].startswith('--')]
+EDIRS = [ROOT / d for d in _opt('--dirs').split(',')] if _opt('--dirs') else [pathlib.Path(_pos[0]) if _pos else ROOT / 'scripts' / 'classics' / 'entries']
+PICK = json.load(open(ROOT / _opt('--pick'))) if _opt('--pick') else {}   # slug -> grades, chosen from the Classics entries
+GRADES = {**PICK, **(json.load(open(ROOT / _opt('--grades'))) if _opt('--grades') else {})}
+if _opt('--out'): CG = ROOT / _opt('--out')
+CG.mkdir(exist_ok=True)
 CACHE = ROOT / 'scripts' / 'classics' / 'olcache.json'
 
 GROUPS = {
@@ -79,8 +89,15 @@ def main():
     mtp = json.load(open(MG / 'technopuritan.json'))
     cache = json.load(open(CACHE)) if CACHE.exists() else {}
     entries = []
-    for f in sorted(EDIR.glob('*.json')):
-        entries += json.load(open(f))
+    for d in EDIRS:
+        for f in sorted(d.glob('*.json')):
+            for e in json.load(open(f)):
+                e['_kind'] = 'short' if d.name == 'short' else 'book'
+                entries.append(e)
+    if PICK:
+        for f in sorted((ROOT / 'scripts' / 'classics' / 'entries').glob('*.json')):
+            for e in json.load(open(f)):
+                if e['slug'] in PICK: e['_kind'] = 'book'; entries.append(e)
     ids = [e['id'] for e in entries]; assert len(ids) == len(set(ids)), 'duplicate ids'
     built = datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%d %H:%M UTC')
     series, outlook, tp, prev, talking = [], {}, {}, {}, {}
@@ -116,7 +133,8 @@ def main():
                        'creators': [{'name': e['author'], 'role': 'Author'}], 'band_floor': e.get('band_floor'),
                        'signals': {}, 'mu_signals': [], 'themes': [], 'tier': 'Quick read', 'pubrating': None, 'entry': entry,
                        'lang': e.get('lang'), 'pages': ol.get('number_of_pages_median'), 'ol': ol.get('key'),
-                       'wiki': next((s for s in e.get('sources', []) if 'wikipedia.org' in s), None)})
+                       'wiki': next((s for s in e.get('sources', []) if 'wikipedia.org' in s), None),
+                       'grades': GRADES.get(e['slug']), 'kind': e['_kind']})
         outlook[str(e['id'])] = {'o': e['outlook'], 'hope': e['hope'], 'hh': 1}
         g, w, a, c = e['F']['Techno-Puritan']; tp[str(e['id'])] = {'frame': 'Techno-Puritan', 'grade': g, 'aligns': a, 'concerns': c}
         p = []

@@ -839,7 +839,7 @@ const isAdult = s => s.adult === true || s.mdex_rating === 'pornographic';
 // Only straight pornography is hidden; every other adult title shows in the 18+ band.
 const isHidden = s => s.mdex_rating === 'pornographic' || (s.genres || []).includes('Hentai');
 const adultToggle = () => `<label class="check" for="adult"><input id="adult" type="checkbox" ${state.adult?'checked':''}> Show explicit titles (${ALL.filter(isHidden).length} titles)</label>`;
-const SORTS = [['grade','Best grade for your tradition'],['push','Strongest push first'],['popularity','Most read'],['title','Title A to Z'],['ageband','Youngest age band first'],['level','Least mature content'],['levelDesc','Most mature content'],['newest','Newest first'],['oldest','Oldest first'],['depth','In-depth entries first']];
+const SORTS = [['grade','Best grade for your tradition'],['gradeWorst','Worst grade for your tradition (F to S)'],['push','Strongest push first'],['popularity','Most read'],['title','Title A to Z'],['ageband','Youngest age band first'],['level','Least mature content'],['levelDesc','Most mature content'],['newest','Newest first'],['oldest','Oldest first'],['depth','In-depth entries first']];
 function sortSeries(list, key, p) {
   const pop = (a,b)=>(+b.popularity||0)-(+a.popularity||0);
   const gi = s => { const f = s.entry && fitFor(s.entry, p); return f ? GRADES.indexOf(f.g) : 99; };
@@ -847,6 +847,7 @@ function sortSeries(list, key, p) {
   const yr = s => +s.year || 0;
   const cmp = {
     grade: (a,b)=>gi(a)-gi(b) || pop(a,b),
+    gradeWorst: (a,b)=>(gi(b)===99?-1:gi(b))-(gi(a)===99?-1:gi(a)) || pop(a,b),
     popularity: pop,
     push: (a,b)=>(mainFn(b.entry)?.push ?? -1)-(mainFn(a.entry)?.push ?? -1) || pop(a,b),
     title: (a,b)=>(a.title||a.romaji||'').localeCompare(b.title||b.romaji||''),
@@ -913,7 +914,7 @@ function findResults(q) {
   if (!hits.length) return '<p class="note">No match yet. Try another spelling, or <a href="#browse">browse all classics</a>.</p>';
   return hits.map(s => { const f = s.entry && fitFor(s.entry, state.profile); return `<a class="hit" href="${link(s)}">${coverImg(s, 'cover sm')}${f ? gradeTile(f.g, f.prov, 'sm') : (state.profile ? gradeTile(null, false, 'sm') : '')}<span>${esc(s.title)}${s.year?` <span class="count">${esc(s.yearLabel || s.year)}</span>`:''}${!state.profile && s.entry && mainFn(s.entry) ? (m => `<span class="hitmf"><b>${VERB[m.k].replace('Argues ','')}</b> ${esc(PLAIN[m.lens] || m.lens)}</span>`)(mainFn(s.entry)) : ''}</span></a>`; }).join('');
 }
-const EXPLORE = [['#about','About this guide','What makes a classic, how to read an old book, editions and translations, and what this guide is for.'],['#hopeful','Where stories find hope','Family, love, effort, faith, forgiveness and more: browse by where each book finds hope.'],['#popular','Most-read classics','The classics families read most, with their grades.'],['#browse','All classics','Search, filter by kind of book and maturity, sort any way.'],['#ideas','By philosophy','Which classics lean toward Stoicism, nihilism, faith and more.'],['#deep','Family match quiz','Answer a few questions (or all of them) and get classics ranked for your family.'],['#explained','Glossary','Every tradition, philosophy and culture in plain words.'],['#method','How we grade','What the grades, age bands and labels mean.']];
+const EXPLORE = [['#about','About this guide','What makes a classic, how to read an old book, editions and translations, and what this guide is for.'],['#hopeful','Where stories find hope','Family, love, effort, faith, forgiveness and more: browse by where each book finds hope.'],['#popular','Most-read classics','The classics families read most, with their grades.'],['#browse','All classics','Search, filter by kind of book and maturity, sort any way.'],['#ideas','By philosophy','Which classics lean toward Stoicism, nihilism, faith and more.'],['#deep','Family match quiz','Answer a few questions (or all of them) and get classics ranked for your family.'],['#explained','Glossary','Every tradition, philosophy and culture in plain words.'],['#numbers','By the numbers','Grade spreads, the lowest-rated classics for your tradition, the most divisive books and how traditions compare.'],['#method','How we grade','What the grades, age bands and labels mean.']];
 const exploreCards = () => `<section class="stack" style="gap:10px"><h2>More ways to explore</h2><div class="explore">${EXPLORE.map(([h,t,d])=>`<a href="${h}"><strong>${t}</strong><span>${d}</span></a>`).join('')}</div></section>`;
 function shelf() {
   const band = pickedBand() || '10+', p = state.profile;
@@ -1335,11 +1336,12 @@ function render() { if (!D) { if (location.hash === '#about' && window.viewAbout
   else if ((h === 'explained' || h.startsWith('explained-')) && window.viewExplained) { html = viewExplained(); view = 'explained'; }
   else if (h === 'about' && window.viewAbout) { html = viewAbout(); view = 'about'; } else if (h === 'values') html = viewValues();
   else if (h === 'deep' && window.viewDeep) html = viewDeep();
+  else if (h === 'numbers' && window.viewNumbers) { html = viewNumbers(); view = 'numbers'; }
   else if (h === 'popular') html = viewPopular();
   else { html = viewStart(); view = 'start'; }
   $('#app').innerHTML = html;
   document.querySelectorAll('nav.tabs a').forEach(a=>{ if (a.dataset.view===view) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
-  const menu = $('#menu'); if (menu) { menu.open = false; const sm = menu.querySelector('summary'); if (['popular','browse','ideas','values','deep','explained','method','about'].includes(view) && !h.startsWith('s-') && !h.startsWith('e-')) sm.setAttribute('aria-current','page'); else sm.removeAttribute('aria-current'); }
+  const menu = $('#menu'); if (menu) { menu.open = false; const sm = menu.querySelector('summary'); if (['popular','browse','ideas','values','deep','explained','method','about','numbers'].includes(view) && !h.startsWith('s-') && !h.startsWith('e-')) sm.setAttribute('aria-current','page'); else sm.removeAttribute('aria-current'); }
   if (md) loadMd(md);
   if (view === 'series' || view === 'method') { const had = !!R, cur = view === 'series' && CUR?.entry ? CUR : null;
     loadReasons().then(d => { if (!d || location.hash.slice(1) !== h) return;
@@ -1348,6 +1350,7 @@ function render() { if (!D) { if (location.hash === '#about' && window.viewAbout
     if (cur) bindWhy(cur); }
   bind();
   if (view === 'deep' && window.bindDeep) bindDeep();
+  if (view === 'numbers' && window.bindNumbers) bindNumbers();
   if (view === 'explained' && window.bindExplained) bindExplained(h);
 }
 function bindWhy(s) {
@@ -1395,6 +1398,7 @@ LOADCAT().then(() => { if (!window.MSLIM) return; const FULL = /^#(s-|e-|method)
 </script>
 <script src="deep.js"></script>
 <script src="explained.js"></script>
+<script src="numbers.js"></script>
 <script src="authors.js"></script>
 <script src="family.js"></script>
 <script src="history.js"></script>
