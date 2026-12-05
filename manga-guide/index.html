@@ -725,6 +725,11 @@ function applyRealign(d, a) {
     (x.lenses_add || []).forEach(l => { if (!e.lenses.some(m => m.lens === l.lens)) e.lenses.push(l); });
     e.frames = e.frames || []; (x.frames_add || []).forEach(f => { if (!e.frames.some(g => g.frame === f.frame)) e.frames.push(f); });
     delete e._mf; });
+  // Dec 5: per-series lens corrections (e.g. the Naturalism audit), applied after deep entries are in place.
+  const LF = a.lens_fixes || {};
+  d.series.forEach(s => { const e = s.entry; if (!e) return; const x = LF[String(s.id)] || LF['e-' + e.slug]; if (!x) return;
+    const drop = new Set(x.lenses_drop || []); e.lenses = (e.lenses || []).filter(l => !drop.has(l.lens));
+    (x.lenses_fix || []).forEach(f => { const m = e.lenses.find(l => l.lens === f.lens); if (m) Object.assign(m, f); }); });
   return d;
 }
 function realignReasons(d) {
