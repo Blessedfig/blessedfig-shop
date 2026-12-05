@@ -1,0 +1,23 @@
+{
+  "_about": "Credits settings. \"items\" are Christian's key rules and ideas for this project (themes only: no names, money or private notes): {\"date\":\"YYYY-MM-DD\",\"t\":\"short title\",\"s\":\"one or two sentences\"}. \"areas\" renames top-level folders for the By part chart. The Credits workflow rebuilds credits.html on the next push.",
+  "project": "The Blessed Fig Tree website",
+  "who": "Christian",
+  "areas": {
+    "site pages": "Home page and pictures",
+    "manga-guide/": "Manga guide",
+    "foraging/": "Foraging guide",
+    "unwritten/": "Unwritten",
+    "scripts/": "Site tools",
+    "img/": "Pictures",
+    "classics-guide/": "Classics guide",
+    "almanac/": "Almanac",
+    "school-guide/": "School reading guide",
+    "chili/": "Chili",
+    "book-guide/": "Book guide",
+    "helper/": "Helper",
+    "books/": "Books",
+    "op/": "Op",
+    ".github/": "Automation"
+  },
+  "items": []
+}
