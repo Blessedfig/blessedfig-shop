@@ -1,4 +1,7 @@
 'use strict';
+// =====================================================================
+//  BALLFIELDS, COURTS AND PLAYGROUNDS.
+// =====================================================================
 // ---------- Ballfields, courts and playgrounds (Nov 13): OpenStreetMap outlines (js/data/sports.js, scripts/town/sports.py).
 // Diamonds face the way the May 2025 aerial shows their infields; courts and fields carry their real markings at real size.
 // Playground equipment is drawn generically (OSM marks where each playground is, not what's in it). ----------

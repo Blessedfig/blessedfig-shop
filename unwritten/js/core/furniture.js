@@ -1,4 +1,7 @@
 'use strict';
+// =====================================================================
+//  STREET FURNITURE.
+// =====================================================================
 // ---------- street furniture from OpenStreetMap (js/data/furniture.js, scripts/town/furniture.py): painted crosswalks,
 // traffic signals, lamp posts, and a street-name sign at the corners where two named streets meet. Signs can be read
 // (face one and press A): an RPG signpost for real wayfinding. ----------

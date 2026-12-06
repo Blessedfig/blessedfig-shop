@@ -1,4 +1,7 @@
 'use strict';
+// =====================================================================
+//  THE COMMUNITY CENTER.
+// =====================================================================
 // The Dexter Hohensee Memorial Community Center, in the old grocery at Superior Street and 10th Ave (Christian, Dec 1, 2026).
 // Jason Hohensee, Antigo's wrestling coach, is opening it, and asked for a Wise Old Man somewhere in the building, like the old man in
 // the cave at the start of the first Zelda game: white hair and beard, between two flames, who gives an item or a bit of advice.

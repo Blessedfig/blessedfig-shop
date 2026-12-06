@@ -1,4 +1,7 @@
 'use strict';
+// =====================================================================
+//  DAY AND NIGHT BY CHOICE.
+// =====================================================================
 // ---------- Day and night by choice (Christian, Nov 13): N, or the SKY button on a phone, steps the sky through
 // real time (the sun over Antigo right now), always day, and always night. The choice is kept on this device. ----------
 KEYMAP.KeyN = 'sky';

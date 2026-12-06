@@ -1,4 +1,7 @@
 'use strict';
+// =====================================================================
+//  CEMETERIES.
+// =====================================================================
 // ---------- Cemeteries (Nov 13, Christian: 'Cemeteries can be added ... they are historical'): OpenStreetMap outlines with
 // rows of small headstones drawn in, the name and sourced history when you look; no grave is ever named.
 // Parking stalls: the painted lines the 2025 aerial shows, inside lots traced from the same photo (scripts/town/parking.py). ----------

@@ -1,4 +1,7 @@
 'use strict';
+// =====================================================================
+//  SPEED.
+// =====================================================================
 let drawTerrainLayer_orig = null; // kept for comparison tests
 // ---------- Speed (Nov 13): the soft terrain shading was rebuilt and smoothly enlarged to full screen every frame, which
 // was most of the drawing time. Now it is built once per 4 m step of the camera and simply copied in between.

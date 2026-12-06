@@ -1,4 +1,7 @@
 'use strict';
+// =====================================================================
+//  MAP LAYERS.
+// =====================================================================
 // ---------- Map layers (Nov 13): on the town map, L (or the LAYER button) switches between the town, soils, glacial
 // deposits, elevation and people per square mile. Same sources as the Survey page: NRCS soil survey (SSURGO), WGNHS
 // glacial geology (IC52), the 2017 county lidar, and 2020 Census block groups (js/data/maplayers.js). ----------

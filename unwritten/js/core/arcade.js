@@ -1,4 +1,7 @@
 'use strict';
+// =====================================================================
+//  THE ARCADE AT RESPAWN GAMING LOUNGE.
+// =====================================================================
 // ---------- Cecil at Respawn Gaming Lounge (725 5th Ave) (Nov 13): Christian's friend runs the arcade. Talk to him to play
 // open-source games inside the game (Doom with Freedoom's levels, Racer, Hextris, 2048: arcade/, each under its own
 // license, see arcade/licenses.html), take the retro gaming quiz, or hear what Respawn has (from respawnantigo.com).

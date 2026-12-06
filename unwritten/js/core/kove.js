@@ -1,4 +1,7 @@
 'use strict';
+// =====================================================================
+//  THE KOVE.
+// =====================================================================
 // The Kove, the coffee shop that shares 610 Century Ave with Gina's Pizzeria (Christian, Nov 21: "we have to do something special with
 // the Kove ... a story or quest hub"). This file sets the place up as a hub: a warm café, a barista and a corkboard on the back wall.
 // What happens here is Christian's story to write; KOVE_STORY is the hook for it:

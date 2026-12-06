@@ -1,4 +1,7 @@
 'use strict';
+// =====================================================================
+//  BRAND SIGNS.
+// =====================================================================
 // Brand signs (Nov 19, Christian: "do it for all the major retailers and fast food places and gas stations too"). Each sign in
 // BRANDSIGNS (filled by js/data/fixes/retail.js, food.js, gas.js) stands where the 2025 photo shows its pole or base. Business names
 // appear as signs only. Styles: 'pole' (a panel on one pole), 'pylon' (a tall two-leg sign with a second line), 'monument' (a low

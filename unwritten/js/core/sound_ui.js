@@ -1,4 +1,7 @@
 'use strict';
+// =====================================================================
+//  MENU SOUNDS.
+// =====================================================================
 // Menu sounds (Nov 26): a soft blip when the cursor moves in the field menu or a dialog choice, a two-note OK
 // when a choice is taken, a falling pair when B backs out. Watches the selection instead of editing each menu.
 (function () {

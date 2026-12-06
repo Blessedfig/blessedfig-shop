@@ -1,4 +1,7 @@
 'use strict';
+// =====================================================================
+//  THE SURVEY.
+// =====================================================================
 // ---------- the Survey: real, sourced facts about any building you look at (Nov 13, Christian: 'give each building a rundown
 // of GIS information, or a submenu'). Data: js/data/survey.js, built by scripts/town/survey.py from public sources.
 // Rules: homes get physical facts only; Census figures are block-group totals (a few hundred homes), never one household;

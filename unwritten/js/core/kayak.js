@@ -1,4 +1,7 @@
 'use strict';
+// =====================================================================
+//  TANNER AND THE KAYAK TRIP.
+// =====================================================================
 // ---------- Tanner and the kayak trip (Nov 13). Tanner waits in the store (main floor, by the front window). His side quest
 // is a summer paddle on a made-up Northwoods lake: find the painted turtles sunning on logs, watch the loons, and meet his
 // demands one by one. The reward is a turtle outfit for GooseGoose. Christian writes Tanner's words; the lines in

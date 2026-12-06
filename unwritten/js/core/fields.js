@@ -1,3 +1,6 @@
+// =====================================================================
+//  FIELDS AND WOODS.
+// =====================================================================
 // FIELDS AND WOODS (Nov 13): what grows on each farm and woods cell, from the USDA Cropland Data Layer 2025
 // (js/data/crops.js, scripts/town/crops.py). Fields are drawn as they look in midsummer: potato rows in flower,
 // tall corn, oats and wheat turning gold, beans, alfalfa and clover. Rows run the way the May 2025 aerial photo shows.

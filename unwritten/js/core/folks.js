@@ -1,4 +1,7 @@
 'use strict';
+// =====================================================================
+//  FRIENDS DRAWN FOR THE GAME.
+// =====================================================================
 // ---------- Friends drawn for the game (Nov 13): Christian asked for Cecil (Respawn Gaming Lounge) and Tanner (in the
 // store) to be drawn in the game's pixel style until he has sprites for them. First names only; generic looks, not
 // likenesses — Christian can describe them and these get matched or replaced. ----------

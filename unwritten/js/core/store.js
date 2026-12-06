@@ -1824,7 +1824,7 @@ function stWindow(x, y, w, h, D) {
   P_('#3a2a1e', x + w / 2 - 1, y, 2, h);
   P_('rgba(255,255,255,.18)', x + 2, y + 2, 3, h - 6);
 }
-function stFig(x, y) {
+function storeFig(x, y) {
   // the store's own fig tree in its pot, by the window
   P_('#8a4a2a', x - 7, y - 10, 14, 10);
   P_('#a85a34', x - 8, y - 11, 16, 2);
@@ -1863,7 +1863,7 @@ function stPaint(room, D) {
     P_('#6a4a2e', 8, 95, 3, 14);
     P_('#6a4a2e', 51, 95, 3, 14);
     for (let i = 0; i < 8; i++) P_(SPINE[(i * 3) % SPINE.length], 9 + i * 5, 86, 4, 6); // a display table
-    stFig(204, 110);
+    storeFig(204, 110);
     stCustomer(D);
     // the counter, in front of you
     P_('#5c3820', 0, 116, SPW, 28);
@@ -1888,7 +1888,7 @@ function stPaint(room, D) {
     stWindow(152, 10, 64, 80, D);
     P_('#c8955a', 0, 100, SPW, 44);
     for (let y = 104; y < SPH; y += 6) P_('#b9844c', 0, y, SPW, 1);
-    stFig(40, 128);
+    storeFig(40, 128);
     if (S.window) {
       const c = stSec(S.window).color;
       for (let i = 0; i < 6; i++) P_(c, 92 + (i % 3) * 10, 84 - Math.floor(i / 3) * 8, 9, 7);

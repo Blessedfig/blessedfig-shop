@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+# Rebuild the guides' generated files from their sources. Run from anywhere:
+#   scripts/build.sh classics | school | catalog | manga | reorder | all
+# Each step is safe to re-run. Check the result with tools/check/ before you push.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+classics() { python3 scripts/classics_build.py; }
+school() {
+  python3 scripts/classics_build.py --out school-guide --dirs scripts/classics/newer,scripts/classics/short \
+    --pick scripts/school/classics_grades.json --grades scripts/school/notes_grades.json
+  python3 scripts/school_fork.py
+}
+catalog() { python3 scripts/catalog_build.py; }
+manga() { python3 scripts/manga_lens_fixes.py && python3 scripts/manga_slim.py; }
+reorder() { python3 scripts/manga_reorder/build.py && python3 scripts/manga_reorder/csvs.py; }
+
+case "${1:-}" in
+  classics | school | catalog | manga | reorder) "$1" ;;
+  all) classics && school && catalog && manga ;;
+  *) sed -n '2,4p' "$0"; exit 1 ;;
+esac

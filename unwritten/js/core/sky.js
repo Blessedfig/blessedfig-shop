@@ -1,4 +1,7 @@
 'use strict';
+// =====================================================================
+//  TIME AND SEASON.
+// =====================================================================
 // ---------- Time and season (Nov 13): the town keeps Antigo's real clock and calendar.
 // Day and night follow the sun's real height over Antigo (NOAA's approximation, to about a degree). After dark the
 // street lamps, porch lights, windows and headlights come on. The season follows the real date by the calendar, not

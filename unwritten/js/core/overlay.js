@@ -1,4 +1,7 @@
 'use strict';
+// =====================================================================
+//  A PAGE OVER THE WHOLE GAME WINDOW.
+// =====================================================================
 // ---------- a page over the whole game window (Nov 13): the arcade's frame, reused for the Palace's projector and the law
 // library. One bar: back to the town, the page's own title, and an optional link. Esc and arcadeClose() close it. ----------
 function pageShow(src, title, link) {

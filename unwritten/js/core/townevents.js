@@ -1,3 +1,6 @@
+// =====================================================================
+//  TOWN EVENTS ON THE REAL CALENDAR.
+// =====================================================================
 // ---------- Town events on the real calendar (Dec 1, 2026) ----------
 // Christian: put the chili cook-off downtown in the game for the next week, lined up with the real town schedule.
 // Dates come from the Antigo/Langlade County Chamber's 2026 events page and the county's events calendar (langladecounty.org).

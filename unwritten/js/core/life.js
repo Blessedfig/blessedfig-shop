@@ -1,4 +1,7 @@
 'use strict';
+// =====================================================================
+//  BACKGROUND LIFE.
+// =====================================================================
 // ---------- Background life (Nov 13): cars driving the real streets (OpenStreetMap ways, keeping to the right, one-way
 // streets one way, stopping for you and for each other), birds on the lawns that fly off when you come close, geese
 // passing over, and mallards on the lakes. No people: the townsfolk sheets are on hold. ----------

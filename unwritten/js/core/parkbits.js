@@ -1,4 +1,7 @@
 'use strict';
+// =====================================================================
+//  PARK AND LAKE DETAILS.
+// =====================================================================
 // ---------- Park and lake details (Nov 13): OpenStreetMap's flagpoles, the M60A3 tank on display, the historic-locomotive
 // spot, open shelters without a building outline, and the radio and phone towers at their lidar heights; the walkway
 // out to Remington Lake from the 2025 aerial (js/data/parkbits.js, scripts/town/parkbits.py). OSM maps no benches or
