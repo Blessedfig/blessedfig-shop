@@ -554,13 +554,13 @@ extend('drawStreets', function (next) {
     if (!b.fly && inView(b.x, b.y, 20)) drawBird(b, (b.x / 4 - camX) * T, (b.y / 4 - camY) * T);
 });
 {
-  const _dl = drawTownLabels; // things in the air go over the roofs
-  drawTownLabels = function (cx, cy) {
+  // things in the air go over the roofs
+  extend('drawTownLabels', function (next, cx, cy) {
     if (mode === 'walk' && typeof G !== 'undefined' && G) {
       for (const b of LIFE.birds)
         if (b.fly && inView(b.x, b.y - b.z, 40)) drawBird(b, (b.x / 4 - camX) * T, (b.y / 4 - camY) * T);
       drawFlock();
     }
-    _dl(cx, cy);
-  };
+    next(cx, cy);
+  });
 }

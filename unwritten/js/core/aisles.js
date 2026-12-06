@@ -92,13 +92,12 @@ const AISLE = { matched: 0, stalls: 0, ms: 0 };
 })();
 
 if (AISLE.matched) {
-  const _ds = drawStreets,
-    AIS = VEC.filter(o => o.aisle),
+  const AIS = VEC.filter(o => o.aisle),
     STALL = 5.5;
-  drawStreets = function () {
+  extend('drawStreets', function (next) {
     const vis = AIS.filter(o => onScreen(o, 8)),
       st = vis.filter(o => o.stalls);
-    if (!vis.length) return _ds();
+    if (!vis.length) return next();
     const fill = typeof ART !== 'undefined' && ART.ground ? artPattern('asph', 1) : '#62626a';
     // mapped lots and stall bands together: every edge first, then every surface, so a band running into a lot
     // joins it with no line across the asphalt (the lots are drawn here, and left out of the drawing below)
@@ -136,12 +135,12 @@ if (AISLE.matched) {
     for (const k of all) if (!lots.includes(k)) PARKS.push(k);
     for (const o of AIS) o.cl = 'aisle';
     try {
-      _ds();
+      next();
     } finally {
       PARKS.length = 0;
       PARKS.push(...all);
       for (const o of AIS) o.cl = 'service';
     }
-  };
+  });
 }
 window.AISLE = AISLE;

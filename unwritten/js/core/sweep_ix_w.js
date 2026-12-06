@@ -914,9 +914,8 @@ const IXW_LOTS = [],
 
 // ---------- drawing: mended lots (with their grass islands) before the streets; aisles as lot; crosswalks and patches after ----------
 if (!IXW_OFF && (IXW_LOTS.length || IXW_ZEBRA.length || IXW_PATCH.length || IXW.aisles)) {
-  const _ds = drawStreets,
-    AISLES = VEC.filter(o => o.ixwAisle);
-  drawStreets = function () {
+  const AISLES = VEC.filter(o => o.ixwAisle);
+  extend('drawStreets', function (next) {
     const vis = IXW_LOTS.filter(k => onScreen(k, 2));
     if (vis.length) {
       ctx.beginPath();
@@ -941,7 +940,7 @@ if (!IXW_OFF && (IXW_LOTS.length || IXW_ZEBRA.length || IXW_PATCH.length || IXW.
     for (const k of all) if (!k.ixw) PARKS.push(k);
     for (const o of AISLES) o.cl = 'ixw_aisle';
     try {
-      _ds();
+      next();
     } finally {
       PARKS.length = 0;
       PARKS.push(...all);
@@ -964,6 +963,6 @@ if (!IXW_OFF && (IXW_LOTS.length || IXW_ZEBRA.length || IXW_PATCH.length || IXW.
         strokeLine(z, z.w * T, 'rgba(232,230,220,.9)', [Math.max(3, PM * 0.5), Math.max(3, PM * 0.5)]);
     ctx.setLineDash([]);
     ctx.lineCap = 'round';
-  };
+  });
 }
 window.IXW = IXW;

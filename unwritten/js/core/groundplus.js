@@ -31,9 +31,9 @@ const MEMS = (typeof MEMORIALS !== 'undefined' ? MEMORIALS : []).map(([x, y, kin
 PROPS.push(...MEMS);
 PROPS.sort((a, b) => a.y - b.y);
 {
-  const _dp2 = drawProp; // the two memorials, drawn at their recorded spots (HMDB coordinates)
-  drawProp = function (p) {
-    if (p.k !== 'memorial') return _dp2(p);
+  // the two memorials, drawn at their recorded spots (HMDB coordinates)
+  extend('drawProp', function (next, p) {
+    if (p.k !== 'memorial') return next(p);
     const x = Math.round(p.x * T),
       y = Math.round(p.y * T),
       m = v => Math.round(v * PM),
@@ -73,7 +73,7 @@ PROPS.sort((a, b) => a.y - b.y);
       F('rgba(255,255,255,.25)', x - m(1.6), y - m(1.4), m(3.2), 2);
       for (let i = 0; i < 4; i++) F('rgba(220,220,230,.35)', x - m(1.1), y - m(1.1) + i * m(0.25), m(2.2), 1);
     }
-  };
+  });
 }
 function cemAt(x, y) {
   return CEMS.find(c => x >= c.x0 && x <= c.x1 && y >= c.y0 && y <= c.y1 && inPoly(c.P, x, y)) || null;

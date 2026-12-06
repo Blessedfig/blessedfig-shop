@@ -32,7 +32,6 @@ def series_to_books(s):
     s = re.sub(r'(?<![.\w\'"/-])series(?![\w\'"-])' + plural_after, 'books', s)
     s = re.sub(r'(?<![.\w\'"/-])Series(?![\w\'"-])', 'Book', s)
     s = re.sub(r'(?<![.\w\'"/-])series(?![\w\'"-])', 'book', s)
-    s = s.replace('book by book', 'book by book')
     return s
 
 

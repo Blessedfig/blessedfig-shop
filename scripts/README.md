@@ -12,6 +12,9 @@ scripts/build.sh reorder    # the manga reorder list by tradition (CSV files for
 scripts/build.sh all        # classics, school, catalog and manga, in that order
 ```
 
+`build.sh` rebuilds data, not the guide apps themselves. After changing the manga guide's app (`manga-guide/index.html`
+and its scripts), run `classics_fork.py` and then `school_fork.py` so the other two guides pick up the change.
+
 ## The guides
 
 | Script | Makes |
@@ -28,7 +31,7 @@ scripts/build.sh all        # classics, school, catalog and manga, in that order
 | `manga_slim.py` | Small first-load copies of the manga catalog |
 | `manga_cast.py`, `manga_creators.py` | The "Who's who" cast lists, and the creator's own words shown beside the grades |
 | `manga_reorder/` | The reorder list by tradition, for ordering stock from direct suppliers |
-| `top500_merge.py`, `cartoons_merge.py` | Ranked selection lists for future guides (school-age books, cartoons) |
+| `top500_merge.py` | A ranked selection list of school-age books for future guides |
 
 ## Pages and places
 

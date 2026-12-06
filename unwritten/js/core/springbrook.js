@@ -296,11 +296,10 @@
     clearTreesAt(deck);
   }
   // hide the first-pass deck and draw this one
-  const _ds = drawStreets,
-    PL = ['#a8845a', '#9a7650', '#a07c54', '#946f4a'];
-  drawStreets = function () {
+  const PL = ['#a8845a', '#9a7650', '#a07c54', '#946f4a'];
+  extend('drawStreets', function (next) {
     const saveW = ctx.lineWidth;
-    _ds();
+    next();
     const X = x => (x - camX) * T,
       Y = y => (y - camY) * T,
       w = W * PM;
@@ -409,7 +408,7 @@
     }
     ctx.lineCap = 'round';
     ctx.lineWidth = saveW;
-  };
+  });
   // the first pass's narrow deck is drawn by the earlier wrapper; cover it by drawing ours after (wider), nothing else needed
 })();
 

@@ -16,12 +16,9 @@ let SH = 288;
     SH = Math.max(288, Math.min(480, Math.floor(avail / 16) * 16));
   }
 })(); // Nov 10: up from 320x240 with the bigger tiles, so the view still holds 16 x 12 tiles like FF6
-// FF6-style grid: the kid (16x24 px) steps one 16 px tile at a time. Christian asked for the map at a quarter of the
-// first true-scale size (two halvings, Nov 10), so one 16 px tile is 4 m of real town (PM = 4 px per metre), which is
-// exactly one cell of the town data (T = 16 px). The kid's walking grid is that same grid: CELL = 4 m, CPD = 1.
-// Nov 10, Christian: 'increase the game size so the sprites don't have to be altered as much': PM 4 -> 6, so a tile is 24 px
-// and his own sprite and the Robin draw at exactly their original pixels (k = 1), no scaling at all.
-// Nov 10, later: 'make the map outside slightly bigger too': PM 6 -> 8 (T = 32 px per 4 m step); indoors stays 24 px per metre.
+// Scale. Outdoors the town is drawn at PM = 8 px per real metre, so one walking step (CELL = 4 m, one cell of the
+// town data) is a T = 32 px tile; the kid steps one tile at a time, FF6-style. Indoors is 24 px per metre.
+// (It began at 4 px per metre and grew twice, Nov 10, so the hand-made sprites draw at their own pixel size.)
 const PM = 8,
   T = 4 * PM,
   CELL = 4,

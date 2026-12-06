@@ -3,7 +3,7 @@
 //  PLAYER, DIALOG AND THE WALK MODE
 // =====================================================================
 let G = null; // the saved game
-// The kid walks on a grid of CELL-metre steps (one 16 px tile each). G.x, G.y count those cells from the map's corner;
+// The kid walks on a grid of CELL-metre steps (one T px tile each). G.x, G.y count those cells from the map's corner;
 // the town data underneath is in 4 m cells (tAt, bAt), so walking cell (mx, my) sits in data cell (mx / CPD, my / CPD).
 function newGame(kid, mature) {
   const [x, y] = outsideDoorM(BLD[TOWN.fig]);

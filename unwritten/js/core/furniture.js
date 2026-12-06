@@ -195,8 +195,8 @@ extend('drawStreets', function (next) {
   }
 });
 {
-  const _look = lookAt; // read a street sign you're facing
-  lookAt = function (x, y) {
+  // read a street sign you're facing
+  extend('lookAt', function (next, x, y) {
     const cx = (x + 0.5) / CPD,
       cy = (y + 0.5) / CPD,
       s = PROPS.find(p => p.k === 'sign' && Math.hypot(p.x - cx, p.y - cy) < 0.9);
@@ -224,6 +224,6 @@ extend('drawStreets', function (next) {
             : 'From up there you could see the whole town laid out like a map.',
         ],
       ]);
-    return _look(x, y);
-  };
+    return next(x, y);
+  });
 }

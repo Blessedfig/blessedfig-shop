@@ -143,13 +143,12 @@ const EDGE_GRASS =
 const PH = SKY.phase,
   SNOW = PH === 'snow';
 {
-  const _gt = gtex,
-    SG = {};
+  const SG = {};
   const DORM = { spring: 0.55, bare: 0.7, color: 0.3 }[PH] || 0;
-  gtex = function (kind, v) {
+  extend('gtex', function (next, kind, v) {
     const key = kind + v;
     if (SG[key]) return SG[key];
-    const base = _gt(kind, v);
+    const base = next(kind, v);
     if (kind === 'water' && SKY.frozen)
       return (SG[key] = recolor(base, (r, g, b, x, y) => {
         const q = hash(x + v * 3, y * 7 + 1) % 23;
@@ -168,12 +167,11 @@ const PH = SKY.phase,
         hash(x + v * 5, y + 11) % 41 === 0 ? [138, 150, 120] : snowFn(r, g, b)
       ));
     return (SG[key] = DORM ? recolor(base, dormantFn(DORM)) : base);
-  };
+  });
 }
 // ---- fields and woods ----
 if (typeof ctex === 'function') {
-  const _ct = ctex,
-    SC = {};
+  const SC = {};
   const tex = draw => {
     const c = document.createElement('canvas');
     c.width = c.height = 16;
@@ -255,10 +253,10 @@ if (typeof ctex === 'function') {
     SPR = new Set([3, 15]),
     WIN = new Set([4, 14, 16]),
     PER = new Set([7, 8, 9, 10, 13]);
-  ctex = function (c, v, vert) {
+  extend('ctex', function (next, c, v, vert) {
     const key = c + ':' + v + ':' + (vert ? 1 : 0);
     if (SC[key]) return SC[key];
-    const o = _ct(c, v, vert);
+    const o = next(c, v, vert);
     let r = o;
     const rowed = ANN.has(c) || SPR.has(c) || WIN.has(c);
     if (SNOW)
@@ -349,7 +347,7 @@ if (typeof ctex === 'function') {
                         )
                       : o;
     return (SC[key] = r);
-  };
+  });
 }
 // ---- trees: colour in fall, bare from late October to mid-May, snow on the evergreens ----
 {

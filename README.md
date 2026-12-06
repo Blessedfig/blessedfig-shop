@@ -37,7 +37,8 @@ scripts/build.sh all               # rebuild the guides' data after editing thei
 Code style is enforced by tools, not by taste:
 
 - **JavaScript**: [Prettier](https://prettier.io), settings in `.prettierrc.json`
-  (`prettier --write "unwritten/js/**/*.js"`). Generated files are listed in `.prettierignore`.
+  (`prettier --write .`). `.prettierignore` skips generated data, the bundled arcade games, and, for now,
+  the three worldview guides, whose apps are still built by copying one into the next (being merged into one shared app).
 - **Python**: [Ruff](https://docs.astral.sh/ruff/), settings in `ruff.toml` (`ruff format scripts && ruff check scripts`).
 - **Everything**: `.editorconfig` (UTF-8, LF, two spaces; four in Python).
 
