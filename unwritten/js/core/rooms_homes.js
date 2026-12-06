@@ -28,21 +28,15 @@ function homeEligible(b) {
     !roomSkip(b)
   );
 }
-{
-  const _re = roomEligible;
-  roomEligible = function (b) {
-    return _re(b) || homeEligible(b);
-  };
-}
+extend('roomEligible', function (next, b) {
+  return next(b) || homeEligible(b);
+});
 const HOME_HOOKS = new Map();
-{
-  const _rh = roomHook;
-  roomHook = function (b) {
-    const h = _rh(b);
-    if ((h && h.kind) || !homeEligible(b)) return h;
-    return homeHook(b);
-  };
-}
+extend('roomHook', function (next, b) {
+  const h = next(b);
+  if ((h && h.kind) || !homeEligible(b)) return h;
+  return homeHook(b);
+});
 if (typeof ROOM_DOOR !== 'undefined') ROOM_DOOR = null; // rebuilt with the house doors the first time it's asked
 // the door table now holds every house: build it while the page is idle, so the first step outside doesn't stall on it
 if (typeof requestIdleCallback === 'function')
@@ -1317,152 +1311,137 @@ function homeWallCol(hh, z) {
         ? S.walls[0]
         : S.walls[(z * 3 + 1) % S.walls.length];
 }
-{
-  const _ft = roomFloorTile;
-  roomFloorTile = function (Fm, t, x, y) {
-    const hh = Fm.hh;
-    if (!hh) return _ft(Fm, t, x, y);
-    const X = x * 24,
-      Y = y * 24,
-      z = hh.Z[y * Fm.W + x],
-      h = hash(x * 11 + Fm.seed, y * 7 + 5),
-      [k, c1, c2] = homeRoomFloor(hh, t === 'e' ? hh.Z[(y - 1) * Fm.W + x] : z);
-    homeFloorKind(k, c1, c2, X, Y, h);
-    for (const g of hh.rugs)
-      if (x >= g.x0 && x <= g.x1 && y >= g.y0 && y <= g.y1) {
-        const l = x === g.x0,
-          r = x === g.x1,
-          tp = y === g.y0,
-          bt = y === g.y1,
-          x0 = X + (l ? 3 : 0),
-          y0 = Y + (tp ? 3 : 0),
-          ww = 24 - (l ? 3 : 0) - (r ? 3 : 0),
-          hh2 = 24 - (tp ? 3 : 0) - (bt ? 3 : 0);
-        qp(g.c1, x0, y0, ww, hh2);
-        if (g.pat === 'braid') {
-          for (let i = 2; i < hh2; i += 4) qp((i + y) % 8 < 4 ? g.c2 : shade(g.c1, 0.2), x0, y0 + i, ww, 1);
-        } else {
-          if (tp) qp(g.c2, x0, y0 + 2, ww, 2);
-          if (bt) qp(g.c2, x0, y0 + hh2 - 4, ww, 2);
-          if (l) qp(g.c2, x0 + 2, y0, 2, hh2);
-          if (r) qp(g.c2, x0 + ww - 4, y0, 2, hh2);
-          if (g.pat === 'orient' && (x + y) % 2) {
-            qp(g.c2, X + 10, Y + 10, 4, 4);
-            qp(shade(g.c1, 0.2), X + 11, Y + 11, 2, 2);
-          }
-        }
-        break;
-      }
-    if (x === Fm.ex && y === Fm.ey) {
-      qp('#5a4a3a', X + 3, Y + 6, 18, 14);
-      qp('#6a5a48', X + 4, Y + 7, 16, 12);
-    }
-    if (t === 'e') {
-      qp('#3a2a1e', X + 2, Y + 3, 20, 14);
-      qp('#5a4030', X + 3, Y + 4, 18, 12);
-    }
-  };
-}
-{
-  const _wf = roomWallFace;
-  roomWallFace = function (Fm, x, y) {
-    const hh = Fm.hh;
-    if (!hh) return _wf(Fm, x, y);
-    const S = hh.S,
-      X = x * 24,
-      Y = y * 24,
-      z = hh.Z[(y + 1) * Fm.W + x],
-      wall = homeWallCol(hh, z),
-      r = z >= 0 ? hh.rooms[z] : null;
-    qp(wall, X, Y - 9, 24, 33);
-    qp(shade(wall, -0.06), X, Y - 9, 24, 2);
-    qp('#2a2224', X, Y - 9, 24, 1);
-    if (S.panel && r && (r.type === 'living' || r.type === 'den')) {
-      qp('#8a5a32', X, Y - 7, 24, 31);
-      for (let i = 3; i < 24; i += 6) qp('#6a4428', X + i, Y - 7, 1, 31);
-    }
-    if (r && r.type === 'bath') {
-      qp(S.bath[1], X, Y + 4, 24, 14);
-      for (let i = 0; i < 24; i += 6) qp(shade(S.bath[1], -0.12), X + i, Y + 4, 1, 14);
-      qp(shade(S.bath[1], -0.2), X, Y + 4, 24, 1);
-    }
-    qp(S.trim, X, Y + 19, 24, 5);
-    qp(shade(S.trim, -0.3), X, Y + 23, 24, 1);
-    const outside = !Fm.R[y - 1] || Fm.R[y - 1][x] === ' ' || Fm.R[y - 1][x] === undefined,
-      k = hash(x * 13 + Fm.seed, y * 3 + 1) % 10;
-    if (outside && (x + (Fm.seed & 1)) % 4 === 1) {
-      // a window in the back wall, curtains drawn back
-      qp('#f4f0e6', X + 3, Y - 6, 18, 18);
-      qp('#9ab8d0', X + 5, Y - 4, 14, 13);
-      qp('#f4f0e6', X + 11, Y - 4, 2, 13);
-      qp('rgba(255,255,255,.35)', X + 6, Y - 3, 3, 6);
-      const cc = S.blankets[(Fm.seed + x) % S.blankets.length];
-      qp(cc, X + 2, Y - 7, 4, 18);
-      qp(cc, X + 18, Y - 7, 4, 18);
-      qp(shade(cc, -0.3), X + 2, Y - 8, 20, 2);
-      return;
-    }
-    if (!r) return;
-    if (r.type === 'kitchen' && k === 0) {
-      qp('#2a2224', X + 8, Y - 4, 9, 9);
-      qp('#f4f2ea', X + 9, Y - 3, 7, 7);
-      qp('#2a2224', X + 12, Y - 2, 1, 3);
-      qp('#2a2224', X + 12, Y, 2, 1);
-    } else if (r.type === 'bath' && k < 3) {
-      qp('#c8ccd2', X + 4, Y - 2, 16, 1);
-      qp(S.blankets[k + 2], X + 6, Y - 1, 12, 9);
-    } else if (k === 1 || k === 2) {
-      // a painting: a lake, pines, a red barn; nobody's portrait
-      qp('#5a3a22', X + 5, Y - 5, 14, 12);
-      qp('#9ac0e0', X + 6, Y - 4, 12, 5);
-      qp(k === 1 ? '#3a6a8a' : '#6a9a4a', X + 6, Y + 1, 12, 5);
-      if (k === 1) {
-        qp('#2e5a3a', X + 7, Y - 2, 2, 4);
-        qp('#2e5a3a', X + 14, Y - 3, 2, 5);
+extend('roomFloorTile', function (next, Fm, t, x, y) {
+  const hh = Fm.hh;
+  if (!hh) return next(Fm, t, x, y);
+  const X = x * 24,
+    Y = y * 24,
+    z = hh.Z[y * Fm.W + x],
+    h = hash(x * 11 + Fm.seed, y * 7 + 5),
+    [k, c1, c2] = homeRoomFloor(hh, t === 'e' ? hh.Z[(y - 1) * Fm.W + x] : z);
+  homeFloorKind(k, c1, c2, X, Y, h);
+  for (const g of hh.rugs)
+    if (x >= g.x0 && x <= g.x1 && y >= g.y0 && y <= g.y1) {
+      const l = x === g.x0,
+        r = x === g.x1,
+        tp = y === g.y0,
+        bt = y === g.y1,
+        x0 = X + (l ? 3 : 0),
+        y0 = Y + (tp ? 3 : 0),
+        ww = 24 - (l ? 3 : 0) - (r ? 3 : 0),
+        hh2 = 24 - (tp ? 3 : 0) - (bt ? 3 : 0);
+      qp(g.c1, x0, y0, ww, hh2);
+      if (g.pat === 'braid') {
+        for (let i = 2; i < hh2; i += 4) qp((i + y) % 8 < 4 ? g.c2 : shade(g.c1, 0.2), x0, y0 + i, ww, 1);
       } else {
-        qp('#a83a2a', X + 9, Y - 2, 5, 4);
-        qp('#f4f0e4', X + 11, Y, 1, 2);
+        if (tp) qp(g.c2, x0, y0 + 2, ww, 2);
+        if (bt) qp(g.c2, x0, y0 + hh2 - 4, ww, 2);
+        if (l) qp(g.c2, x0 + 2, y0, 2, hh2);
+        if (r) qp(g.c2, x0 + ww - 4, y0, 2, hh2);
+        if (g.pat === 'orient' && (x + y) % 2) {
+          qp(g.c2, X + 10, Y + 10, 4, 4);
+          qp(shade(g.c1, 0.2), X + 11, Y + 11, 2, 2);
+        }
       }
-    } else if (k === 3 && r.type !== 'hall') {
-      qp('#3a3a3e', X + 10, Y - 4, 4, 1);
-      qp(['#e8c870', '#c8a060', '#7aa0c8'][x % 3], X + 6, Y - 3, 12, 9);
-      qp('#f4f0e4', X + 8, Y - 1, 8, 5);
-    } // a sampler
-  };
-}
-{
-  const _cp = roomCap;
-  roomCap = function (Fm, x, y) {
-    const hh = Fm.hh;
-    if (!hh) return _cp(Fm, x, y);
-    const X = x * 24,
-      Y = y * 24;
-    qp('#1c1618', X, Y, 24, 24);
-    qp(hh.S.cap, X + 4, Y, 16, 24);
-    qp(shade(hh.S.cap, -0.15), X + 4, Y + 20, 16, 4);
-  };
-}
-{
-  const _wn = roomWindow;
-  roomWindow = function (Fm, x, y) {
-    _wn(Fm, x, y);
-    const hh = Fm.hh;
-    if (!hh) return;
-    const X = x * 24,
-      Y = y * 24,
-      cc = hh.S.blankets[(Fm.seed + 3) % hh.S.blankets.length];
-    qp(cc, X + 1, Y + 2, 4, 15);
-    qp(cc, X + 19, Y + 2, 4, 15);
-    qp(shade(cc, -0.3), X + 1, Y + 1, 22, 2);
-  };
-}
-{
-  const _rp = roomProp;
-  roomProp = function (Fm, t, x, y) {
-    if (Fm.hh && typeof t === 'string' && t[0] === 'h' && t[1] === '_') return homeProp(Fm, t, x, y);
-    return _rp(Fm, t, x, y);
-  };
-}
+      break;
+    }
+  if (x === Fm.ex && y === Fm.ey) {
+    qp('#5a4a3a', X + 3, Y + 6, 18, 14);
+    qp('#6a5a48', X + 4, Y + 7, 16, 12);
+  }
+  if (t === 'e') {
+    qp('#3a2a1e', X + 2, Y + 3, 20, 14);
+    qp('#5a4030', X + 3, Y + 4, 18, 12);
+  }
+});
+extend('roomWallFace', function (next, Fm, x, y) {
+  const hh = Fm.hh;
+  if (!hh) return next(Fm, x, y);
+  const S = hh.S,
+    X = x * 24,
+    Y = y * 24,
+    z = hh.Z[(y + 1) * Fm.W + x],
+    wall = homeWallCol(hh, z),
+    r = z >= 0 ? hh.rooms[z] : null;
+  qp(wall, X, Y - 9, 24, 33);
+  qp(shade(wall, -0.06), X, Y - 9, 24, 2);
+  qp('#2a2224', X, Y - 9, 24, 1);
+  if (S.panel && r && (r.type === 'living' || r.type === 'den')) {
+    qp('#8a5a32', X, Y - 7, 24, 31);
+    for (let i = 3; i < 24; i += 6) qp('#6a4428', X + i, Y - 7, 1, 31);
+  }
+  if (r && r.type === 'bath') {
+    qp(S.bath[1], X, Y + 4, 24, 14);
+    for (let i = 0; i < 24; i += 6) qp(shade(S.bath[1], -0.12), X + i, Y + 4, 1, 14);
+    qp(shade(S.bath[1], -0.2), X, Y + 4, 24, 1);
+  }
+  qp(S.trim, X, Y + 19, 24, 5);
+  qp(shade(S.trim, -0.3), X, Y + 23, 24, 1);
+  const outside = !Fm.R[y - 1] || Fm.R[y - 1][x] === ' ' || Fm.R[y - 1][x] === undefined,
+    k = hash(x * 13 + Fm.seed, y * 3 + 1) % 10;
+  if (outside && (x + (Fm.seed & 1)) % 4 === 1) {
+    // a window in the back wall, curtains drawn back
+    qp('#f4f0e6', X + 3, Y - 6, 18, 18);
+    qp('#9ab8d0', X + 5, Y - 4, 14, 13);
+    qp('#f4f0e6', X + 11, Y - 4, 2, 13);
+    qp('rgba(255,255,255,.35)', X + 6, Y - 3, 3, 6);
+    const cc = S.blankets[(Fm.seed + x) % S.blankets.length];
+    qp(cc, X + 2, Y - 7, 4, 18);
+    qp(cc, X + 18, Y - 7, 4, 18);
+    qp(shade(cc, -0.3), X + 2, Y - 8, 20, 2);
+    return;
+  }
+  if (!r) return;
+  if (r.type === 'kitchen' && k === 0) {
+    qp('#2a2224', X + 8, Y - 4, 9, 9);
+    qp('#f4f2ea', X + 9, Y - 3, 7, 7);
+    qp('#2a2224', X + 12, Y - 2, 1, 3);
+    qp('#2a2224', X + 12, Y, 2, 1);
+  } else if (r.type === 'bath' && k < 3) {
+    qp('#c8ccd2', X + 4, Y - 2, 16, 1);
+    qp(S.blankets[k + 2], X + 6, Y - 1, 12, 9);
+  } else if (k === 1 || k === 2) {
+    // a painting: a lake, pines, a red barn; nobody's portrait
+    qp('#5a3a22', X + 5, Y - 5, 14, 12);
+    qp('#9ac0e0', X + 6, Y - 4, 12, 5);
+    qp(k === 1 ? '#3a6a8a' : '#6a9a4a', X + 6, Y + 1, 12, 5);
+    if (k === 1) {
+      qp('#2e5a3a', X + 7, Y - 2, 2, 4);
+      qp('#2e5a3a', X + 14, Y - 3, 2, 5);
+    } else {
+      qp('#a83a2a', X + 9, Y - 2, 5, 4);
+      qp('#f4f0e4', X + 11, Y, 1, 2);
+    }
+  } else if (k === 3 && r.type !== 'hall') {
+    qp('#3a3a3e', X + 10, Y - 4, 4, 1);
+    qp(['#e8c870', '#c8a060', '#7aa0c8'][x % 3], X + 6, Y - 3, 12, 9);
+    qp('#f4f0e4', X + 8, Y - 1, 8, 5);
+  } // a sampler
+});
+extend('roomCap', function (next, Fm, x, y) {
+  const hh = Fm.hh;
+  if (!hh) return next(Fm, x, y);
+  const X = x * 24,
+    Y = y * 24;
+  qp('#1c1618', X, Y, 24, 24);
+  qp(hh.S.cap, X + 4, Y, 16, 24);
+  qp(shade(hh.S.cap, -0.15), X + 4, Y + 20, 16, 4);
+});
+extend('roomWindow', function (next, Fm, x, y) {
+  next(Fm, x, y);
+  const hh = Fm.hh;
+  if (!hh) return;
+  const X = x * 24,
+    Y = y * 24,
+    cc = hh.S.blankets[(Fm.seed + 3) % hh.S.blankets.length];
+  qp(cc, X + 1, Y + 2, 4, 15);
+  qp(cc, X + 19, Y + 2, 4, 15);
+  qp(shade(cc, -0.3), X + 1, Y + 1, 22, 2);
+});
+extend('roomProp', function (next, Fm, t, x, y) {
+  if (Fm.hh && typeof t === 'string' && t[0] === 'h' && t[1] === '_') return homeProp(Fm, t, x, y);
+  return next(Fm, t, x, y);
+});
 function homeProp(Fm, t, x, y) {
   const m = Fm.hh.M.get(x + ',' + y);
   if (!m || m.ax !== x || m.ay !== y) return;

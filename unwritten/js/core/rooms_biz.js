@@ -138,18 +138,12 @@ for (const b of BLD) {
 }
 // a place that gets its own hook in a later file (the plants and the college in industry.js, the bars) keeps that hook
 const bzOwn = b => !!(b && BZ.has(b.id) && !ROOM_HOOK[b.name] && !ROOM_HOOK[b.addr]);
-{
-  const _re = roomEligible;
-  roomEligible = function (b) {
-    return _re(b) || bzOwn(b);
-  };
-}
-{
-  const _rh = roomHook;
-  roomHook = function (b) {
-    return bzOwn(b) ? bzHook(b, BZ.get(b.id)) : _rh(b);
-  };
-}
+extend('roomEligible', function (next, b) {
+  return next(b) || bzOwn(b);
+});
+extend('roomHook', function (next, b) {
+  return bzOwn(b) ? bzHook(b, BZ.get(b.id)) : next(b);
+});
 ROOM_DOOR = null; // rebuilt with these doors the first time it's asked
 ['b_dr', 'b_mat', 'b_rug'].forEach(t => ROOM_WALK.add(t));
 
@@ -1978,19 +1972,16 @@ function bzHook(b, c) {
   if (nm && /public safety/i.test(nm)) h.lobby = [26, 14];
   return (BZ_HOOKS[b.id] = h);
 }
-{
-  const _rf = roomFloor;
-  roomFloor = function (b) {
-    const fresh = !FIG_FLOORS['room' + b.id],
-      id = _rf(b);
-    if (id && fresh && bzOwn(b)) {
-      const Fm = ROOMS[id];
-      Fm.rows = Fm.R;
-      FIG_FLOORS[id].rows = Fm.R;
-    }
-    return id;
-  };
-}
+extend('roomFloor', function (next, b) {
+  const fresh = !FIG_FLOORS['room' + b.id],
+    id = next(b);
+  if (id && fresh && bzOwn(b)) {
+    const Fm = ROOMS[id];
+    Fm.rows = Fm.R;
+    FIG_FLOORS[id].rows = Fm.R;
+  }
+  return id;
+});
 
 // ---------- looking at things, and where you are ----------
 const BZ_LOOK = {
@@ -2201,31 +2192,28 @@ function bzFloorTile(Fm, s, x, y) {
       break;
   }
 }
-{
-  const _ft = roomFloorTile;
-  roomFloorTile = function (Fm, t, x, y) {
-    const S = Fm.bz;
-    if (!S) return _ft(Fm, t, x, y);
-    const s = S.fs[y * Fm.W + x];
-    if (s) bzFloorTile(Fm, s, x, y);
-    else _ft(Fm, t, x, y);
-    const X = x * 24,
-      Y = y * 24;
-    if (s && t === 'e') {
-      qp('#3a3236', X + 2, Y + 3, 20, 14);
-      qp('#4a4046', X + 3, Y + 4, 18, 12);
-    } else if (t === 'b_dr') {
-      qp('#8a7a6a', X, Y + 10, 24, 4);
-      qp('#a89a8a', X, Y + 10, 24, 1);
-    } else if (t === 'b_mat') {
-      qp('#1a4a7a', X + 1, Y + 1, 22, 22);
-      qp('#2a5a8a', X + 2, Y + 2, 20, 1);
-    } else if (t === 'b_rug') {
-      qp(['#e04a4a', '#f0c040', '#3a8ad8', '#50b050'][(x + y) % 4], X, Y, 24, 24);
-      qp('rgba(255,255,255,.25)', X + 8, Y + 8, 8, 8);
-    }
-  };
-}
+extend('roomFloorTile', function (next, Fm, t, x, y) {
+  const S = Fm.bz;
+  if (!S) return next(Fm, t, x, y);
+  const s = S.fs[y * Fm.W + x];
+  if (s) bzFloorTile(Fm, s, x, y);
+  else next(Fm, t, x, y);
+  const X = x * 24,
+    Y = y * 24;
+  if (s && t === 'e') {
+    qp('#3a3236', X + 2, Y + 3, 20, 14);
+    qp('#4a4046', X + 3, Y + 4, 18, 12);
+  } else if (t === 'b_dr') {
+    qp('#8a7a6a', X, Y + 10, 24, 4);
+    qp('#a89a8a', X, Y + 10, 24, 1);
+  } else if (t === 'b_mat') {
+    qp('#1a4a7a', X + 1, Y + 1, 22, 22);
+    qp('#2a5a8a', X + 2, Y + 2, 20, 1);
+  } else if (t === 'b_rug') {
+    qp(['#e04a4a', '#f0c040', '#3a8ad8', '#50b050'][(x + y) % 4], X, Y, 24, 24);
+    qp('rgba(255,255,255,.25)', X + 8, Y + 8, 8, 8);
+  }
+});
 
 // ---------- drawing: things ----------
 const BZ_MCOL = {
@@ -2764,10 +2752,7 @@ function bzProp(Fm, t, x, y) {
       break;
   }
 }
-{
-  const _rp = roomProp;
-  roomProp = function (Fm, t, x, y) {
-    if (typeof t === 'string' && t.length > 2 && t[0] === 'b' && t[1] === '_') return bzProp(Fm, t, x, y);
-    return _rp(Fm, t, x, y);
-  };
-}
+extend('roomProp', function (next, Fm, t, x, y) {
+  if (typeof t === 'string' && t.length > 2 && t[0] === 'b' && t[1] === '_') return bzProp(Fm, t, x, y);
+  return next(Fm, t, x, y);
+});

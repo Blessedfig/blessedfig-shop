@@ -141,8 +141,7 @@
     }
     return (GPAT = ctx.createPattern(c, 'repeat'));
   };
-  const _ds = drawStreets;
-  drawStreets = function () {
+  extend('drawStreets', function (next) {
     if (camX < 725 && camX + SW / T > 690 && camY < 1190 && camY + SH / T > 1165) {
       const p = gravel();
       p.setTransform(new DOMMatrix().translateSelf(-Math.round(camX * T) % 16, -Math.round(camY * T) % 16));
@@ -159,7 +158,7 @@
       ctx.lineWidth = 2;
       ctx.stroke();
     }
-    _ds();
+    next();
     if (Math.abs(BRIDGE.x - camX - SW / T / 2) < SW / T && Math.abs(BRIDGE.y0 - camY - SH / T / 2) < SH / T) {
       // plank deck with side rails
       const X0 = Math.round((BRIDGE.x - BRIDGE.w / 2 - camX) * T),
@@ -176,7 +175,7 @@
         F('#4a3626', X1, y - 4, 2, 5);
       }
     }
-  };
+  });
   // the chain-link fence on the pads' edge, in short runs so it sorts in front of and behind the player properly;
   // gates: the west side by the shelter, and the north side onto the drive
   const GATES = [
@@ -208,9 +207,8 @@
         PROPS.splice(i, 1);
   }
   PROPS.sort((a, b) => a.y - b.y);
-  const _dp = drawProp;
-  drawProp = function (p) {
-    if (p.k !== 'chainlink') return _dp(p);
+  extend('drawProp', function (next, p) {
+    if (p.k !== 'chainlink') return next(p);
     const h = PM * 3.0,
       X1 = p.x1 * T,
       Y1 = p.y1 * T,
@@ -267,5 +265,5 @@
     ctx.lineTo(X2, Y2 - h);
     ctx.stroke(); // top rail
     F('#6a6e74', Math.round(X1) - 1, Math.round(Y1 - h), 3, Math.round(h)); // post
-  };
+  });
 })();

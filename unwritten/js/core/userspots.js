@@ -147,9 +147,8 @@
   for (const f of FIXQ)
     if (['user', 'retail', 'food', 'gas', 'dg', 'ix_w', 'ix_e', 'hs'].includes(f.area))
       for (const k in f.tiles || {}) if (f.tiles[k] === TL.PAVED && TT[+k] === TL.PAVED) CONC.add(+k);
-  const _dt = drawTownTile;
-  drawTownTile = function (x, y, sx, sy) {
-    const r = _dt(x, y, sx, sy),
+  extend('drawTownTile', function (next, x, y, sx, sy) {
+    const r = next(x, y, sx, sy),
       i = y * TW + x;
     if (CONC.has(i) && !TB[i]) {
       const n = Math.ceil(T / 16);
@@ -177,10 +176,9 @@
       if (g(tAt(x + 1, y))) R(sx + T - 2, sy, 2, T, E);
     }
     return r;
-  };
+  });
 
-  const _dp = drawProp;
-  drawProp = function (p) {
+  extend('drawProp', function (next, p) {
     if (p.k === 'us_tbsign') {
       // a pole sign: grey pole, purple panel, white letters
       const X = Math.round(p.x * T),
@@ -205,16 +203,15 @@
       ctx.restore();
       return;
     }
-    return _dp(p);
-  };
-  const _look = lookAt;
-  lookAt = function (x, y) {
+    return next(p);
+  });
+  extend('lookAt', function (next, x, y) {
     const cx = (x + 0.5) / CPD,
       cy = (y + 0.5) / CPD;
     if (PROPS.some(p => p.k === 'us_tbsign' && Math.hypot(p.x - cx, p.y - cy) < 1.2))
       return say([['', 'The pole sign reads TACO BELL.']]);
-    return _look(x, y);
-  };
+    return next(x, y);
+  });
 })();
 // the old McDonald's record at 332 Superior St is gone (a Dollar General stands there now, js/data/fixes/dg.js): no old name left on the map
 {

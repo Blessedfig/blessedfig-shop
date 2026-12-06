@@ -133,20 +133,18 @@ function postcardSave() {
 for (const k of ['walk', 'inside']) {
   const M = MODES[k];
   if (!M) continue;
-  const _u = M.update;
-  M.update = function () {
+  extendMethod(M, 'update', function (next) {
     if (pressed.postcard && !DLG) {
       pressed.postcard = false;
       setTimeout(postcardSave, 0);
     }
-    return _u.call(this);
-  };
+    return next.call(this);
+  });
 }
 // the same from the menu (phones have no P key): CONFIG > SEND A POSTCARD, after HOW TO PLAY
 if (typeof pmConfig === 'function') {
-  const _pc = pmConfig;
-  pmConfig = function () {
-    _pc();
+  extend('pmConfig', function (next) {
+    next();
     if (PMN && PMN.view && PMN.view.kind === 'list')
       PMN.view.rows.splice(1, 0, {
         t: 'SEND A POSTCARD',
@@ -157,5 +155,5 @@ if (typeof pmConfig === 'function') {
           setTimeout(postcardSave, 50);
         },
       });
-  };
+  });
 }

@@ -400,8 +400,7 @@
     }
     return (GP = ctx.createPattern(c, 'repeat'));
   };
-  const _dsq = drawStreets;
-  drawStreets = function () {
+  extend('drawStreets', function (next) {
     if (camX < FB[2] && camX + SW / T > FB[0] && camY < FB[3] && camY + SH / T > FB[1]) {
       const pat = gravel();
       pat.setTransform(new DOMMatrix().translateSelf(-Math.round(camX * T) % 32, -Math.round(camY * T) % 32));
@@ -432,12 +431,11 @@
         ctx.stroke();
       } // settling ponds: silty green-brown water
     }
-    _dsq();
-  };
+    next();
+  });
   PROPS.push({ k: 'qplant', x: 2810 / 4, y: 5112 / 4, reach: 3 });
   PROPS.sort((a, b) => a.y - b.y);
-  const _dp = drawProp;
-  drawProp = function (p) {
+  extend('drawProp', function (next, p) {
     if (p.k === 'qpile') {
       const X = p.cx * T,
         Y = p.cy * T,
@@ -518,8 +516,8 @@
       F('#c8a030', X - m(1), Y - m(12), m(2), m(2));
       return;
     }
-    return _dp(p);
-  };
+    return next(p);
+  });
   SPORT_SAY &&
     (window.QUARRY_SAY =
       'A gravel pit: stockpiles of sand and crushed stone, settling ponds, and a conveyor plant.');

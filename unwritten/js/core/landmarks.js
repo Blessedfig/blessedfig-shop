@@ -143,14 +143,11 @@ function drawPhotoCard(key, credit) {
   txt(credit || '', x + w / 2, y + 152, 'rgba(255,255,255,.75)', 'center', SMALL);
 }
 // the courthouse tower and the museum's white portico, drawn with the building (world pixels)
-{
-  const _db = drawBuilding;
-  drawBuilding = function (b) {
-    _db(b);
-    if (b.landmark === 'court') drawCourtTower(b);
-    if (b.landmark === 'museum') drawPortico(b);
-  };
-}
+extend('drawBuilding', function (next, b) {
+  next(b);
+  if (b.landmark === 'court') drawCourtTower(b);
+  if (b.landmark === 'museum') drawPortico(b);
+});
 function drawCourtTower(b) {
   // the tower stands over the main entrance (the front), as in the photos
   const s = b.style,
@@ -233,34 +230,28 @@ function drawPortico(b) {
 // 808, next door to the west: a white two-storey front with large upper windows.
 // FACADES now lives in js/data/facades.js (street facts by address).
 applyFacades();
-{
-  const _db2 = drawBuilding;
-  drawBuilding = function (b) {
-    _db2(b);
-    const s = b.style;
-    if (!s || (b.face !== 'S' && b.face !== 'N')) return;
-    if (s.cornice) drawCornice(b, s);
-    if (s.metalBand) drawMetalBand(b, s);
-    if (s.pediment) drawPediment(b, s);
-  };
-}
-{
-  const _db3 = drawBuilding;
-  drawBuilding = function (b) {
-    const s0 = b.style;
-    if (s0 && s0.canopyOnly) {
-      if (!s0.canopy) s0.canopy = [b.pxMin, b.pyMin, b.pxMax, b.pyMax, s0.canopyH || 4.6];
-      drawCanopy(s0);
-      return;
-    }
-    _db3(b);
-    const s = b.style;
-    if (!s) return;
-    if (s.canopy) drawCanopy(s);
-    if (s.dome) drawDome(b, s);
-    if (s.skyway) drawSkyway(s);
-  };
-}
+extend('drawBuilding', function (next, b) {
+  next(b);
+  const s = b.style;
+  if (!s || (b.face !== 'S' && b.face !== 'N')) return;
+  if (s.cornice) drawCornice(b, s);
+  if (s.metalBand) drawMetalBand(b, s);
+  if (s.pediment) drawPediment(b, s);
+});
+extend('drawBuilding', function (next, b) {
+  const s0 = b.style;
+  if (s0 && s0.canopyOnly) {
+    if (!s0.canopy) s0.canopy = [b.pxMin, b.pyMin, b.pxMax, b.pyMax, s0.canopyH || 4.6];
+    drawCanopy(s0);
+    return;
+  }
+  next(b);
+  const s = b.style;
+  if (!s) return;
+  if (s.canopy) drawCanopy(s);
+  if (s.dome) drawDome(b, s);
+  if (s.skyway) drawSkyway(s);
+});
 function drawDome(b, s) {
   // a low dark dome over the entrance, near the street side of the roof
   const cx = ((b.pxMin + b.pxMax) / 2 + (s.domeDx || 0)) * T,

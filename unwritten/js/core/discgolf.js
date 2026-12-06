@@ -58,29 +58,23 @@ const DG_SPOT = (() => {
 })();
 PROPS.push({ x: DG_SPOT.x + 1.2, y: DG_SPOT.y + 0.4, k: 'dgbasket', dg: 1 });
 PROPS.sort((a, b) => a.y - b.y);
-{
-  const _dp = drawProp;
-  drawProp = function (p) {
-    if (p.k !== 'dgbasket') return _dp(p);
-    const x = Math.round(p.x * T),
-      y = Math.round(p.y * T),
-      m = v => Math.round(v * PM);
-    F('rgba(0,0,0,.22)', x - 6, y - 1, 13, 3);
-    F('#8a8a92', x - 1, y - m(1.5), 2, m(1.5));
-    F('#d8d040', x - 7, y - m(1.5) - 2, 15, 3);
-    for (let i = -6; i <= 6; i += 3) F('#c8c8d0', x + i, y - m(1.5) - 10, 1, 8);
-    F('#c8c8d0', x - 7, y - m(1.5) - 12, 15, 2);
-    F('#d8d040', x - 7, y - m(0.9), 15, 3);
-    F('#a8a8b0', x - 6, y - m(0.9) + 3, 13, 2);
-  };
-}
-{
-  const _la = lookAt;
-  lookAt = function (x, y) {
-    if (mode === 'walk' && !DLG && Math.hypot(x - DG_SPOT.x - 1, y - DG_SPOT.y) < 3) return dgIntro();
-    return _la(x, y);
-  };
-}
+extend('drawProp', function (next, p) {
+  if (p.k !== 'dgbasket') return next(p);
+  const x = Math.round(p.x * T),
+    y = Math.round(p.y * T),
+    m = v => Math.round(v * PM);
+  F('rgba(0,0,0,.22)', x - 6, y - 1, 13, 3);
+  F('#8a8a92', x - 1, y - m(1.5), 2, m(1.5));
+  F('#d8d040', x - 7, y - m(1.5) - 2, 15, 3);
+  for (let i = -6; i <= 6; i += 3) F('#c8c8d0', x + i, y - m(1.5) - 10, 1, 8);
+  F('#c8c8d0', x - 7, y - m(1.5) - 12, 15, 2);
+  F('#d8d040', x - 7, y - m(0.9), 15, 3);
+  F('#a8a8b0', x - 6, y - m(0.9) + 3, 13, 2);
+});
+extend('lookAt', function (next, x, y) {
+  if (mode === 'walk' && !DLG && Math.hypot(x - DG_SPOT.x - 1, y - DG_SPOT.y) < 3) return dgIntro();
+  return next(x, y);
+});
 function dgIntro() {
   G.dg = G.dg || { best: {}, rounds: 0, aces: 0 };
   const b = G.dg.best,

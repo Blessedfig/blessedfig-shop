@@ -537,23 +537,19 @@ function drawCarsMoving() {
     ctx.restore();
   }
 }
-{
-  const _ds = drawStreets;
-  drawStreets = function () {
-    _ds();
-    if (mode !== 'walk' || typeof G === 'undefined' || !G || (typeof INSIDE !== 'undefined' && INSIDE))
-      return;
-    const dt = lifeDt();
-    lifeCars(dt);
-    lifeBirds(dt);
-    lifeDucks(dt);
-    lifeFlock(dt);
-    drawCarsMoving();
-    for (const d of LIFE.ducks) if (inView(d.x, d.y, 20)) drawDuck(d);
-    for (const b of LIFE.birds)
-      if (!b.fly && inView(b.x, b.y, 20)) drawBird(b, (b.x / 4 - camX) * T, (b.y / 4 - camY) * T);
-  };
-}
+extend('drawStreets', function (next) {
+  next();
+  if (mode !== 'walk' || typeof G === 'undefined' || !G || (typeof INSIDE !== 'undefined' && INSIDE)) return;
+  const dt = lifeDt();
+  lifeCars(dt);
+  lifeBirds(dt);
+  lifeDucks(dt);
+  lifeFlock(dt);
+  drawCarsMoving();
+  for (const d of LIFE.ducks) if (inView(d.x, d.y, 20)) drawDuck(d);
+  for (const b of LIFE.birds)
+    if (!b.fly && inView(b.x, b.y, 20)) drawBird(b, (b.x / 4 - camX) * T, (b.y / 4 - camY) * T);
+});
 {
   const _dl = drawTownLabels; // things in the air go over the roofs
   drawTownLabels = function (cx, cy) {

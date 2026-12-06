@@ -477,34 +477,28 @@ for (const name of Object.keys(SCHOOLS)) {
 }
 for (const b of BLD) if (b.name && SCHOOLS[b.name]) b.enter = b.enter || 1;
 // a record of real places visited, for the projects (the museum, the library, the wood lab...)
-{
-  const _er = enterRoom;
-  enterRoom = function (b) {
-    if (G) {
-      eduState();
-      G.edu.v = G.edu.v || {};
-      if (b && b.name) G.edu.v[b.name] = 1;
-    }
-    return _er(b);
-  };
-}
+extend('enterRoom', function (next, b) {
+  if (G) {
+    eduState();
+    G.edu.v = G.edu.v || {};
+    if (b && b.name) G.edu.v[b.name] = 1;
+  }
+  return next(b);
+});
 function eduVisited(name) {
   return !!(G && G.edu && G.edu.v && G.edu.v[name]);
 }
 // the bookstore isn't a room (enterFig has its own floors): a word with Christian at the counter counts as the sales visit
-{
-  const _fl = figLook;
-  figLook = function (x, y) {
-    try {
-      if (G && G.inside && G.inside.f === 'main' && figChristianHere()) {
-        const t = figTile(x, y);
-        if (t === 'X' || ((t === 'c' || t === 'k') && y === 18)) {
-          eduState();
-          G.edu.v = G.edu.v || {};
-          G.edu.v['The Blessed Fig Tree'] = 1;
-        }
+extend('figLook', function (next, x, y) {
+  try {
+    if (G && G.inside && G.inside.f === 'main' && figChristianHere()) {
+      const t = figTile(x, y);
+      if (t === 'X' || ((t === 'c' || t === 'k') && y === 18)) {
+        eduState();
+        G.edu.v = G.edu.v || {};
+        G.edu.v['The Blessed Fig Tree'] = 1;
       }
-    } catch (e) {}
-    return _fl(x, y);
-  };
-}
+    }
+  } catch (e) {}
+  return next(x, y);
+});

@@ -509,95 +509,92 @@ function propCD(id) {
 
 // ---------- owning a place: the deed in your bag ----------
 function propTick() {} // owning has no income yet; a hook for whatever Christian decides
-{
-  const _bu = bagUse;
-  bagUse = function (id) {
-    const d = ITEMS[id];
-    if (!d || d.kind !== 'deed') return _bu(id);
-    const pid = id.slice(5),
-      L = LISTINGS[pid],
-      P = (G.props || {})[pid] || {},
-      now = Date.now(),
-      o = [];
-    if (pid === 'plot')
-      o.push({
-        t: 'Dig potatoes',
-        f: () => {
-          if (now - (P.last || 0) < 7 * DAY_MS)
-            return say(
-              [
-                [
-                  '',
-                  'You dug here this week. Give the plants time. Next dig: ' +
-                    dayStr(P.last + 7 * DAY_MS) +
-                    '.',
-                ],
-              ],
-              bagOpen
-            );
-          P.last = now;
-          bagAdd('potatoes');
-          saveGame();
-          say(
-            [['', 'You dig along the row. Antigo silt loam, soft and dark. A good sack of potatoes!']],
-            bagOpen
-          );
-        },
-      });
-    if (pid === 'cabin')
-      o.push({
-        t: 'Head up north',
-        f: () => {
-          if (now - (P.last || 0) < DAY_MS)
-            return say([['', 'You were just up there. The cabin will keep until tomorrow.']], bagOpen);
-          P.last = now;
-          G.rested = now;
-          saveGame();
-          say(
-            [
-              ['', 'A loon calls across the lake. The woodstove ticks. You sleep like a log.'],
-              ['', '(A rest. Everyone in the party is back to full.)'],
-            ],
-            bagOpen
-          );
-        },
-      });
-    if (pid === 'house')
-      o.push({
-        t: 'Go home and rest',
-        f: () => {
-          G.rested = now;
-          saveGame();
-          say(
-            [
-              ['', 'You kick off your shoes on the porch. Home.'],
-              ['', '(A rest. Everyone in the party is back to full.)'],
-            ],
-            bagOpen
-          );
-        },
-      });
-    o.push(
-      {
-        t: 'Read the deed',
-        f: () =>
-          say(
+extend('bagUse', function (next, id) {
+  const d = ITEMS[id];
+  if (!d || d.kind !== 'deed') return next(id);
+  const pid = id.slice(5),
+    L = LISTINGS[pid],
+    P = (G.props || {})[pid] || {},
+    now = Date.now(),
+    o = [];
+  if (pid === 'plot')
+    o.push({
+      t: 'Dig potatoes',
+      f: () => {
+        if (now - (P.last || 0) < 7 * DAY_MS)
+          return say(
             [
               [
                 '',
-                'A deed to the ' +
-                  L.name +
-                  ', recorded with the Langlade County Register of Deeds. Made up for the game.',
+                'You dug here this week. Give the plants time. Next dig: ' +
+                  dayStr(P.last + 7 * DAY_MS) +
+                  '.',
               ],
             ],
             bagOpen
-          ),
+          );
+        P.last = now;
+        bagAdd('potatoes');
+        saveGame();
+        say(
+          [['', 'You dig along the row. Antigo silt loam, soft and dark. A good sack of potatoes!']],
+          bagOpen
+        );
       },
-      { t: 'Close', f: bagOpen }
-    );
-    ask('Deed: the ' + L.name + '.', o);
-  };
-}
+    });
+  if (pid === 'cabin')
+    o.push({
+      t: 'Head up north',
+      f: () => {
+        if (now - (P.last || 0) < DAY_MS)
+          return say([['', 'You were just up there. The cabin will keep until tomorrow.']], bagOpen);
+        P.last = now;
+        G.rested = now;
+        saveGame();
+        say(
+          [
+            ['', 'A loon calls across the lake. The woodstove ticks. You sleep like a log.'],
+            ['', '(A rest. Everyone in the party is back to full.)'],
+          ],
+          bagOpen
+        );
+      },
+    });
+  if (pid === 'house')
+    o.push({
+      t: 'Go home and rest',
+      f: () => {
+        G.rested = now;
+        saveGame();
+        say(
+          [
+            ['', 'You kick off your shoes on the porch. Home.'],
+            ['', '(A rest. Everyone in the party is back to full.)'],
+          ],
+          bagOpen
+        );
+      },
+    });
+  o.push(
+    {
+      t: 'Read the deed',
+      f: () =>
+        say(
+          [
+            [
+              '',
+              'A deed to the ' +
+                L.name +
+                ', recorded with the Langlade County Register of Deeds. Made up for the game.',
+            ],
+          ],
+          bagOpen
+        ),
+    },
+    { t: 'Close', f: bagOpen }
+  );
+  ask('Deed: the ' + L.name + '.', o);
+});
 
 // the realtor's desk now sells; both of CR Realty's storefronts share the hook
 ROOM_HOOK['CR Realty'] = {

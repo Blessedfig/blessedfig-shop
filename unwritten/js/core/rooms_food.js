@@ -419,10 +419,9 @@ for (const p of FOOD_PLACES) {
       shoes: '#2a2224',
     },
   });
-  const _df = drawFolk;
-  drawFolk = function (who, cx, by, t) {
+  extend('drawFolk', function (next, who, cx, by, t) {
     // a crew cap or a blaze-orange hunting cap
-    _df(who, cx, by, t);
+    next(who, cx, by, t);
     const S = FOLKS[who];
     if (!S || !S.fcap) return;
     const bob = (t >> 5) % 2,
@@ -431,7 +430,7 @@ for (const p of FOOD_PLACES) {
     R(S.fcap, -8, -40 + bob, 16, 5);
     R('#1a1418', -9, -36 + bob, 18, 2);
     R(shade(S.fcap, -0.3), -8, -36 + bob, 16, 1);
-  };
+  });
 }
 // ---------- hooking into the room system ----------
 for (const p of FOOD_PLACES)
@@ -465,32 +464,23 @@ for (const p of FOOD_PLACES)
 for (const p of FOOD_PLACES)
   KIND_ZONE['f_' + p.key] = p.type === 'gas' ? 'STORE' : p.type === 'pizza' ? 'LOBBY' : 'DINING ROOM';
 ROOM_WALK.add('f_mat');
-{
-  const _re = roomEligible;
-  roomEligible = function (b) {
-    return (!!b && FOOD_BY_ID.has(b.id)) || _re(b);
-  };
-}
-{
-  const _rh = roomHook;
-  roomHook = function (b) {
-    const p = b && FOOD_BY_ID.get(b.id);
-    return p ? FOOD_HOOK(p) : _rh(b);
-  };
-}
+extend('roomEligible', function (next, b) {
+  return (!!b && FOOD_BY_ID.has(b.id)) || next(b);
+});
+extend('roomHook', function (next, b) {
+  const p = b && FOOD_BY_ID.get(b.id);
+  return p ? FOOD_HOOK(p) : next(b);
+});
 // a room's rows as strings, one character a tile, for the code that reads them that way (a multi-letter token reads as '#')
-{
-  const _rf = roomFloor;
-  roomFloor = function (b) {
-    const id = _rf(b);
-    const Fm = id && ROOMS[id];
-    if (Fm && Fm.R.some(r => r.some(t => t.length > 1))) {
-      Fm.rows = Fm.R.map(r => r.map(t => (t.length > 1 ? '#' : t)).join(''));
-      FIG_FLOORS[id].rows = Fm.rows;
-    }
-    return id;
-  };
-}
+extend('roomFloor', function (next, b) {
+  const id = next(b);
+  const Fm = id && ROOMS[id];
+  if (Fm && Fm.R.some(r => r.some(t => t.length > 1))) {
+    Fm.rows = Fm.R.map(r => r.map(t => (t.length > 1 ? '#' : t)).join(''));
+    FIG_FLOORS[id].rows = Fm.rows;
+  }
+  return id;
+});
 for (const p of FOOD_PLACES) if (p.b && p.b.name) p.b.enter = p.b.enter || 1;
 ROOM_DOOR = null; // the door list is rebuilt with these doors in it
 const FOOD_HOOKS = {};
@@ -1151,31 +1141,25 @@ function foodLook(F, x, y, n) {
   return false;
 }
 // ---------- drawing ----------
-{
-  const _ft = roomFloorTile;
-  roomFloorTile = function (Fm, t, x, y) {
-    if (Fm.fFood && Fm.fKitchen && Fm.fKitchen(x, y) && t !== '.' && t !== 'e') {
-      qp((x + y) % 2 ? '#c4beb4' : '#b4aea4', x * 24, y * 24, 24, 24);
-      qp('#a49e94', x * 24, y * 24 + 23, 24, 1);
-      return;
-    } // quarry tile in the back
-    _ft(Fm, t, x, y);
-    if (t === 'f_mat') {
-      const X = x * 24,
-        Y = y * 24;
-      qp('#2a2a30', X, Y + 2, 24, 20);
-      qp('#3a3a42', X, Y + 4, 24, 1);
-      qp('#3a3a42', X, Y + 18, 24, 1);
-    }
-  };
-}
-{
-  const _rp = roomProp;
-  roomProp = function (Fm, t, x, y) {
-    if (t.length > 2 && t[0] === 'f' && t[1] === '_' && Fm.fp) return foodProp(Fm, t, x, y);
-    return _rp(Fm, t, x, y);
-  };
-}
+extend('roomFloorTile', function (next, Fm, t, x, y) {
+  if (Fm.fFood && Fm.fKitchen && Fm.fKitchen(x, y) && t !== '.' && t !== 'e') {
+    qp((x + y) % 2 ? '#c4beb4' : '#b4aea4', x * 24, y * 24, 24, 24);
+    qp('#a49e94', x * 24, y * 24 + 23, 24, 1);
+    return;
+  } // quarry tile in the back
+  next(Fm, t, x, y);
+  if (t === 'f_mat') {
+    const X = x * 24,
+      Y = y * 24;
+    qp('#2a2a30', X, Y + 2, 24, 20);
+    qp('#3a3a42', X, Y + 4, 24, 1);
+    qp('#3a3a42', X, Y + 18, 24, 1);
+  }
+});
+extend('roomProp', function (next, Fm, t, x, y) {
+  if (t.length > 2 && t[0] === 'f' && t[1] === '_' && Fm.fp) return foodProp(Fm, t, x, y);
+  return next(Fm, t, x, y);
+});
 const FOOD_PICS = ['#c87a3a', '#e8c040', '#7aa040', '#d84a3a', '#f0e0b0', '#8a5a30'];
 function foodProp(Fm, t, x, y) {
   const X = x * 24,

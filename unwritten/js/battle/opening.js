@@ -306,9 +306,8 @@ function crBegin() {
 
 // the title screen without THE STORE (the bookstore playstyle's own save stays on the device, unused)
 {
-  const _te = MODES.title.enter;
-  MODES.title.enter = function () {
-    _te.call(this);
+  extendMethod(MODES.title, 'enter', function (next) {
+    next.call(this);
     this.opts = this.opts.filter(o => o !== 'THE STORE');
-  };
+  });
 }

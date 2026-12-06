@@ -1434,18 +1434,14 @@ function roomDoorAt(x, y) {
   return ROOM_DOOR.get(y * TW * CPD + x) || null;
 }
 const ROOM_BASE_DOOR = doorEnter;
+extend('doorEnter', function (next, x, y) {
+  const r = next(x, y);
+  if (r) return r;
+  const e = roomDoorAt(x, y);
+  return e ? () => enterRoom(e.b) : null;
+});
 {
-  const _de = doorEnter;
-  doorEnter = function (x, y) {
-    const r = _de(x, y);
-    if (r) return r;
-    const e = roomDoorAt(x, y);
-    return e ? () => enterRoom(e.b) : null;
-  };
-}
-{
-  const _wu = MODES.walk.update;
-  MODES.walk.update = function () {
+  extendMethod(MODES.walk, 'update', function (next) {
     if (ROOM_HOLD && !held[ROOM_HOLD]) ROOM_HOLD = null;
     if (!DLG && P.t === 0 && !pressed.a) {
       const d = dirHeld();
@@ -1460,21 +1456,18 @@ const ROOM_BASE_DOOR = doorEnter;
         }
       }
     }
-    return _wu.call(this);
-  };
+    return next.call(this);
+  });
 }
 // a saved game that ends inside one of these rooms rebuilds it on load
-{
-  const _lg = loadGame;
-  loadGame = function () {
-    const s = _lg();
-    if (s && s.inside && /^room\d+$/.test(s.inside.f) && !FIG_FLOORS[s.inside.f]) {
-      const b = BLD[+s.inside.f.slice(4) - 1];
-      if (!b || !roomFloor(b)) {
-        s.inside = null;
-      }
+extend('loadGame', function (next) {
+  const s = next();
+  if (s && s.inside && /^room\d+$/.test(s.inside.f) && !FIG_FLOORS[s.inside.f]) {
+    const b = BLD[+s.inside.f.slice(4) - 1];
+    if (!b || !roomFloor(b)) {
+      s.inside = null;
     }
-    return s;
-  };
-}
+  }
+  return s;
+});
 for (const b of BLD) if (roomEligible(b) && b.name) b.enter = b.enter || 1;

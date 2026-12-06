@@ -223,31 +223,28 @@ function encFight(a) {
 }
 
 // ---------- freed Mill floors can be walked again, to level ----------
-{
-  const _me = millEnter;
-  millEnter = function (i) {
-    const S = millState(),
-      c = MILL_CHAPTERS[i];
-    if (!S.done[c.id]) return _me(i);
-    S.at = i;
-    MILL_ROWS = null;
-    S.clr[c.id] = S.clr[c.id] || {};
-    c.rooms.forEach((r, k) => {
-      S.clr[c.id][k + 1] = 1;
-    });
-    const [x, y] = millStart();
-    G.inside = { f: 'mill', x, y };
-    G.dir = 'up';
-    P.t = 0;
-    P.mx = P.my = 0;
-    encReset(4);
-    saveGame();
-    say([
-      ['', 'The floor is quiet now, but echoes of its tropes still wander the halls.'],
-      ['', 'CHAPTER ' + (i + 1) + ' · ' + c.title + ' · LV ' + millLv(c) + ' · echoes only'],
-    ]);
-  };
-}
+extend('millEnter', function (next, i) {
+  const S = millState(),
+    c = MILL_CHAPTERS[i];
+  if (!S.done[c.id]) return next(i);
+  S.at = i;
+  MILL_ROWS = null;
+  S.clr[c.id] = S.clr[c.id] || {};
+  c.rooms.forEach((r, k) => {
+    S.clr[c.id][k + 1] = 1;
+  });
+  const [x, y] = millStart();
+  G.inside = { f: 'mill', x, y };
+  G.dir = 'up';
+  P.t = 0;
+  P.mx = P.my = 0;
+  encReset(4);
+  saveGame();
+  say([
+    ['', 'The floor is quiet now, but echoes of its tropes still wander the halls.'],
+    ['', 'CHAPTER ' + (i + 1) + ' · ' + c.title + ' · LV ' + millLv(c) + ' · echoes only'],
+  ]);
+});
 
 // ---------- THE ENDLESS STACKS ----------
 const STACK_POOL = Object.keys(FOES).filter(id => !FOES[id].boss && id !== 'heavybag' && id !== 'tater');
@@ -530,29 +527,26 @@ FIG_FLOORS.stacks = {
   };
 }
 // the way down: the Mill door's list gets one more line once the first floor is freed
-{
-  const _md = millDoor;
-  millDoor = function () {
-    if (!millDoorShown() || !stacksOpen()) return _md();
-    const _ask = ask;
-    ask = function (q, opts) {
-      ask = _ask;
-      const S = stacksState(),
-        i = opts.length - 1;
-      opts.splice(i, 0, {
-        t: 'THE ENDLESS STACKS · FLOOR ' + S.d + (S.best > S.d ? ' (deepest ' + S.best + ')' : ''),
-        f: () =>
-          stacksGo(
-            S.d,
-            'Below the Mill, a stair you did not notice before. It goes down further than the building should.'
-          ),
-      });
-      return _ask(q, opts);
-    };
-    try {
-      return _md();
-    } finally {
-      ask = _ask;
-    }
+extend('millDoor', function (next) {
+  if (!millDoorShown() || !stacksOpen()) return next();
+  const _ask = ask;
+  ask = function (q, opts) {
+    ask = _ask;
+    const S = stacksState(),
+      i = opts.length - 1;
+    opts.splice(i, 0, {
+      t: 'THE ENDLESS STACKS · FLOOR ' + S.d + (S.best > S.d ? ' (deepest ' + S.best + ')' : ''),
+      f: () =>
+        stacksGo(
+          S.d,
+          'Below the Mill, a stair you did not notice before. It goes down further than the building should.'
+        ),
+    });
+    return _ask(q, opts);
   };
-}
+  try {
+    return next();
+  } finally {
+    ask = _ask;
+  }
+});

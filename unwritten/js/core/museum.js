@@ -1454,8 +1454,7 @@ Object.assign(ROOM_STYLE, {
 });
 Object.assign(KIND_ZONE, { mus1: 'MAIN FLOOR', mus2: 'UPPER FLOOR', mus0: 'LOWER LEVEL', cabin: 'CABIN' });
 {
-  const _ar = MODES.inside.arrive;
-  MODES.inside.arrive = function () {
+  extendMethod(MODES.inside, 'arrive', function (next) {
     // the elevator and the south door
     const f = G.inside && G.inside.f;
     if (MUS_FLOORS[f]) {
@@ -1463,49 +1462,40 @@ Object.assign(KIND_ZONE, { mus1: 'MAIN FLOOR', mus2: 'UPPER FLOOR', mus0: 'LOWER
       if (t === 'L') return musElevator();
       if (t === 's') return musLeaveSouth();
     }
-    return _ar.call(this);
-  };
+    return next.call(this);
+  });
 }
 
 // ---------- painting the floors: the museum's walls, its art, its cases and furniture ----------
-{
-  const _wf = roomWallFace;
-  roomWallFace = function (Fm, x, y) {
-    if (!Fm.mus) return _wf(Fm, x, y);
-    const st = ROOM_STYLE[Fm.kind],
-      wall = st[1][0],
-      trim = st[1][1],
-      X = x * 24,
-      Y = y * 24;
-    if (Fm.kind === 'cabin') musLogs(X, Y - 9, 33);
-    else {
-      qp(wall, X, Y - 9, 24, 33);
-      qp(shade(wall, -0.06), X, Y - 9, 24, 2);
-      qp('#2a2224', X, Y - 9, 24, 1);
-      qp(trim, X, Y + 18, 24, 6);
-      qp(shade(trim, -0.3), X, Y + 23, 24, 1);
-    }
-    const a = Fm.art[x + ',' + y];
-    if (a) musArt(Fm, a, x, y, X, Y);
-  };
-}
-{
-  const _rc = roomCap;
-  roomCap = function (Fm, x, y) {
-    if (!Fm.mus || Fm.kind !== 'cabin') return _rc(Fm, x, y);
-    const X = x * 24,
-      Y = y * 24;
-    qp('#1c1618', X, Y, 24, 24);
-    musLogs(X + 4, Y, 24, 16);
-  };
-}
-{
-  const _rp = roomProp;
-  roomProp = function (Fm, t, x, y) {
-    if (Fm.mus && musProp(Fm, t, x, y)) return;
-    return _rp(Fm, t, x, y);
-  };
-}
+extend('roomWallFace', function (next, Fm, x, y) {
+  if (!Fm.mus) return next(Fm, x, y);
+  const st = ROOM_STYLE[Fm.kind],
+    wall = st[1][0],
+    trim = st[1][1],
+    X = x * 24,
+    Y = y * 24;
+  if (Fm.kind === 'cabin') musLogs(X, Y - 9, 33);
+  else {
+    qp(wall, X, Y - 9, 24, 33);
+    qp(shade(wall, -0.06), X, Y - 9, 24, 2);
+    qp('#2a2224', X, Y - 9, 24, 1);
+    qp(trim, X, Y + 18, 24, 6);
+    qp(shade(trim, -0.3), X, Y + 23, 24, 1);
+  }
+  const a = Fm.art[x + ',' + y];
+  if (a) musArt(Fm, a, x, y, X, Y);
+});
+extend('roomCap', function (next, Fm, x, y) {
+  if (!Fm.mus || Fm.kind !== 'cabin') return next(Fm, x, y);
+  const X = x * 24,
+    Y = y * 24;
+  qp('#1c1618', X, Y, 24, 24);
+  musLogs(X + 4, Y, 24, 16);
+});
+extend('roomProp', function (next, Fm, t, x, y) {
+  if (Fm.mus && musProp(Fm, t, x, y)) return;
+  return next(Fm, t, x, y);
+});
 function musLogs(X, Y, H, W) {
   // a wall of whitewashed logs with pale chinking
   W = W || 24;
@@ -2432,55 +2422,43 @@ function musTrainLook(which) {
   );
 }
 // the doors: walking up into the south door or the cabin's door goes in (the cabin only when it's open)
-{
-  const _de = doorEnter;
-  doorEnter = function (x, y) {
-    const r = _de(x, y);
-    if (r) return r;
-    if (musAtSouthDoor(x, y)) return () => musEnter('south');
-    if (musAtCabinDoor(x, y) && musCabinOpen()) return musEnterCabin;
-    return null;
-  };
-}
-{
-  const _er = enterRoom;
-  enterRoom = function (b) {
-    if (b === MUSEUM) return musEnter('east');
-    return _er(b);
-  };
-}
-{
-  const _lg = loadGame;
-  loadGame = function () {
-    const s = _lg();
-    if (s && s.inside && MUSEUM && s.inside.f === 'room' + MUSEUM.id) s.inside = { f: 'mus1', x: 11, y: 21 };
-    return s;
-  };
-}
+extend('doorEnter', function (next, x, y) {
+  const r = next(x, y);
+  if (r) return r;
+  if (musAtSouthDoor(x, y)) return () => musEnter('south');
+  if (musAtCabinDoor(x, y) && musCabinOpen()) return musEnterCabin;
+  return null;
+});
+extend('enterRoom', function (next, b) {
+  if (b === MUSEUM) return musEnter('east');
+  return next(b);
+});
+extend('loadGame', function (next) {
+  const s = next();
+  if (s && s.inside && MUSEUM && s.inside.f === 'room' + MUSEUM.id) s.inside = { f: 'mus1', x: 11, y: 21 };
+  return s;
+});
 // looking at the cabin, the train, the railroad park
 const MUS_LOCO = (typeof PB !== 'undefined' ? PB.show : []).find(s => s[2] === 'locomotive');
-{
-  const _look = lookAt;
-  lookAt = function (x, y) {
-    if (mode === 'walk' && !DLG) {
-      const b = bldgAtM(x, y);
-      if (b && b === MUS_CABIN) {
-        G.seen[b.id] = 1;
-        return musCabinLook();
-      }
-      if (b && (b === SHED_N || b === SHED_S)) {
-        G.seen[b.id] = 1;
-        return musTrainLook(b === SHED_S ? 'caboose' : 'loco');
-      }
-      const cx = (x + 0.5) / CPD,
-        cy = (y + 0.5) / CPD,
-        p = PROPS.find(q => q.mus && Math.hypot(q.x - cx, q.y + 0.3 - cy) < 1.0);
-      if (p && !b) return say([['', p.mus]]);
-      if (!b && MUS_LOCO && Math.hypot(MUS_LOCO[0] - cx, MUS_LOCO[1] - cy) < 2.5) return musTrainLook('loco');
+extend('lookAt', function (next, x, y) {
+  if (mode === 'walk' && !DLG) {
+    const b = bldgAtM(x, y);
+    if (b && b === MUS_CABIN) {
+      G.seen[b.id] = 1;
+      return musCabinLook();
     }
-    return _look(x, y);
-  };
-}
+    if (b && (b === SHED_N || b === SHED_S)) {
+      G.seen[b.id] = 1;
+      return musTrainLook(b === SHED_S ? 'caboose' : 'loco');
+    }
+    const cx = (x + 0.5) / CPD,
+      cy = (y + 0.5) / CPD,
+      p = PROPS.find(q => q.mus && Math.hypot(q.x - cx, q.y + 0.3 - cy) < 1.0);
+    if (p && !b) return say([['', p.mus]]);
+    if (!b && MUS_LOCO && Math.hypot(MUS_LOCO[0] - cx, MUS_LOCO[1] - cy) < 2.5) return musTrainLook('loco');
+  }
+  return next(x, y);
+});
 // the railroad park the society added in 2008: a station clock, a baggage cart, the ANTIGO sign
 if (SHED_S && MUSEUM) {
   const sx = SHED_S.pxMax,
@@ -2508,81 +2486,72 @@ if (SHED_S && MUSEUM) {
   });
   PROPS.sort((a, b) => a.y - b.y);
 }
-{
-  const _dp = drawProp;
-  drawProp = function (p) {
-    const x = Math.round(p.x * T),
-      y = Math.round(p.y * T),
-      m = v => Math.round(v * PM);
-    if (p.k === 'musclock') {
-      F('rgba(0,0,0,.22)', x - 4, y - 1, 9, 3);
-      F('#1e2a22', x - 1, y - m(3.0), 3, m(3.0));
-      F('#1e2a22', x - 6, y - m(3.0) - 12, 13, 13);
-      F('#f4f0e4', x - 5, y - m(3.0) - 11, 11, 11);
-      F('#1c1618', x, y - m(3.0) - 9, 1, 5);
-      F('#1c1618', x, y - m(3.0) - 5, 3, 1);
-      F('#c8a050', x - 1, y - m(3.0) - 14, 3, 2);
-      return;
-    }
-    if (p.k === 'muscart') {
-      F('rgba(0,0,0,.22)', x - m(1.1), y - 1, m(2.2), 3);
-      for (const s of [-1, 1]) F('#2a2a30', x + s * m(0.75) - 3, y - m(0.7), 6, m(0.7));
-      F('#6a4a2e', x - m(1.1), y - m(1.0), m(2.2), m(0.45));
-      F('#8a6a44', x - m(1.1), y - m(1.0), m(2.2), 2);
-      F('#5a4430', x + m(1.1) - 1, y - m(1.6), 2, m(0.7));
-      F('#5a4430', x + m(1.1) - 5, y - m(1.6), 6, 2);
-      return;
-    }
-    if (p.k === 'mussign') {
-      F('rgba(0,0,0,.2)', x - m(1.7), y - 1, m(3.4), 3);
-      F('#3a2a1e', x - m(1.5), y - m(2.4), 2, m(2.4));
-      F('#3a2a1e', x + m(1.5) - 2, y - m(2.4), 2, m(2.4));
-      F('#1c1618', x - m(1.8) - 1, y - m(2.4) - 11, m(3.6) + 2, 12);
-      F('#f0ece2', x - m(1.8), y - m(2.4) - 10, m(3.6), 10);
-      palWord('ANTIGO', x, y - m(2.4) - 8, '#1c1618', 1);
-      return;
-    }
-    return _dp(p);
-  };
-}
+extend('drawProp', function (next, p) {
+  const x = Math.round(p.x * T),
+    y = Math.round(p.y * T),
+    m = v => Math.round(v * PM);
+  if (p.k === 'musclock') {
+    F('rgba(0,0,0,.22)', x - 4, y - 1, 9, 3);
+    F('#1e2a22', x - 1, y - m(3.0), 3, m(3.0));
+    F('#1e2a22', x - 6, y - m(3.0) - 12, 13, 13);
+    F('#f4f0e4', x - 5, y - m(3.0) - 11, 11, 11);
+    F('#1c1618', x, y - m(3.0) - 9, 1, 5);
+    F('#1c1618', x, y - m(3.0) - 5, 3, 1);
+    F('#c8a050', x - 1, y - m(3.0) - 14, 3, 2);
+    return;
+  }
+  if (p.k === 'muscart') {
+    F('rgba(0,0,0,.22)', x - m(1.1), y - 1, m(2.2), 3);
+    for (const s of [-1, 1]) F('#2a2a30', x + s * m(0.75) - 3, y - m(0.7), 6, m(0.7));
+    F('#6a4a2e', x - m(1.1), y - m(1.0), m(2.2), m(0.45));
+    F('#8a6a44', x - m(1.1), y - m(1.0), m(2.2), 2);
+    F('#5a4430', x + m(1.1) - 1, y - m(1.6), 2, m(0.7));
+    F('#5a4430', x + m(1.1) - 5, y - m(1.6), 6, 2);
+    return;
+  }
+  if (p.k === 'mussign') {
+    F('rgba(0,0,0,.2)', x - m(1.7), y - 1, m(3.4), 3);
+    F('#3a2a1e', x - m(1.5), y - m(2.4), 2, m(2.4));
+    F('#3a2a1e', x + m(1.5) - 2, y - m(2.4), 2, m(2.4));
+    F('#1c1618', x - m(1.8) - 1, y - m(2.4) - 11, m(3.6) + 2, 12);
+    F('#f0ece2', x - m(1.8), y - m(2.4) - 10, m(3.6), 10);
+    palWord('ANTIGO', x, y - m(2.4) - 8, '#1c1618', 1);
+    return;
+  }
+  return next(p);
+});
 // the cabin's logs, a texture for its walls
-{
-  const _pat = pat;
-  pat = function (kind, col) {
-    if (kind !== 'logs') return _pat(kind, col);
-    const key = 'logs' + col;
-    let p = PAT.get(key);
-    if (p) return p;
-    const c = document.createElement('canvas'),
-      g = c.getContext('2d');
-    c.width = 16;
-    c.height = 6;
-    const Fl = (cc, x, y, w, h) => {
-      g.fillStyle = cc;
-      g.fillRect(x, y, w, h);
-    };
-    Fl(col, 0, 0, 16, 6);
-    Fl(shade(col, 0.16), 0, 0, 16, 1);
-    Fl(shade(col, -0.28), 0, 3, 16, 1);
-    Fl('#e6dfcd', 0, 4, 16, 2);
-    Fl(shade(col, -0.12), 9, 1, 3, 1);
-    p = ctx.createPattern(c, 'repeat');
-    PAT.set(key, p);
-    return p;
+extend('pat', function (next, kind, col) {
+  if (kind !== 'logs') return next(kind, col);
+  const key = 'logs' + col;
+  let p = PAT.get(key);
+  if (p) return p;
+  const c = document.createElement('canvas'),
+    g = c.getContext('2d');
+  c.width = 16;
+  c.height = 6;
+  const Fl = (cc, x, y, w, h) => {
+    g.fillStyle = cc;
+    g.fillRect(x, y, w, h);
   };
-}
+  Fl(col, 0, 0, 16, 6);
+  Fl(shade(col, 0.16), 0, 0, 16, 1);
+  Fl(shade(col, -0.28), 0, 3, 16, 1);
+  Fl('#e6dfcd', 0, 4, 16, 2);
+  Fl(shade(col, -0.12), 9, 1, 3, 1);
+  p = ctx.createPattern(c, 'repeat');
+  PAT.set(key, p);
+  return p;
+});
 const MUS_TRACK_X = MUS_SHED.length
   ? (Math.min(...MUS_SHED.map(b => b.pxMin)) + Math.max(...MUS_SHED.map(b => b.pxMax))) / 2
   : 0;
-{
-  const _db = drawBuilding;
-  drawBuilding = function (b) {
-    if (b === SHED_N || b === SHED_S) return drawTrainShed(b);
-    _db(b);
-    if (b === MUS_CABIN) drawCabinFront(b);
-    if (b === MUSEUM) drawMuseumSouth(b);
-  };
-}
+extend('drawBuilding', function (next, b) {
+  if (b === SHED_N || b === SHED_S) return drawTrainShed(b);
+  next(b);
+  if (b === MUS_CABIN) drawCabinFront(b);
+  if (b === MUSEUM) drawMuseumSouth(b);
+});
 function drawCabinFront(b) {
   // the board door in the south wall and a six-over-six window
   const d = musCabinDoor();

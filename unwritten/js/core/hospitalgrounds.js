@@ -32,8 +32,7 @@
     for (const vi of [1317, 1318]) if (VEC[vi] && VEC[vi].cl === 'path') VEC[vi].cl = 'boardwalk_hidden';
   }
   PROPS.sort((a, b) => a.y - b.y);
-  const _dp = drawProp;
-  drawProp = function (p) {
+  extend('drawProp', function (next, p) {
     const X = Math.round(p.x * T),
       Y = Math.round(p.y * T),
       m = v => Math.round(v * PM);
@@ -101,6 +100,6 @@
       F('#3a2a1c', X - 1, Y - m(4.5), 3, m(0.4));
       return;
     }
-    return _dp(p);
-  };
+    return next(p);
+  });
 })();

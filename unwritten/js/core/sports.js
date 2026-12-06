@@ -375,14 +375,11 @@ function drawParked() {
     ctx.restore();
   }
 }
-{
-  const _ds = drawStreets;
-  drawStreets = function () {
-    _ds();
-    drawSports();
-    drawParked();
-  };
-}
+extend('drawStreets', function (next) {
+  next();
+  drawSports();
+  drawParked();
+});
 
 // playground equipment: a play structure with a slide, and a swing set beside it, kept off paths and buildings
 const PLAYK = [];
@@ -403,98 +400,95 @@ for (const s of SPT)
 PLAYK.push({ k: 'ercanopy', box: [1057.8, 920.7, 1060.4, 923.6], x: 1059.1, y: 923.6, reach: 4, hm: 4.6 });
 PROPS.push(...PLAYK);
 PROPS.sort((a, b) => a.y - b.y);
-{
-  const _dp = drawProp;
-  drawProp = function (p) {
-    if (p.k === 'ercanopy') {
-      const [x0, y0, x1, y1] = p.box,
-        X0 = Math.round(x0 * T),
-        X1 = Math.round(x1 * T),
-        Y0 = Math.round(y0 * T),
-        Y1 = Math.round(y1 * T),
-        h = Math.round(p.hm * PM),
-        fh = Math.round(1.3 * PM);
-      F('rgba(0,0,0,.2)', X0 + 6, Y0 + 8, X1 - X0, Y1 - Y0);
-      for (const x of [X0 + 4, X1 - 7])
-        for (const y of [Y0 + 4, Y1 - 1]) {
-          F('#1c1618', x - 1, y - h, 5, h);
-          F('#d8d6d0', x, y - h, 3, h);
-        }
-      F('#1c1618', X0 - 1, Y0 - h - 1, X1 - X0 + 2, Y1 - Y0 + 2);
-      F('#8a8c90', X0, Y0 - h, X1 - X0, Y1 - Y0 - fh);
-      F('#9ea0a4', X0 + 2, Y0 - h + 2, X1 - X0 - 4, 2);
-      F('#c8202a', X0, Y1 - h - fh, X1 - X0, fh);
-      F('#e04040', X0, Y1 - h - fh, X1 - X0, 1);
-      ctx.font = SMALL;
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillStyle = '#ffffff';
-      ctx.fillText('EMERGENCY', (X0 + X1) / 2, Y1 - h - fh / 2 + 1);
-      ctx.textAlign = 'left';
-      ctx.textBaseline = 'alphabetic';
-      return;
-    }
-    if (p.k !== 'climber' && p.k !== 'swings') return _dp(p);
-    const x = Math.round(p.x * T),
-      y = Math.round(p.y * T),
-      m = v => Math.round(v * PM),
-      o = '#26262c';
-    F('rgba(0,0,0,.22)', x - m(2.4), y - 2, m(4.8), 5);
-    if (p.k === 'swings') {
-      // an A-frame swing set, two swings
-      ctx.strokeStyle = o;
-      ctx.lineWidth = 3;
-      ctx.beginPath();
-      for (const e of [-1, 1]) {
-        ctx.moveTo(x + e * m(3) - m(0.6), y);
-        ctx.lineTo(x + e * m(3), y - m(2.6));
-        ctx.lineTo(x + e * m(3) + m(0.6), y);
+extend('drawProp', function (next, p) {
+  if (p.k === 'ercanopy') {
+    const [x0, y0, x1, y1] = p.box,
+      X0 = Math.round(x0 * T),
+      X1 = Math.round(x1 * T),
+      Y0 = Math.round(y0 * T),
+      Y1 = Math.round(y1 * T),
+      h = Math.round(p.hm * PM),
+      fh = Math.round(1.3 * PM);
+    F('rgba(0,0,0,.2)', X0 + 6, Y0 + 8, X1 - X0, Y1 - Y0);
+    for (const x of [X0 + 4, X1 - 7])
+      for (const y of [Y0 + 4, Y1 - 1]) {
+        F('#1c1618', x - 1, y - h, 5, h);
+        F('#d8d6d0', x, y - h, 3, h);
       }
-      ctx.stroke();
-      ctx.strokeStyle = '#3a6ab0';
-      ctx.lineWidth = 1;
-      ctx.stroke();
-      F(o, x - m(3) - 1, y - m(2.6) - 2, m(6) + 2, 3);
-      F('#4a7ac0', x - m(3), y - m(2.6) - 1, m(6), 1);
-      const sw = Math.sin(frame / 22 + p.x) * 2;
-      for (const e of [-1, 1]) {
-        const cx = x + e * m(1.2);
-        F('#8a8e94', cx - 3, y - m(2.6), 1, m(1.9));
-        F('#8a8e94', cx + 2, y - m(2.6), 1, m(1.9));
-        F(o, cx - 4 + sw, y - m(0.7) - 1, 8, 3);
-        F('#202024', cx - 3 + sw, y - m(0.7), 6, 1);
-      }
-      return;
+    F('#1c1618', X0 - 1, Y0 - h - 1, X1 - X0 + 2, Y1 - Y0 + 2);
+    F('#8a8c90', X0, Y0 - h, X1 - X0, Y1 - Y0 - fh);
+    F('#9ea0a4', X0 + 2, Y0 - h + 2, X1 - X0 - 4, 2);
+    F('#c8202a', X0, Y1 - h - fh, X1 - X0, fh);
+    F('#e04040', X0, Y1 - h - fh, X1 - X0, 1);
+    ctx.font = SMALL;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillStyle = '#ffffff';
+    ctx.fillText('EMERGENCY', (X0 + X1) / 2, Y1 - h - fh / 2 + 1);
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'alphabetic';
+    return;
+  }
+  if (p.k !== 'climber' && p.k !== 'swings') return next(p);
+  const x = Math.round(p.x * T),
+    y = Math.round(p.y * T),
+    m = v => Math.round(v * PM),
+    o = '#26262c';
+  F('rgba(0,0,0,.22)', x - m(2.4), y - 2, m(4.8), 5);
+  if (p.k === 'swings') {
+    // an A-frame swing set, two swings
+    ctx.strokeStyle = o;
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    for (const e of [-1, 1]) {
+      ctx.moveTo(x + e * m(3) - m(0.6), y);
+      ctx.lineTo(x + e * m(3), y - m(2.6));
+      ctx.lineTo(x + e * m(3) + m(0.6), y);
     }
-    // the play structure: a deck on posts under a roof, a slide down one side, a ladder up the other
-    const dw = m(2.4),
-      dh = m(1.5),
-      top = y - m(3.4);
-    for (const e of [-1, 1]) F(o, x + e * (dw / 2) - 2, top + 4, 3, y - top - 4);
-    F(o, x - dw / 2 - 1, y - dh - 3, dw + 2, 4);
-    F('#c8a050', x - dw / 2, y - dh - 2, dw, 2); // the deck
-    F(o, x - dw / 2 - 3, top - 1, dw + 6, 6);
-    F('#c84a3a', x - dw / 2 - 2, top, dw + 4, 4);
-    F('#e06a50', x - dw / 2 - 2, top, dw + 4, 1); // the roof
-    ctx.fillStyle = o;
-    ctx.beginPath();
-    ctx.moveTo(x + dw / 2, y - dh - 3);
-    ctx.lineTo(x + dw / 2 + m(2.2), y - 2);
-    ctx.lineTo(x + dw / 2 + m(2.2) - 2, y + 1);
-    ctx.lineTo(x + dw / 2 - 2, y - dh);
-    ctx.fill();
-    ctx.fillStyle = '#e8c030';
-    ctx.beginPath();
-    ctx.moveTo(x + dw / 2, y - dh - 1);
-    ctx.lineTo(x + dw / 2 + m(2.2) - 1, y - 2);
-    ctx.lineTo(x + dw / 2 + m(2.2) - 2, y);
-    ctx.lineTo(x + dw / 2 - 1, y - dh + 1);
-    ctx.fill(); // the slide
-    for (let k = 0; k < 3; k++) F('#6a6e74', x - dw / 2 - 5, y - 3 - k * 4, 4, 1); // ladder rungs
-    F('#6a6e74', x - dw / 2 - 6, y - dh - 2, 1, dh + 2);
-    F('#6a6e74', x - dw / 2 - 1, y - dh - 2, 1, dh + 2);
-  };
-}
+    ctx.stroke();
+    ctx.strokeStyle = '#3a6ab0';
+    ctx.lineWidth = 1;
+    ctx.stroke();
+    F(o, x - m(3) - 1, y - m(2.6) - 2, m(6) + 2, 3);
+    F('#4a7ac0', x - m(3), y - m(2.6) - 1, m(6), 1);
+    const sw = Math.sin(frame / 22 + p.x) * 2;
+    for (const e of [-1, 1]) {
+      const cx = x + e * m(1.2);
+      F('#8a8e94', cx - 3, y - m(2.6), 1, m(1.9));
+      F('#8a8e94', cx + 2, y - m(2.6), 1, m(1.9));
+      F(o, cx - 4 + sw, y - m(0.7) - 1, 8, 3);
+      F('#202024', cx - 3 + sw, y - m(0.7), 6, 1);
+    }
+    return;
+  }
+  // the play structure: a deck on posts under a roof, a slide down one side, a ladder up the other
+  const dw = m(2.4),
+    dh = m(1.5),
+    top = y - m(3.4);
+  for (const e of [-1, 1]) F(o, x + e * (dw / 2) - 2, top + 4, 3, y - top - 4);
+  F(o, x - dw / 2 - 1, y - dh - 3, dw + 2, 4);
+  F('#c8a050', x - dw / 2, y - dh - 2, dw, 2); // the deck
+  F(o, x - dw / 2 - 3, top - 1, dw + 6, 6);
+  F('#c84a3a', x - dw / 2 - 2, top, dw + 4, 4);
+  F('#e06a50', x - dw / 2 - 2, top, dw + 4, 1); // the roof
+  ctx.fillStyle = o;
+  ctx.beginPath();
+  ctx.moveTo(x + dw / 2, y - dh - 3);
+  ctx.lineTo(x + dw / 2 + m(2.2), y - 2);
+  ctx.lineTo(x + dw / 2 + m(2.2) - 2, y + 1);
+  ctx.lineTo(x + dw / 2 - 2, y - dh);
+  ctx.fill();
+  ctx.fillStyle = '#e8c030';
+  ctx.beginPath();
+  ctx.moveTo(x + dw / 2, y - dh - 1);
+  ctx.lineTo(x + dw / 2 + m(2.2) - 1, y - 2);
+  ctx.lineTo(x + dw / 2 + m(2.2) - 2, y);
+  ctx.lineTo(x + dw / 2 - 1, y - dh + 1);
+  ctx.fill(); // the slide
+  for (let k = 0; k < 3; k++) F('#6a6e74', x - dw / 2 - 5, y - 3 - k * 4, 4, 1); // ladder rungs
+  F('#6a6e74', x - dw / 2 - 6, y - dh - 2, 1, dh + 2);
+  F('#6a6e74', x - dw / 2 - 1, y - dh - 2, 1, dh + 2);
+});
 const SPORT_SAY = {
   tennis: 'Tennis courts.',
   basket: 'A basketball court.',
@@ -536,39 +530,36 @@ function sportAt(cx, cy) {
   }
   return null;
 }
-{
-  const _look = lookAt;
-  lookAt = function (x, y) {
-    _look(x, y);
-    if (DLG || mode !== 'walk') return;
-    const cx = (x + 0.5) / CPD,
-      cy = (y + 0.5) / CPD;
-    const er = PLAYK.find(p => p.k === 'ercanopy');
-    if (er && cx > er.box[0] - 0.5 && cx < er.box[2] + 0.5 && cy > er.box[1] - 0.5 && cy < er.box[3] + 1)
-      return say([
-        [
-          '',
-          "The emergency entrance. OpenStreetMap lists the hospital's emergency room as open around the clock.",
-        ],
-      ]);
-    const s = sportAt(cx, cy);
-    if (!s) return;
-    if (s.k === 'track')
-      return say([
-        [
-          '',
-          "The dirt oval at the fairgrounds. OpenStreetMap doesn't have it; it's traced from the 2025 aerial photo.",
-        ],
-      ]);
-    if (s.k === 'helipad') return say([['', "The hospital's helipad, for medical flights."]]);
-    const nm = typeof s.ex === 'string' ? s.ex : s.ex && s.ex[0];
-    if (s.k === 'diamond')
-      return say([
-        ['', (nm ? nm + ': a' : 'A') + ' ball diamond, ' + (s.L > 20 ? '90' : '60') + '-foot bases.'],
-        ['', 'Its outline is from OpenStreetMap; it faces the way the 2025 aerial photo shows.'],
-      ]);
-    const t = SPORT_SAY[s.k];
-    if (!t) return;
-    say([['', (nm ? nm.replace(/\t/g, ' ') + '. ' : '') + t]]);
-  };
-}
+extend('lookAt', function (next, x, y) {
+  next(x, y);
+  if (DLG || mode !== 'walk') return;
+  const cx = (x + 0.5) / CPD,
+    cy = (y + 0.5) / CPD;
+  const er = PLAYK.find(p => p.k === 'ercanopy');
+  if (er && cx > er.box[0] - 0.5 && cx < er.box[2] + 0.5 && cy > er.box[1] - 0.5 && cy < er.box[3] + 1)
+    return say([
+      [
+        '',
+        "The emergency entrance. OpenStreetMap lists the hospital's emergency room as open around the clock.",
+      ],
+    ]);
+  const s = sportAt(cx, cy);
+  if (!s) return;
+  if (s.k === 'track')
+    return say([
+      [
+        '',
+        "The dirt oval at the fairgrounds. OpenStreetMap doesn't have it; it's traced from the 2025 aerial photo.",
+      ],
+    ]);
+  if (s.k === 'helipad') return say([['', "The hospital's helipad, for medical flights."]]);
+  const nm = typeof s.ex === 'string' ? s.ex : s.ex && s.ex[0];
+  if (s.k === 'diamond')
+    return say([
+      ['', (nm ? nm + ': a' : 'A') + ' ball diamond, ' + (s.L > 20 ? '90' : '60') + '-foot bases.'],
+      ['', 'Its outline is from OpenStreetMap; it faces the way the 2025 aerial photo shows.'],
+    ]);
+  const t = SPORT_SAY[s.k];
+  if (!t) return;
+  say([['', (nm ? nm.replace(/\t/g, ' ') + '. ' : '') + t]]);
+});

@@ -7,9 +7,8 @@
   if (typeof BRANDSIGNS === 'undefined' || !BRANDSIGNS.length) return;
   for (const s of BRANDSIGNS) PROPS.push({ k: 'brandsign', x: s.x / 4, y: s.y / 4, reach: 3, s });
   PROPS.sort((a, b) => a.y - b.y);
-  const _dp = drawProp;
-  drawProp = function (p) {
-    if (p.k !== 'brandsign') return _dp(p);
+  extend('drawProp', function (next, p) {
+    if (p.k !== 'brandsign') return next(p);
     const s = p.s,
       X = Math.round(p.x * T),
       Y = Math.round(p.y * T),
@@ -56,13 +55,12 @@
       });
     }
     ctx.restore();
-  };
-  const _look = lookAt;
-  lookAt = function (x, y) {
+  });
+  extend('lookAt', function (next, x, y) {
     const cx = (x + 0.5) / CPD,
       cy = (y + 0.5) / CPD,
       p = PROPS.find(p => p.k === 'brandsign' && Math.hypot(p.x - cx, p.y - cy) < 1.2);
     if (p) return say([['', 'The sign reads ' + p.s.text.replace(/\n/g, ' ') + '.']]);
-    return _look(x, y);
-  };
+    return next(x, y);
+  });
 })();

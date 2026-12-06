@@ -35,60 +35,54 @@ function animDraw(S, row, col, x, y, left, alpha) {
   ctx.drawImage(S.im, col * S.cw, row * S.ch, S.cw, S.ch, -w / 2, -h + 2 * ANIM_K, w, h);
   ctx.restore();
 }
-{
-  const _db = drawBird;
-  drawBird = function (b, sx, sy) {
-    const A = animRow(b.K.k);
-    if (!A) return _db(b, sx, sy);
-    const [S, row] = A,
-      left = b.face < 0;
-    if (b.fly) {
-      const flap = ((frame >> 2) + Math.round(b.x)) % 2,
-        y = sy - b.z * PM * 0.5;
-      ctx.fillStyle = 'rgba(0,0,0,.18)';
-      ctx.fillRect(Math.round(sx) - 4, Math.round(sy + b.z * PM * 0.5) + 1, 8, 2);
-      return animDraw(S, row, flap ? 2 : 3, sx, y, left);
-    }
-    const peck = ((frame >> 4) + Math.round(b.x * 3)) % 7 === 0;
-    ctx.fillStyle = 'rgba(0,0,0,.2)';
-    ctx.beginPath();
-    ctx.ellipse(Math.round(sx), Math.round(sy), b.K.k === 'goose' ? 6 : 3.5, 1.4, 0, 0, 6.29);
-    ctx.fill();
-    animDraw(S, row, peck ? 1 : 0, sx, sy, left);
-  };
-}
+extend('drawBird', function (next, b, sx, sy) {
+  const A = animRow(b.K.k);
+  if (!A) return next(b, sx, sy);
+  const [S, row] = A,
+    left = b.face < 0;
+  if (b.fly) {
+    const flap = ((frame >> 2) + Math.round(b.x)) % 2,
+      y = sy - b.z * PM * 0.5;
+    ctx.fillStyle = 'rgba(0,0,0,.18)';
+    ctx.fillRect(Math.round(sx) - 4, Math.round(sy + b.z * PM * 0.5) + 1, 8, 2);
+    return animDraw(S, row, flap ? 2 : 3, sx, y, left);
+  }
+  const peck = ((frame >> 4) + Math.round(b.x * 3)) % 7 === 0;
+  ctx.fillStyle = 'rgba(0,0,0,.2)';
+  ctx.beginPath();
+  ctx.ellipse(Math.round(sx), Math.round(sy), b.K.k === 'goose' ? 6 : 3.5, 1.4, 0, 0, 6.29);
+  ctx.fill();
+  animDraw(S, row, peck ? 1 : 0, sx, sy, left);
+});
 // ---- animals2.png rows: mallard (float, dip, wings up, turned), dog (stand, step, step, sit), squirrel, deer (stand, step, step, graze) ----
 animLoad('animals2', ['mallard', 'dog', 'squirrel', 'deer']);
-{
-  const _dd = drawDuck;
-  drawDuck = function (d) {
-    const A = animRow('mallard');
-    if (!A) return _dd(d);
-    const [S, row] = A,
-      sx = Math.round((d.x / 4 - camX) * T),
-      sy = Math.round((d.y / 4 - camY) * T),
-      left = Math.cos(d.h) < 0,
-      f = left ? -1 : 1;
-    ctx.fillStyle = 'rgba(255,255,255,.35)';
-    ctx.fillRect(sx - f * 9, sy + 1, 4, 1);
-    ctx.fillRect(sx - f * 12, sy + 2, 3, 1); // the wake
-    const ph = ((frame >> 5) + Math.round(d.x * 5)) % 11,
-      col = ph === 0 ? 1 : ph === 5 ? 3 : 0;
-    animDraw(S, row, col, sx, sy + 2, left);
-  };
-}
+extend('drawDuck', function (next, d) {
+  const A = animRow('mallard');
+  if (!A) return next(d);
+  const [S, row] = A,
+    sx = Math.round((d.x / 4 - camX) * T),
+    sy = Math.round((d.y / 4 - camY) * T),
+    left = Math.cos(d.h) < 0,
+    f = left ? -1 : 1;
+  ctx.fillStyle = 'rgba(255,255,255,.35)';
+  ctx.fillRect(sx - f * 9, sy + 1, 4, 1);
+  ctx.fillRect(sx - f * 12, sy + 2, 3, 1); // the wake
+  const ph = ((frame >> 5) + Math.round(d.x * 5)) % 11,
+    col = ph === 0 ? 1 : ph === 5 ? 3 : 0;
+  animDraw(S, row, col, sx, sy + 2, left);
+});
 // the dog walkers' dogs
 function animDogWrap() {
   if (typeof SPR === 'undefined' || SPR._dogWrapped) return;
   SPR._dogWrapped = 1;
-  const _dg = SPR.dog;
-  SPR.dog = function (c, d, x, by, left, f, moving) {
+  extendMethod(SPR, 'dog', function (next, ...args) {
+    const [c, d, x, by, left, f, moving] = args;
     const A = animRow('dog');
-    if (!A) return _dg.apply(this, arguments);
+    if (!A) return next.apply(this, args);
     const [S, row] = A,
       col = moving ? 1 + ((f >> 3) & 1) : (f >> 6) % 3 === 2 ? 3 : 0;
     animDraw(S, row, col, x, by, left);
-  };
+  });
 }
 if (typeof SPR !== 'undefined') animDogWrap();
 else document.addEventListener('DOMContentLoaded', animDogWrap); // sprites.js loads after life.js
@@ -210,21 +204,18 @@ function drawCritter(c) {
   ctx.fill();
   animDraw(S, row, col, sx, sy, c.face < 0);
 }
-{
-  const _ds = drawStreets;
-  drawStreets = function () {
-    _ds();
-    if (
-      mode !== 'walk' ||
-      typeof G === 'undefined' ||
-      !G ||
-      (typeof INSIDE !== 'undefined' && INSIDE) ||
-      !ANIM.animals2
-    )
-      return;
-    try {
-      lifeCritters(1 / 60);
-      for (const c of LIFE.critters) if (inView(c.x, c.y, 24)) drawCritter(c);
-    } catch (e) {}
-  };
-}
+extend('drawStreets', function (next) {
+  next();
+  if (
+    mode !== 'walk' ||
+    typeof G === 'undefined' ||
+    !G ||
+    (typeof INSIDE !== 'undefined' && INSIDE) ||
+    !ANIM.animals2
+  )
+    return;
+  try {
+    lifeCritters(1 / 60);
+    for (const c of LIFE.critters) if (inView(c.x, c.y, 24)) drawCritter(c);
+  } catch (e) {}
+});

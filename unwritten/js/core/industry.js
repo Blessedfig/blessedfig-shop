@@ -44,13 +44,10 @@ Object.assign(FOLKS, {
   },
 });
 // a hook may open a building the usual rules keep shut (a plant typed as a garage, an address off Fifth Avenue)
-{
-  const _re = roomEligible;
-  roomEligible = function (b) {
-    if (b && !roomSkip(b) && roomHook(b).enter) return true;
-    return _re(b);
-  };
-}
+extend('roomEligible', function (next, b) {
+  if (b && !roomSkip(b) && roomHook(b).enter) return true;
+  return next(b);
+});
 
 // ---------- new things to stand in a room ----------
 const IND_PROP = {
@@ -143,14 +140,11 @@ const IND_PROP = {
     }
   },
 };
-{
-  const _rp = roomProp;
-  roomProp = function (Fm, t, x, y) {
-    if ((Fm.kind === 'plant' || Fm.kind === 'mill') && IND_PROP[t])
-      return IND_PROP[t](x * 24, y * 24, hash(x * 5 + Fm.seed, y * 9 + 2));
-    return _rp(Fm, t, x, y);
-  };
-}
+extend('roomProp', function (next, Fm, t, x, y) {
+  if ((Fm.kind === 'plant' || Fm.kind === 'mill') && IND_PROP[t])
+    return IND_PROP[t](x * 24, y * 24, hash(x * 5 + Fm.seed, y * 9 + 2));
+  return next(Fm, t, x, y);
+});
 
 // ---------- Volm Companies: the lobby ----------
 const VOLM_STORY = [
@@ -546,17 +540,14 @@ function addZone(F, name, u0, v0, u1, v1, floor, walk) {
 function zoneAt(F, x, y) {
   return (F.zones || []).find(z => x >= z.u0 && x <= z.u1 && y >= z.v0 && y <= z.v1) || null;
 }
-{
-  const _ft = roomFloorTile;
-  roomFloorTile = function (Fm, t, x, y) {
-    const z = Fm.zones && zoneAt(Fm, x, y);
-    _ft(z && z.fm ? z.fm : Fm, t, x, y);
-    if (z && z.walk != null) {
-      if (x === z.walk - 1) qp('#e8c020', x * 24, y * 24, 2, 24);
-      if (x === z.walk + 1) qp('#e8c020', x * 24 + 22, y * 24, 2, 24);
-    }
-  };
-}
+extend('roomFloorTile', function (next, Fm, t, x, y) {
+  const z = Fm.zones && zoneAt(Fm, x, y);
+  next(z && z.fm ? z.fm : Fm, t, x, y);
+  if (z && z.walk != null) {
+    if (x === z.walk - 1) qp('#e8c020', x * 24, y * 24, 2, 24);
+    if (x === z.walk + 1) qp('#e8c020', x * 24 + 22, y * 24, 2, 24);
+  }
+});
 Object.assign(ROOM_STYLE, {
   shopfloor: [
     ['concrete', '#8e8e8a', '#7e7e7a'],
@@ -641,21 +632,18 @@ Object.assign(FOLKS, {
     extra: 'cap',
   },
 });
-{
-  const _df = drawFolk;
-  drawFolk = function (who, cx, by, t) {
-    // a hard hat
-    _df(who, cx, by, t);
-    const S = FOLKS[who];
-    if (!S || !S.hardhat) return;
-    const bob = (t >> 5) % 2,
-      R = (c, x, y, w, h) => F(c, Math.round(cx + x), Math.round(by + y), w, h);
-    R('#1a1418', -9, -43 + bob, 18, 7);
-    R(S.hardhat, -8, -42 + bob, 16, 6);
-    R(shade(S.hardhat, -0.2), -10, -37 + bob, 20, 2);
-    R(shade(S.hardhat, 0.25), -5, -41 + bob, 4, 1);
-  };
-}
+extend('drawFolk', function (next, who, cx, by, t) {
+  // a hard hat
+  next(who, cx, by, t);
+  const S = FOLKS[who];
+  if (!S || !S.hardhat) return;
+  const bob = (t >> 5) % 2,
+    R = (c, x, y, w, h) => F(c, Math.round(cx + x), Math.round(by + y), w, h);
+  R('#1a1418', -9, -43 + bob, 18, 7);
+  R(S.hardhat, -8, -42 + bob, 16, 6);
+  R(shade(S.hardhat, -0.2), -10, -37 + bob, 20, 2);
+  R(shade(S.hardhat, 0.25), -5, -41 + bob, 4, 1);
+});
 
 // ---------- machines and fittings for the plant, the sawmill and the campus ----------
 const XPROP = {
@@ -886,13 +874,10 @@ const XPROP = {
     qp('#5a5e66', X + 22, Y + 16, 2, 4);
   },
 };
-{
-  const _rp = roomProp;
-  roomProp = function (Fm, t, x, y) {
-    if (['plant', 'mill', 'school'].includes(Fm.kind) && XPROP[t]) return XPROP[t](x * 24, y * 24);
-    return _rp(Fm, t, x, y);
-  };
-}
+extend('roomProp', function (next, Fm, t, x, y) {
+  if (['plant', 'mill', 'school'].includes(Fm.kind) && XPROP[t]) return XPROP[t](x * 24, y * 24);
+  return next(Fm, t, x, y);
+});
 const FLOOR_LOOK = {
   7: ['A resin silo. Plastic bags start as resin: little plastic pellets, delivered by the truckload.'],
   8: [

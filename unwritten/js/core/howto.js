@@ -31,16 +31,13 @@ function pmHowTo() {
     HOWTO.map(([t, s]) => ({ t, right: '', desc: s.split('. ')[0] + '.', f: () => pmMsg(s) }))
   );
 }
-{
-  const _pc = pmConfig;
-  pmConfig = function () {
-    _pc();
-    if (PMN && PMN.view && PMN.view.kind === 'list')
-      PMN.view.rows.unshift({
-        t: 'HOW TO PLAY',
-        right: '',
-        desc: 'Controls, fights and saving, one page each.',
-        f: () => pmHowTo(),
-      });
-  };
-}
+extend('pmConfig', function (next) {
+  next();
+  if (PMN && PMN.view && PMN.view.kind === 'list')
+    PMN.view.rows.unshift({
+      t: 'HOW TO PLAY',
+      right: '',
+      desc: 'Controls, fights and saving, one page each.',
+      f: () => pmHowTo(),
+    });
+});

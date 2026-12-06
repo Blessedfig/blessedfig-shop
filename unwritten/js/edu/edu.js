@@ -201,14 +201,13 @@ function eduMaster(id, score, total) {
 }
 // Christian's Dewey sections can open early through the school (party.js memberSections)
 if (typeof memberSections === 'function') {
-  const _ms = memberSections;
-  memberSections = function (id) {
-    const r = _ms(id);
+  extend('memberSections', function (next, id) {
+    const r = next(id);
     if (id === 'christian' && G && G.edu && G.edu.sec)
       for (const k in G.edu.sec)
         if (!r.includes(k) && typeof SECTIONS !== 'undefined' && SECTIONS[k]) r.push(k);
     return r;
-  };
+  });
 }
 
 // =====================================================================

@@ -12,63 +12,60 @@ if (typeof FURN !== 'undefined') {
     PROPS.push({ x, y, k: 'tower', h, kind, top, base, decal, reach: Math.ceil(h / 4) + 2 });
   PROPS.sort((a, b) => a.y - b.y);
 }
-{
-  const _dp = drawProp;
-  drawProp = function (p) {
-    if (p.k === 'bus') {
-      // a bus-stop sign: a white plate with a blue bus panel
-      const x = Math.round(p.x * T),
-        y = Math.round(p.y * T),
-        ph = Math.round(2.6 * PM);
-      F('rgba(0,0,0,.22)', x - 1, y - 1, 6, 2);
-      F('#5a5c62', x - 1, y - ph, 2, ph);
-      F('#1a1c22', x - 6, y - ph - 9, 12, 12);
-      F('#f2f2ee', x - 5, y - ph - 8, 10, 10);
-      F('#1e4fb0', x - 4, y - ph - 7, 8, 5);
-      F('#f2f2ee', x - 3, y - ph - 6, 6, 2);
-      F('#1e4fb0', x - 3, y - ph - 1, 6, 1);
-      return;
-    }
-    if (p.k === 'tower') return drawTower(p);
-    if (p.k !== 'sign' && p.k !== 'signal') return _dp(p);
+extend('drawProp', function (next, p) {
+  if (p.k === 'bus') {
+    // a bus-stop sign: a white plate with a blue bus panel
     const x = Math.round(p.x * T),
       y = Math.round(p.y * T),
-      m = v => Math.round(v * PM);
-    if (p.k === 'sign') {
-      // a green two-blade street sign on a grey post (2.8 m)
-      const ph = m(2.8);
-      F('rgba(0,0,0,.22)', x - 1, y - 1, 6, 2);
-      F('#5a5c62', x - 1, y - ph, 2, ph);
-      F('#8a8c92', x - 1, y - ph, 1, ph);
-      F('#0e3a20', x - 8, y - ph - 2, 16, 5);
-      F('#1f7a44', x - 7, y - ph - 1, 14, 3);
-      F('#e8f0e8', x - 5, y - ph, 10, 1);
-      F('#0e3a20', x - 3, y - ph + 4, 6, 6);
-      F('#1f7a44', x - 2, y - ph + 5, 4, 4);
-      F('#e8f0e8', x - 1, y - ph + 6, 2, 2);
-      return;
-    }
-    // a signal pole (5 m) with a mast arm toward the intersection and a three-light head; the two corners take turns
-    const ph = m(5.2),
-      cx = -p.side * (Math.cos(p.ha) + Math.cos(p.hb)),
-      dir = cx >= 0 ? 1 : -1,
-      arm = m(3.2),
-      hx = x + dir * arm;
-    F('rgba(0,0,0,.25)', x - 2, y - 1, 6, 3);
-    F('#3a3c42', x - 2, y - ph, 4, ph);
-    F('#5a5c62', x - 2, y - ph, 1, ph);
-    F('#3a3c42', Math.min(x, hx), y - ph + 2, arm, 2);
-    const ph2 = ((frame >> 6) + (p.side > 0 ? 0 : 8)) % 16,
-      lit = ph2 < 7 ? 2 : ph2 < 9 ? 1 : 0; // 0 red, 1 yellow, 2 green
-    F('#1a1a1e', hx - 3, y - ph + 3, 7, 14);
-    F('#e0b020', hx - 3, y - ph + 3, 7, 1);
-    [
-      ['#ff3a2a', '#4a1410'],
-      ['#ffc020', '#4a3a10'],
-      ['#40e070', '#103a1c'],
-    ].forEach(([on, off], i) => F(lit === i ? on : off, hx - 1, y - ph + 5 + i * 4, 3, 3));
-  };
-}
+      ph = Math.round(2.6 * PM);
+    F('rgba(0,0,0,.22)', x - 1, y - 1, 6, 2);
+    F('#5a5c62', x - 1, y - ph, 2, ph);
+    F('#1a1c22', x - 6, y - ph - 9, 12, 12);
+    F('#f2f2ee', x - 5, y - ph - 8, 10, 10);
+    F('#1e4fb0', x - 4, y - ph - 7, 8, 5);
+    F('#f2f2ee', x - 3, y - ph - 6, 6, 2);
+    F('#1e4fb0', x - 3, y - ph - 1, 6, 1);
+    return;
+  }
+  if (p.k === 'tower') return drawTower(p);
+  if (p.k !== 'sign' && p.k !== 'signal') return next(p);
+  const x = Math.round(p.x * T),
+    y = Math.round(p.y * T),
+    m = v => Math.round(v * PM);
+  if (p.k === 'sign') {
+    // a green two-blade street sign on a grey post (2.8 m)
+    const ph = m(2.8);
+    F('rgba(0,0,0,.22)', x - 1, y - 1, 6, 2);
+    F('#5a5c62', x - 1, y - ph, 2, ph);
+    F('#8a8c92', x - 1, y - ph, 1, ph);
+    F('#0e3a20', x - 8, y - ph - 2, 16, 5);
+    F('#1f7a44', x - 7, y - ph - 1, 14, 3);
+    F('#e8f0e8', x - 5, y - ph, 10, 1);
+    F('#0e3a20', x - 3, y - ph + 4, 6, 6);
+    F('#1f7a44', x - 2, y - ph + 5, 4, 4);
+    F('#e8f0e8', x - 1, y - ph + 6, 2, 2);
+    return;
+  }
+  // a signal pole (5 m) with a mast arm toward the intersection and a three-light head; the two corners take turns
+  const ph = m(5.2),
+    cx = -p.side * (Math.cos(p.ha) + Math.cos(p.hb)),
+    dir = cx >= 0 ? 1 : -1,
+    arm = m(3.2),
+    hx = x + dir * arm;
+  F('rgba(0,0,0,.25)', x - 2, y - 1, 6, 3);
+  F('#3a3c42', x - 2, y - ph, 4, ph);
+  F('#5a5c62', x - 2, y - ph, 1, ph);
+  F('#3a3c42', Math.min(x, hx), y - ph + 2, arm, 2);
+  const ph2 = ((frame >> 6) + (p.side > 0 ? 0 : 8)) % 16,
+    lit = ph2 < 7 ? 2 : ph2 < 9 ? 1 : 0; // 0 red, 1 yellow, 2 green
+  F('#1a1a1e', hx - 3, y - ph + 3, 7, 14);
+  F('#e0b020', hx - 3, y - ph + 3, 7, 1);
+  [
+    ['#ff3a2a', '#4a1410'],
+    ['#ffc020', '#4a3a10'],
+    ['#40e070', '#103a1c'],
+  ].forEach(([on, off], i) => F(lit === i ? on : off, hx - 1, y - ph + 5 + i * 4, 3, 3));
+});
 function drawTower(p) {
   // a water tower at its real height (lidar), seen from the south like the buildings
   const x = Math.round(p.x * T),
@@ -180,23 +177,20 @@ function drawTower(p) {
     F('#3a3c42', x - tw - 2, tt + th, tw * 2 + 4, 2); // the catwalk
   }
 }
-{
-  const _ds = drawStreets;
-  drawStreets = function () {
-    // painted crosswalks over the asphalt: bars along the traffic, laid across the street
-    _ds();
-    if (typeof FURN === 'undefined') return;
-    ctx.fillStyle = 'rgba(236,236,226,.88)';
-    for (const [x, y, h, w] of FURN.CW) {
-      if (x < camX - 4 || x > camX + SW / T + 4 || y < camY - 4 || y > camY + SH / T + 4) continue;
-      ctx.save();
-      ctx.translate((x - camX) * T, (y - camY) * T);
-      ctx.rotate(h);
-      for (let v = -w / 2 + 0.4; v < w / 2 - 0.3; v += 1.2) ctx.fillRect(-1.5 * PM, v * PM, 3 * PM, 0.6 * PM);
-      ctx.restore();
-    }
-  };
-}
+extend('drawStreets', function (next) {
+  // painted crosswalks over the asphalt: bars along the traffic, laid across the street
+  next();
+  if (typeof FURN === 'undefined') return;
+  ctx.fillStyle = 'rgba(236,236,226,.88)';
+  for (const [x, y, h, w] of FURN.CW) {
+    if (x < camX - 4 || x > camX + SW / T + 4 || y < camY - 4 || y > camY + SH / T + 4) continue;
+    ctx.save();
+    ctx.translate((x - camX) * T, (y - camY) * T);
+    ctx.rotate(h);
+    for (let v = -w / 2 + 0.4; v < w / 2 - 0.3; v += 1.2) ctx.fillRect(-1.5 * PM, v * PM, 3 * PM, 0.6 * PM);
+    ctx.restore();
+  }
+});
 {
   const _look = lookAt; // read a street sign you're facing
   lookAt = function (x, y) {

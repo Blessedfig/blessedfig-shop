@@ -66,25 +66,22 @@ FOLKS.usher = {
   shoes: '#141416',
   vest: '#8e1620',
 };
-{
-  const _df = drawFolk;
-  drawFolk = function (who, cx, by, t) {
-    // a vest and a bow tie over the plain shirt
-    _df(who, cx, by, t);
-    const S = FOLKS[who];
-    if (!S || !S.vest) return;
-    const bob = (t >> 5) % 2,
-      R = (c, x, y, w, h) => F(c, Math.round(cx + x), Math.round(by + y), w, h);
-    R(S.vest, -8, -23 + bob, 5, 12);
-    R(S.vest, 3, -23 + bob, 5, 12);
-    R(shade(S.vest, -0.3), -3, -16 + bob, 1, 5);
-    R(shade(S.vest, -0.3), 2, -16 + bob, 1, 5);
-    R('#141416', -3, -23 + bob, 6, 2);
-    R('#141416', -1, -22 + bob, 2, 1);
-    R('#d8b45a', -1, -14 + bob, 1, 1);
-    R('#d8b45a', -1, -11 + bob, 1, 1);
-  };
-}
+extend('drawFolk', function (next, who, cx, by, t) {
+  // a vest and a bow tie over the plain shirt
+  next(who, cx, by, t);
+  const S = FOLKS[who];
+  if (!S || !S.vest) return;
+  const bob = (t >> 5) % 2,
+    R = (c, x, y, w, h) => F(c, Math.round(cx + x), Math.round(by + y), w, h);
+  R(S.vest, -8, -23 + bob, 5, 12);
+  R(S.vest, 3, -23 + bob, 5, 12);
+  R(shade(S.vest, -0.3), -3, -16 + bob, 1, 5);
+  R(shade(S.vest, -0.3), 2, -16 + bob, 1, 5);
+  R('#141416', -3, -23 + bob, 6, 2);
+  R('#141416', -1, -22 + bob, 2, 1);
+  R('#d8b45a', -1, -14 + bob, 1, 1);
+  R('#d8b45a', -1, -11 + bob, 1, 1);
+});
 
 let PX = 0,
   PY = 0; // the floor's top-left on screen, this frame
@@ -826,22 +823,18 @@ function palDoorAt(x, y) {
   const [dx, dy] = doorM(PALACE);
   return Math.abs(x + 0.5 - dx) <= 1.01 && y + 0.5 >= dy - 0.01 && y + 0.5 <= dy + 1.01;
 }
+extend('doorEnter', function (next, x, y) {
+  return next(x, y) || (palDoorAt(x, y) ? enterPalace : null);
+});
 {
-  const _de = doorEnter;
-  doorEnter = function (x, y) {
-    return _de(x, y) || (palDoorAt(x, y) ? enterPalace : null);
-  };
-}
-{
-  const _wu = MODES.walk.update;
-  MODES.walk.update = function () {
+  extendMethod(MODES.walk, 'update', function (next) {
     if (PAL_HOLD && !held.down) PAL_HOLD = false;
     if (!PAL_HOLD && !DLG && P.t === 0 && !pressed.a && dirHeld() === 'down' && palDoorAt(G.x, G.y + 1)) {
       G.dir = 'down';
       return enterPalace();
     }
-    return _wu.call(this);
-  };
+    return next.call(this);
+  });
 }
 if (PALACE) PALACE.enter = 1;
 
@@ -880,150 +873,141 @@ function palWord(s, cx, y, c, k) {
     x += (g[0].length + 1) * k;
   }
 }
-{
-  const _db = drawBuilding;
-  drawBuilding = function (b) {
-    _db(b);
-    if (b !== PALACE) return;
-    const s = bstyle(b),
-      topY = b.pyMin * T - s.h,
-      cx = ((b.pxMin + b.pxMax) / 2) * T,
-      mw = 12 * PM,
-      mh = 3.1 * PM,
-      mx = cx - mw / 2,
-      my = topY - mh - 2;
-    // the marquee: a lit letter board in a bulb-studded frame
-    F('#1c1618', mx - 3, my - 3, mw + 6, mh + 6);
-    F('#8e1620', mx - 2, my - 2, mw + 4, mh + 4);
-    F('#f2efe4', mx + 2, my + 2, mw - 4, mh - 4);
-    const on = (frame >> 3) % 3;
-    for (let i = 0; i < mw; i += 4) {
-      F((i >> 2) % 3 === on ? '#fff2a8' : '#c8a050', mx + i, my - 2, 2, 2);
-      F((i >> 2) % 3 === (on + 1) % 3 ? '#fff2a8' : '#c8a050', mx + i, my + mh, 2, 2);
-    }
-    palWord('A TRIP TO THE MOON', cx, my + 4, '#1c1618', 1);
-    palWord('THE GREAT TRAIN ROBBERY', cx, my + 13, '#8e1620', 1);
-    // the PALACE sign, standing over the roof: cream letters on red, ringed with bulbs
-    const vx = cx + 3.4 * PM,
-      vw = 2.2 * PM,
-      vh = 9.5 * PM,
-      vy = topY - vh - mh;
-    F('#1c1618', vx - 2, vy - 2, vw + 4, vh + 4);
-    F('#a01c24', vx, vy, vw, vh);
-    F('#c8a050', vx + 1, vy + 1, vw - 2, 1);
-    F('#c8a050', vx + 1, vy + vh - 2, vw - 2, 1);
-    'PALACE'.split('').forEach((ch, i) => palWord(ch, vx + vw / 2, vy + 5 + i * 12, '#f8efd8', 2));
-    for (let j = 3; j < vh - 2; j += 5) {
-      F(((j / 5) | 0) % 2 === (frame >> 4) % 2 ? '#fff2a8' : '#c8a050', vx - 1, vy + j, 1, 2);
-      F(((j / 5) | 0) % 2 !== (frame >> 4) % 2 ? '#fff2a8' : '#c8a050', vx + vw, vy + j, 1, 2);
-    }
-    if (SKY.d > 0.15) {
-      const t = ctx.getTransform();
-      PAL_GLOW.push(
-        [t.a * (mx - 4) + t.e, t.d * (my - 4) + t.f, t.a * (mw + 8), t.d * (mh + 8)],
-        [t.a * (vx - 3) + t.e, t.d * (vy - 3) + t.f, t.a * (vw + 6), t.d * (vh + 6)]
-      );
-    }
-  };
-}
-{
-  const _dn = drawNight;
-  drawNight = function () {
-    _dn();
-    if (SKY.d > 0.15 && PAL_GLOW.length) {
-      // the marquee and the sign light the night
-      ctx.save();
-      ctx.setTransform(1, 0, 0, 1, 0, 0);
-      ctx.globalCompositeOperation = 'lighter';
-      ctx.globalAlpha = Math.min(1, (SKY.d - 0.15) / 0.4);
-      for (const [x, y, w, h] of PAL_GLOW) {
-        ctx.fillStyle = 'rgba(255,214,140,.22)';
-        ctx.fillRect(x, y, w, h);
-        ctx.fillStyle = 'rgba(255,190,110,.10)';
-        ctx.fillRect(x - 6, y - 6, w + 12, h + 12);
-      }
-      ctx.restore();
-    }
-    PAL_GLOW.length = 0;
-  };
-}
-// the front card (step up to the theater on Fifth): the brick front, the marquee, the sign, the doors and poster cases
-{
-  const _fc = drawFrontCard;
-  drawFrontCard = function (b) {
-    if (b !== PALACE) return _fc(b);
-    const bx = 10,
-      by = 10,
-      bw = SW - 20,
-      bh = 150;
-    win(bx, by, bw, bh);
+extend('drawBuilding', function (next, b) {
+  next(b);
+  if (b !== PALACE) return;
+  const s = bstyle(b),
+    topY = b.pyMin * T - s.h,
+    cx = ((b.pxMin + b.pxMax) / 2) * T,
+    mw = 12 * PM,
+    mh = 3.1 * PM,
+    mx = cx - mw / 2,
+    my = topY - mh - 2;
+  // the marquee: a lit letter board in a bulb-studded frame
+  F('#1c1618', mx - 3, my - 3, mw + 6, mh + 6);
+  F('#8e1620', mx - 2, my - 2, mw + 4, mh + 4);
+  F('#f2efe4', mx + 2, my + 2, mw - 4, mh - 4);
+  const on = (frame >> 3) % 3;
+  for (let i = 0; i < mw; i += 4) {
+    F((i >> 2) % 3 === on ? '#fff2a8' : '#c8a050', mx + i, my - 2, 2, 2);
+    F((i >> 2) % 3 === (on + 1) % 3 ? '#fff2a8' : '#c8a050', mx + i, my + mh, 2, 2);
+  }
+  palWord('A TRIP TO THE MOON', cx, my + 4, '#1c1618', 1);
+  palWord('THE GREAT TRAIN ROBBERY', cx, my + 13, '#8e1620', 1);
+  // the PALACE sign, standing over the roof: cream letters on red, ringed with bulbs
+  const vx = cx + 3.4 * PM,
+    vw = 2.2 * PM,
+    vh = 9.5 * PM,
+    vy = topY - vh - mh;
+  F('#1c1618', vx - 2, vy - 2, vw + 4, vh + 4);
+  F('#a01c24', vx, vy, vw, vh);
+  F('#c8a050', vx + 1, vy + 1, vw - 2, 1);
+  F('#c8a050', vx + 1, vy + vh - 2, vw - 2, 1);
+  'PALACE'.split('').forEach((ch, i) => palWord(ch, vx + vw / 2, vy + 5 + i * 12, '#f8efd8', 2));
+  for (let j = 3; j < vh - 2; j += 5) {
+    F(((j / 5) | 0) % 2 === (frame >> 4) % 2 ? '#fff2a8' : '#c8a050', vx - 1, vy + j, 1, 2);
+    F(((j / 5) | 0) % 2 !== (frame >> 4) % 2 ? '#fff2a8' : '#c8a050', vx + vw, vy + j, 1, 2);
+  }
+  if (SKY.d > 0.15) {
+    const t = ctx.getTransform();
+    PAL_GLOW.push(
+      [t.a * (mx - 4) + t.e, t.d * (my - 4) + t.f, t.a * (mw + 8), t.d * (mh + 8)],
+      [t.a * (vx - 3) + t.e, t.d * (vy - 3) + t.f, t.a * (vw + 6), t.d * (vh + 6)]
+    );
+  }
+});
+extend('drawNight', function (next) {
+  next();
+  if (SKY.d > 0.15 && PAL_GLOW.length) {
+    // the marquee and the sign light the night
     ctx.save();
-    ctx.beginPath();
-    ctx.rect(bx + 4, by + 4, bw - 8, bh - 8);
-    ctx.clip();
-    const night = SKY.d > 0.5,
-      g = ctx.createLinearGradient(0, by, 0, by + bh);
-    g.addColorStop(0, night ? '#141a36' : '#6a9ad8');
-    g.addColorStop(1, night ? '#2a2a4a' : '#c8dcf0');
-    ctx.fillStyle = g;
-    ctx.fillRect(bx + 4, by + 4, bw - 8, bh - 8);
-    const ground = by + bh - 18,
-      W = 17 * 7,
-      x0 = Math.round(SW / 2 - W / 2),
-      h = 96;
-    F('#8e8a82', bx + 4, ground, bw - 8, 3);
-    F('#bab4a8', bx + 4, ground + 3, bw - 8, 15);
-    ctx.fillStyle = pat('brick', '#9a4a36');
-    ctx.fillRect(x0, ground - h, W, h);
-    F('#7a3a2a', x0, ground - h, W, 4);
-    F('#c8b48a', x0, ground - h + 4, W, 2);
-    for (const wx of [x0 + 10, x0 + W - 30]) {
-      F('#e8e4dc', wx - 2, ground - h + 14, 24, 22);
-      F('#2a3a52', wx, ground - h + 16, 20, 18);
-      F('#6c8cb0', wx, ground - h + 16, 20, 2);
-    }
-    // the doors under the marquee, with a poster case on each side
-    F('#3a2a22', x0 + W / 2 - 22, ground - 30, 44, 30);
-    for (let i = 0; i < 3; i++) {
-      F('#9ab8d0', x0 + W / 2 - 20 + i * 14, ground - 28, 12, 26);
-      F('#c8a050', x0 + W / 2 - 12 + i * 14, ground - 16, 2, 3);
-    }
-    for (const [px, k] of [
-      [x0 + 8, 'trip'],
-      [x0 + W - 26, 'gtr'],
-    ]) {
-      F('#c8a050', px - 1, ground - 33, 20, 28);
-      PX = 0;
-      PY = 0;
-      palPoster(k, px + 1, ground - 31, 16, 24);
-    }
-    // the marquee and the sign, with the two titles
-    const mx = x0 - 6,
-      my = ground - 52,
-      mw = W + 12,
-      mh = 18,
-      on = (frame >> 3) % 3;
-    F('#1c1618', mx - 2, my - 2, mw + 4, mh + 4);
-    F('#8e1620', mx, my, mw, mh);
-    F('#f2efe4', mx + 3, my + 3, mw - 6, mh - 6);
-    for (let i = 0; i < mw; i += 4) {
-      F((i >> 2) % 3 === on ? '#fff2a8' : '#c8a050', mx + i, my, 2, 2);
-      F((i >> 2) % 3 === (on + 1) % 3 ? '#fff2a8' : '#c8a050', mx + i, my + mh - 2, 2, 2);
-    }
-    palWord('A TRIP TO THE MOON', SW / 2, my + 3, '#1c1618', 1);
-    palWord('THE GREAT TRAIN ROBBERY', SW / 2, my + 10, '#8e1620', 1);
-    const vx = x0 + W - 34,
-      vy = ground - h - 26,
-      vw = 18,
-      vh = 74;
-    F('#1c1618', vx - 2, vy - 2, vw + 4, vh + 4);
-    F('#a01c24', vx, vy, vw, vh);
-    'PALACE'.split('').forEach((ch, i) => palWord(ch, vx + vw / 2, vy + 4 + i * 12, '#f8efd8', 2));
-    for (let j = 2; j < vh; j += 6) {
-      F('#fff2a8', vx - 1, vy + j, 1, 2);
-      F('#fff2a8', vx + vw, vy + j, 1, 2);
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.globalCompositeOperation = 'lighter';
+    ctx.globalAlpha = Math.min(1, (SKY.d - 0.15) / 0.4);
+    for (const [x, y, w, h] of PAL_GLOW) {
+      ctx.fillStyle = 'rgba(255,214,140,.22)';
+      ctx.fillRect(x, y, w, h);
+      ctx.fillStyle = 'rgba(255,190,110,.10)';
+      ctx.fillRect(x - 6, y - 6, w + 12, h + 12);
     }
     ctx.restore();
-    txt('McKENZIE PALACE THEATRE', SW / 2, by + 8, '#f0e0b0', 'center', SMALL);
-  };
-}
+  }
+  PAL_GLOW.length = 0;
+});
+// the front card (step up to the theater on Fifth): the brick front, the marquee, the sign, the doors and poster cases
+extend('drawFrontCard', function (next, b) {
+  if (b !== PALACE) return next(b);
+  const bx = 10,
+    by = 10,
+    bw = SW - 20,
+    bh = 150;
+  win(bx, by, bw, bh);
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(bx + 4, by + 4, bw - 8, bh - 8);
+  ctx.clip();
+  const night = SKY.d > 0.5,
+    g = ctx.createLinearGradient(0, by, 0, by + bh);
+  g.addColorStop(0, night ? '#141a36' : '#6a9ad8');
+  g.addColorStop(1, night ? '#2a2a4a' : '#c8dcf0');
+  ctx.fillStyle = g;
+  ctx.fillRect(bx + 4, by + 4, bw - 8, bh - 8);
+  const ground = by + bh - 18,
+    W = 17 * 7,
+    x0 = Math.round(SW / 2 - W / 2),
+    h = 96;
+  F('#8e8a82', bx + 4, ground, bw - 8, 3);
+  F('#bab4a8', bx + 4, ground + 3, bw - 8, 15);
+  ctx.fillStyle = pat('brick', '#9a4a36');
+  ctx.fillRect(x0, ground - h, W, h);
+  F('#7a3a2a', x0, ground - h, W, 4);
+  F('#c8b48a', x0, ground - h + 4, W, 2);
+  for (const wx of [x0 + 10, x0 + W - 30]) {
+    F('#e8e4dc', wx - 2, ground - h + 14, 24, 22);
+    F('#2a3a52', wx, ground - h + 16, 20, 18);
+    F('#6c8cb0', wx, ground - h + 16, 20, 2);
+  }
+  // the doors under the marquee, with a poster case on each side
+  F('#3a2a22', x0 + W / 2 - 22, ground - 30, 44, 30);
+  for (let i = 0; i < 3; i++) {
+    F('#9ab8d0', x0 + W / 2 - 20 + i * 14, ground - 28, 12, 26);
+    F('#c8a050', x0 + W / 2 - 12 + i * 14, ground - 16, 2, 3);
+  }
+  for (const [px, k] of [
+    [x0 + 8, 'trip'],
+    [x0 + W - 26, 'gtr'],
+  ]) {
+    F('#c8a050', px - 1, ground - 33, 20, 28);
+    PX = 0;
+    PY = 0;
+    palPoster(k, px + 1, ground - 31, 16, 24);
+  }
+  // the marquee and the sign, with the two titles
+  const mx = x0 - 6,
+    my = ground - 52,
+    mw = W + 12,
+    mh = 18,
+    on = (frame >> 3) % 3;
+  F('#1c1618', mx - 2, my - 2, mw + 4, mh + 4);
+  F('#8e1620', mx, my, mw, mh);
+  F('#f2efe4', mx + 3, my + 3, mw - 6, mh - 6);
+  for (let i = 0; i < mw; i += 4) {
+    F((i >> 2) % 3 === on ? '#fff2a8' : '#c8a050', mx + i, my, 2, 2);
+    F((i >> 2) % 3 === (on + 1) % 3 ? '#fff2a8' : '#c8a050', mx + i, my + mh - 2, 2, 2);
+  }
+  palWord('A TRIP TO THE MOON', SW / 2, my + 3, '#1c1618', 1);
+  palWord('THE GREAT TRAIN ROBBERY', SW / 2, my + 10, '#8e1620', 1);
+  const vx = x0 + W - 34,
+    vy = ground - h - 26,
+    vw = 18,
+    vh = 74;
+  F('#1c1618', vx - 2, vy - 2, vw + 4, vh + 4);
+  F('#a01c24', vx, vy, vw, vh);
+  'PALACE'.split('').forEach((ch, i) => palWord(ch, vx + vw / 2, vy + 4 + i * 12, '#f8efd8', 2));
+  for (let j = 2; j < vh; j += 6) {
+    F('#fff2a8', vx - 1, vy + j, 1, 2);
+    F('#fff2a8', vx + vw, vy + j, 1, 2);
+  }
+  ctx.restore();
+  txt('McKENZIE PALACE THEATRE', SW / 2, by + 8, '#f0e0b0', 'center', SMALL);
+});

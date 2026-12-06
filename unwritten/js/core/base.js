@@ -177,6 +177,41 @@ function dirHeld() {
   return held.up ? 'up' : held.down ? 'down' : held.left ? 'left' : held.right ? 'right' : null;
 }
 
+// ---------- extending a shared function from a feature file ----------
+// The game is many small feature files over a few shared functions (lookAt, enterRoom, roomProp, drawBuilding…).
+// A feature adds its behaviour by extending the function. It gets the version before it as `next`,
+// handles what is its own, and passes everything else on:
+//
+//   extend('lookAt', function (next, x, y) {
+//     if (isMyThing(x, y)) return say(['A thing.']);
+//     return next(x, y);
+//   });
+//
+// Files load in the order of the <script> tags in index.html, so later files extend earlier ones.
+// EXTENSIONS lists, for each function, the files that extend it, in load order (try it in the console).
+const EXTENSIONS = {};
+function extend(name, fn) {
+  const next = window[name];
+  if (typeof next !== 'function') throw new Error(`extend('${name}'): no such function has loaded yet`);
+  window[name] = function (...args) {
+    return fn.call(this, next, ...args);
+  };
+  noteExtension(name);
+}
+// The same for a method on an object, such as a mode's update: extendMethod(MODES.walk, 'update', function (next) {…}).
+function extendMethod(obj, key, fn) {
+  const next = obj[key];
+  if (typeof next !== 'function') throw new Error(`extendMethod(…, '${key}'): no such method has loaded yet`);
+  obj[key] = function (...args) {
+    return fn.call(this, next, ...args);
+  };
+  noteExtension('.' + key);
+}
+function noteExtension(name) {
+  const src = document.currentScript && document.currentScript.src;
+  (EXTENSIONS[name] = EXTENSIONS[name] || []).push(src ? src.slice(src.indexOf('/js/') + 4) : '?');
+}
+
 // ---------- modes and the loop ----------
 const MODES = {}; // name -> {update(), draw()}
 let mode = 'title',

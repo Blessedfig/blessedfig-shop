@@ -212,21 +212,18 @@ function tfsDraw(pick, x, y, dir, fr) {
   ctx.imageSmoothingEnabled = false;
 }
 // townsfolk: the sheet when one fits, else the procedural person
-{
-  const _dt = drawTf;
-  drawTf = function (p) {
-    const n = p.n,
-      pick = tfsPick(n);
-    if (!pick) return _dt(p);
-    const _sd = SPR.draw;
-    SPR.draw = (L, sc, x, y, dir, fr) => tfsDraw(pick, x, y, dir, fr);
-    try {
-      return _dt(p);
-    } finally {
-      SPR.draw = _sd;
-    }
-  };
-}
+extend('drawTf', function (next, p) {
+  const n = p.n,
+    pick = tfsPick(n);
+  if (!pick) return next(p);
+  const _sd = SPR.draw;
+  SPR.draw = (L, sc, x, y, dir, fr) => tfsDraw(pick, x, y, dir, fr);
+  try {
+    return next(p);
+  } finally {
+    SPR.draw = _sd;
+  }
+});
 // ---- people indoors (clerks, servers, family at home, Cecil, Tanner ...): the same sheets, so inside matches the street ----
 // Picked from the person's own record: children, elders (grey hair), hard hats, headsets, Tanner's flannel; everyone else one
 // of the townsman/townswoman sheets, recoloured by name so two clerks in one shop don't match. Named friends keep one look.
@@ -252,15 +249,15 @@ function tfsFolkPick(who) {
   return d ? { d, v: TFS_IN[who] ? 0 : (h >>> 2) % 4 } : null;
 }
 {
-  const _f = SPR.folk;
-  SPR.folk = function (who, cx, by, t, dir, moving) {
+  extendMethod(SPR, 'folk', function (next, ...args) {
+    const [who, cx, by, t, dir, moving] = args;
     const pick = tfsFolkPick(who);
-    if (!pick) return _f.apply(this, arguments);
+    if (!pick) return next.apply(this, args);
     ctx.fillStyle = 'rgba(0,0,0,.22)';
     ctx.beginPath();
     ctx.ellipse(cx, by - 1, pick.d.age === 'child' ? 6 : 8, 2.5, 0, 0, 6.29);
     ctx.fill();
     const fr = moving ? SPR.walkFrame(t) : SPR.idleFrame(t, SPR.strHash(who) & 63);
     tfsDraw(pick, cx, by, dir || 'down', fr);
-  };
+  });
 }

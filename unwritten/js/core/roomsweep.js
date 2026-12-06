@@ -326,60 +326,48 @@ function roomSweepShop(F) {
     }
   }
 }
-{
-  const _rl = roomLayout;
-  roomLayout = function (F) {
-    _rl(F);
-    if (window.RSW_OFF) return;
-    try {
-      roomSweepShop(F);
-    } catch (e) {
-      console.warn('roomSweepShop', e);
-    }
-  };
-}
+extend('roomLayout', function (next, F) {
+  next(F);
+  if (window.RSW_OFF) return;
+  try {
+    roomSweepShop(F);
+  } catch (e) {
+    console.warn('roomSweepShop', e);
+  }
+});
 
 // roomFloor (rooms.js) lays the room out, then checks it can be walked into (roomCheck) before keeping it: sweep just before
 // that check, so a room whose layout boxed in its own door is opened up instead of turned away as locked
-{
-  const _rc = roomCheck;
-  roomCheck = function (F) {
-    if (!window.RSW_OFF) {
-      const hn = (roomHook(F.b).npcs || []).filter(n => !(F.npcs || []).includes(n)),
-        keep = F.npcs;
-      if (hn.length) F.npcs = (keep || []).concat(hn);
-      try {
-        roomSweep(F);
-      } catch (e) {
-        console.warn('roomSweep', F.b && F.b.id, e);
-      }
-      if (hn.length) F.npcs = keep;
+extend('roomCheck', function (next, F) {
+  if (!window.RSW_OFF) {
+    const hn = (roomHook(F.b).npcs || []).filter(n => !(F.npcs || []).includes(n)),
+      keep = F.npcs;
+    if (hn.length) F.npcs = (keep || []).concat(hn);
+    try {
+      roomSweep(F);
+    } catch (e) {
+      console.warn('roomSweep', F.b && F.b.id, e);
     }
-    return _rc(F);
-  };
-}
+    if (hn.length) F.npcs = keep;
+  }
+  return next(F);
+});
 // an opened doorway: the floor, with a threshold and the door standing open against the jamb
-{
-  const _ft = roomFloorTile;
-  roomFloorTile = function (Fm, t, x, y) {
-    if (t !== 'Do') return _ft(Fm, t, x, y);
-    _ft(Fm, '.', x, y);
-    const X = x * 24,
-      Y = y * 24,
-      side = roomT(Fm, x - 1, y) === 'W' || roomT(Fm, x + 1, y) === 'W';
-    if (side) {
-      qp('#8a6a48', X, Y + 10, 24, 4);
-      qp('#6a4e34', X, Y + 13, 24, 1);
-    } else {
-      qp('#8a6a48', X + 10, Y, 4, 24);
-      qp('#6a4e34', X + 13, Y, 1, 24);
-    }
-  };
-}
-{
-  const _lk = roomLook;
-  roomLook = function (Fm, x, y, t) {
-    if (t === 'Do' && !roomNpcAt(Fm, x, y)) return say([['', 'An open doorway.']]);
-    return _lk(Fm, x, y, t);
-  };
-}
+extend('roomFloorTile', function (next, Fm, t, x, y) {
+  if (t !== 'Do') return next(Fm, t, x, y);
+  next(Fm, '.', x, y);
+  const X = x * 24,
+    Y = y * 24,
+    side = roomT(Fm, x - 1, y) === 'W' || roomT(Fm, x + 1, y) === 'W';
+  if (side) {
+    qp('#8a6a48', X, Y + 10, 24, 4);
+    qp('#6a4e34', X, Y + 13, 24, 1);
+  } else {
+    qp('#8a6a48', X + 10, Y, 4, 24);
+    qp('#6a4e34', X + 13, Y, 1, 24);
+  }
+});
+extend('roomLook', function (next, Fm, x, y, t) {
+  if (t === 'Do' && !roomNpcAt(Fm, x, y)) return say([['', 'An open doorway.']]);
+  return next(Fm, x, y, t);
+});

@@ -541,69 +541,57 @@ function tfLeash(x0, y0, x1, y1) {
   }
 }
 // ---------- hooks: depth-sorted drawing, the walk loop, collision, talking ----------
-{
-  const _vp = visibleProps;
-  visibleProps = function () {
-    const v = _vp();
-    if (mode !== 'walk') return v;
-    const t = tfProps();
-    return t.length ? v.concat(t).sort((a, b) => a.y - b.y) : v;
-  };
-}
-{
-  const _dp = drawProp;
-  drawProp = function (p) {
-    if (p.k === 'tf') return drawTf(p);
-    return _dp(p);
-  };
-}
-{
-  const _nu = npcUpdate;
-  npcUpdate = function () {
-    _nu();
-    tfUpdate();
-    for (const s of NPCS)
-      if (s._away && !s.t && !s.talking) {
-        // someone squeezed past: step back home once the spot is clear
-        if (s.x === s.hx && s.y === s.hy) {
-          s._away = 0;
-          continue;
-        }
-        if (G && Math.abs(G.x - s.x) + Math.abs(G.y - s.y) < 2) continue;
-        if ((G.x === s.hx && G.y === s.hy) || NPCS.some(m => m !== s && m.x === s.hx && m.y === s.hy))
-          continue;
-        const ax = s.hx - s.x,
-          ay = s.hy - s.y;
-        if (Math.abs(ax) + Math.abs(ay) !== 1) {
-          s.x = s.hx;
-          s.y = s.hy;
-          s._away = 0;
-          continue;
-        }
+extend('visibleProps', function (next) {
+  const v = next();
+  if (mode !== 'walk') return v;
+  const t = tfProps();
+  return t.length ? v.concat(t).sort((a, b) => a.y - b.y) : v;
+});
+extend('drawProp', function (next, p) {
+  if (p.k === 'tf') return drawTf(p);
+  return next(p);
+});
+extend('npcUpdate', function (next) {
+  next();
+  tfUpdate();
+  for (const s of NPCS)
+    if (s._away && !s.t && !s.talking) {
+      // someone squeezed past: step back home once the spot is clear
+      if (s.x === s.hx && s.y === s.hy) {
+        s._away = 0;
+        continue;
+      }
+      if (G && Math.abs(G.x - s.x) + Math.abs(G.y - s.y) < 2) continue;
+      if ((G.x === s.hx && G.y === s.hy) || NPCS.some(m => m !== s && m.x === s.hx && m.y === s.hy)) continue;
+      const ax = s.hx - s.x,
+        ay = s.hy - s.y;
+      if (Math.abs(ax) + Math.abs(ay) !== 1) {
         s.x = s.hx;
         s.y = s.hy;
-        s.mx = -ax;
-        s.my = -ay;
-        s.t = 1;
         s._away = 0;
-        s.dir = s.face0 || s.dir;
+        continue;
       }
-  };
-}
+      s.x = s.hx;
+      s.y = s.hy;
+      s.mx = -ax;
+      s.my = -ay;
+      s.t = 1;
+      s._away = 0;
+      s.dir = s.face0 || s.dir;
+    }
+});
 {
-  const _na = npcAt;
-  npcAt = function (x, y) {
-    return _na(x, y) || tfAt(x, y);
-  };
+  extend('npcAt', function (next, x, y) {
+    return next(x, y) || tfAt(x, y);
+  });
   // Nov 26 (Christian: "don't have them move out of the way when approaching, have them solid enough to bump into and
   // talk to"): everybody is solid now. Walk into someone and you stop; keep leaning into them a moment and they talk to you
   // (A still works too). After a talk you have to let go or turn before the same person talks again.
-  const _tm = tryMove;
-  tryMove = function (dir) {
+  extend('tryMove', function (next, dir) {
     const [dx, dy] = DIRS[dir],
       nx = G.x + dx,
       ny = G.y + dy;
-    if (_tm(dir)) {
+    if (next(dir)) {
       G._bump = null;
       G._quiet = null;
       return true;
@@ -625,15 +613,12 @@ function tfLeash(x0, y0, x1, y1) {
     G._quiet = { id: s.id, dir };
     npcTalk(s);
     return false;
-  };
+  });
 }
-{
-  const _nt = npcTalk;
-  npcTalk = function (n) {
-    if (n && n.tf) return tfTalk(n);
-    return _nt(n);
-  };
-}
+extend('npcTalk', function (next, n) {
+  if (n && n.tf) return tfTalk(n);
+  return next(n);
+});
 
 // ---------- what they say ----------
 const TF_DIR8 = ['east', 'southeast', 'south', 'southwest', 'west', 'northwest', 'north', 'northeast'];

@@ -50,24 +50,22 @@
   }
   window.FUEL_CANOPIES = n;
   // the ground under a canopy is the station's concrete, not a yard (a canopy traced as a 'shed' would otherwise sit on grass)
-  const _dtt = drawTownTile;
-  drawTownTile = function (x, y, sx, sy) {
+  extend('drawTownTile', function (next, x, y, sx, sy) {
     const b = TT[y * TW + x] === TL.BLDG ? bAt(x, y) : null;
     if (b && b.canopyRoof && !PAVED_UNDER.has(b.type)) {
       PAVED_UNDER.add(b.type);
       try {
-        return _dtt(x, y, sx, sy);
+        return next(x, y, sx, sy);
       } finally {
         PAVED_UNDER.delete(b.type);
       }
     }
-    return _dtt(x, y, sx, sy);
-  };
+    return next(x, y, sx, sy);
+  });
   // pump islands along a long east-west canopy (the stock canopy puts three pumps in one north-south row)
-  const _dc = drawCanopy;
-  drawCanopy = function (s) {
+  extend('drawCanopy', function (next, s) {
     const [x0, y0, x1, y1] = s.canopy;
-    if (!s.canopyOnly || s.pumps === 0 || x1 - x0 < (y1 - y0) * 1.3) return _dc(s);
+    if (!s.canopyOnly || s.pumps === 0 || x1 - x0 < (y1 - y0) * 1.3) return next(s);
     const X0 = x0 * T,
       X1 = x1 * T,
       Y0 = y0 * T,
@@ -82,7 +80,7 @@
       F('rgba(0,0,0,.25)', px - 5, cy + 1, 10, 2);
     }
     s.pumps = 0;
-    _dc(s);
+    next(s);
     delete s.pumps;
-  };
+  });
 })();

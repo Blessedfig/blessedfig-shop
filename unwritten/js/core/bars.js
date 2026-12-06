@@ -17,13 +17,10 @@
 
 // ---------- the Opera House: apartments now, so its door stays shut ----------
 delete ROOM_HOOK['Antigo Opera House'];
-{
-  const _re = roomEligible;
-  roomEligible = function (b) {
-    if (b && b.landmark === 'opera') return false;
-    return _re(b);
-  };
-}
+extend('roomEligible', function (next, b) {
+  if (b && b.landmark === 'opera') return false;
+  return next(b);
+});
 for (const b of BLD) if (b.landmark === 'opera') b.enter = 0;
 LANDMARKS.opera.lines = [
   'THE ANTIGO OPERA HOUSE · 1016 Fifth Avenue.',
@@ -32,15 +29,12 @@ LANDMARKS.opera.lines = [
 ];
 
 // a saved game that ended inside the old Opera House room steps back out onto the sidewalk
-{
-  const _lg = loadGame;
-  loadGame = function () {
-    const s = _lg();
-    const op = BLD.find(b => b.landmark === 'opera');
-    if (s && s.inside && op && s.inside.f === 'room' + op.id) s.inside = null;
-    return s;
-  };
-}
+extend('loadGame', function (next) {
+  const s = next();
+  const op = BLD.find(b => b.landmark === 'opera');
+  if (s && s.inside && op && s.inside.f === 'room' + op.id) s.inside = null;
+  return s;
+});
 
 // ---------- which buildings are bars ----------
 // Hix's Hoffman House (1015 Fifth) and Animals Bar & Grill (909-911 Fifth) were bars already; bb Jack's Pizza & Sandwich Lounge
@@ -259,13 +253,10 @@ function barExtras(F) {
   take(sides, '3', s => s.findIndex(([u, v]) => v > (fy0 + fy1) / 2)); // the jukebox
   if (roomHook(F.b).board) take(sides, '5', s => s.length - 1); // the specials board, near the door
 }
-{
-  const _rl = roomLayout;
-  roomLayout = function (F) {
-    _rl(F);
-    if (F.kind === 'bar') barExtras(F);
-  };
-}
+extend('roomLayout', function (next, F) {
+  next(F);
+  if (F.kind === 'bar') barExtras(F);
+});
 const BAR_PROP = {
   0(X, Y) {
     // the pool table, drawn once across both tiles: green felt, wood rails, pockets, a few balls
@@ -339,13 +330,10 @@ const BAR_PROP = {
     qp('#f0c040', X + 15, Y - 9, 3, 2);
   },
 };
-{
-  const _rp = roomProp;
-  roomProp = function (Fm, t, x, y) {
-    if (Fm.kind === 'bar' && BAR_PROP[t]) return BAR_PROP[t](x * 24, y * 24);
-    return _rp(Fm, t, x, y);
-  };
-}
+extend('roomProp', function (next, Fm, t, x, y) {
+  if (Fm.kind === 'bar' && BAR_PROP[t]) return BAR_PROP[t](x * 24, y * 24);
+  return next(Fm, t, x, y);
+});
 const BAR_LOOK = {
   0: [
     'A pool table. Somebody left the balls racked halfway.',
@@ -359,43 +347,37 @@ const BAR_LOOK = {
   3: ["A jukebox. It's playing a polka. Somebody always picks the polka."],
   4: ['The game is on. Everybody keeps glancing up at the score.'],
 };
-{
-  const _rlk = roomLook;
-  roomLook = function (Fm, x, y, t) {
-    if (Fm.kind === 'bar' && t === '5' && !roomNpcAt(Fm, x, y))
-      return say([['', roomHook(Fm.b).board || 'A chalkboard on an easel.']]);
-    if (Fm.kind === 'bar' && BAR_LOOK[t] && !roomNpcAt(Fm, x, y)) return say(BAR_LOOK[t].map(s => ['', s]));
-    return _rlk(Fm, x, y, t);
-  };
-}
+extend('roomLook', function (next, Fm, x, y, t) {
+  if (Fm.kind === 'bar' && t === '5' && !roomNpcAt(Fm, x, y))
+    return say([['', roomHook(Fm.b).board || 'A chalkboard on an easel.']]);
+  if (Fm.kind === 'bar' && BAR_LOOK[t] && !roomNpcAt(Fm, x, y)) return say(BAR_LOOK[t].map(s => ['', s]));
+  return next(Fm, x, y, t);
+});
 
 // ---------- the door: kids need the trenchcoat (and a grown-up in it gets in with a squint) ----------
-{
-  const _er = enterRoom;
-  enterRoom = function (b) {
-    if (b && isMinor() && roomKind(b) === 'bar') {
-      if (!G.disguise)
-        return say(
-          [
-            ['Bartender', 'Whoa, hold on there, kiddo. No kids in the bar by themselves.'],
-            ['Bartender', 'Wisconsin law lets kids come in with a parent or a guardian. Not alone. Sorry!'],
-          ].concat(
-            G.trenchMet
-              ? []
-              : [['', '(Somebody out on Fifth Avenue might know a way in. Somebody... very tall.)']]
-          )
-        );
+extend('enterRoom', function (next, b) {
+  if (b && isMinor() && roomKind(b) === 'bar') {
+    if (!G.disguise)
       return say(
         [
-          ['', 'You tug the hat down low and turn up the collar.'],
-          ['Bartender', "...Evening, sir. Tall fella, aren't you?"],
-        ],
-        () => _er(b)
+          ['Bartender', 'Whoa, hold on there, kiddo. No kids in the bar by themselves.'],
+          ['Bartender', 'Wisconsin law lets kids come in with a parent or a guardian. Not alone. Sorry!'],
+        ].concat(
+          G.trenchMet
+            ? []
+            : [['', '(Somebody out on Fifth Avenue might know a way in. Somebody... very tall.)']]
+        )
       );
-    }
-    return _er(b);
-  };
-}
+    return say(
+      [
+        ['', 'You tug the hat down low and turn up the collar.'],
+        ['Bartender', "...Evening, sir. Tall fella, aren't you?"],
+      ],
+      () => next(b)
+    );
+  }
+  return next(b);
+});
 
 // ---------- the two kids in a trenchcoat, out front of the Hoffman House ----------
 itemDef('trenchcoat', {
@@ -403,154 +385,142 @@ itemDef('trenchcoat', {
   kind: 'wear',
   note: 'A long tan coat, a hat and a fake mustache.',
 });
-{
-  const _ns = npcSetup;
-  npcSetup = function () {
-    _ns();
-    if (NPCS.some(n => n.id === 'trench')) return;
-    const h = BLD.find(b => b.name === "Hix's Hoffman House");
-    if (h && !h.door && typeof roomDoors === 'function') roomDoors();
-    if (!h || !h.door) return;
-    const [dx, dy] = outsideDoorM(h),
-      f = FDIR[h.face] || [0, 1],
-      side = [-f[1], f[0]];
-    let x = dx + side[0] * 3,
-      y = dy + side[1] * 3;
-    if (solidM(x, y)) [x, y] = freeNearM(x, y);
-    NPCS.push({
-      id: 'trench',
-      g: 'trench',
-      x,
-      y,
-      dir: 'down',
-      face0: 'down',
-      hx: x,
-      hy: y,
-      r: 0,
-      t: 0,
-      mx: 0,
-      my: 0,
-      wait: 9999,
-    });
-  };
-}
+extend('npcSetup', function (next) {
+  next();
+  if (NPCS.some(n => n.id === 'trench')) return;
+  const h = BLD.find(b => b.name === "Hix's Hoffman House");
+  if (h && !h.door && typeof roomDoors === 'function') roomDoors();
+  if (!h || !h.door) return;
+  const [dx, dy] = outsideDoorM(h),
+    f = FDIR[h.face] || [0, 1],
+    side = [-f[1], f[0]];
+  let x = dx + side[0] * 3,
+    y = dy + side[1] * 3;
+  if (solidM(x, y)) [x, y] = freeNearM(x, y);
+  NPCS.push({
+    id: 'trench',
+    g: 'trench',
+    x,
+    y,
+    dir: 'down',
+    face0: 'down',
+    hx: x,
+    hy: y,
+    r: 0,
+    t: 0,
+    mx: 0,
+    my: 0,
+    wait: 9999,
+  });
+});
 function drawTrench(p) {
   // Nov 22: drawn by the people generator's pipeline (sprites.js), outlined to match the town's people
   SPR.trench(Math.round(p.x * T), Math.round(p.y * T) - 1, frame);
 }
-{
-  const _dn = drawNpc;
-  drawNpc = function (p) {
-    if (p.n.g === 'trench') return drawTrench(p);
-    return _dn(p);
+extend('drawNpc', function (next, p) {
+  if (p.n.g === 'trench') return drawTrench(p);
+  return next(p);
+});
+extend('npcTalk', function (next, n) {
+  if (n.id !== 'trench') return next(n);
+  n.talking = true;
+  const back = () => {
+    n.talking = false;
   };
-}
-{
-  const _nt = npcTalk;
-  npcTalk = function (n) {
-    if (n.id !== 'trench') return _nt(n);
-    n.talking = true;
-    const back = () => {
-      n.talking = false;
-    };
-    const first = !G.trenchMet;
-    G.trenchMet = true;
-    saveGame();
-    const intro = first
-      ? [
-          ['Trenchcoat', 'Psst. Hey. You there.'],
-          ['Trenchcoat', 'We are one (1) normal grown-up. Just standing here. Doing grown-up stuff. Taxes.'],
-          ['', 'A smaller voice from somewhere around the belt: "My arms are getting tired."'],
-          ['Trenchcoat', 'Ignore that. That was my stomach.'],
-        ]
-      : [];
-    const has = !!(G.bag && G.bag.trenchcoat);
-    if (!isMinor())
-      return say(
-        intro.concat([
-          ['Trenchcoat', "Oh. You're an actual grown-up. Cool cool cool. So are we."],
-          [
-            'Trenchcoat',
-            "We help kids look tall enough for grown-up places. Banks. Bars. You're already tall. Respect.",
-          ],
-        ]),
-        back
-      );
-    if (has)
-      return say(
-        intro.concat([
-          [
-            'Trenchcoat',
-            G.disguise
-              ? 'Looking sharp. Very... forty.'
-              : 'Put the coat on, kid. A grown-up without a coat is just a kid.',
-          ],
-          ['Trenchcoat', 'Remember the rules. Root beer only. Never sneeze.'],
-        ]),
-        back
-      );
-    say(intro, () =>
-      ask('Trenchcoat: You look like a kid who wants into grown-up places. Banks. Bars. The good stuff.', [
-        {
-          t: 'How?',
+  const first = !G.trenchMet;
+  G.trenchMet = true;
+  saveGame();
+  const intro = first
+    ? [
+        ['Trenchcoat', 'Psst. Hey. You there.'],
+        ['Trenchcoat', 'We are one (1) normal grown-up. Just standing here. Doing grown-up stuff. Taxes.'],
+        ['', 'A smaller voice from somewhere around the belt: "My arms are getting tired."'],
+        ['Trenchcoat', 'Ignore that. That was my stomach.'],
+      ]
+    : [];
+  const has = !!(G.bag && G.bag.trenchcoat);
+  if (!isMinor())
+    return say(
+      intro.concat([
+        ['Trenchcoat', "Oh. You're an actual grown-up. Cool cool cool. So are we."],
+        [
+          'Trenchcoat',
+          "We help kids look tall enough for grown-up places. Banks. Bars. You're already tall. Respect.",
+        ],
+      ]),
+      back
+    );
+  if (has)
+    return say(
+      intro.concat([
+        [
+          'Trenchcoat',
+          G.disguise
+            ? 'Looking sharp. Very... forty.'
+            : 'Put the coat on, kid. A grown-up without a coat is just a kid.',
+        ],
+        ['Trenchcoat', 'Remember the rules. Root beer only. Never sneeze.'],
+      ]),
+      back
+    );
+  say(intro, () =>
+    ask('Trenchcoat: You look like a kid who wants into grown-up places. Banks. Bars. The good stuff.', [
+      {
+        t: 'How?',
+        f: () => {
+          bagAdd('trenchcoat');
+          G.disguise = true;
+          saveGame();
+          say(
+            [
+              [
+                'Trenchcoat',
+                "We had a spare. A coat, a hat and a mustache. Wear it, and you're a grown-up. Basically.",
+              ],
+              [
+                'Trenchcoat',
+                "Rule one: only order root beer. Rule two: never sneeze. Rule three: if anybody asks, you're forty.",
+              ],
+              [
+                '',
+                'You got the trenchcoat disguise, and you put it on. (Open your bag with I to take it off.)',
+              ],
+            ],
+            back
+          );
+        },
+      },
+      {
+        t: 'No thanks',
+        f: () => say([['Trenchcoat', "Suit yourself. We'll be right here. Being tall."]], back),
+      },
+    ])
+  );
+});
+extend('bagUse', function (next, id) {
+  const d = ITEMS[id];
+  if (!d || d.kind !== 'wear') return next(id);
+  ask(d.name + '. ' + d.note + (G.disguise ? ' You have it on.' : ''), [
+    G.disguise
+      ? {
+          t: 'Take it off',
           f: () => {
-            bagAdd('trenchcoat');
+            G.disguise = false;
+            saveGame();
+            say([['', 'You fold the coat over your arm. Kid again.']], bagOpen);
+          },
+        }
+      : {
+          t: 'Put it on',
+          f: () => {
             G.disguise = true;
             saveGame();
-            say(
-              [
-                [
-                  'Trenchcoat',
-                  "We had a spare. A coat, a hat and a mustache. Wear it, and you're a grown-up. Basically.",
-                ],
-                [
-                  'Trenchcoat',
-                  "Rule one: only order root beer. Rule two: never sneeze. Rule three: if anybody asks, you're forty.",
-                ],
-                [
-                  '',
-                  'You got the trenchcoat disguise, and you put it on. (Open your bag with I to take it off.)',
-                ],
-              ],
-              back
-            );
+            say([['', 'Coat on, hat low, mustache straight. You look about forty.']], bagOpen);
           },
         },
-        {
-          t: 'No thanks',
-          f: () => say([['Trenchcoat', "Suit yourself. We'll be right here. Being tall."]], back),
-        },
-      ])
-    );
-  };
-}
-{
-  const _bu = bagUse;
-  bagUse = function (id) {
-    const d = ITEMS[id];
-    if (!d || d.kind !== 'wear') return _bu(id);
-    ask(d.name + '. ' + d.note + (G.disguise ? ' You have it on.' : ''), [
-      G.disguise
-        ? {
-            t: 'Take it off',
-            f: () => {
-              G.disguise = false;
-              saveGame();
-              say([['', 'You fold the coat over your arm. Kid again.']], bagOpen);
-            },
-          }
-        : {
-            t: 'Put it on',
-            f: () => {
-              G.disguise = true;
-              saveGame();
-              say([['', 'Coat on, hat low, mustache straight. You look about forty.']], bagOpen);
-            },
-          },
-      { t: 'Keep it', f: bagOpen },
-    ]);
-  };
-}
+    { t: 'Keep it', f: bagOpen },
+  ]);
+});
 
 // ---------- darts: aim across, then up and down; three darts ----------
 function dartsStart() {

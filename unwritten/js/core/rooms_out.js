@@ -52,23 +52,17 @@ function outOwn(b) {
 roomEligible = function (b) {
   return _outRe(b) || outOwn(b);
 };
-{
-  const _rh = roomHook;
-  roomHook = function (b) {
-    return outOwn(b) ? outHook(b) : _rh(b);
-  };
-}
+extend('roomHook', function (next, b) {
+  return outOwn(b) ? outHook(b) : next(b);
+});
 // an outline under about 2.5 m on a side is too small to stand in: its door stays locked
-{
-  const _rf = roomFloor;
-  roomFloor = function (b) {
-    if (outOwn(b) && !FIG_FLOORS['room' + b.id]) {
-      const [w, h] = bzDims(b);
-      if (Math.min(w, h) < 2.5) return null;
-    }
-    return _rf(b);
-  };
-}
+extend('roomFloor', function (next, b) {
+  if (outOwn(b) && !FIG_FLOORS['room' + b.id]) {
+    const [w, h] = bzDims(b);
+    if (Math.min(w, h) < 2.5) return null;
+  }
+  return next(b);
+});
 ROOM_DOOR = null; // the door table is rebuilt with these doors, while the page is idle
 if (typeof requestIdleCallback === 'function')
   requestIdleCallback(
@@ -1312,133 +1306,117 @@ function outS(Fm, z) {
     r = z >= 0 ? Fm.hh.rooms[z] : null;
   Fm.hh.S = r && r.unit >= 0 ? A.US[r.unit] : A.S0;
 }
-{
-  const _ft = roomFloorTile;
-  roomFloorTile = function (Fm, t, x, y) {
-    if (Fm.oa) {
-      outS(Fm, Fm.hh.Z[(t === 'e' ? y - 1 : y) * Fm.W + x]);
-      return _ft(Fm, t, x, y);
+extend('roomFloorTile', function (next, Fm, t, x, y) {
+  if (Fm.oa) {
+    outS(Fm, Fm.hh.Z[(t === 'e' ? y - 1 : y) * Fm.W + x]);
+    return next(Fm, t, x, y);
+  }
+  if (!Fm.ob) return next(Fm, t, x, y);
+  const X = x * 24,
+    Y = y * 24,
+    h = hash(x * 11 + Fm.seed, y * 7 + 5),
+    k = Fm.kind,
+    s = Fm.ob.fs[y * Fm.W + x];
+  if (s === 1) {
+    qp('#c8a85a', X, Y, 24, 24);
+    for (let i = 0; i < 9; i++) {
+      const q = hash(h + i, 3);
+      qp(i % 2 ? '#e0c878' : '#a8883a', X + (q % 21), Y + ((q >> 5) % 22), 3 + (q % 3), 1);
     }
-    if (!Fm.ob) return _ft(Fm, t, x, y);
+  } else if (k === 'o_shed') {
+    qp('#8a6a48', X, Y, 24, 24);
+    for (let i = 0; i < 24; i += 8) qp('#6a4e32', X + i + 7, Y, 1, 24);
+    qp('#7a5c3c', X, Y + ((x * 7 + y * 3) % 3) * 8, 24, 1);
+    if (h % 5 === 0) qp('#5a4028', X + (h % 20), Y + ((h >> 4) % 20), 2, 2);
+  } else if (k === 'o_barn' && Fm.ob.fl === 'dirt') {
+    qp('#8a7050', X, Y, 24, 24);
+    for (let i = 0; i < 5; i++) {
+      const q = hash(h + i, 9);
+      qp(i % 2 ? '#7a6244' : '#9a8060', X + (q % 22), Y + ((q >> 5) % 22), 2, 2);
+    }
+    if (h % 4 === 0) qp('#d8c070', X + (h % 18), Y + ((h >> 6) % 20), 4, 1);
+  } else {
+    qp(k === 'o_barn' ? '#9a968c' : '#8e8e8a', X, Y, 24, 24);
+    if (h % 3 === 0) qp('#82827e', X + (h % 18), Y + ((h >> 4) % 18), 5, 3);
+    if (h % 11 === 0) qp('#3a3a3c', X + ((h >> 3) % 16), Y + ((h >> 7) % 16), 6, 4);
+    if (y % 4 === 0) qp('#7a7a76', X, Y, 24, 1);
+  }
+  if (t === 'o_gate') {
+    const vert = roomT(Fm, x, y - 1) === 'o_rail' || roomT(Fm, x, y + 1) === 'o_rail';
+    qp('#5a3a22', X, Y - 10, 3, 30);
+    qp('#5a3a22', X + 21, Y - 10, 3, 30);
+    qp('#8a6440', vert ? X + 3 : X + 3, Y - 6, 4, 22);
+    qp('#8a6440', X + 3, Y - 6, 12, 2);
+    qp('#8a6440', X + 3, Y + 6, 12, 2);
+  }
+  if (t === 'e') {
+    qp('#3a3236', X + 2, Y + 3, 20, 14);
+    qp('#4a4046', X + 3, Y + 4, 18, 12);
+  }
+});
+extend('roomWallFace', function (next, Fm, x, y) {
+  if (Fm.oa) {
+    outS(Fm, Fm.hh.Z[(y + 1) * Fm.W + x]);
+    next(Fm, x, y);
+    const dk = Fm.oa.dec.get(x + ',' + y);
+    if (dk) outDec(Fm, dk, x * 24, y * 24);
+    return;
+  }
+  if (!Fm.ob) return next(Fm, x, y);
+  const k = Fm.kind,
+    X = x * 24,
+    Y = y * 24,
+    wall = k === 'o_gar' ? '#c8b48a' : k === 'o_shed' ? '#9a7a52' : '#7a5434';
+  qp(wall, X, Y - 9, 24, 33);
+  qp('#2a2224', X, Y - 9, 24, 1);
+  if (k === 'o_gar') {
+    qp('#b4a078', X + 11, Y - 8, 2, 32);
+    for (let i = 0; i < 4; i++) qp('#d4c49a', X + (hash(x, y + i) % 20), Y - 4 + i * 6, 2, 1);
+    qp('#8a8478', X, Y + 19, 24, 5);
+  } else {
+    for (let i = 0; i < 24; i += 6) qp(shade(wall, -0.18), X + i, Y - 8, 1, 32);
+    qp(shade(wall, 0.1), X + 2, Y - 8, 1, 32);
+    qp(shade(wall, -0.3), X, Y + 20, 24, 4);
+  }
+  const dk = Fm.ob.dec.get(x + ',' + y);
+  if (dk) outDec(Fm, dk, X, Y);
+});
+extend('roomWindow', function (next, Fm, x, y) {
+  if (Fm.oa) outS(Fm, -1);
+  if (Fm.ob && Fm.ob.ohd.has(x + ',' + y)) {
     const X = x * 24,
-      Y = y * 24,
-      h = hash(x * 11 + Fm.seed, y * 7 + 5),
-      k = Fm.kind,
-      s = Fm.ob.fs[y * Fm.W + x];
-    if (s === 1) {
-      qp('#c8a85a', X, Y, 24, 24);
-      for (let i = 0; i < 9; i++) {
-        const q = hash(h + i, 3);
-        qp(i % 2 ? '#e0c878' : '#a8883a', X + (q % 21), Y + ((q >> 5) % 22), 3 + (q % 3), 1);
-      }
-    } else if (k === 'o_shed') {
-      qp('#8a6a48', X, Y, 24, 24);
-      for (let i = 0; i < 24; i += 8) qp('#6a4e32', X + i + 7, Y, 1, 24);
-      qp('#7a5c3c', X, Y + ((x * 7 + y * 3) % 3) * 8, 24, 1);
-      if (h % 5 === 0) qp('#5a4028', X + (h % 20), Y + ((h >> 4) % 20), 2, 2);
-    } else if (k === 'o_barn' && Fm.ob.fl === 'dirt') {
-      qp('#8a7050', X, Y, 24, 24);
-      for (let i = 0; i < 5; i++) {
-        const q = hash(h + i, 9);
-        qp(i % 2 ? '#7a6244' : '#9a8060', X + (q % 22), Y + ((q >> 5) % 22), 2, 2);
-      }
-      if (h % 4 === 0) qp('#d8c070', X + (h % 18), Y + ((h >> 6) % 20), 4, 1);
-    } else {
-      qp(k === 'o_barn' ? '#9a968c' : '#8e8e8a', X, Y, 24, 24);
-      if (h % 3 === 0) qp('#82827e', X + (h % 18), Y + ((h >> 4) % 18), 5, 3);
-      if (h % 11 === 0) qp('#3a3a3c', X + ((h >> 3) % 16), Y + ((h >> 7) % 16), 6, 4);
-      if (y % 4 === 0) qp('#7a7a76', X, Y, 24, 1);
+      Y = y * 24;
+    qp('#d8d8d0', X, Y - 6, 24, 30);
+    for (let i = 0; i < 5; i++) {
+      qp('#b8b8b0', X, Y - 6 + i * 6, 24, 1);
+      qp('#e8e8e0', X, Y - 5 + i * 6, 24, 1);
     }
-    if (t === 'o_gate') {
-      const vert = roomT(Fm, x, y - 1) === 'o_rail' || roomT(Fm, x, y + 1) === 'o_rail';
-      qp('#5a3a22', X, Y - 10, 3, 30);
-      qp('#5a3a22', X + 21, Y - 10, 3, 30);
-      qp('#8a6440', vert ? X + 3 : X + 3, Y - 6, 4, 22);
-      qp('#8a6440', X + 3, Y - 6, 12, 2);
-      qp('#8a6440', X + 3, Y + 6, 12, 2);
-    }
-    if (t === 'e') {
-      qp('#3a3236', X + 2, Y + 3, 20, 14);
-      qp('#4a4046', X + 3, Y + 4, 18, 12);
-    }
-  };
-}
-{
-  const _wf = roomWallFace;
-  roomWallFace = function (Fm, x, y) {
-    if (Fm.oa) {
-      outS(Fm, Fm.hh.Z[(y + 1) * Fm.W + x]);
-      _wf(Fm, x, y);
-      const dk = Fm.oa.dec.get(x + ',' + y);
-      if (dk) outDec(Fm, dk, x * 24, y * 24);
-      return;
-    }
-    if (!Fm.ob) return _wf(Fm, x, y);
-    const k = Fm.kind,
-      X = x * 24,
-      Y = y * 24,
-      wall = k === 'o_gar' ? '#c8b48a' : k === 'o_shed' ? '#9a7a52' : '#7a5434';
-    qp(wall, X, Y - 9, 24, 33);
-    qp('#2a2224', X, Y - 9, 24, 1);
-    if (k === 'o_gar') {
-      qp('#b4a078', X + 11, Y - 8, 2, 32);
-      for (let i = 0; i < 4; i++) qp('#d4c49a', X + (hash(x, y + i) % 20), Y - 4 + i * 6, 2, 1);
-      qp('#8a8478', X, Y + 19, 24, 5);
-    } else {
-      for (let i = 0; i < 24; i += 6) qp(shade(wall, -0.18), X + i, Y - 8, 1, 32);
-      qp(shade(wall, 0.1), X + 2, Y - 8, 1, 32);
-      qp(shade(wall, -0.3), X, Y + 20, 24, 4);
-    }
-    const dk = Fm.ob.dec.get(x + ',' + y);
-    if (dk) outDec(Fm, dk, X, Y);
-  };
-}
-{
-  const _wn = roomWindow;
-  roomWindow = function (Fm, x, y) {
-    if (Fm.oa) outS(Fm, -1);
-    if (Fm.ob && Fm.ob.ohd.has(x + ',' + y)) {
-      const X = x * 24,
-        Y = y * 24;
-      qp('#d8d8d0', X, Y - 6, 24, 30);
-      for (let i = 0; i < 5; i++) {
-        qp('#b8b8b0', X, Y - 6 + i * 6, 24, 1);
-        qp('#e8e8e0', X, Y - 5 + i * 6, 24, 1);
-      }
-      qp('#8a8a84', X + 10, Y + 18, 4, 2);
-      return;
-    }
-    if (Fm.ob && Fm.kind !== 'o_gar') {
-      const X = x * 24,
-        Y = y * 24;
-      qp('#5a3a22', X, Y, 24, 24);
-      qp('#9ab0b8', X + 5, Y + 4, 14, 11);
-      qp('#5a3a22', X + 11, Y + 4, 2, 11);
-      qp('rgba(255,255,255,.2)', X + 6, Y + 5, 2, 9);
-      return;
-    }
-    _wn(Fm, x, y);
-  };
-}
-{
-  const _cp = roomCap;
-  roomCap = function (Fm, x, y) {
-    if (Fm.oa) outS(Fm, -1);
-    return _cp(Fm, x, y);
-  };
-}
-{
-  const _rp = roomProp;
-  roomProp = function (Fm, t, x, y) {
-    if (typeof t === 'string' && t[0] === 'o' && t[1] === '_' && (Fm.ob || Fm.oa))
-      return outProp(Fm, t, x, y);
-    if (Fm.oa && typeof t === 'string' && t[0] === 'h') {
-      const m = Fm.hh.M.get(x + ',' + y);
-      outS(Fm, m ? m.r : -1);
-    }
-    return _rp(Fm, t, x, y);
-  };
-}
+    qp('#8a8a84', X + 10, Y + 18, 4, 2);
+    return;
+  }
+  if (Fm.ob && Fm.kind !== 'o_gar') {
+    const X = x * 24,
+      Y = y * 24;
+    qp('#5a3a22', X, Y, 24, 24);
+    qp('#9ab0b8', X + 5, Y + 4, 14, 11);
+    qp('#5a3a22', X + 11, Y + 4, 2, 11);
+    qp('rgba(255,255,255,.2)', X + 6, Y + 5, 2, 9);
+    return;
+  }
+  next(Fm, x, y);
+});
+extend('roomCap', function (next, Fm, x, y) {
+  if (Fm.oa) outS(Fm, -1);
+  return next(Fm, x, y);
+});
+extend('roomProp', function (next, Fm, t, x, y) {
+  if (typeof t === 'string' && t[0] === 'o' && t[1] === '_' && (Fm.ob || Fm.oa)) return outProp(Fm, t, x, y);
+  if (Fm.oa && typeof t === 'string' && t[0] === 'h') {
+    const m = Fm.hh.M.get(x + ',' + y);
+    outS(Fm, m ? m.r : -1);
+  }
+  return next(Fm, t, x, y);
+});
 function outDec(Fm, dk, X, Y) {
   const q = (c, a, e, w, h) => qp(c, X + a, Y + e, w, h);
   switch (dk) {

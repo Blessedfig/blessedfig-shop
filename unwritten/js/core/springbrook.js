@@ -89,9 +89,8 @@
       const on = o.P.filter(p => near(p[0], p[1])).length;
       if (on / o.P.length > 0.6) o.cl = 'boardwalk_hidden';
     }
-  const _ds = drawStreets;
-  drawStreets = function () {
-    _ds();
+  extend('drawStreets', function (next) {
+    next();
     for (const b of BW) {
       if (b.x1 < camX - 2 || b.x0 > camX + SW / T + 2 || b.y1 < camY - 2 || b.y0 > camY + SH / T + 2)
         continue;
@@ -145,7 +144,7 @@
       }
       ctx.lineCap = 'round';
     }
-  };
+  });
 })();
 
 // ============================================================================
@@ -265,13 +264,12 @@
     if (o.cl === 'path' || o.cl === 'footway' || o.cl === 'boardwalk_hidden')
       for (let i = 1; i < o.P.length; i++)
         line4(o.P[i - 1][0], o.P[i - 1][1], o.P[i][0], o.P[i][1], (x, y) => OK.add(y * TW + x));
-  const _sm = solidM;
-  solidM = function (mx, my) {
+  extend('solidM', function (next, mx, my) {
     const x = Math.floor(mx / CPD),
       y = Math.floor(my / CPD);
     if (tAt(x, y) === TL.MARSH && !OK.has(y * TW + x)) return true;
-    return _sm(mx, my);
-  };
+    return next(mx, my);
+  });
   window.MARSH_OK = OK;
   window.clearTreesAt = function (cells) {
     for (const k of cells) {
@@ -463,9 +461,8 @@
     clearTreesAt(c);
   }
   const ST = ['#a49c8c', '#948a7a', '#b0a898', '#8a8070'];
-  const _ds = drawStreets;
-  drawStreets = function () {
-    _ds();
+  extend('drawStreets', function (next) {
+    next();
     if (camX > 920 || camX + SW / T < 900 || camY > 942 || camY + SH / T < 924) return;
     const X = x => (x - camX) * T,
       Y = y => (y - camY) * T;
@@ -532,7 +529,7 @@
       [xn, (y0 + y1) / 2],
     ])
       pier(x, y);
-  };
+  });
 })();
 
 // ============================================================================

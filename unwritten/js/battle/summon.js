@@ -31,22 +31,19 @@ FOLKS.admin = {
   pants: '#33363e',
   shoes: '#1a1a1a',
 };
-{
-  const _df = drawFolk;
-  drawFolk = function (who, cx, by, t) {
-    _df(who, cx, by, t);
-    if (who !== 'admin') return;
-    const bob = (t >> 5) % 2,
-      B = (c, x, y, w, h) => F(c, Math.round(cx + x), Math.round(by + y), w, h);
-    B('#7a2434', -1, -22 + bob, 2, 9); // a tie over the shirt front
-    B('#3a6ab8', -4, -23 + bob, 1, 6);
-    B('#3a6ab8', 3, -23 + bob, 1, 6);
-    B('#f4f4f0', 2, -17 + bob, 3, 4); // lanyard and badge
-    B('#1a1418', 8, -19 + bob, 6, 10);
-    B('#b8915a', 9, -18 + bob, 4, 8);
-    B('#f4f0e6', 10, -17 + bob, 2, 6); // a clipboard at the side
-  };
-}
+extend('drawFolk', function (next, who, cx, by, t) {
+  next(who, cx, by, t);
+  if (who !== 'admin') return;
+  const bob = (t >> 5) % 2,
+    B = (c, x, y, w, h) => F(c, Math.round(cx + x), Math.round(by + y), w, h);
+  B('#7a2434', -1, -22 + bob, 2, 9); // a tie over the shirt front
+  B('#3a6ab8', -4, -23 + bob, 1, 6);
+  B('#3a6ab8', 3, -23 + bob, 1, 6);
+  B('#f4f4f0', 2, -17 + bob, 3, 4); // lanyard and badge
+  B('#1a1418', 8, -19 + bob, 6, 10);
+  B('#b8915a', 9, -18 + bob, 4, 8);
+  B('#f4f0e6', 10, -17 + bob, 2, 6); // a clipboard at the side
+});
 // ---------- the skills ----------
 Object.assign(SKILLS, {
   strike_ad: {
@@ -386,17 +383,14 @@ function adminOnCall(d) {
   if (d === 'library') return !!A.library || !!(G.edu && G.edu.v && G.edu.v['Antigo Public Library']);
   return !!A[d];
 }
-{
-  const _ms = memberSkills;
-  memberSkills = function (id, menu) {
-    const out = _ms(id, menu);
-    if (id !== 'admin' || (menu && menu !== 'sig')) return out;
-    for (const s of Object.keys(SKILLS))
-      if (SKILLS[s].dept && adminOnCall(SKILLS[s].dept) && !out.includes(s)) out.push(s);
-    const ok = out.filter(s => !SKILLS[s].needAll || ADMIN_DEPTS.every(adminOnCall));
-    return ok.filter(s => SKILLS[s].summon).concat(ok.filter(s => !SKILLS[s].summon)); // the summons first, then the rest
-  };
-}
+extend('memberSkills', function (next, id, menu) {
+  const out = next(id, menu);
+  if (id !== 'admin' || (menu && menu !== 'sig')) return out;
+  for (const s of Object.keys(SKILLS))
+    if (SKILLS[s].dept && adminOnCall(SKILLS[s].dept) && !out.includes(s)) out.push(s);
+  const ok = out.filter(s => !SKILLS[s].needAll || ADMIN_DEPTS.every(adminOnCall));
+  return ok.filter(s => SKILLS[s].summon).concat(ok.filter(s => !SKILLS[s].summon)); // the summons first, then the rest
+});
 // newly on call (in town) and not yet announced; level-learned summons are announced by the level-up itself
 function adminNews() {
   if (!G || typeof partyHas !== 'function' || !partyHas('admin')) return [];
@@ -417,17 +411,14 @@ function adminNewsLine(s) {
     ? 'Every department knows you now. When it counts, I can call them all at once. (New summon: MUTUAL AID.)'
     : ADMIN_DEPT_NAME[k.dept] + ' is on call now. (New summon: ' + k.name + '.)';
 }
-{
-  const _pj = partyJoin;
-  partyJoin = function (id) {
-    const r = _pj(id);
-    if (r && id === 'admin') {
-      const A = adminCall();
-      memberSkills('admin', 'sig').forEach(s => (A.told[s] = 1));
-    }
-    return r;
-  };
-}
+extend('partyJoin', function (next, id) {
+  const r = next(id);
+  if (r && id === 'admin') {
+    const A = adminCall();
+    memberSkills('admin', 'sig').forEach(s => (A.told[s] = 1));
+  }
+  return r;
+});
 // the department buildings: a line about what goes on inside, and the department goes on call
 const DEPT_BLDG = [
   {
@@ -456,73 +447,64 @@ for (const b of BLD) {
   if (b.addr === '520 1ST AVE' && !b.name) b.name = 'Antigo Waterworks';
   if (b.addr === '1020 W PIERCE AVE' && !b.name) b.name = 'Public Works';
 }
-{
-  const _la = lookAt;
-  lookAt = function (x, y) {
-    const b = typeof bldgAtM === 'function' ? bldgAtM(x, y) : null,
-      r = _la(x, y),
-      D = b && DEPT_BLDG.find(e => e.test(b));
-    if (D && DLG && DLG.lines && mode !== 'inside') {
-      // before the survey offer's choices, which show on the last line
-      if (D.line) DLG.lines.push(['', D.line]);
-      if (D.d) {
-        for (const d of [].concat(D.d)) adminCall().call[d] = 1;
-        for (const s of adminNews()) DLG.lines.push(['Admin', adminNewsLine(s)]);
-      }
-    }
-    // Spring Brook: where the city's treated wastewater goes back
-    if (
-      !b &&
-      DLG &&
-      DLG.lines &&
-      mode === 'walk' &&
-      typeof tAt === 'function' &&
-      tAt(Math.floor(x / CPD), Math.floor(y / CPD)) === TL.WATER
-    ) {
-      DLG.lines.push([
-        '',
-        "The city's wastewater plant cleans what goes down the drains before it goes back into this brook. Since it was built, trout have come back to twelve miles of Spring Brook below town.",
-      ]);
-      adminCall().call.sewer = 1;
+extend('lookAt', function (next, x, y) {
+  const b = typeof bldgAtM === 'function' ? bldgAtM(x, y) : null,
+    r = next(x, y),
+    D = b && DEPT_BLDG.find(e => e.test(b));
+  if (D && DLG && DLG.lines && mode !== 'inside') {
+    // before the survey offer's choices, which show on the last line
+    if (D.line) DLG.lines.push(['', D.line]);
+    if (D.d) {
+      for (const d of [].concat(D.d)) adminCall().call[d] = 1;
       for (const s of adminNews()) DLG.lines.push(['Admin', adminNewsLine(s)]);
     }
-    return r;
-  };
-}
+  }
+  // Spring Brook: where the city's treated wastewater goes back
+  if (
+    !b &&
+    DLG &&
+    DLG.lines &&
+    mode === 'walk' &&
+    typeof tAt === 'function' &&
+    tAt(Math.floor(x / CPD), Math.floor(y / CPD)) === TL.WATER
+  ) {
+    DLG.lines.push([
+      '',
+      "The city's wastewater plant cleans what goes down the drains before it goes back into this brook. Since it was built, trout have come back to twelve miles of Spring Brook below town.",
+    ]);
+    adminCall().call.sewer = 1;
+    for (const s of adminNews()) DLG.lines.push(['Admin', adminNewsLine(s)]);
+  }
+  return r;
+});
 // walking in counts too (Nov 26 fix: the department buildings became enterable on Nov 19, so looking at the door now walks
 // you in and the outside look above never ran; police, streets and water could never go on call)
-{
-  const _er = enterRoom;
-  enterRoom = function (b) {
-    const r = _er(b),
-      D = b && DEPT_BLDG.find(e => e.test(b));
-    if (D && DLG && DLG.lines) {
-      if (D.line && !DLG.lines.some(l => l[1] === D.line)) DLG.lines.push(['', D.line]);
-      if (D.d) {
-        for (const d of [].concat(D.d)) adminCall().call[d] = 1;
-        for (const s of adminNews()) DLG.lines.push(['Admin', adminNewsLine(s)]);
-      }
+extend('enterRoom', function (next, b) {
+  const r = next(b),
+    D = b && DEPT_BLDG.find(e => e.test(b));
+  if (D && DLG && DLG.lines) {
+    if (D.line && !DLG.lines.some(l => l[1] === D.line)) DLG.lines.push(['', D.line]);
+    if (D.d) {
+      for (const d of [].concat(D.d)) adminCall().call[d] = 1;
+      for (const s of adminNews()) DLG.lines.push(['Admin', adminNewsLine(s)]);
     }
-    return r;
-  };
-}
+  }
+  return r;
+});
 let ADMIN_LASTV = -1; // places reached on foot (parks, Water Tower Park): checked when the count of places found changes
-{
-  const _mt = mapplusTick;
-  mapplusTick = function () {
-    _mt();
-    if (!G || !G.visited) return;
-    const n = Object.keys(G.visited).length;
-    if (n === ADMIN_LASTV) return;
-    ADMIN_LASTV = n;
-    if (mode !== 'walk' || DLG) {
-      ADMIN_LASTV = -1;
-      return;
-    }
-    const news = adminNews();
-    if (news.length) say(news.map(s => ['Admin', adminNewsLine(s)]));
-  };
-}
+extend('mapplusTick', function (next) {
+  next();
+  if (!G || !G.visited) return;
+  const n = Object.keys(G.visited).length;
+  if (n === ADMIN_LASTV) return;
+  ADMIN_LASTV = n;
+  if (mode !== 'walk' || DLG) {
+    ADMIN_LASTV = -1;
+    return;
+  }
+  const news = adminNews();
+  if (news.length) say(news.map(s => ['Admin', adminNewsLine(s)]));
+});
 // ---------- City Hall: the administrator, between meetings, until they join ----------
 function adminTalk() {
   ask(
@@ -633,69 +615,57 @@ const SUMMON_LINE = {
   library: 'The librarian makes a call to another library.',
   mutual: "Every department rolls, and the neighbors' crews right behind.",
 };
-{
-  const _bs = btSubList;
-  btSubList = function (u, sub) {
-    const L = _bs(u, sub);
-    if (sub === 'sig' && BT && BT.summoned)
-      for (const e of L)
-        if (e.sk && e.sk.summon && BT.summoned[u.id + ':' + e.sk.summon]) {
-          e.ok = false;
-          e.right = 'CALLED';
-          e.desc = e.sk.desc + '  (Already called: once per fight.)';
-        }
-    return L;
-  };
-}
-{
-  const _sa = startAction;
-  startAction = function (a) {
-    _sa(a);
-    if (BT && BT.act === a && a.sk && a.sk.summon && a.u.side === 'p') {
-      (BT.summoned = BT.summoned || {})[a.u.id + ':' + a.sk.summon] = 1;
-      if (!a.line) a.line = SUMMON_LINE[a.sk.summon] || null;
-      const t = a.tgts && a.tgts[0];
-      if (a.sk.autoBook && t && t.f && t.f.need && t.f.need.length) a.section = t.f.need[0];
-    } // the library finds the book it needs
-  };
-}
-{
-  const _au = actUpdate;
-  actUpdate = function () {
-    const a = BT.act;
-    if (a && a.stage === 'summon') {
-      a.t++;
-      if (a.t >= SUMMON_T) {
-        a.stage = 'impact';
-        a.t = 0;
-        timingBegin(a);
+extend('btSubList', function (next, u, sub) {
+  const L = next(u, sub);
+  if (sub === 'sig' && BT && BT.summoned)
+    for (const e of L)
+      if (e.sk && e.sk.summon && BT.summoned[u.id + ':' + e.sk.summon]) {
+        e.ok = false;
+        e.right = 'CALLED';
+        e.desc = e.sk.desc + '  (Already called: once per fight.)';
       }
-      return;
+  return L;
+});
+extend('startAction', function (next, a) {
+  next(a);
+  if (BT && BT.act === a && a.sk && a.sk.summon && a.u.side === 'p') {
+    (BT.summoned = BT.summoned || {})[a.u.id + ':' + a.sk.summon] = 1;
+    if (!a.line) a.line = SUMMON_LINE[a.sk.summon] || null;
+    const t = a.tgts && a.tgts[0];
+    if (a.sk.autoBook && t && t.f && t.f.need && t.f.need.length) a.section = t.f.need[0];
+  } // the library finds the book it needs
+});
+extend('actUpdate', function (next) {
+  const a = BT.act;
+  if (a && a.stage === 'summon') {
+    a.t++;
+    if (a.t >= SUMMON_T) {
+      a.stage = 'impact';
+      a.t = 0;
+      timingBegin(a);
     }
-    _au();
-    const b = BT.act;
-    if (b && b === a && b.sk && b.sk.summon && b.stage === 'impact' && b.t === 0 && !b.called) {
-      b.called = 1;
-      b.stage = 'summon';
-      b.t = 0;
-    }
-  };
-}
-{
-  const _bd = btDraw;
-  btDraw = function () {
-    _bd();
-    const a = BT && BT.act;
-    if (!a || a.stage !== 'summon') return;
-    drawSummon(a.sk.summon, a.t);
-    const m = BT.msg;
-    if (m) {
-      const L = wrap(m.text, SW - 28).slice(0, 3);
-      win(4, 4, SW - 8, 10 + L.length * 11);
-      L.forEach((l, i) => txt(l, 14, 9 + i * 11, '#fff', 'left'));
-    } // the line stays readable over the scene
-  };
-}
+    return;
+  }
+  next();
+  const b = BT.act;
+  if (b && b === a && b.sk && b.sk.summon && b.stage === 'impact' && b.t === 0 && !b.called) {
+    b.called = 1;
+    b.stage = 'summon';
+    b.t = 0;
+  }
+});
+extend('btDraw', function (next) {
+  next();
+  const a = BT && BT.act;
+  if (!a || a.stage !== 'summon') return;
+  drawSummon(a.sk.summon, a.t);
+  const m = BT.msg;
+  if (m) {
+    const L = wrap(m.text, SW - 28).slice(0, 3);
+    win(4, 4, SW - 8, 10 + L.length * 11);
+    L.forEach((l, i) => txt(l, 14, 9 + i * 11, '#fff', 'left'));
+  } // the line stays readable over the scene
+});
 // ---------- the scenes: generic vehicles and things, drawn in blocks ----------
 function sBox(ox, oy, s) {
   return (c, x, y, w, h) =>

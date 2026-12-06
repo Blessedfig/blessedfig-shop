@@ -50,42 +50,36 @@ function artTile(kind, v) {
   c.getContext('2d').drawImage(ART.ground, (v % 4) * 32, ART_ROWS[kind] * 32, 32, 32, 0, 0, 32, 32);
   return (ART_TILE[key] = c);
 }
-{
-  const _g = gtex;
-  gtex = function (kind, v) {
-    if (ART.ground && kind in ART_ROWS) return artTile(kind, v % 4);
-    return _g(kind, v);
-  };
-}
-{
-  const _d = drawTownTile;
-  drawTownTile = function (x, y, sx, sy) {
-    if (!ART.ground) return _d(x, y, sx, sy);
-    const t = tAt(x, y);
-    let kind = TKIND[t];
-    if (kind === 'water' && WATERS.length) kind = 'grass';
-    if (t === TL.BLDG) {
-      const b = bAt(x, y);
-      kind = b && PAVED_UNDER.has(b.type) ? 'walk' : 'yard';
-    } else if (ROAD_GROUND[y * TW + x]) kind = TKIND[ROAD_GROUND[y * TW + x] - 1];
-    if (PHOTO_LAWN_SET.has(y * TW + x)) kind = 'lawn';
-    else if (PHOTO_ASPH_SET.has(y * TW + x)) kind = 'asph';
-    if (kind === 'yard') kind = 'grass';
-    if (!kind || !(kind in ART_ROWS)) return _d(x, y, sx, sy);
-    const v = kind === 'water' ? ((frame >> 5) + x + y) % 4 : hash(x, y) % 4;
-    let tex = gtex(kind, v);
-    if (tex.width !== 32) tex = artTile(kind, v); // through sky.js, so the seasons still recolour it
-    ctx.drawImage(tex, 0, 0, 32, 32, sx, sy, T, T);
-    if ((t === TL.PAVED || t === TL.PARKING) && !PHOTO_LAWN_SET.has(y * TW + x)) {
-      const g = t2 => t2 === TL.GRASS || t2 === TL.YARD || t2 === TL.LAWN,
-        E = '#8e8478';
-      if (g(tAt(x, y - 1))) R(sx, sy, T, 2, E);
-      if (g(tAt(x, y + 1))) R(sx, sy + T - 2, T, 2, E);
-      if (g(tAt(x - 1, y))) R(sx, sy, 2, T, E);
-      if (g(tAt(x + 1, y))) R(sx + T - 2, sy, 2, T, E);
-    }
-  };
-}
+extend('gtex', function (next, kind, v) {
+  if (ART.ground && kind in ART_ROWS) return artTile(kind, v % 4);
+  return next(kind, v);
+});
+extend('drawTownTile', function (next, x, y, sx, sy) {
+  if (!ART.ground) return next(x, y, sx, sy);
+  const t = tAt(x, y);
+  let kind = TKIND[t];
+  if (kind === 'water' && WATERS.length) kind = 'grass';
+  if (t === TL.BLDG) {
+    const b = bAt(x, y);
+    kind = b && PAVED_UNDER.has(b.type) ? 'walk' : 'yard';
+  } else if (ROAD_GROUND[y * TW + x]) kind = TKIND[ROAD_GROUND[y * TW + x] - 1];
+  if (PHOTO_LAWN_SET.has(y * TW + x)) kind = 'lawn';
+  else if (PHOTO_ASPH_SET.has(y * TW + x)) kind = 'asph';
+  if (kind === 'yard') kind = 'grass';
+  if (!kind || !(kind in ART_ROWS)) return next(x, y, sx, sy);
+  const v = kind === 'water' ? ((frame >> 5) + x + y) % 4 : hash(x, y) % 4;
+  let tex = gtex(kind, v);
+  if (tex.width !== 32) tex = artTile(kind, v); // through sky.js, so the seasons still recolour it
+  ctx.drawImage(tex, 0, 0, 32, 32, sx, sy, T, T);
+  if ((t === TL.PAVED || t === TL.PARKING) && !PHOTO_LAWN_SET.has(y * TW + x)) {
+    const g = t2 => t2 === TL.GRASS || t2 === TL.YARD || t2 === TL.LAWN,
+      E = '#8e8478';
+    if (g(tAt(x, y - 1))) R(sx, sy, T, 2, E);
+    if (g(tAt(x, y + 1))) R(sx, sy + T - 2, T, 2, E);
+    if (g(tAt(x - 1, y))) R(sx, sy, 2, T, E);
+    if (g(tAt(x + 1, y))) R(sx + T - 2, sy, 2, T, E);
+  }
+});
 
 // ---------- streets, lots and sidewalks: the same tiles as world-anchored patterns ----------
 function artPattern(kind, v) {
@@ -99,13 +93,10 @@ function artPattern(kind, v) {
   return p;
 }
 const ART_STROKE = { '#5c5c62': 'asph', '#545458': 'asph', '#6a6a70': 'asph', '#cac4b6': 'walk' };
-{
-  const _s = strokeLine;
-  strokeLine = function (o, width, color, dash) {
-    if (ART.ground && !dash && ART_STROKE[color]) return _s(o, width, artPattern(ART_STROKE[color], 0), dash);
-    return _s(o, width, color, dash);
-  };
-}
+extend('strokeLine', function (next, o, width, color, dash) {
+  if (ART.ground && !dash && ART_STROKE[color]) return next(o, width, artPattern(ART_STROKE[color], 0), dash);
+  return next(o, width, color, dash);
+});
 
 // ---------- walls and roofs: grey materials recoloured to each building's own (surveyed) colour ----------
 const ART_MAT = {
@@ -147,33 +138,30 @@ if (ART.on)
     }
     PAT.clear();
   });
-{
-  const _p = pat;
-  pat = function (kind, col) {
-    if (!ART.mats || !(kind in ART_MAT) || !/^#[0-9a-f]{6}$/i.test(col || '')) return _p(kind, col);
-    const key = 'A' + kind + col;
-    let p = PAT.get(key);
-    if (p) return p;
-    const M = ART.mats[ART_MAT[kind]],
-      c = document.createElement('canvas');
-    c.width = c.height = 32;
-    const g = c.getContext('2d'),
-      img = g.createImageData(32, 32);
-    const ramp = [0, 1, 2, 3].map(v => {
-      const h = shade(col, ART_STEP[String(Math.max(-3, Math.min(3, v - M.main)))]),
-        n = parseInt(h.slice(1), 16);
-      return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
-    });
-    for (let i = 0; i < 1024; i++) {
-      const r = ramp[M.t[i]];
-      img.data[i * 4] = r[0];
-      img.data[i * 4 + 1] = r[1];
-      img.data[i * 4 + 2] = r[2];
-      img.data[i * 4 + 3] = 255;
-    }
-    g.putImageData(img, 0, 0);
-    p = ctx.createPattern(c, 'repeat');
-    PAT.set(key, p);
-    return p;
-  };
-}
+extend('pat', function (next, kind, col) {
+  if (!ART.mats || !(kind in ART_MAT) || !/^#[0-9a-f]{6}$/i.test(col || '')) return next(kind, col);
+  const key = 'A' + kind + col;
+  let p = PAT.get(key);
+  if (p) return p;
+  const M = ART.mats[ART_MAT[kind]],
+    c = document.createElement('canvas');
+  c.width = c.height = 32;
+  const g = c.getContext('2d'),
+    img = g.createImageData(32, 32);
+  const ramp = [0, 1, 2, 3].map(v => {
+    const h = shade(col, ART_STEP[String(Math.max(-3, Math.min(3, v - M.main)))]),
+      n = parseInt(h.slice(1), 16);
+    return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+  });
+  for (let i = 0; i < 1024; i++) {
+    const r = ramp[M.t[i]];
+    img.data[i * 4] = r[0];
+    img.data[i * 4 + 1] = r[1];
+    img.data[i * 4 + 2] = r[2];
+    img.data[i * 4 + 3] = 255;
+  }
+  g.putImageData(img, 0, 0);
+  p = ctx.createPattern(c, 'repeat');
+  PAT.set(key, p);
+  return p;
+});

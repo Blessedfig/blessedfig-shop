@@ -164,19 +164,17 @@ function capFreed(b) {
 }
 // ---------- foes at the house's level (the roster's own foes, stats from the level) ----------
 let CAP_LV = 0;
-{
-  const _uf = unitFromFoe;
-  unitFromFoe = function (fid, slot, n) {
-    if (!CAP_LV || !FOES[fid]) return _uf.apply(this, arguments);
-    const f0 = FOES[fid];
-    FOES[fid] = Object.assign({}, f0, { lv: CAP_LV + (f0.boss ? 2 : 0) });
-    try {
-      return _uf.apply(this, arguments);
-    } finally {
-      FOES[fid] = f0;
-    }
-  };
-}
+extend('unitFromFoe', function (next, ...args) {
+  const [fid, slot, n] = args;
+  if (!CAP_LV || !FOES[fid]) return next.apply(this, args);
+  const f0 = FOES[fid];
+  FOES[fid] = Object.assign({}, f0, { lv: CAP_LV + (f0.boss ? 2 : 0) });
+  try {
+    return next.apply(this, args);
+  } finally {
+    FOES[fid] = f0;
+  }
+});
 function capFight(c, i) {
   const M = CAP_MEDIA[c.med],
     last = i === M.fights.length;
@@ -236,32 +234,30 @@ const CAP_END = {
 };
 const money_ = c => (typeof money === 'function' ? money(c) : '$' + (c / 100).toFixed(2));
 // ---------- inside: the one who answers, and the one who is caught ----------
-{
-  const _hl = homeLayout;
-  homeLayout = function (Fm, c) {
-    const r = _hl.apply(this, arguments);
-    const C = capOn() && capBuild().get(Fm.b && Fm.b.id);
-    if (!C) return r;
-    const hh = Fm.hh,
-      living = (hh && hh.rooms.find(q => q.type === 'living')) || (hh && hh.rooms[0]);
-    let res = Fm.npcs.find(n => /^h_res/.test(n.folk));
-    if (!res && living) {
-      const tv = [...hh.M.values()].find(m => m.t === 'h_tv' || m.t === 'h_sofa');
-      const x = tv ? tv.ax : Math.round((living.x0 + living.x1) / 2),
-        y = tv ? Math.min(living.y1, tv.ay + 2) : Math.round((living.y0 + living.y1) / 2);
-      const n0 = Fm.npcs.length;
-      hookNpc(Fm, 'h_res' + (C.b.id % 4), x, y, null);
-      if (Fm.npcs.length > n0) res = Fm.npcs[Fm.npcs.length - 1];
-    }
-    if (res) res.talk = () => capTalk(C);
-    if (C.med === 'binge' || C.med === 'game') hh.tvOn = true;
-    const n1 = Fm.npcs.length;
-    const famFolk = 'h_res' + (((+(res && res.folk.slice(5)) || 0) + 1 + (C.b.id % 3)) % 4);
-    hookNpc(Fm, famFolk, Math.min(Fm.W - 2, Fm.ex + 1), Math.max(1, Fm.ey - 1), null);
-    if (Fm.npcs.length > n1) Fm.npcs[Fm.npcs.length - 1].talk = () => capFamily(C);
-    return r;
-  };
-}
+extend('homeLayout', function (next, ...args) {
+  const [Fm, c] = args;
+  const r = next.apply(this, args);
+  const C = capOn() && capBuild().get(Fm.b && Fm.b.id);
+  if (!C) return r;
+  const hh = Fm.hh,
+    living = (hh && hh.rooms.find(q => q.type === 'living')) || (hh && hh.rooms[0]);
+  let res = Fm.npcs.find(n => /^h_res/.test(n.folk));
+  if (!res && living) {
+    const tv = [...hh.M.values()].find(m => m.t === 'h_tv' || m.t === 'h_sofa');
+    const x = tv ? tv.ax : Math.round((living.x0 + living.x1) / 2),
+      y = tv ? Math.min(living.y1, tv.ay + 2) : Math.round((living.y0 + living.y1) / 2);
+    const n0 = Fm.npcs.length;
+    hookNpc(Fm, 'h_res' + (C.b.id % 4), x, y, null);
+    if (Fm.npcs.length > n0) res = Fm.npcs[Fm.npcs.length - 1];
+  }
+  if (res) res.talk = () => capTalk(C);
+  if (C.med === 'binge' || C.med === 'game') hh.tvOn = true;
+  const n1 = Fm.npcs.length;
+  const famFolk = 'h_res' + (((+(res && res.folk.slice(5)) || 0) + 1 + (C.b.id % 3)) % 4);
+  hookNpc(Fm, famFolk, Math.min(Fm.W - 2, Fm.ex + 1), Math.max(1, Fm.ey - 1), null);
+  if (Fm.npcs.length > n1) Fm.npcs[Fm.npcs.length - 1].talk = () => capFamily(C);
+  return r;
+});
 function capTalk(C) {
   const M = CAP_MEDIA[C.med];
   if (capFreed(C.b)) return say([['', '"' + M.back + '"']]);
@@ -287,32 +283,27 @@ function capFamily(C) {
   say([['', CAP_MEDIA[C.med].plea(C.who)]]);
 }
 // walking in: whoever is home answers the door
-{
-  const _er = enterRoom;
-  enterRoom = function (b) {
-    const r = _er.apply(this, arguments),
-      C = capOf(b);
-    if (C && DLG && mode === 'inside') DLG.lines.push(['', CAP_MEDIA[C.med].plea(C.who)]);
-    return r;
-  };
-}
+extend('enterRoom', function (next, ...args) {
+  const [b] = args;
+  const r = next.apply(this, args),
+    C = capOf(b);
+  if (C && DLG && mode === 'inside') DLG.lines.push(['', CAP_MEDIA[C.med].plea(C.who)]);
+  return r;
+});
 // from the street: the light behind the curtains
 // (a caught house never shows its street address: the story is invented, the house is real, and the two stay apart)
-{
-  const _la = lookAt;
-  lookAt = function (x, y) {
-    const b = typeof bldgAtM === 'function' ? bldgAtM(x, y) : null,
-      C = capOf(b),
-      r = _la(x, y);
-    if (C && mode === 'walk' && !(DLG && DLG.opts && DLG.opts.length && /Sit down/.test(DLG.opts[0].t)))
-      say([
-        ['', b.type === 'farmhouse' ? 'A FARMHOUSE' : 'A HOUSE'],
-        ['', CAP_MEDIA[C.med].tell],
-        ['', 'Someone in there might need a hand.'],
-      ]);
-    return r;
-  };
-}
+extend('lookAt', function (next, x, y) {
+  const b = typeof bldgAtM === 'function' ? bldgAtM(x, y) : null,
+    C = capOf(b),
+    r = next(x, y);
+  if (C && mode === 'walk' && !(DLG && DLG.opts && DLG.opts.length && /Sit down/.test(DLG.opts[0].t)))
+    say([
+      ['', b.type === 'farmhouse' ? 'A FARMHOUSE' : 'A HOUSE'],
+      ['', CAP_MEDIA[C.med].tell],
+      ['', 'Someone in there might need a hand.'],
+    ]);
+  return r;
+});
 // the glow, drawn at the front of each caught house near you: a window lit the medium's color, flickering
 function capDraw() {
   if (!capOn() || DLG) return;

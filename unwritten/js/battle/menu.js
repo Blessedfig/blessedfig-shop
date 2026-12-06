@@ -272,18 +272,16 @@ function pmLab() {
                   )
                 )
                 .flatMap(s =>
-                  SHELF_FORMS[s]
-                    .slice(0, 3)
-                    .map((f, i) => ({
-                      t:
-                        'GROUP ' +
-                        (i + 1) +
-                        ': ' +
-                        FORMATIONS[f].foes.map(x => FOES[x].name.split(' ').slice(-1)[0]).join(', '),
-                      right: '',
-                      desc: 'A group fight from this shelf.',
-                      f: () => pmLabLevel(f),
-                    }))
+                  SHELF_FORMS[s].slice(0, 3).map((f, i) => ({
+                    t:
+                      'GROUP ' +
+                      (i + 1) +
+                      ': ' +
+                      FORMATIONS[f].foes.map(x => FOES[x].name.split(' ').slice(-1)[0]).join(', '),
+                    right: '',
+                    desc: 'A group fight from this shelf.',
+                    f: () => pmLabLevel(f),
+                  }))
                 )
             )
         ),

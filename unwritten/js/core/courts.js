@@ -51,39 +51,33 @@ for (const c of PLAYCOURTS) {
   if (c.pb) PROPS.push({ x: c.x + 0.8, y: c.y - 0.1, k: 'ct_net', portable: c.portable });
 }
 PROPS.sort((a, b) => a.y - b.y);
-{
-  const _dp = drawProp;
-  drawProp = function (p) {
-    if (p.k !== 'ct_hoop' && p.k !== 'ct_net') return _dp(p);
-    const x = Math.round(p.x * T),
-      y = Math.round(p.y * T),
-      m = v => Math.round(v * PM);
-    if (p.k === 'ct_hoop') {
-      F('rgba(0,0,0,.22)', x - 3, y - 1, m(1.2), 3);
-      F('#3a5aa0', x - 2, y - m(3.0), 4, m(3.0));
-      F('#3a5aa0', x - 2, y - m(3.0), m(0.7), 3);
-      F('#f2f2f2', x + m(0.4), y - m(3.6), m(1.2), m(0.8));
-      F('#c84a2a', x + m(0.4), y - m(3.6), m(1.2), 1);
-      F('#e86a2a', x + m(0.75), y - m(2.85), m(0.5), 2);
-      return;
-    }
-    F('rgba(0,0,0,.2)', x - m(1.6), y - 1, m(3.2), 3);
-    F(p.portable ? '#2a2a2e' : '#3a3e46', x - m(1.6), y - m(0.95), 2, m(0.95));
-    F(p.portable ? '#2a2a2e' : '#3a3e46', x + m(1.6) - 2, y - m(0.95), 2, m(0.95));
-    F('rgba(30,30,34,.55)', x - m(1.6), y - m(0.9), m(3.2), m(0.6));
-    F('#f2f2f2', x - m(1.6), y - m(0.95), m(3.2), 2);
-  };
-}
-{
-  const _la = lookAt;
-  lookAt = function (x, y) {
-    if (mode === 'walk' && !DLG) {
-      const c = PLAYCOURTS.find(c => Math.hypot(x - c.x, y - c.y) < 3.2);
-      if (c) return courtIntro(c);
-    }
-    return _la(x, y);
-  };
-}
+extend('drawProp', function (next, p) {
+  if (p.k !== 'ct_hoop' && p.k !== 'ct_net') return next(p);
+  const x = Math.round(p.x * T),
+    y = Math.round(p.y * T),
+    m = v => Math.round(v * PM);
+  if (p.k === 'ct_hoop') {
+    F('rgba(0,0,0,.22)', x - 3, y - 1, m(1.2), 3);
+    F('#3a5aa0', x - 2, y - m(3.0), 4, m(3.0));
+    F('#3a5aa0', x - 2, y - m(3.0), m(0.7), 3);
+    F('#f2f2f2', x + m(0.4), y - m(3.6), m(1.2), m(0.8));
+    F('#c84a2a', x + m(0.4), y - m(3.6), m(1.2), 1);
+    F('#e86a2a', x + m(0.75), y - m(2.85), m(0.5), 2);
+    return;
+  }
+  F('rgba(0,0,0,.2)', x - m(1.6), y - 1, m(3.2), 3);
+  F(p.portable ? '#2a2a2e' : '#3a3e46', x - m(1.6), y - m(0.95), 2, m(0.95));
+  F(p.portable ? '#2a2a2e' : '#3a3e46', x + m(1.6) - 2, y - m(0.95), 2, m(0.95));
+  F('rgba(30,30,34,.55)', x - m(1.6), y - m(0.9), m(3.2), m(0.6));
+  F('#f2f2f2', x - m(1.6), y - m(0.95), m(3.2), 2);
+});
+extend('lookAt', function (next, x, y) {
+  if (mode === 'walk' && !DLG) {
+    const c = PLAYCOURTS.find(c => Math.hypot(x - c.x, y - c.y) < 3.2);
+    if (c) return courtIntro(c);
+  }
+  return next(x, y);
+});
 function courtIntro(c) {
   G.courts = G.courts || { hoops: {}, pb: { w: 0, l: 0 } };
   const o = [];

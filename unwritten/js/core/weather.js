@@ -108,25 +108,21 @@ function wxPrints() {
     }
   }
 }
+extend('drawTown', function (next, ...args) {
+  const r = next.apply(this, args);
+  try {
+    wxStep();
+    wxPrints();
+  } catch (e) {}
+  return r;
+});
 {
-  const _dt = drawTown;
-  drawTown = function () {
-    const r = _dt.apply(this, arguments);
-    try {
-      wxStep();
-      wxPrints();
-    } catch (e) {}
-    return r;
-  };
-}
-{
-  const _dl = drawTownLabels;
-  drawTownLabels = function (cx, cy) {
-    const r = _dl(cx, cy);
+  extend('drawTownLabels', function (next, cx, cy) {
+    const r = next(cx, cy);
     if (mode === 'walk')
       try {
         wxFlakes();
       } catch (e) {}
     return r;
-  };
+  });
 } // after the night shade, so flakes show at night too

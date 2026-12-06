@@ -954,41 +954,38 @@ function drawPlaceProp(p, x, y, m) {
   PROPS.sort((a, b) => a.y - b.y);
   window.STONEWALL_COUNT = n;
 })();
-{
-  const _dpp = drawPlaceProp;
-  drawPlaceProp = function (p, x, y, m) {
-    if (p.k === 'pl_stonewall') {
-      const snow = typeof SKY !== 'undefined' && SKY.phase === 'snow',
-        C = ['#9a948a', '#8a8070', '#a8a294', '#7a7266'];
-      if (p.run === 'h') {
-        const w = T,
-          h = m(0.7);
-        F('#3a342c', x - w / 2, y - h - 1, w, h + 2);
-        for (let i = 0; i < 4; i++)
-          for (let r = 0; r < 2; r++)
-            F(
-              C[(p.h >> (i * 2 + r)) % 4],
-              x - w / 2 + 1 + i * (w / 4) + (r ? 2 : 0),
-              y - h + (r * h) / 2,
-              w / 4 - 2,
-              h / 2 - 1
-            );
-        if (snow) F('#eef2f6', x - w / 2, y - h - 1, w, 2);
-      } else {
-        F('#3a342c', x - 3, y - T, 6, T);
-        for (let r = 0; r < 4; r++) F(C[(p.h >> r) % 4], x - 2, y - T + 1 + (r * T) / 4, 4, T / 4 - 2);
-      }
-      return true;
+extend('drawPlaceProp', function (next, p, x, y, m) {
+  if (p.k === 'pl_stonewall') {
+    const snow = typeof SKY !== 'undefined' && SKY.phase === 'snow',
+      C = ['#9a948a', '#8a8070', '#a8a294', '#7a7266'];
+    if (p.run === 'h') {
+      const w = T,
+        h = m(0.7);
+      F('#3a342c', x - w / 2, y - h - 1, w, h + 2);
+      for (let i = 0; i < 4; i++)
+        for (let r = 0; r < 2; r++)
+          F(
+            C[(p.h >> (i * 2 + r)) % 4],
+            x - w / 2 + 1 + i * (w / 4) + (r ? 2 : 0),
+            y - h + (r * h) / 2,
+            w / 4 - 2,
+            h / 2 - 1
+          );
+      if (snow) F('#eef2f6', x - w / 2, y - h - 1, w, 2);
+    } else {
+      F('#3a342c', x - 3, y - T, 6, T);
+      for (let r = 0; r < 4; r++) F(C[(p.h >> r) % 4], x - 2, y - T + 1 + (r * T) / 4, 4, T / 4 - 2);
     }
-    if (p.k === 'pl_globelamp') {
-      F('rgba(0,0,0,.22)', x - 2, y - 1, m(1.0), 3);
-      F('#1a1a1e', x - 3, y - 4, 7, 4);
-      F('#1a1a1e', x - 1, y - m(3.6), 3, m(3.6));
-      F('#1a1a1e', x - m(0.35) - 1, y - m(4.2) - 1, m(0.7) + 2, m(0.7) + 2);
-      F('#f2ead0', x - m(0.35), y - m(4.2), m(0.7), m(0.7));
-      F('#fffbe8', x - m(0.2), y - m(4.1), 2, 2);
-      return true;
-    }
-    return _dpp(p, x, y, m);
-  };
-}
+    return true;
+  }
+  if (p.k === 'pl_globelamp') {
+    F('rgba(0,0,0,.22)', x - 2, y - 1, m(1.0), 3);
+    F('#1a1a1e', x - 3, y - 4, 7, 4);
+    F('#1a1a1e', x - 1, y - m(3.6), 3, m(3.6));
+    F('#1a1a1e', x - m(0.35) - 1, y - m(4.2) - 1, m(0.7) + 2, m(0.7) + 2);
+    F('#f2ead0', x - m(0.35), y - m(4.2), m(0.7), m(0.7));
+    F('#fffbe8', x - m(0.2), y - m(4.1), 2, 2);
+    return true;
+  }
+  return next(p, x, y, m);
+});

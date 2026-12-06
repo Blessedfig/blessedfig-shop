@@ -104,27 +104,24 @@ Object.assign(FOLKS, {
     vest: '#2a2c34',
   },
 });
-{
-  const _df = drawFolk;
-  drawFolk = function (who, cx, by, t) {
-    // extras for the staff: an apron, glasses
-    _df(who, cx, by, t);
-    const S = FOLKS[who];
-    if (!S) return;
-    const bob = (t >> 5) % 2,
-      R = (c, x, y, w, h) => F(c, Math.round(cx + x), Math.round(by + y), w, h);
-    if (S.apron) {
-      R(S.apron, -7, -18 + bob, 14, 9);
-      R(shade(S.apron, -0.25), -7, -18 + bob, 14, 1);
-      R(S.apron, -4, -23 + bob, 8, 5);
-    }
-    if (S.glasses) {
-      R('#1a1418', -6, -31 + bob, 5, 1);
-      R('#1a1418', 1, -31 + bob, 5, 1);
-      R('#1a1418', -1, -31 + bob, 2, 1);
-    }
-  };
-}
+extend('drawFolk', function (next, who, cx, by, t) {
+  // extras for the staff: an apron, glasses
+  next(who, cx, by, t);
+  const S = FOLKS[who];
+  if (!S) return;
+  const bob = (t >> 5) % 2,
+    R = (c, x, y, w, h) => F(c, Math.round(cx + x), Math.round(by + y), w, h);
+  if (S.apron) {
+    R(S.apron, -7, -18 + bob, 14, 9);
+    R(shade(S.apron, -0.25), -7, -18 + bob, 14, 1);
+    R(S.apron, -4, -23 + bob, 8, 5);
+  }
+  if (S.glasses) {
+    R('#1a1418', -6, -31 + bob, 5, 1);
+    R('#1a1418', 1, -31 + bob, 5, 1);
+    R('#1a1418', -1, -31 + bob, 2, 1);
+  }
+});
 Object.assign(FOLKS, {
   creamery: {
     skin: '#f0c8a0',
@@ -190,27 +187,24 @@ Object.assign(FOLKS, {
     vest: '#16161a',
   },
 });
-{
-  const _df = drawFolk;
-  drawFolk = function (who, cx, by, t) {
-    // the laundromat regulars' outfits
-    _df(who, cx, by, t);
-    const S = FOLKS[who];
-    if (!S) return;
-    const bob = (t >> 5) % 2,
-      R = (c, x, y, w, h) => F(c, Math.round(cx + x), Math.round(by + y), w, h);
-    if (S.curlers)
-      for (let i = 0; i < 4; i++) {
-        R('#f0f0f4', -7 + i * 4, -41 + bob, 3, 3);
-        R('#3a7ad8', -6 + i * 4, -40 + bob, 1, 1);
-      }
-    if (S.mask) {
-      R('#1a1418', -8, -33 + bob, 16, 6);
-      R('#9ad0f0', -7, -32 + bob, 14, 4);
-      R('#f08a30', 6, -44 + bob, 2, 12);
+extend('drawFolk', function (next, who, cx, by, t) {
+  // the laundromat regulars' outfits
+  next(who, cx, by, t);
+  const S = FOLKS[who];
+  if (!S) return;
+  const bob = (t >> 5) % 2,
+    R = (c, x, y, w, h) => F(c, Math.round(cx + x), Math.round(by + y), w, h);
+  if (S.curlers)
+    for (let i = 0; i < 4; i++) {
+      R('#f0f0f4', -7 + i * 4, -41 + bob, 3, 3);
+      R('#3a7ad8', -6 + i * 4, -40 + bob, 1, 1);
     }
-  };
-}
+  if (S.mask) {
+    R('#1a1418', -8, -33 + bob, 16, 6);
+    R('#9ad0f0', -7, -32 + bob, 14, 4);
+    R('#f08a30', 6, -44 + bob, 2, 12);
+  }
+});
 function hookTalk(F, folk, fn) {
   for (const n of F.npcs) if (n.folk === folk) n.talk = fn;
 }

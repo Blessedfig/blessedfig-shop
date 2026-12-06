@@ -79,14 +79,13 @@ document.addEventListener('DOMContentLoaded', () => {
     SPR.folk(who, cx, by, t, dir, moving);
   };
   if (typeof drawNpc === 'function') {
-    const _dn = drawNpc;
-    drawNpc = function (p) {
+    extend('drawNpc', function (next, p) {
       const n = p.n;
-      if (typeof KID_META !== 'undefined' && KID_META[n.g] && n.g !== 'dad') return _dn(p);
+      if (typeof KID_META !== 'undefined' && KID_META[n.g] && n.g !== 'dad') return next(p);
       let L = null;
       if (NPC_LOOK[n.g]) L = NPC_LOOK[n.g].k ? NPC_LOOK[n.g] : (NPC_LOOK[n.g] = SPR.norm(NPC_LOOK[n.g]));
       else if (FOLKS[n.g]) L = SPR.folkLook(n.g);
-      if (!L) return _dn(p);
+      if (!L) return next(p);
       const x = Math.round(p.x * T),
         y = Math.round(p.y * T) - 1;
       ctx.fillStyle = 'rgba(0,0,0,.25)';
@@ -94,6 +93,6 @@ document.addEventListener('DOMContentLoaded', () => {
       ctx.ellipse(x, y - 1, L.age === 'kid' ? 5 : 7, 2.5, 0, 0, 6.29);
       ctx.fill();
       SPR.draw(L, 'o', x, y, n.dir || 'down', npcStep(n, n.hx || 0));
-    };
+    });
   }
 });

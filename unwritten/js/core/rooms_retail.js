@@ -45,12 +45,9 @@ const RR_IDS = new Set();
     best[n].enter = best[n].enter || 1;
   }
 }
-{
-  const _re = roomEligible;
-  roomEligible = function (b) {
-    return _re(b) || !!(b && RR_IDS.has(b.id));
-  };
-}
+extend('roomEligible', function (next, b) {
+  return next(b) || !!(b && RR_IDS.has(b.id));
+});
 if (typeof ROOM_DOOR !== 'undefined') ROOM_DOOR = null; // rebuilt with these doors the first time it's asked
 const rrKey = b => (RR_IDS.has(b.id) ? RR_KEYS[b.name] : null);
 ROOM_WALK.add('r_m');
@@ -2274,27 +2271,23 @@ function rrZone(Fm, x, y) {
   return null;
 }
 // the room keeps its plan as rows of tokens (some tokens are longer than one letter), and a second door lets you out where it is
-{
-  const _rf = roomFloor;
-  roomFloor = function (b) {
-    const fresh = !FIG_FLOORS['room' + b.id],
-      id = _rf(b);
-    if (id && fresh && RR_IDS.has(b.id)) {
-      const Fm = ROOMS[id],
-        fl = FIG_FLOORS[id];
-      Fm.rows = Fm.R;
-      fl.rows = Fm.R;
-      if (Fm.rrSplit) {
-        const both = fl.place;
-        Object.defineProperty(fl, 'place', {
-          get: () =>
-            G.inside && G.inside.f === id && G.inside.y < Fm.vd - 4 ? Fm.rrSplit(G.inside.x) : both,
-        });
-      }
+extend('roomFloor', function (next, b) {
+  const fresh = !FIG_FLOORS['room' + b.id],
+    id = next(b);
+  if (id && fresh && RR_IDS.has(b.id)) {
+    const Fm = ROOMS[id],
+      fl = FIG_FLOORS[id];
+    Fm.rows = Fm.R;
+    fl.rows = Fm.R;
+    if (Fm.rrSplit) {
+      const both = fl.place;
+      Object.defineProperty(fl, 'place', {
+        get: () => (G.inside && G.inside.f === id && G.inside.y < Fm.vd - 4 ? Fm.rrSplit(G.inside.x) : both),
+      });
     }
-    return id;
-  };
-}
+  }
+  return id;
+});
 function rrWorld(b, u, v) {
   const P = b.poly.map(p => [p[0] * 4, p[1] * 4]),
     X0 = Math.floor(Math.min(...P.map(p => p[0]))),
@@ -2310,25 +2303,22 @@ function rrWorld(b, u, v) {
         ? [X0 + v, Y1 - 1 - u]
         : [X1 - 1 - v, Y0 + u];
 }
-{
-  const _rl = roomLeave;
-  roomLeave = function (Fm) {
-    const ex = Fm.rr && G.inside && Fm.rr.exits.find(([u, v]) => u === G.inside.x && v === G.inside.y);
-    _rl(Fm);
-    if (ex) {
-      const [dx, dy] = FDIR[Fm.b.face || 'S'] || [0, 1];
-      const [wx, wy] = rrWorld(Fm.b, ex[0], ex[1]);
-      let mx = Math.floor((wx / 4) * CPD),
-        my = Math.floor((wy / 4) * CPD);
-      for (let i = 0; i < 8 && solidM(mx, my); i++) {
-        mx += dx;
-        my += dy;
-      }
-      [G.x, G.y] = solidM(mx, my) ? freeNearM(mx, my) : [mx, my];
-      saveGame();
+extend('roomLeave', function (next, Fm) {
+  const ex = Fm.rr && G.inside && Fm.rr.exits.find(([u, v]) => u === G.inside.x && v === G.inside.y);
+  next(Fm);
+  if (ex) {
+    const [dx, dy] = FDIR[Fm.b.face || 'S'] || [0, 1];
+    const [wx, wy] = rrWorld(Fm.b, ex[0], ex[1]);
+    let mx = Math.floor((wx / 4) * CPD),
+      my = Math.floor((wy / 4) * CPD);
+    for (let i = 0; i < 8 && solidM(mx, my); i++) {
+      mx += dx;
+      my += dy;
     }
-  };
-}
+    [G.x, G.y] = solidM(mx, my) ? freeNearM(mx, my) : [mx, my];
+    saveGame();
+  }
+});
 
 // ---------- drawing ----------
 const RR_PAL = [
@@ -2800,62 +2790,53 @@ function rrProp(Fm, t, x, y) {
     }
   }
 }
-{
-  const _rp = roomProp;
-  roomProp = function (Fm, t, x, y) {
-    if (typeof t === 'string' && t.length > 2 && t[0] === 'r' && t[1] === '_') return rrProp(Fm, t, x, y);
-    return _rp(Fm, t, x, y);
-  };
-}
-{
-  const _ft = roomFloorTile;
-  roomFloorTile = function (Fm, t, x, y) {
-    const S = Fm.rr;
-    let z = null;
-    if (S && S.fz.length)
-      for (const r of S.fz)
-        if (x >= r.x0 && x <= r.x1 && y >= r.y0 && y <= r.y1) {
-          z = r;
-          break;
-        }
-    if (z) {
-      const X = x * 24,
-        Y = y * 24,
-        hh = hash(x * 11, y * 7);
-      qp('#a8a8a4', X, Y, 24, 24);
-      if (hh % 3 === 0) qp('#9a9a96', X + (hh % 18), Y + ((hh >> 4) % 18), 5, 3);
-      qp('#989894', X, Y + 23, 24, 1);
-    } else _ft(Fm, t, x, y);
-    if (t === 'r_m') {
-      const X = x * 24,
-        Y = y * 24;
-      qp('#3a3a40', X, Y, 24, 24);
-      qp('#4a4a52', X + 1, Y + 1, 22, 22);
-      for (let i = 3; i < 24; i += 4) qp('#34343a', X + 1, Y + i, 22, 1);
-    }
-  };
-}
+extend('roomProp', function (next, Fm, t, x, y) {
+  if (typeof t === 'string' && t.length > 2 && t[0] === 'r' && t[1] === '_') return rrProp(Fm, t, x, y);
+  return next(Fm, t, x, y);
+});
+extend('roomFloorTile', function (next, Fm, t, x, y) {
+  const S = Fm.rr;
+  let z = null;
+  if (S && S.fz.length)
+    for (const r of S.fz)
+      if (x >= r.x0 && x <= r.x1 && y >= r.y0 && y <= r.y1) {
+        z = r;
+        break;
+      }
+  if (z) {
+    const X = x * 24,
+      Y = y * 24,
+      hh = hash(x * 11, y * 7);
+    qp('#a8a8a4', X, Y, 24, 24);
+    if (hh % 3 === 0) qp('#9a9a96', X + (hh % 18), Y + ((hh >> 4) % 18), 5, 3);
+    qp('#989894', X, Y + 23, 24, 1);
+  } else next(Fm, t, x, y);
+  if (t === 'r_m') {
+    const X = x * 24,
+      Y = y * 24;
+    qp('#3a3a40', X, Y, 24, 24);
+    qp('#4a4a52', X + 1, Y + 1, 22, 22);
+    for (let i = 3; i < 24; i += 4) qp('#34343a', X + 1, Y + i, 22, 1);
+  }
+});
 // the department signs, hanging over the aisles (drawn last, over everything, only the ones on screen)
-{
-  const _paint = roomPaint;
-  roomPaint = function (Fm, ox, oy, kx, ky) {
-    _paint(Fm, ox, oy, kx, ky);
-    const S = Fm.rr;
-    if (!S || !S.sg.length) return;
-    const trim = RR_TRIM[(Fm.kind || '').slice(2)] || '#3a6ab8';
-    ctx.font = SMALL;
-    for (const s of S.sg) {
-      const sx = QX + s.x * 24 + 12,
-        sy = QY + s.y * 24 - 30;
-      if (sx < -120 || sx > SW + 120 || sy < -20 || sy > SH + 10) continue;
-      const w = Math.ceil(ctx.measureText(s.t).width) + 10,
-        x0 = Math.round(sx - w / 2);
-      F('#4a4e56', x0 + 3, sy - 10, 1, 10);
-      F('#4a4e56', x0 + w - 4, sy - 10, 1, 10);
-      F('#1a1c22', x0 - 1, sy - 1, w + 2, 14);
-      F(trim, x0, sy, w, 12);
-      F(shade(trim, 0.2), x0, sy, w, 1);
-      txt(s.t, sx, sy + 2, trim === '#f2c500' ? '#1a1a1a' : '#ffffff', 'center', SMALL);
-    }
-  };
-}
+extend('roomPaint', function (next, Fm, ox, oy, kx, ky) {
+  next(Fm, ox, oy, kx, ky);
+  const S = Fm.rr;
+  if (!S || !S.sg.length) return;
+  const trim = RR_TRIM[(Fm.kind || '').slice(2)] || '#3a6ab8';
+  ctx.font = SMALL;
+  for (const s of S.sg) {
+    const sx = QX + s.x * 24 + 12,
+      sy = QY + s.y * 24 - 30;
+    if (sx < -120 || sx > SW + 120 || sy < -20 || sy > SH + 10) continue;
+    const w = Math.ceil(ctx.measureText(s.t).width) + 10,
+      x0 = Math.round(sx - w / 2);
+    F('#4a4e56', x0 + 3, sy - 10, 1, 10);
+    F('#4a4e56', x0 + w - 4, sy - 10, 1, 10);
+    F('#1a1c22', x0 - 1, sy - 1, w + 2, 14);
+    F(trim, x0, sy, w, 12);
+    F(shade(trim, 0.2), x0, sy, w, 1);
+    txt(s.t, sx, sy + 2, trim === '#f2c500' ? '#1a1a1a' : '#ffffff', 'center', SMALL);
+  }
+});

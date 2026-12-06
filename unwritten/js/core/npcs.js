@@ -100,13 +100,10 @@ if (UMA && !UMA.name) UMA.name = 'Unified Martial Arts';
 // the gym's own sign (the logo file Christian sent, used as given), hung on the front wall above the storefront
 const UMA_SIGN = new Image();
 UMA_SIGN.src = 'assets/signs/uma.jpg';
-{
-  const _db = drawBuilding;
-  drawBuilding = function (b) {
-    _db(b);
-    if (b === UMA) drawUmaSign(b);
-  };
-}
+extend('drawBuilding', function (next, b) {
+  next(b);
+  if (b === UMA) drawUmaSign(b);
+});
 function drawUmaSign(b) {
   if (!UMA_SIGN.complete || !UMA_SIGN.naturalWidth) return;
   const h = bstyle(b).h,
@@ -384,24 +381,18 @@ function npcTalk(n) {
   );
 }
 // hook into the depth-sorted props
-{
-  const _vp = visibleProps;
-  visibleProps = function () {
-    const v = _vp();
-    npcSetup();
-    return v
-      .concat(
-        npcProps().filter(
-          p => p.x > camX - 1 && p.x < camX + SW / T + 1 && p.y > camY - 0.5 && p.y < camY + SH / T + 2
-        )
+extend('visibleProps', function (next) {
+  const v = next();
+  npcSetup();
+  return v
+    .concat(
+      npcProps().filter(
+        p => p.x > camX - 1 && p.x < camX + SW / T + 1 && p.y > camY - 0.5 && p.y < camY + SH / T + 2
       )
-      .sort((a, b) => a.y - b.y);
-  };
-}
-{
-  const _dp = drawProp;
-  drawProp = function (p) {
-    if (p.k === 'npc') return drawNpc(p);
-    return _dp(p);
-  };
-}
+    )
+    .sort((a, b) => a.y - b.y);
+});
+extend('drawProp', function (next, p) {
+  if (p.k === 'npc') return drawNpc(p);
+  return next(p);
+});

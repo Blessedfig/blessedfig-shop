@@ -64,36 +64,30 @@
 }
 
 // ---------- the pause menu: PARTY, BATTLE LAB in CONFIG, a calm SAVE ----------
-{
-  const _do = pmDo;
-  pmDo = function (c) {
-    if (c === 'PARTY')
-      return pmList('PARTY', [
-        { t: 'STATUS', desc: 'Levels, stats and picks waiting.', f: () => pmPush({ kind: 'status', i: 0 }) },
-        { t: 'SKILLS', desc: 'Use a skill outside battle.', f: () => pmWho('SKILLS: WHOSE?', pmSkills) },
-        { t: 'EQUIP', desc: 'What each member carries.', f: () => pmWho('EQUIP: WHO?', pmEquip) },
-        { t: 'ORDER', desc: 'Who fights, and in which row.', f: () => pmOrder() },
-      ]);
-    if (c === 'SAVE') {
-      saveGame();
-      return pmMsg('Saved. A good place to stop for now.');
-    }
-    return _do(c);
-  };
-}
-{
-  const _pc = pmConfig;
-  pmConfig = function () {
-    _pc();
-    if (PMN && PMN.view && PMN.view.kind === 'list')
-      PMN.view.rows.push({
-        t: 'BATTLE LAB',
-        right: '',
-        desc: 'Practice fights and timed presses.',
-        f: () => pmLab(),
-      });
-  };
-}
+extend('pmDo', function (next, c) {
+  if (c === 'PARTY')
+    return pmList('PARTY', [
+      { t: 'STATUS', desc: 'Levels, stats and picks waiting.', f: () => pmPush({ kind: 'status', i: 0 }) },
+      { t: 'SKILLS', desc: 'Use a skill outside battle.', f: () => pmWho('SKILLS: WHOSE?', pmSkills) },
+      { t: 'EQUIP', desc: 'What each member carries.', f: () => pmWho('EQUIP: WHO?', pmEquip) },
+      { t: 'ORDER', desc: 'Who fights, and in which row.', f: () => pmOrder() },
+    ]);
+  if (c === 'SAVE') {
+    saveGame();
+    return pmMsg('Saved. A good place to stop for now.');
+  }
+  return next(c);
+});
+extend('pmConfig', function (next) {
+  next();
+  if (PMN && PMN.view && PMN.view.kind === 'list')
+    PMN.view.rows.push({
+      t: 'BATTLE LAB',
+      right: '',
+      desc: 'Practice fights and timed presses.',
+      f: () => pmLab(),
+    });
+});
 
 // ---------- NEXT: one line for where the story goes next ----------
 function uxNext() {
@@ -113,20 +107,17 @@ function uxNext() {
   for (const [id, line] of steps) if (CLASSES[id] && !partyHas(id)) return line;
   return 'The town is yours to explore.';
 }
-{
-  const _dm = pmDrawMain;
-  pmDrawMain = function (sel) {
-    _dm(sel);
-    const n = uxNext();
-    if (!n) return;
-    win(264, 222, SW - 270, SH - 228);
-    txt('NEXT', 272, 230, '#ffd860', 'left', SMALL);
-    ctx.font = SMALL;
-    wrap(n, SW - 290)
-      .slice(0, Math.floor((SH - 250) / 11))
-      .forEach((l, i) => txt(l, 272, 244 + i * 11, '#fff', 'left', SMALL));
-  };
-}
+extend('pmDrawMain', function (next, sel) {
+  next(sel);
+  const n = uxNext();
+  if (!n) return;
+  win(264, 222, SW - 270, SH - 228);
+  txt('NEXT', 272, 230, '#ffd860', 'left', SMALL);
+  ctx.font = SMALL;
+  wrap(n, SW - 290)
+    .slice(0, Math.floor((SH - 250) / 11))
+    .forEach((l, i) => txt(l, 272, 244 + i * 11, '#fff', 'left', SMALL));
+});
 
 // ---------- the controls, once, on the first walk ----------
 {

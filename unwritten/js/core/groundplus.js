@@ -145,37 +145,31 @@ function drawStalls() {
   }
   ctx.stroke();
 }
-{
-  const _ds = drawStreets;
-  drawStreets = function () {
-    _ds();
-    drawStalls();
-    drawCemeteries();
-  };
-}
-{
-  const _look = lookAt;
-  lookAt = function (x, y) {
-    _look(x, y);
-    if (DLG || mode !== 'walk') return;
-    const cx = (x + 0.5) / CPD,
-      cy = (y + 0.5) / CPD;
-    const mem = MEMS.find(q => Math.hypot(q.x - cx, q.y - (cy + 0.3)) < 1.3);
-    if (mem) return say(mem.lines.map(t => ['', t]));
-    const c = cemAt(cx, cy);
-    if (!c) return;
-    say(
-      [['', (c.name || 'A cemetery') + '. Rows of headstones, and the quiet of the place.']].concat(
-        c.note ? [['', c.note + '.']] : []
-      )
-    );
-    const H = typeof CEM_HISTORIC !== 'undefined' && CEM_HISTORIC[c.name];
-    if (H) {
-      DLG.opts = [
-        { t: 'Move on' },
-        { t: 'Historic graves here', f: () => say(H.map(([h, t]) => ['', h + '\n' + t])) },
-      ];
-      DLG.sel = 0;
-    }
-  };
-}
+extend('drawStreets', function (next) {
+  next();
+  drawStalls();
+  drawCemeteries();
+});
+extend('lookAt', function (next, x, y) {
+  next(x, y);
+  if (DLG || mode !== 'walk') return;
+  const cx = (x + 0.5) / CPD,
+    cy = (y + 0.5) / CPD;
+  const mem = MEMS.find(q => Math.hypot(q.x - cx, q.y - (cy + 0.3)) < 1.3);
+  if (mem) return say(mem.lines.map(t => ['', t]));
+  const c = cemAt(cx, cy);
+  if (!c) return;
+  say(
+    [['', (c.name || 'A cemetery') + '. Rows of headstones, and the quiet of the place.']].concat(
+      c.note ? [['', c.note + '.']] : []
+    )
+  );
+  const H = typeof CEM_HISTORIC !== 'undefined' && CEM_HISTORIC[c.name];
+  if (H) {
+    DLG.opts = [
+      { t: 'Move on' },
+      { t: 'Historic graves here', f: () => say(H.map(([h, t]) => ['', h + '\n' + t])) },
+    ];
+    DLG.sel = 0;
+  }
+});

@@ -82,36 +82,33 @@ function fieldUsePick(d, itemId, back) {
       .concat([{ t: 'Never mind', f: back }])
   );
 }
-{
-  const _bu = bagUse;
-  bagUse = function (id) {
-    if (!isRPG()) return _bu(id);
-    const g = GEAR[id];
-    if (g)
-      return say(
-        [
-          ['', g.name + '. ' + g.desc],
-          ['', '(Wear it from the menu: C, then EQUIP.)'],
-        ],
-        bagOpen
-      );
-    const d = battleItemDef(id);
-    if (d && BITEMS[id])
-      return ask(d.name + '. ' + d.desc, [
-        {
-          t: d.field ? 'Use it' : 'Keep it for a fight',
-          f: () => (d.field ? fieldUsePick(d, id, bagOpen) : bagOpen()),
-        },
-        { t: 'Keep it', f: bagOpen },
-      ]);
-    if (d)
-      return ask(d.name + '. ' + d.desc, [
-        { t: 'Have it now', f: () => fieldUsePick(d, id, bagOpen) },
-        { t: 'Save it for a fight', f: bagOpen },
-      ]);
-    return _bu(id);
-  };
-}
+extend('bagUse', function (next, id) {
+  if (!isRPG()) return next(id);
+  const g = GEAR[id];
+  if (g)
+    return say(
+      [
+        ['', g.name + '. ' + g.desc],
+        ['', '(Wear it from the menu: C, then EQUIP.)'],
+      ],
+      bagOpen
+    );
+  const d = battleItemDef(id);
+  if (d && BITEMS[id])
+    return ask(d.name + '. ' + d.desc, [
+      {
+        t: d.field ? 'Use it' : 'Keep it for a fight',
+        f: () => (d.field ? fieldUsePick(d, id, bagOpen) : bagOpen()),
+      },
+      { t: 'Keep it', f: bagOpen },
+    ]);
+  if (d)
+    return ask(d.name + '. ' + d.desc, [
+      { t: 'Have it now', f: () => fieldUsePick(d, id, bagOpen) },
+      { t: 'Save it for a fight', f: bagOpen },
+    ]);
+  return next(id);
+});
 // ---------- the MENU key opens the field menu; rests heal the party ----------
 let REST_SEEN = null,
   REST_G = null;
@@ -140,16 +137,13 @@ for (const m of ['walk', 'inside']) {
     return U.call(this);
   };
 }
-{
-  const _lg = loadGame;
-  loadGame = function () {
-    const g = _lg.apply(this, arguments);
-    if (g && !g.explore && g.party === undefined && g.kid) {
-      /* older saves get a party the first time it's needed */
-    }
-    return g;
-  };
-}
+extend('loadGame', function (next, ...args) {
+  const g = next.apply(this, args);
+  if (g && !g.explore && g.party === undefined && g.kid) {
+    /* older saves get a party the first time it's needed */
+  }
+  return g;
+});
 // ---------- the base: Christian behind the counter ----------
 const SNACK_STOCK = ['figcookie', 'cocoa', 'grilledchz', 'peppermint', 'thermos'],
   TEA_STOCK = ['chamomile', 'lavender', 'peppermint'];
@@ -294,46 +288,38 @@ function shelfEnter(s) {
       })
   );
 }
-{
-  const _fl = figLook;
-  figLook = function (x, y) {
-    const t = figTile(x, y),
-      f = G.inside.f;
+extend('figLook', function (next, x, y) {
+  const t = figTile(x, y),
+    f = G.inside.f;
+  if (isRPG() && f === 'main' && figChristianHere() && (t === 'X' || ((t === 'c' || t === 'k') && y === 18)))
+    return christianBase();
+  if (f === 'main' || f === 'up') {
     if (
-      isRPG() &&
-      f === 'main' &&
-      figChristianHere() &&
-      (t === 'X' || ((t === 'c' || t === 'k') && y === 18))
+      t === 'K' &&
+      /^FICTION/.test(FIG_SHELVES[(x * 7 + y * 3 + (f === 'up' ? 5 : 0)) % FIG_SHELVES.length])
     )
-      return christianBase();
-    if (f === 'main' || f === 'up') {
-      if (
-        t === 'K' &&
-        /^FICTION/.test(FIG_SHELVES[(x * 7 + y * 3 + (f === 'up' ? 5 : 0)) % FIG_SHELVES.length])
-      )
-        return fictionDoor();
-      if (isRPG() && t === 'S')
-        return ask('SNACKS. Something sweet for the walk home. (Each one heals in a fight.)', [
-          { t: 'Buy', f: () => shopOpen('SNACKS', stockList(SNACK_STOCK)) },
-          { t: 'Just looking' },
-        ]);
-      if (isRPG() && t === 'H')
-        return ask('APOTHECARY. Jars of dried herbs and loose teas. (Teas clear the head in a fight.)', [
-          { t: 'Buy', f: () => shopOpen('APOTHECARY', stockList(TEA_STOCK)) },
-          { t: 'Just looking' },
-        ]);
-    }
-    if (isRPG() && FIG_FLOORS[f] && FIG_FLOORS[f].bld === 'uma' && t === '9')
-      return ask(
-        'A black teardrop heavy bag, scuffed where a thousand hooks have landed. Work the bag? (A practice fight: learn the timed presses.)',
-        [
-          { t: 'Work the bag', f: () => battleStart('f_heavybag', { practice: true, ret: 'inside' }) },
-          { t: 'Not now' },
-        ]
-      );
-    return _fl(x, y);
-  };
-}
+      return fictionDoor();
+    if (isRPG() && t === 'S')
+      return ask('SNACKS. Something sweet for the walk home. (Each one heals in a fight.)', [
+        { t: 'Buy', f: () => shopOpen('SNACKS', stockList(SNACK_STOCK)) },
+        { t: 'Just looking' },
+      ]);
+    if (isRPG() && t === 'H')
+      return ask('APOTHECARY. Jars of dried herbs and loose teas. (Teas clear the head in a fight.)', [
+        { t: 'Buy', f: () => shopOpen('APOTHECARY', stockList(TEA_STOCK)) },
+        { t: 'Just looking' },
+      ]);
+  }
+  if (isRPG() && FIG_FLOORS[f] && FIG_FLOORS[f].bld === 'uma' && t === '9')
+    return ask(
+      'A black teardrop heavy bag, scuffed where a thousand hooks have landed. Work the bag? (A practice fight: learn the timed presses.)',
+      [
+        { t: 'Work the bag', f: () => battleStart('f_heavybag', { practice: true, ret: 'inside' }) },
+        { t: 'Not now' },
+      ]
+    );
+  return next(x, y);
+});
 // ---------- the recruits (stand-in lines) ----------
 function recruitLine(id, lines) {
   return () =>
@@ -365,67 +351,58 @@ function recruitLine(id, lines) {
       }
     );
 }
-{
-  const _dt = dannyTalk;
-  dannyTalk = function (back) {
-    if (!isRPG() || partyHas('danny')) return _dt(back);
-    return askFace(
-      'danny',
-      'Danny: Welcome to UMA. Mats up here, weights downstairs. Beginners are always welcome.',
-      [
-        {
-          t: 'Train with us? (join)',
-          f: recruitLine('danny', [
-            'A fight where the body matters? (Stand-in lines.)',
-            "Then I'm in. Breathe out on the effort. Let's go.",
-          ]),
-        },
-        {
-          t: 'Any tips?',
-          f: () =>
-            sayFace('danny', [['Danny', 'Show up. Warm up. Learn to fall before you learn to throw.']], back),
-        },
-        { t: 'See you around', f: back },
-      ]
-    );
-  };
-}
-{
-  const _ct = cecilTalk;
-  cecilTalk = function () {
-    if (!isRPG() || partyHas('cecil')) return _ct();
-    return ask('Cecil: Welcome to Respawn.', [
+extend('dannyTalk', function (next, back) {
+  if (!isRPG() || partyHas('danny')) return next(back);
+  return askFace(
+    'danny',
+    'Danny: Welcome to UMA. Mats up here, weights downstairs. Beginners are always welcome.',
+    [
       {
-        t: 'Team up? (join)',
-        f: recruitLine('cecil', [
-          'Player two? (Stand-in lines.)',
-          "I'll bring the real cartridges. Box, manual and all.",
+        t: 'Train with us? (join)',
+        f: recruitLine('danny', [
+          'A fight where the body matters? (Stand-in lines.)',
+          "Then I'm in. Breathe out on the effort. Let's go.",
         ]),
       },
-      { t: 'Just playing', f: () => _ct() },
-    ]);
-  };
-}
-{
-  const _pa = palAttendant;
-  palAttendant = function () {
-    if (!isRPG() || partyHas('daniel')) return _pa();
-    return ask('Attendant: Welcome to the Palace! Two old classics today, and both are free.', [
       {
-        t: 'Is Daniel here?',
+        t: 'Any tips?',
         f: () =>
-          say(
-            [['Attendant', 'Up in the booth. Hang on.']],
-            recruitLine('daniel', [
-              'You wanted the projectionist? (Stand-in lines: Christian writes Daniel.)',
-              'Pictures have moved on these walls since 1913. I know how they work. Count me in.',
-            ])
-          ),
+          sayFace('danny', [['Danny', 'Show up. Warm up. Learn to fall before you learn to throw.']], back),
       },
-      { t: 'Just here for the show', f: () => _pa() },
-    ]);
-  };
-}
+      { t: 'See you around', f: back },
+    ]
+  );
+});
+extend('cecilTalk', function (next) {
+  if (!isRPG() || partyHas('cecil')) return next();
+  return ask('Cecil: Welcome to Respawn.', [
+    {
+      t: 'Team up? (join)',
+      f: recruitLine('cecil', [
+        'Player two? (Stand-in lines.)',
+        "I'll bring the real cartridges. Box, manual and all.",
+      ]),
+    },
+    { t: 'Just playing', f: () => next() },
+  ]);
+});
+extend('palAttendant', function (next) {
+  if (!isRPG() || partyHas('daniel')) return next();
+  return ask('Attendant: Welcome to the Palace! Two old classics today, and both are free.', [
+    {
+      t: 'Is Daniel here?',
+      f: () =>
+        say(
+          [['Attendant', 'Up in the booth. Hang on.']],
+          recruitLine('daniel', [
+            'You wanted the projectionist? (Stand-in lines: Christian writes Daniel.)',
+            'Pictures have moved on these walls since 1913. I know how they work. Count me in.',
+          ])
+        ),
+    },
+    { t: 'Just here for the show', f: () => next() },
+  ]);
+});
 // the library: Vox by the audiobook racks (a stand-in character for radio and audiobooks)
 {
   const H = ROOM_HOOK['Antigo Public Library'];
@@ -472,78 +449,72 @@ function recruitLine(id, lines) {
   }
 }
 // the Robin: out front of the high school (the town's collective character)
-{
-  const _la = lookAt;
-  lookAt = function (x, y) {
-    const b = typeof bldgAtM === 'function' ? bldgAtM(x, y) : null;
-    if (isRPG() && b && /HIGH SCHOOL/i.test(b.name || '') && !partyHas('robin'))
-      return ask(
-        'The Antigo Red Robin is out front of the school, as if the whole town sent it. It tilts its head at you.',
-        [
-          {
-            t: 'Come with us?',
-            f: recruitLine('robin', [
-              "(Stand-in: the Robin is the town's collective character. Christian writes how it speaks.)",
-              'It ruffles its feathers. Everybody you have ever passed on Fifth Avenue is in there somewhere.',
-            ]),
-          },
-          { t: 'Wave and go' },
-        ]
-      );
-    return _la(x, y);
-  };
-}
+extend('lookAt', function (next, x, y) {
+  const b = typeof bldgAtM === 'function' ? bldgAtM(x, y) : null;
+  if (isRPG() && b && /HIGH SCHOOL/i.test(b.name || '') && !partyHas('robin'))
+    return ask(
+      'The Antigo Red Robin is out front of the school, as if the whole town sent it. It tilts its head at you.',
+      [
+        {
+          t: 'Come with us?',
+          f: recruitLine('robin', [
+            "(Stand-in: the Robin is the town's collective character. Christian writes how it speaks.)",
+            'It ruffles its feathers. Everybody you have ever passed on Fifth Avenue is in there somewhere.',
+          ]),
+        },
+        { t: 'Wave and go' },
+      ]
+    );
+  return next(x, y);
+});
 // ---------- the field menu's ORDER: rows and order anywhere; who is in the three only at the base ----------
-{
-  const _po = pmOrder;
-  pmOrder = function () {
-    const P = partyEnsure(),
-      base = atBase() || (PMN && PMN.ret === 'inside' && G.inside && /^(main|up|base)$/.test(G.inside.f));
-    const rows = P.order.map((id, i) => ({
-      t: (i < 3 ? 'IN  ' : '    ') + memberName(id),
-      right: (P.m[id].row || CLASSES[id].row).toUpperCase(),
-      desc:
-        CLASSES[id].title +
-        ': ' +
-        CLASSES[id].medium +
-        '. A: ' +
-        (base ? 'pick, then pick another to swap.' : 'move up one.') +
-        ' LEFT/RIGHT: row.',
-      f: () => {
-        if (PMN.swap == null) {
-          PMN.swap = i;
-          PMN.view.note = 'Swap ' + memberName(id) + ' with...';
-          return;
-        }
-        const j = PMN.swap;
-        PMN.swap = null;
-        if (!base && (i >= 3 || j >= 3)) {
-          pmBack();
-          pmOrder();
-          return pmMsg('The others wait at the Fig Tree. Change who comes along there.');
-        }
-        [P.order[i], P.order[j]] = [P.order[j], P.order[i]];
-        saveGame();
+extend('pmOrder', function (next) {
+  const P = partyEnsure(),
+    base = atBase() || (PMN && PMN.ret === 'inside' && G.inside && /^(main|up|base)$/.test(G.inside.f));
+  const rows = P.order.map((id, i) => ({
+    t: (i < 3 ? 'IN  ' : '    ') + memberName(id),
+    right: (P.m[id].row || CLASSES[id].row).toUpperCase(),
+    desc:
+      CLASSES[id].title +
+      ': ' +
+      CLASSES[id].medium +
+      '. A: ' +
+      (base ? 'pick, then pick another to swap.' : 'move up one.') +
+      ' LEFT/RIGHT: row.',
+    f: () => {
+      if (PMN.swap == null) {
+        PMN.swap = i;
+        PMN.view.note = 'Swap ' + memberName(id) + ' with...';
+        return;
+      }
+      const j = PMN.swap;
+      PMN.swap = null;
+      if (!base && (i >= 3 || j >= 3)) {
         pmBack();
         pmOrder();
-        PMN.view.sel = i;
-      },
-    }));
-    const teams = teamBonuses(partyIds());
-    pmList(base ? 'WHO COMES ALONG (THE FIRST THREE)' : 'ORDER AND ROWS', rows, {
-      note: teams.length
-        ? 'Together: ' + teams.map(t => t.name + ' (' + t.desc + ')').join(' ')
-        : 'Team bonuses come from who fights together.',
-      onLR: k => {
-        const id = P.order[k],
-          M = P.m[id];
-        M.row = (M.row || CLASSES[id].row) === 'front' ? 'back' : 'front';
-        saveGame();
-        pmBack();
-        pmOrder();
-        PMN.view.sel = k;
-      },
-    });
-    PMN.swap = null;
-  };
-}
+        return pmMsg('The others wait at the Fig Tree. Change who comes along there.');
+      }
+      [P.order[i], P.order[j]] = [P.order[j], P.order[i]];
+      saveGame();
+      pmBack();
+      pmOrder();
+      PMN.view.sel = i;
+    },
+  }));
+  const teams = teamBonuses(partyIds());
+  pmList(base ? 'WHO COMES ALONG (THE FIRST THREE)' : 'ORDER AND ROWS', rows, {
+    note: teams.length
+      ? 'Together: ' + teams.map(t => t.name + ' (' + t.desc + ')').join(' ')
+      : 'Team bonuses come from who fights together.',
+    onLR: k => {
+      const id = P.order[k],
+        M = P.m[id];
+      M.row = (M.row || CLASSES[id].row) === 'front' ? 'back' : 'front';
+      saveGame();
+      pmBack();
+      pmOrder();
+      PMN.view.sel = k;
+    },
+  });
+  PMN.swap = null;
+});

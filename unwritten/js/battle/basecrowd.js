@@ -39,29 +39,23 @@ function insideChars(chars, ox, oy) {
       },
     });
 }
-{
-  const _ff = figFree;
-  figFree = function (x, y) {
-    if (baseWaiting().some(w => w.x === x && w.y === y)) return false;
-    return _ff(x, y);
-  };
-}
-{
-  const _fl = figLook;
-  figLook = function (x, y) {
-    const w = baseWaiting().find(q => q.x === x && q.y === y);
-    if (!w) return _fl(x, y);
-    const who = memberName(w.id),
-      name = w.id === 'robin' ? '' : who.charAt(0) + who.slice(1).toLowerCase();
-    return ask((name ? name + ': ' : '') + w.line, [
-      {
-        t: 'Who comes along?',
-        f: () => {
-          pmOpen('inside');
-          pmOrder();
-        },
+extend('figFree', function (next, x, y) {
+  if (baseWaiting().some(w => w.x === x && w.y === y)) return false;
+  return next(x, y);
+});
+extend('figLook', function (next, x, y) {
+  const w = baseWaiting().find(q => q.x === x && q.y === y);
+  if (!w) return next(x, y);
+  const who = memberName(w.id),
+    name = w.id === 'robin' ? '' : who.charAt(0) + who.slice(1).toLowerCase();
+  return ask((name ? name + ': ' : '') + w.line, [
+    {
+      t: 'Who comes along?',
+      f: () => {
+        pmOpen('inside');
+        pmOrder();
       },
-      { t: 'See you in a bit' },
-    ]);
-  };
-}
+    },
+    { t: 'See you in a bit' },
+  ]);
+});

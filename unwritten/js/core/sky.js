@@ -428,28 +428,24 @@ if (typeof ctex === 'function') {
 }
 // ---- snow on the roofs ----
 if (SNOW) {
-  const _db = drawBuilding;
-  drawBuilding = function (b) {
+  extend('drawBuilding', function (next, b) {
     const s = b.style;
     if (s && s.roofCol && !s._snow) {
       s.roofCol = mixHex(s.roofCol, '#e8eef4', 0.78);
       s._snow = 1;
     }
-    _db(b);
-  };
+    next(b);
+  });
 }
 // ---- after dark: windows remember where they were drawn, then light up over the dark ----
 const GLASS = new Set(['#2a3a52', '#2e3a46']);
-{
-  const _F = F;
-  F = function (c, x, y, w, h) {
-    _F(c, x, y, w, h);
-    if (SKY.d > 0.15 && GLASS.has(c) && w > 2 && h > 2) {
-      const t = ctx.getTransform();
-      SKY.lit.push([t.a * x + t.e, t.d * y + t.f, t.a * w, t.d * h]);
-    }
-  };
-}
+extend('F', function (next, c, x, y, w, h) {
+  next(c, x, y, w, h);
+  if (SKY.d > 0.15 && GLASS.has(c) && w > 2 && h > 2) {
+    const t = ctx.getTransform();
+    SKY.lit.push([t.a * x + t.e, t.d * y + t.f, t.a * w, t.d * h]);
+  }
+});
 const GLOW = {};
 function glowImg(r, col) {
   const key = r + col;
@@ -521,10 +517,7 @@ function drawNight() {
   ctx.restore();
   SKY.lit.length = 0;
 }
-{
-  const _dl = drawTownLabels;
-  drawTownLabels = function (cx, cy) {
-    if (mode === 'walk') drawNight();
-    _dl(cx, cy);
-  };
-}
+extend('drawTownLabels', function (next, cx, cy) {
+  if (mode === 'walk') drawNight();
+  next(cx, cy);
+});

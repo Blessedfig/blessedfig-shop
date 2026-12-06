@@ -244,39 +244,36 @@ function ctex(c, v, vert) {
   }
   return (CTEX[key] = cv);
 }
-{
-  const _dt = drawTownTile;
-  drawTownTile = function (x, y, sx, sy) {
-    const t = tAt(x, y);
-    if ((t !== TL.FARM && t !== TL.WOODS) || !CROP) return _dt(x, y, sx, sy);
-    const cc = CROP[y * TW + x],
-      c = cc & 127;
-    if (!c) return _dt(x, y, sx, sy);
-    const vert = (cc & 128) > 0 && CROP_ROWS.has(c),
-      n = Math.ceil(T / 16);
-    for (let j = 0; j < n; j++)
-      for (let i = 0; i < n; i++) {
-        const v = hash(x * n + i, y * n + j) % 4,
-          w = Math.min(16, T - i * 16),
-          h = Math.min(16, T - j * 16);
-        ctx.drawImage(ctex(c, v, vert), 0, 0, w, h, sx + i * 16, sy + j * 16, w, h);
-      }
-    if (t !== TL.FARM) return;
-    // field edges: a grass margin where the field meets anything that isn't field, a furrow between two crops
-    const edge = (x2, y2) => {
-      const t2 = tAt(x2, y2);
-      if (t2 !== TL.FARM) return 2;
-      return (cropAt(x2, y2) & 127) !== c ? 1 : 0;
-    };
-    const e = [edge(x, y - 1), edge(x, y + 1), edge(x - 1, y), edge(x + 1, y)];
-    const col = k => (k === 2 ? (typeof EDGE_GRASS !== 'undefined' ? EDGE_GRASS : '#5f9448') : '#4e3c26'),
-      wd = k => (k === 2 ? 3 : 1);
-    if (e[0]) R(sx, sy, T, wd(e[0]), col(e[0]));
-    if (e[1]) R(sx, sy + T - wd(e[1]), T, wd(e[1]), col(e[1]));
-    if (e[2]) R(sx, sy, wd(e[2]), T, col(e[2]));
-    if (e[3]) R(sx + T - wd(e[3]), sy, wd(e[3]), T, col(e[3]));
+extend('drawTownTile', function (next, x, y, sx, sy) {
+  const t = tAt(x, y);
+  if ((t !== TL.FARM && t !== TL.WOODS) || !CROP) return next(x, y, sx, sy);
+  const cc = CROP[y * TW + x],
+    c = cc & 127;
+  if (!c) return next(x, y, sx, sy);
+  const vert = (cc & 128) > 0 && CROP_ROWS.has(c),
+    n = Math.ceil(T / 16);
+  for (let j = 0; j < n; j++)
+    for (let i = 0; i < n; i++) {
+      const v = hash(x * n + i, y * n + j) % 4,
+        w = Math.min(16, T - i * 16),
+        h = Math.min(16, T - j * 16);
+      ctx.drawImage(ctex(c, v, vert), 0, 0, w, h, sx + i * 16, sy + j * 16, w, h);
+    }
+  if (t !== TL.FARM) return;
+  // field edges: a grass margin where the field meets anything that isn't field, a furrow between two crops
+  const edge = (x2, y2) => {
+    const t2 = tAt(x2, y2);
+    if (t2 !== TL.FARM) return 2;
+    return (cropAt(x2, y2) & 127) !== c ? 1 : 0;
   };
-}
+  const e = [edge(x, y - 1), edge(x, y + 1), edge(x - 1, y), edge(x + 1, y)];
+  const col = k => (k === 2 ? (typeof EDGE_GRASS !== 'undefined' ? EDGE_GRASS : '#5f9448') : '#4e3c26'),
+    wd = k => (k === 2 ? 3 : 1);
+  if (e[0]) R(sx, sy, T, wd(e[0]), col(e[0]));
+  if (e[1]) R(sx, sy + T - wd(e[1]), T, wd(e[1]), col(e[1]));
+  if (e[2]) R(sx, sy, wd(e[2]), T, col(e[2]));
+  if (e[3]) R(sx + T - wd(e[3]), sy, wd(e[3]), T, col(e[3]));
+});
 const CROP_SAY = {
   1: [
     'A potato field, the rows hilled and in flower.',
@@ -304,21 +301,18 @@ const CROP_SAY = {
   24: ['Brush and young trees.'],
   25: ['Marsh: wet ground grown up in sedges and grass.'],
 };
-{
-  const _look = lookAt;
-  lookAt = function (x, y) {
-    _look(x, y);
-    if (DLG || mode !== 'walk' || !CROP) return;
-    const cx = Math.floor((x + 0.5) / CPD),
-      cy = Math.floor((y + 0.5) / CPD),
-      t = tAt(cx, cy);
-    if (t !== TL.FARM && t !== TL.WOODS) return;
-    const c = cropAt(cx, cy) & 127,
-      L = CROP_SAY[c];
-    if (!L) return;
-    say(L.map(s => ['', s]).concat([['', c < 20 ? 'USDA crop map, 2025.' : 'USDA land cover, 2025.']]));
-  };
-}
+extend('lookAt', function (next, x, y) {
+  next(x, y);
+  if (DLG || mode !== 'walk' || !CROP) return;
+  const cx = Math.floor((x + 0.5) / CPD),
+    cy = Math.floor((y + 0.5) / CPD),
+    t = tAt(cx, cy);
+  if (t !== TL.FARM && t !== TL.WOODS) return;
+  const c = cropAt(cx, cy) & 127,
+    L = CROP_SAY[c];
+  if (!L) return;
+  say(L.map(s => ['', s]).concat([['', c < 20 ? 'USDA crop map, 2025.' : 'USDA land cover, 2025.']]));
+});
 // the town map shows each field in its crop's colour, and the woods by kind
 {
   const CMAP = {

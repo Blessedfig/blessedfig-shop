@@ -258,19 +258,17 @@ function millTileFree(x, y) {
 // ---------- fights ----------
 let MILL_LV = 0,
   MILL_UP = MILL_BOSS_UP;
-{
-  const _uf = unitFromFoe;
-  unitFromFoe = function (fid, slot, n) {
-    if (!MILL_LV || !FOES[fid]) return _uf.apply(this, arguments);
-    const f0 = FOES[fid];
-    FOES[fid] = Object.assign({}, f0, { lv: MILL_LV + (f0.boss ? MILL_UP : 0) });
-    try {
-      return _uf.apply(this, arguments);
-    } finally {
-      FOES[fid] = f0;
-    }
-  };
-}
+extend('unitFromFoe', function (next, ...args) {
+  const [fid, slot, n] = args;
+  if (!MILL_LV || !FOES[fid]) return next.apply(this, args);
+  const f0 = FOES[fid];
+  FOES[fid] = Object.assign({}, f0, { lv: MILL_LV + (f0.boss ? MILL_UP : 0) });
+  try {
+    return next.apply(this, args);
+  } finally {
+    FOES[fid] = f0;
+  }
+});
 function millLost() {
   // back to the store, rested (battleExit already restored the party): progress on the floor is kept
   G.inside = { f: 'base', x: 6, y: 13 };
@@ -423,28 +421,23 @@ function millEnter(i) {
       ])
   );
 }
-{
-  const _fl = figLook;
-  figLook = function (x, y) {
-    if (G.inside && G.inside.f === 'base' && figTile(x, y) === 'W') return millDoor();
-    return _fl(x, y);
-  };
-}
-{
-  const _dt = drawFigTile;
-  drawFigTile = function (t, sx, sy, x, y, base, up, st) {
-    if (t !== 'W') return _dt.apply(this, arguments);
-    _dt('Z', sx, sy, x, y, base, up, st);
-    if (!millDoorShown()) return;
-    const k = IT / 16,
-      pulse = 0.5 + 0.5 * Math.sin(frame / 18);
-    F('#2a1a10', sx + 2 * k, sy - 6 * k, 12 * k, 22 * k);
-    F('#4a3020', sx + 3 * k, sy - 5 * k, 10 * k, 20 * k);
-    F('#6a4a2a', sx + 3 * k, sy + 2 * k, 10 * k, 1 * k);
-    F('#e8c060', sx + 4 * k, sy + 5 * k, 2 * k, 2 * k);
-    F('rgba(240,200,120,' + (0.25 + 0.35 * pulse).toFixed(2) + ')', sx + 2 * k, sy + 15 * k, 12 * k, 1 * k); // light under the door
-  };
-}
+extend('figLook', function (next, x, y) {
+  if (G.inside && G.inside.f === 'base' && figTile(x, y) === 'W') return millDoor();
+  return next(x, y);
+});
+extend('drawFigTile', function (next, ...args) {
+  const [t, sx, sy, x, y, base, up, st] = args;
+  if (t !== 'W') return next.apply(this, args);
+  next('Z', sx, sy, x, y, base, up, st);
+  if (!millDoorShown()) return;
+  const k = IT / 16,
+    pulse = 0.5 + 0.5 * Math.sin(frame / 18);
+  F('#2a1a10', sx + 2 * k, sy - 6 * k, 12 * k, 22 * k);
+  F('#4a3020', sx + 3 * k, sy - 5 * k, 10 * k, 20 * k);
+  F('#6a4a2a', sx + 3 * k, sy + 2 * k, 10 * k, 1 * k);
+  F('#e8c060', sx + 4 * k, sy + 5 * k, 2 * k, 2 * k);
+  F('rgba(240,200,120,' + (0.25 + 0.35 * pulse).toFixed(2) + ')', sx + 2 * k, sy + 15 * k, 12 * k, 1 * k); // light under the door
+});
 // ---------- the floor ----------
 const MILL_LOOK = {
   m: 'A press, thumping in time. Every stroke stamps the same sentence onto a fresh page.',

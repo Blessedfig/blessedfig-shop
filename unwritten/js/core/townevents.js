@@ -104,23 +104,20 @@ if (typeof FIG_FLOORS !== 'undefined' && FIG_FLOORS.palace) FIG_FLOORS.palace.lo
 window.addEventListener('load', () => {
   if (typeof TFS_IN !== 'undefined') TFS_IN.usher = 'townwoman';
 }); // folksheets.js loads after this file
-{
-  const _pa = palAttendant;
-  palAttendant = function () {
-    if (!redhotOn() || G.redhot || G._ushHint) return _pa();
-    G._ushHint = 1;
-    say(
+extend('palAttendant', function (next) {
+  if (!redhotOn() || G.redhot || G._ushHint) return next();
+  G._ushHint = 1;
+  say(
+    [
       [
-        [
-          'Attendant',
-          'Welcome in! Funny thing. All week, people have been coming in to stare at our deer heads.',
-        ],
-        ['Attendant', 'Must be something going around at the chili cook-off.'],
+        'Attendant',
+        'Welcome in! Funny thing. All week, people have been coming in to stare at our deer heads.',
       ],
-      _pa
-    );
-  };
-}
+      ['Attendant', 'Must be something going around at the chili cook-off.'],
+    ],
+    next
+  );
+});
 itemDef('chili_cup', {
   name: 'Cup of chili',
   kind: 'food',
@@ -164,130 +161,127 @@ const SIDEWALK_TEAMS = [
   ['Awning Avengers', 'Roughneck', 'Brisket burnt ends. Do not tell Doreen.'],
   ['Window Display Chili', 'Traditional', 'Simmered slow, the way you are supposed to.'],
 ];
-{
-  const _ns = npcSetup;
-  npcSetup = function () {
-    _ns();
-    let st = EV_ST;
-    if (frame - EV_AT > 600 || frame < EV_AT) {
-      EV_AT = frame;
-      st = eventState(TOWN_EVENTS[0]);
+extend('npcSetup', function (next) {
+  next();
+  let st = EV_ST;
+  if (frame - EV_AT > 600 || frame < EV_AT) {
+    EV_AT = frame;
+    st = eventState(TOWN_EVENTS[0]);
+  }
+  if (st !== EV_ST) {
+    for (let i = NPCS.length - 1; i >= 0; i--) if (NPCS[i].ev) NPCS.splice(i, 1);
+    EV_ST = st;
+  }
+  if (!st || NPCS.some(n => n.ev)) return;
+  if (typeof roomDoors === 'function' && BLD.some(b => /^(8|9)\d\d 5TH AVE$/.test(b.addr || '') && !b.door))
+    roomDoors();
+  const fronts = BLD.filter(
+    b => /^(8|9)\d\d 5TH AVE$/.test(b.addr || '') && b.door && (b.face === 'N' || b.face === 'S')
+  ).sort((a, b) => parseInt(a.addr) - parseInt(b.addr));
+  if (!fronts.length) return;
+  const spot = (b, k) => {
+    const [dx, dy] = outsideDoorM(b),
+      f = FDIR[b.face] || [0, 1],
+      side = [-f[1], f[0]];
+    let x = dx + f[0] * 2 + side[0] * k,
+      y = dy + f[1] * 2 + side[1] * k;
+    if (solidM(x, y)) [x, y] = freeNearM(x, y);
+    return [x, y];
+  };
+  const host = fronts.find(b => b.addr === '902 5TH AVE') || fronts[0],
+    [vx, vy] = spot(host, -2);
+  NPCS.push({
+    id: 'chamber',
+    ev: 1,
+    g: 'dad',
+    x: vx,
+    y: vy,
+    dir: 'down',
+    face0: 'down',
+    hx: vx,
+    hy: vy,
+    r: 0,
+    t: 0,
+    mx: 0,
+    my: 0,
+    wait: 9999,
+  });
+  if (st !== 'live') return;
+  const step = Math.max(1, Math.floor(fronts.length / CHILI_TEAMS.length));
+  // Dec 1: every booth stands on the sidewalk against the shop fronts, none in the street (Christian: "they are all up by the buildings")
+  const curb = (b, s) => {
+    const [dx, dy] = outsideDoorM(b),
+      f = FDIR[b.face] || [0, 1],
+      side = [-f[1], f[0]];
+    for (const o of b.face === 'N' ? [1.9, 1.6, 1.3] : [0.1, 0.4, 0.7]) {
+      const x = dx + f[0] * o + side[0] * s,
+        y = dy + f[1] * o + side[1] * s;
+      if (!solidM(x, y)) return [x, y];
     }
-    if (st !== EV_ST) {
-      for (let i = NPCS.length - 1; i >= 0; i--) if (NPCS[i].ev) NPCS.splice(i, 1);
-      EV_ST = st;
-    }
-    if (!st || NPCS.some(n => n.ev)) return;
-    if (typeof roomDoors === 'function' && BLD.some(b => /^(8|9)\d\d 5TH AVE$/.test(b.addr || '') && !b.door))
-      roomDoors();
-    const fronts = BLD.filter(
-      b => /^(8|9)\d\d 5TH AVE$/.test(b.addr || '') && b.door && (b.face === 'N' || b.face === 'S')
-    ).sort((a, b) => parseInt(a.addr) - parseInt(b.addr));
-    if (!fronts.length) return;
-    const spot = (b, k) => {
-      const [dx, dy] = outsideDoorM(b),
-        f = FDIR[b.face] || [0, 1],
-        side = [-f[1], f[0]];
-      let x = dx + f[0] * 2 + side[0] * k,
-        y = dy + f[1] * 2 + side[1] * k;
-      if (solidM(x, y)) [x, y] = freeNearM(x, y);
-      return [x, y];
-    };
-    const host = fronts.find(b => b.addr === '902 5TH AVE') || fronts[0],
-      [vx, vy] = spot(host, -2);
+    return null;
+  };
+  CHILI_TEAMS.forEach((tm, i) => {
+    const b = fronts[Math.min(fronts.length - 1, i * step)],
+      at = curb(b, -1.8) || curb(b, 1.8);
+    if (!at) return;
+    const [x, y] = at;
     NPCS.push({
-      id: 'chamber',
+      id: 'booth' + i,
       ev: 1,
-      g: 'dad',
-      x: vx,
-      y: vy,
+      team: i,
+      g: 'booth',
+      x,
+      y,
       dir: 'down',
       face0: 'down',
-      hx: vx,
-      hy: vy,
+      hx: x,
+      hy: y,
       r: 0,
       t: 0,
       mx: 0,
       my: 0,
       wait: 9999,
     });
-    if (st !== 'live') return;
-    const step = Math.max(1, Math.floor(fronts.length / CHILI_TEAMS.length));
-    // Dec 1: every booth stands on the sidewalk against the shop fronts, none in the street (Christian: "they are all up by the buildings")
-    const curb = (b, s) => {
-      const [dx, dy] = outsideDoorM(b),
-        f = FDIR[b.face] || [0, 1],
-        side = [-f[1], f[0]];
-      for (const o of b.face === 'N' ? [1.9, 1.6, 1.3] : [0.1, 0.4, 0.7]) {
-        const x = dx + f[0] * o + side[0] * s,
-          y = dy + f[1] * o + side[1] * s;
-        if (!solidM(x, y)) return [x, y];
+  });
+  // Dec 1 (Christian: "The vendors are usually in front of the buildings too"): sidewalk booths beside the shop doors
+  const used = new Set(CHILI_TEAMS.map((_, i) => Math.min(fronts.length - 1, i * step)));
+  let k = 0;
+  fronts.forEach((b, j) => {
+    if (used.has(j) || j % 2) return;
+    const [dx, dy] = outsideDoorM(b),
+      f = FDIR[b.face] || [0, 1],
+      side = [-f[1], f[0]];
+    let x,
+      y,
+      ok = false;
+    for (const o of b.face === 'N' ? [1.9, 1.6, 1.3] : [0.1, 0.4, 0.7]) {
+      x = dx + f[0] * o + side[0] * 1.8;
+      y = dy + f[1] * o + side[1] * 1.8;
+      if (!solidM(x, y)) {
+        ok = true;
+        break;
       }
-      return null;
-    };
-    CHILI_TEAMS.forEach((tm, i) => {
-      const b = fronts[Math.min(fronts.length - 1, i * step)],
-        at = curb(b, -1.8) || curb(b, 1.8);
-      if (!at) return;
-      const [x, y] = at;
-      NPCS.push({
-        id: 'booth' + i,
-        ev: 1,
-        team: i,
-        g: 'booth',
-        x,
-        y,
-        dir: 'down',
-        face0: 'down',
-        hx: x,
-        hy: y,
-        r: 0,
-        t: 0,
-        mx: 0,
-        my: 0,
-        wait: 9999,
-      });
+    }
+    if (!ok) return;
+    NPCS.push({
+      id: 'walk' + j,
+      ev: 1,
+      team: CHILI_TEAMS.length + k++,
+      g: 'booth',
+      x,
+      y,
+      dir: 'down',
+      face0: 'down',
+      hx: x,
+      hy: y,
+      r: 0,
+      t: 0,
+      mx: 0,
+      my: 0,
+      wait: 9999,
     });
-    // Dec 1 (Christian: "The vendors are usually in front of the buildings too"): sidewalk booths beside the shop doors
-    const used = new Set(CHILI_TEAMS.map((_, i) => Math.min(fronts.length - 1, i * step)));
-    let k = 0;
-    fronts.forEach((b, j) => {
-      if (used.has(j) || j % 2) return;
-      const [dx, dy] = outsideDoorM(b),
-        f = FDIR[b.face] || [0, 1],
-        side = [-f[1], f[0]];
-      let x,
-        y,
-        ok = false;
-      for (const o of b.face === 'N' ? [1.9, 1.6, 1.3] : [0.1, 0.4, 0.7]) {
-        x = dx + f[0] * o + side[0] * 1.8;
-        y = dy + f[1] * o + side[1] * 1.8;
-        if (!solidM(x, y)) {
-          ok = true;
-          break;
-        }
-      }
-      if (!ok) return;
-      NPCS.push({
-        id: 'walk' + j,
-        ev: 1,
-        team: CHILI_TEAMS.length + k++,
-        g: 'booth',
-        x,
-        y,
-        dir: 'down',
-        face0: 'down',
-        hx: x,
-        hy: y,
-        r: 0,
-        t: 0,
-        mx: 0,
-        my: 0,
-        wait: 9999,
-      });
-    });
-  };
-}
+  });
+});
 const BOOTH_IMG = new Image();
 BOOTH_IMG.src = 'assets/booth.png'; // Dec 1: ChatGPT sprites, 3 frames each (steam moves)
 const TENT_IMG = new Image();
@@ -322,55 +316,49 @@ function drawBooth(p) {
   R('#5c5e64', 8, -22, 1, 14);
   R(['#e8b23a', '#2d5ba8', '#a8281f'][p.n.team % 3], 9, -22, 6, 4);
 }
-{
-  const _dn = drawNpc;
-  drawNpc = function (p) {
-    if (p.n.g === 'booth') return drawBooth(p);
-    return _dn(p);
-  };
-}
-{
-  const _nt = npcTalk;
-  npcTalk = function (n) {
-    if (!n.ev) return _nt(n);
-    n.talking = true;
-    const back = () => {
-        n.talking = false;
-      },
-      ev = TOWN_EVENTS[0],
-      st = EV_ST;
-    const hint = redhotOn() && !G.redhot;
-    if (n.id === 'chamber')
-      return say(
-        (st === 'live' ? ev.live : ev.soon)
-          .concat(hint ? [REDHOT_HINTS[0]] : [])
-          .map(l => ['Chamber volunteer', l])
-          .concat(
-            st === 'live' && !G.chiliCup
-              ? [
-                  ['', 'The volunteer hands you a little paper cup. "Sample. Don\'t tell the judges."'],
-                  ['', 'You got a cup of chili.'],
-                ]
-              : []
-          ),
-        () => {
-          if (st === 'live' && !G.chiliCup) {
-            G.chiliCup = 1;
-            bagAdd('chili_cup');
-            saveGame();
-          }
-          back();
-        }
-      );
-    const [team, div, line] =
-      CHILI_TEAMS[n.team] || SIDEWALK_TEAMS[(n.team - CHILI_TEAMS.length) % SIDEWALK_TEAMS.length];
+extend('drawNpc', function (next, p) {
+  if (p.n.g === 'booth') return drawBooth(p);
+  return next(p);
+});
+extend('npcTalk', function (next, n) {
+  if (!n.ev) return next(n);
+  n.talking = true;
+  const back = () => {
+      n.talking = false;
+    },
+    ev = TOWN_EVENTS[0],
+    st = EV_ST;
+  const hint = redhotOn() && !G.redhot;
+  if (n.id === 'chamber')
     return say(
-      [
-        ['', `${team} (${div} division)`],
-        [team, line],
-        ['', 'Steam rolls off the roaster into the cold air. It smells like cumin and onions and December.'],
-      ].concat(hint ? [[team, REDHOT_HINTS[1 + (n.team % 3)]]] : []),
-      back
+      (st === 'live' ? ev.live : ev.soon)
+        .concat(hint ? [REDHOT_HINTS[0]] : [])
+        .map(l => ['Chamber volunteer', l])
+        .concat(
+          st === 'live' && !G.chiliCup
+            ? [
+                ['', 'The volunteer hands you a little paper cup. "Sample. Don\'t tell the judges."'],
+                ['', 'You got a cup of chili.'],
+              ]
+            : []
+        ),
+      () => {
+        if (st === 'live' && !G.chiliCup) {
+          G.chiliCup = 1;
+          bagAdd('chili_cup');
+          saveGame();
+        }
+        back();
+      }
     );
-  };
-}
+  const [team, div, line] =
+    CHILI_TEAMS[n.team] || SIDEWALK_TEAMS[(n.team - CHILI_TEAMS.length) % SIDEWALK_TEAMS.length];
+  return say(
+    [
+      ['', `${team} (${div} division)`],
+      [team, line],
+      ['', 'Steam rolls off the roaster into the cold air. It smells like cumin and onions and December.'],
+    ].concat(hint ? [[team, REDHOT_HINTS[1 + (n.team % 3)]]] : []),
+    back
+  );
+});

@@ -160,92 +160,83 @@ function wiseTalk() {
   saveGame();
   say([['Wise Old Man', A[G.wiseN]]]);
 }
-{
-  const _rp = roomProp;
-  roomProp = function (Fm, t, x, y) {
-    if (typeof t !== 'string' || t.slice(0, 3) !== 'cc_') return _rp(Fm, t, x, y);
-    const X = x * 24,
-      Y = y * 24,
-      h = hash(x * 5, y * 11),
-      sh = () => qp('rgba(0,0,0,.18)', X + 2, Y + 19, 20, 4);
-    switch (t) {
-      case 'cc_fire': {
-        sh();
-        qp('#2a2624', X + 5, Y + 10, 14, 8);
-        qp('#4a4440', X + 4, Y + 9, 16, 2);
-        const f = (frame >> 3) & 1,
-          o = f ? 1 : -1;
-        qp('#e04a1a', X + 7, Y - 2, 10, 12);
-        qp('#f08a20', X + 8 + o, Y - 6, 8, 12);
-        qp('#f8d050', X + 10, Y + 0 - f * 2, 4, 7);
-        qp('#fff0b0', X + 11, Y + 3, 2, 3);
-        break;
-      }
-      case 'cc_banner':
-        qp('#b8202a', X, Y - 14, 24, 16);
-        qp('#f0ece4', X, Y - 11, 24, 2);
-        qp('#f0ece4', X, Y - 3, 24, 2);
-        for (let i = 0; i < 3; i++) qp('#f0ece4', X + 3 + i * 7, Y - 8, 4, 3);
-        break;
-      case 'cc_bench':
-        sh();
-        qp('#6a4a30', X + 1, Y + 4, 22, 6);
-        qp('#8a6440', X + 1, Y + 4, 22, 2);
-        qp('#3a3a3e', X + 3, Y + 10, 2, 8);
-        qp('#3a3a3e', X + 19, Y + 10, 2, 8);
-        break;
-      case 'cc_water':
-        sh();
-        qp('#b8bcc0', X + 4, Y - 4, 16, 20);
-        qp('#d8dce0', X + 6, Y - 2, 12, 5);
-        qp('#5a8ac8', X + 10, Y - 1, 4, 2);
-        break;
-      case 'cc_board':
-        qp('#5a3a22', X, Y - 6, 24, 18);
-        qp('#ece8dc', X + 2, Y - 4, 20, 14);
-        for (let i = 0; i < 4; i++) qp('#8a8478', X + 4, Y - 2 + i * 3, 10 + ((h >> i) % 6), 1);
-        qp('#b8202a', X + 16, Y - 3, 4, 4);
-        break;
+extend('roomProp', function (next, Fm, t, x, y) {
+  if (typeof t !== 'string' || t.slice(0, 3) !== 'cc_') return next(Fm, t, x, y);
+  const X = x * 24,
+    Y = y * 24,
+    h = hash(x * 5, y * 11),
+    sh = () => qp('rgba(0,0,0,.18)', X + 2, Y + 19, 20, 4);
+  switch (t) {
+    case 'cc_fire': {
+      sh();
+      qp('#2a2624', X + 5, Y + 10, 14, 8);
+      qp('#4a4440', X + 4, Y + 9, 16, 2);
+      const f = (frame >> 3) & 1,
+        o = f ? 1 : -1;
+      qp('#e04a1a', X + 7, Y - 2, 10, 12);
+      qp('#f08a20', X + 8 + o, Y - 6, 8, 12);
+      qp('#f8d050', X + 10, Y + 0 - f * 2, 4, 7);
+      qp('#fff0b0', X + 11, Y + 3, 2, 3);
+      break;
     }
-  };
-}
+    case 'cc_banner':
+      qp('#b8202a', X, Y - 14, 24, 16);
+      qp('#f0ece4', X, Y - 11, 24, 2);
+      qp('#f0ece4', X, Y - 3, 24, 2);
+      for (let i = 0; i < 3; i++) qp('#f0ece4', X + 3 + i * 7, Y - 8, 4, 3);
+      break;
+    case 'cc_bench':
+      sh();
+      qp('#6a4a30', X + 1, Y + 4, 22, 6);
+      qp('#8a6440', X + 1, Y + 4, 22, 2);
+      qp('#3a3a3e', X + 3, Y + 10, 2, 8);
+      qp('#3a3a3e', X + 19, Y + 10, 2, 8);
+      break;
+    case 'cc_water':
+      sh();
+      qp('#b8bcc0', X + 4, Y - 4, 16, 20);
+      qp('#d8dce0', X + 6, Y - 2, 12, 5);
+      qp('#5a8ac8', X + 10, Y - 1, 4, 2);
+      break;
+    case 'cc_board':
+      qp('#5a3a22', X, Y - 6, 24, 18);
+      qp('#ece8dc', X + 2, Y - 4, 20, 14);
+      for (let i = 0; i < 4; i++) qp('#8a8478', X + 4, Y - 2 + i * 3, 10 + ((h >> i) % 6), 1);
+      qp('#b8202a', X + 16, Y - 3, 4, 4);
+      break;
+  }
+});
 // the floor pass: mats and the dark nook are walked on, so they are floor, not things
-{
-  const _ft = roomFloorTile;
-  roomFloorTile = function (Fm, t, x, y) {
-    if (t === 'N' && Fm.kind === 'community' && x >= Fm.W - 8 && y <= 4) t = 'cc_dark'; // under the old man
-    if (typeof t !== 'string' || t.slice(0, 3) !== 'cc_') return _ft(Fm, t, x, y);
-    const X = x * 24,
-      Y = y * 24,
-      h = hash(x * 5, y * 11);
-    if (t === 'cc_mat' || t === 'cc_matc') {
-      qp('#2c4c8c', X, Y, 24, 24);
-      qp('#284684', X, Y + 23, 24, 1);
-      qp('#284684', X + 23, Y, 1, 24);
-      if (t === 'cc_matc') {
-        qp('#f0f0f0', X + 4, Y + 4, 16, 2);
-        qp('#f0f0f0', X + 4, Y + 18, 16, 2);
-        qp('#f0f0f0', X + 4, Y + 4, 2, 16);
-        qp('#f0f0f0', X + 18, Y + 4, 2, 16);
-        qp('#c8202a', X + 10, Y + 10, 4, 4);
-      }
-      return;
+extend('roomFloorTile', function (next, Fm, t, x, y) {
+  if (t === 'N' && Fm.kind === 'community' && x >= Fm.W - 8 && y <= 4) t = 'cc_dark'; // under the old man
+  if (typeof t !== 'string' || t.slice(0, 3) !== 'cc_') return next(Fm, t, x, y);
+  const X = x * 24,
+    Y = y * 24,
+    h = hash(x * 5, y * 11);
+  if (t === 'cc_mat' || t === 'cc_matc') {
+    qp('#2c4c8c', X, Y, 24, 24);
+    qp('#284684', X, Y + 23, 24, 1);
+    qp('#284684', X + 23, Y, 1, 24);
+    if (t === 'cc_matc') {
+      qp('#f0f0f0', X + 4, Y + 4, 16, 2);
+      qp('#f0f0f0', X + 4, Y + 18, 16, 2);
+      qp('#f0f0f0', X + 4, Y + 4, 2, 16);
+      qp('#f0f0f0', X + 18, Y + 4, 2, 16);
+      qp('#c8202a', X + 10, Y + 10, 4, 4);
     }
-    if (t === 'cc_dark' || t === 'cc_fire') {
-      qp('#3a3632', X, Y, 24, 24);
-      qp('#34302c', X + (h % 12), Y + (h % 9), 6, 2);
-      return;
-    }
-    _ft(Fm, t, x, y);
-  };
-}
-{
-  const _re = roomEligible;
-  roomEligible = function (b) {
-    if (b && b.name === CC_NAME && !b.gone) return true;
-    return !!b && !b.gone && _re(b);
-  };
-}
+    return;
+  }
+  if (t === 'cc_dark' || t === 'cc_fire') {
+    qp('#3a3632', X, Y, 24, 24);
+    qp('#34302c', X + (h % 12), Y + (h % 9), 6, 2);
+    return;
+  }
+  next(Fm, t, x, y);
+});
+extend('roomEligible', function (next, b) {
+  if (b && b.name === CC_NAME && !b.gone) return true;
+  return !!b && !b.gone && next(b);
+});
 if (typeof BRANDSIGNS !== 'undefined') {
   BRANDSIGNS.push({
     x: 3180,

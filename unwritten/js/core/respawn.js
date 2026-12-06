@@ -1223,23 +1223,19 @@ function respDoorAt(x, y) {
   const [dx, dy] = doorM(RESPAWN);
   return Math.hypot(x + 0.5 - dx, y + 0.5 - dy) <= 1.01 && y + 0.5 >= dy - 0.01;
 }
-{
-  const _de = doorEnter;
-  doorEnter = function (x, y) {
-    return _de(x, y) || (respDoorAt(x, y) ? enterRespawn : null);
-  };
-}
+extend('doorEnter', function (next, x, y) {
+  return next(x, y) || (respDoorAt(x, y) ? enterRespawn : null);
+});
 let RESP_HOLD = false; // you leave by walking down, and you come in by walking down: let go of the key before the door takes you back
 {
-  const _wu = MODES.walk.update;
-  MODES.walk.update = function () {
+  extendMethod(MODES.walk, 'update', function (next) {
     if (RESP_HOLD && !held.down) RESP_HOLD = false;
     if (!RESP_HOLD && !DLG && P.t === 0 && !pressed.a && dirHeld() === 'down' && respDoorAt(G.x, G.y + 1)) {
       G.dir = 'down';
       return enterRespawn();
     }
-    return _wu.call(this);
-  };
+    return next.call(this);
+  });
 }
 if (RESPAWN) RESPAWN.enter = 1; // its name goes on the map first (town.js labels)
 if (typeof UMA !== 'undefined' && UMA) UMA.enter = 1;
@@ -1264,56 +1260,44 @@ function respFanSpot() {
   while (y > RESPAWN.door[1] - 12 && !solidM(x, y - 1)) y--;
   return solidM(x, y) ? null : [x, y];
 }
-{
-  const _ns = npcSetup;
-  npcSetup = function () {
-    _ns();
-    if (!NPCS.some(n => n.id === 'respfan')) {
-      const s = respFanSpot();
-      if (s)
-        NPCS.push({
-          id: 'respfan',
-          g: 'gamer',
-          x: s[0],
-          y: s[1],
-          dir: 'down',
-          face0: 'down',
-          hx: s[0],
-          hy: s[1],
-          r: 0,
-          t: 0,
-          mx: 0,
-          my: 0,
-          wait: 0,
-        });
+extend('npcSetup', function (next) {
+  next();
+  if (!NPCS.some(n => n.id === 'respfan')) {
+    const s = respFanSpot();
+    if (s)
+      NPCS.push({
+        id: 'respfan',
+        g: 'gamer',
+        x: s[0],
+        y: s[1],
+        dir: 'down',
+        face0: 'down',
+        hx: s[0],
+        hy: s[1],
+        r: 0,
+        t: 0,
+        mx: 0,
+        my: 0,
+        wait: 0,
+      });
+  }
+});
+extend('drawNpc', function (next, p) {
+  if (FOLKS[p.n.g]) return drawFolk(p.n.g, Math.round(p.x * T), Math.round(p.y * T) - 1, frame);
+  return next(p);
+});
+extend('npcTalk', function (next, n) {
+  if (n.id !== 'respfan') return next(n);
+  n.talking = true;
+  return say(
+    [
+      ['', 'Someone on the sidewalk looks up from a handheld game.'],
+      ['', '"Go down and check out the gaming south of us! Respawn Gaming Lounge, right across the street."'],
+      ['', '"The door\'s under the green and yellow awning."'],
+    ],
+    () => {
+      n.talking = false;
+      n.wait = 90;
     }
-  };
-}
-{
-  const _dn = drawNpc;
-  drawNpc = function (p) {
-    if (FOLKS[p.n.g]) return drawFolk(p.n.g, Math.round(p.x * T), Math.round(p.y * T) - 1, frame);
-    return _dn(p);
-  };
-}
-{
-  const _nt = npcTalk;
-  npcTalk = function (n) {
-    if (n.id !== 'respfan') return _nt(n);
-    n.talking = true;
-    return say(
-      [
-        ['', 'Someone on the sidewalk looks up from a handheld game.'],
-        [
-          '',
-          '"Go down and check out the gaming south of us! Respawn Gaming Lounge, right across the street."',
-        ],
-        ['', '"The door\'s under the green and yellow awning."'],
-      ],
-      () => {
-        n.talking = false;
-        n.wait = 90;
-      }
-    );
-  };
-}
+  );
+});

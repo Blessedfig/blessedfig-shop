@@ -234,197 +234,188 @@ ROOM_HOOK['The Kove'] = {
     return false;
   },
 };
-{
-  const _rp = roomProp;
-  roomProp = function (Fm, t, x, y) {
-    if (typeof t !== 'string' || t.slice(0, 3) !== 'kv_') return _rp(Fm, t, x, y);
-    const X = x * 24,
-      Y = y * 24,
-      h = hash(x * 7, y * 3),
-      sh = () => qp('rgba(0,0,0,.18)', X + 2, Y + 19, 20, 4);
-    switch (t) {
-      case 'kv_bk':
-        qp('#cfc8ba', X, Y, 24, 24);
-        qp('#bdb5a6', X, Y + 23, 24, 1);
-        break;
-      case 'kv_ctr':
-        qp('#6f7f66', X, Y + 6, 24, 18);
-        for (let i = 0; i < 3; i++) qp('#5f6f58', X, Y + 10 + i * 5, 24, 1);
-        qp('#7c7a72', X, Y + 2, 24, 5);
-        qp('#8e8c84', X, Y + 2, 24, 1);
-        break;
-      case 'kv_case':
-        qp('#6f7f66', X, Y + 14, 24, 10);
-        qp('#9aa0a0', X, Y - 6, 24, 20);
-        qp('#cfe2e6', X + 2, Y - 4, 20, 16);
-        for (let i = 0; i < 4; i++)
+extend('roomProp', function (next, Fm, t, x, y) {
+  if (typeof t !== 'string' || t.slice(0, 3) !== 'kv_') return next(Fm, t, x, y);
+  const X = x * 24,
+    Y = y * 24,
+    h = hash(x * 7, y * 3),
+    sh = () => qp('rgba(0,0,0,.18)', X + 2, Y + 19, 20, 4);
+  switch (t) {
+    case 'kv_bk':
+      qp('#cfc8ba', X, Y, 24, 24);
+      qp('#bdb5a6', X, Y + 23, 24, 1);
+      break;
+    case 'kv_ctr':
+      qp('#6f7f66', X, Y + 6, 24, 18);
+      for (let i = 0; i < 3; i++) qp('#5f6f58', X, Y + 10 + i * 5, 24, 1);
+      qp('#7c7a72', X, Y + 2, 24, 5);
+      qp('#8e8c84', X, Y + 2, 24, 1);
+      break;
+    case 'kv_case':
+      qp('#6f7f66', X, Y + 14, 24, 10);
+      qp('#9aa0a0', X, Y - 6, 24, 20);
+      qp('#cfe2e6', X + 2, Y - 4, 20, 16);
+      for (let i = 0; i < 4; i++)
+        qp(
+          ['#c8945a', '#e0c08a', '#a8643a', '#d8b070'][(h + i) % 4],
+          X + 3 + i * 5,
+          Y + 4 - (i % 2) * 6,
+          4,
+          3
+        );
+      break;
+    case 'kv_esp':
+      sh();
+      qp('#3a3a3e', X + 2, Y - 4, 20, 22);
+      qp('#b8bcc0', X + 3, Y - 3, 18, 6);
+      qp('#2a2a2e', X + 6, Y + 6, 3, 6);
+      qp('#2a2a2e', X + 15, Y + 6, 3, 6);
+      qp('#c03030', X + 4, Y - 2, 3, 2);
+      break;
+    case 'kv_urn':
+      sh();
+      qp('#2a2a2e', X + 6, Y + 8, 12, 10);
+      qp('#a8acb0', X + 5, Y - 6, 14, 14);
+      qp('#d0d4d8', X + 6, Y - 5, 4, 12);
+      break;
+    case 'kv_cups':
+      for (let i = 0; i < 3; i++) {
+        qp('#f2ece0', X + 3 + i * 7, Y + 2, 5, 14);
+        qp(i === 1 ? '#a8845a' : '#e0d8c8', X + 3 + i * 7, Y + 2, 5, 3);
+      }
+      break;
+    case 'kv_menu':
+      qp('#2a2420', X - 1, Y - 18, 26, 24);
+      qp('#6a5244', X, Y - 17, 24, 22);
+      qp('#e8dccc', X + 4, Y - 14, 16, 2);
+      for (let i = 0; i < 5; i++) qp('#cbb9a6', X + 3, Y - 9 + i * 3, 12 + ((h >> i) % 6), 1);
+      break;
+    case 'kv_sign':
+      qp('#5a4a3e', X + 1, Y - 20, 22, 26);
+      qp('#ece0cc', X + 3, Y - 18, 18, 22);
+      qp('#5a4a3e', X + 8, Y - 6, 8, 5);
+      qp('#5a4a3e', X + 15, Y - 5, 2, 3);
+      qp('#8a7a6a', X + 10, Y - 12, 1, 4);
+      qp('#8a7a6a', X + 13, Y - 13, 1, 5);
+      qp('#5a4a3e', X + 5, Y - 16, 14, 2);
+      break;
+    case 'kv_tab':
+    case 'kv_tri':
+      sh();
+      qp('#3a2414', X + 2, Y + 4, 20, 14);
+      qp('#6a4024', X + 2, Y + 3, 20, 12);
+      qp('#80502e', X + 4, Y + 4, 16, 3);
+      if (t === 'kv_tri') {
+        qp('#ece6da', X + 2, Y + 3, 4, 4);
+        qp('#ece6da', X + 18, Y + 3, 4, 4);
+      } else if (h % 3 === 0) {
+        qp('#f2f0ea', X + 9, Y + 1, 5, 6);
+        qp('#6a9a5a', X + 8, Y - 3, 7, 5);
+      }
+      break;
+    case 'kv_ch':
+      sh();
+      qp('#4a2c18', X + 5, Y + 2, 14, 4);
+      qp('#9a9a98', X + 5, Y + 7, 14, 8);
+      qp('#4a2c18', X + 5, Y + 15, 2, 5);
+      qp('#4a2c18', X + 17, Y + 15, 2, 5);
+      break;
+    case 'kv_arm':
+      sh();
+      qp('#4e5a34', X + 2, Y + 2, 20, 18);
+      qp('#6a7848', X + 5, Y + 6, 14, 10);
+      qp('#5a6840', X + 2, Y + 2, 20, 4);
+      break;
+    case 'kv_lamp':
+      sh();
+      qp('#b89a50', X + 11, Y - 10, 2, 28);
+      for (const [a, b2] of [
+        [5, -12],
+        [15, -6],
+        [6, -1],
+      ]) {
+        qp('#f8f6ee', X + a, Y + b2, 6, 6);
+        qp('#ffffff', X + a + 1, Y + b2 + 1, 2, 2);
+      }
+      break;
+    case 'kv_plant':
+      sh();
+      qp('#8a7458', X + 7, Y + 10, 10, 9);
+      for (let i = 0; i < 6; i++)
+        qp(i % 2 ? '#3e7a3a' : '#5a9a4a', X + 2 + ((h >> i) % 16), Y - 8 + i * 3, 8, 6);
+      break;
+    case 'kv_high':
+      sh();
+      qp('#3a2414', X + 11, Y + 2, 2, 18);
+      qp('#6a4024', X + 3, Y - 2, 18, 6);
+      break;
+    case 'kv_ledge':
+      qp('#3a2414', X, Y + 10, 24, 3);
+      qp('#8a5a32', X, Y + 6, 24, 5);
+      qp('#9a6a3e', X, Y + 6, 24, 1);
+      qp('#6a6e72', X + 10, Y + 13, 2, 9);
+      break;
+    case 'kv_rr':
+      qp('#4a2e1a', X + 2, Y - 9, 20, 30);
+      qp('#6a4428', X + 4, Y - 7, 16, 27);
+      qp('#e8e4dc', X + 9, Y - 2, 6, 6);
+      qp('#5a6a7a', X + 11, Y - 1, 2, 4);
+      break;
+    case 'kv_cool':
+      sh();
+      qp('#1c1c22', X + 1, Y - 12, 22, 32);
+      qp('#cfe2ea', X + 3, Y - 10, 18, 24);
+      for (let i = 0; i < 4; i++)
+        for (let j = 0; j < 5; j++)
           qp(
-            ['#c8945a', '#e0c08a', '#a8643a', '#d8b070'][(h + i) % 4],
-            X + 3 + i * 5,
-            Y + 4 - (i % 2) * 6,
-            4,
-            3
+            ['#e05a40', '#f0c040', '#7ac060', '#e8e0d0'][(i + j + h) % 4],
+            X + 4 + j * 3,
+            Y - 8 + i * 6,
+            2,
+            4
           );
-        break;
-      case 'kv_esp':
-        sh();
-        qp('#3a3a3e', X + 2, Y - 4, 20, 22);
-        qp('#b8bcc0', X + 3, Y - 3, 18, 6);
-        qp('#2a2a2e', X + 6, Y + 6, 3, 6);
-        qp('#2a2a2e', X + 15, Y + 6, 3, 6);
-        qp('#c03030', X + 4, Y - 2, 3, 2);
-        break;
-      case 'kv_urn':
-        sh();
-        qp('#2a2a2e', X + 6, Y + 8, 12, 10);
-        qp('#a8acb0', X + 5, Y - 6, 14, 14);
-        qp('#d0d4d8', X + 6, Y - 5, 4, 12);
-        break;
-      case 'kv_cups':
-        for (let i = 0; i < 3; i++) {
-          qp('#f2ece0', X + 3 + i * 7, Y + 2, 5, 14);
-          qp(i === 1 ? '#a8845a' : '#e0d8c8', X + 3 + i * 7, Y + 2, 5, 3);
-        }
-        break;
-      case 'kv_menu':
-        qp('#2a2420', X - 1, Y - 18, 26, 24);
-        qp('#6a5244', X, Y - 17, 24, 22);
-        qp('#e8dccc', X + 4, Y - 14, 16, 2);
-        for (let i = 0; i < 5; i++) qp('#cbb9a6', X + 3, Y - 9 + i * 3, 12 + ((h >> i) % 6), 1);
-        break;
-      case 'kv_sign':
-        qp('#5a4a3e', X + 1, Y - 20, 22, 26);
-        qp('#ece0cc', X + 3, Y - 18, 18, 22);
-        qp('#5a4a3e', X + 8, Y - 6, 8, 5);
-        qp('#5a4a3e', X + 15, Y - 5, 2, 3);
-        qp('#8a7a6a', X + 10, Y - 12, 1, 4);
-        qp('#8a7a6a', X + 13, Y - 13, 1, 5);
-        qp('#5a4a3e', X + 5, Y - 16, 14, 2);
-        break;
-      case 'kv_tab':
-      case 'kv_tri':
-        sh();
-        qp('#3a2414', X + 2, Y + 4, 20, 14);
-        qp('#6a4024', X + 2, Y + 3, 20, 12);
-        qp('#80502e', X + 4, Y + 4, 16, 3);
-        if (t === 'kv_tri') {
-          qp('#ece6da', X + 2, Y + 3, 4, 4);
-          qp('#ece6da', X + 18, Y + 3, 4, 4);
-        } else if (h % 3 === 0) {
-          qp('#f2f0ea', X + 9, Y + 1, 5, 6);
-          qp('#6a9a5a', X + 8, Y - 3, 7, 5);
-        }
-        break;
-      case 'kv_ch':
-        sh();
-        qp('#4a2c18', X + 5, Y + 2, 14, 4);
-        qp('#9a9a98', X + 5, Y + 7, 14, 8);
-        qp('#4a2c18', X + 5, Y + 15, 2, 5);
-        qp('#4a2c18', X + 17, Y + 15, 2, 5);
-        break;
-      case 'kv_arm':
-        sh();
-        qp('#4e5a34', X + 2, Y + 2, 20, 18);
-        qp('#6a7848', X + 5, Y + 6, 14, 10);
-        qp('#5a6840', X + 2, Y + 2, 20, 4);
-        break;
-      case 'kv_lamp':
-        sh();
-        qp('#b89a50', X + 11, Y - 10, 2, 28);
-        for (const [a, b2] of [
-          [5, -12],
-          [15, -6],
-          [6, -1],
-        ]) {
-          qp('#f8f6ee', X + a, Y + b2, 6, 6);
-          qp('#ffffff', X + a + 1, Y + b2 + 1, 2, 2);
-        }
-        break;
-      case 'kv_plant':
-        sh();
-        qp('#8a7458', X + 7, Y + 10, 10, 9);
-        for (let i = 0; i < 6; i++)
-          qp(i % 2 ? '#3e7a3a' : '#5a9a4a', X + 2 + ((h >> i) % 16), Y - 8 + i * 3, 8, 6);
-        break;
-      case 'kv_high':
-        sh();
-        qp('#3a2414', X + 11, Y + 2, 2, 18);
-        qp('#6a4024', X + 3, Y - 2, 18, 6);
-        break;
-      case 'kv_ledge':
-        qp('#3a2414', X, Y + 10, 24, 3);
-        qp('#8a5a32', X, Y + 6, 24, 5);
-        qp('#9a6a3e', X, Y + 6, 24, 1);
-        qp('#6a6e72', X + 10, Y + 13, 2, 9);
-        break;
-      case 'kv_rr':
-        qp('#4a2e1a', X + 2, Y - 9, 20, 30);
-        qp('#6a4428', X + 4, Y - 7, 16, 27);
-        qp('#e8e4dc', X + 9, Y - 2, 6, 6);
-        qp('#5a6a7a', X + 11, Y - 1, 2, 4);
-        break;
-      case 'kv_cool':
-        sh();
-        qp('#1c1c22', X + 1, Y - 12, 22, 32);
-        qp('#cfe2ea', X + 3, Y - 10, 18, 24);
-        for (let i = 0; i < 4; i++)
-          for (let j = 0; j < 5; j++)
-            qp(
-              ['#e05a40', '#f0c040', '#7ac060', '#e8e0d0'][(i + j + h) % 4],
-              X + 4 + j * 3,
-              Y - 8 + i * 6,
-              2,
-              4
-            );
-        qp('#e8b8c0', X + 3, Y - 12, 18, 2);
-        break;
-      case 'kv_board': {
-        qp('#5a3a22', X, Y - 6, 24, 18);
-        qp('#b08a5a', X + 2, Y - 4, 20, 14);
-        const C = ['#f2e8c8', '#e8c8c8', '#c8dce8', '#d8e8c0'];
-        for (let i = 0; i < 3; i++) {
-          const px = X + 3 + ((h >> (i * 3)) % 12),
-            py = Y - 3 + ((h >> (i * 2 + 5)) % 7);
-          qp(C[(h + i) % 4], px, py, 6, 5);
-          qp('#c03030', px + 2, py, 2, 1);
-        }
-        break;
+      qp('#e8b8c0', X + 3, Y - 12, 18, 2);
+      break;
+    case 'kv_board': {
+      qp('#5a3a22', X, Y - 6, 24, 18);
+      qp('#b08a5a', X + 2, Y - 4, 20, 14);
+      const C = ['#f2e8c8', '#e8c8c8', '#c8dce8', '#d8e8c0'];
+      for (let i = 0; i < 3; i++) {
+        const px = X + 3 + ((h >> (i * 3)) % 12),
+          py = Y - 3 + ((h >> (i * 2 + 5)) % 7);
+        qp(C[(h + i) % 4], px, py, 6, 5);
+        qp('#c03030', px + 2, py, 2, 1);
       }
-      case 'kv_hoop':
-        qp('#c8a860', X + 6, Y - 4, 12, 12);
-        qp('#f2f0e8', X + 7, Y - 3, 10, 10);
-        qp('#8aa070', X + 10, Y - 1, 1, 6);
-        qp('#c890a0', X + 9, Y - 2, 3, 2);
-        break;
-      case 'kv_mat':
-        qp('#22252a', X, Y + 1, 24, 22);
-        break;
+      break;
     }
-  };
-}
-{
-  const _er = enterRoom;
-  enterRoom = function (b, ...rest) {
-    const r = _er(b, ...rest);
-    if (b && b.name === 'The Kove' && typeof KOVE_STORY.onEnter === 'function') {
-      try {
-        KOVE_STORY.onEnter(G.inside && ROOMS[G.inside.f]);
-      } catch (e) {
-        console.warn('Kove story', e);
-      }
+    case 'kv_hoop':
+      qp('#c8a860', X + 6, Y - 4, 12, 12);
+      qp('#f2f0e8', X + 7, Y - 3, 10, 10);
+      qp('#8aa070', X + 10, Y - 1, 1, 6);
+      qp('#c890a0', X + 9, Y - 2, 3, 2);
+      break;
+    case 'kv_mat':
+      qp('#22252a', X, Y + 1, 24, 22);
+      break;
+  }
+});
+extend('enterRoom', function (next, b, ...rest) {
+  const r = next(b, ...rest);
+  if (b && b.name === 'The Kove' && typeof KOVE_STORY.onEnter === 'function') {
+    try {
+      KOVE_STORY.onEnter(G.inside && ROOMS[G.inside.f]);
+    } catch (e) {
+      console.warn('Kove story', e);
     }
-    return r;
-  };
-}
+  }
+  return r;
+});
 
 // removed buildings (js/data/fixes goneBld) are never enterable: their old door would sit on top of whatever replaced them
-{
-  const _re = roomEligible;
-  roomEligible = function (b) {
-    if (b && b.name === 'The Kove' && !b.gone) return true;
-    return !!b && !b.gone && _re(b);
-  };
-}
+extend('roomEligible', function (next, b) {
+  if (b && b.name === 'The Kove' && !b.gone) return true;
+  return !!b && !b.gone && next(b);
+});
 if (typeof BRANDSIGNS !== 'undefined') {
   BRANDSIGNS.push({ x: 3279, y: 1421, text: 'THE KOVE', bg: '#2e5a7a', fg: '#f2ead8', style: 'monument' });
 }

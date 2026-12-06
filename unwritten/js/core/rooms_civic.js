@@ -71,18 +71,12 @@ function cvArea(b) {
     });
   }
 }
-{
-  const _re = roomEligible;
-  roomEligible = function (b) {
-    return _re(b) || (!!b && CV.has(b.id));
-  };
-}
-{
-  const _rh = roomHook;
-  roomHook = function (b) {
-    return b && CV.has(b.id) ? cvHook(b) : _rh(b);
-  };
-}
+extend('roomEligible', function (next, b) {
+  return next(b) || (!!b && CV.has(b.id));
+});
+extend('roomHook', function (next, b) {
+  return b && CV.has(b.id) ? cvHook(b) : next(b);
+});
 for (const b of BLD) if (CV.has(b.id) && b.name) b.enter = b.enter || 1;
 ROOM_DOOR = null; // rebuilt with these doors the first time it's asked
 ['c_dr', 'c_mat', 'c_rug'].forEach(t => ROOM_WALK.add(t));
@@ -247,21 +241,18 @@ Object.assign(FOLKS, {
     apron: '#e8e4dc',
   },
 });
-{
-  const _df = drawFolk;
-  drawFolk = function (who, cx, by, t) {
-    const S = FOLKS[who];
-    if (S && S.sc) {
-      ctx.save();
-      ctx.translate(cx, by);
-      ctx.scale(S.sc, S.sc);
-      _df(who, 0, 0, t);
-      ctx.restore();
-      return;
-    }
-    return _df(who, cx, by, t);
-  };
-}
+extend('drawFolk', function (next, who, cx, by, t) {
+  const S = FOLKS[who];
+  if (S && S.sc) {
+    ctx.save();
+    ctx.translate(cx, by);
+    ctx.scale(S.sc, S.sc);
+    next(who, 0, 0, t);
+    ctx.restore();
+    return;
+  }
+  return next(who, cx, by, t);
+});
 
 // ---------- the hook ----------
 const CV_HOOKS = new Map();
@@ -2050,89 +2041,83 @@ function cvCourt(c, x, y, X, Y) {
         else if (dd < 1.9) qp(P, X + i * 4, Y + j * 4, 4, 4);
       }
 }
-{
-  const _ft = roomFloorTile;
-  roomFloorTile = function (Fm, t, x, y) {
-    const cv = Fm.cv;
-    if (!cv) return _ft(Fm, t, x, y);
-    const W = Fm.W,
-      X = x * 24,
-      Y = y * 24;
-    let zi = cv.Z[y * W + x];
-    if ((t === 'e' || zi < 0) && y > 0 && cv.Z[(y - 1) * W + x] >= 0) zi = cv.Z[(y - 1) * W + x];
-    const z = zi >= 0 ? cv.zones[zi] : null,
-      f = (z && z.f) || CZ[z ? z.t : CV_DEF[Fm.kind] || 'hall'].f,
-      h = hash(x * 11 + Fm.seed, y * 7 + 5);
-    cvFloorKind(f[0], f[1], f[2], X, Y, h);
-    if (z) {
-      if (z.court) cvCourt(z.court, x, y, X, Y);
-      if (z.aisle === x && t !== 'e') {
-        qp('#8a2a2a', X + 3, Y, 18, 24);
-        qp('#a83a32', X + 4, Y, 1, 24);
-        qp('#a83a32', X + 19, Y, 1, 24);
-      }
-      if (z.raised) {
-        const zb = y + 1 < Fm.H ? cv.Z[(y + 1) * W + x] : -1;
-        if (zb !== zi && Fm.R[y + 1] && ROOM_WALK.has(Fm.R[y + 1][x])) {
-          qp(shade(f[1], 0.2), X, Y + 19, 24, 1);
-          qp(shade(f[1], -0.35), X, Y + 20, 24, 4);
-        }
+extend('roomFloorTile', function (next, Fm, t, x, y) {
+  const cv = Fm.cv;
+  if (!cv) return next(Fm, t, x, y);
+  const W = Fm.W,
+    X = x * 24,
+    Y = y * 24;
+  let zi = cv.Z[y * W + x];
+  if ((t === 'e' || zi < 0) && y > 0 && cv.Z[(y - 1) * W + x] >= 0) zi = cv.Z[(y - 1) * W + x];
+  const z = zi >= 0 ? cv.zones[zi] : null,
+    f = (z && z.f) || CZ[z ? z.t : CV_DEF[Fm.kind] || 'hall'].f,
+    h = hash(x * 11 + Fm.seed, y * 7 + 5);
+  cvFloorKind(f[0], f[1], f[2], X, Y, h);
+  if (z) {
+    if (z.court) cvCourt(z.court, x, y, X, Y);
+    if (z.aisle === x && t !== 'e') {
+      qp('#8a2a2a', X + 3, Y, 18, 24);
+      qp('#a83a32', X + 4, Y, 1, 24);
+      qp('#a83a32', X + 19, Y, 1, 24);
+    }
+    if (z.raised) {
+      const zb = y + 1 < Fm.H ? cv.Z[(y + 1) * W + x] : -1;
+      if (zb !== zi && Fm.R[y + 1] && ROOM_WALK.has(Fm.R[y + 1][x])) {
+        qp(shade(f[1], 0.2), X, Y + 19, 24, 1);
+        qp(shade(f[1], -0.35), X, Y + 20, 24, 4);
       }
     }
-    if (t === 'c_mat') {
-      qp('#3a3a40', X, Y + 1, 24, 22);
-      for (let i = 2; i < 22; i += 3) qp('#4a4a52', X, Y + 1 + i, 24, 1);
-    } else if (t === 'c_rug') {
-      const p = ['#e05a5a', '#f0c040', '#4aa0d8', '#5ab06a', '#a86ac8', '#f08a40'];
-      qp(p[(x + y * 2) % 6], X + 1, Y + 1, 22, 22);
-      qp('#f4f0e4', X + 8, Y + 7, 8, 10);
-      qp(p[(x + y * 2 + 3) % 6], X + 10, Y + 9, 4, 6);
-    } else if (t === 'c_dr') {
-      const hz = roomT(Fm, x - 1, y) === 'W' || roomT(Fm, x + 1, y) === 'W';
-      qp('rgba(0,0,0,.12)', X, Y, 24, 24);
-      if (hz) {
-        qp('#7a6a5a', X, Y, 2, 24);
-        qp('#7a6a5a', X + 22, Y, 2, 24);
-        qp('#9a8a6a', X + 2, Y + 10, 20, 3);
-      } else {
-        qp('#7a6a5a', X, Y, 24, 2);
-        qp('#7a6a5a', X, Y + 22, 24, 2);
-        qp('#9a8a6a', X + 10, Y + 2, 3, 20);
-      }
+  }
+  if (t === 'c_mat') {
+    qp('#3a3a40', X, Y + 1, 24, 22);
+    for (let i = 2; i < 22; i += 3) qp('#4a4a52', X, Y + 1 + i, 24, 1);
+  } else if (t === 'c_rug') {
+    const p = ['#e05a5a', '#f0c040', '#4aa0d8', '#5ab06a', '#a86ac8', '#f08a40'];
+    qp(p[(x + y * 2) % 6], X + 1, Y + 1, 22, 22);
+    qp('#f4f0e4', X + 8, Y + 7, 8, 10);
+    qp(p[(x + y * 2 + 3) % 6], X + 10, Y + 9, 4, 6);
+  } else if (t === 'c_dr') {
+    const hz = roomT(Fm, x - 1, y) === 'W' || roomT(Fm, x + 1, y) === 'W';
+    qp('rgba(0,0,0,.12)', X, Y, 24, 24);
+    if (hz) {
+      qp('#7a6a5a', X, Y, 2, 24);
+      qp('#7a6a5a', X + 22, Y, 2, 24);
+      qp('#9a8a6a', X + 2, Y + 10, 20, 3);
+    } else {
+      qp('#7a6a5a', X, Y, 24, 2);
+      qp('#7a6a5a', X, Y + 22, 24, 2);
+      qp('#9a8a6a', X + 10, Y + 2, 3, 20);
     }
-    if (t === 'e') {
-      qp('#3a3236', X + 2, Y + 3, 20, 14);
-      qp('#4a4046', X + 3, Y + 4, 18, 12);
-    }
-  };
-}
-{
-  const _wf = roomWallFace;
-  roomWallFace = function (Fm, x, y) {
-    const cv = Fm.cv;
-    if (!cv) return _wf(Fm, x, y);
-    const W = Fm.W,
-      X = x * 24,
-      Y = y * 24,
-      zi = y + 1 < Fm.H ? cv.Z[(y + 1) * W + x] : -1,
-      z = zi >= 0 ? cv.zones[zi] : null,
-      st = CZ[z ? z.t : CV_DEF[Fm.kind] || 'hall'].w;
-    qp(st[0], X, Y - 9, 24, 33);
-    qp(shade(st[0], -0.06), X, Y - 9, 24, 2);
-    qp('#2a2224', X, Y - 9, 24, 1);
-    if (z && (z.t === 'rest' || z.t === 'kitchen')) {
-      qp('#dfe8ec', X, Y + 4, 24, 14);
-      for (let i = 0; i < 24; i += 6) qp('#c8d4da', X + i, Y + 4, 1, 14);
-    }
-    if (z && (z.t === 'hall' || z.t === 'gym')) {
-      qp(st[1], X, Y + 6, 24, 2);
-    }
-    qp(st[1], X, Y + 18, 24, 6);
-    qp(shade(st[1], -0.3), X, Y + 23, 24, 1);
-    const d = cv.wd.get(y * W + x);
-    if (d) cvDeco(Fm, d, x, y, X, Y);
-  };
-}
+  }
+  if (t === 'e') {
+    qp('#3a3236', X + 2, Y + 3, 20, 14);
+    qp('#4a4046', X + 3, Y + 4, 18, 12);
+  }
+});
+extend('roomWallFace', function (next, Fm, x, y) {
+  const cv = Fm.cv;
+  if (!cv) return next(Fm, x, y);
+  const W = Fm.W,
+    X = x * 24,
+    Y = y * 24,
+    zi = y + 1 < Fm.H ? cv.Z[(y + 1) * W + x] : -1,
+    z = zi >= 0 ? cv.zones[zi] : null,
+    st = CZ[z ? z.t : CV_DEF[Fm.kind] || 'hall'].w;
+  qp(st[0], X, Y - 9, 24, 33);
+  qp(shade(st[0], -0.06), X, Y - 9, 24, 2);
+  qp('#2a2224', X, Y - 9, 24, 1);
+  if (z && (z.t === 'rest' || z.t === 'kitchen')) {
+    qp('#dfe8ec', X, Y + 4, 24, 14);
+    for (let i = 0; i < 24; i += 6) qp('#c8d4da', X + i, Y + 4, 1, 14);
+  }
+  if (z && (z.t === 'hall' || z.t === 'gym')) {
+    qp(st[1], X, Y + 6, 24, 2);
+  }
+  qp(st[1], X, Y + 18, 24, 6);
+  qp(shade(st[1], -0.3), X, Y + 23, 24, 1);
+  const d = cv.wd.get(y * W + x);
+  if (d) cvDeco(Fm, d, x, y, X, Y);
+});
 function cvDeco(Fm, d, x, y, X, Y) {
   const q = (c, a, e, w, h) => qp(c, X + a, Y + e, w, h),
     same = dx => {
@@ -2261,14 +2246,11 @@ function cvDeco(Fm, d, x, y, X, Y) {
   }
 }
 // ---------- drawing: furniture ----------
-{
-  const _rp = roomProp;
-  roomProp = function (Fm, t, x, y) {
-    if (Fm.cv && typeof t === 'string' && t.length > 2 && t[0] === 'c' && t[1] === '_')
-      return cvProp(Fm, t, x, y);
-    return _rp(Fm, t, x, y);
-  };
-}
+extend('roomProp', function (next, Fm, t, x, y) {
+  if (Fm.cv && typeof t === 'string' && t.length > 2 && t[0] === 'c' && t[1] === '_')
+    return cvProp(Fm, t, x, y);
+  return next(Fm, t, x, y);
+});
 function cvProp(Fm, t, x, y) {
   const X = x * 24,
     Y = y * 24,

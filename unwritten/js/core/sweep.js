@@ -402,11 +402,10 @@ window.SWEEP = SWEEP;
 // ---------- 4. North / South: the street banner, the map's street readout and the corner signs follow the same rule the
 // townsfolk use (tfStreetNS in townfolk.js): north of 10th Avenue a "South X" street is North X, and the other way round ----------
 if (!SWEEP_OFF && typeof tfStreetNS === 'function') {
-  const _sa = streetAt;
-  streetAt = function (px, py) {
-    const n = _sa(px, py);
+  extend('streetAt', function (next, px, py) {
+    const n = next(px, py);
     return n ? tfStreetNS(n, px, py) : n;
-  };
+  });
   SWEEP.npcLines = 0;
   if (typeof TF !== 'undefined' && typeof TF_DATA !== 'undefined')
     for (const n of TF)
