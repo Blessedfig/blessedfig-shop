@@ -1,0 +1,10 @@
+# Third-party games bundled in the arcade
+unwritten/arcade/
+# Generated data (rebuilt by scripts/; format the scripts, not their output)
+unwritten/js/data/
+**/data.json
+**/*.slim.json
+manga-guide/
+classics-guide/
+school-guide/
+books/

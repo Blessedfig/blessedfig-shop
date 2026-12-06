@@ -1,4 +1,4 @@
-"use strict";
+'use strict';
 // =====================================================================
 //  PHONE CONTROLS: an SNES-style pad on screen for touch devices.
 //  A D-pad you can slide your thumb around on (bottom left), A and B (bottom right; hold B to run),
@@ -7,8 +7,10 @@
 //  and the pad gets the space below; in landscape the pad floats over the sides, half see-through.
 // =====================================================================
 const IS_TOUCH = matchMedia('(pointer: coarse)').matches || 'ontouchstart' in window;
-const PAD_H = 230;   // room the pad needs under the game in portrait
-function padPortrait() { return IS_TOUCH && innerHeight > innerWidth; }
+const PAD_H = 230; // room the pad needs under the game in portrait
+function padPortrait() {
+  return IS_TOUCH && innerHeight > innerWidth;
+}
 if (IS_TOUCH) {
   const css = document.createElement('style');
   css.textContent = `
@@ -35,62 +37,177 @@ if (IS_TOUCH) {
   body.land .tp{opacity:.55}
   body.land #tp-mid{bottom:auto;top:6px}`;
   document.head.appendChild(css);
-  const el = (tag, id, cls, parent, html) => { const e = document.createElement(tag); if (id) e.id = id; if (cls) e.className = cls; if (html) e.innerHTML = html; (parent || document.body).appendChild(e); return e; };
+  const el = (tag, id, cls, parent, html) => {
+    const e = document.createElement(tag);
+    if (id) e.id = id;
+    if (cls) e.className = cls;
+    if (html) e.innerHTML = html;
+    (parent || document.body).appendChild(e);
+    return e;
+  };
   // the D-pad
   const dpad = el('div', 'tp-dpad', 'tp');
-  el('div', null, 'arm h', dpad); el('div', null, 'arm v', dpad); el('div', null, 'hub', dpad);
+  el('div', null, 'arm h', dpad);
+  el('div', null, 'arm v', dpad);
+  el('div', null, 'hub', dpad);
   const arrows = {
-    up: el('div', null, 'arr', dpad), down: el('div', null, 'arr', dpad), left: el('div', null, 'arr', dpad), right: el('div', null, 'arr', dpad) };
+    up: el('div', null, 'arr', dpad),
+    down: el('div', null, 'arr', dpad),
+    left: el('div', null, 'arr', dpad),
+    right: el('div', null, 'arr', dpad),
+  };
   Object.assign(arrows.up.style, { left: '64px', top: '8px', borderBottomColor: '#e8e4dc' });
   Object.assign(arrows.down.style, { left: '64px', top: '120px', borderTopColor: '#e8e4dc' });
   Object.assign(arrows.left.style, { left: '8px', top: '64px', borderRightColor: '#e8e4dc' });
   Object.assign(arrows.right.style, { left: '120px', top: '64px', borderLeftColor: '#e8e4dc' });
   let padId = null;
-  const setDir = d => { for (const k of ['up', 'down', 'left', 'right']) { const on = k === d; if (on && !held[k]) pressed[k] = true; held[k] = on; arrows[k].classList.toggle('on', on); } };
-  const dirFrom = e => { const r = dpad.getBoundingClientRect(), dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
-    if (Math.hypot(dx, dy) < 12) return null; return Math.abs(dx) > Math.abs(dy) ? (dx < 0 ? 'left' : 'right') : (dy < 0 ? 'up' : 'down'); };
-  dpad.addEventListener('pointerdown', e => { e.preventDefault(); padId = e.pointerId; dpad.setPointerCapture(e.pointerId); setDir(dirFrom(e)); });
-  dpad.addEventListener('pointermove', e => { if (e.pointerId === padId) setDir(dirFrom(e)); });
-  const padUp = e => { if (e.pointerId === padId) { padId = null; setDir(null); } };
-  dpad.addEventListener('pointerup', padUp); dpad.addEventListener('pointercancel', padUp);
+  const setDir = d => {
+    for (const k of ['up', 'down', 'left', 'right']) {
+      const on = k === d;
+      if (on && !held[k]) pressed[k] = true;
+      held[k] = on;
+      arrows[k].classList.toggle('on', on);
+    }
+  };
+  const dirFrom = e => {
+    const r = dpad.getBoundingClientRect(),
+      dx = e.clientX - (r.left + r.width / 2),
+      dy = e.clientY - (r.top + r.height / 2);
+    if (Math.hypot(dx, dy) < 12) return null;
+    return Math.abs(dx) > Math.abs(dy) ? (dx < 0 ? 'left' : 'right') : dy < 0 ? 'up' : 'down';
+  };
+  dpad.addEventListener('pointerdown', e => {
+    e.preventDefault();
+    padId = e.pointerId;
+    dpad.setPointerCapture(e.pointerId);
+    setDir(dirFrom(e));
+  });
+  dpad.addEventListener('pointermove', e => {
+    if (e.pointerId === padId) setDir(dirFrom(e));
+  });
+  const padUp = e => {
+    if (e.pointerId === padId) {
+      padId = null;
+      setDir(null);
+    }
+  };
+  dpad.addEventListener('pointerup', padUp);
+  dpad.addEventListener('pointercancel', padUp);
   // a held button that maps to one of the game's buttons
   const hold = (node, key) => {
-    const down = e => { e.preventDefault(); node.setPointerCapture(e.pointerId); if (!held[key]) pressed[key] = true; held[key] = true; node.classList.add('down'); if (navigator.vibrate) navigator.vibrate(8); };
-    const up = () => { held[key] = false; node.classList.remove('down'); };
-    node.addEventListener('pointerdown', down); node.addEventListener('pointerup', up); node.addEventListener('pointercancel', up);
+    const down = e => {
+      e.preventDefault();
+      node.setPointerCapture(e.pointerId);
+      if (!held[key]) pressed[key] = true;
+      held[key] = true;
+      node.classList.add('down');
+      if (navigator.vibrate) navigator.vibrate(8);
+    };
+    const up = () => {
+      held[key] = false;
+      node.classList.remove('down');
+    };
+    node.addEventListener('pointerdown', down);
+    node.addEventListener('pointerup', up);
+    node.addEventListener('pointercancel', up);
   };
   const ab = el('div', 'tp-ab', 'tp');
-  hold(el('div', 'tp-a', 'tp-btn', ab, 'A'), 'a'); hold(el('div', 'tp-b', 'tp-btn', ab, 'B'), 'b');
+  hold(el('div', 'tp-a', 'tp-btn', ab, 'A'), 'a');
+  hold(el('div', 'tp-b', 'tp-btn', ab, 'B'), 'b');
   const mid = el('div', 'tp-mid', 'tp');
-  const pMap = el('div', null, 'tp-pill', mid, 'MAP'), pMenu = el('div', null, 'tp-pill', mid, 'SAVE');
-  hold(pMap, 'map'); hold(pMenu, 'menu');
-  const pLay = el('div', null, 'tp-pill', mid, 'LAYER'); hold(pLay, 'layer');   // map layers, shown on the map only
-  const pSky = el('div', null, 'tp-pill', mid, 'SKY'); hold(pSky, 'sky');   // day, night or real time (daynight.js)
+  const pMap = el('div', null, 'tp-pill', mid, 'MAP'),
+    pMenu = el('div', null, 'tp-pill', mid, 'SAVE');
+  hold(pMap, 'map');
+  hold(pMenu, 'menu');
+  const pLay = el('div', null, 'tp-pill', mid, 'LAYER');
+  hold(pLay, 'layer'); // map layers, shown on the map only
+  const pSky = el('div', null, 'tp-pill', mid, 'SKY');
+  hold(pSky, 'sky'); // day, night or real time (daynight.js)
   // a tap on the game itself is A (handy for paging through dialogue)
-  cv.addEventListener('pointerdown', e => { e.preventDefault(); pressed.a = true; });
+  cv.addEventListener('pointerdown', e => {
+    e.preventDefault();
+    pressed.a = true;
+  });
   document.addEventListener('contextmenu', e => e.preventDefault());
   document.addEventListener('gesturestart', e => e.preventDefault());
   // Nov 22, Christian: "On my phone the game keeps zooming in." iPhones ignore user-scalable=no, so block the zoom gestures themselves:
   // pinches (two fingers, or Safari's gesture events) and double-taps anywhere on the page. Buttons still work: they act on pointerdown.
   ['gesturechange', 'gestureend'].forEach(t => document.addEventListener(t, e => e.preventDefault()));
-  document.addEventListener('touchmove', e => { if (e.touches.length > 1 || (e.scale && e.scale !== 1)) e.preventDefault(); }, { passive: false });
+  document.addEventListener(
+    'touchmove',
+    e => {
+      if (e.touches.length > 1 || (e.scale && e.scale !== 1)) e.preventDefault();
+    },
+    { passive: false }
+  );
   let lastEnd = 0;
-  document.addEventListener('touchend', e => { const now = Date.now(); if (now - lastEnd < 350 && !e.target.closest('iframe')) e.preventDefault(); lastEnd = now; }, { passive: false });
+  document.addEventListener(
+    'touchend',
+    e => {
+      const now = Date.now();
+      if (now - lastEnd < 350 && !e.target.closest('iframe')) e.preventDefault();
+      lastEnd = now;
+    },
+    { passive: false }
+  );
   document.addEventListener('dblclick', e => e.preventDefault(), { passive: false });
   // if the page did get zoomed (an older phone, or before this loaded), snap it back to 1x
-  if (window.visualViewport) { const vm = document.querySelector('meta[name=viewport]'), base = vm && vm.content;
-    visualViewport.addEventListener('resize', () => { if (vm && visualViewport.scale > 1.01) { vm.content = base + ',initial-scale=1'; setTimeout(() => { vm.content = base; }, 60); } }); }
+  if (window.visualViewport) {
+    const vm = document.querySelector('meta[name=viewport]'),
+      base = vm && vm.content;
+    visualViewport.addEventListener('resize', () => {
+      if (vm && visualViewport.scale > 1.01) {
+        vm.content = base + ',initial-scale=1';
+        setTimeout(() => {
+          vm.content = base;
+        }, 60);
+      }
+    });
+  }
   // labels follow the screen you're on
   // Nov 24: the pills say what the button really does there. The second pill is the C key: it opens the field menu in THE STORY
   // (battle/hooks.js) and saves in Explore Town. Indoors the map button does nothing, so it is hidden there; screens that
   // read neither button show none.
-  const cKey = () => typeof isRPG === 'function' && isRPG() ? 'MENU' : 'SAVE';
-  const LABELS = { walk: () => ['MAP', cKey()], inside: () => ['', cKey()], map: () => MODES.map.list ? ['BACK', ''] : ['PLACES', 'ZOOM'],
-    pmenu: () => ['', typeof PMN !== 'undefined' && PMN && PMN.view && PMN.view.kind === 'main' ? 'CLOSE' : ''], discgolf: () => [typeof DG !== 'undefined' && DG && DG.phase === 'aim' && dgDist() > 66 ? 'ANGLE' : '', ''], edutree: ['', 'REPORT'],
-    battle: ['', ''], hoops: ['', ''], pickle: ['', ''], kayak: ['', ''], study: ['', ''],
-    title: ['', ''], create: ['', ''], almanac: ['', ''], store: ['', ''] };
-  setInterval(() => { const E = LABELS[mode], L = typeof E === 'function' ? E() : E || ['MAP', 'MENU']; pMap.textContent = L[0]; pMenu.textContent = L[1];
-    pMap.style.visibility = L[0] ? 'visible' : 'hidden'; pMenu.style.visibility = L[1] ? 'visible' : 'hidden'; pLay.style.display = mode === 'map' && !MODES.map.list ? '' : 'none'; pSky.style.display = mode === 'walk' || mode === 'inside' ? '' : 'none'; }, 200);
-  const orient = () => { document.body.classList.add('touch'); document.body.classList.toggle('land', !padPortrait()); fit(); };
-  addEventListener('resize', orient); addEventListener('orientationchange', () => setTimeout(orient, 200)); orient();
+  const cKey = () => (typeof isRPG === 'function' && isRPG() ? 'MENU' : 'SAVE');
+  const LABELS = {
+    walk: () => ['MAP', cKey()],
+    inside: () => ['', cKey()],
+    map: () => (MODES.map.list ? ['BACK', ''] : ['PLACES', 'ZOOM']),
+    pmenu: () => [
+      '',
+      typeof PMN !== 'undefined' && PMN && PMN.view && PMN.view.kind === 'main' ? 'CLOSE' : '',
+    ],
+    discgolf: () => [
+      typeof DG !== 'undefined' && DG && DG.phase === 'aim' && dgDist() > 66 ? 'ANGLE' : '',
+      '',
+    ],
+    edutree: ['', 'REPORT'],
+    battle: ['', ''],
+    hoops: ['', ''],
+    pickle: ['', ''],
+    kayak: ['', ''],
+    study: ['', ''],
+    title: ['', ''],
+    create: ['', ''],
+    almanac: ['', ''],
+    store: ['', ''],
+  };
+  setInterval(() => {
+    const E = LABELS[mode],
+      L = typeof E === 'function' ? E() : E || ['MAP', 'MENU'];
+    pMap.textContent = L[0];
+    pMenu.textContent = L[1];
+    pMap.style.visibility = L[0] ? 'visible' : 'hidden';
+    pMenu.style.visibility = L[1] ? 'visible' : 'hidden';
+    pLay.style.display = mode === 'map' && !MODES.map.list ? '' : 'none';
+    pSky.style.display = mode === 'walk' || mode === 'inside' ? '' : 'none';
+  }, 200);
+  const orient = () => {
+    document.body.classList.add('touch');
+    document.body.classList.toggle('land', !padPortrait());
+    fit();
+  };
+  addEventListener('resize', orient);
+  addEventListener('orientationchange', () => setTimeout(orient, 200));
+  orient();
 }
