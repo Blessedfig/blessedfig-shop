@@ -10,15 +10,25 @@ rebuild of almanac/index.html, then run sitefamily.py. Maps come from scripts/al
 - Tesler's law: the page marks this month and the season you are in, so the visitor doesn't have to.
 - Peak-End rule: the how-to line moves to the start; the page ends on a closing card.
 """
-import json, os, re
+
+import json
+import os
+import re
 
 SHOP = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PAGE = os.path.join(SHOP, 'almanac', 'index.html')
 MAPS = os.path.join(SHOP, 'almanac', 'maps', 'maps.json')
 
-MENU = [('./#shop', 'Shop merch'), ('./#stay', 'Stay upstairs'),
-        ('manga-guide/', 'Manga guide for parents'), ('classics-guide/', 'Classics guide'), ('book-guide/', 'Old book guide'), ('foraging/', 'Foraging'),
-        ('almanac/', 'Almanac'), ('./#play', 'Play the game (beta)')]
+MENU = [
+    ('./#shop', 'Shop merch'),
+    ('./#stay', 'Stay upstairs'),
+    ('manga-guide/', 'Manga guide for parents'),
+    ('classics-guide/', 'Classics guide'),
+    ('book-guide/', 'Old book guide'),
+    ('foraging/', 'Foraging'),
+    ('almanac/', 'Almanac'),
+    ('./#play', 'Play the game (beta)'),
+]
 
 CSS = r"""
 .am-how{margin:14px 0 0;color:var(--muted);font-size:.95rem}
@@ -50,53 +60,73 @@ document.querySelectorAll('.am-strip').forEach(function(st){var c=st.children[m]
 })();
 """
 
-END = ('<aside class="am-end" aria-label="The end of the almanac"><h2>That is Antigo\'s year</h2>'
-       '<p>Seen a number here that has changed, or one you would like added? Tell us at '
-       '<a href="mailto:owner@theblessedfigtree.com">owner@theblessedfigtree.com</a>, and we will look into it.</p></aside>')
+END = (
+    '<aside class="am-end" aria-label="The end of the almanac"><h2>That is Antigo\'s year</h2>'
+    '<p>Seen a number here that has changed, or one you would like added? Tell us at '
+    '<a href="mailto:owner@theblessedfigtree.com">owner@theblessedfigtree.com</a>, and we will look into it.</p></aside>'
+)
 
 
 # ---------- the opening: Langlade County at a glance (answer first), then the four parts as cards ----------
-CREDIT = ('Photos via Wikimedia Commons: depot, opera house and log cabin by '
-          '<a href="https://commons.wikimedia.org/wiki/File:Antigo_Depot.jpg">Jeff the quiet</a> (public domain); '
-          'courthouse by <a href="https://commons.wikimedia.org/wiki/File:Langlade_County_Courthouse,_Antigo,_WI.jpg">TheCatalyst31</a> (CC0).')
+CREDIT = (
+    'Photos via Wikimedia Commons: depot, opera house and log cabin by '
+    '<a href="https://commons.wikimedia.org/wiki/File:Antigo_Depot.jpg">Jeff the quiet</a> (public domain); '
+    'courthouse by <a href="https://commons.wikimedia.org/wiki/File:Langlade_County_Courthouse,_Antigo,_WI.jpg">TheCatalyst31</a> (CC0).'
+)
 
-STATS = [('888', 'square miles', 'Woods and water'), ('78%', 'of the land is forest', 'Woods and water'),
-         ('19,491', 'people, 2020 Census', 'People over time'), ('843', 'lakes, 418 with public access', 'Woods and water'),
-         ('130,000+', 'acres of county forest, open to the public', 'Woods and water'), ('10,562', 'acres of potatoes (2022)', 'The Antigo flats')]
+STATS = [
+    ('888', 'square miles', 'Woods and water'),
+    ('78%', 'of the land is forest', 'Woods and water'),
+    ('19,491', 'people, 2020 Census', 'People over time'),
+    ('843', 'lakes, 418 with public access', 'Woods and water'),
+    ('130,000+', 'acres of county forest, open to the public', 'Woods and water'),
+    ('10,562', 'acres of potatoes (2022)', 'The Antigo flats'),
+]
 
-PARTS = [('part-year', 'I', 'The year in Antigo', 'Seasons, weather, daylight, and what happens when.', None),
-         ('part-visitors', 'II', 'Visitors', 'When the North Woods fills, and what visitors spend.', 'depot'),
-         ('part-town', 'III', 'The town', 'People, homes, work, money, and what the town is worth.', 'opera'),
-         ('part-land', 'IV', 'Land and history', 'Woods and water, how Antigo began, and its books.', 'cabin')]
+PARTS = [
+    ('part-year', 'I', 'The year in Antigo', 'Seasons, weather, daylight, and what happens when.', None),
+    ('part-visitors', 'II', 'Visitors', 'When the North Woods fills, and what visitors spend.', 'depot'),
+    ('part-town', 'III', 'The town', 'People, homes, work, money, and what the town is worth.', 'opera'),
+    ('part-land', 'IV', 'Land and history', 'Woods and water, how Antigo began, and its books.', 'cabin'),
+]
 MON = ['J', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D']
 
 
 def glance_html(counts):
-    stats = ''.join(f'<a class="gl-stat" href="#" data-open="{e}"><b>{n}</b><span>{t}</span></a>' for n, t, e in STATS)
+    stats = ''.join(
+        f'<a class="gl-stat" href="#" data-open="{e}"><b>{n}</b><span>{t}</span></a>' for n, t, e in STATS
+    )
     cards = ''
     for pid, num, title, line, img in PARTS:
-        pic = (f'<img src="almanac/img/{img}.webp" width="720" height="480" alt="" loading="lazy" decoding="async">' if img else
-               '<span class="gl-year" aria-hidden="true">' + ''.join(f'<i>{m}</i>' for m in MON) + '</span>')
-        cards += (f'<a class="gl-part" href="#{pid}">{pic}<span class="gl-pt"><span class="gl-num">Part {num}</span>'
-                  f'<b>{title}</b><span>{line}</span><span class="gl-n">{counts.get(title, 0)} pages</span></span></a>')
-    return ('<section class="glance" aria-labelledby="glance-h">'
-            '<h2 id="glance-h">Langlade County at a glance</h2>'
-            '<p class="gl-lede">A North Woods county of about 888 square miles, mostly forest and lakes, home to about 19,500 people. '
-            'Antigo, the county seat, sits on a high, flat plain in the south, ringed by potato fields.</p>'
-            '<div class="gl-grid">'
-            '<figure class="gl-map"><a class="mapimg" href="almanac/maps/landcover@2x.webp" data-big aria-label="Open a larger land cover map">'
-            '<img src="almanac/maps/landcover.webp" width="1000" height="792" alt="Map of Langlade County: forest across most of the county, cropland on the flats around Antigo, swamps in the north." decoding="async">'
-            '<span class="mapzoom" aria-hidden="true">Tap to enlarge</span></a>'
-            '<figcaption><i style="background:#3d6b4f"></i>Forest <i style="background:#769c96"></i>Swamp <i style="background:#d6aa52"></i>Cropland '
-            '<i style="background:#9cc3d5"></i>Water <i style="background:#b0502a"></i>Antigo</figcaption></figure>'
-            '<div class="gl-live"><button type="button" class="gl-livebtn" data-src="https://maps.google.com/maps?q=Langlade%20County%2C%20Wisconsin&amp;t=k&amp;z=9&amp;ie=UTF8&amp;output=embed">Open a live Google map (satellite view)</button>'
-            '<p class="gl-livenote">Loads Google Maps only when you tap. Google runs it and sets its own cookies.</p></div>'
-            '<div class="gl-stats">' + stats + '</div></div>'
-            '<h2 class="gl-h2">Four parts</h2><div class="gl-parts">' + cards + '</div>'
-            '<figure class="gl-court"><img src="almanac/img/courthouse.webp" width="720" height="480" alt="The red sandstone Langlade County Courthouse in Antigo, with its clock tower" loading="lazy" decoding="async">'
-            '<figcaption>The Langlade County Courthouse in Antigo.</figcaption></figure>'
-            '<p class="gl-credit">' + CREDIT + '</p>'
-            '<h2 class="gl-h2">About these numbers</h2></section>')
+        pic = (
+            f'<img src="almanac/img/{img}.webp" width="720" height="480" alt="" loading="lazy" decoding="async">'
+            if img
+            else '<span class="gl-year" aria-hidden="true">' + ''.join(f'<i>{m}</i>' for m in MON) + '</span>'
+        )
+        cards += (
+            f'<a class="gl-part" href="#{pid}">{pic}<span class="gl-pt"><span class="gl-num">Part {num}</span>'
+            f'<b>{title}</b><span>{line}</span><span class="gl-n">{counts.get(title, 0)} pages</span></span></a>'
+        )
+    return (
+        '<section class="glance" aria-labelledby="glance-h">'
+        '<h2 id="glance-h">Langlade County at a glance</h2>'
+        '<p class="gl-lede">A North Woods county of about 888 square miles, mostly forest and lakes, home to about 19,500 people. '
+        'Antigo, the county seat, sits on a high, flat plain in the south, ringed by potato fields.</p>'
+        '<div class="gl-grid">'
+        '<figure class="gl-map"><a class="mapimg" href="almanac/maps/landcover@2x.webp" data-big aria-label="Open a larger land cover map">'
+        '<img src="almanac/maps/landcover.webp" width="1000" height="792" alt="Map of Langlade County: forest across most of the county, cropland on the flats around Antigo, swamps in the north." decoding="async">'
+        '<span class="mapzoom" aria-hidden="true">Tap to enlarge</span></a>'
+        '<figcaption><i style="background:#3d6b4f"></i>Forest <i style="background:#769c96"></i>Swamp <i style="background:#d6aa52"></i>Cropland '
+        '<i style="background:#9cc3d5"></i>Water <i style="background:#b0502a"></i>Antigo</figcaption></figure>'
+        '<div class="gl-live"><button type="button" class="gl-livebtn" data-src="https://maps.google.com/maps?q=Langlade%20County%2C%20Wisconsin&amp;t=k&amp;z=9&amp;ie=UTF8&amp;output=embed">Open a live Google map (satellite view)</button>'
+        '<p class="gl-livenote">Loads Google Maps only when you tap. Google runs it and sets its own cookies.</p></div>'
+        '<div class="gl-stats">' + stats + '</div></div>'
+        '<h2 class="gl-h2">Four parts</h2><div class="gl-parts">' + cards + '</div>'
+        '<figure class="gl-court"><img src="almanac/img/courthouse.webp" width="720" height="480" alt="The red sandstone Langlade County Courthouse in Antigo, with its clock tower" loading="lazy" decoding="async">'
+        '<figcaption>The Langlade County Courthouse in Antigo.</figcaption></figure>'
+        '<p class="gl-credit">' + CREDIT + '</p>'
+        '<h2 class="gl-h2">About these numbers</h2></section>'
+    )
 
 
 GLANCE_CSS = r"""
@@ -144,19 +174,45 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 
 AIR_CREDIT = 'Aerial photo: USDA National Agriculture Imagery Program (NAIP), via USGS, public domain.'
 AERIALS = {
-    'The town in numbers': ('air-downtown', 'Downtown Antigo from the air, about 1.2 miles across.', 'Aerial photo of downtown Antigo: a grid of streets, rooftops and trees, with two ponds to the east'),
-    'The Antigo flats': ('air-potatoes', 'Fields on the flats northeast of Antigo between crops, about 2 miles across. The faint branching lines show where water drains across the fields.',
-                         'Aerial photo of large square fields of bare soil and green crops northeast of Antigo'),
-    'Summer in Antigo': ('air-fair', 'The Langlade County Fairgrounds in Antigo, home of the county fair and the dirt-track races, about 0.9 miles across.',
-                         'Aerial photo of the fairgrounds with an oval race track, barns and parking'),
-    'Woods and water': ('air-wolf', 'The Wolf River winding through forest in the east of the county, about 1 mile across.', 'Aerial photo of a dark river winding through unbroken green forest'),
-    'Seasonal homes': ('air-postlake', 'Homes and cabins along the shore of Upper Post Lake in the north, about 1.9 miles across.', 'Aerial photo of a large dark lake with houses and cabins along its wooded shore'),
+    'The town in numbers': (
+        'air-downtown',
+        'Downtown Antigo from the air, about 1.2 miles across.',
+        'Aerial photo of downtown Antigo: a grid of streets, rooftops and trees, with two ponds to the east',
+    ),
+    'The Antigo flats': (
+        'air-potatoes',
+        'Fields on the flats northeast of Antigo between crops, about 2 miles across. The faint branching lines show where water drains across the fields.',
+        'Aerial photo of large square fields of bare soil and green crops northeast of Antigo',
+    ),
+    'Summer in Antigo': (
+        'air-fair',
+        'The Langlade County Fairgrounds in Antigo, home of the county fair and the dirt-track races, about 0.9 miles across.',
+        'Aerial photo of the fairgrounds with an oval race track, barns and parking',
+    ),
+    'Woods and water': (
+        'air-wolf',
+        'The Wolf River winding through forest in the east of the county, about 1 mile across.',
+        'Aerial photo of a dark river winding through unbroken green forest',
+    ),
+    'Seasonal homes': (
+        'air-postlake',
+        'Homes and cabins along the shore of Upper Post Lake in the north, about 1.9 miles across.',
+        'Aerial photo of a large dark lake with houses and cabins along its wooded shore',
+    ),
 }
 
-ENTRY_PHOTOS = {'Books in Antigo': ('museum', 'The 1905 Carnegie library building on Superior Street, now the historical society museum.',
-                                    'The former Antigo public library, now a museum, a brick building with white columns'),
-                'How Antigo began': ('cabin', 'The Deleglise cabin, built in May 1878, Antigo’s first house. Photo: Jeff the quiet, public domain.',
-                                     'A small log cabin with white clapboard on one end, under large trees')}
+ENTRY_PHOTOS = {
+    'Books in Antigo': (
+        'museum',
+        'The 1905 Carnegie library building on Superior Street, now the historical society museum.',
+        'The former Antigo public library, now a museum, a brick building with white columns',
+    ),
+    'How Antigo began': (
+        'cabin',
+        'The Deleglise cabin, built in May 1878, Antigo’s first house. Photo: Jeff the quiet, public domain.',
+        'A small log cabin with white clapboard on one end, under large trees',
+    ),
+}
 
 
 def put(s, tag, inner, before=None, after=None):
@@ -167,7 +223,8 @@ def put(s, tag, inner, before=None, after=None):
         i = s.rfind(before) if before == '</body>' else s.find(before)
         assert i >= 0, before
         return s[:i] + block + s[i:]
-    i = s.find(after); assert i >= 0, after
+    i = s.find(after)
+    assert i >= 0, after
     i += len(after)
     return s[:i] + block + s[i:]
 
@@ -178,8 +235,10 @@ def maps_html(entry, maps):
     for mp in maps:
         if mp['entry'] != entry:
             continue
-        labels = ''.join(f'<span class="mapl{" mapl-"+l.get("k","") if l.get("k") else ""}" style="left:{l["x"]:.2f}%;top:{l["y"]:.2f}%">{l["t"]}</span>'
-                         for l in mp.get('labels', []))
+        labels = ''.join(
+            f'<span class="mapl{" mapl-" + l.get("k", "") if l.get("k") else ""}" style="left:{l["x"]:.2f}%;top:{l["y"]:.2f}%">{l["t"]}</span>'
+            for l in mp.get('labels', [])
+        )
         key = ''.join(f'<li><i style="{k["css"]}"></i>{k["t"]}</li>' for k in mp['key'])
         w, h = mp['w'], mp['h']
         out.append(
@@ -189,9 +248,17 @@ def maps_html(entry, maps):
             f'<img src="almanac/maps/{mp["id"]}.webp" width="{w}" height="{h}" loading="lazy" decoding="async" alt="{mp["alt"]}">'
             f'{labels}<span class="mapzoom" aria-hidden="true">Tap to enlarge</span></a>'
             f'<ul class="mapkey">{key}</ul>'
-            + (('<details class="maptable"><summary>The numbers by town</summary><table><thead><tr><th>Place</th><th>Estimate</th><th>Margin of error</th></tr></thead><tbody>'
-                + ''.join(f'<tr><td>{a}</td><td>{b}</td><td>{c}</td></tr>' for a, b, c in mp['table']) + '</tbody></table></details>') if mp.get('table') else '') +
-            f'<p class="am-src">Map: {mp["source"]}</p></figure>')
+            + (
+                (
+                    '<details class="maptable"><summary>The numbers by town</summary><table><thead><tr><th>Place</th><th>Estimate</th><th>Margin of error</th></tr></thead><tbody>'
+                    + ''.join(f'<tr><td>{a}</td><td>{b}</td><td>{c}</td></tr>' for a, b, c in mp['table'])
+                    + '</tbody></table></details>'
+                )
+                if mp.get('table')
+                else ''
+            )
+            + f'<p class="am-src">Map: {mp["source"]}</p></figure>'
+        )
     return ''.join(out)
 
 
@@ -232,38 +299,66 @@ def main():
     s0 = s = open(PAGE, encoding='utf-8').read()
     # Jakob: the same menu as the home page
     m = re.search(r'(<nav id="sitenav" aria-label="Sections">)(.*?)(</nav>)', s, re.S)
-    menu = ''.join(f' <a href="{h}"{" aria-current=\"page\"" if t == "Almanac" else ""}>{t}</a>' for h, t in MENU) + ' '
-    s = s[:m.start(2)] + menu + s[m.end(2):]
+    menu = (
+        ''.join(f' <a href="{h}"{' aria-current="page"' if t == "Almanac" else ""}>{t}</a>' for h, t in MENU)
+        + ' '
+    )
+    s = s[: m.start(2)] + menu + s[m.end(2) :]
     # Peak-End and Tesler: the how-to line goes first; the page ends on a closing card
-    s = s.replace('Compiled from public sources, November 2026. Tap a title to open or close a page.',
-                  'Compiled from public sources, November 2026.')
-    s = put(s, 'alm-how', '<p class="am-how">Tap any title to open or close its page. This month and the season you are in are marked.</p>',
-            after='hidden around town.</p></div>')
+    s = s.replace(
+        'Compiled from public sources, November 2026. Tap a title to open or close a page.',
+        'Compiled from public sources, November 2026.',
+    )
+    s = put(
+        s,
+        'alm-how',
+        '<p class="am-how">Tap any title to open or close its page. This month and the season you are in are marked.</p>',
+        after='hidden around town.</p></div>',
+    )
     s = put(s, 'alm-end', END, before='<!-- ALMANAC END -->')
     # the opening and the part anchors
     counts = {}
     for m in re.finditer(r'<div class="am-group"(?: id="[^"]*")?><h3>(.*?)</h3>', s):
-        j = m.end(); k = s.find('<div class="am-group"', j)
-        counts[m.group(1)] = s[j:k if k > 0 else len(s)].count('<details class="am-page"')
+        j = m.end()
+        k = s.find('<div class="am-group"', j)
+        counts[m.group(1)] = s[j : k if k > 0 else len(s)].count('<details class="am-page"')
     for pid, _, title, _, _ in PARTS:
-        s = s.replace(f'<div class="am-group"><h3>{title}</h3>', f'<div class="am-group" id="{pid}"><h3>{title}</h3>', 1)
-    s = put(s, 'alm-glance', glance_html(counts), after='<h1 class="am-h1">Antigo\'s year, in real numbers</h1>')
+        s = s.replace(
+            f'<div class="am-group"><h3>{title}</h3>', f'<div class="am-group" id="{pid}"><h3>{title}</h3>', 1
+        )
+    s = put(
+        s, 'alm-glance', glance_html(counts), after='<h1 class="am-h1">Antigo\'s year, in real numbers</h1>'
+    )
     for entry, (img, cap, alt) in ENTRY_PHOTOS.items():
         slug = re.sub(r'[^a-z0-9]+', '-', entry.lower()).strip('-')
         s = re.sub(rf'<!-- alm-photo-{slug}:start -->.*?<!-- alm-photo-{slug}:end -->', '', s, flags=re.S)
-        i = s.find(f'<summary>{entry}</summary>'); assert i >= 0, entry
+        i = s.find(f'<summary>{entry}</summary>')
+        assert i >= 0, entry
         j = s.find('<div class="am-text">', i) + len('<div class="am-text">')
-        s = s[:j] + (f'<!-- alm-photo-{slug}:start --><figure class="am-photo"><img src="almanac/img/{img}.webp" width="720" height="480" '
-                     f'alt="{alt}" loading="lazy" decoding="async"><figcaption>{cap}</figcaption></figure><!-- alm-photo-{slug}:end -->') + s[j:]
+        s = (
+            s[:j]
+            + (
+                f'<!-- alm-photo-{slug}:start --><figure class="am-photo"><img src="almanac/img/{img}.webp" width="720" height="480" '
+                f'alt="{alt}" loading="lazy" decoding="async"><figcaption>{cap}</figcaption></figure><!-- alm-photo-{slug}:end -->'
+            )
+            + s[j:]
+        )
     # views from above, one per entry, tap to enlarge
     for entry, (img, cap, alt) in AERIALS.items():
         slug = re.sub(r'[^a-z0-9]+', '-', entry.lower()).strip('-')
         s = re.sub(rf'<!-- alm-air-{slug}:start -->.*?<!-- alm-air-{slug}:end -->', '', s, flags=re.S)
-        i = s.find(f'<summary>{entry}</summary>'); assert i >= 0, entry
+        i = s.find(f'<summary>{entry}</summary>')
+        assert i >= 0, entry
         j = s.find('<div class="am-text">', i) + len('<div class="am-text">')
-        s = s[:j] + (f'<!-- alm-air-{slug}:start --><figure class="am-photo am-air"><a class="mapimg" href="almanac/img/{img}@2x.webp" data-big aria-label="Open a larger aerial photo">'
-                     f'<img src="almanac/img/{img}.webp" width="900" height="600" alt="{alt}" loading="lazy" decoding="async"><span class="mapzoom" aria-hidden="true">From above \u00b7 tap to enlarge</span></a>'
-                     f'<figcaption>{cap} {AIR_CREDIT}</figcaption></figure><!-- alm-air-{slug}:end -->') + s[j:]
+        s = (
+            s[:j]
+            + (
+                f'<!-- alm-air-{slug}:start --><figure class="am-photo am-air"><a class="mapimg" href="almanac/img/{img}@2x.webp" data-big aria-label="Open a larger aerial photo">'
+                f'<img src="almanac/img/{img}.webp" width="900" height="600" alt="{alt}" loading="lazy" decoding="async"><span class="mapzoom" aria-hidden="true">From above \u00b7 tap to enlarge</span></a>'
+                f'<figcaption>{cap} {AIR_CREDIT}</figcaption></figure><!-- alm-air-{slug}:end -->'
+            )
+            + s[j:]
+        )
     # maps, each inside the entry it belongs to (after that entry's text)
     maps = json.load(open(MAPS)) if os.path.exists(MAPS) else []
     s = re.sub(r'<!-- alm-map-[a-z0-9-]+:start -->.*?<!-- alm-map-[a-z0-9-]+:end -->', '', s, flags=re.S)
@@ -272,7 +367,11 @@ def main():
         assert i >= 0, entry
         j = s.find('</div></details>', i)  # the entry body's closing tag: the map spans the body grid
         slug = re.sub(r'[^a-z0-9]+', '-', entry.lower()).strip('-')
-        s = s[:j] + f'<!-- alm-map-{slug}:start -->{maps_html(entry, maps)}<!-- alm-map-{slug}:end -->' + s[j:]
+        s = (
+            s[:j]
+            + f'<!-- alm-map-{slug}:start -->{maps_html(entry, maps)}<!-- alm-map-{slug}:end -->'
+            + s[j:]
+        )
     s = put(s, 'alm-ux', '<style>' + CSS + MAP_CSS + GLANCE_CSS + '</style>', before='</head>')
     s = put(s, 'alm-js', '<script>' + JS + MAP_JS + GLANCE_JS + '</script>', before='</body>')
     if s != s0:

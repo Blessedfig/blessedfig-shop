@@ -3,7 +3,9 @@
 Usage: python3 scripts/evidence_install.py manga-guide classics-guide
 (school-guide is forked from classics-guide by scripts/school_fork.py, so it picks this up.)
 """
-import pathlib, sys
+
+import pathlib
+import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 JS = r"""const BASIS = {plot: ['Shown in the story', 'What happens in the book shows it.'], argued: ['Argued in the book', 'The narrator, or a character the book sides with, makes the case.'], author: ['The author said so', 'The author stated it outside the story.'], reading: ['A common reading', 'Critics and teachers read it this way; the book itself leaves it open.']};
@@ -24,7 +26,7 @@ CSS = """.evwhy{margin-top:10px;border-top:1px solid var(--rule);padding-top:8px
 .evwhy blockquote{margin:4px 0;padding-left:10px;border-left:3px solid var(--rule);font-style:italic}.evwhy cite{font-style:normal;color:var(--muted);font-size:.85rem}
 .whysrc{font-size:.85rem;color:var(--muted)}
 """
-ANCHOR = "function viewSeries(s) {"
+ANCHOR = 'function viewSeries(s) {'
 CARRY = ").join('')}</div>` : ''}\n      ${per.length ?"
 for name in sys.argv[1:]:
     f = ROOT / name / 'index.html'
@@ -39,8 +41,8 @@ for name in sys.argv[1:]:
 
 # Dec 4 (Christian: "Explanations in these would help. We need arguments."): each row of "Philosophies it leans toward"
 # carries its argument: what happens in the book, how we know, where to look, a checked quote.
-ROWS_OLD = "<span class=\"v\">${l.strength}</span>`).join('')}</div>"
-ROWS_NEW = "<span class=\"v\">${l.strength}</span>${lensArg(l)}`).join('')}</div>"
+ROWS_OLD = '<span class="v">${l.strength}</span>`).join(\'\')}</div>'
+ROWS_NEW = '<span class="v">${l.strength}</span>${lensArg(l)}`).join(\'\')}</div>'
 ARG_JS = r"""const lensArg = l => { const v = l.ev, k = stanceKey(l.stance);
   if (v && v.why) { const b = BASIS[v.basis] || ['', ''];
     return `<div class="lensarg"><p><b>${k === 'Affirmed' ? 'The case for' : k === 'Critiqued' ? 'The case against' : 'How it explores'}:</b> ${esc(v.why)}</p>${v.quote ? `<blockquote>“${esc(v.quote)}”${v.quote_where ? ` <cite>${esc(v.quote_where)}</cite>` : ''}</blockquote>` : ''}<p class="whysrc">${b[0] ? `<span class="basis" title="${esc(b[1])}">${esc(b[0])}</span> ` : ''}${v.where ? 'Where: ' + esc(v.where) : ''}${l.changed ? `. Corrected after checking (was ${esc(l.was)}): ${esc(l.changed)}` : ''}${l.added ? `. Added after checking: ${esc(l.added)}` : ''}</p></div>`; }

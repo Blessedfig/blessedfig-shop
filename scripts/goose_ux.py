@@ -13,15 +13,22 @@ swaps that are skipped once done. Re-run after any rebuild of goose.html.
 - Tesler's law: the wardrobe calendar marks this month.
 - Peak-End rule: after the Goose trial the page ends on Goose Goose's real porch.
 """
-import os, re
+
+import os
+import re
 
 SHOP = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PAGE = os.path.join(SHOP, 'goose.html')
 
 NAMES = {'Visit &amp; hours': 'Visit', 'Manga guide': 'Manga guide for parents'}
-DROP = []   # Nov 27 the game came out of the menus; Nov 28 Christian put it back as a beta
+DROP = []  # Nov 27 the game came out of the menus; Nov 28 Christian put it back as a beta
 
-GROUPS = {'#profile': 'Goose Goose', '#species': 'Real geese', '#domestic': 'Geese and people', '#faq': 'Play'}
+GROUPS = {
+    '#profile': 'Goose Goose',
+    '#species': 'Real geese',
+    '#domestic': 'Geese and people',
+    '#faq': 'Play',
+}
 
 CSS = r"""
 .nav .navg{flex:none;align-self:center;font:800 13px var(--font-body);letter-spacing:.08em;text-transform:uppercase;color:var(--pink-2,#ff9ad0);padding:0 2px 0 10px;white-space:nowrap}
@@ -47,24 +54,30 @@ JS = r"""
 document.querySelectorAll('.panel ul.tight li b').forEach(function(b){if(b.textContent.indexOf(M)>=0&&!document.querySelector('.goose-now'))b.parentNode.classList.add('goose-now');});})();
 """
 
-END = ('<section class="sec wrap goose-end" id="porch-visit"><div class="panel">'
-       '<h2>Come say hi</h2>'
-       '<p>Goose Goose stands on the porch at The Blessed Fig Tree, 800 5th Ave, Antigo, Wisconsin, dressed for whatever this month calls for. '
-       'He has never moved, and he is happy to be photographed.</p>'
-       '<a class="btn pink" href="./#visit">Hours and directions</a><a class="btn" href="./#shop">Goose Goose tees</a>'
-       '</div></section>')
+END = (
+    '<section class="sec wrap goose-end" id="porch-visit"><div class="panel">'
+    '<h2>Come say hi</h2>'
+    '<p>Goose Goose stands on the porch at The Blessed Fig Tree, 800 5th Ave, Antigo, Wisconsin, dressed for whatever this month calls for. '
+    'He has never moved, and he is happy to be photographed.</p>'
+    '<a class="btn pink" href="./#visit">Hours and directions</a><a class="btn" href="./#shop">Goose Goose tees</a>'
+    '</div></section>'
+)
 
 # exact swaps inside the page's own script (applied once)
 SWAPS = [
     # the film loads only when it is about to play
     ('<video id="opvid" preload="auto" playsinline', '<video id="opvid" preload="none" playsinline'),
     # phones and Save-Data get the 720p copy
-    ('<source src="op/opening.mp4" type="video/mp4"></video>',
-     '<source src="op/opening.mp4" type="video/mp4"></video><script>(function(){var v=document.getElementById("opvid"),c=navigator.connection||{};'
-     'if(c.saveData||matchMedia("(max-width:900px)").matches){v.querySelector("source").src="op/opening-720.mp4";v.load();}})();</script>'),
+    (
+        '<source src="op/opening.mp4" type="video/mp4"></video>',
+        '<source src="op/opening.mp4" type="video/mp4"></video><script>(function(){var v=document.getElementById("opvid"),c=navigator.connection||{};'
+        'if(c.saveData||matchMedia("(max-width:900px)").matches){v.querySelector("source").src="op/opening-720.mp4";v.load();}})();</script>',
+    ),
     # the opening plays by itself on the first visit only, and never with Save-Data on
-    ('if (hashFit < 0 && !reduce) { openOpening(false); startOpening(true); }',
-     'if (hashFit < 0 && !reduce && store("goose-op") !== "seen" && !((navigator.connection || {}).saveData)) { openOpening(false); startOpening(true); }'),
+    (
+        'if (hashFit < 0 && !reduce) { openOpening(false); startOpening(true); }',
+        'if (hashFit < 0 && !reduce && store("goose-op") !== "seen" && !((navigator.connection || {}).saveData)) { openOpening(false); startOpening(true); }',
+    ),
 ]
 
 
@@ -93,13 +106,17 @@ def main():
         bar = bar.replace(f'>{a}</a>', f'>{b}</a>')
     for x in DROP:
         bar = re.sub(r'\s*' + re.escape(x), '', bar)
-    s = s[:m.start()] + bar + s[m.end():]
+    s = s[: m.start()] + bar + s[m.end() :]
     # Miller: label the four groups of section links
     m = re.search(r'(<nav class="nav" aria-label="Sections">)(.*?)(</nav>)', s, re.S)
     nav = re.sub(r'<!-- goose-ux-g:start -->.*?<!-- goose-ux-g:end -->', '', m.group(2), flags=re.S)
     for href, label in GROUPS.items():
-        nav = nav.replace(f'<a href="{href}">', f'<!-- goose-ux-g:start --><span class="navg" aria-hidden="true">{label}</span><!-- goose-ux-g:end --><a href="{href}">', 1)
-    s = s[:m.start(2)] + nav + s[m.end(2):]
+        nav = nav.replace(
+            f'<a href="{href}">',
+            f'<!-- goose-ux-g:start --><span class="navg" aria-hidden="true">{label}</span><!-- goose-ux-g:end --><a href="{href}">',
+            1,
+        )
+    s = s[: m.start(2)] + nav + s[m.end(2) :]
     s = put(s, 'goose-ux-end', END, before='<section class="sec wrap" id="sources">')
     s = put(s, 'goose-ux', '<style>' + CSS + '</style>', before='</head>')
     s = put(s, 'goose-ux-js', '<script>' + JS + '</script>', before='</body>')

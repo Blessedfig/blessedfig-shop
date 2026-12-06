@@ -13,59 +13,107 @@ data.json (the scheduled guide process owns it).
 - Fitts / readability: 44 px targets on touch screens, no text under 13 px on phones.
 - Peak-End rule: every view ends at the real shelf.
 """
-import os, re
+
+import os
+import re
 
 SHOP = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PAGE = os.path.join(SHOP, 'manga-guide', 'index.html')
 DATA = [os.path.join(SHOP, 'manga-guide', f) for f in ('data.slim.json', 'realign.slim.json')]
 
-LEDE = ("A neutral guide for parents of every background: what each English-licensed manga holds up as a good life, "
-        "graded S to F from your own tradition's view.</p>")   # the original wording, replaced below
-OLD_WHAT = ('<p class="whatis">Manga are Japanese comics, usually read right to left and collected in paperback volumes. '
-            'Each one is described here in the same neutral words for everyone; your tradition only changes the grade. '
-            '<a href="#about">What manga is, and what this guide is for</a></p>')
-NEW_LEDE = "Find out what a manga teaches, before your kid reads it or after.</p>"
-WHAT = ('<p class="whatis">Every series is described the same way for everyone: what it holds up as good, what it pushes against, '
-        'and what\'s on the page. Pick your family\'s tradition if you\'d like a grade. <a href="#about">About this guide</a></p>')
+LEDE = (
+    'A neutral guide for parents of every background: what each English-licensed manga holds up as a good life, '
+    "graded S to F from your own tradition's view.</p>"
+)  # the original wording, replaced below
+OLD_WHAT = (
+    '<p class="whatis">Manga are Japanese comics, usually read right to left and collected in paperback volumes. '
+    'Each one is described here in the same neutral words for everyone; your tradition only changes the grade. '
+    '<a href="#about">What manga is, and what this guide is for</a></p>'
+)
+NEW_LEDE = 'Find out what a manga teaches, before your kid reads it or after.</p>'
+WHAT = (
+    '<p class="whatis">Every series is described the same way for everyone: what it holds up as good, what it pushes against, '
+    "and what's on the page. Pick your family's tradition if you'd like a grade. <a href=\"#about\">About this guide</a></p>"
+)
 
 SWAPS = [
     # Readers with no tradition picked: search first, grades clearly optional, the neutral reading stands alone
-    ('<div class="finder"><div class="sel"><label for="profile" class="trad">Your tradition${profileSelect',
-     '<div class="finder">${findBox()}<div class="sel"><label for="profile" class="trad">Your tradition (optional)${profileSelect'),
-    ("</select></label></div>\n    ${findBox()}</div></section>`;", "</select></label></div></div></section>`;"),
-    ('<label for="find" class="eyebrow">Have a title in mind?</label>', '<label for="find" class="eyebrow">Search any manga to see what it teaches</label>'),
-    ("${f ? gradeTile(f.g, f.prov, 'sm') : gradeTile(null, false, 'sm')}<span>${esc(s.title)}${s.year?` <span class=\"count\">${esc(s.year)}</span>`:''}</span></a>`;",
-     "${f ? gradeTile(f.g, f.prov, 'sm') : (state.profile ? gradeTile(null, false, 'sm') : '')}<span>${esc(s.title)}${s.year?` <span class=\"count\">${esc(s.year)}</span>`:''}${!state.profile && s.entry && mainFn(s.entry) ? (m => `<span class=\"hitmf\"><b>${VERB[m.k].replace('Argues ','')}</b> ${esc(PLAIN[m.lens] || m.lens)}</span>`)(mainFn(s.entry)) : ''}</span></a>`;"),
-    ("h += `<section class=\"verdict\">${fit ? gradeTile(fit.g, fit.prov, 'lg') : gradeTile(null,false,'lg')}",
-     "h += `<section class=\"verdict${p ? '' : ' nop'}\">${fit ? gradeTile(fit.g, fit.prov, 'lg') : (p ? gradeTile(null,false,'lg') : '')}"),
-    ('<label class="eyebrow" for="profile2">Grade for</label>', '<label class="eyebrow" for="profile2">${p ? \'Grade for\' : \'Grade for your family (optional)\'}</label>'),
-    (": 'This tradition has not been graded for this series yet.'}</p></div>",
-     ": (p ? 'This tradition has not been graded for this series yet.' : 'You do not need to pick a tradition. Everything above describes this series the same way for every reader. Pick one only if you want a grade from your family\\u2019s point of view, or <a href=\"#\" data-open=\"How every tradition grades it\">see how all ' + e.frames.length + ' traditions grade it</a>.')}</p></div>"),
+    (
+        '<div class="finder"><div class="sel"><label for="profile" class="trad">Your tradition${profileSelect',
+        '<div class="finder">${findBox()}<div class="sel"><label for="profile" class="trad">Your tradition (optional)${profileSelect',
+    ),
+    (
+        '</select></label></div>\n    ${findBox()}</div></section>`;',
+        '</select></label></div></div></section>`;',
+    ),
+    (
+        '<label for="find" class="eyebrow">Have a title in mind?</label>',
+        '<label for="find" class="eyebrow">Search any manga to see what it teaches</label>',
+    ),
+    (
+        "${f ? gradeTile(f.g, f.prov, 'sm') : gradeTile(null, false, 'sm')}<span>${esc(s.title)}${s.year?` <span class=\"count\">${esc(s.year)}</span>`:''}</span></a>`;",
+        "${f ? gradeTile(f.g, f.prov, 'sm') : (state.profile ? gradeTile(null, false, 'sm') : '')}<span>${esc(s.title)}${s.year?` <span class=\"count\">${esc(s.year)}</span>`:''}${!state.profile && s.entry && mainFn(s.entry) ? (m => `<span class=\"hitmf\"><b>${VERB[m.k].replace('Argues ','')}</b> ${esc(PLAIN[m.lens] || m.lens)}</span>`)(mainFn(s.entry)) : ''}</span></a>`;",
+    ),
+    (
+        "h += `<section class=\"verdict\">${fit ? gradeTile(fit.g, fit.prov, 'lg') : gradeTile(null,false,'lg')}",
+        "h += `<section class=\"verdict${p ? '' : ' nop'}\">${fit ? gradeTile(fit.g, fit.prov, 'lg') : (p ? gradeTile(null,false,'lg') : '')}",
+    ),
+    (
+        '<label class="eyebrow" for="profile2">Grade for</label>',
+        '<label class="eyebrow" for="profile2">${p ? \'Grade for\' : \'Grade for your family (optional)\'}</label>',
+    ),
+    (
+        ": 'This tradition has not been graded for this series yet.'}</p></div>",
+        ": (p ? 'This tradition has not been graded for this series yet.' : 'You do not need to pick a tradition. Everything above describes this series the same way for every reader. Pick one only if you want a grade from your family\\u2019s point of view, or <a href=\"#\" data-open=\"How every tradition grades it\">see how all ' + e.frames.length + ' traditions grade it</a>.')}</p></div>",
+    ),
     # Doherty: two-step catalog. The first screen comes from small copies (data.slim.json, realign.slim.json,
     # made by scripts/manga_slim.py); the full files then load in the background and the view is redrawn in place.
     ("\nconst RALIGN = fetch('realign.json',", "\nlet RALIGN = fetch('realign.json',"),
-    ("\nfetch('data.json', {cache: 'no-cache'}).then(r=>r.json())", "\nfunction LOADCAT() { return fetch('data.json', {cache: 'no-cache'}).then(r=>r.json())"),
-    ("Wikipedia.`; render(); })", "Wikipedia.`; MRENDER(); })"),
-    ("could not load. Reload the page to try again.</p>'; });\n</script>",
-     "could not load. Reload the page to try again.</p>'; }); }\n"
-     "LOADCAT().then(() => { if (!window.MSLIM) return; const FULL = /^#(s-|e-|method)/; const go = () => { if (!window.MSLIM) return; window.MSLIM = false; window.MPHASE2 = true; "
-     "RALIGN = fetch('realign.json', {cache: 'no-cache'}).then(r => r.ok ? r.json() : null).catch(() => null); RLOAD = null; R = null; return LOADCAT(); }; "
-     "if ((navigator.connection || {}).saveData && !FULL.test(location.hash)) { const h = () => { if (FULL.test(location.hash)) { window.removeEventListener('hashchange', h); go(); } }; window.addEventListener('hashchange', h); return; } "
-     "return go(); });\n</script>"),
-    (".catch(()=>{ $('#app').innerHTML = '<p class=\"empty\">The catalog could not load.", ".catch(()=>{ if (window.MPHASE2) return; $('#app').innerHTML = '<p class=\"empty\">The catalog could not load."),
+    (
+        "\nfetch('data.json', {cache: 'no-cache'}).then(r=>r.json())",
+        "\nfunction LOADCAT() { return fetch('data.json', {cache: 'no-cache'}).then(r=>r.json())",
+    ),
+    ('Wikipedia.`; render(); })', 'Wikipedia.`; MRENDER(); })'),
+    (
+        "could not load. Reload the page to try again.</p>'; });\n</script>",
+        "could not load. Reload the page to try again.</p>'; }); }\n"
+        'LOADCAT().then(() => { if (!window.MSLIM) return; const FULL = /^#(s-|e-|method)/; const go = () => { if (!window.MSLIM) return; window.MSLIM = false; window.MPHASE2 = true; '
+        "RALIGN = fetch('realign.json', {cache: 'no-cache'}).then(r => r.ok ? r.json() : null).catch(() => null); RLOAD = null; R = null; return LOADCAT(); }; "
+        "if ((navigator.connection || {}).saveData && !FULL.test(location.hash)) { const h = () => { if (FULL.test(location.hash)) { window.removeEventListener('hashchange', h); go(); } }; window.addEventListener('hashchange', h); return; } "
+        'return go(); });\n</script>',
+    ),
+    (
+        ".catch(()=>{ $('#app').innerHTML = '<p class=\"empty\">The catalog could not load.",
+        ".catch(()=>{ if (window.MPHASE2) return; $('#app').innerHTML = '<p class=\"empty\">The catalog could not load.",
+    ),
     # a route for the About page
-    ("else if (h === 'values') html = viewValues();",
-     "else if (h === 'about' && window.viewAbout) { html = viewAbout(); view = 'about'; } else if (h === 'values') html = viewValues();"),
-    ("['popular','browse','ideas','values','deep','explained','method'].includes(view)",
-     "['popular','browse','ideas','values','deep','explained','method','about'].includes(view)"),
+    (
+        "else if (h === 'values') html = viewValues();",
+        "else if (h === 'about' && window.viewAbout) { html = viewAbout(); view = 'about'; } else if (h === 'values') html = viewValues();",
+    ),
+    (
+        "['popular','browse','ideas','values','deep','explained','method'].includes(view)",
+        "['popular','browse','ideas','values','deep','explained','method','about'].includes(view)",
+    ),
     # the About page works before the catalog has loaded
-    ("function render() {", "function render() { if (!D) { if (location.hash === '#about' && window.viewAbout) $('#app').innerHTML = viewAbout(); return; }"),
+    (
+        'function render() {',
+        "function render() { if (!D) { if (location.hash === '#about' && window.viewAbout) $('#app').innerHTML = viewAbout(); return; }",
+    ),
     # About first in the Explore cards and menu
-    ("const EXPLORE = [", "const EXPLORE = [['#about','About this guide','What manga is, the culture around it, the main terms, and what this guide is for.'],"),
-    ('<div class="menu-list">\n', '<div class="menu-list">\n<a href="#about" data-view="about">About this guide</a>\n'),
+    (
+        'const EXPLORE = [',
+        "const EXPLORE = [['#about','About this guide','What manga is, the culture around it, the main terms, and what this guide is for.'],",
+    ),
+    (
+        '<div class="menu-list">\n',
+        '<div class="menu-list">\n<a href="#about" data-view="about">About this guide</a>\n',
+    ),
     # Postel: forgiving title search
-    (".filter(s => [s.title, s.romaji, s.native].some(x => (x||'').toLowerCase().includes(q)))",
-     ".filter(s => { const w = mnorm(q).split(' ').filter(Boolean), t = mnorm([s.title, s.romaji, s.native].join(' ')); return (w.length && w.every(x => t.includes(x))) || (s.native||'').includes(q); })"),
+    (
+        ".filter(s => [s.title, s.romaji, s.native].some(x => (x||'').toLowerCase().includes(q)))",
+        ".filter(s => { const w = mnorm(q).split(' ').filter(Boolean), t = mnorm([s.title, s.romaji, s.native].join(' ')); return (w.length && w.every(x => t.includes(x))) || (s.native||'').includes(q); })",
+    ),
 ]
 
 CSS = r"""
@@ -149,16 +197,19 @@ window.mnorm = function (t) { return String(t || '').toLowerCase().normalize('NF
 })();
 """
 
-LOADING = ('<figure class="mhero mload-hero"><img src="../img/manga_hero.webp" width="720" height="603" alt="Three manga-style kids and a white goose cheering, holding books" fetchpriority="high"></figure>'
-           '<div class="mload" role="status"><h1>What is your kid reading, and what does it teach?</h1>'
-           '<p class="lede">' + NEW_LEDE + WHAT +
-           '<div class="bar" aria-hidden="true"><i id="mload-bar"></i></div>'
-           '<p class="note">Loading more than 3,000 manga and their grades: <span id="mload-pct">0%</span>. '
-           'The first visit takes a little while on a phone; after that it opens quickly.</p></div>')
+LOADING = (
+    '<figure class="mhero mload-hero"><img src="../img/manga_hero.webp" width="720" height="603" alt="Three manga-style kids and a white goose cheering, holding books" fetchpriority="high"></figure>'
+    '<div class="mload" role="status"><h1>What is your kid reading, and what does it teach?</h1>'
+    '<p class="lede">' + NEW_LEDE + WHAT + '<div class="bar" aria-hidden="true"><i id="mload-bar"></i></div>'
+    '<p class="note">Loading more than 3,000 manga and their grades: <span id="mload-pct">0%</span>. '
+    'The first visit takes a little while on a phone; after that it opens quickly.</p></div>'
+)
 
-SHELF = ('<aside class="mshelf" aria-label="Find them on the shelf"><h2>Find them on the shelf</h2>'
-         '<p>The Blessed Fig Tree, 800 5th Ave, Antigo, carries the largest manga selection in North and Central Wisconsin. '
-         'Bring a list from this guide, or ask us about any series. <a href="../#visit">Hours and directions</a></p></aside>')
+SHELF = (
+    '<aside class="mshelf" aria-label="Find them on the shelf"><h2>Find them on the shelf</h2>'
+    '<p>The Blessed Fig Tree, 800 5th Ave, Antigo, carries the largest manga selection in North and Central Wisconsin. '
+    'Bring a list from this guide, or ask us about any series. <a href="../#visit">Hours and directions</a></p></aside>'
+)
 
 
 def put(s, tag, inner, before):
@@ -172,6 +223,7 @@ def put(s, tag, inner, before):
 
 def main():
     import subprocess
+
     subprocess.run(['python3', os.path.join(SHOP, 'scripts', 'manga_slim.py')], check=True)
     s0 = s = open(PAGE, encoding='utf-8').read()
     # Christian's wording (Nov 27, option A) for the bubble under the front headline
@@ -184,11 +236,21 @@ def main():
             assert a in s, a[:70]
             s = s.replace(a, b, 1)
     totals = '{' + ','.join(f'"{os.path.basename(p)}":{os.path.getsize(p)}' for p in DATA) + '}'
-    s = put(s, 'manga-ux', '<style>' + CSS + '</style><script>' + HEAD_JS.replace('%TOTALS%', totals) + '</script>'
-            '<script src="about.js" defer></script>', '</head>')
+    s = put(
+        s,
+        'manga-ux',
+        '<style>' + CSS + '</style><script>' + HEAD_JS.replace('%TOTALS%', totals) + '</script>'
+        '<script src="about.js" defer></script>',
+        '</head>',
+    )
     # Doherty: a real first screen while the catalog loads
-    s = re.sub(r'(<main class="wrap" id="app">)(?:<p class="empty">Loading the catalog…</p>|<!-- manga-ux-load:start -->.*?<!-- manga-ux-load:end -->)',
-               lambda m: m.group(1) + '<!-- manga-ux-load:start -->' + LOADING + '<!-- manga-ux-load:end -->', s, count=1, flags=re.S)
+    s = re.sub(
+        r'(<main class="wrap" id="app">)(?:<p class="empty">Loading the catalog…</p>|<!-- manga-ux-load:start -->.*?<!-- manga-ux-load:end -->)',
+        lambda m: m.group(1) + '<!-- manga-ux-load:start -->' + LOADING + '<!-- manga-ux-load:end -->',
+        s,
+        count=1,
+        flags=re.S,
+    )
     assert 'manga-ux-load:start' in s
     s = put(s, 'manga-ux-shelf', SHELF, '<footer class="wrap" id="foot">')
     if s != s0:

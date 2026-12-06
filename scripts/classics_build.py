@@ -7,47 +7,107 @@ The traditions, philosophies, value scales and tradition guides are copied from 
 grade by the same yardstick. Book facts (cover, length, free editions, how many readers logged it) come from
 Open Library's search API, cached in scripts/classics/olcache.json so a rebuild works offline.
 """
-import json, re, sys, time, pathlib, urllib.request, urllib.parse, datetime
+
+import datetime
+import json
+import pathlib
+import re
+import sys
+import time
+import urllib.parse
+import urllib.request
+
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 MG, CG = ROOT / 'manga-guide', ROOT / 'classics-guide'
+
+
 # Default: the Classics guide. Other standalone guides reuse this build with options, e.g. School Reading:
 #   python3 scripts/classics_build.py --out school-guide --dirs scripts/classics/newer,scripts/classics/short \
 #       --pick scripts/school/classics_grades.json --grades scripts/school/notes_grades.json
 def _opt(name, default=None):
     return sys.argv[sys.argv.index(name) + 1] if name in sys.argv else default
-_pos = [a for i, a in enumerate(sys.argv[1:], 1) if not a.startswith('--') and not sys.argv[i - 1].startswith('--')]
-EDIRS = [ROOT / d for d in _opt('--dirs').split(',')] if _opt('--dirs') else [pathlib.Path(_pos[0]) if _pos else ROOT / 'scripts' / 'classics' / 'entries']
-PICK = json.load(open(ROOT / _opt('--pick'))) if _opt('--pick') else {}   # slug -> grades, chosen from the Classics entries
+
+
+_pos = [
+    a
+    for i, a in enumerate(sys.argv[1:], 1)
+    if not a.startswith('--') and not sys.argv[i - 1].startswith('--')
+]
+EDIRS = (
+    [ROOT / d for d in _opt('--dirs').split(',')]
+    if _opt('--dirs')
+    else [pathlib.Path(_pos[0]) if _pos else ROOT / 'scripts' / 'classics' / 'entries']
+)
+PICK = (
+    json.load(open(ROOT / _opt('--pick'))) if _opt('--pick') else {}
+)  # slug -> grades, chosen from the Classics entries
 GRADES = {**PICK, **(json.load(open(ROOT / _opt('--grades'))) if _opt('--grades') else {})}
-if _opt('--out'): CG = ROOT / _opt('--out')
+if _opt('--out'):
+    CG = ROOT / _opt('--out')
 CG.mkdir(exist_ok=True)
 CACHE = ROOT / 'scripts' / 'classics' / 'olcache.json'
 
 GROUPS = {
-    'CH': ['Catholic', 'Eastern Orthodox', 'Baptist', 'Non-denominational Evangelical', 'Pentecostal / Charismatic', 'Reformed / Presbyterian',
-           'Lutheran', 'Methodist / Wesleyan', 'Anglican / Episcopal', 'Anabaptist (Mennonite, Amish, Brethren)', 'Latter-day Saint',
-           'Seventh-day Adventist', "Jehovah's Witness", 'Christian Science', 'Historically Black Protestant'],
-    'PR': ['Mainline progressive Protestant', 'Reform Jewish', 'Unitarian Universalist', 'Secular progressive'],
+    'CH': [
+        'Catholic',
+        'Eastern Orthodox',
+        'Baptist',
+        'Non-denominational Evangelical',
+        'Pentecostal / Charismatic',
+        'Reformed / Presbyterian',
+        'Lutheran',
+        'Methodist / Wesleyan',
+        'Anglican / Episcopal',
+        'Anabaptist (Mennonite, Amish, Brethren)',
+        'Latter-day Saint',
+        'Seventh-day Adventist',
+        "Jehovah's Witness",
+        'Christian Science',
+        'Historically Black Protestant',
+    ],
+    'PR': [
+        'Mainline progressive Protestant',
+        'Reform Jewish',
+        'Unitarian Universalist',
+        'Secular progressive',
+    ],
     'JW': ['Orthodox Jewish', 'Conservative Jewish'],
     'MU': ['Muslim'],
     'DH': ['Hindu', 'Buddhist', 'Sikh', 'Shinto'],
     'SE': ['Secular humanist', 'Atheist', 'Agnostic', 'Nothing in particular'],
 }
 SOLO = ["Bahá'í", 'Wiccan / Pagan', 'Scientologist', 'Satanist', 'Conservative / traditional']
-CATS = ['Violence', 'Fear and intensity', 'Sexuality and romance', 'Language', 'Substances', 'Mental health and self-harm', 'Imitable behavior', 'Commercial']
+CATS = [
+    'Violence',
+    'Fear and intensity',
+    'Sexuality and romance',
+    'Language',
+    'Substances',
+    'Mental health and self-harm',
+    'Imitable behavior',
+    'Commercial',
+]
 UA = 'BlessedFigTree-ClassicsGuide/1.0 (bookstore catalog build)'
+
 
 def _norm(x):
     import unicodedata
+
     return ''.join(c for c in unicodedata.normalize('NFKD', str(x).lower()) if c.isalnum() or c == ' ')
+
 
 def ol_lookup(e, cache):
     """Best Open Library work for the book: the most-logged result whose author or title matches (olkey pins one)."""
     k = e['slug']
-    if cache.get(k): return cache[k]
+    if cache.get(k):
+        return cache[k]
     title = e.get('ol_title', e['title'].split(';')[0])
-    q = {'q': e.get('ol_q', f"{title} {e['author']}"), 'limit': 10, 'sort': 'readinglog',
-         'fields': 'key,title,author_name,cover_i,id_project_gutenberg,id_standard_ebooks,readinglog_count,number_of_pages_median'}
+    q = {
+        'q': e.get('ol_q', f'{title} {e["author"]}'),
+        'limit': 10,
+        'sort': 'readinglog',
+        'fields': 'key,title,author_name,cover_i,id_project_gutenberg,id_standard_ebooks,readinglog_count,number_of_pages_median',
+    }
     url = 'https://openlibrary.org/search.json?' + urllib.parse.urlencode(q)
     surname = _norm(e['author'].split()[-1])
     for attempt in range(5):
@@ -55,32 +115,55 @@ def ol_lookup(e, cache):
             req = urllib.request.Request(url, headers={'User-Agent': UA})
             docs = json.load(urllib.request.urlopen(req, timeout=30)).get('docs') or []
             pick = None
-            if e.get('olkey'): pick = next((d for d in docs if d.get('key') == e['olkey']), None)
-            if not pick: pick = next((d for d in docs if surname in _norm(' '.join(d.get('author_name', []))) and _norm(title).split()[-1] in _norm(d.get('title', ''))), None)
-            if not pick: pick = next((d for d in docs if surname in _norm(' '.join(d.get('author_name', [])))), None)
-            if not pick: print('  Open Library: no match for', k); return {}
-            cache[k] = pick; time.sleep(0.6); return pick
+            if e.get('olkey'):
+                pick = next((d for d in docs if d.get('key') == e['olkey']), None)
+            if not pick:
+                pick = next(
+                    (
+                        d
+                        for d in docs
+                        if surname in _norm(' '.join(d.get('author_name', [])))
+                        and _norm(title).split()[-1] in _norm(d.get('title', ''))
+                    ),
+                    None,
+                )
+            if not pick:
+                pick = next((d for d in docs if surname in _norm(' '.join(d.get('author_name', [])))), None)
+            if not pick:
+                print('  Open Library: no match for', k)
+                return {}
+            cache[k] = pick
+            time.sleep(0.6)
+            return pick
         except Exception as ex:
-            print('  Open Library lookup retry', attempt + 1, k, ex); time.sleep(3 * (attempt + 1))
+            print('  Open Library lookup retry', attempt + 1, k, ex)
+            time.sleep(3 * (attempt + 1))
     return {}
+
 
 def frames_for(e):
     rows = {}
     for g, members in GROUPS.items():
         if g in e.get('G', {}):
-            for f in members: rows[f] = e['G'][g]
-    for f, v in e.get('F', {}).items(): rows[f] = v
+            for f in members:
+                rows[f] = e['G'][g]
+    for f, v in e.get('F', {}).items():
+        rows[f] = v
     out = []
     for f, (g, w, a, c) in rows.items():
-        if f == 'Techno-Puritan': continue
+        if f == 'Techno-Puritan':
+            continue
         out.append({'frame': f, 'grade': g, 'weight': w, 'aligns': a, 'concerns': c, 'legacy': False})
     return out
+
 
 def talking_for(e):
     t = {}
     for k, q in e.get('talk', {}).items():
-        for f in GROUPS.get(k, [k]): t[f] = q
+        for f in GROUPS.get(k, [k]):
+            t[f] = q
     return t
+
 
 def main():
     md = json.load(open(MG / 'data.json'))
@@ -97,14 +180,25 @@ def main():
     if PICK:
         for f in sorted((ROOT / 'scripts' / 'classics' / 'entries').glob('*.json')):
             for e in json.load(open(f)):
-                if e['slug'] in PICK: e['_kind'] = 'book'; entries.append(e)
-    ids = [e['id'] for e in entries]; assert len(ids) == len(set(ids)), 'duplicate ids'
+                if e['slug'] in PICK:
+                    e['_kind'] = 'book'
+                    entries.append(e)
+    ids = [e['id'] for e in entries]
+    assert len(ids) == len(set(ids)), 'duplicate ids'
     EVID = {}
     for ef in sorted((ROOT / 'scripts' / 'classics' / 'evidence').glob('*.json')):
         for slug, rows in json.load(open(ef)).items():
-            if slug.startswith('_'): continue
+            if slug.startswith('_'):
+                continue
             for r in rows:  # show readers the Gutenberg book page, not the mirror file the checker downloaded
-                r['src'] = [re.sub(r'^https?://(?:aleph|gutenberg)\.pglaf\.org/.*?/(?:pg)?(\d+)(?:-\d+)?\.txt$', r'https://www.gutenberg.org/ebooks/\1', u) for u in r.get('src', [])]
+                r['src'] = [
+                    re.sub(
+                        r'^https?://(?:aleph|gutenberg)\.pglaf\.org/.*?/(?:pg)?(\d+)(?:-\d+)?\.txt$',
+                        r'https://www.gutenberg.org/ebooks/\1',
+                        u,
+                    )
+                    for u in r.get('src', [])
+                ]
             EVID.setdefault(slug, {}).update({r['lens']: r for r in rows})
     built = datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%d %H:%M UTC')
     series, outlook, tp, prev, talking = [], {}, {}, {}, {}
@@ -113,74 +207,187 @@ def main():
         assert len(e['content']) == 8 and all(c[0] in CATS for c in e['content']), e['slug']
         fr = frames_for(e)
         have = {x['frame'] for x in fr}
-        missing = [f for g in GROUPS.values() for f in g if f not in have] + [f for f in SOLO if f not in have]
+        missing = [f for g in GROUPS.values() for f in g if f not in have] + [
+            f for f in SOLO if f not in have
+        ]
         assert not missing, (e['slug'], missing)
         assert 'Techno-Puritan' in e.get('F', {}), (e['slug'], 'Techno-Puritan')
-        for x in fr: assert x['grade'] in 'SABCDF' and x['weight'] in ('Minor', 'Discuss', 'Significant'), (e['slug'], x['frame'])
+        for x in fr:
+            assert x['grade'] in 'SABCDF' and x['weight'] in ('Minor', 'Discuss', 'Significant'), (
+                e['slug'],
+                x['frame'],
+            )
         lenses = [{'lens': l, 'strength': s, 'stance': st, 'label': l} for l, s, st in e['lenses']]
         for r in EVID.get(e['slug'], {}).values():  # tags the evidence pass added
             if r.get('new') and r.get('why') and not any(L['lens'] == r['lens'] for L in lenses):
                 ch = r.get('change') or {}
-                lenses.append({'lens': r['lens'], 'strength': ch.get('strength', r.get('strength', 5)), 'stance': ch.get('stance', r.get('stance', 'Critiqued')),
-                               'label': r['lens'], 'added': ch.get('note', 'Added after checking the evidence.'), 'ev': {k: r[k] for k in ('why', 'basis', 'where', 'quote', 'quote_where', 'src') if r.get(k)}})
+                lenses.append(
+                    {
+                        'lens': r['lens'],
+                        'strength': ch.get('strength', r.get('strength', 5)),
+                        'stance': ch.get('stance', r.get('stance', 'Critiqued')),
+                        'label': r['lens'],
+                        'added': ch.get('note', 'Added after checking the evidence.'),
+                        'ev': {
+                            k: r[k]
+                            for k in ('why', 'basis', 'where', 'quote', 'quote_where', 'src')
+                            if r.get(k)
+                        },
+                    }
+                )
         for L in lenses:  # evidence pass: why each for/against tag is there (scripts/classics/evidence/)
             x = EVID.get(e['slug'], {}).get(L['lens'])
-            if not x or L.get('added'): continue
+            if not x or L.get('added'):
+                continue
             ch = x.get('change') or {}
             if ch:
-                L['was'] = f"{L['stance']} {L['strength']}"
+                L['was'] = f'{L["stance"]} {L["strength"]}'
                 L['stance'], L['strength'] = ch.get('stance', L['stance']), ch.get('strength', L['strength'])
                 L['changed'] = ch.get('note', '')
             L['ev'] = {k: x[k] for k in ('why', 'basis', 'where', 'quote', 'quote_where', 'src') if x.get(k)}
-        dom = ', '.join(l['lens'] for l in sorted([x for x in lenses if x['stance'].startswith('Affirm')], key=lambda x: -x['strength'])[:2])
+        dom = ', '.join(
+            l['lens']
+            for l in sorted(
+                [x for x in lenses if x['stance'].startswith('Affirm')], key=lambda x: -x['strength']
+            )[:2]
+        )
         style, preach, opp, ev, pers = e['delivery']
-        entry = {'anilist_id': e['id'], 'title': e['title'], 'label': 'Quick read (from summaries)', 'confidence': e.get('confidence', 'medium'),
-                 'sources': e.get('sources', []), 'premise': e['premise'], 'life_message': e['life'], 'overall': e['overall'],
-                 'content': [{'category': c, 'score': s, 'framing': fm, 'note': n} for c, s, fm, n in e['content']],
-                 'lenses': lenses, 'dominant': dom,
-                 'axes': dict(zip(['economic', 'social', 'cultural', 'community'], e['axes'])),
-                 'foundations': dict(zip(['care', 'loyalty', 'fairness', 'sanctity', 'authority', 'liberty'], e['found'])),
-                 'frames': fr,
-                 'delivery': {'style': style, 'preachiness': preach, 'opposing_views': opp, 'evidence': ev,
-                              'personified': [{'character': a, 'ideology': b, 'role': c, 'treatment': d} for a, b, c, d in pers]},
-                 'winners_losers': e['winners'], 'to_verify': e.get('verify', []), 'slug': e['slug'], 'quick': True,
-                 'markdown_file': None, 'understated': []}
+        entry = {
+            'anilist_id': e['id'],
+            'title': e['title'],
+            'label': 'Quick read (from summaries)',
+            'confidence': e.get('confidence', 'medium'),
+            'sources': e.get('sources', []),
+            'premise': e['premise'],
+            'life_message': e['life'],
+            'overall': e['overall'],
+            'content': [
+                {'category': c, 'score': s, 'framing': fm, 'note': n} for c, s, fm, n in e['content']
+            ],
+            'lenses': lenses,
+            'dominant': dom,
+            'axes': dict(zip(['economic', 'social', 'cultural', 'community'], e['axes'])),
+            'foundations': dict(
+                zip(['care', 'loyalty', 'fairness', 'sanctity', 'authority', 'liberty'], e['found'])
+            ),
+            'frames': fr,
+            'delivery': {
+                'style': style,
+                'preachiness': preach,
+                'opposing_views': opp,
+                'evidence': ev,
+                'personified': [
+                    {'character': a, 'ideology': b, 'role': c, 'treatment': d} for a, b, c, d in pers
+                ],
+            },
+            'winners_losers': e['winners'],
+            'to_verify': e.get('verify', []),
+            'slug': e['slug'],
+            'quick': True,
+            'markdown_file': None,
+            'understated': [],
+        }
         pg = e.get('pg') or (int(ol['id_project_gutenberg'][0]) if ol.get('id_project_gutenberg') else None)
-        cover = f"https://covers.openlibrary.org/b/id/{ol['cover_i']}-M.jpg" if ol.get('cover_i') else None
-        series.append({'id': e['id'], 'title': e['title'], 'romaji': e['title'], 'native': e['author'], 'orig': e.get('native'), 'year': e['year'], 'yearLabel': (f"about {-e['year']} BC" if e['year'] < 0 else None),
-                       'status': 'FINISHED', 'volumes': None, 'genres': e.get('genres', []), 'cover': cover,
-                       'popularity': ol.get('readinglog_count') or 0, 'adult': False, 'adult_reason': None, 'warning': e.get('warning'),
-                       'publishers': [{'name': p, 'notes': ''} for p in e.get('editions', [])], 'mdex_rating': None,
-                       'creators': [{'name': e['author'], 'role': 'Author'}], 'band_floor': e.get('band_floor'),
-                       'signals': {}, 'mu_signals': [], 'themes': [], 'tier': 'Quick read', 'pubrating': None, 'entry': entry,
-                       'lang': e.get('lang'), 'pages': ol.get('number_of_pages_median'), 'ol': ol.get('key'),
-                       'wiki': next((s for s in e.get('sources', []) if 'wikipedia.org' in s), None),
-                       'grades': GRADES.get(e['slug']), 'kind': e['_kind']})
+        cover = f'https://covers.openlibrary.org/b/id/{ol["cover_i"]}-M.jpg' if ol.get('cover_i') else None
+        series.append(
+            {
+                'id': e['id'],
+                'title': e['title'],
+                'romaji': e['title'],
+                'native': e['author'],
+                'orig': e.get('native'),
+                'year': e['year'],
+                'yearLabel': (f'about {-e["year"]} BC' if e['year'] < 0 else None),
+                'status': 'FINISHED',
+                'volumes': None,
+                'genres': e.get('genres', []),
+                'cover': cover,
+                'popularity': ol.get('readinglog_count') or 0,
+                'adult': False,
+                'adult_reason': None,
+                'warning': e.get('warning'),
+                'publishers': [{'name': p, 'notes': ''} for p in e.get('editions', [])],
+                'mdex_rating': None,
+                'creators': [{'name': e['author'], 'role': 'Author'}],
+                'band_floor': e.get('band_floor'),
+                'signals': {},
+                'mu_signals': [],
+                'themes': [],
+                'tier': 'Quick read',
+                'pubrating': None,
+                'entry': entry,
+                'lang': e.get('lang'),
+                'pages': ol.get('number_of_pages_median'),
+                'ol': ol.get('key'),
+                'wiki': next((s for s in e.get('sources', []) if 'wikipedia.org' in s), None),
+                'grades': GRADES.get(e['slug']),
+                'kind': e['_kind'],
+            }
+        )
         outlook[str(e['id'])] = {'o': e['outlook'], 'hope': e['hope'], 'hh': 1}
-        g, w, a, c = e['F']['Techno-Puritan']; tp[str(e['id'])] = {'frame': 'Techno-Puritan', 'grade': g, 'aligns': a, 'concerns': c}
+        g, w, a, c = e['F']['Techno-Puritan']
+        tp[str(e['id'])] = {'frame': 'Techno-Puritan', 'grade': g, 'aligns': a, 'concerns': c}
         p = []
         if e.get('copyright'):
-            p.append({'src': 'shop', 'url': '../#visit', 'note': e.get('copyright_note')}); pg = None
-        if pg: p.append({'src': 'gutenberg', 'url': f'https://www.gutenberg.org/ebooks/{pg}'})
-        if ol.get('id_standard_ebooks') and not e.get('copyright'): p.append({'src': 'standard', 'url': 'https://standardebooks.org/ebooks/' + ol['id_standard_ebooks'][0]})
-        if p: prev[str(e['id'])] = p
+            p.append({'src': 'shop', 'url': '../#visit', 'note': e.get('copyright_note')})
+            pg = None
+        if pg:
+            p.append({'src': 'gutenberg', 'url': f'https://www.gutenberg.org/ebooks/{pg}'})
+        if ol.get('id_standard_ebooks') and not e.get('copyright'):
+            p.append(
+                {'src': 'standard', 'url': 'https://standardebooks.org/ebooks/' + ol['id_standard_ebooks'][0]}
+            )
+        if p:
+            prev[str(e['id'])] = p
         t = talking_for(e)
-        if t: talking[e['slug']] = {'talking': t}
+        if t:
+            talking[e['slug']] = {'talking': t}
     CACHE.parent.mkdir(parents=True, exist_ok=True)
     json.dump(cache, open(CACHE, 'w'), indent=0, ensure_ascii=False)
     keep = ['lenses', 'frames', 'groups', 'dims', 'clusters', 'heritage', 'categories']
     data = {'built': built, **{k: md[k] for k in keep}, 'series': series}
-    realign = {'built': built, 'frames': mr['frames'], 'guides': mr['guides'], 'lenses': mr['lenses'], 'lens_rows': mr['lens_rows'],
-               'retire_lenses': mr['retire_lenses'], 'series': {}, 'talking': {}, 'entries': {}, 'reasons': {}, 'outlook': {},
-               'adult': {}, 'exclude': [], 'unadult': []}
+    realign = {
+        'built': built,
+        'frames': mr['frames'],
+        'guides': mr['guides'],
+        'lenses': mr['lenses'],
+        'lens_rows': mr['lens_rows'],
+        'retire_lenses': mr['retire_lenses'],
+        'series': {},
+        'talking': {},
+        'entries': {},
+        'reasons': {},
+        'outlook': {},
+        'adult': {},
+        'exclude': [],
+        'unadult': [],
+    }
     reasons = {'frames': mre['frames'], 'entries': talking}
-    tpo = {'name': mtp['name'], 'built': built, 'guide': mtp['guide'], 'weights': mtp['weights'], 'grades': tp}
-    out = {'data.json': data, 'data.slim.json': data, 'realign.json': realign, 'realign.slim.json': realign, 'reasons.json': reasons,
-           'outlook.json': {'built': built, 'note': 'Outlook per book: h hopeful, m bittersweet, b bleak.', 'series': outlook},
-           'technopuritan.json': tpo, 'previews.json': prev}
+    tpo = {
+        'name': mtp['name'],
+        'built': built,
+        'guide': mtp['guide'],
+        'weights': mtp['weights'],
+        'grades': tp,
+    }
+    out = {
+        'data.json': data,
+        'data.slim.json': data,
+        'realign.json': realign,
+        'realign.slim.json': realign,
+        'reasons.json': reasons,
+        'outlook.json': {
+            'built': built,
+            'note': 'Outlook per book: h hopeful, m bittersweet, b bleak.',
+            'series': outlook,
+        },
+        'technopuritan.json': tpo,
+        'previews.json': prev,
+    }
     for name, obj in out.items():
         json.dump(obj, open(CG / name, 'w'), ensure_ascii=False, separators=(',', ':'))
     print(f'classics_build: {len(series)} books -> {CG}')
+
 
 if __name__ == '__main__':
     main()

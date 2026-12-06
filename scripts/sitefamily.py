@@ -12,25 +12,32 @@ Applies the design principles from the manga-guide app (Laws of UX):
 Idempotent: re-run after any page is rebuilt (the foraging pages are generated).
   python3 scripts/sitefamily.py [path/to/shop-repo] [path/to/canopy-stays-repo]
 """
-import os, re, sys, glob, html
+
+import glob
+import html
+import os
+import re
+import sys
 
 SHOP = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(__file__), '..'))
-STAYS = os.path.abspath(sys.argv[2]) if len(sys.argv) > 2 else os.path.join(os.path.dirname(SHOP), 'canopy-stays')
+STAYS = (
+    os.path.abspath(sys.argv[2]) if len(sys.argv) > 2 else os.path.join(os.path.dirname(SHOP), 'canopy-stays')
+)
 WWW = 'https://www.theblessedfigtree.com'
 
 # One list, one order, one name per place.  key -> (label, url)
 SITES = [
-    ('visit',    'Visit the bookstore',           WWW + '/#visit'),
-    ('stay',     'Stay upstairs',                 'https://stays.theblessedfigtree.com/'),
-    ('manga',    'Manga guide for parents',       WWW + '/manga-guide/'),
-    ('classics', 'Classics guide for families',   WWW + '/classics-guide/'),
-    ('books',    'Old book guide',                WWW + '/book-guide/'),
-    ('forage',   'Foraging Langlade County',      WWW + '/foraging/'),
-    ('almanac',  'Antigo Almanac',                WWW + '/almanac/'),
-    ('game',     'Play The Unwritten',            WWW + '/unwritten/'),
-    ('goose',    'Meet Goose Goose',              WWW + '/goose.html'),
-    ('merch',    'Shirts, stickers and puzzles',  'https://the-blessed-fig-tree-llc-shop.fourthwall.com'),
-    ('support',  'Support the shop on PayPal',    'https://www.paypal.me/blessedfigtree'),
+    ('visit', 'Visit the bookstore', WWW + '/#visit'),
+    ('stay', 'Stay upstairs', 'https://stays.theblessedfigtree.com/'),
+    ('manga', 'Manga guide for parents', WWW + '/manga-guide/'),
+    ('classics', 'Classics guide for families', WWW + '/classics-guide/'),
+    ('books', 'Old book guide', WWW + '/book-guide/'),
+    ('forage', 'Foraging Langlade County', WWW + '/foraging/'),
+    ('almanac', 'Antigo Almanac', WWW + '/almanac/'),
+    ('game', 'Play The Unwritten', WWW + '/unwritten/'),
+    ('goose', 'Meet Goose Goose', WWW + '/goose.html'),
+    ('merch', 'Shirts, stickers and puzzles', 'https://the-blessed-fig-tree-llc-shop.fourthwall.com'),
+    ('support', 'Support the shop on PayPal', 'https://www.paypal.me/blessedfigtree'),
 ]
 EXTERNAL = ('merch', 'support')
 
@@ -55,12 +62,14 @@ def family_html(current, wrap=False):
         cur = ' aria-current="page"' if key == current else ''
         ext = ' target="_blank" rel="noopener"' if key in EXTERNAL else ''
         lis.append(f'<li><a href="{url}"{cur}{ext}>{html.escape(label)}</a></li>')
-    nav = ('<div class="bft-family" role="navigation" aria-label="All Blessed Fig Tree sites">'
-           '<p class="bft-h">More from The Blessed Fig Tree</p>'
-           f'<ul>{"".join(lis)}</ul>'
-           '<p class="bft-end">Everything on these sites is free. Support helps pay for all of it. '
-           'Come see us at 800 5th Ave, Antigo, Wisconsin. '
-           f'<a href="{WWW}/#visit">Hours and directions</a></p></div>')
+    nav = (
+        '<div class="bft-family" role="navigation" aria-label="All Blessed Fig Tree sites">'
+        '<p class="bft-h">More from The Blessed Fig Tree</p>'
+        f'<ul>{"".join(lis)}</ul>'
+        '<p class="bft-end">Everything on these sites is free. Support helps pay for all of it. '
+        'Come see us at 800 5th Ave, Antigo, Wisconsin. '
+        f'<a href="{WWW}/#visit">Hours and directions</a></p></div>'
+    )
     if wrap:
         nav = f'<div class="bft-wrap">{nav}</div>'
     return f'<!-- bft-family:start --><style>{FAMILY_CSS}</style>{nav}<!-- bft-family:end -->'
@@ -70,23 +79,31 @@ def family_html(current, wrap=False):
 # desktop look of each site stays exactly as it was.
 TOUCH = '@media (pointer:coarse),(max-width:760px){%s}'
 SOCIAL = 'footer .lines a{display:inline-flex;align-items:center;min-height:44px}'
-LEAFLET = ('.leaflet-touch .leaflet-bar a,.leaflet-bar a{width:44px;height:44px;line-height:44px;font-size:22px}'
-           '.leaflet-control-attribution a{display:inline-block;padding:2px 0}')
+LEAFLET = (
+    '.leaflet-touch .leaflet-bar a,.leaflet-bar a{width:44px;height:44px;line-height:44px;font-size:22px}'
+    '.leaflet-control-attribution a{display:inline-block;padding:2px 0}'
+)
 UX = {
-    'home':    SOCIAL,
-    'almanac': SOCIAL + '.menu-btn{min-height:44px}.wordmark{display:inline-flex;align-items:center;min-height:44px}',
-    'goose':   '#opskip{min-height:44px}section li>a,.src a{display:inline-block;padding:11px 0;margin:-11px 0}',
-    'manga':   '.brand{display:inline-flex;align-items:center;min-height:44px}#foot a{display:inline-block;padding:12px 0}',
-    'fhome':   'nav.jump a{display:inline-flex;align-items:center;min-height:44px}li>a,.sp b a{display:inline-block;padding:11px 0;margin:-11px 0}',
-    'map':     '.chip,a.home{min-height:44px}select{min-height:44px}' + LEAFLET,
-    'place':   'nav a{display:inline-flex;align-items:center;min-height:44px}li>a{display:inline-block;padding:4px 0}' + LEAFLET,
-    'fguide':  ('nav.top a{display:inline-flex;align-items:center;min-height:44px}'
-                'main button,.filters button,button{min-height:44px}#q{min-height:44px;font-size:16px}'
-                'li>a{display:inline-block;padding:4px 0}.next a{display:inline-flex;align-items:center;min-height:44px}'),
-    'fdoc':    'nav a{display:inline-flex;align-items:center;min-height:44px}li>a{display:inline-block;padding:4px 0}',
-    'gguide':  'footer a{display:inline-flex;align-items:center;min-height:44px}',
-    'stays':   (SOCIAL + '.menu-btn{min-height:44px}.btn.sm{min-height:44px;min-width:44px}.mo{min-height:44px}'
-                'input[type=checkbox]{width:24px;height:24px}a.fd{min-width:44px;min-height:44px}a.mark{display:inline-flex;align-items:center;min-height:44px}'),
+    'home': SOCIAL,
+    'almanac': SOCIAL
+    + '.menu-btn{min-height:44px}.wordmark{display:inline-flex;align-items:center;min-height:44px}',
+    'goose': '#opskip{min-height:44px}section li>a,.src a{display:inline-block;padding:11px 0;margin:-11px 0}',
+    'manga': '.brand{display:inline-flex;align-items:center;min-height:44px}#foot a{display:inline-block;padding:12px 0}',
+    'fhome': 'nav.jump a{display:inline-flex;align-items:center;min-height:44px}li>a,.sp b a{display:inline-block;padding:11px 0;margin:-11px 0}',
+    'map': '.chip,a.home{min-height:44px}select{min-height:44px}' + LEAFLET,
+    'place': 'nav a{display:inline-flex;align-items:center;min-height:44px}li>a{display:inline-block;padding:4px 0}'
+    + LEAFLET,
+    'fguide': (
+        'nav.top a{display:inline-flex;align-items:center;min-height:44px}'
+        'main button,.filters button,button{min-height:44px}#q{min-height:44px;font-size:16px}'
+        'li>a{display:inline-block;padding:4px 0}.next a{display:inline-flex;align-items:center;min-height:44px}'
+    ),
+    'fdoc': 'nav a{display:inline-flex;align-items:center;min-height:44px}li>a{display:inline-block;padding:4px 0}',
+    'gguide': 'footer a{display:inline-flex;align-items:center;min-height:44px}',
+    'stays': (
+        SOCIAL + '.menu-btn{min-height:44px}.btn.sm{min-height:44px;min-width:44px}.mo{min-height:44px}'
+        'input[type=checkbox]{width:24px;height:24px}a.fd{min-width:44px;min-height:44px}a.mark{display:inline-flex;align-items:center;min-height:44px}'
+    ),
 }
 
 
@@ -111,7 +128,15 @@ def apply(path, current, kind, where):
         body = m.group(2)
         # the family list replaces these one-off lines
         body = re.sub(r'\s*<div>(Shop online|Our porch guardian):.*?</div>', '', body)
-        s = s[:m.start(2)] + body.rstrip() + '\n        ' + family_html(current) + '\n      ' + s[m.start(3):m.end(3)].lstrip() + s[m.end(3):]
+        s = (
+            s[: m.start(2)]
+            + body.rstrip()
+            + '\n        '
+            + family_html(current)
+            + '\n      '
+            + s[m.start(3) : m.end(3)].lstrip()
+            + s[m.end(3) :]
+        )
     elif where == 'footer':
         i = s.find('</footer>')
         assert i > 0, path
@@ -131,7 +156,7 @@ def main():
     jobs = [
         (J('index.html'), None, 'home', 'lines'),
         (J('almanac', 'index.html'), 'almanac', 'almanac', 'lines'),
-        (J('goose.html'), 'goose', 'goose', None),          # has its own family list; see fix_goose
+        (J('goose.html'), 'goose', 'goose', None),  # has its own family list; see fix_goose
         (J('manga-guide', 'index.html'), 'manga', 'manga', 'body'),
         (J('classics-guide', 'index.html'), 'classics', 'manga', 'body'),
         (J('book-guide', 'index.html'), 'books', 'manga', 'body'),
@@ -141,13 +166,19 @@ def main():
     ]
     for p in sorted(glob.glob(J('foraging', 'places', '*', 'index.html'))):
         jobs.append((p, 'forage', 'place', 'footer'))
-    for p in sorted(glob.glob(J('foraging', 'field-guide', '*', 'index.html'))) + [J('foraging', 'field-guide', 'index.html')]:
+    for p in sorted(glob.glob(J('foraging', 'field-guide', '*', 'index.html'))) + [
+        J('foraging', 'field-guide', 'index.html')
+    ]:
         jobs.append((p, 'forage', 'fguide', 'footer'))
     for p in sorted(glob.glob(J('foraging', '*', 'index.html'))):
-        if os.path.basename(os.path.dirname(p)) not in ('map', 'field-guide', 'places') and p not in [j[0] for j in jobs]:
+        if os.path.basename(os.path.dirname(p)) not in ('map', 'field-guide', 'places') and p not in [
+            j[0] for j in jobs
+        ]:
             jobs.append((p, 'forage', 'fdoc', 'footer'))
     if os.path.exists(J('foraging', 'places', 'index.html')):
-        jobs.append((J('foraging', 'places', 'index.html'), 'forage', 'fdoc', 'footer'))  # not matched by either glob
+        jobs.append(
+            (J('foraging', 'places', 'index.html'), 'forage', 'fdoc', 'footer')
+        )  # not matched by either glob
     if os.path.isdir(STAYS):
         jobs.append((os.path.join(STAYS, 'index.html'), 'stay', 'stays', 'lines'))
     n = 0
@@ -182,7 +213,7 @@ def fix_goose(path):
         ext = ' target="_blank" rel="noopener"' if k in EXTERNAL else ''
         lis.append(f'<li><a href="{url}"{ext}><span>{html.escape(label)}</span></a></li>')
     new = '\n        ' + '\n        '.join(lis) + '\n      '
-    s2 = s[:m.start(2)] + new + s[m.end(2):]
+    s2 = s[: m.start(2)] + new + s[m.end(2) :]
     if s2 != s:
         open(path, 'w', encoding='utf-8').write(s2)
         return True
@@ -194,7 +225,13 @@ def fix_gguide(path):
     m = re.search(r'<footer>(.*?)</footer>', s, re.S)
     if not m:
         return False
-    s2 = s[:m.start()] + '<footer><span>The Blessed Fig Tree, 800 5th Ave, Antigo, WI</span>' + family_html('game') + '</footer>' + s[m.end():]
+    s2 = (
+        s[: m.start()]
+        + '<footer><span>The Blessed Fig Tree, 800 5th Ave, Antigo, WI</span>'
+        + family_html('game')
+        + '</footer>'
+        + s[m.end() :]
+    )
     if s2 != s:
         open(path, 'w', encoding='utf-8').write(s2)
         return True

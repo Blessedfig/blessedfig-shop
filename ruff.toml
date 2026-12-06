@@ -1,0 +1,8 @@
+line-length = 110
+
+[format]
+quote-style = "single"
+
+[lint]
+select = ["E", "F", "W", "B", "I"]
+ignore = ["E501", "E701", "E702", "E731", "E741"]

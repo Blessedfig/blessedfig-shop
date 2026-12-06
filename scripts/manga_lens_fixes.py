@@ -3,7 +3,10 @@
 The page applies them at load time (applyRealign), after deep entries replace quick reads; data.json is never edited.
 Dec 5, 2026: the Naturalism audit (/home/claude/audits/manga_naturalism.md): 56 drops, 7 stance/strength fixes.
 Re-run after deep/realign/merge.py, then scripts/manga_slim.py."""
-import json, os
+
+import json
+import os
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 fx = json.load(open(os.path.join(ROOT, 'scripts/manga/lens_fixes.json')))
 p = os.path.join(ROOT, 'manga-guide/realign.json')

@@ -13,23 +13,35 @@ What it does
   and map keys start folded behind a Key button, so the map gets the first screen.
 - Safety: the mushroom expert-ID line and Poison Control on every page that names mushrooms.
 """
-import glob, os, re, sys
+
+import glob
+import os
+import re
 
 SHOP = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 F = os.path.join(SHOP, 'foraging')
 
-NAV = [('home', 'foraging/', 'Foraging home'), ('map', 'foraging/map/', 'County map'),
-       ('places', 'foraging/places/', 'Places'), ('field', 'foraging/field-guide/', 'Field guide'),
-       ('harvest', 'foraging/guide/', 'Harvest guide'), ('shop', './', 'Bookstore')]
+NAV = [
+    ('home', 'foraging/', 'Foraging home'),
+    ('map', 'foraging/map/', 'County map'),
+    ('places', 'foraging/places/', 'Places'),
+    ('field', 'foraging/field-guide/', 'Field guide'),
+    ('harvest', 'foraging/guide/', 'Harvest guide'),
+    ('shop', './', 'Bookstore'),
+]
 
-SAFE = ('<b>Mushrooms:</b> never eat a wild mushroom unless an experienced identifier has checked it '
-        'in person. Learn each plant in person too. Poison Control: '
-        '<a href="tel:18002221222">1-800-222-1222</a>.')
+SAFE = (
+    '<b>Mushrooms:</b> never eat a wild mushroom unless an experienced identifier has checked it '
+    'in person. Learn each plant in person too. Poison Control: '
+    '<a href="tel:18002221222">1-800-222-1222</a>.'
+)
 
-END = ('<aside class="fend" aria-label="Take it with you"><h2>Take it with you</h2>'
-       '<p>Every <a href="foraging/places/">place map</a> prints on two pages, with the rules for that land and every way in. '
-       'Want a book for the woods? Stop by The Blessed Fig Tree, 800 5th Ave, Antigo, and see what is on the shelf. '
-       '<a href="https://www.theblessedfigtree.com/#visit">Hours and directions</a></p></aside>')
+END = (
+    '<aside class="fend" aria-label="Take it with you"><h2>Take it with you</h2>'
+    '<p>Every <a href="foraging/places/">place map</a> prints on two pages, with the rules for that land and every way in. '
+    'Want a book for the woods? Stop by The Blessed Fig Tree, 800 5th Ave, Antigo, and see what is on the shelf. '
+    '<a href="https://www.theblessedfigtree.com/#visit">Hours and directions</a></p></aside>'
+)
 
 CSS = r"""
 .fnav{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0;padding:0}
@@ -111,8 +123,12 @@ def nav_html(cur, sub=False, extra=''):
     for k, href, label in NAV:
         cu = ' aria-current="%s"' % ('true' if sub else 'page') if k == cur else ''
         out.append(f'<a href="{href}"{cu}>{label}</a>')
-    return ('<!-- forage-nav:start --><nav class="fnav" aria-label="Foraging pages">'
-            + ''.join(out) + extra + '</nav><!-- forage-nav:end -->')
+    return (
+        '<!-- forage-nav:start --><nav class="fnav" aria-label="Foraging pages">'
+        + ''.join(out)
+        + extra
+        + '</nav><!-- forage-nav:end -->'
+    )
 
 
 def apply(path, cur, sub=False, extra='', is_map=False, safe=None):
@@ -120,7 +136,9 @@ def apply(path, cur, sub=False, extra='', is_map=False, safe=None):
     # 1. one nav: swap the old nav (or our earlier one) for the shared nav
     nav = nav_html(cur, sub, extra)
     if '<!-- forage-nav:start -->' in s:
-        s = re.sub(r'<!-- forage-nav:start -->.*?<!-- forage-nav:end -->', lambda m: nav, s, count=1, flags=re.S)
+        s = re.sub(
+            r'<!-- forage-nav:start -->.*?<!-- forage-nav:end -->', lambda m: nav, s, count=1, flags=re.S
+        )
     elif is_map:
         s, n = re.subn(r'(?:<a class="home"[^>]*>.*?</a>\s*)+', lambda m: nav, s, count=1, flags=re.S)
         assert n, path
@@ -157,20 +175,32 @@ def front(path):
     """The front page keeps its hero buttons as its nav; same names, plus the safety line up top."""
     s0 = s = open(path, encoding='utf-8').read()
     if '<!-- forage-hero:start -->' not in s:  # first run: drop the old hero buttons
-        s = re.sub(r'<a class="cta" href="foraging/map/">.*?(?=\s*</div></section>)',
-                   '', s, count=1, flags=re.S)
-    hero = ('<!-- forage-hero:start --><a class="cta" href="foraging/map/">Open the county map</a>'
-            '<a class="cta ghost" href="foraging/places/">Places</a>'
-            '<a class="cta ghost" href="foraging/field-guide/">Field guide</a>'
-            '<a class="cta ghost" href="foraging/guide/">Harvest guide</a>'
-            '<p class="fsafe" style="margin-top:14px">' + SAFE + ' <a href="#rules">The rules in one minute</a>.</p>'
-            '<!-- forage-hero:end -->')
+        s = re.sub(
+            r'<a class="cta" href="foraging/map/">.*?(?=\s*</div></section>)', '', s, count=1, flags=re.S
+        )
+    hero = (
+        '<!-- forage-hero:start --><a class="cta" href="foraging/map/">Open the county map</a>'
+        '<a class="cta ghost" href="foraging/places/">Places</a>'
+        '<a class="cta ghost" href="foraging/field-guide/">Field guide</a>'
+        '<a class="cta ghost" href="foraging/guide/">Harvest guide</a>'
+        '<p class="fsafe" style="margin-top:14px">'
+        + SAFE
+        + ' <a href="#rules">The rules in one minute</a>.</p>'
+        '<!-- forage-hero:end -->'
+    )
     if '<!-- forage-hero:start -->' in s:
-        s = re.sub(r'<!-- forage-hero:start -->.*?<!-- forage-hero:end -->', lambda m: hero, s, count=1, flags=re.S)
+        s = re.sub(
+            r'<!-- forage-hero:start -->.*?<!-- forage-hero:end -->', lambda m: hero, s, count=1, flags=re.S
+        )
     else:
         s = s.replace('</div></section>', hero + '</div></section>', 1)
-    s = put(s, 'forage-ux', '<style>' + CSS + '.hero .fsafe{font-size:.95rem;max-width:46em}'
-            '.cta{min-height:44px;display:inline-flex;align-items:center}</style>', '</head>')
+    s = put(
+        s,
+        'forage-ux',
+        '<style>' + CSS + '.hero .fsafe{font-size:.95rem;max-width:46em}'
+        '.cta{min-height:44px;display:inline-flex;align-items:center}</style>',
+        '</head>',
+    )
     if s != s0:
         open(path, 'w', encoding='utf-8').write(s)
         return 1
@@ -186,11 +216,13 @@ def main():
     n += apply(J('field-guide', 'index.html'), 'field')
     pages = 3
     for p in sorted(glob.glob(J('field-guide', '*', 'index.html'))):
-        n += apply(p, 'field', sub=True); pages += 1
+        n += apply(p, 'field', sub=True)
+        pages += 1
     n += apply(J('places', 'index.html'), 'places', safe=('<main>', 'after'))
     pr = '<a href="#" class="noprint" onclick="window.print();return false">Print this map</a>'
     for p in sorted(glob.glob(J('places', '*', 'index.html'))):
-        n += apply(p, 'places', sub=True, extra=pr, safe=('<!-- forage-end:start -->', 'before')); pages += 1
+        n += apply(p, 'places', sub=True, extra=pr, safe=('<!-- forage-end:start -->', 'before'))
+        pages += 1
     print(f'{n} files changed, {pages + 2} pages checked')
 
 
