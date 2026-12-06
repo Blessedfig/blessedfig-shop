@@ -110,7 +110,7 @@ MODES.create = {
         : CR.play === 'explore' ? 'EXPLORE TOWN: just the town, as the Antigo Red Robin. No battles, no story: walk real Antigo and see what is here.'
         : '')
       : CR.row === 1 ? (typeof IS_TOUCH !== 'undefined' && IS_TOUCH ? 'Tap A to type a name.' : 'Type a name. Backspace erases. Arrows move on.')
-      : CR.row === 2 ? (CR.play === 'story' ? 'Your look. (Your own sprite sheets will add more.)' : CR.play === 'explore' ? 'In Explore Town you are the Robin: the town\'s own collective character.' : 'Who runs the store.')
+      : CR.row === 2 ? (CR.play === 'story' ? 'Your look.' : CR.play === 'explore' ? 'In Explore Town you are the Robin: the town\'s own collective character.' : 'Who runs the store.')
       : CR.row === 3 ? (CR.play !== 'story' ? 'Only the story has a mature setting.' : CR.mature ? 'Mature: the inward fights hit harder. Horror, drinking, grief and faith argued hard, with no padding. Never sexual.' : 'Standard: teen and up. The real town, honestly, and the inward fights with a lighter hand.')
       : CR.play === 'story' ? 'A to begin, in your room.' : CR.play === 'explore' ? 'A to begin, outside the bookstore.' : 'A to open the store.';
     win(20, 162, SW - 40, 56); wrap(help, SW - 60, SMALL).slice(0, 4).forEach((l, i) => txt(l, 30, 172 + i * 10, '#fff', 'left', SMALL));

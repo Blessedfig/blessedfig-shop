@@ -67,7 +67,7 @@ function battleStart(form, opt) {
   for (const u of foeUnits()) { if (seenNames[u.id]) continue; seenNames[u.id] = 1; intro.push(...u.f.intro.slice(0, 2)); if (u.f.rule && u.f.rule.tell) intro.push('RULE: ' + u.f.rule.tell); }
   if (BT.first === 'party') intro.push('You caught it from behind. You move first!');
   if (BT.first === 'foes') intro.push('It caught you off guard!');
-  BT.intro = intro;
+  BT.intro = intro.filter(s => typeof pubText !== 'function' || pubText(s) !== '');
   if (typeof SND !== 'undefined') SND.battle(BT.boss);
   setMode('battle');
 }

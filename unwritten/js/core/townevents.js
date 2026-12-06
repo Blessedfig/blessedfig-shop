@@ -25,10 +25,11 @@ function eventState(ev) {   // 'live' on the day (an hour early to set up, until
   if (days === 0) return n.hr >= ev.from - 1 && n.hr < 19.5 ? 'live' : n.hr < ev.from - 1 ? 'soon' : null;
   return days > 0 && days <= (ev.lead || 0) ? 'soon' : null;
 }
-// ---------- Christian's REDHOT20 coupon (Dec 1): 20% off in the store through Dec 31, 2026, hidden in the Palace lobby ----------
+// ---------- Christian's store coupon hunt (Dec 1), hidden in the Palace lobby. Turned OFF Dec 6 at Christian's request. ----------
+// To bring it back: put the code in REDHOT.code, set REDHOT.on = true, and restore the home-page banner sentence.
 // It hangs on the antler of the second mounted deer head (lobby wall, x 4). Hints come from the cook-off volunteer and booths.
-const REDHOT = { code: 'REDHOT20', last: '2026-12-31' };
-const redhotOn = () => antigoNow().day <= REDHOT.last;
+const REDHOT = { on: false, code: '', last: '2026-12-31' };
+const redhotOn = () => REDHOT.on && !!REDHOT.code && antigoNow().day <= REDHOT.last;
 const REDHOT_HINTS = ['Rumor going around: somebody hid a coupon for the bookstore on Fifth Avenue. Somewhere you go to see a picture show.',
   'Check the Palace lobby. The ones on the wall have been watching the popcorn for years.',
   'Antlers make a pretty good coat hook. Or a ticket hook.',
@@ -36,7 +37,7 @@ const REDHOT_HINTS = ['Rumor going around: somebody hid a coupon for the booksto
 { const _pl = palLook; palLook = function (x, y) {
     if (redhotOn() && y === 36 && x === 4 && palT(x, y) === 'W') {
       const first = !G.redhot; G.redhot = 1; saveGame();
-      return say([['', 'A mounted deer head. Somebody has hung a ticket stub on one antler.'], ['', 'You lift it off. On the back, in pen: REDHOT20.'],
+      return say([['', 'A mounted deer head. Somebody has hung a ticket stub on one antler.'], ['', 'You lift it off. On the back, in pen: ' + REDHOT.code + '.'],
         ['', 'Show it at The Blessed Fig Tree, 800 Fifth Avenue, for 20% off. In the store only, good through December 31, 2026.']]
         .concat(first ? [['', 'You hang the stub back on the antler for the next person. You will remember the code.']] : []));
     }

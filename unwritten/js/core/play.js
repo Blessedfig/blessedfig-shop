@@ -52,7 +52,11 @@ function facing() { const [dx, dy] = DIRS[G.dir]; return [G.x + dx, G.y + dy]; }
 
 // ---------- dialog: a queue of lines with an optional speaker, then optional choices ----------
 let DLG = null;
-function say(lines, then) { DLG = { lines: lines.map(l => typeof l === 'string' ? ['', l] : l), i: 0, ch: 0, then, opts: null, sel: 0 }; }
+function say(lines, then) {
+  let L = lines.map(l => typeof l === 'string' ? ['', l] : l);
+  const kept = L.filter(l => !Array.isArray(l) || typeof l[1] !== 'string' || pubText(l[1]) !== '');   // drop lines that were only a note to Christian
+  if (kept.length) L = kept;
+  DLG = { lines: L, i: 0, ch: 0, then, opts: null, sel: 0 }; }
 function ask(prompt, opts) { DLG = { lines: [['', prompt]], i: 0, ch: 999, then: null, opts, sel: 0 }; }
 function dlgUpdate() {
   const D = DLG, L = D.lines[D.i]; D.ch += 2;

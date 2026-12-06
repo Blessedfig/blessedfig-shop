@@ -36,9 +36,23 @@ function txt(s, x, y, c = '#fff', al = 'left', f = FONT) {
   ctx.font = f; ctx.textAlign = al; ctx.textBaseline = 'top';
   ctx.fillStyle = '#000'; ctx.fillText(s, x + 1, y + 1); ctx.fillStyle = c; ctx.fillText(s, x, y);
 }
+// Dec 6: notes to Christian, like "(Stand-in: Christian writes this.)", stay in the source for him but never reach players.
+// Add ?notes=1 to the game's address to see them again while writing.
+const SHOW_NOTES = (() => { try { return /[?&]notes=1\b/.test(location.search); } catch (e) { return false; } })();
+function pubText(s) {
+  s = String(s);
+  if (SHOW_NOTES) return s;
+  s = s.replace(/\s*Stand-in[^()]*?(?=\))/g, '')                                  // "(Arrows to walk ... Stand-in opening: Christian writes this.)"
+       .replace(/\s*\([^()]*\b(?:[Ss]tand-ins?|placeholder|Christian (?:writes|will|can))\b[^()]*\)/g, '')   // whole note in brackets
+       .replace(/\s*\((?:Your own sprite sheets will add more\.)\)/g, '')
+       .replace(/ The layout here is a stand-in for now\./g, '')
+       .replace(/[^.!?()]*\bstand-ins? for Christian[^.!?]*[.!?]/g, '')
+       .replace(/\s*\(\s*\)/g, '').replace(/\s+\)/g, ')').replace(/ {2,}/g, ' ').trim();
+  return s;
+}
 function wrap(s, maxW, f = FONT) {
   ctx.font = f; const out = [];
-  for (const para of String(s).split('\n')) {
+  for (const para of pubText(s).split('\n')) {
     let cur = '';
     for (const w of para.split(' ')) {
       const t = cur ? cur + ' ' + w : w;
