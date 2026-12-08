@@ -188,7 +188,10 @@ async def first_load(browser, guide, viewport, mobile=False, with_loading=True):
         s['errors'], s['console'] = run.errors[:], run.console[:]
         run.steps.append(['loading', s])
     gate.set()
-    await page.wait_for_function('() => window.__phase2 === true', timeout=180000)
+    # the first screen is drawn from the small files; the full catalog waits until a page needs it
+    await page.wait_for_function(
+        '() => window.__renders > 0 && !document.querySelector("#app .mload")', timeout=180000
+    )
     await run.settle(800)
     return ctx, page, run
 
