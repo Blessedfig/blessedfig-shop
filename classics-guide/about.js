@@ -1,40 +1,108 @@
 /* The Classics Worldview Guide: "About this guide" (#about).
    Static: it needs none of the catalog data, so it shows at once, even while the catalog is still loading.
-   Plain, neutral words. Hand-written for the classics (Dec 1, 2026); scripts/classics_fork.py leaves this file alone. */
+   Plain, neutral words, hand-written for the classics. index.html loads it and the shared app routes #about to it. */
 (function () {
   'use strict';
   var TERMS = [
-    ['Kinds of classic', [
-      ['Epic', 'A long poem about a hero and the fate of a people, such as the Odyssey. Gods often take part.'],
-      ['Tragedy', 'A story in which a person of real worth falls, often through a flaw or a choice, and the fall teaches something.'],
-      ['Bildungsroman', 'A coming-of-age novel that follows one person from youth into adulthood, such as Jane Eyre or Great Expectations.'],
-      ['Gothic novel', 'Dark houses, secrets, the supernatural or the seemingly supernatural, and dread. Frankenstein and Dracula are Gothic.'],
-      ['Satire', 'Writing that mocks people, customs or ideas to show what is wrong with them, such as Don Quixote or Gulliver’s Travels.'],
-      ['Picaresque', 'The episodic adventures of a likable rogue on the road, such as Huckleberry Finn.'],
-      ['Allegory', 'A story in which characters and events stand for ideas, such as The Pilgrim’s Progress.'],
-      ['Realism', 'The nineteenth-century push to show ordinary life and society as they really were, as in Tolstoy, Eliot or Dickens.']
-    ]],
-    ['How they are told', [
-      ['Narrator', 'Who tells the story. A first-person narrator (“I”) can be honest or not; an unreliable narrator misleads, sometimes without knowing it.'],
-      ['Epistolary novel', 'A novel told in letters or diary entries, such as Dracula and Frankenstein.'],
-      ['Frame story', 'A story inside another story, such as the explorer’s letters that hold Victor Frankenstein’s tale.'],
-      ['Serial', 'Many Victorian novels came out a chapter or two at a time in magazines or monthly parts. That is why Dickens is full of cliffhangers and large casts.']
-    ]],
-    ['Around the books', [
-      ['The canon', 'The books a culture treats as the ones everyone should know. Which books belong is argued over; this guide takes no side and simply describes what each book teaches.'],
-      ['Public domain', 'In the United States, books published before 1931 are now free for anyone to print or share. That is why most of these can be read free online.'],
-      ['Unabridged and abridged', 'Unabridged is the full text. Abridged or “retold” versions cut or rewrite it, often for children. The grades here describe the full book.'],
-      ['Annotated edition', 'An edition with notes on old words, places and customs. For an old book it is often worth the extra cost.'],
-      ['Translation', 'For a book first written in another language, the translator shapes every sentence. Two translations of the same classic can read very differently.']
-    ]]
+    [
+      'Kinds of classic',
+      [
+        [
+          'Epic',
+          'A long poem about a hero and the fate of a people, such as the Odyssey. Gods often take part.',
+        ],
+        [
+          'Tragedy',
+          'A story in which a person of real worth falls, often through a flaw or a choice, and the fall teaches something.',
+        ],
+        [
+          'Bildungsroman',
+          'A coming-of-age novel that follows one person from youth into adulthood, such as Jane Eyre or Great Expectations.',
+        ],
+        [
+          'Gothic novel',
+          'Dark houses, secrets, the supernatural or the seemingly supernatural, and dread. Frankenstein and Dracula are Gothic.',
+        ],
+        [
+          'Satire',
+          'Writing that mocks people, customs or ideas to show what is wrong with them, such as Don Quixote or Gulliver’s Travels.',
+        ],
+        ['Picaresque', 'The episodic adventures of a likable rogue on the road, such as Huckleberry Finn.'],
+        [
+          'Allegory',
+          'A story in which characters and events stand for ideas, such as The Pilgrim’s Progress.',
+        ],
+        [
+          'Realism',
+          'The nineteenth-century push to show ordinary life and society as they really were, as in Tolstoy, Eliot or Dickens.',
+        ],
+      ],
+    ],
+    [
+      'How they are told',
+      [
+        [
+          'Narrator',
+          'Who tells the story. A first-person narrator (“I”) can be honest or not; an unreliable narrator misleads, sometimes without knowing it.',
+        ],
+        ['Epistolary novel', 'A novel told in letters or diary entries, such as Dracula and Frankenstein.'],
+        [
+          'Frame story',
+          'A story inside another story, such as the explorer’s letters that hold Victor Frankenstein’s tale.',
+        ],
+        [
+          'Serial',
+          'Many Victorian novels came out a chapter or two at a time in magazines or monthly parts. That is why Dickens is full of cliffhangers and large casts.',
+        ],
+      ],
+    ],
+    [
+      'Around the books',
+      [
+        [
+          'The canon',
+          'The books a culture treats as the ones everyone should know. Which books belong is argued over; this guide takes no side and simply describes what each book teaches.',
+        ],
+        [
+          'Public domain',
+          'In the United States, books published before 1931 are now free for anyone to print or share. That is why most of these can be read free online.',
+        ],
+        [
+          'Unabridged and abridged',
+          'Unabridged is the full text. Abridged or “retold” versions cut or rewrite it, often for children. The grades here describe the full book.',
+        ],
+        [
+          'Annotated edition',
+          'An edition with notes on old words, places and customs. For an old book it is often worth the extra cost.',
+        ],
+        [
+          'Translation',
+          'For a book first written in another language, the translator shapes every sentence. Two translations of the same classic can read very differently.',
+        ],
+      ],
+    ],
   ];
-  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); };
+  var esc = function (s) {
+    return String(s).replace(/[&<>"]/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+    });
+  };
   window.viewAbout = function () {
     var g = TERMS.map(function (grp) {
-      return '<section class="ab-grp"><h3>' + esc(grp[0]) + '</h3><dl class="ab-terms">' +
-        grp[1].map(function (t) { return '<dt>' + esc(t[0]) + '</dt><dd>' + esc(t[1]) + '</dd>'; }).join('') + '</dl></section>';
+      return (
+        '<section class="ab-grp"><h3>' +
+        esc(grp[0]) +
+        '</h3><dl class="ab-terms">' +
+        grp[1]
+          .map(function (t) {
+            return '<dt>' + esc(t[0]) + '</dt><dd>' + esc(t[1]) + '</dd>';
+          })
+          .join('') +
+        '</dl></section>'
+      );
     }).join('');
-    return '<div class="stack about" style="max-width:72ch">' +
+    return (
+      '<div class="stack about" style="max-width:72ch">' +
       '<h1>About the Classics Worldview Guide</h1>' +
       '<p class="lede">The great old books still shape how people think about love, duty, God, money and freedom. This guide says plainly what each one holds up as a good life, so your family can choose and talk about them with open eyes.</p>' +
       '<h2>Why we made this guide</h2>' +
@@ -82,9 +150,14 @@
       '<li><b>First editions and value.</b> True first editions of famous classics are rare and costly; most old copies are later printings, book-club editions or school editions, worth more as reading copies than as investments. Condition, dust jackets and signatures matter most.</li>' +
       '</ul>' +
       '<p>For how paper, printing and bindings date and value any book, see our <a href="../book-guide/">Old book guide</a>. Have an old set or a family copy you are curious about? Bring it to The Blessed Fig Tree and we will take a look.</p>' +
-      '<h2>The main terms</h2>' + g +
+      '<h2>The main terms</h2>' +
+      g +
       '<p class="note">Sources: publishers’ own histories (Everyman’s Library, Penguin, Modern Library), Project Gutenberg, Encyclopaedia Britannica and general reference works. Each book page lists its own sources.</p>' +
-      '</div>';
+      '</div>'
+    );
   };
-  if (location.hash === '#about') { var app = document.getElementById('app'); if (app) app.innerHTML = window.viewAbout(); }
+  if (location.hash === '#about') {
+    var app = document.getElementById('app');
+    if (app) app.innerHTML = window.viewAbout();
+  }
 })();

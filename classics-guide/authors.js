@@ -1,5 +1,4 @@
-/* The Classics Worldview Guide: the author behind each book (Dec 1, 2026).
-   Christian: "We want to look at the author as well, and what their background and purpose was."
+/* The Classics and School Reading guides: the author behind each book, their background and purpose.
    AUTHORS: who they were (life, faith, circumstances). WHY: why this book, in the author's own words where they left any,
    and what in their life or world it answered. Written with Claude from its knowledge of the authors' lives and statements;
    quotes are kept short and come from the author's own prefaces, letters or essays. Each links to the author's Wikipedia page. */
