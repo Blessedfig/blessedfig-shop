@@ -22,7 +22,7 @@ GUIDES = [
     ('school', 'School Reading Guide', 'school-guide', 'data.slim.json'),
 ]
 
-# Same age bands as the guides (see BAND_CAPS in each guide's index.html)
+# Same age bands as the guides (BAND_CAPS and ageBand in guide-app/app.js)
 BANDS = ['7+', '10+', '13+', '16+', '18+']
 BAND_CAPS = {
     '7+': {
@@ -64,11 +64,15 @@ BAND_CAPS = {
 }
 
 
+def is_adult(s):
+    return s.get('adult') is True or s.get('mdex_rating') == 'pornographic'
+
+
 def age_band(s):
     e = s.get('entry')
     if not e:
         return ''
-    if s.get('adult') is True:
+    if is_adult(s):
         return '18+'
     sc = {c.get('category'): c.get('score') or 0 for c in e.get('content') or []}
     band = next(b for b in BANDS if b == '18+' or all(sc.get(k, 0) <= v for k, v in BAND_CAPS[b].items()))
@@ -76,6 +80,29 @@ def age_band(s):
     if floor and BANDS.index(floor) > BANDS.index(band):
         band = floor
     return band
+
+
+def apply_realign(data, folder):
+    """The same corrections the guide page applies on load (applyRealign in guide-app/app.js): dropped titles,
+    replacement write-ups and adult flags. Without them this list would disagree with the guide on ages."""
+    path = ROOT / folder / 'realign.slim.json'
+    if not path.exists():
+        return data
+    a = json.loads(path.read_text(encoding='utf-8'))
+    if not a.get('series'):
+        return data
+    drop = {str(x) for x in a.get('exclude') or []}
+    data['series'] = [s for s in data['series'] if str(s.get('id')) not in drop]
+    entries, adult, unadult = a.get('entries') or {}, a.get('adult') or {}, set(a.get('unadult') or [])
+    for s in data['series']:
+        k = str(s.get('id'))
+        if k in unadult:
+            s['adult'], s['adult_reason'] = False, None
+        if k in entries:
+            s['entry'] = entries[k]
+        if k in adult:
+            s['adult'], s['adult_reason'] = True, adult[k]
+    return data
 
 
 def authors(s):
@@ -94,11 +121,13 @@ def main():
     rows, counts = [], {}
     for key, name, folder, fname in GUIDES:
         data = json.loads((ROOT / folder / fname).read_text(encoding='utf-8'))
+        if isinstance(data, dict) and 'series' in data:
+            data = apply_realign(data, folder)
         series = data.get('series', data)
         n = 0
         for s in series:
             e = s.get('entry') or {}
-            if s.get('adult') is True and not e:
+            if is_adult(s) and not e:
                 continue  # unreviewed adult titles stay inside their own guide
             rows.append(
                 {
