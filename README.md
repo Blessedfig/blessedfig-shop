@@ -12,9 +12,10 @@ in `scripts/` and committed as data files.
 | Folder | What it is |
 | --- | --- |
 | `index.html` | The home page: hours, the shop, the guides, the game, stays upstairs |
+| `guide-app/` | The app the three worldview guides share: one CSS file, one app script and its views ([its own README](guide-app/README.md)) |
 | `manga-guide/` | The Manga Worldview Guide: about 3,000 series graded for each family's tradition |
-| `classics-guide/` | The Classics Worldview Guide, the same app for classic books |
-| `school-guide/` | The School Reading Guide, the classics app for books schools assign |
+| `classics-guide/` | The Classics Worldview Guide, the shared app for classic books |
+| `school-guide/` | The School Reading Guide, the shared app for books schools assign |
 | `books/` | The Book Guide: one catalog across all the guides |
 | `book-guide/` | The Old Book Guide: materials, dating, and buying used manga and older books |
 | `foraging/` | The Langlade County foraging map and field guide |
@@ -25,7 +26,7 @@ in `scripts/` and committed as data files.
 | `helper/` | The "Ask a question" helper shown on every page |
 | `img/` | Shared images (`img/originals/` keeps the full-size photos the `.webp` files were made from) |
 | `scripts/` | Build scripts that make the guides' data files ([its own README](scripts/README.md)) |
-| `tools/check/` | Smoke tests for every page and a seeded test of the game ([how](tools/check/README.md)) |
+| `tools/check/` | Smoke tests for every page, a behaviour snapshot of the guides, and a seeded test of the game ([how](tools/check/README.md)) |
 
 ## Working on it
 
@@ -37,8 +38,8 @@ scripts/build.sh all               # rebuild the guides' data after editing thei
 Code style is enforced by tools, not by taste:
 
 - **JavaScript**: [Prettier](https://prettier.io), settings in `.prettierrc.json`
-  (`prettier --write .`). `.prettierignore` skips generated data, the bundled arcade games, and, for now,
-  the three worldview guides, whose apps are still built by copying one into the next (being merged into one shared app).
+  (`prettier --write .`). `.prettierignore` skips generated data and scripts, the bundled arcade games, and the
+  guides' `index.html` pages (kept as written, since whitespace in them shows on the page).
 - **Python**: [Ruff](https://docs.astral.sh/ruff/), settings in `ruff.toml` (`ruff format scripts && ruff check scripts`).
 - **Everything**: `.editorconfig` (UTF-8, LF, two spaces; four in Python).
 

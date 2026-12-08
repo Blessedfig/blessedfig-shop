@@ -1,6 +1,6 @@
 # Classics Worldview Guide: working notes (Dec 1, 2026)
 Christian: "begin an alternative to manga page for the classics. So similar in all respects, but it goes into the ideology of each classic book."
-- App: classics-guide/ in the shop repo, forked from manga-guide by scripts/classics_fork.py (re-runnable). About page: classics-guide/about.js (hand-written).
+- App: classics-guide/ in the shop repo: a page shell with its window.GUIDE settings over the shared guide-app/ (see guide-app/README.md). About page: classics-guide/about.js (hand-written).
 - Entries: scripts/classics/entries/*.json in the repo (the build's default). Copyrighted books: "copyright": true (no free-text link; an 'ask us for a copy' link instead). olkey/ol_q pin the Open Library work. Build: scripts/classics_build.py -> classics-guide/{data,realign,reasons,outlook,technopuritan,previews}.json (+ .slim copies).
 - Entry format (compact): slug,id(900001+),title,author,year,lang,native?,pg (Gutenberg no.),genres,premise,life,overall,hope(G R F L E S P K J N),outlook(h m b),
   content [[cat,score,framing,note]x8], lenses [[lens,strength,stance]], axes [econ,social,cultural,community], found [care,loyalty,fairness,sanctity,authority,liberty],
