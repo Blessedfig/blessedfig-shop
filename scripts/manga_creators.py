@@ -80,7 +80,7 @@ idx = ROOT / 'manga-guide/index.html'
 h = idx.read_text()
 tag = '<script src="creators.js"></script>'
 if tag not in h:
-    a = '<script src="explained.js"></script>'
+    a = '<script src="../guide-app/explained.js"></script>'
     assert a in h
     h = h.replace(a, a + '\n' + tag, 1)
     idx.write_text(h)

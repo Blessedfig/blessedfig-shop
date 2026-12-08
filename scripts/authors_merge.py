@@ -1,5 +1,6 @@
-"""Merge author notes from scripts/classics/authors_new/*.json into classics-guide/authors.js (shared by the
-Classics and School Reading guides). Adds only authors and books not already there. Re-runnable.
+"""Merge author notes from scripts/classics/authors_new/*.json into authors.js, which the Classics and School
+Reading guides each serve (classics-guide/authors.js is the master; school-guide/authors.js is written as a copy
+of it). Adds only authors and books not already there. Re-runnable.
     python3 scripts/authors_merge.py"""
 
 import glob
@@ -32,4 +33,5 @@ if newW:
 if newA:
     s = s[:endA] + ',\n' + ',\n'.join(newA) + s[endA:]
 p.write_text(s, encoding='utf-8')
+(ROOT / 'school-guide' / 'authors.js').write_text(s, encoding='utf-8')
 print('authors_merge: added', len(newA), 'authors,', len(newW), 'book notes')

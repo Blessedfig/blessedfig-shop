@@ -4,7 +4,7 @@
 The page draws its first screen from these (about 1/6 of the download) and then loads the full files in the
 background for series write-ups. Only long write-up text is left out; every field that grades, sorts or labels
 a series is kept, and the page's own merging code runs on the slim copies unchanged.
-Re-run whenever data.json or realign.json changes (scripts/manga_ux.py runs it)."""
+Re-run whenever data.json or realign.json changes (`scripts/build.sh manga` runs it)."""
 
 import json
 import os

@@ -9,7 +9,6 @@ classics() { python3 scripts/classics_build.py; }
 school() {
   python3 scripts/classics_build.py --out school-guide --dirs scripts/classics/newer,scripts/classics/short \
     --pick scripts/school/classics_grades.json --grades scripts/school/notes_grades.json
-  python3 scripts/school_fork.py
 }
 catalog() { python3 scripts/catalog_build.py; }
 manga() { python3 scripts/manga_lens_fixes.py && python3 scripts/manga_slim.py; }
