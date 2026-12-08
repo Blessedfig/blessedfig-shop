@@ -312,7 +312,7 @@ def compare(a, b, maxlines=40):
                     hy = hashlib.md5('\n'.join(vy).encode()).hexdigest()
                     if hx == hy:
                         continue
-                    diffs = [(i, p, q) for i, (p, q) in enumerate(zip(vx, vy)) if p != q]
+                    diffs = [(i, p, q) for i, (p, q) in enumerate(zip(vx, vy, strict=False)) if p != q]
                     out.append(
                         f'{head}: {len(vx)} vs {len(vy)} boxes, {len(diffs)} differ'
                         + ''.join(f'\n    [{i}] {p}  ->  {q}' for i, p, q in diffs[:6])
