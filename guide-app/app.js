@@ -70,7 +70,8 @@ window.mnorm = function (t) {
   window.fetch = function (u, o) {
     var name = String(u).split('?')[0].split('/').pop(),
       catalog = name === 'data.json' || name === 'realign.json';
-    if (catalog && window.MSLIM) {
+    // A guide whose full files are the same as its small ones lists no size for the full ones: reuse the small ones.
+    if (catalog && (window.MSLIM || !(name in T))) {
       name = name.replace('.json', '.slim.json');
       u = name;
     } else if (!catalog || !window.MPHASE2 || window.MFULL) return of.apply(this, arguments);
