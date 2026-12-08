@@ -5,13 +5,15 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-classics() { python3 scripts/classics_build.py; }
+sizes() { python3 scripts/loading_sizes.py "$@"; } # the loading bar needs each catalog file's size
+classics() { python3 scripts/classics_build.py && sizes classics-guide; }
 school() {
   python3 scripts/classics_build.py --out school-guide --dirs scripts/classics/newer,scripts/classics/short \
     --pick scripts/school/classics_grades.json --grades scripts/school/notes_grades.json
+  sizes school-guide
 }
 catalog() { python3 scripts/catalog_build.py; }
-manga() { python3 scripts/manga_lens_fixes.py && python3 scripts/manga_slim.py; }
+manga() { python3 scripts/manga_lens_fixes.py && python3 scripts/manga_slim.py && sizes manga-guide; }
 reorder() { python3 scripts/manga_reorder/build.py && python3 scripts/manga_reorder/csvs.py; }
 
 case "${1:-}" in

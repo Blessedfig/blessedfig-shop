@@ -47,15 +47,20 @@ window.mnorm = function (t) {
     render();
     window.scrollTo(0, y);
   };
+  // Progress for the first load (the .slim. files) and, later, for the full catalog.
   var T = window.GUIDE.loadingSizes,
-    got = {},
-    tot = 0,
-    k;
-  for (k in T) tot += T[k];
+    got = {};
   var of = window.fetch;
   function upd() {
-    var g = 0;
-    for (var k in got) g += got[k];
+    var full = !!window.MPHASE2,
+      g = 0,
+      tot = 0;
+    for (var k in T)
+      if (/\.slim\./.test(k) !== full) {
+        tot += T[k];
+        g += got[k] || 0;
+      }
+    if (!tot) return;
     var p = Math.max(2, Math.min(99, Math.round((g / tot) * 100)));
     var b = document.getElementById('mload-bar'),
       t = document.getElementById('mload-pct');
@@ -63,11 +68,12 @@ window.mnorm = function (t) {
     if (t) t.textContent = p + '%';
   }
   window.fetch = function (u, o) {
-    var name = String(u).split('?')[0].split('/').pop();
-    if (window.MSLIM && (name === 'data.json' || name === 'realign.json')) {
+    var name = String(u).split('?')[0].split('/').pop(),
+      catalog = name === 'data.json' || name === 'realign.json';
+    if (catalog && window.MSLIM) {
       name = name.replace('.json', '.slim.json');
       u = name;
-    } else return of.apply(this, arguments);
+    } else if (!catalog || !window.MPHASE2 || window.MFULL) return of.apply(this, arguments);
     if (!window.ReadableStream || !window.Response) return of.call(this, u, o);
     return of.call(this, u, o).then(function (r) {
       if (!r.ok || !r.body || !r.body.getReader) return r;
@@ -1831,6 +1837,10 @@ function render() {
     if (location.hash === '#about' && window.viewAbout) $('#app').innerHTML = viewAbout();
     return;
   }
+  if (!window.MFULL && NEEDS_FULL.test(location.hash)) {
+    $('#app').innerHTML = fullLoading();
+    return;
+  }
   D.series = state.adult ? ALL : ALL.filter(x => !isHidden(x));
   const h = location.hash.slice(1) || 'start';
   let html,
@@ -2206,6 +2216,7 @@ function LOADCAT() {
     .then(d => {
       D = d;
       ALL = d.series;
+      if (window.MPHASE2) window.MFULL = true;
       setGroups(d.groups);
       if (state.profile && !GROUPS.flatMap(g => g[1]).includes(state.profile)) state.profile = '';
       $('#foot').innerHTML =
@@ -2213,13 +2224,26 @@ function LOADCAT() {
       MRENDER();
     })
     .catch(() => {
-      if (window.MPHASE2) return;
+      if (window.MPHASE2) {
+        window.MFULLFAIL = true;
+        if (NEEDS_FULL.test(location.hash)) render();
+        return;
+      }
       $('#app').innerHTML = '<p class="empty">The catalog could not load. Reload the page to try again.</p>';
     });
 }
+// The first screen draws from the small .slim. files. The full catalog (write-ups, every tradition's reasons,
+// the quiz's moral-foundation and folkway scores) is fetched only when a page needs it: an entry, a method page
+// or the family quiz. Most visits never open one, so most never download it. A tap on a link to one starts it.
+const NEEDS_FULL = /^#(s-|e-|method)/,
+  WANTS_FULL = /^#(s-|e-|method|deep|values)/;
+function fullLoading() {
+  if (window.MFULLFAIL)
+    return '<p class="empty">This page could not load. Check your connection and reload the page to try again.</p>';
+  return `<div class="mload" role="status"><h1>Opening the full write-up</h1><div class="bar" aria-hidden="true"><i id="mload-bar"></i></div><p class="note">Loading the reasons and grades for every ${WORD.item}: <span id="mload-pct">0%</span>. This happens once per visit. After that, every ${WORD.item} opens right away.</p></div>`;
+}
 LOADCAT().then(() => {
   if (!window.MSLIM) return;
-  const FULL = /^#(s-|e-|method)/;
   const go = () => {
     if (!window.MSLIM) return;
     window.MSLIM = false;
@@ -2231,15 +2255,22 @@ LOADCAT().then(() => {
     R = null;
     return LOADCAT();
   };
-  if ((navigator.connection || {}).saveData && !FULL.test(location.hash)) {
-    const h = () => {
-      if (FULL.test(location.hash)) {
-        window.removeEventListener('hashchange', h);
-        go();
-      }
-    };
-    window.addEventListener('hashchange', h);
-    return;
-  }
-  return go();
+  if (WANTS_FULL.test(location.hash)) return go();
+  const h = () => {
+    if (WANTS_FULL.test(location.hash)) {
+      window.removeEventListener('hashchange', h);
+      document.removeEventListener('pointerdown', tap, true);
+      go();
+    }
+  };
+  const tap = e => {
+    const a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (a && WANTS_FULL.test(a.getAttribute('href'))) {
+      window.removeEventListener('hashchange', h);
+      document.removeEventListener('pointerdown', tap, true);
+      go();
+    }
+  };
+  window.addEventListener('hashchange', h);
+  document.addEventListener('pointerdown', tap, true);
 });
