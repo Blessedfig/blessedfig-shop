@@ -52,7 +52,7 @@ const TRAD = {
  'Buddhist': 'The Buddha\'s teaching that suffering comes from craving and can end through the Eightfold Path: ethical living, mental discipline and wisdom. Lay Buddhists keep the Five Precepts. Theravada, Mahayana (including Zen and Pure Land) and Vajrayana schools differ in practice.',
  'Sikh': 'A faith founded by Guru Nanak in Punjab and guided by the Guru Granth Sahib. It teaches one God, the equality of all people, honest work, sharing with others and remembering God. Initiated Sikhs keep the five articles of faith and avoid intoxicants.',
  'Bahá\'í': 'A faith founded by Bahá\'u\'lláh in the 1800s, teaching one God, the unity of the world\'s religions and of humanity, and the equality of women and men. Members avoid alcohol, drugs, backbiting and partisan politics, and value chastity and service.',
- 'Shinto': 'Japan\'s native tradition of honoring kami, the spirits of nature, places, ancestors and great people, through shrines, festivals and purification. It has little fixed doctrine and is often practiced alongside Buddhism. Many classic draw on its imagery.',
+ 'Shinto': 'Japan\'s native tradition of honoring kami, the spirits of nature, places, ancestors and great people, through shrines, festivals and purification. It has little fixed doctrine and is often practiced alongside Buddhism. Many ' + WORD.kind + ' draw on its imagery.',
  'Wiccan / Pagan': 'Modern nature-centered religions, including Wicca, Druidry and revived ancient polytheism. Many honor gods and goddesses, the seasons and the earth, and practice ritual and magic. A common Wiccan guide is "An it harm none, do what ye will."',
  'Scientologist': 'A religion founded by L. Ron Hubbard. It teaches that each person is a spiritual being (a thetan) who can recover their abilities through auditing and training, and it draws its ethics from Hubbard\'s writings.',
  'Progressive values': 'A non-religious outlook that stresses equality, inclusion, individual rights and reforming unjust systems. It values stories that represent people fairly and question prejudice and abuse of power.',
@@ -143,20 +143,20 @@ const dl = items => `<dl>${items.map(([t, d]) => `<div><dt>${t}</dt><dd>${d}</dd
 
 function breakdown() {
   return dl([
-   ['What this story argues', 'One plain sentence at the top of each book on what it holds up as good and worth living for, drawn from who is rewarded, who changes and how it ends.'],
+   ['What this story argues', 'One plain sentence at the top of each ' + WORD.item + ' on what it holds up as good and worth living for, drawn from who is rewarded, who changes and how it ends.'],
    ['Main idea and push', 'The one philosophy the story is most built around, and whether it <strong>argues for</strong> it, <strong>argues against</strong> it or only <strong>explores</strong> it. <strong>Push</strong> (1 to 10) is how hard it presses that idea: Light, Moderate or Strong. Push measures force, not approval.'],
    ['Champions and pushes back on', 'The other ideas the story holds up, and the one it most argues against, in plain words. The full list is under "Philosophies it leans toward".'],
    ['Where it finds hope', 'The one thing the story holds out as the way through, such as family, faith or hard work. See <a href="#explained-hope">the list below</a>.'],
    ['The S to F grade', `How well the story's <em>message</em> fits a tradition, judged by that tradition's own teaching. It is not lowered just because a story is intense.<ul>${GRADES.map(g => `<li><strong>${g}: ${esc(GRADE_TEXT[g][0])}.</strong> ${esc(GRADE_TEXT[g][1])}.</li>`).join('')}</ul>`],
-   ['Dashed border on a grade', 'A provisional grade, worked out from the depiction concern (Minor gives A, Discuss B, Significant C) until someone grades the book directly for that tradition.'],
+   ['Dashed border on a grade', 'A provisional grade, worked out from the depiction concern (Minor gives A, Discuss B, Significant C) until someone grades the ' + WORD.item + ' directly for that tradition.'],
    ['Depiction concern', 'Separate from the grade: how a tradition views what is <em>shown</em> on the page. <strong>Minor</strong>: little to raise. <strong>Discuss</strong>: worth talking through. <strong>Significant</strong>: many families in that tradition would hold off or read together.'],
    ['Older combined grade', 'Written before Jewish was split into Orthodox, Conservative and Reform. It shows under all three until each is graded on its own.'],
    ['Mature content 0 to 10', `How much mature content is on the page, scored for violence, fear, sexuality and romance, language, substances, mental health, imitable behavior and commercialism. The headline is the highest category. Higher means more, not worse.<ul>${MC_ANCHORS.map(([n, t]) => `<li><strong>${esc(n)}:</strong> ${esc(t)}</li>`).join('')}</ul>`],
-   ['Suggested age band', `${BANDS.join(', ')}. A book fits a band only if every mature content category is under that band's limit. Strong reader tags (horror, gore, abuse and similar) can set a minimum band.`],
+   ['Suggested age band', `${BANDS.join(', ')}. A ${WORD.item} fits a band only if every mature content category is under that band's limit. Strong reader tags (horror, gore, abuse and similar) can set a minimum band.`],
    ['Publisher rating', 'The English publisher\'s own age rating, such as VIZ\'s T+. It shows in red when the publisher rates it older than our band.'],
-   ['Content warning', 'A red box on book with something many parents would want to know before reading, such as sexual content involving characters who may be minors. They are shown with the warning, not hidden.'],
+   ['Content warning', 'A red box on ' + WORD.item + ' with something many parents would want to know before reading, such as sexual content involving characters who may be minors. They are shown with the warning, not hidden.'],
    ['18+', 'Adult titles, for grown readers only. Straight pornography is hidden unless you tick "Show explicit titles".'],
-   ['How the message is delivered', '<strong>Style</strong>: Subtle, Woven in, Explicit or Heavy-handed. <strong>Preachiness</strong> 0 to 10. <strong>Opposing views</strong>: shown Fair, Mixed, as a Strawman, or not shown. Some books also name the characters who stand for an idea, and whether the story treats them sympathetically.'],
+   ['How the message is delivered', '<strong>Style</strong>: Subtle, Woven in, Explicit or Heavy-handed. <strong>Preachiness</strong> 0 to 10. <strong>Opposing views</strong>: shown Fair, Mixed, as a Strawman, or not shown. Some ' + WORD.items + ' also name the characters who stand for an idea, and whether the story treats them sympathetically.'],
    ['Philosophies it leans toward', 'Each philosophy the story engages, with its <strong>strength</strong> (0 to 10, how central it is), its <strong>stance</strong> (Affirmed, Explored, Critiqued or Incidental) and its <strong>closeness</strong> from S (strongly affirms) through C (explores without settling) to F (strongly critiques). See <a href="#explained-philosophies">every philosophy below</a>.'],
    ['Political and moral leanings', 'Four 0 to 10 scales and six moral foundations. See <a href="#explained-leanings">below</a>.'],
    ['Everyday values and culture', 'Where the story\'s everyday values sit on six scales, and which cultural clusters it sits closest to. See <a href="#explained-values">below</a>.'],
@@ -177,7 +177,7 @@ const tradBody = () => GROUPS.map(([g, items]) => `<h3>${esc(g)}</h3><div class=
 function lensBody() {
   const known = new Set(LENSES.flatMap(g => g[1].map(x => x[0])));
   const extra = (D.lenses || []).filter(l => !known.has(l));
-  return LENSES.map(([g, items]) => `<h3>${esc(g)}</h3><div class="xcards">${items.map(([n, d, eg]) => `<div class="xc"><h4>${esc(n)}</h4><p>${esc(d)}</p><p class="eg"><strong>In a story:</strong> ${esc(eg)}</p><a class="note" href="#ideas" data-idea="${esc(n)}">See classics that engage it</a></div>`).join('')}</div>`).join('') +
+  return LENSES.map(([g, items]) => `<h3>${esc(g)}</h3><div class="xcards">${items.map(([n, d, eg]) => `<div class="xc"><h4>${esc(n)}</h4><p>${esc(d)}</p><p class="eg"><strong>In a story:</strong> ${esc(eg)}</p><a class="note" href="#ideas" data-idea="${esc(n)}">See ${WORD.kinds} that engage it</a></div>`).join('')}</div>`).join('') +
     (extra.length ? `<p class="note">Also checked: ${extra.map(esc).join(', ')}.</p>` : '');
 }
 
@@ -191,7 +191,7 @@ function leaningsBody() {
 function valuesBody() {
   const cl = D.clusters || [];
   const groups = [...new Set(cl.map(c => c.group))];
-  return `<p>An optional layer about everyday values, separate from religion: how people handle honor, rules, family loyalty, rank, tradition and self-expression. Each book and each cultural cluster sits somewhere on six scales. No position is better than another.</p>
+  return `<p>An optional layer about everyday values, separate from religion: how people handle honor, rules, family loyalty, rank, tradition and self-expression. Each ${WORD.item} and each cultural cluster sits somewhere on six scales. No position is better than another.</p>
   ${dl((D.dims || Object.keys(DIMS)).map(d => { const [l, r] = d.split(' vs '); return [esc(d), `<div class="ends"><span>0 ${esc(l)}</span><span>10 ${esc(r)}</span></div>${esc(DIMS[d] || '')}`]; }))}
   ${groups.map(g => `<h3>${esc(g === 'Folkway' ? 'The four British folkways' : g === 'American nation' ? 'The eleven American nations' : g === 'World zone' ? 'World culture zones' : g)}</h3>${CL_GROUPS[g] ? `<p>${esc(CL_GROUPS[g])}</p>` : ''}
     <div class="xcards">${cl.filter(c => c.group === g).map(c => `<div class="xc"><h4>${esc(c.name)}</h4><p>${esc(c.values)}</p></div>`).join('')}</div>`).join('')}
@@ -199,16 +199,16 @@ function valuesBody() {
   <p class="note">Cluster positions are our estimates from each book's description, not scores printed in the books, and are still being checked.</p>`;
 }
 
-const hopeBody = () => `<p>Each book is tagged with the one thing it holds out as the way through. It says what kind of hope the story offers, not whether that fits your family or how good the story is.</p>
+const hopeBody = () => `<p>Each ${WORD.item} is tagged with the one thing it holds out as the way through. It says what kind of hope the story offers, not whether that fits your family or how good the story is.</p>
   ${dl(HOPE_ORDER.map(k => [esc(HOPE[k][0]), esc(HOPE[k][1])]))}
-  <p class="note">The 300 most-read books were tagged by hand; the rest are estimated and marked so on the book page.</p>`;
+  <p class="note">The 300 most-read ${WORD.items} were tagged by hand; the rest are estimated and marked so on the ${WORD.item} page.</p>`;
 
 window.viewExplained = function () {
   const body = {breakdown, traditions: () => `<p>Every grade is read from inside a tradition, using its own teaching. Each is described here in its own terms, in a sentence or two. None is ranked above another.</p><div id="xtrads" class="stack" style="gap:10px">${tradBody()}</div>`,
-    philosophies: () => `<p>Beyond the traditions, each book is checked against ${(D.lenses || []).length} philosophies and worldviews. These describe what a story argues, not whether it is right. A story can give voice to an idea in order to reject it.</p>${lensBody()}`,
+    philosophies: () => `<p>Beyond the traditions, each ${WORD.item} is checked against ${(D.lenses || []).length} philosophies and worldviews. These describe what a story argues, not whether it is right. A story can give voice to an idea in order to reject it.</p>${lensBody()}`,
     leanings: leaningsBody, values: valuesBody, hope: hopeBody};
   return `<div class="stack xp"><div class="stack" style="gap:8px"><h1>Glossary</h1>
-  <p class="lede">What every part of a book breakdown means, and a plain description of each tradition, philosophy and culture the guide uses. Every description is written to be fair to the people who hold it.</p>
+  <p class="lede">What every part of a ${WORD.item} breakdown means, and a plain description of each tradition, philosophy and culture the guide uses. Every description is written to be fair to the people who hold it.</p>
   <nav class="jump" aria-label="On this page">${SECTIONS.map(([k, t]) => `<a href="#explained-${k}">${esc(t)}</a>`).join('')}</nav></div>
   ${SECTIONS.map(([k, t]) => `<section class="xs" id="x-${k}"><h2>${esc(t)}</h2>${body[k]()}</section>`).join('')}</div>`;
 };

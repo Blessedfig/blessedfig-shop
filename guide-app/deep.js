@@ -84,7 +84,7 @@ const LENS_GROUPS = [
   ['Postmodernism', 'No single truth; every big story about the world is suspect'],
   ['Environmentalism', 'Protecting nature; people as its stewards or its threat']]]];
 window.LENS_GROUPS = LENS_GROUPS; // the By philosophy picker groups its list with these headings
-// Message delivery. Book data: entry.delivery = {style, preachiness 0-10, opposing_views, personified[]}. Missing = unknown, not neutral.
+// Message delivery. Series data: entry.delivery = {style, preachiness 0-10, opposing_views, personified[]}. Missing = unknown, not neutral.
 const DELIVERY = [['subtle', 'Subtly: left for the reader to find'], ['woven', 'Woven into the story'], ['open', 'Openly: it says its message plainly'], ['embodied', 'Through characters who stand for an idea'], ['', 'No preference']];
 const PREACH_TARGET = {subtle: 2, woven: 4.5, open: 7.5};
 const FAIR_VAL = {fair: 1, mixed: 0, strawman: -1};
@@ -193,20 +193,20 @@ const limit = (c, i) => { const v = ans('lim:' + c); return v != null && v !== '
 function stepIntro() {
   const n = D.series.filter(s => s.entry).length;
   return `<h1>Family match quiz</h1>
-  <p class="lede">A longer, optional quiz that covers every category this guide grades: your faith or philosophy, mature content limits by category, the big ideas a story can push, moral priorities, society and politics, everyday culture, and your reader's temperament. It then ranks the ${n} graded books by how well each one fits your whole profile, and says why.</p>
+  <p class="lede">A longer, optional quiz that covers every category this guide grades: your faith or philosophy, mature content limits by category, the big ideas a story can push, moral priorities, society and politics, everyday culture, and your reader's temperament. It then ranks the ${n} graded ${WORD.items} by how well each one fits your whole profile, and says why.</p>
   <div class="banner">About 10 to 15 minutes. Every question can be skipped, and you can jump to your matches at any time. Answers stay in this browser and are not sent anywhere. Nothing here asks about ancestry, race or genetics, and no answer is better than another.</div>
-  <p class="note">Short on time? The <a href="#values">2-minute quick version</a> covers everyday values only, and <a href="#start">Find a school book</a> asks just two questions.</p>`;
+  <p class="note">Short on time? The <a href="#values">2-minute quick version</a> covers everyday values only, and <a href="#start">${TEXT.findNav}</a> asks just two questions.</p>`;
 }
 function stepReader() {
   return `<h2>How old is your reader?</h2><p class="note">This sets starting limits for mature content. You can change each one on the content step.</p>
   ${radios('age', [['', 'Skip'], ...AGES.map(a => [a[0], a[0]])], ans('age') ?? '')}
-  <h3>Some books are rated by their publisher for older kids than yours. Hide them, or still show them further down the list?</h3>
+  <h3>Some ${WORD.items} are rated by their publisher for older kids than yours. Hide them, or still show them further down the list?</h3>
   <p class="note">Publishers like VIZ and Yen Press put an age rating on each book, for example "Teen 13+". This only matters if that rating is older than your reader.</p>
   ${radios('pubage', [['1', 'Hide them'], ['0', 'Show them lower down']], ans('pubage') ?? '1')}`;
 }
 function stepTrad() {
   const opt = (id, cur, none) => `<select id="${id}" data-dqs="${id}" aria-label="Tradition"><option value="">${none}</option>${GROUPS.map(([g, items]) => `<optgroup label="${esc(g)}">${items.map(v => `<option ${v === cur ? 'selected' : ''}>${esc(v)}</option>`).join('')}</optgroup>`).join('')}</select>`;
-  return `<h2>Your faith or philosophy</h2><p class="note">Each book is graded S to F by the message, judged by each tradition's own teaching. Pick the one closest to your household. All 31 are treated the same way.</p>
+  return `<h2>Your faith or philosophy</h2><p class="note">Each ${WORD.item} is graded S to F by the message, judged by each tradition's own teaching. Pick the one closest to your household. All 31 are treated the same way.</p>
   <label class="eyebrow" for="t1">Main tradition</label>${opt('t1', ans('t1'), 'Skip')}
   <label class="eyebrow" for="t2">A second tradition in your home (optional)</label>${opt('t2', ans('t2'), 'None')}
   <p class="note">For a mixed household, both grades count equally.</p>
@@ -218,7 +218,7 @@ function stepContent() {
   return `<h2>Mature content limits</h2><p class="note">The highest level you are comfortable with in each category, on the guide's 0 to 10 scale. ${ans('age') ? `Starting points are set for ${esc(ans('age'))}.` : 'With no age chosen, there is no limit until you set one.'} <a href="#method">What the levels mean</a></p>
   <div class="ctab">${CATS.map((c, i) => { const cur = ans('lim:' + c); const v = cur != null && cur !== '' ? +cur : caps[i];
     return `<div><span class="lname">${esc(c)}</span><div class="ldesc">${esc(CAT_HINT[c])}</div></div><select data-dqs="lim:${esc(c)}" aria-label="${esc(c)} limit">${LEVELS.map(([n, l]) => `<option value="${n}" ${n === v || (!LEVELS.some(x => x[0] === v) && n === 10) ? 'selected' : ''}>${n} · ${esc(l)}${n === caps[i] && ans('age') ? ' (age default)' : ''}</option>`).join('')}</select>`; }).join('')}</div>
-  <h3>When a book goes over a limit</h3>
+  <h3>When a ${WORD.item} goes over a limit</h3>
   ${radios('over', [['hide', 'Leave it out'], ['lower', 'Keep it, but rank it lower']], ans('over') ?? 'hide')}
   <h3>Does it matter how the story treats it?</h3><p class="note">For example, violence shown with real consequences, or condemned, versus violence shown as cool.</p>
   ${radios('framing', [['1', 'Yes, give a little room when it is condemned, less when it is glorified'], ['0', 'No, the amount is what matters']], ans('framing') ?? '1')}`;
@@ -240,7 +240,7 @@ function stepAxes() {
 }
 function stepFolk() {
   const saved = typeof VALS !== 'undefined' && VALS && VALS.pos;
-  return `<h2>Everyday culture</h2><p class="note">Eighteen statements on honor, order, family loyalty, rank, tradition and self-expression. Answer as your household lives, not as you think you should. Only some books are placed on these values so far, so this counts only where we have data.</p>
+  return `<h2>Everyday culture</h2><p class="note">Eighteen statements on honor, order, family loyalty, rank, tradition and self-expression. Answer as your household lives, not as you think you should. Only some ${WORD.items} are placed on these values so far, so this counts only where we have data.</p>
   ${saved ? `<p><button type="button" class="linkbtn" id="dqvals">Use the values you saved in the quick version instead</button></p>` : ''}${ans('folkFrom') ? '<p class="note"><strong>Using your saved values profile.</strong> Answer below to replace it.</p>' : ''}${agreeList('fw', FOLK_Q)}`;
 }
 function stepBig5() {
@@ -361,7 +361,7 @@ const mTile = v => `<span class="mscore ${v >= 80 ? 'm1' : v >= 65 ? 'm2' : v >=
 function profileCards(P) {
   const lensW = Object.entries(P.lens);
   const items = [
-   ['Reader', [ans('age') ? `Age ${ans('age')}` : 'Any age', P.hide ? 'Over-limit books left out' : 'Over-limit books ranked lower'].join(' · ')],
+   ['Reader', [ans('age') ? `Age ${ans('age')}` : 'Any age', P.hide ? 'Over-limit ' + WORD.items + ' left out' : 'Over-limit ' + WORD.items + ' ranked lower'].join(' · ')],
    ['Faith or philosophy', P.trad.length ? P.trad.join(' and ') : 'Skipped'],
    ['Content limits', P.anyLimit ? CATS.slice(0, 7).map((c, i) => `${short(c)} ${P.limits[i]}`).join(', ') : 'Skipped'],
    ['Big ideas', lensW.length ? [lensW.filter(x => +x[1] > 0).map(x => x[0]).slice(0, 4).join(', ') && `Welcome: ${lensW.filter(x => +x[1] > 0).map(x => x[0]).slice(0, 4).join(', ')}`, lensW.filter(x => +x[1] < 0).length && `Wary of: ${lensW.filter(x => +x[1] < 0).map(x => x[0]).slice(0, 4).join(', ')}`].filter(Boolean).join('. ') : 'Skipped'],
@@ -376,19 +376,19 @@ function stepResults() {
   const used = PARTS.filter(([k]) => P.has[k] && P.w[k] > 0).map(([, l]) => l);
   const n = A.n || 20;
   return `<h1>Your matches</h1>
-  <p class="lede">${keep.length} of ${pool.length} graded books ranked against your whole profile${left.length ? `, and ${left.length} left out for going over your limits` : ''}. ${used.length ? `Based on: ${used.join(', ')}.` : 'Answer a few questions to rank them.'}</p>
+  <p class="lede">${keep.length} of ${pool.length} graded ${WORD.items} ranked against your whole profile${left.length ? `, and ${left.length} left out for going over your limits` : ''}. ${used.length ? `Based on: ${used.join(', ')}.` : 'Answer a few questions to rank them.'}</p>
   <details class="panel"><summary>Your answers, in short</summary>${profileCards(P)}<p class="note">Change any part from the bar at the top.</p></details>
   <section class="stack" style="gap:10px"><div class="list">${keep.slice(0, n).map(x => row(x.s, mTile(x.score), `<div class="reasons">${x.why.slice(0, 4).map(([s, t]) => `<span class="${s > 0 ? 'p' : s < 0 ? 'n' : ''}">${s > 0 ? '+ ' : s < 0 ? '− ' : '· '}${esc(t)}</span>`).join('')}</div>`)).join('') || '<p class="empty">Nothing fits every limit. Try a higher limit, or choose "rank it lower" on the content step.</p>'}</div>
   ${keep.length > n ? `<button type="button" class="pill more" id="dqmore">Show 20 more</button>` : ''}</section>
   ${left.length ? `<details class="panel"><summary>Left out (${left.length})</summary><p class="note">Over one of your limits. Change limits on the <button type="button" class="linkbtn" data-dqgo="content" style="padding:0">content step</button>.</p><div class="list">${left.sort((a, b) => (+b.s.popularity || 0) - (+a.s.popularity || 0)).slice(0, 40).map(x => row(x.s, mTile(x.score), `<div class="reasons"><span class="n">− ${esc(x.out)}</span></div>`)).join('')}</div></details>` : ''}
   <details class="panel"><summary>How the match works</summary><div class="stack" style="gap:8px">
-   <p>Each part gives a score from 0 to 100, and the match is their average, weighted by what you said matters most. Parts you skipped, or that a book has no data for yet, are left out rather than counted as zero.</p>
+   <p>Each part gives a score from 0 to 100, and the match is their average, weighted by what you said matters most. Parts you skipped, or that a ${WORD.item} has no data for yet, are left out rather than counted as zero.</p>
    <ul><li><strong>Faith or philosophy:</strong> the series' S to F grade for your tradition (S 100, A 88, B 72, C 52, D 28, F 5), minus a little for depiction concerns if you asked for that.</li>
    <li><strong>Mature content:</strong> 100, minus 16 for each point over a limit. A condemned depiction gets one point of room and a glorified one loses a point, if you chose that.</li>
-   <li><strong>Big ideas:</strong> each idea you answered, times how strongly the book carries it and whether it champions, explores or critiques it. Where a book is marked for how it delivers its message, and how fairly it shows the other side, that counts here too.</li>
+   <li><strong>Big ideas:</strong> each idea you answered, times how strongly the ${WORD.item} carries it and whether it champions, explores or critiques it. Where a ${WORD.item} is marked for how it delivers its message, and how fairly it shows the other side, that counts here too.</li>
    <li><strong>Moral priorities, society and politics, everyday culture:</strong> how close the series' profile is to yours on each scale.</li>
    <li><strong>Temperament:</strong> a small nudge by genre, and by fear and intensity for a reader who scares easily.</li></ul>
-   <p class="note">Most entries are quick reads built from summaries, so treat the match as a starting point. It describes fit with your answers; it does not say a book is good or bad.</p></div></details>
+   <p class="note">Most entries are quick reads built from summaries, so treat the match as a starting point. It describes fit with your answers; it does not say a ${WORD.item} is good or bad.</p></div></details>
   <div class="nav"><span><button type="button" class="pill" id="dqsave">${A.saved ? 'Saved on this device ✓' : 'Save my answers on this device'}</button></span><button type="button" class="linkbtn" id="dqreset">Start over</button></div>`;
 }
 
