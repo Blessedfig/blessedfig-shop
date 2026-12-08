@@ -160,3 +160,18 @@ header.mast::before {
 .fam-promise > div {
   border-top: 3px solid var(--margin);
 }
+
+/* Explore menu: dark ink on the white menu card (the masthead's white link colour stops at the menu) */
+header.mast nav.tabs .menu-list a {
+  color: var(--ink) !important;
+  background: transparent !important;
+  font-weight: 600;
+}
+header.mast nav.tabs .menu-list a:hover,
+header.mast nav.tabs .menu-list a:focus-visible {
+  background: var(--accent-soft) !important;
+}
+header.mast nav.tabs .menu-list a[aria-current='page'] {
+  background: var(--ink) !important;
+  color: #fff !important;
+}

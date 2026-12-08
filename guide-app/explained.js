@@ -78,7 +78,7 @@
       "A faith founded by Bahá'u'lláh in the 1800s, teaching one God, the unity of the world's religions and of humanity, and the equality of women and men. Members avoid alcohol, drugs, backbiting and partisan politics, and value chastity and service.",
     Shinto:
       "Japan's native tradition of honoring kami, the spirits of nature, places, ancestors and great people, through shrines, festivals and purification. It has little fixed doctrine and is often practiced alongside Buddhism. Many " +
-      WORD.kind +
+      WORD.kinds +
       ' draw on its imagery.',
     'Wiccan / Pagan':
       'Modern nature-centered religions, including Wicca, Druidry and revived ancient polytheism. Many honor gods and goddesses, the seasons and the earth, and practice ritual and magic. A common Wiccan guide is "An it harm none, do what ye will."',

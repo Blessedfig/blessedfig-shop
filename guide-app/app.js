@@ -773,7 +773,7 @@ const pubLine = s => {
   if (!r) return '<span class="note">' + TEXT.noPubRating + '</span>';
   return `<span class="note">Publisher rating: <a href="${esc(r.url)}" rel="noopener">${esc(r.publisher)} ${esc(r.rating)}</a>.${pubOlder(s) ? ' <strong>The publisher rates it for older readers than our band suggests.</strong> Go with the older age until we check.' : ''}</span>`;
 };
-const BAND_LEGEND = `<p>Each graded ${WORD.items} gets a <strong>suggested age band</strong>: 7+, 10+, 13+, 16+ or 18+. It comes from the mature content scores. A ${WORD.item} fits a band only if <em>every</em> category is at or under that band's limit:</p>
+const BAND_LEGEND = `<p>Each graded ${WORD.item} gets a <strong>suggested age band</strong>: 7+, 10+, 13+, 16+ or 18+. It comes from the mature content scores. A ${WORD.item} fits a band only if <em>every</em> category is at or under that band's limit:</p>
   <div class="scroll"><table><thead><tr><th>Category</th>${BANDS.slice(0, 4)
     .map(b => `<th class="num">${b}</th>`)
     .join('')}</tr></thead><tbody>${Object.keys(BAND_CAPS['7+'])
@@ -1245,7 +1245,7 @@ function viewPopular() {
         return `<li class="prow"><span class="count rank">#${rank.get(s)}</span><div style="flex:1;min-width:0">${row(s, fit ? gradeTile(fit.g, fit.prov, 'lg') : gradeTile(null, false, 'lg'), '', deep ? '<span class="chip" style="border-color:var(--ink);font-weight:700">In-depth entry</span>' : '')}</div></li>`;
       })
       .join('')}</ol>
-    <p class="note">${TEXT.popularNote} "In-depth entry" marks ${WORD.item} with a full analysis; the rest are quick reads or waiting for analysis.</p></div>`;
+    <p class="note">${TEXT.popularNote} "In-depth entry" marks ${WORD.items} with a full analysis; the rest are quick reads or waiting for analysis.</p></div>`;
 }
 function viewIdeas() {
   const names = [
@@ -1720,7 +1720,7 @@ function viewSeries(s) {
   }
   const sig = Object.entries(s.signals || {});
   h += sect(
-    'Series facts and database tags',
+    `${WORD.Item} facts and database tags`,
     '',
     `<div class="scroll"><table><tbody>${facts.map(([k, v]) => `<tr><th scope="row">${esc(k)}</th><td>${esc(v)}</td></tr>`).join('')}</tbody></table></div>
     <p class="note">${GUIDE.sourceLinks(s).filter(Boolean).join(' · ')}</p>
@@ -1734,7 +1734,10 @@ function viewSeries(s) {
     }`,
     !e
   );
-  return h + `</div></div>`;
+  return (
+    h +
+    `<p class="note storeline">Want this ${WORD.item}? Ask for it at The Blessed Fig Tree, 800 5th Ave, Antigo. If it isn't on the shelf, we can special-order it; special orders are paid up front. Call or text <a href="tel:+17156280468">715-628-0468</a> or email <a href="mailto:owner@theblessedfigtree.com">owner@theblessedfigtree.com</a>.</p></div></div>`
+  );
 }
 
 const tslug = n =>
@@ -1779,7 +1782,7 @@ function viewMethod() {
   <p class="lede">This guide describes what each ${WORD.kind} holds up as true, good and worth living for. Every description is written once, in neutral words, and is the same for every reader. Your tradition only changes the grade and the order. For a plain description of every tradition, philosophy and culture, see <a href="#explained">Glossary</a>.</p>
   <h2>Main function and push</h2><p>Every analyzed ${WORD.item} opens with its <strong>main function</strong>: the one idea it is most built around, and whether it <strong>argues for</strong> it, <strong>argues against</strong> it, or only <strong>explores</strong> it. It is the strongest of the philosophies we check, preferring one the story takes a side on when two are close.</p>
   <p><strong>Push</strong> (1 to 10) is how hard the story presses that idea. It adds how central the idea is (its strength, 0 to 10, weighted 0.6) to how openly the story argues it (subtle 1, woven into the plot 2, explicit 3, heavy-handed 4). Light is 1 to 4, Moderate 5 to 6, Strong 7 to 10. Push measures force, not approval: a story can push hard for an idea your tradition rejects, or argue against one it holds. The ${WORD.item} page also shows the other ideas it carries and which characters carry each one.</p>
-  <h2>What each story argues</h2><p>Every analyzed ${WORD.item} opens with one plain sentence on what it argues about life: what it holds up as good and worth living for. It is drawn from the story itself (who is rewarded, who changes, how it ends), not from how dark it looks. Many violent or sad ${WORD.item} argue for mercy, sacrifice or hope. Below the sentence are the ideas the story <strong>champions</strong> and the one it most <strong>pushes back on</strong>, in plain words; the full list is under "Philosophies it leans toward".</p>
+  <h2>What each story argues</h2><p>Every analyzed ${WORD.item} opens with one plain sentence on what it argues about life: what it holds up as good and worth living for. It is drawn from the story itself (who is rewarded, who changes, how it ends), not from how dark it looks. Many violent or sad ${WORD.items} argue for mercy, sacrifice or hope. Below the sentence are the ideas the story <strong>champions</strong> and the one it most <strong>pushes back on</strong>, in plain words; the full list is under "Philosophies it leans toward".</p>
   <h2>Where it finds hope</h2><p>Each ${WORD.item} is also tagged with <strong>where it finds hope</strong>: the one thing the story holds out as the way through. This says what kind of hope it offers, not whether that hope fits your family or how good the story is.</p>
   <div class="olkey">${HOPE_ORDER.map(k => `<div><span class="ol ol-${k === 'N' ? 'b' : 'h'}">${esc(HOPE[k][0])}</span><span>${esc(HOPE[k][1])}</span></div>`).join('')}</div>
   <p>The 300 most-read ${WORD.items} were tagged by hand. The rest are estimated from each series' existing analysis (its core message, genres and the philosophies it affirms) and are marked as estimated on the ${WORD.item} page until checked. A story with little hope can still be worth reading as a warning. Maturity and age are rated separately and shown as small badges.</p>
@@ -1796,7 +1799,7 @@ function viewMethod() {
   <p>The traditions are grouped the way the Pew Research Center's Religious Landscape Study groups American religion. Latter-day Saints, Jehovah's Witnesses and Christian Science are listed as other Christian traditions, as Pew does; each describes itself in its own guide. The Christian list is more detailed than the others because most families near our shop in Antigo are Christian, and the differences between churches matter to them. Traditional values and progressive values are outlooks, not religions: a family of any faith can hold either, so they are listed separately.</p>
   <p>Every grade is our reading of the story through that tradition's published teaching. No church, faith or organization has reviewed or endorsed it. Corrections from clergy and members are welcome at the shop. Techno-Puritan is the lens of the shop's owner; it is offered as one choice and is never the default.</p>
   <p>Atheists, agnostics and people with no particular religion are listed separately under Not religious, following Pew's three groups of the religiously unaffiliated. Historically Black Protestant churches have their own guide. Not yet included: Hmong traditional religion and the traditions of Wisconsin's Native nations, which we are still researching.</p>
-  <p>Every graded ${WORD.items} has a <strong>How we reached this grade</strong> section that walks through these steps for each tradition. Deep entries also name the specific teaching cited, such as a Catechism paragraph or a verse. Quick reads show the matching positions from the tradition's guide instead, and say so.</p>
+  <p>Every graded ${WORD.item} has a <strong>How we reached this grade</strong> section that walks through these steps for each tradition. Deep entries also name the specific teaching cited, such as a Catechism paragraph or a verse. Quick reads show the matching positions from the tradition's guide instead, and say so.</p>
   <h2>Mature content (0 to 10)</h2>${MC_LEGEND}
   <h2>Suggested age bands</h2>${BAND_LEGEND}
   <h2>Philosophies</h2><p>Each ${WORD.item} is checked against more than thirty worldviews and philosophies, from Christian and Buddhist to Stoicism, Utilitarianism, Pragmatism and Nihilism. Closeness runs from S (strongly affirmed) to F (strongly critiqued).</p>

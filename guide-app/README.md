@@ -4,14 +4,14 @@ The Manga Worldview Guide (`manga-guide/`), the Classics Worldview Guide (`class
 Guide (`school-guide/`) are one app. The app lives here; each guide's `index.html` is a small page that says what is
 different about that guide and loads the app. There is no build step: edit a file here and every guide changes.
 
-| File | What it does |
-| --- | --- |
-| `app.css` | Every style the app uses: layout, the beige theme, the loading screen, the shelf note |
-| `app.js` | The app: loading the catalog, the router, the start, browse, popular, philosophy, values, method and title pages |
-| `deep.js` | The family match quiz (`#deep`) |
-| `explained.js` | The glossary (`#explained`) |
-| `numbers.js` | By the numbers (`#numbers`) and the worst-first sort |
-| `family.css` | The family look the two book guides share (linked by `classics-guide/` and `school-guide/` only) |
+| File           | What it does                                                                                                     |
+| -------------- | ---------------------------------------------------------------------------------------------------------------- |
+| `app.css`      | Every style the app uses: layout, the beige theme, the loading screen, the shelf note                            |
+| `app.js`       | The app: loading the catalog, the router, the start, browse, popular, philosophy, values, method and title pages |
+| `deep.js`      | The family match quiz (`#deep`)                                                                                  |
+| `explained.js` | The glossary (`#explained`)                                                                                      |
+| `numbers.js`   | By the numbers (`#numbers`) and the worst-first sort                                                             |
+| `family.css`   | The family look the two book guides share (linked by `classics-guide/` and `school-guide/` only)                 |
 
 ## How a guide page works
 
@@ -37,40 +37,40 @@ the manga guide `entries/*.md`. The scripts in `scripts/` build them.
 
 ## `window.GUIDE`
 
-| Key | What it is |
-| --- | --- |
-| `storage.key` | The localStorage key for the reader's saved choices: `mwg-state2`, `cwg-state2`, `swg-state2`. Never rename one: readers would lose their choices. |
-| `storage.also` | Optional list of older keys read (in order) when `key` is empty; the School guide reads `cwg-state2`. |
-| `storage.inherit` | Optional key of another guide whose saved tradition, age and band seed a first visit (`mwg-state2` for both book guides). |
-| `words` | The words for one title and its kind, used all through the app: `item` / `items` / `Item` / `Items` (`series`, or `book` / `books`), and `kind` / `kinds` (`manga`; `classic` / `classics`; `school book` / `school books`). |
-| `text` | The longer phrases that differ, one key each (next table). |
-| `loadingSizes` | Byte sizes of `data.slim.json` and `realign.slim.json`, for the loading bar's percentage. Update them when the files change much. |
-| `startHero` | HTML for the picture beside the start page headline (`''` for none). |
-| `publishersInSubline` | `true` to list publishers under each title (manga). |
-| `findLabelClass` | Class for the search box label on the start page (`eyebrow`, or `fam-ask` in the book guides). |
-| `previewSources` | `{src: v => [link text, line under it]}` for each kind of link in `previews.json` (VIZ, MANGA Plus…; Gutenberg, Standard Ebooks, ask the shop). |
-| `facts(s)` | Returns the `[label, value]` rows of a title's facts table; empty values are dropped. |
-| `sourceLinks(s)` | Returns the outside database links shown under a title's tags (AniList, MangaUpdates; Open Library, Wikipedia); empty ones are dropped. |
+| Key                   | What it is                                                                                                                                                                                                                   |
+| --------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `storage.key`         | The localStorage key for the reader's saved choices: `mwg-state2`, `cwg-state2`, `swg-state2`. Never rename one: readers would lose their choices.                                                                           |
+| `storage.also`        | Optional list of older keys read (in order) when `key` is empty; the School guide reads `cwg-state2`.                                                                                                                        |
+| `storage.inherit`     | Optional key of another guide whose saved tradition, age and band seed a first visit (`mwg-state2` for both book guides).                                                                                                    |
+| `words`               | The words for one title and its kind, used all through the app: `item` / `items` / `Item` / `Items` (`series`, or `book` / `books`), and `kind` / `kinds` (`manga`; `classic` / `classics`; `school book` / `school books`). |
+| `text`                | The longer phrases that differ, one key each (next table).                                                                                                                                                                   |
+| `loadingSizes`        | Byte sizes of `data.slim.json` and `realign.slim.json`, for the loading bar's percentage. Update them when the files change much.                                                                                            |
+| `startHero`           | HTML for the picture beside the start page headline (`''` for none).                                                                                                                                                         |
+| `publishersInSubline` | `true` to list publishers under each title (manga).                                                                                                                                                                          |
+| `findLabelClass`      | Class for the search box label on the start page (`eyebrow`, or `fam-ask` in the book guides).                                                                                                                               |
+| `previewSources`      | `{src: v => [link text, line under it]}` for each kind of link in `previews.json` (VIZ, MANGA Plus…; Gutenberg, Standard Ebooks, ask the shop).                                                                              |
+| `facts(s)`            | Returns the `[label, value]` rows of a title's facts table; empty values are dropped.                                                                                                                                        |
+| `sourceLinks(s)`      | Returns the outside database links shown under a title's tags (AniList, MangaUpdates; Open Library, Wikipedia); empty ones are dropped.                                                                                      |
 
 `text` keys:
 
-| Key | Where it shows |
-| --- | --- |
-| `headline`, `lede` | Start page heading and the line under it |
-| `findLabel`, `findPlaceholder` | The start page search box |
-| `findNav` | The name of the start page in links ("Find manga", "Find a classic") |
-| `aboutBlurb`, `popularName`, `popularBlurb`, `browseBlurb` | Explore cards (`popularName` is also the Popular page heading) |
-| `browseLede` | First sentence of the All titles page |
-| `popularLede`, `popularNote` | Popular page: what the ranking is, and where popularity comes from |
-| `bandSource` | Source named after the reasons for a raised minimum age (`' (AniList)'` or `''`) |
-| `noPubRating` | Shown when there is no publisher rating (`''` to show nothing) |
-| `bandFloor` | The paragraph on minimum age bands in the age band legend (HTML) |
-| `previewEyebrow`, `previewNote` | The "look inside" / "read it" box on a title page |
-| `coverCredit` | Credit under a title's cover |
-| `tagsNote`, `noTags` | Notes on outside content tags |
-| `labelNotAnalyzed`, `labelSummaries`, `labelFull` | How we grade: what each review label means |
-| `sources` | How we grade: the sources paragraph |
-| `dataCredit` | Data sources named in the footer line |
+| Key                                                        | Where it shows                                                                   |
+| ---------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| `headline`, `lede`                                         | Start page heading and the line under it                                         |
+| `findLabel`, `findPlaceholder`                             | The start page search box                                                        |
+| `findNav`                                                  | The name of the start page in links ("Find manga", "Find a classic")             |
+| `aboutBlurb`, `popularName`, `popularBlurb`, `browseBlurb` | Explore cards (`popularName` is also the Popular page heading)                   |
+| `browseLede`                                               | First sentence of the All titles page                                            |
+| `popularLede`, `popularNote`                               | Popular page: what the ranking is, and where popularity comes from               |
+| `bandSource`                                               | Source named after the reasons for a raised minimum age (`' (AniList)'` or `''`) |
+| `noPubRating`                                              | Shown when there is no publisher rating (`''` to show nothing)                   |
+| `bandFloor`                                                | The paragraph on minimum age bands in the age band legend (HTML)                 |
+| `previewEyebrow`, `previewNote`                            | The "look inside" / "read it" box on a title page                                |
+| `coverCredit`                                              | Credit under a title's cover                                                     |
+| `tagsNote`, `noTags`                                       | Notes on outside content tags                                                    |
+| `labelNotAnalyzed`, `labelSummaries`, `labelFull`          | How we grade: what each review label means                                       |
+| `sources`                                                  | How we grade: the sources paragraph                                              |
+| `dataCredit`                                               | Data sources named in the footer line                                            |
 
 Everything else, including every grade, label and tradition, is the same in every guide.
 
