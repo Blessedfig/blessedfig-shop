@@ -127,6 +127,7 @@ body>.fsafe{max-width:1000px;margin:22px auto 0;box-sizing:border-box}
 
 <h2 id="rules">The rules in one minute</h2>
 <table class="rules" id="rulestable"></table>
+<p class="mut" id="ruleschecked"></p>
 <div class="warn"><b>This site shows where and when, not what.</b> Learn each plant in person before eating it, and never eat a wild mushroom unless an experienced identifier has checked it in person. Poison Control: 1-800-222-1222.</div>
 <p class="mut">Want a printed map pack, GPS files for a day trip, or a guided walk? Ask at The Blessed Fig Tree, 800 5th Ave, Antigo.</p>
 </main>
@@ -151,6 +152,7 @@ Promise.all(['species','places','rules'].map(n=>fetch('foraging/data/'+n+'.json'
  const feat=['ackley-wildlife-area','peters-marsh-wildlife-area','jack-lake-area-county-forest','game-lake-veterans-memorial-park','ice-age-trail-kettlebowl-segment','ice-age-trail-parrish-hills-segment','ada-lake-recreation-area','boulder-lake-recreation-area','the-nicolet-roche','upper-wolf-river-fishery-area','moccasin-lake','kelly-lynn-bog-state-natural-area'];
  const ml=document.querySelector('#maplist');
  feat.map(s=>P.find(p=>p.slug===s)).filter(Boolean).forEach(p=>ml.insertAdjacentHTML('beforeend',`<a class="card" href="foraging/places/${p.slug}/"><span class="badge" style="background:${KCOL[p.kind]}">${KN[p.kind]}</span><br><b>${esc(p.name)}</b><div class="mut">${p.acres.toLocaleString()} acres · ${p.access.length} ways in</div></a>`));
+ document.querySelector("#ruleschecked").textContent='Rules last checked '+new Date(R.checked+'T12:00:00').toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})+'. Rules change; when in doubt, call the county forestry office (715-627-6300) or the DNR.';
  const o=R.owners;document.querySelector("#rulestable").innerHTML=['county','state','federal','bcpl','mfl_open','private'].map(k=>`<tr><td style="width:34%"><b>${esc(o[k].name)}</b></td><td>${esc(o[k].short)}${o[k].limits&&o[k].limits.length?'<div class="mut">'+o[k].limits.map(esc).join(' · ')+'</div>':''}</td></tr>`).join('');
 });
 </script>
