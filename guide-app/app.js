@@ -2308,12 +2308,15 @@ function LOADCAT() {
     });
 }
 // The first screen draws from the small .slim. files. The full catalog (write-ups, every tradition's reasons,
-// the quiz's moral-foundation and folkway scores) is fetched only when a page needs it: an entry, a method page
-// or the family quiz. Most visits never open one, so most never download it. A tap on a link to one starts it.
+// the quiz's moral-foundation and folkway scores) is fetched only when a page needs it: an entry, a method page,
+// the family quiz or the numbers page (which quotes each tradition's concerns). Most visits never open one, so
+// most never download it. A tap on a link to one starts it.
 // A guide with GUIDE.entryFiles opens an entry from its own small file instead (loadOne), so only e- pages, the
 // method pages and the quiz still want the full catalog there.
 const NEEDS_FULL = GUIDE.entryFiles ? /^#(e-|method)/ : /^#(s-|e-|method)/,
-  WANTS_FULL = GUIDE.entryFiles ? /^#(e-|method|deep|values)/ : /^#(s-|e-|method|deep|values)/;
+  WANTS_FULL = GUIDE.entryFiles
+    ? /^#(e-|method|deep|values|numbers)/
+    : /^#(s-|e-|method|deep|values|numbers)/;
 function fullLoading(one) {
   if (one ? ONE_FAIL.has(one) : window.MFULLFAIL)
     return '<p class="empty">This page could not load. Check your connection and reload the page to try again.</p>';
