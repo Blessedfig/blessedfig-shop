@@ -1344,11 +1344,20 @@ let R = null,
   RLOAD = null,
   WHY = null,
   CUR = null;
+// Guides with GUIDE.entryFiles keep each series' graded reasons in series/<id>.json (see loadOne) and every
+// tradition's grading guide in frames.json, so the reasons never need the whole catalog.
+const ONE_R = {};
 const loadReasons = () =>
   RLOAD ||
-  (RLOAD = fetch('reasons.json', { cache: 'no-cache' })
-    .then(r => r.json())
-    .then(realignReasons)
+  (RLOAD = (
+    GUIDE.entryFiles
+      ? fetch('frames.json', { cache: 'no-cache' })
+          .then(r => r.json())
+          .then(frames => ({ frames, entries: ONE_R }))
+      : fetch('reasons.json', { cache: 'no-cache' })
+          .then(r => r.json())
+          .then(realignReasons)
+  )
     .then(renameReasons)
     .then(d =>
       TLOAD.then(t => {
@@ -1364,6 +1373,49 @@ const loadReasons = () =>
       RLOAD = null;
       return null;
     }));
+// One series' long write-up (series/<id>.json, made by scripts/manga_slim.py): the fields the slim catalog leaves
+// out, merged into the entry already on the page, and that series' graded reasons.
+const ONE = new Map(),
+  ONE_DONE = new Set(),
+  ONE_FAIL = new Set();
+function mergeOne(s, x) {
+  const e = s.entry;
+  if (!e) return;
+  Object.assign(e, x.more || {});
+  const fx = {};
+  Object.entries(x.frames || {}).forEach(([n, v]) => (fx[FRAME_RENAME[n] || n] = v));
+  (e.frames || []).forEach(f => {
+    const v = fx[f.frame];
+    if (v) for (const k in v) if (!(k in f)) f[k] = v[k];
+  });
+  if (x.reason && e.slug) ONE_R[e.slug] = renameReasons({ entries: { [e.slug]: x.reason } }).entries[e.slug];
+}
+function loadOne(id) {
+  id = String(id);
+  if (!ONE.has(id))
+    ONE.set(
+      id,
+      Promise.all([
+        fetch(`series/${encodeURIComponent(id)}.json`, { cache: 'no-cache' }).then(r =>
+          r.ok ? r.json() : Promise.reject(new Error(r.status))
+        ),
+        loadReasons(),
+      ])
+        .then(([x]) => {
+          const s = ALL.find(v => String(v.id) === id);
+          if (s) mergeOne(s, x);
+          ONE_DONE.add(id);
+          ONE_FAIL.delete(id);
+          return true;
+        })
+        .catch(() => {
+          ONE.delete(id);
+          ONE_FAIL.add(id);
+          return false;
+        })
+    );
+  return ONE.get(id);
+}
 const TOPIC_WORDS = [
   [
     'Same-sex relationships and gender identity',
@@ -1852,6 +1904,18 @@ function render() {
     $('#app').innerHTML = fullLoading();
     return;
   }
+  const one = GUIDE.entryFiles && /^#s-(.+)$/.exec(location.hash);
+  if (one) {
+    const id = decodeURIComponent(one[1]);
+    if (!ONE_DONE.has(id) && ALL.some(v => String(v.id) === id && v.entry)) {
+      $('#app').innerHTML = fullLoading(id);
+      if (!ONE_FAIL.has(id))
+        loadOne(id).then(() => {
+          if (location.hash === one[0]) render();
+        });
+      return;
+    }
+  }
   D.series = state.adult ? ALL : ALL.filter(x => !isHidden(x));
   const h = location.hash.slice(1) || 'start';
   let html,
@@ -2246,11 +2310,15 @@ function LOADCAT() {
 // The first screen draws from the small .slim. files. The full catalog (write-ups, every tradition's reasons,
 // the quiz's moral-foundation and folkway scores) is fetched only when a page needs it: an entry, a method page
 // or the family quiz. Most visits never open one, so most never download it. A tap on a link to one starts it.
-const NEEDS_FULL = /^#(s-|e-|method)/,
-  WANTS_FULL = /^#(s-|e-|method|deep|values)/;
-function fullLoading() {
-  if (window.MFULLFAIL)
+// A guide with GUIDE.entryFiles opens an entry from its own small file instead (loadOne), so only e- pages, the
+// method pages and the quiz still want the full catalog there.
+const NEEDS_FULL = GUIDE.entryFiles ? /^#(e-|method)/ : /^#(s-|e-|method)/,
+  WANTS_FULL = GUIDE.entryFiles ? /^#(e-|method|deep|values)/ : /^#(s-|e-|method|deep|values)/;
+function fullLoading(one) {
+  if (one ? ONE_FAIL.has(one) : window.MFULLFAIL)
     return '<p class="empty">This page could not load. Check your connection and reload the page to try again.</p>';
+  if (one)
+    return `<div class="mload" role="status"><h1>Opening the full write-up</h1><p class="note">Loading the reasons and grades for this ${WORD.item}.</p></div>`;
   return `<div class="mload" role="status"><h1>Opening the full write-up</h1><div class="bar" aria-hidden="true"><i id="mload-bar"></i></div><p class="note">Loading the reasons and grades for every ${WORD.item}: <span id="mload-pct">0%</span>. This happens once per visit. After that, every ${WORD.item} opens right away.</p></div>`;
 }
 LOADCAT().then(() => {
@@ -2276,6 +2344,8 @@ LOADCAT().then(() => {
   };
   const tap = e => {
     const a = e.target.closest && e.target.closest('a[href^="#"]');
+    const one = GUIDE.entryFiles && a && /^#s-(.+)$/.exec(a.getAttribute('href'));
+    if (one) loadOne(decodeURIComponent(one[1])); // start the download on touch, before the page changes
     if (a && WANTS_FULL.test(a.getAttribute('href'))) {
       window.removeEventListener('hashchange', h);
       document.removeEventListener('pointerdown', tap, true);
