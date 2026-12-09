@@ -20,6 +20,11 @@ import urllib.request
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 MG, CG = ROOT / 'manga-guide', ROOT / 'classics-guide'
 
+# Open Library's top cover for a few titles is a study guide or the wrong book; use the right edition's cover.
+COVER_FIX = {
+    'Night': 'https://covers.openlibrary.org/b/isbn/9780374500016-M.jpg',  # Hill and Wang, Marion Wiesel translation
+}
+
 
 # Default: the Classics guide. Other standalone guides reuse this build with options, e.g. School Reading:
 #   python3 scripts/classics_build.py --out school-guide --dirs scripts/classics/newer,scripts/classics/short \
@@ -288,7 +293,9 @@ def main():
             'understated': [],
         }
         pg = e.get('pg') or (int(ol['id_project_gutenberg'][0]) if ol.get('id_project_gutenberg') else None)
-        cover = f'https://covers.openlibrary.org/b/id/{ol["cover_i"]}-M.jpg' if ol.get('cover_i') else None
+        cover = COVER_FIX.get(e['title']) or (
+            f'https://covers.openlibrary.org/b/id/{ol["cover_i"]}-M.jpg' if ol.get('cover_i') else None
+        )
         series.append(
             {
                 'id': e['id'],

@@ -163,3 +163,10 @@ html.bfh-raised .bfh-panel { bottom: calc(140px + var(--bfh-safe-b)); max-height
 }
 
 @media print { .bfh-btn, .bfh-panel { display: none !important; } }
+
+/* On a phone the button shrinks to its round "?" so it covers less of the page; the label stays for screen readers */
+@media (max-width: 600px) {
+  .bfh-btn { padding: 7px; }
+  .bfh-btn .bfh-btn-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  body { padding-bottom: 72px; }
+}

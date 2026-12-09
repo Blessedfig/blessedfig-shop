@@ -23,12 +23,13 @@
   }
   let CACHE = null;
   function base() {
-    if (CACHE && CACHE.n === D.series.length) return CACHE;
+    // Rebuilt when the full catalog replaces the first-load copy (a new ALL), not only when the count changes.
+    if (CACHE && CACHE.all === ALL && CACHE.n === D.series.length) return CACHE;
     const list = D.series.filter(s => s.entry && (s.entry.frames || []).length);
     list.forEach(s => {
       s._fg = frameGrades(s.entry);
     });
-    CACHE = { n: D.series.length, list };
+    CACHE = { all: ALL, n: D.series.length, list };
     return CACHE;
   }
   const NUMSORT = [
