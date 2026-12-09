@@ -111,7 +111,8 @@ def authors(s):
         c
         for c in makers
         if any(w in (c.get('role') or 'Author') for w in ('Story', 'Art', 'Author', 'Original'))
-    ]
+        and not any(w in (c.get('role') or '').lower() for w in ('touch-up', 'letter', 'storyboard'))
+    ]  # the writers and artists, not the translation's letterers
     names = [c['name'] for c in (main or makers[:1])]
     return ', '.join(dict.fromkeys(names))[:120]
 

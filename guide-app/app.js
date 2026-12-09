@@ -101,8 +101,19 @@ window.mnorm = function (t) {
 })();
 
 const $ = (s, el = document) => el.querySelector(s);
+// Working notes left in the write-ups, shown to readers in plain words (the data files keep the originals).
+const READER_WORDS = [
+  [/\((?:from general knowledge; )?to verify\)/g, '(not yet checked)'],
+  [/\bMy own framing\b/g, 'Our reading'],
+  [
+    /Status: Needs more info on the (creators'|creator's|creators|creator|manga artist)/g,
+    'Still to find: more from the $1',
+  ],
+  [/Status: Enough for this entry/g, 'Enough found for this entry'],
+];
+const reader = t => READER_WORDS.reduce((x, [re, to]) => x.replace(re, to), t);
 const esc = s =>
-  String(s ?? '').replace(
+  reader(String(s ?? '')).replace(
     /[&<>"']/g,
     c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]
   );
@@ -1710,7 +1721,7 @@ function viewSeries(s) {
         ${d.note ? `<p>${esc(d.note)}</p>` : ''}
         ${(d.personified || []).length ? `<h3>Ideas given a face</h3><div class="scroll"><table><thead><tr><th>Character</th><th>Stands for</th><th>Role</th><th>Drawn</th></tr></thead><tbody>${d.personified.map(x => `<tr><td>${esc(x.character)}</td><td>${esc(x.ideology)}</td><td>${esc(x.role)}</td><td>${esc(x.treatment)}</td></tr>`).join('')}</tbody></table></div>` : ''}
         ${d.evidence ? `<p class="note">Evidence: ${esc(d.evidence)}</p>` : ''}
-        <p class="note">"Strawman" means the other side's view is shown only through hateful or foolish characters and never in its best form. We use "Heavy-handed" or "Strawman" only when a review or summary supports it. Anything marked "to verify" is our default until someone reads the ${WORD.item}.</p>`
+        <p class="note">"Strawman" means the other side's view is shown only through hateful or foolish characters and never in its best form. We use "Heavy-handed" or "Strawman" only when a review or summary supports it. Anything marked "not yet checked" comes from general knowledge and is our default until someone reads the ${WORD.item}.</p>`
       );
     }
     h += sect(
@@ -1886,7 +1897,7 @@ async function loadMd(slug) {
   if (!el) return;
   try {
     const t = await (await fetch(`entries/${slug}.md`)).text();
-    el.innerHTML = DOMPurify.sanitize(marked.parse(t));
+    el.innerHTML = DOMPurify.sanitize(marked.parse(reader(t)));
     el.querySelectorAll('a').forEach(a => {
       a.target = '_blank';
       a.rel = 'noopener';
