@@ -3217,3 +3217,47 @@ select {
     margin: 32px 14px 0;
   }
 }
+
+/* Content notes beside the age: the detail a parent most needs, without opening a section */
+.cnotes {
+  margin: 0;
+  padding-left: 1.1em;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.cnotes-none {
+  margin: 0;
+  color: var(--muted);
+}
+/* The tradition table becomes one card per tradition on a phone, so "What fits" isn't four letters wide */
+@media (max-width: 640px) {
+  .tradtab thead {
+    display: none;
+  }
+  .tradtab tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 4px 10px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .tradtab td {
+    display: block;
+    padding: 0;
+    border: 0;
+  }
+  .tradtab td:first-child {
+    font-weight: 700;
+  }
+  .tradtab td[data-l] {
+    grid-column: 1 / -1;
+  }
+  .tradtab td[data-l]:empty {
+    display: none;
+  }
+  .tradtab td[data-l]::before {
+    content: attr(data-l) ': ';
+    font-weight: 700;
+  }
+}

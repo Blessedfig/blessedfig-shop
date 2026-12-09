@@ -1557,6 +1557,16 @@ const lensArg = l => {
     return `<div class="lensarg quiet"><p>Raised in the story without a clear verdict either way.</p></div>`;
   return `<div class="lensarg quiet"><p>A smaller thread (strength under 5); its argument hasn't been checked against the text yet.</p></div>`;
 };
+// The two or three things a parent most needs to know, shown next to the age rather than inside "What is on the page".
+function contentNotes(e) {
+  const top = [...(e.content || [])]
+    .filter(c => (c.score || 0) >= 3 && c.note && !/^none\.?$/i.test(c.note))
+    .sort((a, b) => (b.score || 0) - (a.score || 0))
+    .slice(0, 3);
+  if (!top.length) return '<p class="cnotes-none">Little mature content on the page.</p>';
+  return `<ul class="cnotes">${top.map(c => `<li><b>${esc(c.category)} ${esc(c.score)}/10:</b> ${esc(c.note)}</li>`).join('')}</ul>
+    <p class="note" style="margin:0"><a href="#" data-open="What is on the page">Every content score</a></p>`;
+}
 function viewSeries(s) {
   const e = s.entry,
     p = state.profile;
@@ -1606,7 +1616,7 @@ function viewSeries(s) {
       <p>${fit ? `<b>${GRADE_TEXT[fit.g][0]}.</b> ${esc(GRADE_TEXT[fit.g][1])}.${fit.range ? ` Christian traditions range ${fit.range}.` : ''}${fit.prov ? ' Provisional grade.' : ''}` : p ? 'This tradition has not been graded for this ' + WORD.item + ' yet.' : 'You do not need to pick a tradition. Everything above describes this ' + WORD.item + ' the same way for every reader. Pick one only if you want a grade from your family\u2019s point of view, or <a href="#" data-open="How every tradition grades it">see how all ' + e.frames.length + ' traditions grade it</a>.'}</p></div>
       ${fit ? `<div class="why vwhy"><span><b>What fits your tradition:</b> ${esc(fit.f.aligns)}</span><span><b>What may concern:</b> ${esc(fit.f.concerns)}</span></div>` : ''}</section>
       <section class="agebox" aria-label="Age and content"><p class="chips"><span class="eyebrow" style="align-self:center;margin-right:4px">Age and content</span>${bandChip(s)}${pubChip(s)}${mcChip(s)}${confChip(s)}</p>
-      <p>${pubLine(s)}</p></section>`;
+      ${contentNotes(e)}<p>${pubLine(s)}</p></section>`;
   }
   h += previewBlock(s);
   if (e) {
@@ -1667,11 +1677,11 @@ function viewSeries(s) {
       gs.length
         ? `${e.frames.length} traditions, ${gs[0] === gs[gs.length - 1] ? `all ${gs[0]}` : `${gs[0]} to ${gs[gs.length - 1]}`}`
         : '',
-      `<div class="scroll"><table><thead><tr><th>Tradition</th><th>Grade</th><th>Depiction concern</th><th>What fits</th><th>What may concern</th></tr></thead><tbody>
+      `<div class="scroll"><table class="tradtab"><thead><tr><th>Tradition</th><th>Grade</th><th>Depiction concern</th><th>What fits</th><th>What may concern</th></tr></thead><tbody>
       ${e.frames
         .map(f => {
           const g = provisional(f);
-          return `<tr><td>${esc(f.frame)}${f.legacy ? '<div class="note" style="font-size:.8rem">Older combined grade</div>' : ''}</td><td>${gradeTile(g.g, g.prov, 'sm')}</td><td>${esc(f.weight || '')}</td><td>${esc(f.aligns)}</td><td>${esc(f.concerns)}</td></tr>`;
+          return `<tr><td>${esc(f.frame)}${f.legacy ? '<div class="note" style="font-size:.8rem">Older combined grade</div>' : ''}</td><td>${gradeTile(g.g, g.prov, 'sm')}</td><td data-l="Depiction concern">${esc(f.weight || '')}</td><td data-l="What fits">${esc(f.aligns)}</td><td data-l="What may concern">${esc(f.concerns)}</td></tr>`;
         })
         .join('')}</tbody></table></div>
       <p class="note">Traditions not listed here have not been graded for this ${WORD.item} yet.</p>`
