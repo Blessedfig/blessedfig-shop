@@ -103,7 +103,8 @@ window.mnorm = function (t) {
 const $ = (s, el = document) => el.querySelector(s);
 // Working notes left in the write-ups, shown to readers in plain words (the data files keep the originals).
 const READER_WORDS = [
-  [/\((?:from general knowledge; )?to verify\)/g, '(not yet checked)'],
+  [/from general knowledge; to verify/g, 'not yet checked'],
+  [/\bto verify(?=[);,])/g, 'not yet checked'],
   [/\bMy own framing\b/g, 'Our reading'],
   [
     /Status: Needs more info on the (creators'|creator's|creators|creator|manga artist)/g,
