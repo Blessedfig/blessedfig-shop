@@ -39,6 +39,7 @@ SITES = [
     ('game', 'Play The Unwritten', WWW + '/unwritten/'),
     ('goose', 'Meet Goose Goose', WWW + '/goose.html'),
     ('merch', 'Shirts, stickers and puzzles', 'https://the-blessed-fig-tree-llc-shop.fourthwall.com'),
+    ('bookjar', 'Give a kid a book (the book jar)', WWW + '/#bookjar'),
     ('support', 'Support the shop on PayPal', 'https://www.paypal.me/blessedfigtree'),
 ]
 EXTERNAL = ('merch', 'support')
