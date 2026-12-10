@@ -67,6 +67,7 @@ BAND_CAPS = {
 # The age rule in scripts/codebook/age-rule.md, the same as ageBand() in guide-app/app.js.
 SHOWN_LESS = {'brief': 2, 'plain': 1}
 PURPOSEFUL = {'condemned', 'consequences'}
+PURPOSE_FLOOR = '13+'
 
 
 def counted(c):
@@ -88,7 +89,7 @@ def age_band(s):
     i = BANDS.index(
         next(b for b in BANDS if b == '18+' or all(sc.get(k, 0) <= v for k, v in BAND_CAPS[b].items()))
     )
-    if i > 0:  # the purpose step
+    if i - 1 >= BANDS.index(PURPOSE_FLOOR):  # the purpose step, for teen bands only
         caps = BAND_CAPS[BANDS[i - 1]]
         over = [c for c in content if c.get('category') in caps and counted(c) > caps[c['category']]]
         if over and all(

@@ -2,9 +2,13 @@
 
 This is the written standard every review is scored against, by a person or a model, so that two reviewers looking at
 the same book reach the same numbers. It covers the eight content scores and how they become a suggested age.
-Christian approved the "how it's shown" and "purpose" parts on Dec 10, 2026.
+Christian approved the "how it's shown" and "purpose" parts on Dec 10, 2026. A test on 32 reference works (Dec 10)
+set the purpose step's 13+ floor: without it, children's books such as The Giver and Hatchet came out a band younger
+than Common Sense Media.
 
 ## 1. Score: how much is on the page (unchanged)
+
+Sexual violence scores 7 or 8 when it is not shown explicitly, and 9 or 10 when it is.
 
 Each category gets 0 to 10 for how much of it there is and how intense the strongest moments are. The score does not
 change with the story's message, so the warnings never disappear.
@@ -22,7 +26,8 @@ Imitable behavior; Commercial.
 
 ## 2. Shown: how the strongest moments reach the reader
 
-Judge the most intense instances in the category, not the average.
+Judge the most intense instances in the category, not the average. A scene the story builds to and slows down for
+counts as `dwelt` even without gore: the climax of a children's book is rarely a passing mention.
 
 | Value | Meaning | Example |
 | --- | --- | --- |
@@ -59,9 +64,10 @@ When a category mixes these, record the one that fits its strongest moments.
    | Imitable behavior | 3 | 4 | 5 | 7 |
 
    Anything over the 16+ limits is 18+.
-3. **Purpose step**: lower the band by one when every category that keeps the book out of the next younger band has
-   purpose `condemned` or `consequences`. This step never applies when one of those categories is Sexuality and
-   romance with a score of 7 or more.
+3. **Purpose step**: when the band is 16+ or 18+, lower it by one when every category that keeps the book out of the
+   next younger band has purpose `condemned` or `consequences`. The step never reaches below 13+ (for young children,
+   what is on the page matters more than the message), and it never applies when one of those categories is Sexuality
+   and romance with a score of 7 or more.
 4. **Floors still hold**: a title flagged adult (sexual content involving minors, explicit sex, or a pornographic
    rating) is 18+, and the floor from strong reader tags (gore, psychosexual horror and the like) still applies.
 
