@@ -64,6 +64,15 @@ BAND_CAPS = {
 }
 
 
+# The age rule in scripts/codebook/age-rule.md, the same as ageBand() in guide-app/app.js.
+SHOWN_LESS = {'brief': 2, 'plain': 1}
+PURPOSEFUL = {'condemned', 'consequences'}
+
+
+def counted(c):
+    return max(0, (c.get('score') or 0) - SHOWN_LESS.get(c.get('shown'), 0))
+
+
 def is_adult(s):
     return s.get('adult') is True or s.get('mdex_rating') == 'pornographic'
 
@@ -74,12 +83,24 @@ def age_band(s):
         return ''
     if is_adult(s):
         return '18+'
-    sc = {c.get('category'): c.get('score') or 0 for c in e.get('content') or []}
-    band = next(b for b in BANDS if b == '18+' or all(sc.get(k, 0) <= v for k, v in BAND_CAPS[b].items()))
+    content = e.get('content') or []
+    sc = {c.get('category'): counted(c) for c in content}
+    i = BANDS.index(
+        next(b for b in BANDS if b == '18+' or all(sc.get(k, 0) <= v for k, v in BAND_CAPS[b].items()))
+    )
+    if i > 0:  # the purpose step
+        caps = BAND_CAPS[BANDS[i - 1]]
+        over = [c for c in content if c.get('category') in caps and counted(c) > caps[c['category']]]
+        if over and all(
+            c.get('purpose') in PURPOSEFUL
+            and not (c['category'] == 'Sexuality and romance' and (c.get('score') or 0) >= 7)
+            for c in over
+        ):
+            i -= 1
     floor = (s.get('band_floor') or {}).get('band')
-    if floor and BANDS.index(floor) > BANDS.index(band):
-        band = floor
-    return band
+    if floor and BANDS.index(floor) > i:
+        return floor
+    return BANDS[i]
 
 
 def apply_realign(data, folder):

@@ -751,14 +751,39 @@ const BAND_CAPS = {
     'Imitable behavior': 7,
   },
 };
+// The age rule (scripts/codebook/age-rule.md). A score counts in full unless the review says how it is shown: a
+// brief mention counts 2 less, a plain account 1 less. Then the band drops one step when everything keeping the
+// title out of the younger band is condemned by the story or shown with its consequences (never for strong sexual
+// content). Reviews written before the codebook have no shown or purpose, so for them this is the old rule.
+const SHOWN_LESS = { brief: 2, plain: 1 };
+const PURPOSEFUL = { condemned: 1, consequences: 1 };
+const counted = c => Math.max(0, (c.score || 0) - (SHOWN_LESS[c.shown] || 0));
+const bandOf = sc =>
+  BANDS.find(b => b === '18+' || Object.entries(BAND_CAPS[b]).every(([k, v]) => (sc[k] || 0) <= v));
 function ageBand(s) {
   if (!s.entry) return null;
   if (isAdult(s)) return '18+';
-  const sc = {};
-  (s.entry.content || []).forEach(c => (sc[c.category] = c.score || 0));
-  const b = BANDS.find(b => b === '18+' || Object.entries(BAND_CAPS[b]).every(([k, v]) => (sc[k] || 0) <= v));
-  const f = s.band_floor && s.band_floor.band; // minimum from strong reader tags (gore, psychosexual, horror...)
-  s._floorUp = !!(f && BANDS.indexOf(f) > BANDS.indexOf(b));
+  const content = s.entry.content || [],
+    sc = {};
+  content.forEach(c => (sc[c.category] = counted(c)));
+  let i = BANDS.indexOf(bandOf(sc));
+  s._purposeDown = false;
+  if (i > 0) {
+    const caps = BAND_CAPS[BANDS[i - 1]];
+    const over = content.filter(c => c.category in caps && counted(c) > caps[c.category]);
+    if (
+      over.length &&
+      over.every(
+        c => PURPOSEFUL[c.purpose] && !(c.category === 'Sexuality and romance' && (c.score || 0) >= 7)
+      )
+    ) {
+      i--;
+      s._purposeDown = true;
+    }
+  }
+  const b = BANDS[i],
+    f = s.band_floor && s.band_floor.band; // minimum from strong reader tags (gore, psychosexual, horror...)
+  s._floorUp = !!(f && BANDS.indexOf(f) > i);
   return s._floorUp ? f : b;
 }
 const floorRaised = s => !!(ageBand(s) && s._floorUp);
@@ -773,7 +798,7 @@ const AGES = [
 const bandChip = s => {
   const b = ageBand(s);
   return b
-    ? `<span class="chip" style="font-weight:700" title="${floorRaised(s) ? esc('No younger than ' + s.band_floor.band + ' because readers tag it ' + s.band_floor.why.join(', ') + TEXT.bandSource) : 'Suggested from the mature content scores, not a publisher rating'}">Ages ${b}</span>`
+    ? `<span class="chip" style="font-weight:700" title="${floorRaised(s) ? esc('No younger than ' + s.band_floor.band + ' because readers tag it ' + s.band_floor.why.join(', ') + TEXT.bandSource) : (s._purposeDown ? 'One step younger than the scores alone, because the story condemns this content or shows its cost. ' : '') + 'Suggested from the mature content scores, not a publisher rating'}">Ages ${b}</span>`
     : '';
 };
 const BAND_AGE = { '7+': 7, '10+': 10, '13+': 13, '16+': 16, '18+': 18 };
@@ -803,6 +828,7 @@ const BAND_LEGEND = `<p>Each graded ${WORD.item} gets a <strong>suggested age ba
           .join('')}</tr>`
     )
     .join('')}</tbody></table></div>
+  <p>Two things the review records change how a score counts. <strong>How it is shown:</strong> a brief mention counts 2 less and a plain, unlingering account 1 less; anything dwelt on, or drawn on the page, counts in full. <strong>What the story does with it:</strong> when everything that keeps a ${WORD.item} out of a younger band is condemned by the story or shown with its real cost, the band drops one step. That step never applies to strong sexual content, and the scores and warnings themselves never change. Reviews written before December 2026 don't record these yet, so their scores count in full.</p>
   ${TEXT.bandFloor}
   <p>Anything above the 16+ limits, and any title marked adult, is 18+. This is our suggestion, not the publisher's rating, and it does not judge the message: a 13+ ${WORD.item} can still grade D for your tradition. When a ${WORD.item} is flagged "may be understated", treat the band as a minimum.</p>
   <p>Where we have it, the <strong>publisher's own rating</strong> is shown beside our band (for example VIZ "T+ (Older Teen)" or Seven Seas "Teen 13+"). It is read from the publisher's site for VIZ Media, Yen Press and Seven Seas. Kodansha and smaller publishers are not covered yet. When the publisher rates a ${WORD.item} for older readers than our band, the chip is shown in red and we suggest going with the older age. The guided results on the opening page leave such ${WORD.items} out of the younger age groups.</p>`;

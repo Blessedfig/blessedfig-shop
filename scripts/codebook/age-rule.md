@@ -1,0 +1,74 @@
+# Codebook: content scores and the age rule
+
+This is the written standard every review is scored against, by a person or a model, so that two reviewers looking at
+the same book reach the same numbers. It covers the eight content scores and how they become a suggested age.
+Christian approved the "how it's shown" and "purpose" parts on Dec 10, 2026.
+
+## 1. Score: how much is on the page (unchanged)
+
+Each category gets 0 to 10 for how much of it there is and how intense the strongest moments are. The score does not
+change with the story's message, so the warnings never disappear.
+
+| Score | Meaning |
+| --- | --- |
+| 0 | None |
+| 1 to 3 | Mild: cartoon fights, a kiss, a few rude words, brief peril |
+| 4 to 6 | Moderate: blood and injury, frightening scenes, innuendo or fan service, some swearing, drinking |
+| 7 to 8 | Strong: graphic violence, nudity or sexual situations, frequent strong language, self-harm shown |
+| 9 to 10 | Extreme: gore and torture, explicit sex or sexual violence, drug use shown in detail |
+
+Categories: Violence; Fear and intensity; Sexuality and romance; Language; Substances; Mental health and self-harm;
+Imitable behavior; Commercial.
+
+## 2. Shown: how the strongest moments reach the reader
+
+Judge the most intense instances in the category, not the average.
+
+| Value | Meaning | Example |
+| --- | --- | --- |
+| `brief` | Named or summed up in a sentence or two, with no sensory detail. | "Many were killed in the battle." |
+| `plain` | Told directly and clearly, but without lingering on the physical detail. | A hanging is described in a short paragraph: who, what, the crowd's silence. |
+| `dwelt` | Lingered on in sensory detail or repeated, **or drawn on the page or shown on screen**. Any visual medium that shows the act counts as `dwelt`. | A two-page spread of a dismemberment; a paragraph on the wound itself. |
+
+Language and Commercial are always `n/a`: words on the page are the thing itself.
+
+## 3. Purpose: what the story does with it
+
+| Value | Meaning |
+| --- | --- |
+| `condemned` | The story clearly presents it as wrong or tragic, and its cost is shown. |
+| `consequences` | It has real consequences in the story, without the story taking a side. |
+| `neutral` | It is simply there; the story takes no stance and nothing follows from it. |
+| `thrill` | It is played for excitement, spectacle, humour or titillation, or it is rewarded or made glamorous. |
+
+When a category mixes these, record the one that fits its strongest moments.
+
+## 4. The age rule
+
+1. **Counted score** = score − 2 if `brief`, − 1 if `plain`, − 0 if `dwelt` or `n/a` (never below 0).
+2. **Band** = the youngest band whose limits every counted score fits:
+
+   | Category | 7+ | 10+ | 13+ | 16+ |
+   | --- | --- | --- | --- | --- |
+   | Violence | 3 | 4 | 6 | 8 |
+   | Fear and intensity | 3 | 5 | 6 | 8 |
+   | Sexuality and romance | 2 | 3 | 5 | 7 |
+   | Language | 2 | 3 | 5 | 8 |
+   | Substances | 1 | 2 | 4 | 7 |
+   | Mental health and self-harm | 2 | 4 | 5 | 7 |
+   | Imitable behavior | 3 | 4 | 5 | 7 |
+
+   Anything over the 16+ limits is 18+.
+3. **Purpose step**: lower the band by one when every category that keeps the book out of the next younger band has
+   purpose `condemned` or `consequences`. This step never applies when one of those categories is Sexuality and
+   romance with a score of 7 or more.
+4. **Floors still hold**: a title flagged adult (sexual content involving minors, explicit sex, or a pornographic
+   rating) is 18+, and the floor from strong reader tags (gore, psychosexual horror and the like) still applies.
+
+Titles reviewed before Dec 10, 2026 have no `shown` or `purpose` yet. For them the old rule applies, which is the same
+as treating every category as `dwelt` with no purpose step.
+
+## 5. Evidence
+
+Each `shown` and `purpose` gets a one-line reason naming the strongest scene, so a reader can check it. If unsure,
+say so with "not yet checked"; don't guess toward the younger band.
