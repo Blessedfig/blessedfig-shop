@@ -263,6 +263,14 @@ function renameData(d) {
 let RALIGN = fetch('realign.json', { cache: 'no-cache' })
   .then(r => (r.ok ? r.json() : null))
   .catch(() => null);
+// How each content row is shown and what the story does with it, kept apart from the reviews (age-rule codebook).
+function addShown(e, rows, why) {
+  (e.content || []).forEach(c => {
+    const x = rows && rows[c.category];
+    if (x) [c.shown, c.purpose] = x;
+    if (why && why[c.category]) c.why_shown = why[c.category];
+  });
+}
 function applyRealign(d, a) {
   if (!a || !a.series) return d;
   const retire = new Set(a.retire_lenses || []);
@@ -276,7 +284,8 @@ function applyRealign(d, a) {
   d.series = d.series.filter(s => !EX.has(String(s.id)));
   const E = a.entries || {},
     AD = a.adult || {},
-    OL = a.outlook || {};
+    OL = a.outlook || {},
+    SH = a.shown || {}; // {id: {category: [shown, purpose]}}, from scripts/manga_shown.py
   const UN = new Set(a.unadult || []);
   d.series.forEach(s => {
     const k = String(s.id);
@@ -285,6 +294,7 @@ function applyRealign(d, a) {
       s.adult_reason = null;
     }
     if (E[k]) s.entry = E[k];
+    if (SH[k] && s.entry) addShown(s.entry, SH[k], (a.shown_why || {})[k]);
     if (AD[k]) {
       s.adult = true;
       s.adult_reason = AD[k];
@@ -751,14 +761,55 @@ const BAND_CAPS = {
     'Imitable behavior': 7,
   },
 };
+// The age rule (scripts/codebook/age-rule.md). A score counts in full unless the review says how it is shown: a
+// brief mention counts 2 less, a plain account 1 less. Then a band of 16+ or 18+ drops one step when everything
+// keeping the title out of the younger band is condemned by the story or shown with its consequences (never for
+// strong sexual content). Reviews written before the codebook have no shown or purpose, so for them this is the old rule.
+const SHOWN_LESS = { brief: 2, plain: 1 };
+const SHOWN_WORDS = { brief: 'mentioned briefly', plain: 'told plainly', dwelt: 'dwelt on or drawn' },
+  PURPOSE_WORDS = {
+    condemned: 'the story condemns it',
+    consequences: 'shown with its consequences',
+    neutral: 'no stance',
+    thrill: 'played for thrills',
+  };
+const shownLine = c =>
+  SHOWN_WORDS[c.shown] || PURPOSE_WORDS[c.purpose]
+    ? `<div class="note" style="font-size:.84rem">${[SHOWN_WORDS[c.shown], PURPOSE_WORDS[c.purpose]]
+        .filter(Boolean)
+        .map(esc)
+        .join('; ')
+        .replace(/^./, m => m.toUpperCase())}${c.why_shown ? ': ' + esc(c.why_shown) : ''}</div>`
+    : '';
+const PURPOSEFUL = { condemned: 1, consequences: 1 },
+  PURPOSE_FLOOR = '13+'; // the purpose step lowers teen bands only; for young children, what is there counts
+const counted = c => Math.max(0, (c.score || 0) - (SHOWN_LESS[c.shown] || 0));
+const bandOf = sc =>
+  BANDS.find(b => b === '18+' || Object.entries(BAND_CAPS[b]).every(([k, v]) => (sc[k] || 0) <= v));
 function ageBand(s) {
   if (!s.entry) return null;
   if (isAdult(s)) return '18+';
-  const sc = {};
-  (s.entry.content || []).forEach(c => (sc[c.category] = c.score || 0));
-  const b = BANDS.find(b => b === '18+' || Object.entries(BAND_CAPS[b]).every(([k, v]) => (sc[k] || 0) <= v));
-  const f = s.band_floor && s.band_floor.band; // minimum from strong reader tags (gore, psychosexual, horror...)
-  s._floorUp = !!(f && BANDS.indexOf(f) > BANDS.indexOf(b));
+  const content = s.entry.content || [],
+    sc = {};
+  content.forEach(c => (sc[c.category] = counted(c)));
+  let i = BANDS.indexOf(bandOf(sc));
+  s._purposeDown = false;
+  if (i - 1 >= BANDS.indexOf(PURPOSE_FLOOR)) {
+    const caps = BAND_CAPS[BANDS[i - 1]];
+    const over = content.filter(c => c.category in caps && counted(c) > caps[c.category]);
+    if (
+      over.length &&
+      over.every(
+        c => PURPOSEFUL[c.purpose] && !(c.category === 'Sexuality and romance' && (c.score || 0) >= 7)
+      )
+    ) {
+      i--;
+      s._purposeDown = true;
+    }
+  }
+  const b = BANDS[i],
+    f = s.band_floor && s.band_floor.band; // minimum from strong reader tags (gore, psychosexual, horror...)
+  s._floorUp = !!(f && BANDS.indexOf(f) > i);
   return s._floorUp ? f : b;
 }
 const floorRaised = s => !!(ageBand(s) && s._floorUp);
@@ -773,7 +824,7 @@ const AGES = [
 const bandChip = s => {
   const b = ageBand(s);
   return b
-    ? `<span class="chip" style="font-weight:700" title="${floorRaised(s) ? esc('No younger than ' + s.band_floor.band + ' because readers tag it ' + s.band_floor.why.join(', ') + TEXT.bandSource) : 'Suggested from the mature content scores, not a publisher rating'}">Ages ${b}</span>`
+    ? `<span class="chip" style="font-weight:700" title="${floorRaised(s) ? esc('No younger than ' + s.band_floor.band + ' because readers tag it ' + s.band_floor.why.join(', ') + TEXT.bandSource) : (s._purposeDown ? 'One step younger than the scores alone, because the story condemns this content or shows its cost. ' : '') + 'Suggested from the mature content scores, not a publisher rating'}">Ages ${b}</span>`
     : '';
 };
 const BAND_AGE = { '7+': 7, '10+': 10, '13+': 13, '16+': 16, '18+': 18 };
@@ -803,6 +854,7 @@ const BAND_LEGEND = `<p>Each graded ${WORD.item} gets a <strong>suggested age ba
           .join('')}</tr>`
     )
     .join('')}</tbody></table></div>
+  <p>Two things the review records change how a score counts. <strong>How it is shown:</strong> a brief mention counts 2 less and a plain, unlingering account 1 less; anything dwelt on, or drawn on the page, counts in full. <strong>What the story does with it:</strong> when everything that keeps a 16+ or 18+ ${WORD.item} out of the next younger band is condemned by the story or shown with its real cost, the band drops one step. That step never reaches below 13+, where what is on the page matters more than the message, and it never applies to strong sexual content, and the scores and warnings themselves never change. Reviews written before December 2026 don't record these yet, so their scores count in full.</p>
   ${TEXT.bandFloor}
   <p>Anything above the 16+ limits, and any title marked adult, is 18+. This is our suggestion, not the publisher's rating, and it does not judge the message: a 13+ ${WORD.item} can still grade D for your tradition. When a ${WORD.item} is flagged "may be understated", treat the band as a minimum.</p>
   <p>Where we have it, the <strong>publisher's own rating</strong> is shown beside our band (for example VIZ "T+ (Older Teen)" or Seven Seas "Teen 13+"). It is read from the publisher's site for VIZ Media, Yen Press and Seven Seas. Kodansha and smaller publishers are not covered yet. When the publisher rates a ${WORD.item} for older readers than our band, the chip is shown in red and we suggest going with the older age. The guided results on the opening page leave such ${WORD.items} out of the younger age groups.</p>`;
@@ -1400,6 +1452,7 @@ function mergeOne(s, x) {
     const v = fx[f.frame];
     if (v) for (const k in v) if (!(k in f)) f[k] = v[k];
   });
+  if (x.why) addShown(e, null, x.why);
   if (x.reason && e.slug) ONE_R[e.slug] = renameReasons({ entries: { [e.slug]: x.reason } }).entries[e.slug];
 }
 function loadOne(id) {
@@ -1535,7 +1588,7 @@ function whyBody(s) {
   ${deep && deep.weigh ? `<p><b>What every tradition weighed for this ${WORD.item}:</b> ${esc(deep.weigh)}</p>` : ''}
   <div class="stack" style="gap:8px">${(mid ? [mid, ...names.filter(n => n !== mid)] : names).map((n, i) => whyTradition(s, n, i === 0)).join('')}</div>
   <h3>Mature-content evidence</h3><p class="note">The basis for every depiction concern. Scores run 0 (none) to 10 (extreme) and measure how much is on the page, not whether the story approves.</p>
-  <div class="scroll"><table><tbody>${ev.map(c => `<tr><td>${esc(c.category)}<div class="note" style="font-size:.84rem">${esc(c.framing || '')}${c.frequency ? `, ${esc(c.frequency.toLowerCase())}` : ''}</div></td><td class="num">${meter(c.score)}</td><td>${esc(c.note || '')}</td></tr>`).join('')}</tbody></table></div>
+  <div class="scroll"><table class="evtab"><tbody>${ev.map(c => `<tr><td>${esc(c.category)}<div class="note" style="font-size:.84rem">${esc(c.purpose ? '' : c.framing || '')}${c.frequency ? `, ${esc(c.frequency.toLowerCase())}` : ''}</div></td><td class="num">${meter(c.score)}</td><td>${esc(c.note || '')}${shownLine(c)}</td></tr>`).join('')}</tbody></table></div>
   ${!e.quick ? '<p class="note">Chapter-by-chapter evidence for each score is in the full essay below, under "Content scores".</p>' : ''}
   <h3>Sources and confidence</h3>
   <p>${esc(e.label)}, <strong>${esc(e.confidence)} confidence</strong>. No pages have been read yet, so every grade can change after a full read. Facts that move a score need two independent sources.</p>

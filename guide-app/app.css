@@ -3256,6 +3256,21 @@ select {
   .tradtab td[data-l]:empty {
     display: none;
   }
+  .evtab tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 4px 10px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .evtab td {
+    display: block;
+    padding: 0;
+    border: 0;
+  }
+  .evtab td:last-child {
+    grid-column: 1 / -1;
+  }
   .tradtab td[data-l]::before {
     content: attr(data-l) ': ';
     font-weight: 700;

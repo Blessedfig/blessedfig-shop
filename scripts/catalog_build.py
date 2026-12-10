@@ -64,6 +64,16 @@ BAND_CAPS = {
 }
 
 
+# The age rule in scripts/codebook/age-rule.md, the same as ageBand() in guide-app/app.js.
+SHOWN_LESS = {'brief': 2, 'plain': 1}
+PURPOSEFUL = {'condemned', 'consequences'}
+PURPOSE_FLOOR = '13+'
+
+
+def counted(c):
+    return max(0, (c.get('score') or 0) - SHOWN_LESS.get(c.get('shown'), 0))
+
+
 def is_adult(s):
     return s.get('adult') is True or s.get('mdex_rating') == 'pornographic'
 
@@ -74,12 +84,24 @@ def age_band(s):
         return ''
     if is_adult(s):
         return '18+'
-    sc = {c.get('category'): c.get('score') or 0 for c in e.get('content') or []}
-    band = next(b for b in BANDS if b == '18+' or all(sc.get(k, 0) <= v for k, v in BAND_CAPS[b].items()))
+    content = e.get('content') or []
+    sc = {c.get('category'): counted(c) for c in content}
+    i = BANDS.index(
+        next(b for b in BANDS if b == '18+' or all(sc.get(k, 0) <= v for k, v in BAND_CAPS[b].items()))
+    )
+    if i - 1 >= BANDS.index(PURPOSE_FLOOR):  # the purpose step, for teen bands only
+        caps = BAND_CAPS[BANDS[i - 1]]
+        over = [c for c in content if c.get('category') in caps and counted(c) > caps[c['category']]]
+        if over and all(
+            c.get('purpose') in PURPOSEFUL
+            and not (c['category'] == 'Sexuality and romance' and (c.get('score') or 0) >= 7)
+            for c in over
+        ):
+            i -= 1
     floor = (s.get('band_floor') or {}).get('band')
-    if floor and BANDS.index(floor) > BANDS.index(band):
-        band = floor
-    return band
+    if floor and BANDS.index(floor) > i:
+        return floor
+    return BANDS[i]
 
 
 def apply_realign(data, folder):
@@ -94,12 +116,17 @@ def apply_realign(data, folder):
     drop = {str(x) for x in a.get('exclude') or []}
     data['series'] = [s for s in data['series'] if str(s.get('id')) not in drop]
     entries, adult, unadult = a.get('entries') or {}, a.get('adult') or {}, set(a.get('unadult') or [])
+    shown = a.get('shown') or {}
     for s in data['series']:
         k = str(s.get('id'))
         if k in unadult:
             s['adult'], s['adult_reason'] = False, None
         if k in entries:
             s['entry'] = entries[k]
+        if k in shown and s.get('entry'):
+            for c in s['entry'].get('content') or []:
+                if c.get('category') in shown[k]:
+                    c['shown'], c['purpose'] = shown[k][c['category']][:2]
         if k in adult:
             s['adult'], s['adult_reason'] = True, adult[k]
     return data

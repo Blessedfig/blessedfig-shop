@@ -63,7 +63,11 @@ def write_entry_files():
             if x:
                 fr[f['frame']] = x
         reason = None if e.get('quick') else reasons.get(e.get('slug'))
-        write(os.path.join(out, k + '.json'), {'more': more, 'frames': fr, 'reason': reason})
+        why = (a.get('shown_why') or {}).get(k)
+        write(
+            os.path.join(out, k + '.json'),
+            {'more': more, 'frames': fr, 'reason': reason, **({'why': why} if why else {})},
+        )
         keep.add(k + '.json')
     for name in os.listdir(out):
         if name not in keep:
@@ -79,11 +83,8 @@ def main():
             s['entry'] = slim_entry(s['entry'])
     a = json.load(open(os.path.join(D, 'realign.json')))
     a['entries'] = {k: slim_entry(v) for k, v in (a.get('entries') or {}).items()}
-    for k in (
-        'reasons',
-        'talking',
-        'guides',
-    ):  # only the series and method pages read these, after the full file arrives
+    # Only entry and method pages read these: from series/<id>.json, or after the full file arrives.
+    for k in ('reasons', 'talking', 'guides', 'shown_why'):
         a.pop(k, None)
     for name, obj in (('data.slim.json', d), ('realign.slim.json', a)):
         write(os.path.join(D, name), obj)
