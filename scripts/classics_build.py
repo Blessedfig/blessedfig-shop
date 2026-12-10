@@ -170,6 +170,15 @@ def talking_for(e):
     return t
 
 
+def content_item(c):
+    """[category, score, framing, note] plus, from Dec 2026, [shown, purpose, evidence] (scripts/codebook/age-rule.md)."""
+    item = {'category': c[0], 'score': c[1], 'framing': c[2], 'note': c[3]}
+    for key, value in zip(('shown', 'purpose', 'why_shown'), c[4:], strict=False):
+        if value:
+            item[key] = value
+    return item
+
+
 def main():
     md = json.load(open(MG / 'data.json'))
     mr = json.load(open(MG / 'realign.json'))
@@ -266,9 +275,7 @@ def main():
             'premise': e['premise'],
             'life_message': e['life'],
             'overall': e['overall'],
-            'content': [
-                {'category': c, 'score': s, 'framing': fm, 'note': n} for c, s, fm, n in e['content']
-            ],
+            'content': [content_item(c) for c in e['content']],
             'lenses': lenses,
             'dominant': dom,
             'axes': dict(zip(['economic', 'social', 'cultural', 'community'], e['axes'])),
