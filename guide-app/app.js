@@ -1588,7 +1588,17 @@ function whyBody(s) {
   ${deep && deep.weigh ? `<p><b>What every tradition weighed for this ${WORD.item}:</b> ${esc(deep.weigh)}</p>` : ''}
   <div class="stack" style="gap:8px">${(mid ? [mid, ...names.filter(n => n !== mid)] : names).map((n, i) => whyTradition(s, n, i === 0)).join('')}</div>
   <h3>Mature-content evidence</h3><p class="note">The basis for every depiction concern. Scores run 0 (none) to 10 (extreme) and measure how much is on the page, not whether the story approves.</p>
-  <div class="scroll"><table class="evtab"><tbody>${ev.map(c => `<tr><td>${esc(c.category)}<div class="note" style="font-size:.84rem">${esc(c.purpose ? '' : c.framing || '')}${c.frequency ? `, ${esc(c.frequency.toLowerCase())}` : ''}</div></td><td class="num">${meter(c.score)}</td><td>${esc(c.note || '')}${shownLine(c)}</td></tr>`).join('')}</tbody></table></div>
+  <div class="scroll"><table class="evtab"><tbody>${ev
+    .map(
+      c =>
+        `<tr><td>${esc(c.category)}<div class="note" style="font-size:.84rem">${esc(
+          [c.purpose ? '' : c.framing, c.frequency && c.frequency.toLowerCase()]
+            .filter(Boolean)
+            .join(', ')
+            .replace(/^./, m => m.toUpperCase())
+        )}</div></td><td class="num">${meter(c.score)}</td><td>${esc(c.note || '')}${shownLine(c)}</td></tr>`
+    )
+    .join('')}</tbody></table></div>
   ${!e.quick ? '<p class="note">Chapter-by-chapter evidence for each score is in the full essay below, under "Content scores".</p>' : ''}
   <h3>Sources and confidence</h3>
   <p>${esc(e.label)}, <strong>${esc(e.confidence)} confidence</strong>. No pages have been read yet, so every grade can change after a full read. Facts that move a score need two independent sources.</p>
