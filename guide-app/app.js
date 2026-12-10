@@ -263,6 +263,14 @@ function renameData(d) {
 let RALIGN = fetch('realign.json', { cache: 'no-cache' })
   .then(r => (r.ok ? r.json() : null))
   .catch(() => null);
+// How each content row is shown and what the story does with it, kept apart from the reviews (age-rule codebook).
+function addShown(e, rows, why) {
+  (e.content || []).forEach(c => {
+    const x = rows && rows[c.category];
+    if (x) [c.shown, c.purpose] = x;
+    if (why && why[c.category]) c.why_shown = why[c.category];
+  });
+}
 function applyRealign(d, a) {
   if (!a || !a.series) return d;
   const retire = new Set(a.retire_lenses || []);
@@ -276,7 +284,8 @@ function applyRealign(d, a) {
   d.series = d.series.filter(s => !EX.has(String(s.id)));
   const E = a.entries || {},
     AD = a.adult || {},
-    OL = a.outlook || {};
+    OL = a.outlook || {},
+    SH = a.shown || {}; // {id: {category: [shown, purpose]}}, from scripts/manga_shown.py
   const UN = new Set(a.unadult || []);
   d.series.forEach(s => {
     const k = String(s.id);
@@ -285,6 +294,7 @@ function applyRealign(d, a) {
       s.adult_reason = null;
     }
     if (E[k]) s.entry = E[k];
+    if (SH[k] && s.entry) addShown(s.entry, SH[k], (a.shown_why || {})[k]);
     if (AD[k]) {
       s.adult = true;
       s.adult_reason = AD[k];
@@ -756,6 +766,17 @@ const BAND_CAPS = {
 // keeping the title out of the younger band is condemned by the story or shown with its consequences (never for
 // strong sexual content). Reviews written before the codebook have no shown or purpose, so for them this is the old rule.
 const SHOWN_LESS = { brief: 2, plain: 1 };
+const SHOWN_WORDS = { brief: 'mentioned briefly', plain: 'told plainly', dwelt: 'dwelt on or drawn' },
+  PURPOSE_WORDS = {
+    condemned: 'the story condemns it',
+    consequences: 'shown with its consequences',
+    neutral: 'no stance',
+    thrill: 'played for thrills',
+  };
+const shownLine = c =>
+  SHOWN_WORDS[c.shown] || PURPOSE_WORDS[c.purpose]
+    ? `<div class="note" style="font-size:.84rem">${[SHOWN_WORDS[c.shown], PURPOSE_WORDS[c.purpose]].filter(Boolean).map(esc).join('; ')}${c.why_shown ? ': ' + esc(c.why_shown) : ''}</div>`
+    : '';
 const PURPOSEFUL = { condemned: 1, consequences: 1 },
   PURPOSE_FLOOR = '13+'; // the purpose step lowers teen bands only; for young children, what is there counts
 const counted = c => Math.max(0, (c.score || 0) - (SHOWN_LESS[c.shown] || 0));
@@ -1427,6 +1448,7 @@ function mergeOne(s, x) {
     const v = fx[f.frame];
     if (v) for (const k in v) if (!(k in f)) f[k] = v[k];
   });
+  if (x.why) addShown(e, null, x.why);
   if (x.reason && e.slug) ONE_R[e.slug] = renameReasons({ entries: { [e.slug]: x.reason } }).entries[e.slug];
 }
 function loadOne(id) {
@@ -1562,7 +1584,7 @@ function whyBody(s) {
   ${deep && deep.weigh ? `<p><b>What every tradition weighed for this ${WORD.item}:</b> ${esc(deep.weigh)}</p>` : ''}
   <div class="stack" style="gap:8px">${(mid ? [mid, ...names.filter(n => n !== mid)] : names).map((n, i) => whyTradition(s, n, i === 0)).join('')}</div>
   <h3>Mature-content evidence</h3><p class="note">The basis for every depiction concern. Scores run 0 (none) to 10 (extreme) and measure how much is on the page, not whether the story approves.</p>
-  <div class="scroll"><table><tbody>${ev.map(c => `<tr><td>${esc(c.category)}<div class="note" style="font-size:.84rem">${esc(c.framing || '')}${c.frequency ? `, ${esc(c.frequency.toLowerCase())}` : ''}</div></td><td class="num">${meter(c.score)}</td><td>${esc(c.note || '')}</td></tr>`).join('')}</tbody></table></div>
+  <div class="scroll"><table><tbody>${ev.map(c => `<tr><td>${esc(c.category)}<div class="note" style="font-size:.84rem">${esc(c.framing || '')}${c.frequency ? `, ${esc(c.frequency.toLowerCase())}` : ''}</div></td><td class="num">${meter(c.score)}</td><td>${esc(c.note || '')}${shownLine(c)}</td></tr>`).join('')}</tbody></table></div>
   ${!e.quick ? '<p class="note">Chapter-by-chapter evidence for each score is in the full essay below, under "Content scores".</p>' : ''}
   <h3>Sources and confidence</h3>
   <p>${esc(e.label)}, <strong>${esc(e.confidence)} confidence</strong>. No pages have been read yet, so every grade can change after a full read. Facts that move a score need two independent sources.</p>

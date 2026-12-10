@@ -116,12 +116,17 @@ def apply_realign(data, folder):
     drop = {str(x) for x in a.get('exclude') or []}
     data['series'] = [s for s in data['series'] if str(s.get('id')) not in drop]
     entries, adult, unadult = a.get('entries') or {}, a.get('adult') or {}, set(a.get('unadult') or [])
+    shown = a.get('shown') or {}
     for s in data['series']:
         k = str(s.get('id'))
         if k in unadult:
             s['adult'], s['adult_reason'] = False, None
         if k in entries:
             s['entry'] = entries[k]
+        if k in shown and s.get('entry'):
+            for c in s['entry'].get('content') or []:
+                if c.get('category') in shown[k]:
+                    c['shown'], c['purpose'] = shown[k][c['category']][:2]
         if k in adult:
             s['adult'], s['adult_reason'] = True, adult[k]
     return data

@@ -170,11 +170,18 @@ def talking_for(e):
     return t
 
 
-def content_item(c):
-    """[category, score, framing, note] plus, from Dec 2026, [shown, purpose, evidence] (scripts/codebook/age-rule.md)."""
+# How each content row is shown and what the story does with it (scripts/codebook/age-rule.md), kept beside the
+# hand-written entries so they stay as written: {slug: {category: [shown, purpose, why]}}.
+SHOWN_FILE = ROOT / 'scripts' / 'classics' / 'shown.json'
+SHOWN = json.loads(SHOWN_FILE.read_text(encoding='utf-8')) if SHOWN_FILE.exists() else {}
+
+
+def content_item(slug, c):
+    """[category, score, framing, note], plus shown, purpose and their reason when the review has them."""
     item = {'category': c[0], 'score': c[1], 'framing': c[2], 'note': c[3]}
-    for key, value in zip(('shown', 'purpose', 'why_shown'), c[4:], strict=False):
-        if value:
+    extra = (SHOWN.get(slug) or {}).get(c[0]) or []
+    for key, value in zip(('shown', 'purpose', 'why_shown'), extra, strict=False):
+        if value and value != 'n/a':
             item[key] = value
     return item
 
@@ -275,7 +282,7 @@ def main():
             'premise': e['premise'],
             'life_message': e['life'],
             'overall': e['overall'],
-            'content': [content_item(c) for c in e['content']],
+            'content': [content_item(e['slug'], c) for c in e['content']],
             'lenses': lenses,
             'dominant': dom,
             'axes': dict(zip(['economic', 'social', 'cultural', 'community'], e['axes'])),
