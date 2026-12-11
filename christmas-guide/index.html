@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="A neutral guide for families of every background: what each Christmas book, story, film and TV special holds up as a good life, graded S to F from your own tradition's view.">
+<link rel="canonical" href="https://www.theblessedfigtree.com/christmas-guide/">
+<link rel="stylesheet" href="../guide-app/app.css">
+<title>Christmas Guide for Families: Books, Stories and Films | The Blessed Fig Tree, Antigo, WI</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Blessed Fig Tree">
+<meta property="og:title" content="Christmas Guide for Families">
+<meta property="og:description" content="A neutral guide for families of every background: what each Christmas book, story, film and TV special holds up as a good life, graded S to F from your own tradition's view.">
+<meta property="og:url" content="https://www.theblessedfigtree.com/christmas-guide/">
+<meta property="og:image" content="https://www.theblessedfigtree.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Boldonse&family=Work+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap">
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Source+Sans+3:wght@400;600;700&display=swap">
+
+<link rel="stylesheet" href="/helper/helper.css">
+<script src="/helper/helper.js" defer></script>
+<script src="about.js" defer></script><style>.brand,h1{text-transform:none!important;letter-spacing:0!important}h1{text-shadow:none!important}</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;700;800&family=Alegreya+Sans:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="../guide-app/family.css"><link rel="stylesheet" href="christmas.css">
+<!-- bft-ux:start --><style>@media (pointer:coarse),(max-width:760px){.brand{display:inline-flex;align-items:center;min-height:44px}#foot a{display:inline-block;padding:12px 0}}</style><!-- bft-ux:end --></head>
+<body>
+
+
+<header class="mast">
+  <div class="wrap">
+    <a class="brand" href="#start"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3c5 3 9 8 9 14a9 9 0 0 1-18 0c0-6 4-11 9-14z" fill="#6d3a5f"/><path d="M16 3c1.5 3 1.5 7 0 10" stroke="#2f6a4c" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M16 4c3-2 7-2 9 0-3 2-6 2-9 0z" fill="#3f8a5c"/><circle cx="12.5" cy="17" r="1.6" fill="#fffdf8" opacity=".35"/></svg>Christmas Guide<small>BETA</small></a>
+    <nav class="tabs" aria-label="Sections">
+      <a href="../">Store</a>
+      <a href="https://the-blessed-fig-tree-llc-shop.fourthwall.com" target="_blank" rel="noopener">Shop</a>
+      <a href="#start" data-view="start">Find a Christmas story</a>
+      <details class="menu" id="menu"><summary data-view-group="explore">Explore</summary><div class="menu-list">
+<a href="#about" data-view="about">About this guide</a>
+        <a href="#browse" data-view="browse">Every title, with filters</a>
+        <a href="#ideas" data-view="ideas">By philosophy</a>
+        <a href="#deep" data-view="deep">Family match quiz</a>
+        <a href="#explained" data-view="explained">Glossary</a>
+        <a href="#method" data-view="method">How we grade</a>
+      </div></details>
+    </nav>
+  </div>
+</header>
+<main class="wrap" id="app"><div class="mload" role="status"><h1>What does this Christmas story teach?</h1><p class="lede">Books, stories, films and TV specials for the season: what each one teaches, before your family reads or watches it.</p><p class="whatis">Every title is described the same way for everyone: what it holds up as good, what it pushes against, and what's on the page. Pick your family's tradition if you'd like a grade. <a href="#about">About this guide</a></p><div class="bar" aria-hidden="true"><i id="mload-bar"></i></div><p class="note">Loading the Christmas titles and their grades: <span id="mload-pct">0%</span>. The first visit takes a little while on a phone; after that it opens quickly.</p></div></main>
+<aside class="mshelf" aria-label="Find them on the shelf"><h2>Find them on the shelf</h2><p>The Blessed Fig Tree, 800 5th Ave, Antigo, keeps Christmas books new and used, from board books to old illustrated editions. Bring a list from this guide, or ask us about any title. Not on the shelf? We special-order it; special orders are paid up front. Call or text <a href="tel:+17156280468">715-628-0468</a>. <a href="../#visit">Hours and directions</a> · <a href="../book-guide/">How to date and value an old copy</a></p></aside><footer class="wrap" id="foot"></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.1.6/purify.min.js"></script>
+<script>
+window.GUIDE = {
+  storage: { key: "xwg-state2", inherit: "cwg-state2" },
+  words: { item: "title", items: "titles", Item: "Title", Items: "Titles", kind: "Christmas title", kinds: "Christmas titles" },
+  loadingSizes: { "data.slim.json": 1578524, "realign.slim.json": 30528 },
+  startHero: "",
+  publishersInSubline: false,
+  findLabelClass: "fam-ask",
+  text: {
+    headline: "What does this Christmas story teach?",
+    lede: "Books, stories, films and TV specials for the season: what each one teaches, before your family reads or watches it.",
+    findLabel: "Looking for a particular title?",
+    findPlaceholder: "Search a title, author or director, e.g. Elf",
+    findNav: "Find a Christmas story",
+    aboutBlurb: "What is in the guide, how the titles were chosen, and how families of different faiths keep Christmas.",
+    popularName: "Every title",
+    popularBlurb: "Every book, story, film and special, with their grades.",
+    browseBlurb: "Search, filter by kind and maturity, sort any way.",
+    browseLede: "Every Christmas title in the guide.",
+    popularLede: "Every Christmas title in the guide.",
+    popularNote: "",
+    bandSource: "",
+    noPubRating: "No official rating for this title; films and TV specials show theirs here.",
+    bandFloor: "<p>Some titles also get a <strong>minimum band</strong> when a quick read could understate something on the page or screen. Hover the age chip to see why.</p>",
+    previewEyebrow: "Read it",
+    previewNote: "Free texts open in a new tab; they are in the public domain in the United States.",
+    coverCredit: "Cover via Open Library",
+    tagsNote: "Subjects from Open Library. Volunteer-tagged and unverified.",
+    noTags: "No outside content tags for this title.",
+    labelNotAnalyzed: "Basic facts only.",
+    labelSummaries: "Built from the work's well-known plot, publisher and studio information, encyclopedias, parent guides and reviews. It was not reread or rewatched for the entry.",
+    labelFull: "Checked against the full work and signed off by a reviewer.",
+    sources: "The works themselves, Open Library, Project Gutenberg, Wikipedia, official ratings, parent guides and reviews.",
+    dataCredit: "Open Library, Project Gutenberg, Wikipedia",
+  },
+  previewSources: {
+    gutenberg: v => ['Read the whole text free', v.note || 'On Project Gutenberg, the free library of public-domain books'],
+    standard: v => ['Read a carefully edited free edition', 'On Standard Ebooks, free and public domain'],
+    shop: v => ['Still under copyright: ask us for a copy', v.note || 'We can find you a new or used copy at The Blessed Fig Tree.']
+  },
+  facts: s => [[(s.kind === 'film' || s.kind === 'tv') ? 'Director' : 'Author', (s.creators||[]).map(c=>c.name).join(', ')], [(s.kind === 'film' || s.kind === 'tv') ? 'Released' : 'First published', s.yearLabel || s.year], ['Rating', s.pubrating ? s.pubrating.publisher + ' ' + s.pubrating.rating : ''], ['Original language', s.lang], ['Length', s.pages ? `About ${s.pages} pages in a typical edition` : ''], ['Kind', (s.genres||[]).join(', ')]],
+  sourceLinks: s => [s.ol&&`<a href="https://openlibrary.org${s.ol}">Open Library</a>`, s.wiki&&`<a href="${s.wiki}">Wikipedia</a>`],
+};
+</script>
+<script src="../guide-app/app.js"></script>
+<script src="../guide-app/deep.js"></script>
+<script src="../guide-app/explained.js"></script>
+<script src="../guide-app/numbers.js"></script>
+<script src="christmas.js"></script>
+
+
+<!-- bft-family:start --><style>.bft-family{display:block;clear:both;margin:22px 0 0;padding:14px 0 0;border-top:1px solid color-mix(in srgb,currentColor 28%,transparent);color:inherit;font:inherit;text-align:left}.bft-family .bft-h{margin:0;font-weight:700}.bft-family ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:0 20px}.bft-family li{margin:0;padding:0}.bft-family li::before{content:none}.bft-family a{display:inline-flex;align-items:center;min-height:44px;color:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}.bft-family a[aria-current]{font-weight:700;text-decoration:none}.bft-family .bft-end{margin:4px 0 0}.bft-wrap{max-width:1100px;margin:0 auto;padding:6px 20px 34px;box-sizing:border-box}</style><div class="bft-wrap"><div class="bft-family" role="navigation" aria-label="All Blessed Fig Tree sites"><p class="bft-h">More from The Blessed Fig Tree</p><ul><li><a href="https://www.theblessedfigtree.com/#visit">Visit the bookstore</a></li><li><a href="https://stays.theblessedfigtree.com/">Stay upstairs</a></li><li><a href="https://www.theblessedfigtree.com/manga-guide/">Manga guide for parents</a></li><li><a href="https://www.theblessedfigtree.com/classics-guide/">Classics guide for families</a></li><li><a href="https://www.theblessedfigtree.com/school-guide/">School reading guide</a></li><li><a href="https://www.theblessedfigtree.com/christmas-guide/" aria-current="page">Christmas books, stories and films</a></li><li><a href="https://www.theblessedfigtree.com/books/">The Book Guide, every guide in one list</a></li><li><a href="https://www.theblessedfigtree.com/book-guide/">Old book guide</a></li><li><a href="https://www.theblessedfigtree.com/foraging/">Foraging Langlade County</a></li><li><a href="https://www.theblessedfigtree.com/almanac/">Antigo Almanac</a></li><li><a href="https://www.theblessedfigtree.com/unwritten/">Play The Unwritten</a></li><li><a href="https://www.theblessedfigtree.com/goose.html">Meet Goose Goose</a></li><li><a href="https://the-blessed-fig-tree-llc-shop.fourthwall.com" target="_blank" rel="noopener">Shirts, stickers and puzzles</a></li><li><a href="https://www.theblessedfigtree.com/bookjar/">Give a kid a book (the book jar)</a></li><li><a href="https://www.paypal.me/blessedfigtree" target="_blank" rel="noopener">Support the shop on PayPal</a></li></ul><p class="bft-end">Everything on these sites is free. Support helps pay for all of it. Come see us at 800 5th Ave, Antigo, Wisconsin. <a href="https://www.theblessedfigtree.com/#visit">Hours and directions</a></p></div></div><!-- bft-family:end --></body>
+</html>
