@@ -142,7 +142,7 @@ a{color:inherit}
   <section class="note story" aria-labelledby="how">
     <span class="pin" aria-hidden="true"></span>
     <h2 id="how">How the jar started</h2>
-    <p>In December 2026 I wrote on our Facebook page about kids who want a book and can't afford one, and how I try to be the grown-up who helps instead of the one who scolds. Within hours, neighbors wrote back asking how they could chip in. The next morning, a neighbor was at our door at 10:02, ready to start it. So we set out a jar. Every dollar in it turns into a book in a kid's hands. <i>— Christian, owner</i></p>
+    <p>In December 2026 I wrote on our Facebook page about kids who want a book and can't afford one, and how I try to be the grown-up who helps instead of the one who scolds. Within hours, neighbors wrote back asking how they could chip in. The next morning, a neighbor stopped by, ready to start it. So we set out a jar. Every dollar in it turns into a book in a kid's hands. <i>— Christian, owner</i></p>
   </section>
   <div class="notes">
     <section class="note tilt1" aria-labelledby="teach">
@@ -179,7 +179,7 @@ a{color:inherit}
       var li = document.createElement('li'); li.className = 'slip'; li.style.setProperty('--r', ((k % 3) - 1) * 2.2 + 'deg');
       function line(cls, text, tag){ var e = document.createElement(tag || 'div'); e.className = cls; e.textContent = text; li.appendChild(e); }
       line('hd', 'The Book Jar'); line('no', 'No. ' + g.no + ' · ' + day(g.date)); li.appendChild(document.createElement('hr'));
-      line('amt', money(g.amount)); if (g.note) line('msg', g.note); li.appendChild(document.createElement('hr')); line('ty', 'thank you ♥');
+      line('amt', money(g.amount)); if (g.note) line('msg', g.note); li.appendChild(document.createElement('hr')); line('ty', 'thank you!');
       li.setAttribute('aria-label', 'Gift ' + g.no + ', ' + day(g.date) + ', ' + money(g.amount) + (g.note ? '. ' + g.note : ''));
       list.appendChild(li);
     });
@@ -189,7 +189,7 @@ a{color:inherit}
   }
   function draw(d){ el.innerHTML = window.SSJarGraphic.jarSVG({inn:d.given, out:d.spent, books:d.books, theme:'chalk', bare:true}); slips(d.slips);
     if (d.updated) document.getElementById('upd').textContent = 'Tally updated ' + new Date(d.updated + 'T12:00:00').toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'}); }
-  draw({given:20, spent:0, books:0, slips:[{no:'BJ-0001', date:'2026-12-11', amount:20, note:'From a neighbor who knocked on our door at 10:02 to start the jar.'}]});
+  draw({given:20, spent:0, books:0, slips:[{no:'BJ-0001', date:'2026-12-11', amount:20, note:'From a neighbor who wanted to start the jar ♥'}]});
   fetch('jar.json', {cache:'no-store'}).then(function(r){ return r.json(); }).then(draw).catch(function(){});
 })();
 </script>
