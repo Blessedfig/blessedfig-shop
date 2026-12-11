@@ -55,6 +55,12 @@ a{color:inherit}
   box-shadow:0 4px 0 var(--wood2),0 6px 10px rgba(0,0,0,.3);transition:transform .12s}
 .ruler:hover,.ruler:focus-visible{transform:translateY(-3px) rotate(-1deg)}
 .ruler:focus-visible{outline:3px solid var(--yellow);outline-offset:4px}
+.any{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;margin:14px 0 6px}
+.any label{font-family:"Schoolbell",cursive;font-size:1.6rem}
+.any .dollar{font-family:"Schoolbell",cursive;font-size:1.8rem;margin-right:-6px}
+.any input{width:110px;min-height:52px;padding:6px 10px;font:inherit;font-size:1.5rem;text-align:center;color:var(--chalk);background:rgba(0,0,0,.18);border:3px dashed rgba(244,241,232,.7);border-radius:6px}
+.any input:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+.any .ruler{min-width:110px;border:0;cursor:pointer}
 .small{font-size:1.05rem;opacity:.92}
 /* chalk tray with chalk and an eraser */
 .tray{position:absolute;left:-22px;right:-22px;bottom:-22px;height:30px;background:linear-gradient(var(--wood3),var(--wood2));border-radius:0 0 6px 6px;box-shadow:0 6px 10px rgba(0,0,0,.25)}
@@ -129,7 +135,13 @@ a{color:inherit}
         <a class="ruler" href="https://shop.blessedfigtree.com/cart/53915243807002:1?channel=buy_button">$10</a>
         <a class="ruler" href="https://shop.blessedfigtree.com/cart/53915243839770:1?channel=buy_button">$25</a>
       </div>
-      <p class="small">Each button opens a secure Shopify checkout. Or drop something in the clear jar by our register.</p>
+      <form class="any" id="any" action="https://shop.blessedfigtree.com/cart/53928342585626:1" method="get">
+        <label for="amt">Any amount</label>
+        <span class="dollar">$</span><input id="amt" name="amt" type="number" inputmode="numeric" min="1" max="10000" step="1" value="15" required>
+        <input type="hidden" name="channel" value="buy_button">
+        <button class="ruler" type="submit">Give</button>
+      </form>
+      <p class="small">Each button opens a secure Shopify checkout. Any amount works, in whole dollars. Or drop something in the clear jar by our register.</p>
     </div>
       <div class="thanks" aria-labelledby="ty">
         <h2 id="ty">Thank-you slips</h2>
@@ -170,6 +182,12 @@ a{color:inherit}
 <script>
 (function(){
   var el = document.getElementById('jar');
+  // any amount: the $1 variant with the quantity set to the dollars (Shopify cart permalink, works while the store is locked)
+  document.getElementById('any').addEventListener('submit', function(e){
+    e.preventDefault(); var n = Math.round(+document.getElementById('amt').value);
+    if (!(n >= 1 && n <= 10000)) { document.getElementById('amt').focus(); return; }
+    location.href = 'https://shop.blessedfigtree.com/cart/53928342585626:' + n + '?channel=buy_button';
+  });
   var list = document.getElementById('slips');
   function money(n){ return '$' + (+n || 0).toLocaleString('en-US', {maximumFractionDigits: 2}); }
   function day(s){ return new Date(s + 'T12:00:00').toLocaleDateString('en-US', {month: 'short', day: 'numeric', year: 'numeric'}); }
