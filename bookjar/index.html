@@ -128,9 +128,9 @@ a{color:inherit}
       <div id="jar" aria-live="polite"></div>
       <div>
         <ol class="steps">
-          <li><span class="n" aria-hidden="true">1</span><span>Friends of the shop put money in the jar, here or at the counter.</span></li>
+          <li><span class="n" aria-hidden="true">1</span><span>You put money in the jar, online or at our counter. That's the part that matters.</span></li>
           <li><span class="n" aria-hidden="true">2</span><span>A kid picks a book off our shelves. The jar pays our regular shelf price plus sales tax, just like any customer.</span></li>
-          <li><span class="n" aria-hidden="true">3</span><span>We chalk up what came in, what was spent and how many books went home.</span></li>
+          <li><span class="n" aria-hidden="true">3</span><span>We chalk up every dollar you gave and every book it sent home, so you can see what you did.</span></li>
         </ol>
       </div>
     </div>
@@ -151,8 +151,8 @@ a{color:inherit}
       <p class="small">Each button opens a secure Shopify checkout. Any amount works, in whole dollars. Or drop something in the clear jar by our register.</p>
     </div>
       <div class="thanks" aria-labelledby="ty">
-        <h2 id="ty">Thank-you slips</h2>
-        <p class="sub">Every gift gets a numbered slip on the board. No names, just thanks.</p>
+        <h2 id="ty">The people who fill the jar</h2>
+        <p class="sub">Every gift gets a numbered slip on the board. No names needed. They're the reason this works.</p>
         <ul class="slips" id="slips"></ul>
       </div>
     <div class="tray" aria-hidden="true"><i class="c1"></i><i class="c2"></i><i class="er"></i><i class="c3"></i></div>
@@ -161,7 +161,7 @@ a{color:inherit}
   <section class="note story" aria-labelledby="how">
     <span class="pin" aria-hidden="true"></span>
     <h2 id="how">How the jar started</h2>
-    <p>In December 2026 I wrote on our Facebook page about kids who want a book and can't afford one, and how I try to be the grown-up who helps instead of the one who scolds. Within hours, neighbors wrote back asking how they could chip in. The next morning, a neighbor stopped by, ready to start it. So we set out a jar. Every dollar in it turns into a book in a kid's hands. <i>— Christian, owner</i></p>
+    <p>In December 2026 I wrote on our Facebook page about kids who want a book and can't afford one. Neighbors read it and asked how they could help. The next morning one of them stopped by with the first gift, ready to start it. So this jar isn't ours. It belongs to that neighbor, and to everyone who has put something in since. We just keep it on the counter, ring up the books, and chalk up what you've done. <i>— Christian, owner</i></p>
   </section>
   <div class="notes">
     <section class="note tilt1" aria-labelledby="teach">
@@ -204,17 +204,17 @@ a{color:inherit}
       var li = document.createElement('li'); li.className = 'slip'; li.style.setProperty('--r', ((k % 3) - 1) * 2.2 + 'deg');
       function line(cls, text, tag){ var e = document.createElement(tag || 'div'); e.className = cls; e.textContent = text; li.appendChild(e); }
       line('hd', 'The Book Jar'); line('no', 'No. ' + g.no + ' · ' + day(g.date)); li.appendChild(document.createElement('hr'));
-      line('amt', money(g.amount)); if (g.note) line('msg', g.note); li.appendChild(document.createElement('hr')); line('ty', 'thank you!');
+      line('amt', money(g.amount)); if (g.note) line('msg', g.note); li.appendChild(document.createElement('hr')); line('ty', 'you did this ♥');
       li.setAttribute('aria-label', 'Gift ' + g.no + ', ' + day(g.date) + ', ' + money(g.amount) + (g.note ? '. ' + g.note : ''));
       list.appendChild(li);
     });
     var y = document.createElement('li'); y.className = 'slip yours'; y.style.setProperty('--r', '1.5deg');
-    y.innerHTML = '<b>Your slip goes here</b><span>Chip in above, or at our register. We tape up a slip for every gift.</span>';
+    y.innerHTML = '<b>Your slip goes here</b><span>Be the reason the next kid walks out with a book.</span>';
     list.appendChild(y);
   }
   function draw(d){ el.innerHTML = window.SSJarGraphic.jarSVG({inn:d.given, out:d.spent, books:d.books, theme:'chalk', bare:true}); slips(d.slips);
     if (d.updated) document.getElementById('upd').textContent = 'Tally updated ' + new Date(d.updated + 'T12:00:00').toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'}); }
-  draw({given:20, spent:0, books:0, slips:[{no:'BJ-0001', date:'2026-12-11', amount:20, note:'From a neighbor who wanted to start the jar ♥'}]});
+  draw({given:20, spent:0, books:0, slips:[{no:'BJ-0001', date:'2026-12-11', amount:20, note:'The neighbor who started it all. The first gift in the jar.'}]});
   fetch('jar.json', {cache:'no-store'}).then(function(r){ return r.json(); }).then(draw).catch(function(){});
 })();
 </script>
