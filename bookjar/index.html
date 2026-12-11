@@ -62,6 +62,25 @@ a{color:inherit}
 .tray .c1{left:18%;width:46px;background:#fff}.tray .c2{left:24%;width:30px;background:var(--pink);transform:rotate(-6deg)}
 .tray .c3{left:70%;width:38px;background:var(--yellow)}
 .tray .er{left:44%;width:90px;height:22px;bottom:12px;background:linear-gradient(#C9A27A 0 40%,#555 40%);border-radius:4px}
+/* thank-you slips: receipt paper taped to the board, one per gift, never a name */
+.thanks{margin-top:34px;text-align:center}
+.thanks h2{font-size:2.1rem}
+.thanks .sub{margin:2px 0 0;font-size:1.15rem;opacity:.9}
+.slips{display:flex;flex-wrap:wrap;gap:26px 22px;justify-content:center;margin:22px 0 4px;padding:0;list-style:none}
+.slip{position:relative;width:200px;padding:20px 16px 26px;background:#FFFDF6;color:var(--ink);text-align:center;font-size:1.1rem;line-height:1.3;
+  transform:rotate(var(--r,-2deg));filter:drop-shadow(0 6px 6px rgba(0,0,0,.35));
+  -webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/14px 100%;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/14px 100%}
+.slip:before{content:"";position:absolute;top:-2px;left:50%;width:78px;height:24px;transform:translateX(-50%) rotate(-3deg);background:rgba(246,215,122,.75)}
+.slip .hd{font-size:.85rem;letter-spacing:.12em;text-transform:uppercase;color:#7a6a5c;margin-top:6px}
+.slip .no{font-size:.95rem;color:#7a6a5c}
+.slip .amt{font-family:"Schoolbell",cursive;font-size:2.4rem;line-height:1.1;color:#2F5A40;margin:6px 0 2px}
+.slip .msg{margin:6px 0 0}
+.slip hr{border:0;border-top:2px dashed #CDBFA8;margin:10px 0}
+.slip .ty{font-family:"Schoolbell",cursive;font-size:1.3rem;color:#B5542C}
+.slip.yours{background:transparent;color:var(--chalk);border:3px dashed rgba(244,241,232,.6);-webkit-mask:none;mask:none;filter:none;display:flex;flex-direction:column;justify-content:center;gap:6px;min-height:230px;text-decoration:none}
+.slip.yours:before{display:none}
+.slip.yours b{font-family:"Schoolbell",cursive;font-weight:400;font-size:1.6rem;color:var(--yellow)}
+.slip.yours:hover,.slip.yours:focus-visible{border-color:var(--yellow)}
 /* teacher note: paper pinned below the board */
 .notes{display:grid;gap:22px;margin-top:46px}
 @media (min-width:820px){.notes{grid-template-columns:1fr 1fr}}
@@ -112,6 +131,11 @@ a{color:inherit}
       </div>
       <p class="small">Each button opens a secure Shopify checkout. Or drop something in the clear jar by our register.</p>
     </div>
+      <div class="thanks" aria-labelledby="ty">
+        <h2 id="ty">Thank-you slips</h2>
+        <p class="sub">Every gift gets a numbered slip on the board. No names, just thanks.</p>
+        <ul class="slips" id="slips"></ul>
+      </div>
     <div class="tray" aria-hidden="true"><i class="c1"></i><i class="c2"></i><i class="er"></i><i class="c3"></i></div>
   </section>
 
@@ -146,9 +170,26 @@ a{color:inherit}
 <script>
 (function(){
   var el = document.getElementById('jar');
-  function draw(d){ el.innerHTML = window.SSJarGraphic.jarSVG({inn:d.given, out:d.spent, books:d.books, theme:'chalk'});
+  var list = document.getElementById('slips');
+  function money(n){ return '$' + (+n || 0).toLocaleString('en-US', {maximumFractionDigits: 2}); }
+  function day(s){ return new Date(s + 'T12:00:00').toLocaleDateString('en-US', {month: 'short', day: 'numeric', year: 'numeric'}); }
+  function slips(arr){
+    list.textContent = '';
+    (arr || []).slice().reverse().forEach(function(g, k){
+      var li = document.createElement('li'); li.className = 'slip'; li.style.setProperty('--r', ((k % 3) - 1) * 2.2 + 'deg');
+      function line(cls, text, tag){ var e = document.createElement(tag || 'div'); e.className = cls; e.textContent = text; li.appendChild(e); }
+      line('hd', 'The Book Jar'); line('no', 'No. ' + g.no + ' · ' + day(g.date)); li.appendChild(document.createElement('hr'));
+      line('amt', money(g.amount)); if (g.note) line('msg', g.note); li.appendChild(document.createElement('hr')); line('ty', 'thank you ♥');
+      li.setAttribute('aria-label', 'Gift ' + g.no + ', ' + day(g.date) + ', ' + money(g.amount) + (g.note ? '. ' + g.note : ''));
+      list.appendChild(li);
+    });
+    var y = document.createElement('li'); y.className = 'slip yours'; y.style.setProperty('--r', '1.5deg');
+    y.innerHTML = '<b>Your slip goes here</b><span>Chip in above, or at our register. We tape up a slip for every gift.</span>';
+    list.appendChild(y);
+  }
+  function draw(d){ el.innerHTML = window.SSJarGraphic.jarSVG({inn:d.given, out:d.spent, books:d.books, theme:'chalk', bare:true}); slips(d.slips);
     if (d.updated) document.getElementById('upd').textContent = 'Tally updated ' + new Date(d.updated + 'T12:00:00').toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'}); }
-  draw({given:20, spent:0, books:0});
+  draw({given:20, spent:0, books:0, slips:[{no:'BJ-0001', date:'2026-12-11', amount:20, note:'From a neighbor who knocked on our door at 10:02 to start the jar.'}]});
   fetch('jar.json', {cache:'no-store'}).then(function(r){ return r.json(); }).then(draw).catch(function(){});
 })();
 </script>
