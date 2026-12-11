@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Book Jar: give a kid a book · The Blessed Fig Tree</title>
+<meta name="description" content="Any kid who wants a book and can't pay for it gets one at The Blessed Fig Tree in Antigo, Wisconsin. Chip in to the book jar, or send a student in.">
+<link rel="canonical" href="https://www.theblessedfigtree.com/bookjar/">
+<meta property="og:title" content="The Book Jar: give a kid a book">
+<meta property="og:description" content="Any kid who wants a book and can't pay for it gets one. No forms, no questions. Chip in $5, $10, $25 or any amount.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.theblessedfigtree.com/bookjar/">
+<meta property="og:image" content="https://www.theblessedfigtree.com/bookjar/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A chalk drawing of a jar of little books on a classroom chalkboard: The Book Jar. Any kid who wants a book and can't pay for it gets one.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#2E4A3B">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schoolbell&family=Patrick+Hand&display=swap">
+<style>
+:root{--board:#2E4A3B;--board2:#26402F;--chalk:#F4F1E8;--pink:#F4A7A0;--yellow:#F6D77A;--green:#A8DDB5;--blue:#9FCDEB;--wood:#B7793F;--wood2:#8A5328;--wood3:#D49A5C;--ink:#2A1D14;--paper:#FFF9E8}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:"Patrick Hand","Comic Sans MS",cursive;font-size:1.2rem;line-height:1.5;color:var(--ink);
+  background:#EFE3C8 repeating-linear-gradient(90deg,rgba(138,83,40,.06) 0 2px,transparent 2px 120px);}
+a{color:inherit}
+.wrap{max-width:1000px;margin:0 auto;padding:22px 16px 40px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
+.top a{font-size:1.1rem;min-height:44px;display:inline-flex;align-items:center}
+/* the chalkboard in its wooden frame */
+.board{position:relative;background:
+   radial-gradient(ellipse at 20% 15%,rgba(255,255,255,.07),transparent 55%),
+   radial-gradient(ellipse at 80% 70%,rgba(255,255,255,.05),transparent 50%),
+   linear-gradient(160deg,var(--board),var(--board2));
+  color:var(--chalk);border-radius:6px;padding:34px 30px 70px;
+  border:22px solid var(--wood);border-image:repeating-linear-gradient(45deg,var(--wood) 0 14px,var(--wood3) 14px 18px,var(--wood2) 18px 30px) 22;
+  box-shadow:0 14px 0 -6px var(--wood2),0 22px 30px rgba(0,0,0,.25),inset 0 0 60px rgba(0,0,0,.35)}
+.board h1,.board h2{font-family:"Schoolbell","Comic Sans MS",cursive;font-weight:400;margin:0;text-shadow:0 0 2px rgba(255,255,255,.35)}
+.board h1{font-size:clamp(2.4rem,7vw,4rem);line-height:1.05;text-align:center}
+.board h1 .u{background:linear-gradient(transparent 82%,rgba(246,215,122,.7) 82% 90%,transparent 90%)}
+.lede{text-align:center;font-size:1.45rem;margin:8px auto 0;max-width:34ch}
+.lede b{color:var(--yellow);font-weight:400}
+.grid{display:grid;gap:26px;margin-top:26px}
+@media (min-width:820px){.grid{grid-template-columns:1.05fr 1fr;align-items:center}}
+#jar svg{width:100%;height:auto;display:block;max-width:460px;margin:0 auto}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.steps li{display:grid;grid-template-columns:48px 1fr;gap:10px;align-items:start;font-size:1.3rem}
+.steps .n{font-family:"Schoolbell",cursive;font-size:2.1rem;line-height:1;width:44px;height:44px;border:3px solid var(--chalk);border-radius:50%;display:grid;place-items:center;opacity:.95}
+.steps li:nth-child(1) .n{color:var(--pink);border-color:var(--pink)}
+.steps li:nth-child(2) .n{color:var(--yellow);border-color:var(--yellow)}
+.steps li:nth-child(3) .n{color:var(--green);border-color:var(--green)}
+.give{margin-top:26px;text-align:center}
+.give h2{font-size:2.1rem}
+.rulers{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin:14px 0 6px}
+/* wooden ruler buttons */
+.ruler{position:relative;display:inline-flex;align-items:center;justify-content:center;min-width:130px;min-height:56px;padding:8px 18px;
+  font-family:"Schoolbell",cursive;font-size:1.7rem;color:var(--ink);text-decoration:none;border-radius:6px;
+  background:repeating-linear-gradient(90deg,transparent 0 11px,rgba(42,29,20,.55) 11px 12px),linear-gradient(#E9B877,#D49A5C);
+  background-size:12px 12px,100% 100%;background-repeat:repeat-x,no-repeat;background-position:0 0,0 0;
+  box-shadow:0 4px 0 var(--wood2),0 6px 10px rgba(0,0,0,.3);transition:transform .12s}
+.ruler:hover,.ruler:focus-visible{transform:translateY(-3px) rotate(-1deg)}
+.ruler:focus-visible{outline:3px solid var(--yellow);outline-offset:4px}
+.any{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;margin:14px 0 6px}
+.any label{font-family:"Schoolbell",cursive;font-size:1.6rem}
+.any .dollar{font-family:"Schoolbell",cursive;font-size:1.8rem;margin-right:-6px}
+.any input{width:110px;min-height:52px;padding:6px 10px;font:inherit;font-size:1.5rem;text-align:center;color:var(--chalk);background:rgba(0,0,0,.18);border:3px dashed rgba(244,241,232,.7);border-radius:6px}
+.any input:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+.any .ruler{min-width:110px;border:0;cursor:pointer}
+.small{font-size:1.05rem;opacity:.92}
+/* chalk tray with chalk and an eraser */
+.tray{position:absolute;left:-22px;right:-22px;bottom:-22px;height:30px;background:linear-gradient(var(--wood3),var(--wood2));border-radius:0 0 6px 6px;box-shadow:0 6px 10px rgba(0,0,0,.25)}
+.tray i{position:absolute;bottom:14px;height:9px;border-radius:4px}
+.tray .c1{left:18%;width:46px;background:#fff}.tray .c2{left:24%;width:30px;background:var(--pink);transform:rotate(-6deg)}
+.tray .c3{left:70%;width:38px;background:var(--yellow)}
+.tray .er{left:44%;width:90px;height:22px;bottom:12px;background:linear-gradient(#C9A27A 0 40%,#555 40%);border-radius:4px}
+/* thank-you slips: receipt paper taped to the board, one per gift, never a name */
+.thanks{margin-top:34px;text-align:center}
+.thanks h2{font-size:2.1rem}
+.thanks .sub{margin:2px 0 0;font-size:1.15rem;opacity:.9}
+.slips{display:flex;flex-wrap:wrap;gap:26px 22px;justify-content:center;margin:22px 0 4px;padding:0;list-style:none}
+.slip{position:relative;width:200px;padding:20px 16px 26px;background:#FFFDF6;color:var(--ink);text-align:center;font-size:1.1rem;line-height:1.3;
+  transform:rotate(var(--r,-2deg));filter:drop-shadow(0 6px 6px rgba(0,0,0,.35));
+  -webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/14px 100%;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/14px 100%}
+.slip:before{content:"";position:absolute;top:-2px;left:50%;width:78px;height:24px;transform:translateX(-50%) rotate(-3deg);background:rgba(246,215,122,.75)}
+.slip .hd{font-size:.85rem;letter-spacing:.12em;text-transform:uppercase;color:#7a6a5c;margin-top:6px}
+.slip .no{font-size:.95rem;color:#7a6a5c}
+.slip .amt{font-family:"Schoolbell",cursive;font-size:2.4rem;line-height:1.1;color:#2F5A40;margin:6px 0 2px}
+.slip .msg{margin:6px 0 0}
+.slip hr{border:0;border-top:2px dashed #CDBFA8;margin:10px 0}
+.slip .ty{font-family:"Schoolbell",cursive;font-size:1.3rem;color:#B5542C}
+.slip.yours{background:transparent;color:var(--chalk);border:3px dashed rgba(244,241,232,.6);-webkit-mask:none;mask:none;filter:none;display:flex;flex-direction:column;justify-content:center;gap:6px;min-height:230px;text-decoration:none}
+.slip.yours:before{display:none}
+.slip.yours b{font-family:"Schoolbell",cursive;font-weight:400;font-size:1.6rem;color:var(--yellow)}
+.slip.yours:hover,.slip.yours:focus-visible{border-color:var(--yellow)}
+/* teacher note: paper pinned below the board */
+.notes{display:grid;gap:22px;margin-top:46px}
+@media (min-width:820px){.notes{grid-template-columns:1fr 1fr}}
+.note{position:relative;background:var(--paper);padding:26px 22px 20px;border-radius:2px;box-shadow:0 8px 16px rgba(0,0,0,.18);
+  background-image:repeating-linear-gradient(transparent 0 29px,#BFD7EA 29px 30px);background-position:0 14px}
+.note:before{content:"";position:absolute;left:28px;top:0;bottom:0;border-left:2px solid #F2A5A5}
+.note h2{font-family:"Schoolbell",cursive;font-weight:400;font-size:1.9rem;margin:0 0 6px;padding-left:20px;color:#B5542C}
+.note p,.note ul{margin:0 0 10px;padding-left:20px}
+.note ul{padding-left:40px}
+.note .pin{position:absolute;top:-10px;left:50%;width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ff9c8a,#C0392B);box-shadow:0 3px 4px rgba(0,0,0,.3)}
+.note.story{margin-top:46px;transform:rotate(-.4deg)}
+.note.tilt1{transform:rotate(-1.2deg)}.note.tilt2{transform:rotate(1deg)}
+.apple{display:inline-block;width:22px;height:22px;vertical-align:-3px}
+.fine{margin-top:30px;text-align:center;font-size:1.05rem;color:#5a4636}
+@media (prefers-reduced-motion:reduce){.ruler{transition:none}}
+@media print{body{background:#fff}.board{box-shadow:none}.rulers,.top{display:none}}
+</style>
+<!-- bft-ux:start --><style>@media (pointer:coarse),(max-width:760px){.brand{display:inline-flex;align-items:center;min-height:44px}#foot a{display:inline-block;padding:12px 0}}</style><!-- bft-ux:end --></head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a href="../">← The Blessed Fig Tree</a>
+    <a href="../#visit">Hours and directions</a>
+  </div>
+
+  <main>
+  <section class="board" aria-labelledby="t">
+    <h1 id="t">The <span class="u">Book Jar</span></h1>
+    <p class="lede">Any kid who wants a book and can't pay for it <b>gets one.</b> No forms. No questions.</p>
+
+    <div class="grid">
+      <div id="jar" aria-live="polite"></div>
+      <div>
+        <ol class="steps">
+          <li><span class="n" aria-hidden="true">1</span><span>Friends of the shop put money in the jar, here or at the counter.</span></li>
+          <li><span class="n" aria-hidden="true">2</span><span>A kid picks a book off our shelves. The jar pays our regular shelf price plus sales tax, just like any customer.</span></li>
+          <li><span class="n" aria-hidden="true">3</span><span>We chalk up what came in, what was spent and how many books went home.</span></li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="give">
+      <h2>Chip in</h2>
+      <div class="rulers">
+        <a class="ruler" href="https://shop.blessedfigtree.com/cart/53915243544858:1?channel=buy_button">$5</a>
+        <a class="ruler" href="https://shop.blessedfigtree.com/cart/53915243807002:1?channel=buy_button">$10</a>
+        <a class="ruler" href="https://shop.blessedfigtree.com/cart/53915243839770:1?channel=buy_button">$25</a>
+      </div>
+      <form class="any" id="any" action="https://shop.blessedfigtree.com/cart/53928342585626:1" method="get">
+        <label for="amt">Any amount</label>
+        <span class="dollar">$</span><input id="amt" name="amt" type="number" inputmode="numeric" min="1" max="10000" step="1" value="15" required>
+        <input type="hidden" name="channel" value="buy_button">
+        <button class="ruler" type="submit">Give</button>
+      </form>
+      <p class="small">Each button opens a secure Shopify checkout. Any amount works, in whole dollars. Or drop something in the clear jar by our register.</p>
+    </div>
+      <div class="thanks" aria-labelledby="ty">
+        <h2 id="ty">Thank-you slips</h2>
+        <p class="sub">Every gift gets a numbered slip on the board. No names, just thanks.</p>
+        <ul class="slips" id="slips"></ul>
+      </div>
+    <div class="tray" aria-hidden="true"><i class="c1"></i><i class="c2"></i><i class="er"></i><i class="c3"></i></div>
+  </section>
+
+  <section class="note story" aria-labelledby="how">
+    <span class="pin" aria-hidden="true"></span>
+    <h2 id="how">How the jar started</h2>
+    <p>In December 2026 I wrote on our Facebook page about kids who want a book and can't afford one, and how I try to be the grown-up who helps instead of the one who scolds. Within hours, neighbors wrote back asking how they could chip in. The next morning, a neighbor stopped by, ready to start it. So we set out a jar. Every dollar in it turns into a book in a kid's hands. <i>— Christian, owner</i></p>
+  </section>
+  <div class="notes">
+    <section class="note tilt1" aria-labelledby="teach">
+      <span class="pin" aria-hidden="true"></span>
+      <h2 id="teach"><svg class="apple" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7c-1-3-3-4-5-4 1 2 2 3 5 4z" fill="#3E7D3A"/><path d="M12 7c4-2 9 1 8 7-1 5-4 8-6 7-1-.5-1.5-.5-2 0-2 1-5-2-6-7-1-6 4-9 6-7z" fill="#C0392B"/></svg> For teachers</h2>
+      <p>Know a student who'd love a book but can't buy one? Send them in. They pick, we ring it up to the jar, and they walk out with it. Nobody has to explain anything.</p>
+      <ul>
+        <li>One book per kid per visit, any section that fits their age.</li>
+        <li>A note from you helps but isn't needed.</li>
+        <li>We never write down a child's name.</li>
+      </ul>
+    </section>
+    <section class="note tilt2" aria-labelledby="buy">
+      <span class="pin" aria-hidden="true"></span>
+      <h2 id="buy">Buy a book to give</h2>
+      <p>Want to pick the book yourself? Buy it at the counter and we'll put it on our gift shelf for the next kid. Or order online, choose in-store pickup, and write "for the book jar" in the order note.</p>
+      <p>Classroom wish list? Bring it in and we'll help you match books to readers.</p>
+    </section>
+  </div>
+  </main>
+
+  <p class="fine">The Blessed Fig Tree is a small business, not a charity, so gifts to the jar aren't tax-deductible.<br>800 5th Ave, Antigo, Wisconsin · <span id="upd"></span></p>
+</div>
+<script src="jar-graphic.js"></script>
+<script>
+(function(){
+  var el = document.getElementById('jar');
+  // any amount: the $1 variant with the quantity set to the dollars (Shopify cart permalink, works while the store is locked)
+  document.getElementById('any').addEventListener('submit', function(e){
+    e.preventDefault(); var n = Math.round(+document.getElementById('amt').value);
+    if (!(n >= 1 && n <= 10000)) { document.getElementById('amt').focus(); return; }
+    location.href = 'https://shop.blessedfigtree.com/cart/53928342585626:' + n + '?channel=buy_button';
+  });
+  var list = document.getElementById('slips');
+  function money(n){ return '$' + (+n || 0).toLocaleString('en-US', {maximumFractionDigits: 2}); }
+  function day(s){ return new Date(s + 'T12:00:00').toLocaleDateString('en-US', {month: 'short', day: 'numeric', year: 'numeric'}); }
+  function slips(arr){
+    list.textContent = '';
+    (arr || []).slice().reverse().forEach(function(g, k){
+      var li = document.createElement('li'); li.className = 'slip'; li.style.setProperty('--r', ((k % 3) - 1) * 2.2 + 'deg');
+      function line(cls, text, tag){ var e = document.createElement(tag || 'div'); e.className = cls; e.textContent = text; li.appendChild(e); }
+      line('hd', 'The Book Jar'); line('no', 'No. ' + g.no + ' · ' + day(g.date)); li.appendChild(document.createElement('hr'));
+      line('amt', money(g.amount)); if (g.note) line('msg', g.note); li.appendChild(document.createElement('hr')); line('ty', 'thank you!');
+      li.setAttribute('aria-label', 'Gift ' + g.no + ', ' + day(g.date) + ', ' + money(g.amount) + (g.note ? '. ' + g.note : ''));
+      list.appendChild(li);
+    });
+    var y = document.createElement('li'); y.className = 'slip yours'; y.style.setProperty('--r', '1.5deg');
+    y.innerHTML = '<b>Your slip goes here</b><span>Chip in above, or at our register. We tape up a slip for every gift.</span>';
+    list.appendChild(y);
+  }
+  function draw(d){ el.innerHTML = window.SSJarGraphic.jarSVG({inn:d.given, out:d.spent, books:d.books, theme:'chalk', bare:true}); slips(d.slips);
+    if (d.updated) document.getElementById('upd').textContent = 'Tally updated ' + new Date(d.updated + 'T12:00:00').toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'}); }
+  draw({given:20, spent:0, books:0, slips:[{no:'BJ-0001', date:'2026-12-11', amount:20, note:'From a neighbor who wanted to start the jar ♥'}]});
+  fetch('jar.json', {cache:'no-store'}).then(function(r){ return r.json(); }).then(draw).catch(function(){});
+})();
+</script>
+<!-- bft-family:start --><style>.bft-family{display:block;clear:both;margin:22px 0 0;padding:14px 0 0;border-top:1px solid color-mix(in srgb,currentColor 28%,transparent);color:inherit;font:inherit;text-align:left}.bft-family .bft-h{margin:0;font-weight:700}.bft-family ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:0 20px}.bft-family li{margin:0;padding:0}.bft-family li::before{content:none}.bft-family a{display:inline-flex;align-items:center;min-height:44px;color:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}.bft-family a[aria-current]{font-weight:700;text-decoration:none}.bft-family .bft-end{margin:4px 0 0}.bft-wrap{max-width:1100px;margin:0 auto;padding:6px 20px 34px;box-sizing:border-box}</style><div class="bft-wrap"><div class="bft-family" role="navigation" aria-label="All Blessed Fig Tree sites"><p class="bft-h">More from The Blessed Fig Tree</p><ul><li><a href="https://www.theblessedfigtree.com/#visit">Visit the bookstore</a></li><li><a href="https://stays.theblessedfigtree.com/">Stay upstairs</a></li><li><a href="https://www.theblessedfigtree.com/manga-guide/">Manga guide for parents</a></li><li><a href="https://www.theblessedfigtree.com/classics-guide/">Classics guide for families</a></li><li><a href="https://www.theblessedfigtree.com/school-guide/">School reading guide</a></li><li><a href="https://www.theblessedfigtree.com/christmas-guide/">Christmas books, stories and films</a></li><li><a href="https://www.theblessedfigtree.com/books/">The Book Guide, every guide in one list</a></li><li><a href="https://www.theblessedfigtree.com/book-guide/">Old book guide</a></li><li><a href="https://www.theblessedfigtree.com/foraging/">Foraging Langlade County</a></li><li><a href="https://www.theblessedfigtree.com/almanac/">Antigo Almanac</a></li><li><a href="https://www.theblessedfigtree.com/unwritten/">Play The Unwritten</a></li><li><a href="https://www.theblessedfigtree.com/goose.html">Meet Goose Goose</a></li><li><a href="https://the-blessed-fig-tree-llc-shop.fourthwall.com" target="_blank" rel="noopener">Shirts, stickers and puzzles</a></li><li><a href="https://www.theblessedfigtree.com/bookjar/" aria-current="page">Give a kid a book (the book jar)</a></li><li><a href="https://www.paypal.me/blessedfigtree" target="_blank" rel="noopener">Support the shop on PayPal</a></li></ul><p class="bft-end">Everything on these sites is free. Support helps pay for all of it. Come see us at 800 5th Ave, Antigo, Wisconsin. <a href="https://www.theblessedfigtree.com/#visit">Hours and directions</a></p></div></div><!-- bft-family:end --></body>
+</html>

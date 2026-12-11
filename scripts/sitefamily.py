@@ -40,6 +40,7 @@ SITES = [
     ('game', 'Play The Unwritten', WWW + '/unwritten/'),
     ('goose', 'Meet Goose Goose', WWW + '/goose.html'),
     ('merch', 'Shirts, stickers and puzzles', 'https://the-blessed-fig-tree-llc-shop.fourthwall.com'),
+    ('bookjar', 'Give a kid a book (the book jar)', WWW + '/bookjar/'),
     ('support', 'Support the shop on PayPal', 'https://www.paypal.me/blessedfigtree'),
 ]
 EXTERNAL = ('merch', 'support')
@@ -159,7 +160,8 @@ def main():
     jobs = [
         (J('index.html'), None, 'home', 'lines'),
         (J('almanac', 'index.html'), 'almanac', 'almanac', 'lines'),
-        (J('goose.html'), 'goose', 'goose', None),  # has its own family list; see fix_goose
+        (J('goose.html'), 'goose', 'goose', None),
+        (J('bookjar', 'index.html'), 'bookjar', 'manga', 'body'),  # has its own family list; see fix_goose
         (J('manga-guide', 'index.html'), 'manga', 'manga', 'body'),
         (J('classics-guide', 'index.html'), 'classics', 'manga', 'body'),
         (J('school-guide', 'index.html'), 'school', 'manga', 'body'),
