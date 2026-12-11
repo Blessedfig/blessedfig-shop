@@ -12,12 +12,13 @@ school() {
     --pick scripts/school/classics_grades.json --grades scripts/school/notes_grades.json
   sizes school-guide
 }
+christmas() { python3 scripts/classics_build.py --out christmas-guide --dirs scripts/christmas/entries --pick scripts/christmas/pick.json --offline && sizes christmas-guide; }
 catalog() { python3 scripts/catalog_build.py; }
 manga() { python3 scripts/manga_lens_fixes.py && python3 scripts/manga_shown.py && python3 scripts/manga_slim.py && sizes manga-guide; }
 reorder() { python3 scripts/manga_reorder/build.py && python3 scripts/manga_reorder/csvs.py; }
 
 case "${1:-}" in
-  classics | school | catalog | manga | reorder) "$1" ;;
-  all) classics && school && catalog && manga ;;
+  classics | school | christmas | catalog | manga | reorder) "$1" ;;
+  all) classics && school && christmas && catalog && manga ;;
   *) sed -n '2,4p' "$0"; exit 1 ;;
 esac

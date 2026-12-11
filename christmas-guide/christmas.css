@@ -1,0 +1,155 @@
+/* Christmas Guide look: an evergreen wreath on a frosty window. Deep pine and cranberry on cold, pale glass, with
+   candle gold kept for the one bright thing. Alegreya (an old-style calligraphic book face) for headings, Alegreya
+   Sans for reading. The one bold thing: "What are you looking for?" is a row of Advent-calendar doors.
+   Loaded after family.css; index.html links it. */
+:root {
+  --paper: #eef3f1;
+  --panel: #ffffff;
+  --ink: #1b2622;
+  --muted: #4f5f58;
+  --rule: #c9d8d1;
+  --line: #c9d8d1;
+  --tone: #e3ece8;
+  --accent: #17392b;
+  --accent-soft: #dde9e3;
+  --fig: #17392b;
+  --gold: #c89b2c;
+  --lamp: #c89b2c;
+  --cloth: #17392b;
+  --berry: #a3233a;
+  --sage: #2f6a4c;
+  --sage-soft: #e0eee6;
+}
+html,
+body {
+  background: var(--paper) !important;
+  font-family: 'Alegreya Sans', 'Figtree', system-ui, sans-serif;
+}
+h1,
+h2,
+h3,
+.brand {
+  font-family: 'Alegreya', Georgia, serif !important;
+  font-weight: 800 !important;
+  color: var(--accent);
+}
+header.mast {
+  background: var(--accent) !important;
+  border-bottom: 3px solid var(--gold);
+}
+header.mast,
+header.mast a,
+header.mast summary,
+header.mast .brand {
+  color: #f6f1e4 !important;
+}
+header.mast::before {
+  background: var(--berry) !important;
+}
+.fam-hero h1 {
+  font-size: clamp(2.1rem, 5.2vw, 3.3rem);
+  line-height: 1.05;
+}
+.fam-hero p {
+  max-width: 60ch;
+}
+
+/* What are you looking for: Advent-calendar doors */
+.doors {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+  margin: 8px 0 18px;
+}
+.door {
+  position: relative;
+  min-height: 72px;
+  padding: 14px 12px 12px;
+  text-align: left;
+  font:
+    700 1.02rem/1.2 'Alegreya',
+    Georgia,
+    serif;
+  color: var(--accent);
+  background: var(--panel);
+  border: 2px solid var(--accent);
+  border-radius: 3px;
+  box-shadow:
+    inset 0 0 0 4px var(--panel),
+    inset 0 0 0 5px var(--rule);
+  cursor: pointer;
+}
+.door::after {
+  content: '';
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  margin-top: -4px;
+  border-radius: 50%;
+  background: var(--gold);
+}
+.door:hover {
+  background: var(--accent-soft);
+}
+.door[aria-pressed='true'] {
+  background: var(--accent);
+  color: #f6f1e4;
+  box-shadow:
+    inset 0 0 0 4px var(--accent),
+    inset 0 0 0 5px var(--gold);
+}
+.door:focus-visible,
+.agebtn:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+
+/* For whom: a row of plain chips */
+.ages {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 8px 0 6px;
+}
+.agebtn {
+  min-height: 44px;
+  padding: 8px 14px;
+  font:
+    600 0.98rem/1 'Alegreya Sans',
+    system-ui,
+    sans-serif;
+  color: var(--accent);
+  background: var(--panel);
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  cursor: pointer;
+}
+.agebtn[aria-pressed='true'] {
+  background: var(--berry);
+  border-color: var(--berry);
+  color: #fff;
+}
+
+.fam-shelf h2 {
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 6px;
+}
+.fam .tag.age {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.gradeline {
+  color: var(--muted);
+  font-size: 0.95rem;
+  margin: 0 0 6px;
+}
+.fnbox.intent {
+  border-left: 3px solid var(--gold);
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
