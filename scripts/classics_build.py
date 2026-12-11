@@ -51,6 +51,7 @@ if _opt('--out'):
     CG = ROOT / _opt('--out')
 CG.mkdir(exist_ok=True)
 CACHE = ROOT / 'scripts' / 'classics' / 'olcache.json'
+OFFLINE = '--offline' in sys.argv
 
 GROUPS = {
     'CH': [
@@ -106,6 +107,11 @@ def ol_lookup(e, cache):
     k = e['slug']
     if cache.get(k):
         return cache[k]
+    if OFFLINE or e.get('kind') in (
+        'film',
+        'tv',
+    ):  # films have no Open Library record; --offline skips the network
+        return {}
     title = e.get('ol_title', e['title'].split(';')[0])
     q = {
         'q': e.get('ol_q', f'{title} {e["author"]}'),
@@ -179,7 +185,7 @@ SHOWN = json.loads(SHOWN_FILE.read_text(encoding='utf-8')) if SHOWN_FILE.exists(
 def content_item(slug, c):
     """[category, score, framing, note], plus shown, purpose and their reason when the review has them."""
     item = {'category': c[0], 'score': c[1], 'framing': c[2], 'note': c[3]}
-    extra = (SHOWN.get(slug) or {}).get(c[0]) or []
+    extra = c[4:7] or (SHOWN.get(slug) or {}).get(c[0]) or []  # inline in newer entries, else from shown.json
     for key, value in zip(('shown', 'purpose', 'why_shown'), extra, strict=False):
         if value and value != 'n/a':
             item[key] = value
@@ -329,20 +335,30 @@ def main():
                 'warning': e.get('warning'),
                 'publishers': [{'name': p, 'notes': ''} for p in e.get('editions', [])],
                 'mdex_rating': None,
-                'creators': [{'name': e['author'], 'role': 'Author'}],
+                'creators': [
+                    {'name': e['author'], 'role': 'Director' if e.get('kind') in ('film', 'tv') else 'Author'}
+                ],
                 'band_floor': e.get('band_floor'),
                 'signals': {},
                 'mu_signals': [],
                 'themes': [],
                 'tier': 'Quick read',
-                'pubrating': None,
+                'pubrating': (
+                    {
+                        'publisher': e['rating']['body'],
+                        **{k: e['rating'][k] for k in ('rating', 'min_age', 'url')},
+                    }
+                    if e.get('rating')
+                    else None
+                ),
+                'intent': e.get('author_intent'),
                 'entry': entry,
                 'lang': e.get('lang'),
                 'pages': ol.get('number_of_pages_median'),
                 'ol': ol.get('key'),
                 'wiki': next((s for s in e.get('sources', []) if 'wikipedia.org' in s), None),
                 'grades': GRADES.get(e['slug']),
-                'kind': e['_kind'],
+                'kind': e.get('kind') or e['_kind'],
             }
         )
         outlook[str(e['id'])] = {'o': e['outlook'], 'hope': e['hope'], 'hh': 1}

@@ -20,6 +20,7 @@ GUIDES = [
     ('manga', 'Manga Guide', 'manga-guide', 'data.slim.json'),
     ('classics', 'Classics Guide', 'classics-guide', 'data.slim.json'),
     ('school', 'School Reading Guide', 'school-guide', 'data.slim.json'),
+    ('christmas', 'Christmas Guide', 'christmas-guide', 'data.slim.json'),
 ]
 
 # Same age bands as the guides (BAND_CAPS and ageBand in guide-app/app.js)
