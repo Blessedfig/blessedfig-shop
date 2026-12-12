@@ -93,3 +93,13 @@ who is shamed or punished and for what, whose lying, theft, defiance, romantic c
 vindicated. "What it teaches" follows the rewarded actions; when they differ from the stated moral, the delivery note
 says so neutrally. "Who wins" names the action. Name plot actions a parent would want to know (who chooses whom,
 proposals, affairs, a parent leaving, a child deceiving parents, how parents and authorities are shown).
+
+## 7. Where minds change (Christian, Dec 12, 2026)
+
+"We need to specifically, in the future, study when a mindset changes within a story." Every review records the
+turns: for each character whose mindset changes (villains and parents too), who, from what to what, what turns it
+(the event, person, loss, vision, gift, argument, punishment or faith, and when), whether it happens all at once, over
+time, or under pressure more than conviction, what it comes through (their own choice, another person, fear or loss,
+the supernatural, faith, circumstance), and whether the story shows the change holding in later actions. A change
+counts only if the character then acts differently. If no one's outlook really changes, say so. Field: "turns".
+

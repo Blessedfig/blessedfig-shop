@@ -149,8 +149,40 @@
       const intent = it
         ? `<section class="fnbox intent"><p class="eyebrow">In the makers' own words</p><p>${esc(typeof it === 'string' ? it : it.text || '')}${it && it.url ? ` <a href="${esc(it.url)}" rel="noopener">Source</a>` : ''}</p></section>`
         : '';
+      // Where minds change: each turn in the story, what turns it, how fast, and whether the change holds (Dec 12)
+      const BY = {
+        'own choice': 'by their own choice',
+        'another person': 'through another person',
+        'fear or loss': 'through fear or loss',
+        supernatural: 'through the supernatural',
+        'God or faith': 'through faith',
+        circumstance: 'by circumstance',
+      };
+      const PACE = {
+        sudden: 'all at once',
+        gradual: 'over time',
+        forced: 'under pressure more than conviction',
+      };
+      const LASTS = {
+        shown: 'the story shows it holding',
+        implied: 'the story implies it holds',
+        unclear: 'the story never shows it in action',
+        reverts: 'it does not hold',
+      };
+      const turns =
+        Array.isArray(s.turns) && s.turns.length
+          ? `<section class="fnbox turns"><p class="eyebrow">Where minds change</p><ul>${s.turns
+              .map(
+                t =>
+                  `<li><strong>${esc(t.who)}</strong>: from ${esc(t.from)} to ${esc(t.to)}. Turned by ${esc(t.trigger)}, ${esc(PACE[t.pace] || t.pace)}${t.by ? `, ${esc(BY[t.by] || 'through ' + t.by)}` : ''}; ${esc(LASTS[t.lasts] || '')}.</li>`
+              )
+              .join('')}</ul></section>`
+          : Array.isArray(s.turns) && s.entry && !/^(song|stage|game)$/.test(s.kind)
+            ? '<section class="fnbox turns"><p class="eyebrow">Where minds change</p><p>No one\'s outlook really changes in this story.</p></section>'
+            : '';
       const i = body.indexOf('<section class="fnbox"');
-      if (intent) body = i >= 0 ? body.slice(0, i) + intent + body.slice(i) : body + intent;
+      const add = intent + turns;
+      if (add) body = i >= 0 ? body.slice(0, i) + add + body.slice(i) : body + add;
       const h = body.indexOf('</h1>'),
         sub = h >= 0 ? body.indexOf('</div>', h) : -1; // just under the title and its byline
       return sub >= 0 ? body.slice(0, sub + 6) + line + body.slice(sub + 6) : line + body;

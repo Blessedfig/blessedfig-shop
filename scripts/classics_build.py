@@ -355,6 +355,7 @@ def main():
                     else None
                 ),
                 'intent': e.get('author_intent'),
+                'turns': e.get('turns'),  # where minds change (Dec 12): who, from, to, trigger, pace, by, lasts
                 'entry': entry,
                 'lang': e.get('lang'),
                 'pages': ol.get('number_of_pages_median'),
