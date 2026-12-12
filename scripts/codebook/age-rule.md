@@ -84,3 +84,12 @@ as treating every category as `dwelt` with no purpose step.
 
 Each `shown` and `purpose` gets a one-line reason naming the strongest scene, so a reader can check it. If unsure,
 say so with "not yet checked"; don't guess toward the younger band.
+
+## 6. Actions over words (Christian, Dec 12, 2026)
+
+"Make sure to analyze actions, not just what people say." Judge a work by what its characters do and what the story
+rewards or punishes through outcomes, not only by the moral they state: who gets the happy ending and by what action,
+who is shamed or punished and for what, whose lying, theft, defiance, romantic choice, spending or forgiving is
+vindicated. "What it teaches" follows the rewarded actions; when they differ from the stated moral, the delivery note
+says so neutrally. "Who wins" names the action. Name plot actions a parent would want to know (who chooses whom,
+proposals, affairs, a parent leaving, a child deceiving parents, how parents and authorities are shown).
