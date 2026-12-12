@@ -411,7 +411,7 @@ MODES.walk = {
     txt(
       typeof IS_TOUCH !== 'undefined' && IS_TOUCH
         ? 'HOLD B TO RUN'
-        : 'B: RUN  M: MAP  N: SKY  C: ' + (typeof isRPG === 'function' && isRPG() ? 'MENU' : 'SAVE'),
+        : 'HOLD X: RUN  M: MAP  N: SKY  C: ' + (typeof isRPG === 'function' && isRPG() ? 'MENU' : 'SAVE'),
       SW - 4,
       SH - 10,
       'rgba(255,255,255,.5)',

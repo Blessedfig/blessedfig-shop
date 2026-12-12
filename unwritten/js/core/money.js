@@ -123,9 +123,11 @@ function shopDraw() {
   // the footer: a message after buying, or the place's note and then the buttons
   ctx.font = SMALL;
   const hint = S.hint || 'A: BUY   B: DONE';
+  const cur = S.items[S.sel],
+    about = cur && cur.desc ? cur.desc : S.note; // the highlighted item's own line, else the place's note
   const lines = S.msg
     ? wrap(S.msg, w - 16).slice(0, 3)
-    : (S.note ? wrap(S.note, w - 16).slice(0, 2) : []).concat([hint]);
+    : (about ? wrap(about, w - 16).slice(0, 2) : []).concat([hint]);
   lines.forEach((l, i) =>
     txt(
       l,

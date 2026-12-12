@@ -94,9 +94,11 @@ function uxNext() {
   if (typeof isRPG === 'function' && !isRPG()) return '';
   if (!G || !G.party) return '';
   if (!partyHas('christian'))
-    return G.leftRoom
-      ? 'Walk to The Blessed Fig Tree, at Fifth Avenue and Clermont Street.'
-      : 'Leave your room.';
+    return !G.leftRoom
+      ? 'Leave your room.'
+      : G.inside && typeof FIG_FLOORS !== 'undefined' && FIG_FLOORS[G.inside.f]
+        ? 'Talk to Christian at the counter.'
+        : 'Go to The Blessed Fig Tree, Fifth and Clermont.';
   const steps = [
     ['danny', 'Find Danny at UMA, the martial arts gym.'],
     ['cecil', 'Find Cecil at Respawn Gaming Lounge.'],
@@ -111,12 +113,14 @@ extend('pmDrawMain', function (next, sel) {
   next(sel);
   const n = uxNext();
   if (!n) return;
-  win(264, 222, SW - 270, SH - 228);
-  txt('NEXT', 272, 230, '#ffd860', 'left', SMALL);
+  // in the empty half of the command window, so it never covers the settings box or gets cut short (council, Dec 9)
+  const y0 = 14 + PM_CMDS.length * 14 + 6;
+  R(268, y0 - 4, SW - 278, 1, 'rgba(255,255,255,.25)');
+  txt('NEXT', 272, y0, '#ffd860', 'left', SMALL);
   ctx.font = SMALL;
-  wrap(n, SW - 290)
-    .slice(0, Math.floor((SH - 250) / 11))
-    .forEach((l, i) => txt(l, 272, 244 + i * 11, '#fff', 'left', SMALL));
+  wrap(n, SW - 282)
+    .slice(0, Math.max(1, Math.floor((152 - (y0 + 10)) / 10)))
+    .forEach((l, i) => txt(l, 272, y0 + 12 + i * 10, '#fff', 'left', SMALL));
 });
 
 // ---------- the controls, once, on the first walk ----------
@@ -139,6 +143,7 @@ extend('pmDrawMain', function (next, sel) {
                 'Controls: arrow keys walk. Z (or Enter) talks, looks and confirms. Hold X to run; X also goes back.',
               ],
               ['', 'C opens the menu and saves. M shows the map. A gamepad works too.'],
+              ['', 'When the game says A, that is Z or Enter; B is X or Esc.'],
             ]
       );
       return;

@@ -98,6 +98,20 @@ setInterval(() => {
     recTick();
   } catch (e) {}
 }, 100);
+// a hidden tab goes quiet, and the track picks up where it was when the tab comes back (council, Dec 9)
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) {
+    for (const id in REC.el) if (!REC.el[id].paused) REC.el[id].pause();
+    if (typeof AC !== 'undefined' && AC && AC.state === 'running') AC.suspend().catch(() => {});
+  } else {
+    if (typeof AC !== 'undefined' && AC && AC.state === 'suspended') AC.resume().catch(() => {});
+    const a = REC.cur && REC.el[REC.cur];
+    if (a && a.paused) {
+      const p = a.play();
+      if (p && p.catch) p.catch(() => {});
+    }
+  }
+});
 // CONFIG: MUSIC STYLE, just after MUSIC VOLUME
 if (typeof CFG_ROWS !== 'undefined') {
   const i = CFG_ROWS.findIndex(r => r[0] === 'mvol');

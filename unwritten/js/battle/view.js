@@ -624,6 +624,17 @@ function btDraw() {
     win(4, 4, SW - 8, 10 + LL.length * (f === SMALL ? 8 : 11));
     LL.forEach((l, i) => txt(l, 14, 9 + i * (f === SMALL ? 8 : 11), '#fff', 'left', f));
   }
+  // name the one being picked, with HP for allies, so a cookie never lands on the wrong friend (council, Dec 9)
+  const tm = B.menu;
+  if (tm && tm.lvl === 'tgt' && !tm.all && tm.tl && tm.tl[tm.ti] && !m && !(B.label && !B.msg)) {
+    const u = tm.tl[tm.ti],
+      hp = u.side === 'p' && u.st ? '  HP ' + Math.max(0, Math.ceil(u.hp)) + '/' + u.st.hpMax : '',
+      s = (u.name || '') + hp;
+    ctx.font = SMALL;
+    const w = ctx.measureText(s).width + 12;
+    win(SW / 2 - w / 2, 4, w, 14);
+    txt(s, SW / 2, 8, u.side === 'p' ? '#a8f0a8' : '#fff', 'center', SMALL);
+  }
   if (B.menu && (B.menu.lvl === 'sub' || B.menu.lvl === 'cmd') && !m) {
     const e = B.menu.lvl === 'sub' ? B.menu.slist[B.menu.si] : null;
     const d = e ? e.desc : null;
@@ -869,7 +880,14 @@ function drawResults() {
     const id = B.picks[0],
       keys = Object.keys(LEVEL_PICKS);
     win(60, 120, SW - 120, 96);
-    txt(CLASSES[id].name + ': WHAT GREW?', SW / 2, 128, '#ffd860', 'center', SMALL);
+    txt(
+      (typeof memberName === 'function' ? memberName(id) : CLASSES[id].name) + ': WHAT GREW?',
+      SW / 2,
+      128,
+      '#ffd860',
+      'center',
+      SMALL
+    );
     keys.forEach((k, i) => {
       const d = LEVEL_PICKS[k],
         on = i === (B.pickI == null ? keys.indexOf(CLASSES[id].pick) : B.pickI);

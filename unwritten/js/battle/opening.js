@@ -286,7 +286,12 @@ function crBegin() {
     return say([
       ['', 'Antigo, Wisconsin. Every building here stands where it really stands.'],
       ['', name + ' stands outside The Blessed Fig Tree, on the corner of Fifth and Clermont.'],
-      ['', 'Arrows to walk. A to look. M for the map. Nothing here will fight you.'],
+      [
+        '',
+        (typeof IS_TOUCH !== 'undefined' && IS_TOUCH
+          ? 'The pad walks. A to look.'
+          : 'Arrows to walk. Z or Enter to look.') + ' M for the map. Nothing here will fight you.',
+      ],
     ]);
   }
   G = newGame({ g: CR.g, name }, CR.mature);
@@ -300,7 +305,12 @@ function crBegin() {
   say([
     ['', 'A room with the curtains drawn. The only light comes from the screen.'],
     ['', 'The game is paused. The room is very quiet.'],
-    ['', '(Arrows to walk. A to look. The door is behind you. Stand-in opening: Christian writes this.)'],
+    [
+      '',
+      typeof IS_TOUCH !== 'undefined' && IS_TOUCH
+        ? '(The pad walks. A to look. The door is behind you. Stand-in opening: Christian writes this.)'
+        : '(Arrows to walk. Z or Enter to look. The door is behind you. Stand-in opening: Christian writes this.)',
+    ],
   ]);
 }
 

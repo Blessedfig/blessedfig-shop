@@ -164,7 +164,12 @@ const COUNTER_STOCK = [
   'woolcoat',
 ];
 function stockList(ids) {
-  return ids.map(id => ({ id, name: (BITEMS[id] || GEAR[id]).name, price: (BITEMS[id] || GEAR[id]).price }));
+  const SLOT = { hand: 'Held', body: 'Worn', mark: 'Bookmark' };
+  return ids.map(id => {
+    const d = BITEMS[id] || GEAR[id];
+    // the footer shows what the highlighted item does, so nobody buys blind (council, Dec 9)
+    return { id, name: d.name, price: d.price, desc: (d.slot ? SLOT[d.slot] + '. ' : '') + (d.desc || '') };
+  });
 }
 function christianBase() {
   partyEnsure();
@@ -216,7 +221,11 @@ function christianBase() {
   });
   O.push({
     t: 'Bookmarks and gear',
-    f: () => shopOpen('THE COUNTER · STAND-IN STOCK', stockList(COUNTER_STOCK)),
+    f: () =>
+      shopOpen(
+        'THE COUNTER', // stock is a stand-in until Christian picks it
+        stockList(COUNTER_STOCK)
+      ),
   });
   O.push({
     t: 'Read the Almanac',
@@ -260,9 +269,21 @@ function fictionDoor() {
       .concat([{ t: 'Not now' }])
   );
 }
-function shelfEnter(s) {
+function shelfEnter(s, ok) {
   G.party.shelf = G.party.shelf || {};
   const n = G.party.shelf[s] || 0;
+  // going in alone the first time: say who can come along, once, and let the player go anyway (council, Dec 9)
+  if (!ok && n < 4 && !G.soloTip && partyIds().length < 2) {
+    G.soloTip = 1;
+    saveGame();
+    return ask(
+      'You would be going in alone. Books are easier with company: ' +
+        (partyHas('christian')
+          ? 'MENU > PARTY sets who fights.'
+          : 'Christian, at the counter, can come along.'),
+      [{ t: 'Go in anyway', f: () => shelfEnter(s, 1) }, { t: 'Not yet' }]
+    );
+  }
   if (n >= 4)
     return say([
       ['', 'You have read this one all the way through. (The Battle Lab, in the menu, replays any fight.)'],

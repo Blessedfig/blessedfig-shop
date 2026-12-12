@@ -1300,10 +1300,36 @@ function battleExit() {
   if (B.phase === 'win' && B.onWin) B.onWin();
   else if (B.phase === 'lose' && B.onLose) B.onLose();
   else if (B.phase === 'lose' && !B.practice)
-    say([
-      ['', 'The story closes over you like warm water...'],
-      ['', '...and you come to, back on your own feet. Nothing lost but the moment.'],
-    ]);
+    say(
+      [
+        ['', 'The story closes over you like warm water...'],
+        ['', '...and you come to, back on your own feet. Nothing lost but the moment.'],
+      ],
+      loseTip
+    );
+}
+// the first loss offers the gentler settings that already exist in CONFIG, once (council, Dec 9)
+function loseTip() {
+  if (!G || G.loseTip || pcfg().challenge === 'gentle') return;
+  G.loseTip = 1;
+  saveGame();
+  ask(
+    'Want fights gentler? GENTLE heals the party after every fight, and ASSIST makes timed presses easy. MENU > CONFIG changes it any time.',
+    [
+      {
+        t: 'Yes, make it gentler',
+        f: () => {
+          partyEnsure();
+          if (!G.party.cfg) G.party.cfg = Object.assign({}, PARTY_CFG);
+          G.party.cfg.challenge = 'gentle';
+          G.party.cfg.timing = 'assist';
+          saveGame();
+          say([['', 'CHALLENGE: GENTLE. TIMED PRESSES: ASSIST.']]);
+        },
+      },
+      { t: 'No, keep it as it is' },
+    ]
+  );
 }
 // ---------- the mode ----------
 MODES.battle = {
