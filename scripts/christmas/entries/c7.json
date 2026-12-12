@@ -267,7 +267,18 @@
    "MU": "The Qur'an tells of Mary and the birth of Isa. How is that account like and unlike this one?",
    "DH": "What makes an offering worthy: its price or the heart behind it?",
    "SE": "What is a gift you made or did, not bought, that someone loved?"
-  }
+  },
+  "turns": [
+   {
+    "who": "The drummer boy",
+    "from": "no gift fit for a king",
+    "to": "offering what he has: his drumming",
+    "trigger": "coming to the stable among richer gift-bearers",
+    "pace": "sudden",
+    "by": "own choice",
+    "lasts": "shown"
+   }
+  ]
  },
  {
   "slug": "the-jolly-christmas-postman",
@@ -522,7 +533,8 @@
    "MU": "Humpty Dumpty gets a letter in hospital. Why is visiting the sick so important?",
    "DH": "How do small kindnesses make a whole neighborhood happier?",
    "SE": "If you wrote a letter to a story character, who would it be and what would you say?"
-  }
+  },
+  "turns": []
  },
  {
   "slug": "little-blue-trucks-christmas",
@@ -765,7 +777,8 @@
    "MU": "What does it mean to be a good neighbor?",
    "DH": "How did Blue feel at the end, after giving so much?",
    "SE": "Can you count the trees with Blue? Which friend got which one?"
-  }
+  },
+  "turns": []
  },
  {
   "slug": "the-christmas-pig",
@@ -1050,7 +1063,27 @@
    "DH": "Can you love something without clinging to it?",
    "SE": "Why couldn't a brand-new pig simply replace DP?",
    "Techno-Puritan": "Why is it better to keep and care for a thing than to buy a new one?"
-  }
+  },
+  "turns": [
+   {
+    "who": "Jack",
+    "from": "rejecting the replacement pig, clinging to DP",
+    "to": "loving the Christmas Pig and letting DP go",
+    "trigger": "the Christmas Pig's loyalty through the Land of the Lost, ending at the Island of the Beloved",
+    "pace": "gradual",
+    "by": "another person",
+    "lasts": "shown"
+   },
+   {
+    "who": "Holly",
+    "from": "bullying her stepbrother",
+    "to": "promising to stop",
+    "trigger": "Jack's disappearance and return on Christmas",
+    "pace": "sudden",
+    "by": "fear or loss",
+    "lasts": "unclear"
+   }
+  ]
  },
  {
   "slug": "a-childs-christmas-in-wales",
@@ -1305,7 +1338,8 @@
    "MU": "How do the adults behave at the gathering, and what would you keep or change?",
    "DH": "Why do small things, like snow or a present, become so precious in memory?",
    "SE": "Thomas exaggerates for fun. Which lines did you know weren't literally true?"
-  }
+  },
+  "turns": []
  },
  {
   "slug": "dash-and-lilys-book-of-dares",
@@ -1477,7 +1511,8 @@
   "verify": [
    "Which character drinks and passes out, and in what setting",
    "Who does what in the department-store Santa dare, and what the user 'inappropriate adult' warning refers to",
-   "Whether an animal dies on the page"
+   "Whether an animal dies on the page",
+   "Turns for Dash and Lily are from reviews and the premise; triggers not yet checked chapter by chapter"
   ],
   "sources": [
    "https://www.readerpants.net/2011/12/review-dash-and-lilys-book-of-dares.html",
@@ -1576,7 +1611,27 @@
    "MU": "What boundaries should teens keep when getting to know someone?",
    "DH": "Both teens fall for an idea of each other. How do you see someone as they really are?",
    "SE": "Is it wise to share a notebook of secrets with a stranger? Why or why not?"
-  }
+  },
+  "turns": [
+   {
+    "who": "Dash",
+    "from": "guarded cynicism about Christmas and people",
+    "to": "openness to Lily",
+    "trigger": "the notebook dares traded across the city in the days before Christmas",
+    "pace": "gradual",
+    "by": "another person",
+    "lasts": "shown"
+   },
+   {
+    "who": "Lily",
+    "from": "sheltered, timid, idealizing",
+    "to": "braver and more real",
+    "trigger": "Dash's dares and their awkward first meeting",
+    "pace": "gradual",
+    "by": "own choice",
+    "lasts": "shown"
+   }
+  ]
  },
  {
   "slug": "legend-of-the-christmas-spider",
@@ -1830,7 +1885,8 @@
    "MU": "How does this tale show patience in hardship?",
    "DH": "What beautiful things do small creatures make that we often ignore?",
    "SE": "Real spider silk can shine in sunlight. Why do you think people turned that into a legend?"
-  }
+  },
+  "turns": []
  },
  {
   "slug": "the-shop-around-the-corner",

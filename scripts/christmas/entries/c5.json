@@ -262,7 +262,18 @@
    "MU": "The Qur'an says God looks at intentions. How does that fit Lucida's gift?",
    "DH": "Have you ever given a simple gift that meant more than an expensive one?",
    "SE": "Why was Lucida ashamed, and was she right to be?"
-  }
+  },
+  "turns": [
+   {
+    "who": "Lucida",
+    "from": "shame at having no gift for the Christ child",
+    "to": "willingness to give the little she has",
+    "trigger": "the old woman's words on the way to the Christmas Eve procession",
+    "pace": "sudden",
+    "by": "another person",
+    "lasts": "shown"
+   }
+  ]
  },
  {
   "slug": "the-gingerbread-baby",
@@ -509,7 +520,18 @@
    "DH": "When is it better to wait patiently than to chase?",
    "PR": "What did you notice in the border pictures that the words did not tell you?",
    "JW": "What would you build to make someone feel welcome at home?"
-  }
+  },
+  "turns": [
+   {
+    "who": "The Gingerbread Baby",
+    "from": "taunting and fleeing everyone",
+    "to": "settling safely with Matti",
+    "trigger": "Matti's gingerbread house, as the crowd closes in at the end",
+    "pace": "sudden",
+    "by": "another person",
+    "lasts": "implied"
+   }
+  ]
  },
  {
   "slug": "the-elf-on-the-shelf",
@@ -779,7 +801,8 @@
    "SE": "Is the elf a game or a fact in our house? How do we talk about that honestly?",
    "JW": "Our family does Christmas differently. How can you be kind to friends who have an elf?",
    "Techno-Puritan": "Which of our family's traditions did we make ourselves, and which did we buy?"
-  }
+  },
+  "turns": []
  },
  {
   "slug": "the-story-of-holly-and-ivy",
@@ -1046,7 +1069,27 @@
    "JW": "Peter could have kept quiet about the key. What did honesty bring?",
    "DH": "Why is Abracadabra so unkind, and what happens to him?",
    "Conservative / traditional": "What would you do if you were lost in a town where you knew nobody?"
-  }
+  },
+  "turns": [
+   {
+    "who": "Mrs. Jones",
+    "from": "a quiet, childless Christmas",
+    "to": "hope for a child",
+    "trigger": "she buys and trims a tree against her husband's view, days before Christmas",
+    "pace": "sudden",
+    "by": "own choice",
+    "lasts": "shown"
+   },
+   {
+    "who": "Officer Jones",
+    "from": "a tree is a waste without children",
+    "to": "welcoming Ivy into his home",
+    "trigger": "Ivy leads him to her 'grandmother's' house, which is his own, on Christmas Eve",
+    "pace": "sudden",
+    "by": "another person",
+    "lasts": "shown"
+   }
+  ]
  },
  {
   "slug": "the-story-of-the-other-wise-man",
@@ -1320,6 +1363,17 @@
   "author_intent": [
    "Van Dyke said he did not know where the story came from, \"out of the air, perhaps\", and felt it was a gift rather than his own.",
    "https://en.wikipedia.org/wiki/The_Other_Wise_Man"
+  ],
+  "turns": [
+   {
+    "who": "Artaban",
+    "from": "seeking the King to offer Him treasure",
+    "to": "trusting that love to those in need is service to the King",
+    "trigger": "three choices to spend his jewels on others, the last in Jerusalem on the day of the crucifixion, and the voice at his death",
+    "pace": "gradual",
+    "by": "God or faith",
+    "lasts": "shown"
+   }
   ]
  },
  {
@@ -1596,7 +1650,18 @@
    "PR": "How did Simeon's treatment of women shape the lives of his children?",
    "JW": "Lydia stays patient with a cruel father-in-law. Is that a virtue or not?",
    "DH": "Why does the family gathering bring out the worst in everyone?"
-  }
+  },
+  "turns": [
+   {
+    "who": "David Lee",
+    "from": "lifelong bitterness toward his father",
+    "to": "relief and letting the past go",
+    "trigger": "his father's death and the solving of the murder, with Hilda's support",
+    "pace": "gradual",
+    "by": "circumstance",
+    "lasts": "shown"
+   }
+  ]
  },
  {
   "slug": "the-legend-of-saint-nicholas-of-myra",
@@ -1863,7 +1928,27 @@
    "JW": "What is the difference between giving openly and giving secretly?",
    "MU": "Which of Nicholas's deeds would be praised in your tradition?",
    "Eastern Orthodox": "How do we keep Saint Nicholas's feast in our home?"
-  }
+  },
+  "turns": [
+   {
+    "who": "The poor father",
+    "from": "despair, about to give up his daughters to shame",
+    "to": "marrying them honorably",
+    "trigger": "gold thrown through his window at night, once for each daughter",
+    "pace": "sudden",
+    "by": "another person",
+    "lasts": "shown"
+   },
+   {
+    "who": "The corrupt governor",
+    "from": "condemning innocent men for a bribe",
+    "to": "repentance and asking pardon",
+    "trigger": "Nicholas stops the execution and rebukes him, in the Praxis de stratelatis",
+    "pace": "sudden",
+    "by": "another person",
+    "lasts": "unclear"
+   }
+  ]
  },
  {
   "slug": "white-christmas-film",

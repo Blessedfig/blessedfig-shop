@@ -2935,7 +2935,8 @@
    "Whether the Hunter keeps a collection of stuffed trophy animals",
    "How the shooting of William's dad and the Hunter's end are illustrated",
    "Whether William's dad has a romance",
-   "Extent of toy merchandise"
+   "Extent of toy merchandise",
+   "Turn for William (forgiving Brenda) is from Kirkus; whether the Christmasaurus's learning to fly or Brenda herself changes is not yet checked"
   ],
   "sources": [
    "https://penguin.co.uk/books/298/298993/the-christmasaurus/9780241336847.html",
@@ -3036,7 +3037,18 @@
   "author_intent": {
    "text": "Fletcher said the book 'all began with a song' he wrote called The Christmasaurus.",
    "url": "https://www.broadwayworld.com/article/Tom-Fletcher-Sets-London-Cast-for-THE-CHRISTMASAURUS-Onstage-Special-Musical-Edition-Released-20171115"
-  }
+  },
+  "turns": [
+   {
+    "who": "William Trundle",
+    "from": "hurt by Brenda's bullying",
+    "to": "forgiving her",
+    "trigger": "finding Brenda crying in the bushes, near the end",
+    "pace": "sudden",
+    "by": "another person",
+    "lasts": "implied"
+   }
+  ]
  },
  {
   "slug": "dasher-tavares",
@@ -3289,6 +3301,7 @@
    "MU": "How does Dasher help Santa?",
    "DH": "How should we treat animals?",
    "SE": "What would you do if you saw someone struggling like Santa?"
-  }
+  },
+  "turns": []
  }
 ]

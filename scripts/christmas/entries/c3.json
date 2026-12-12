@@ -248,7 +248,8 @@
    "MU": "How does the boy share what he has with his new friend?",
    "DH": "The snowman melts. How can we enjoy good things that do not last?",
    "SE": "Why do you think the author ended the book this way instead of with a happy ending?"
-  }
+  },
+  "turns": []
  },
  {
   "slug": "llama-llama-holiday-drama",
@@ -492,7 +493,18 @@
    "MU": "How did Mama stay patient, and why does that matter?",
    "DH": "Why does wanting things so much make Llama Llama unhappy?",
    "Techno-Puritan": "Which of our family traditions cost nothing at all?"
-  }
+  },
+  "turns": [
+   {
+    "who": "Llama Llama",
+    "from": "impatient, overwhelmed by the rush toward presents",
+    "to": "calm, knowing togetherness is the gift",
+    "trigger": "Mama holds him after his Christmas Eve meltdown",
+    "pace": "sudden",
+    "by": "another person",
+    "lasts": "implied"
+   }
+  ]
  },
  {
   "slug": "mr-willowbys-christmas-tree",
@@ -730,7 +742,8 @@
    "MU": "Nothing is wasted in this book. Where could we waste less?",
    "DH": "The mice are happy with the smallest piece. What makes them content?",
    "SE": "What pattern does the story repeat, and how does the ending finish it?"
-  }
+  },
+  "turns": []
  },
  {
   "slug": "santa-calls",
@@ -891,7 +904,8 @@
   "winners": "The children win the battle, and Esther's quiet wish comes true; Art never learns he was the point of the trip.",
   "verify": [
    "How Spaulding Littlefeets is written page by page (reviews read note only his dress and call him a \"Comanche brave\")",
-   "Whether the children leave on Christmas Eve without telling any adult (not stated in reviews read)"
+   "Whether the children leave on Christmas Eve without telling any adult (not stated in reviews read)",
+   "Turn for Art rests on Common Sense Media ('learns not to underestimate his little sister'); not checked against the book"
   ],
   "sources": [
    "https://www.commonsensemedia.org/book-reviews/santa-calls",
@@ -993,7 +1007,18 @@
    "MU": "How does Art show he really loves his sister?",
    "DH": "What duties does an older brother or sister have?",
    "SE": "Art is an inventor. What would you build if you could?"
-  }
+  },
+  "turns": [
+   {
+    "who": "Art",
+    "from": "brushing off his little sister",
+    "to": "valuing her",
+    "trigger": "Esther's courage in the North Pole battle and her capture by the Dark Elves",
+    "pace": "gradual",
+    "by": "circumstance",
+    "lasts": "implied"
+   }
+  ]
  },
  {
   "slug": "the-fir-tree",
@@ -1154,7 +1179,8 @@
   "verify": [],
   "sources": [
    "https://www.gutenberg.org/ebooks/1597",
-   "https://en.wikipedia.org/wiki/The_Fir-Tree"
+   "https://en.wikipedia.org/wiki/The_Fir-Tree",
+   "https://www.gutenberg.org/cache/epub/1597/pg1597.txt"
   ],
   "G": {
    "CH": [
@@ -1245,7 +1271,18 @@
    "MU": "How could the tree have been content where it was?",
    "DH": "The tree is always longing. What does longing do to its happiness?",
    "SE": "What good days might you be overlooking right now?"
-  }
+  },
+  "turns": [
+   {
+    "who": "The Fir Tree",
+    "from": "restless longing for the next thing",
+    "to": "regret that it never enjoyed its happy days",
+    "trigger": "lying withered in the yard in spring, after the dark loft",
+    "pace": "gradual",
+    "by": "fear or loss",
+    "lasts": "unclear"
+   }
+  ]
  },
  {
   "slug": "the-christmas-box",
@@ -1404,7 +1441,8 @@
   ],
   "winners": "Richard, who turns from his work back to his daughter, is rewarded with peace; MaryAnne is reunited in hope with her child.",
   "verify": [
-   "The city the story is set in (Salt Lake City in the earlier draft; no source read names it)"
+   "The city the story is set in (Salt Lake City in the earlier draft; no source read names it)",
+   "Turn for Richard: how his later actions show the change (beyond thanking MaryAnne) is not yet checked"
   ],
   "sources": [
    "https://en.wikipedia.org/wiki/The_Christmas_Box",
@@ -1508,7 +1546,18 @@
    "MU": "How does the family care for an elderly woman who is not their relative?",
    "DH": "How does MaryAnne carry her grief, and what helps her?",
    "SE": "If you could tell a busy parent one thing, what would it be?"
-  }
+  },
+  "turns": [
+   {
+    "who": "Richard",
+    "from": "work and business ahead of his daughter",
+    "to": "cherishing Jenna's childhood while it lasts",
+    "trigger": "the angel dreams, the letters in the box, MaryAnne's urging and learning of her daughter Andrea's grave, before Christmas",
+    "pace": "gradual",
+    "by": "another person",
+    "lasts": "implied"
+   }
+  ]
  },
  {
   "slug": "the-shepherd-the-angel-and-walter",
@@ -1664,7 +1713,9 @@
   "verify": [
    "Which dog is which: the Nebraska Library Commission summary names the dying old dog Frank and Walter a rescue dog (agreeing with Kirkus); how Walter enters the story is not yet checked. The publisher page gives Doug's age as 8, while the premise calls him a junior-high student: not yet checked.",
    "Profanity in the later chapters and the rubber-cigar prank (not in the sources read)",
-   "What Barry said about why he wrote it (NPR says he discusses it; reason not given on the page)"
+   "What Barry said about why he wrote it (NPR says he discusses it; reason not given on the page)",
+   "Turns: [] pending a read of the later chapters; whether Doug, his father or Becky change outlook around the dog's death is not yet checked",
+   "Where minds change: not yet studied (the text could not be read)."
   ],
   "sources": [
    "https://penguinrandomhouse.com/books/300103/the-shepherd-the-angel-and-walter-the-christmas-miracle-dog-by-dave-barry",

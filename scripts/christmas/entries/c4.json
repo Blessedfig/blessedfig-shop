@@ -258,7 +258,8 @@
    "MU": "He enjoys things our family does not drink. How do we talk about other people's customs kindly?",
    "SE": "Is this Father Christmas funnier or less magical than the usual one? Why?",
    "Conservative / traditional": "What does the book say about doing your duty even when you don't feel like it?"
-  }
+  },
+  "turns": []
  },
  {
   "slug": "pete-the-cat-saves-christmas",
@@ -506,7 +507,8 @@
    "MU": "Why is helping someone who is sick a good deed?",
    "SE": "What made Pete brave enough to try?",
    "Techno-Puritan": "There are lots of Pete the Cat toys. Do we need the toys to enjoy the story?"
-  }
+  },
+  "turns": []
  },
  {
   "slug": "olive-the-other-reindeer",
@@ -756,7 +758,8 @@
    "MU": "What special skills do you have that could help someone?",
    "SE": "Why is the joke in the title funny?",
    "DH": "How does Olive help by doing what dogs do best?"
-  }
+  },
+  "turns": []
  },
  {
   "slug": "merry-christmas-strega-nona",
@@ -910,7 +913,8 @@
   "winners": "Big Anthony's secret effort and the villagers' generosity give Strega Nona a joyful Christmas Eve.",
   "verify": [
    "Whether Strega Nona goes to church or a Nativity scene (presepio) is shown; Kirkus, Publishers Weekly and the publisher page do not say",
-   "Whether wine appears at the feast; none of the three sources says"
+   "Whether wine appears at the feast; none of the three sources says",
+   "Turn for Big Anthony is from reviews (he learns Christmas has its own magic); the wording of his change is not yet checked against the book"
   ],
   "sources": [
    "https://www.kirkusreviews.com/book-reviews/tomie-depaola/merry-christmas-strega-nona",
@@ -1006,7 +1010,18 @@
    "MU": "Why was Big Anthony's hard work a better gift than a magic trick?",
    "DH": "How is helping an elder a kind of gift?",
    "Conservative / traditional": "What traditions does the village keep, and why do they matter?"
-  }
+  },
+  "turns": [
+   {
+    "who": "Big Anthony",
+    "from": "wanting Strega Nona's magic to do the Christmas work",
+    "to": "doing the work himself in secret, for her",
+    "trigger": "Strega Nona's refusal to use magic at Christmas, in the days before Christmas Eve",
+    "pace": "gradual",
+    "by": "another person",
+    "lasts": "shown"
+   }
+  ]
  },
  {
   "slug": "the-gift-of-the-magi",
@@ -1252,7 +1267,18 @@
    "MU": "How do Della and Jim show respect for each other?",
    "SE": "Do the gifts matter in the end? Why or why not?",
    "Techno-Puritan": "What did each of them give up, and was it worth it?"
-  }
+  },
+  "turns": [
+   {
+    "who": "Della Young",
+    "from": "despair at having only $1.87 for Jim's gift",
+    "to": "resolve to sell her prized hair",
+    "trigger": "studying herself in the mirror on Christmas Eve afternoon",
+    "pace": "sudden",
+    "by": "own choice",
+    "lasts": "shown"
+   }
+  ]
  },
  {
   "slug": "skipping-christmas",
@@ -1520,7 +1546,36 @@
    "MU": "How do we balance our own plans with what our neighbors expect?",
    "SE": "What is the difference between a tradition and an obligation?",
    "Techno-Puritan": "Luther added up the money spent on Christmas. What would you keep and what would you cut?"
-  }
+  },
+  "turns": [
+   {
+    "who": "Luther Krank",
+    "from": "skipping Christmas to save money",
+    "to": "throwing the usual party within hours",
+    "trigger": "Blair's Christmas Eve call that she is coming home with a fiance, and Nora's insistence",
+    "pace": "forced",
+    "by": "circumstance",
+    "lasts": "shown"
+   },
+   {
+    "who": "Nora Krank",
+    "from": "going along with the skip",
+    "to": "insisting on the usual Christmas Eve party",
+    "trigger": "Blair's call on Christmas Eve",
+    "pace": "sudden",
+    "by": "circumstance",
+    "lasts": "shown"
+   },
+   {
+    "who": "Luther Krank",
+    "from": "resentment of the neighbors and of Christmas costs",
+    "to": "gratitude and free giving",
+    "trigger": "the neighbors he defied rescue the party on Christmas Eve night",
+    "pace": "sudden",
+    "by": "another person",
+    "lasts": "shown"
+   }
+  ]
  },
  {
   "slug": "the-nativity-luke-matthew",
@@ -1695,7 +1750,8 @@
   ],
   "sources": [
    "https://www.gutenberg.org/ebooks/10",
-   "https://www.jw.org/en/bible-teachings/questions/when-was-jesus-born/"
+   "https://www.jw.org/en/bible-teachings/questions/when-was-jesus-born/",
+   "https://www.gutenberg.org/cache/epub/10/pg10.txt"
   ],
   "G": {
    "CH": [
@@ -1793,7 +1849,45 @@
    "DH": "How do different traditions tell the story of a holy birth?",
    "SE": "Why has this story shaped so much art and music, even for people who don't believe it?",
    "Eastern Orthodox": "What does the Nativity fast prepare us for?"
-  }
+  },
+  "turns": [
+   {
+    "who": "Zechariah",
+    "from": "doubt of the angel's promise of a son",
+    "to": "faith and praise",
+    "trigger": "struck mute by Gabriel for unbelief; at John's naming he writes the name and speaks (Luke 1)",
+    "pace": "gradual",
+    "by": "God or faith",
+    "lasts": "shown"
+   },
+   {
+    "who": "Mary",
+    "from": "troubled at Gabriel's greeting and asking how this can be",
+    "to": "willing acceptance as the Lord's servant",
+    "trigger": "Gabriel's answer at the Annunciation (Luke 1)",
+    "pace": "sudden",
+    "by": "God or faith",
+    "lasts": "shown"
+   },
+   {
+    "who": "Joseph",
+    "from": "planning to end the betrothal quietly",
+    "to": "taking Mary as his wife",
+    "trigger": "an angel speaks to him in a dream (Matthew 1)",
+    "pace": "sudden",
+    "by": "God or faith",
+    "lasts": "shown"
+   },
+   {
+    "who": "The magi",
+    "from": "going by way of Herod's court",
+    "to": "avoiding Herod",
+    "trigger": "a warning in a dream after they worship the child (Matthew 2)",
+    "pace": "sudden",
+    "by": "God or faith",
+    "lasts": "shown"
+   }
+  ]
  },
  {
   "slug": "holiday-inn-1942",

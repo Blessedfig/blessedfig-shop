@@ -258,7 +258,18 @@
    "DH": "How is Befana's search like a pilgrimage?",
    "SE": "Is it ever too late to make up for a missed chance?",
    "Eastern Orthodox": "How do our own Nativity and Theophany customs compare with Befana's?"
-  }
+  },
+  "turns": [
+   {
+    "who": "Befana",
+    "from": "chores and busyness before the holy",
+    "to": "devoted searching and giving",
+    "trigger": "realizing she has missed the Kings and the Child, the day they pass through",
+    "pace": "sudden",
+    "by": "fear or loss",
+    "lasts": "shown"
+   }
+  ]
  },
  {
   "slug": "the-wild-christmas-reindeer",
@@ -503,7 +514,18 @@
    "MU": "Why does yelling make the reindeer wilder?",
    "DH": "How does staying calm help Teeka?",
    "SE": "When have you got more done by asking nicely?"
-  }
+  },
+  "turns": [
+   {
+    "who": "Teeka",
+    "from": "bossing and yelling at the reindeer",
+    "to": "patient, gentle care",
+    "trigger": "the reindeer's tangled antlers on the morning of Christmas Eve",
+    "pace": "sudden",
+    "by": "circumstance",
+    "lasts": "shown"
+   }
+  ]
  },
  {
   "slug": "how-to-catch-santa",
@@ -751,7 +773,8 @@
    "DH": "What is the best part of a holiday for you?",
    "SE": "How would you plan to catch Santa without hurting anyone?",
    "Reformed / Presbyterian": "What is true and what is pretend in this book?"
-  }
+  },
+  "turns": []
  },
  {
   "slug": "the-best-christmas-pageant-ever",
@@ -918,7 +941,8 @@
   "winners": "The Herdmans keep the parts they won by bullying, give the ham from their own charity basket as the Wise Men's gift, and are moved by the story; Imogene weeps as Mary. The church people who wanted them out are shown up, and the pageant is called the best ever.",
   "verify": [
    "Which swear words appear on the page and how often (Common Sense cites only 'my God' and says the kids 'cuss')",
-   "Exactly how the Herdmans' questions about Mary's pregnancy are worded"
+   "Exactly how the Herdmans' questions about Mary's pregnancy are worded",
+   "Turn for Imogene: whether the book shows her acting differently after the pageant is not yet checked"
   ],
   "sources": [
    "https://en.wikipedia.org/wiki/The_Best_Christmas_Pageant_Ever",
@@ -1024,7 +1048,27 @@
    "SE": "Is the funniest part of the book also the most serious part?",
    "Eastern Orthodox": "How do our church's Nativity customs help us see the story freshly?",
    "Conservative / traditional": "The Herdmans got their parts by scaring the other children. Should Mrs. Bradley have let them keep them?"
-  }
+  },
+  "turns": [
+   {
+    "who": "Imogene Herdman",
+    "from": "mocking, hard-edged bully",
+    "to": "moved by the story of Mary and the child",
+    "trigger": "rehearsals and the Christmas Eve performance, where she weeps as Mary",
+    "pace": "gradual",
+    "by": "God or faith",
+    "lasts": "unclear"
+   },
+   {
+    "who": "Beth Bradley",
+    "from": "the Christmas story as familiar routine",
+    "to": "seeing it as real and new",
+    "trigger": "the Herdmans' blunt questions and performance during the pageant weeks",
+    "pace": "gradual",
+    "by": "another person",
+    "lasts": "implied"
+   }
+  ]
  },
  {
   "slug": "yes-virginia-there-is-a-santa-claus",
@@ -1285,7 +1329,8 @@
    "DH": "Is the unseen world more real than the one we can touch?",
    "SE": "How would you have answered Virginia?",
    "Reformed / Presbyterian": "What would we tell Virginia if she asked us?"
-  }
+  },
+  "turns": []
  },
  {
   "slug": "let-it-snow-three-holiday-romances",
@@ -1458,7 +1503,8 @@
   "verify": [
    "Exact count of profanity (Plugged In and Common Sense list words but give no counts)",
    "Whether the teens at the parties are shown drinking themselves or only holding drinks (Common Sense: 'hold or have drinks'; beer shots mentioned)",
-   "Which state Gracetown is in (not given by the sources read)"
+   "Which state Gracetown is in (not given by the sources read)",
+   "Turns for Jubilee, Tobin and Addie are from memory of the stories and the reviews; triggers not yet checked chapter by chapter"
   ],
   "sources": [
    "https://www.pluggedin.com/book-reviews/let-it-snow/",
@@ -1561,7 +1607,36 @@
    "MU": "What does the book say about how boys and girls should treat each other?",
    "DH": "How does Addie let go of thinking only about herself?",
    "SE": "Which story felt most true to life, and why?"
-  }
+  },
+  "turns": [
+   {
+    "who": "Jubilee",
+    "from": "loyal to an inattentive boyfriend",
+    "to": "choosing Stuart",
+    "trigger": "Noah's dismissive call and Stuart's warm family while she is snowed in",
+    "pace": "gradual",
+    "by": "another person",
+    "lasts": "shown"
+   },
+   {
+    "who": "Tobin",
+    "from": "hiding his feelings for the Duke",
+    "to": "admitting love for her",
+    "trigger": "jealousy and the trek to the Waffle House on Christmas Eve night",
+    "pace": "gradual",
+    "by": "own choice",
+    "lasts": "shown"
+   },
+   {
+    "who": "Addie",
+    "from": "self-centered after her breakup",
+    "to": "selfless toward her friends",
+    "trigger": "friends calling her out and losing the teacup pig, on Christmas Day",
+    "pace": "gradual",
+    "by": "another person",
+    "lasts": "shown"
+   }
+  ]
  },
  {
   "slug": "the-juggler-of-notre-dame",
@@ -1732,7 +1807,8 @@
    "https://en.wikipedia.org/wiki/Le_Jongleur_de_Notre_Dame",
    "https://www.gutenberg.org/ebooks/38110",
    "https://www.gutenberg.org/ebooks/58099",
-   "https://www.simonandschuster.com/books/The-Clown-of-God/Tomie-dePaola/9781534430129"
+   "https://www.simonandschuster.com/books/The-Clown-of-God/Tomie-dePaola/9781534430129",
+   "https://www.gutenberg.org/cache/epub/38110/pg38110.txt"
   ],
   "G": {
    "CH": [
@@ -1831,7 +1907,27 @@
    "SE": "Have you ever felt you had nothing to give? What did you find?",
    "Reformed / Presbyterian": "Where should our devotion be directed, and why?"
   },
-  "pg": 38110
+  "pg": 38110,
+  "turns": [
+   {
+    "who": "The tumbler",
+    "from": "grief at having nothing to offer God",
+    "to": "offering his tumbling before the Virgin",
+    "trigger": "seeing the learned monks' service while he cannot join in, soon after entering the abbey",
+    "pace": "sudden",
+    "by": "own choice",
+    "lasts": "shown"
+   },
+   {
+    "who": "The reporting monk",
+    "from": "spying on and laughing at the tumbler",
+    "to": "shame and reverence for him as holy",
+    "trigger": "seeing the Virgin come down to comfort him in the crypt",
+    "pace": "sudden",
+    "by": "God or faith",
+    "lasts": "shown"
+   }
+  ]
  },
  {
   "slug": "christmas-in-connecticut-1945",

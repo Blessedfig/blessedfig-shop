@@ -272,7 +272,18 @@
    "JW": "Is there something we celebrate that would still be good without any presents?",
    "Techno-Puritan": "Which of our own traditions would we keep even if we had no money for them?",
    "MU": "The Grinch gives everything back. Why does making things right matter before he can join in?"
-  }
+  },
+  "turns": [
+   {
+    "who": "The Grinch",
+    "from": "hatred of Christmas and of the Whos' celebrating",
+    "to": "joy in Christmas and in the Whos' company",
+    "trigger": "hearing the Whos sing on Christmas morning after he has taken every present and decoration",
+    "pace": "sudden",
+    "by": "another person",
+    "lasts": "shown"
+   }
+  ]
  },
  {
   "slug": "who-is-coming-to-our-house",
@@ -536,7 +547,8 @@
    "MU": "What does the Qur'an tell us about Maryam and the birth of Isa?",
    "SE": "Why do people get so excited about a baby being born?",
    "DH": "Which animal worked the hardest without expecting anything back?"
-  }
+  },
+  "turns": []
  },
  {
   "slug": "the-crippled-lamb",
@@ -691,7 +703,8 @@
   "winners": "The weak, left-behind lamb is the one present at the birth of Christ; strength and belonging in the flock are not what count.",
   "verify": [
    "Whether the illustrations show the baby Jesus's face (for families who avoid pictures of Christ)",
-   "Exact wording of the ending (a retelling has Mary saying the lamb kept the new king warm; not checked against the book)"
+   "Exact wording of the ending (a retelling has Mary saying the lamb kept the new king warm; not checked against the book)",
+   "Turn for Joshua: the exact ending wording (what he realizes) is not checked against the book"
   ],
   "sources": [
    "https://dlp.lib.miamioh.edu/picturebook/items/show/14321",
@@ -801,7 +814,18 @@
    "MU": "What does the Qur'an tell us about Isa's birth, and how is it different from this story?",
    "SE": "Have you ever felt like the 'different' one? What helped?",
    "DH": "Why might the smallest, weakest creature be the right one to be there that night?"
-  }
+  },
+  "turns": [
+   {
+    "who": "Joshua",
+    "from": "sadness that his limp leaves him left out and useless",
+    "to": "knowing he has a special place and purpose",
+    "trigger": "keeping the newborn Jesus warm with his wool on the night he is left behind in the stable",
+    "pace": "sudden",
+    "by": "God or faith",
+    "lasts": "implied"
+   }
+  ]
  },
  {
   "slug": "christmas-day-in-the-morning",
@@ -1055,7 +1079,27 @@
    "Techno-Puritan": "What work in our family could become a gift if done without being asked?",
    "MU": "How does Rob honor his father, and how do we honor ours?",
    "DH": "What makes a gift more valuable: its price, or what it costs the giver?"
-  }
+  },
+  "turns": [
+   {
+    "who": "Rob (as a boy)",
+    "from": "taking his father's love for granted; dreading early milking",
+    "to": "knowing his father loves him and wanting to give him a real gift",
+    "trigger": "overhearing his father say how he hates to wake the boy, a few days before Christmas",
+    "pace": "sudden",
+    "by": "another person",
+    "lasts": "shown"
+   },
+   {
+    "who": "Rob (as an old man)",
+    "from": "wistful longing for the love of past Christmases",
+    "to": "resolve to give his wife a gift of love again",
+    "trigger": "remembering that boyhood Christmas as he lies awake early on Christmas morning",
+    "pace": "sudden",
+    "by": "own choice",
+    "lasts": "shown"
+   }
+  ]
  },
  {
   "slug": "the-nutcracker-and-the-mouse-king",
@@ -1336,7 +1380,18 @@
    "DH": "Pirlipat rejected the young man for his looks. What did that cost her?",
    "Conservative / traditional": "Drosselmeier is strange but faithful. What makes a good godparent?"
   },
-  "pg": 31820
+  "pg": 31820,
+  "turns": [
+   {
+    "who": "Princess Pirlipat",
+    "from": "hoping to marry the young man who cracks the hard nut",
+    "to": "disgust and rejection of her rescuer",
+    "trigger": "young Drosselmeier turns ugly in the moment of breaking her curse, in Drosselmeier's tale",
+    "pace": "sudden",
+    "by": "circumstance",
+    "lasts": "shown"
+   }
+  ]
  },
  {
   "slug": "christmas-every-day",
@@ -1506,7 +1561,8 @@
   ],
   "sources": [
    "https://www.gutenberg.org/ebooks/22519",
-   "https://storyoftheweek.loa.org/2023/12/christmas-every-day.html"
+   "https://storyoftheweek.loa.org/2023/12/christmas-every-day.html",
+   "https://www.gutenberg.org/cache/epub/22519/pg22519.txt"
   ],
   "G": {
    "CH": [
@@ -1597,7 +1653,27 @@
    "Techno-Puritan": "What would our family's Christmas look like with half the presents?",
    "JW": "What holiday do we look forward to because it only comes once a year?",
    "DH": "Is there anything you wish you had all the time? What might go wrong?"
-  }
+  },
+  "turns": [
+   {
+    "who": "The little girl in the tale",
+    "from": "begging for Christmas every day",
+    "to": "dreading Christmas and pleading for it to stop",
+    "trigger": "a year of daily Christmases: shortages, ruined tempers and neighbors' anger at her",
+    "pace": "gradual",
+    "by": "circumstance",
+    "lasts": "shown"
+   },
+   {
+    "who": "The little girl in the tale",
+    "from": "wanting Christmas never to come again",
+    "to": "content with Christmas once a year",
+    "trigger": "the Fairy warns her she is being as greedy as ever, when she comes to give thanks",
+    "pace": "sudden",
+    "by": "another person",
+    "lasts": "shown"
+   }
+  ]
  },
  {
   "slug": "the-christmas-mystery",
@@ -1770,7 +1846,9 @@
   "verify": [
    "Any violent historical episodes on the backward journey (wars, persecutions); none are mentioned in the reviews read",
    "The passages behind Publishers Weekly's note on a pro-Palestine, anti-Israel theme, and how the ending resolves Elisabet Hansen (reader reviews say she was taken to Bethlehem and works with refugees)",
-   "JW grade: a checker proposed D/Significant from Publishers Weekly's reading of passages on the Israeli-Palestinian conflict and reader reviews of the ending; held at C/Discuss until the passages are read."
+   "JW grade: a checker proposed D/Significant from Publishers Weekly's reading of passages on the Israeli-Palestinian conflict and reader reviews of the ending; held at C/Discuss until the passages are read.",
+   "Turns: [] pending a read of the book; how Joachim's parents, John the flower seller and Elisabet Hansen change, if at all, is not yet checked",
+   "Where minds change: not yet studied (the text could not be read)."
   ],
   "sources": [
    "https://en.wikipedia.org/wiki/The_Christmas_Mystery",

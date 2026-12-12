@@ -167,7 +167,8 @@
   ],
   "winners": "The child who keeps believing keeps hearing the bell; the adults who stop believing lose that sound.",
   "verify": [
-   "How menacing the wolves painting looks (a fan wiki says three wolves watch the train; no source reports any threat)"
+   "How menacing the wolves painting looks (a fan wiki says three wolves watch the train; no source reports any threat)",
+   "Turns: the boy's belief is confirmed, not changed (a friend has said there is no Santa, but the boy holds he is wrong); the premise's 'starting to doubt' may overstate this, not yet checked against the book"
   ],
   "sources": [
    "https://en.wikipedia.org/wiki/The_Polar_Express",
@@ -273,7 +274,18 @@
   "author_intent": {
    "text": "In his Caldecott acceptance speech Van Allsburg said he thought he was writing about a train trip, but the story turned out to be about faith and the wish to believe in something.",
    "url": "https://en.wikipedia.org/wiki/The_Polar_Express"
-  }
+  },
+  "turns": [
+   {
+    "who": "Sarah and the boy's friends",
+    "from": "hearing the silver bell ring",
+    "to": "no longer able to hear it",
+    "trigger": "growing older over the years after that Christmas, told on the last page",
+    "pace": "gradual",
+    "by": "circumstance",
+    "lasts": "shown"
+   }
+  ]
  },
  {
   "slug": "bear-stays-up-for-christmas",
@@ -522,7 +534,18 @@
    "MU": "What makes a good friend in this story?",
    "DH": "Bear gave up his sleep for his friends. What have you given up for someone?",
    "JW": "Who in our family or neighborhood would love a homemade gift?"
-  }
+  },
+  "turns": [
+   {
+    "who": "Bear",
+    "from": "sleeping through winter and Christmas as always",
+    "to": "staying awake to share and give",
+    "trigger": "his friends wake him and keep him busy and awake through the days before Christmas",
+    "pace": "gradual",
+    "by": "another person",
+    "lasts": "shown"
+   }
+  ]
  },
  {
   "slug": "the-christmas-miracle-of-jonathan-toomey",
@@ -789,7 +812,18 @@
   "author_intent": {
    "text": "Wojciechowski, a former school librarian, said she wanted another special Christmas read-aloud, so she tried to write her own.",
    "url": "https://blogs.davenportlibrary.com/reference/wp-json/wp/v2/posts/5244"
-  }
+  },
+  "turns": [
+   {
+    "who": "Jonathan Toomey",
+    "from": "closed-off grief and gloom",
+    "to": "open grief, warmth and a return to community",
+    "trigger": "Thomas's gentle talk while watching him carve, ending with his night of carving Mary and the child on Christmas Eve",
+    "pace": "gradual",
+    "by": "another person",
+    "lasts": "shown"
+   }
+  ]
  },
  {
   "slug": "the-night-tree",
@@ -1044,7 +1078,8 @@
    "DH": "What makes a ritual feel special when it is simple?",
    "MU": "How does this family show mercy to animals?",
    "Techno-Puritan": "Which of our traditions would we want our grandchildren to keep?"
-  }
+  },
+  "turns": []
  },
  {
   "slug": "the-little-match-girl",
@@ -1306,7 +1341,18 @@
    "MU": "How does this story show the duty to care for the poor?",
    "DH": "What do the visions in the matches tell us about what she longs for?",
    "JW": "Was the ending happy, sad, or both? Why?"
-  }
+  },
+  "turns": [
+   {
+    "who": "The little match girl",
+    "from": "fear of going home and cold despair",
+    "to": "joyful longing to go with her grandmother",
+    "trigger": "seeing her dead grandmother in a match flame, near the end of the night",
+    "pace": "sudden",
+    "by": "supernatural",
+    "lasts": "shown"
+   }
+  ]
  },
  {
   "slug": "the-cricket-on-the-hearth",
@@ -1606,7 +1652,45 @@
   "author_intent": {
    "text": "Dickens called it a quiet, domestic, innocent and pretty book; it grew from a planned magazine about home life called The Cricket.",
    "url": "https://en.wikipedia.org/wiki/The_Cricket_on_the_Hearth"
-  }
+  },
+  "turns": [
+   {
+    "who": "John Peerybingle",
+    "from": "trust in his young wife",
+    "to": "jealous rage, to the point of taking up a gun",
+    "trigger": "Tackleton shows him Dot with the disguised stranger, on the evening of Chirp the Second",
+    "pace": "sudden",
+    "by": "another person",
+    "lasts": "reverts"
+   },
+   {
+    "who": "John Peerybingle",
+    "from": "jealous rage",
+    "to": "forgiveness, resolving to set Dot free",
+    "trigger": "the Cricket's chirp and fairy visions of Dot's goodness through that night",
+    "pace": "gradual",
+    "by": "supernatural",
+    "lasts": "shown"
+   },
+   {
+    "who": "Caleb Plummer",
+    "from": "kind deceptions to his blind daughter",
+    "to": "telling her the truth",
+    "trigger": "seeing the distress his lies have caused Bertha, on the morning of Tackleton's planned wedding",
+    "pace": "sudden",
+    "by": "fear or loss",
+    "lasts": "shown"
+   },
+   {
+    "who": "Tackleton",
+    "from": "hard, sour miser",
+    "to": "sorry and joining the party",
+    "trigger": "losing May to Edward on his wedding morning, then a day to think and John's example",
+    "pace": "gradual",
+    "by": "fear or loss",
+    "lasts": "shown"
+   }
+  ]
  },
  {
   "slug": "holidays-on-ice",
@@ -1783,7 +1867,9 @@
   "winners": "No one is rewarded; small acts of family kindness stand out against greed, vanity and forced cheer.",
   "verify": [
    "Whether 'Christmas Means Giving' states or only implies that the twins were sexually abused before they died (would raise Sexuality to 7 or 8 under the codebook)",
-   "Frequency of the f-word and other strong profanity across the collection"
+   "Frequency of the f-word and other strong profanity across the collection",
+   "Turns: [] for a satire collection; whether any essay shows a narrator or character changing outlook (e.g. SantaLand) is not yet checked",
+   "Where minds change: not yet studied (the text could not be read)."
   ],
   "sources": [
    "https://en.wikipedia.org/wiki/Holidays_on_Ice",
