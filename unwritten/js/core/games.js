@@ -1,4 +1,13 @@
 'use strict';
+// The little paid games pay up to $60 in a whole playthrough, then are just games (council, Dec 11: unlimited pay
+// was the best wage in town, the grind the game is built to let people out of; a per-day cap would be a daily hook).
+const GAME_PAY_CAP = 6000;
+function gamePay(c) {
+  const left = Math.max(0, GAME_PAY_CAP - (G.gamePaid || 0)),
+    p = Math.min(c, left);
+  G.gamePaid = (G.gamePaid || 0) + p;
+  return p;
+}
 // =====================================================================
 //  TWO SMALL GAMES IN TOWN (Nov 14, stand-ins for Christian to tune):
 //  Pampered Paws: wash a dog by following the groomer's calls (left/right scrub, up rinses, down towels); pays by the dog.
@@ -52,7 +61,7 @@ function dogUpdate(M) {
     M.i++;
     M.t = 0;
     if (M.i >= M.seq.length) {
-      M.pay = Math.max(1, 6 - M.miss) * 100;
+      M.pay = gamePay(Math.max(1, 6 - M.miss) * 100);
       earn(M.pay);
       G.dogs = (G.dogs || 0) + 1;
       saveGame();
@@ -156,7 +165,8 @@ function flowerUpdate(M) {
       M.pick = [];
       if (M.done.every(Boolean)) {
         M.win = true;
-        earn(200);
+        M.pay = gamePay(200);
+        earn(M.pay);
         saveGame();
       }
     }
@@ -215,7 +225,7 @@ function flowerDraw(M) {
   }
   txt(
     M.win
-      ? 'ALL MATCHED IN ' + M.moves + ' TRIES! +' + money(200) + ' · A: DONE'
+      ? 'ALL MATCHED IN ' + M.moves + ' TRIES! +' + money(M.pay || 0) + ' · A: DONE'
       : 'ARROWS: MOVE · A: FLIP · B: STOP',
     x + w / 2,
     y + h - 14,

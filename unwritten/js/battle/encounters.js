@@ -420,6 +420,7 @@ FIG_FLOORS.stacks = {
       ]);
   },
   leave: () => {
+    partyRestore(); // back in the real store, everyone is whole again (council, Dec 11)
     G.inside = { f: 'base', x: 6, y: 13 };
     G.dir = 'left';
     P.t = 0;

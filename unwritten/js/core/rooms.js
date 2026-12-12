@@ -1470,4 +1470,14 @@ extend('loadGame', function (next) {
   }
   return s;
 });
+// the title screen asks loadGame() before G exists, so a saved room is first built without the game's state
+// (story-only people like Vox were missing all session: playtest, Dec 11). Build it again once G is loaded.
+function roomRefresh() {
+  const f = G && G.inside && G.inside.f;
+  if (!f || !/^room\d+$/.test(f) || !ROOMS[f]) return;
+  const b = BLD[+f.slice(4) - 1];
+  delete FIG_FLOORS[f];
+  delete ROOMS[f];
+  if (!b || !roomFloor(b)) G.inside = null;
+}
 for (const b of BLD) if (roomEligible(b) && b.name) b.enter = b.enter || 1;

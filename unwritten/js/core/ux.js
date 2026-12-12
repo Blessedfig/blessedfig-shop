@@ -99,6 +99,9 @@ function uxNext() {
       : G.inside && typeof FIG_FLOORS !== 'undefined' && FIG_FLOORS[G.inside.f]
         ? 'Talk to Christian at the counter.'
         : 'Go to The Blessed Fig Tree, Fifth and Clermont.';
+  // the main dungeon: until its first chapter is freed, it is the next beat (playtest, Dec 11: nothing pointed at it)
+  if (typeof MILL_CHAPTERS !== 'undefined' && !((G.mill && G.mill.done) || {})[MILL_CHAPTERS[0].id])
+    return 'A door has opened in the Fig Tree basement.';
   const steps = [
     ['danny', 'Find Danny at UMA, the martial arts gym.'],
     ['cecil', 'Find Cecil at Respawn Gaming Lounge.'],
@@ -130,6 +133,7 @@ extend('pmDrawMain', function (next, sel) {
   W.update = function () {
     if (G && !G.seenCtl && !DLG && P.t === 0) {
       G.seenCtl = 1;
+      saveGame(); // once means once, even after a reload (playtest, Dec 11)
       const touch = typeof IS_TOUCH !== 'undefined' && IS_TOUCH;
       say(
         touch
@@ -156,4 +160,16 @@ extend('pmDrawMain', function (next, sel) {
 requestAnimationFrame(() => {
   const b = document.getElementById('boot');
   if (b) b.remove();
+});
+
+// ---------- NEXT on the street: when the next beat changes, it shows once, like a place name (playtest, Dec 11) ----------
+let NEXT_QUIET = 0; // frames with no banner up: NEXT waits for a quiet second so a place name can't cover it
+extend('mapplusTick', function (next) {
+  next();
+  if (!G || (BANNER && BANNER.f < 170)) return void (NEXT_QUIET = 0);
+  if (++NEXT_QUIET < 60) return;
+  const n = uxNext();
+  if (!n || n === G.nextSeen) return;
+  G.nextSeen = n;
+  BANNER = { t: 'NEXT', sub: n, col: '#ffd860', f: 0, big: 1 };
 });

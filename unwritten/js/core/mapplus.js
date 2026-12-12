@@ -647,7 +647,9 @@ Object.assign(MODES.map, {
     txt(
       this.list
         ? 'UP/DOWN CHOOSE · A RIDE THERE · B BACK TO MAP'
-        : 'ARROWS MOVE · A GO · C ZOOM · M PLACES · L LAYER · B BACK',
+        : typeof IS_TOUCH !== 'undefined' && IS_TOUCH
+          ? 'PAD MOVES · A GO · B BACK'
+          : 'ARROWS MOVE · A GO · C ZOOM · M PLACES · L LAYER · B BACK',
       6,
       SH - 14,
       '#fff',

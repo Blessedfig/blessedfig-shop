@@ -552,11 +552,10 @@ function pmDrawMain(sel) {
     )
   );
   win(264, 164, SW - 270, 52);
-  txt('LOOSE PAGES', 272, 172, '#c8c8e8', 'left', SMALL);
-  txt(String(G.party.pages || 0), SW - 14, 184, '#fff', 'right');
+  // Loose Pages are still counted but not shown until they can be spent (council, Dec 11)
   if (typeof cash === 'function') {
-    txt('CASH', 272, 198, '#c8c8e8', 'left', SMALL);
-    txt(money(cash()), SW - 14, 198, '#fff', 'right', SMALL);
+    txt('CASH', 272, 174, '#c8c8e8', 'left', SMALL);
+    txt(money(cash()), SW - 14, 188, '#fff', 'right');
   }
   win(264, 222, SW - 270, SH - 228);
   const C = G.party.cfg;

@@ -1222,14 +1222,18 @@ function battleWon() {
     const f = u.f;
     let x = RULES.foeUnd(f.lv, f.boss);
     if (u.understood) x *= RULES.understoodBonus;
+    // the same kind of foe teaches less once it has been freed ten times (council, Dec 11): a story chapter's own
+    // fights stay whole, the farm thins out (8/(n-2): 11th 89%, 18th 50%, a quarter from the 34th on)
+    const n = f.boss ? 0 : bestNote(u.id).freed;
+    if (n > 10) x *= Math.max(0.25, 8 / (n - 2));
     und += x;
     pages += RULES.foePages(f.lv, f.boss);
   }
   if (BT.practice) {
-    const day = new Date().toDateString();
-    if (G.party.practiceDay === day) und = 0;
+    // the first practice teaches a little; after that practice is practice (it paid once per real day: a daily reward)
+    if (G.party.practiceDay) und = 0;
     else {
-      G.party.practiceDay = day;
+      G.party.practiceDay = 1;
       und = Math.min(und, 6);
     }
     pages = 0;
@@ -1253,7 +1257,7 @@ function battleWon() {
   }
   if (pagesGot) {
     G.party.pages = (G.party.pages || 0) + pagesGot;
-    lines.push('+' + pagesGot + ' LOOSE PAGES');
+    // still counted, not shown, until Loose Pages can be spent on something (council, Dec 11)
   }
   for (const u of foeUnits())
     for (const [id, ch] of u.f.drops || [])

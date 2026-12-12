@@ -37,6 +37,7 @@ MODES.title = {
         return;
       }
       G = loadGame();
+      if (typeof roomRefresh === 'function') roomRefresh();
       setMode(G.inside ? 'inside' : 'walk');
     }
   },

@@ -1255,10 +1255,20 @@ FOLKS.gamer = {
 function respFanSpot() {
   // the sidewalk cell right against the storefronts across from Respawn's door
   if (!RESPAWN || !RESPAWN.door) return null;
-  const x = RESPAWN.door[0];
-  let y = RESPAWN.door[1] - 1;
-  while (y > RESPAWN.door[1] - 12 && !solidM(x, y - 1)) y--;
-  return solidM(x, y) ? null : [x, y];
+  const spot = x => {
+    let y = RESPAWN.door[1] - 1;
+    while (y > RESPAWN.door[1] - 12 && !solidM(x, y - 1)) y--;
+    return solidM(x, y) ? null : [x, y];
+  };
+  // stand where the sidewalk is at least two wide, so nobody has to walk through him (playtest, Dec 11: he blocked
+  // the one-cell walk west from home); nearest such cell to the spot across from the door, else the old spot
+  const x0 = RESPAWN.door[0];
+  for (let d = 0; d <= 10; d++)
+    for (const x of d ? [x0 - d, x0 + d] : [x0]) {
+      const s = spot(x);
+      if (s && !solidM(s[0], s[1] + 1)) return s;
+    }
+  return spot(x0);
 }
 extend('npcSetup', function (next) {
   next();

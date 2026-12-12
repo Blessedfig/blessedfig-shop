@@ -190,9 +190,15 @@ function christianBase() {
               ['', 'CHRISTIAN joined the party.'],
               [
                 '',
-                '(C opens the menu: items, skills, equipment, the bestiary. The store is home base: change who comes along here.)',
+                (typeof IS_TOUCH !== 'undefined' && IS_TOUCH ? '(MENU' : '(C') +
+                  ' opens the menu: items, skills, equipment, the bestiary. The store is home base: change who comes along here.)',
               ],
-              ['', '(Where next: a FICTION shelf here opens the inward places. M opens the map.)'],
+              [
+                '',
+                '(Where next: a FICTION shelf here opens the inward places. ' +
+                  (typeof IS_TOUCH !== 'undefined' && IS_TOUCH ? 'MAP' : 'M') +
+                  ' opens the map.)',
+              ],
               [
                 '',
                 '(Others join where they live: Danny at UMA, Cecil at Respawn, Daniel at the Palace, Vox at the library, the Robin at the high school. Stand-in hints.)',
@@ -303,23 +309,37 @@ function shelfEnter(s, ok) {
         ret: 'inside',
         onWin: () => {
           G.party.shelf[s] = n + 1;
+          partyRestore(); // the book closes and you are back in the store, whole (council, Dec 11)
           saveGame();
           say([['', '...and you are back between the shelves, the book closed in your hands.']]);
         },
       })
   );
 }
+// the six FICTION shelves glow faintly in the story, so nobody has to press A on all 44 to find them (council, Dec 11)
+function figFictionAt(x, y, up) {
+  return /^FICTION/.test(FIG_SHELVES[(x * 7 + y * 3 + (up ? 5 : 0)) % FIG_SHELVES.length]);
+}
+extend('drawFigTile', function (next, ...args) {
+  const [t, sx, sy, x, y, base, up] = args;
+  const r = next.apply(this, args);
+  if (t === 'K' && G.inside && /^(main|up)$/.test(G.inside.f) && isRPG() && figFictionAt(x, y, up)) {
+    const k = IT / 16,
+      pulse = 0.5 + 0.5 * Math.sin(frame / 22 + x);
+    const a = (0.55 + 0.4 * pulse).toFixed(2);
+    F('rgba(255,216,96,' + (0.18 + 0.12 * pulse).toFixed(2) + ')', sx, sy, 16 * k, 16 * k); // a warm wash
+    F('rgba(255,216,96,' + a + ')', sx + 1 * k, sy + 14 * k, 14 * k, 2 * k); // a lit edge along the shelf
+    F('rgba(255,240,180,' + a + ')', sx + 7 * k, sy + 3 * k, 2 * k, 9 * k); // one spine standing out
+  }
+  return r;
+});
 extend('figLook', function (next, x, y) {
   const t = figTile(x, y),
     f = G.inside.f;
   if (isRPG() && f === 'main' && figChristianHere() && (t === 'X' || ((t === 'c' || t === 'k') && y === 18)))
     return christianBase();
   if (f === 'main' || f === 'up') {
-    if (
-      t === 'K' &&
-      /^FICTION/.test(FIG_SHELVES[(x * 7 + y * 3 + (f === 'up' ? 5 : 0)) % FIG_SHELVES.length])
-    )
-      return fictionDoor();
+    if (t === 'K' && figFictionAt(x, y, f === 'up')) return fictionDoor();
     if (isRPG() && t === 'S')
       return ask('SNACKS. Something sweet for the walk home. (Each one heals in a fight.)', [
         { t: 'Buy', f: () => shopOpen('SNACKS', stockList(SNACK_STOCK)) },
@@ -433,29 +453,28 @@ extend('palAttendant', function (next) {
     H.layout = F => {
       if (_lay) _lay(F);
       if (!isRPG() || partyHas('vox')) return;
-      const x = F.npcs.length ? Math.max(2, Math.min(F.W - 3, F.npcs[0].x - 4)) : 3,
-        y = F.npcs.length ? Math.max(2, F.npcs[0].y - 2) : 3;
-      hookNpc(
-        F,
-        'vox',
-        x,
-        y,
-        () =>
-          ask(
-            "Vox: Shh, I'm in chapter nine. (Headphones down.) The audiobooks are back here, and the old radio dramas.",
-            [
-              {
-                t: 'Come along? (join)',
-                f: recruitLine('vox', [
-                  'A story you hear in the dark? I know a few. (Stand-in: Vox is a placeholder for radio and audiobooks.)',
-                  "I'll bring the voice. You bring the questions.",
-                ]),
-              },
-              { t: 'Enjoy the chapter' },
-            ]
-          ),
-        'Vox'
-      );
+      // near the door, so he is on screen when you walk in; else by the librarian (playtest, Dec 11: he was 27 tiles in)
+      const talk = () =>
+        ask(
+          "Vox: Shh, I'm in chapter nine. (Headphones down.) The audiobooks are back here, and the old radio dramas.",
+          [
+            {
+              t: 'Come along? (join)',
+              f: recruitLine('vox', [
+                'A story you hear in the dark? I know a few. (Stand-in: Vox is a placeholder for radio and audiobooks.)',
+                "I'll bring the voice. You bring the questions.",
+              ]),
+            },
+            { t: 'Enjoy the chapter' },
+          ]
+        );
+      const n0 = F.npcs.length;
+      if (F.ex != null) hookNpc(F, 'vox', F.ex + 2, F.ey - 3, talk, 'Vox');
+      if (F.npcs.length === n0) {
+        const x = n0 ? Math.max(2, Math.min(F.W - 3, F.npcs[0].x - 4)) : 3,
+          y = n0 ? Math.max(2, F.npcs[0].y - 2) : 3;
+        hookNpc(F, 'vox', x, y, talk, 'Vox');
+      }
     };
     H.look = (F, x, y, t, n) => {
       if (

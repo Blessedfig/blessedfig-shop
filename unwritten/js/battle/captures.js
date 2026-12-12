@@ -216,6 +216,7 @@ function capWon(c) {
     item = BITEMS[c.item] ? c.item : 'cocoa';
   earn(money);
   if ((G.bag[item] || 0) < RULES.itemCap) bagAdd(item);
+  partyRestore(); // the room is just a room again, and everyone is whole (council, Dec 11)
   saveGame();
   say([
     ['', CAP_END[c.med] || 'The story lets go, and the room is just a room again.'],

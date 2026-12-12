@@ -347,6 +347,7 @@ function millDone(c) {
   S.clr[c.id] = {};
   const money = first ? 2000 + c.lv * 400 : 0; // cents: a chapter pays several captured houses (500 + lv x 150)
   if (money) earn(money);
+  partyRestore();
   G.story = Math.max(G.story || 1, MILL_CHAPTERS.indexOf(c) + 2);
   G.inside = { f: 'base', x: 6, y: 13 };
   G.dir = 'left';
@@ -478,6 +479,7 @@ FIG_FLOORS.mill = {
     if (MILL_LOOK[t]) say([['', MILL_LOOK[t]]]);
   },
   leave: () => {
+    partyRestore(); // back in the real store, everyone is whole again (council, Dec 11: a loss healed, a win did not)
     G.inside = { f: 'base', x: 6, y: 13 };
     G.dir = 'left';
     P.t = 0;
