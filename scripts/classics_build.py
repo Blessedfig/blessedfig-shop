@@ -102,15 +102,18 @@ def _norm(x):
     return ''.join(c for c in unicodedata.normalize('NFKD', str(x).lower()) if c.isalnum() or c == ' ')
 
 
+NOT_BOOKS = ('film', 'tv', 'episode', 'song', 'stage', 'game')
+# who made it, by kind (the Christmas guide's songs, episodes, stage shows and games, Dec 12)
+CREATOR_ROLE = {'film': 'Director', 'tv': 'Director', 'episode': 'Director', 'song': 'Songwriter',
+                'stage': 'Creator', 'game': 'Developer'}
+
+
 def ol_lookup(e, cache):
     """Best Open Library work for the book: the most-logged result whose author or title matches (olkey pins one)."""
     k = e['slug']
     if cache.get(k):
         return cache[k]
-    if OFFLINE or e.get('kind') in (
-        'film',
-        'tv',
-    ):  # films have no Open Library record; --offline skips the network
+    if OFFLINE or e.get('kind') in NOT_BOOKS:  # films, songs, shows and games have no Open Library record
         return {}
     title = e.get('ol_title', e['title'].split(';')[0])
     q = {
@@ -336,7 +339,7 @@ def main():
                 'publishers': [{'name': p, 'notes': ''} for p in e.get('editions', [])],
                 'mdex_rating': None,
                 'creators': [
-                    {'name': e['author'], 'role': 'Director' if e.get('kind') in ('film', 'tv') else 'Author'}
+                    {'name': e['author'], 'role': CREATOR_ROLE.get(e.get('kind'), 'Author')}
                 ],
                 'band_floor': e.get('band_floor'),
                 'signals': {},

@@ -7,7 +7,10 @@
     ['picture', 'Picture books'],
     ['read', 'Books to read together'],
     ['story', 'Stories, poems and legends'],
-    ['screen', 'Films and TV specials'],
+    ['screen', 'Films and TV'],
+    ['song', 'Songs and carols'],
+    ['stage', 'On stage'],
+    ['game', 'Games'],
   ];
   const AGES = [
     ['', 'Any age'],
@@ -25,16 +28,34 @@
     '18+': 'Adults',
   };
   const BANDS_UP = ['7+', '10+', '13+', '16+', '18+'];
+  const SHELF = {
+    film: 'screen',
+    tv: 'screen',
+    episode: 'screen',
+    story: 'story',
+    song: 'song',
+    stage: 'stage',
+    game: 'game',
+  };
   const shelfOf = s =>
-    s.kind === 'film' || s.kind === 'tv'
-      ? 'screen'
-      : s.kind === 'story'
-        ? 'story'
-        : (s.genres || []).some(g => /picture book/i.test(g))
-          ? 'picture'
-          : 'read';
-  const KIND_WORD = { picture: 'Picture book', read: 'Book', story: 'Story', screen: 'Film' };
-  const kindWord = s => (s.kind === 'tv' ? 'TV special' : KIND_WORD[shelfOf(s)]);
+    SHELF[s.kind] || ((s.genres || []).some(g => /picture book/i.test(g)) ? 'picture' : 'read');
+  const KIND_WORD = {
+    picture: 'Picture book',
+    read: 'Book',
+    story: 'Story',
+    screen: 'Film',
+    song: 'Song',
+    stage: 'Stage show',
+    game: 'Game',
+  };
+  const kindWord = s =>
+    s.kind === 'tv'
+      ? 'TV special'
+      : s.kind === 'episode'
+        ? 'TV episode'
+        : s.kind === 'song' && (s.genres || []).some(g => /carol|hymn/i.test(g))
+          ? 'Carol'
+          : KIND_WORD[shelfOf(s)];
   // An age choice shows the titles suggested for that age or younger, so "Teens" includes the little ones' books.
   const fitsAge = (s, a) => !a || BANDS_UP.indexOf(ageBand(s)) <= BANDS_UP.indexOf(a);
 
@@ -66,7 +87,14 @@
           <p>${D.series.filter(s => s.entry).length} books, stories, films and TV specials, checked twice. Each one is described the same way for every family: what it holds up as good, and what's on the page or screen.</p>
           <p class="xwho"><a href="../goose.html">Who is Goose Goose?</a></p></div></section>
       <section><p class="fam-ask" id="ask-kind">What are you looking for?</p>
-        <div class="doors" role="group" aria-labelledby="ask-kind">${KINDS.map(([v, t]) => `<button type="button" class="door" data-xkind="${esc(v)}" aria-pressed="${k === v}">${esc(t)}</button>`).join('')}</div>
+        <div class="doors" role="group" aria-labelledby="ask-kind">${KINDS.filter(
+          ([v]) => !v || D.series.some(x => x.entry && shelfOf(x) === v)
+        )
+          .map(
+            ([v, t]) =>
+              `<button type="button" class="door" data-xkind="${esc(v)}" aria-pressed="${k === v}">${esc(t)}</button>`
+          )
+          .join('')}</div>
         <p class="fam-ask" id="ask-age">For whom?</p>
         <div class="ages" role="group" aria-labelledby="ask-age">${AGES.map(([v, t]) => `<button type="button" class="agebtn" data-xage="${esc(v)}" aria-pressed="${a === v}">${esc(t)}</button>`).join('')}</div></section>
       <section class="fam-find">${findBox()}</section>

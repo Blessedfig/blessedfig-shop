@@ -58,7 +58,7 @@
 window.GUIDE = {
   storage: { key: "xwg-state2", inherit: "cwg-state2" },
   words: { item: "title", items: "titles", Item: "Title", Items: "Titles", kind: "Christmas title", kinds: "Christmas titles" },
-  loadingSizes: { "data.slim.json": 1579250, "realign.slim.json": 30528 },
+  loadingSizes: { "data.slim.json": 1594103, "realign.slim.json": 30528 },
   startHero: "",
   publishersInSubline: false,
   findLabelClass: "fam-ask",
@@ -76,7 +76,7 @@ window.GUIDE = {
     popularLede: "Every Christmas title in the guide.",
     popularNote: "",
     bandSource: "",
-    noPubRating: "No official rating for this title; films and TV specials show theirs here.",
+    noPubRating: "No official rating for this title; films, TV and games show theirs here.",
     bandFloor: "<p>Some titles also get a <strong>minimum band</strong> when a quick read could understate something on the page or screen. Hover the age chip to see why.</p>",
     previewEyebrow: "Read it",
     previewNote: "Free texts open in a new tab; they are in the public domain in the United States.",
@@ -94,7 +94,7 @@ window.GUIDE = {
     standard: v => ['Read a carefully edited free edition', 'On Standard Ebooks, free and public domain'],
     shop: v => ['Still under copyright: ask us for a copy', v.note || 'We can find you a new or used copy at The Blessed Fig Tree.']
   },
-  facts: s => [[(s.kind === 'film' || s.kind === 'tv') ? 'Director' : 'Author', (s.creators||[]).map(c=>c.name).join(', ')], [(s.kind === 'film' || s.kind === 'tv') ? 'Released' : 'First published', s.yearLabel || s.year], ['Rating', s.pubrating ? s.pubrating.publisher + ' ' + s.pubrating.rating : ''], ['Original language', s.lang], ['Length', s.pages ? `About ${s.pages} pages in a typical edition` : ''], ['Kind', (s.genres||[]).join(', ')]],
+  facts: s => [[({film:'Director',tv:'Director',episode:'Director',song:'Written by',stage:'Created by',game:'Made by'})[s.kind] || 'Author', (s.creators||[]).map(c=>c.name).join(', ')], [({film:'Released',tv:'First aired',episode:'First aired',song:'First released',stage:'First staged',game:'Released'})[s.kind] || 'First published', s.yearLabel || s.year], ['Rating', s.pubrating ? s.pubrating.publisher + ' ' + s.pubrating.rating : ''], ['Original language', s.lang], ['Length', s.pages ? `About ${s.pages} pages in a typical edition` : ''], ['Kind', (s.genres||[]).join(', ')]],
   sourceLinks: s => [s.ol&&`<a href="https://openlibrary.org${s.ol}">Open Library</a>`, s.wiki&&`<a href="${s.wiki}">Wikipedia</a>`],
 };
 </script>
