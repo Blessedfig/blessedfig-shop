@@ -85,7 +85,7 @@
         <div class="xart"><img src="img/goose-christmas.webp" width="192" height="128" alt="Goose Goose in a red Santa suit, unrolling a long Christmas list in the snow outside The Blessed Fig Tree, with a stack of wrapped books and a film reel"><span class="snow" aria-hidden="true"></span></div>
         <div class="xtitle"><p class="xpresents">The Blessed Fig Tree presents</p>
           <h1>Goose Goose's Christmas List</h1>
-          <p>${D.series.filter(s => s.entry).length} books, stories, films and TV specials, checked twice. Each one is described the same way for every family: what it holds up as good, and what's on the page or screen.</p>
+          <p>${D.series.filter(s => s.entry).length} books, films, TV, songs, stage shows and more, checked twice. Each one is described the same way for every family: what it holds up as good, and what's on the page or screen.</p>
           <p class="xwho"><a href="../goose.html">Who is Goose Goose?</a></p></div></section>
       <section><p class="fam-ask" id="ask-kind">What are you looking for?</p>
         <div class="doors" role="group" aria-labelledby="ask-kind">${KINDS.filter(

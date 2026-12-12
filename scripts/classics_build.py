@@ -116,14 +116,16 @@ def ol_lookup(e, cache):
     if OFFLINE or e.get('kind') in NOT_BOOKS:  # films, songs, shows and games have no Open Library record
         return {}
     title = e.get('ol_title', e['title'].split(';')[0])
+    # the first named author only: 'Adam Wallace (illustrated by Andy Elkerton)' -> 'Adam Wallace' (Dec 12)
+    author = re.split(r'\s*(?:\(|;|,| and | & | with )', e['author'])[0].strip() or e['author']
     q = {
-        'q': e.get('ol_q', f'{title} {e["author"]}'),
+        'q': e.get('ol_q', f'{title} {author}'),
         'limit': 10,
         'sort': 'readinglog',
         'fields': 'key,title,author_name,cover_i,id_project_gutenberg,id_standard_ebooks,readinglog_count,number_of_pages_median',
     }
     url = 'https://openlibrary.org/search.json?' + urllib.parse.urlencode(q)
-    surname = _norm(e['author'].split()[-1])
+    surname = _norm(author.split()[-1])
     for attempt in range(5):
         try:
             req = urllib.request.Request(url, headers={'User-Agent': UA})
@@ -143,6 +145,11 @@ def ol_lookup(e, cache):
                 )
             if not pick:
                 pick = next((d for d in docs if surname in _norm(' '.join(d.get('author_name', [])))), None)
+            if not pick and 'title=' not in url:
+                url = 'https://openlibrary.org/search.json?' + urllib.parse.urlencode(
+                    {k2: v for k2, v in q.items() if k2 != 'q'} | {'title': title, 'author': author}
+                )
+                continue
             if not pick:
                 print('  Open Library: no match for', k)
                 return {}
