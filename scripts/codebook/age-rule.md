@@ -24,6 +24,12 @@ change with the story's message, so the warnings never disappear.
 Categories: Violence; Fear and intensity; Sexuality and romance; Language; Substances; Mental health and self-harm;
 Imitable behavior; Commercial.
 
+**Substances anchors (Dec 12, 2026).** Christian: "Drinking is mature but societally known." Adults drinking without
+getting drunk (a toast, wine at dinner, a pipe or a cigar) is 1 to 2. A drunk adult, drinking played for laughs at
+length, or a child drinking or smoking is 3 or more. Drugs and drunk driving start at 4. The 7+ and 10+ limits were
+raised by one (to 2 and 3) the same day, so everyday adult drinking alone no longer makes a title older; it is still
+scored and shown.
+
 ## 2. Shown: how the strongest moments reach the reader
 
 Judge the most intense instances in the category, not the average. A scene the story builds to and slows down for
@@ -59,7 +65,7 @@ When a category mixes these, record the one that fits its strongest moments.
    | Fear and intensity | 3 | 5 | 6 | 8 |
    | Sexuality and romance | 2 | 3 | 5 | 7 |
    | Language | 2 | 3 | 5 | 8 |
-   | Substances | 1 | 2 | 4 | 7 |
+   | Substances | 2 | 3 | 4 | 7 |
    | Mental health and self-harm | 2 | 4 | 5 | 7 |
    | Imitable behavior | 3 | 4 | 5 | 7 |
 

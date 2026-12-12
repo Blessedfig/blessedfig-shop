@@ -729,7 +729,7 @@ const BAND_CAPS = {
     'Fear and intensity': 3,
     'Sexuality and romance': 2,
     Language: 2,
-    Substances: 1,
+    Substances: 2,
     'Mental health and self-harm': 2,
     'Imitable behavior': 3,
   },
@@ -738,7 +738,7 @@ const BAND_CAPS = {
     'Fear and intensity': 5,
     'Sexuality and romance': 3,
     Language: 3,
-    Substances: 2,
+    Substances: 3,
     'Mental health and self-harm': 4,
     'Imitable behavior': 4,
   },
@@ -855,6 +855,7 @@ const BAND_LEGEND = `<p>Each graded ${WORD.item} gets a <strong>suggested age ba
     )
     .join('')}</tbody></table></div>
   <p>Two things the review records change how a score counts. <strong>How it is shown:</strong> a brief mention counts 2 less and a plain, unlingering account 1 less; anything dwelt on, or drawn on the page, counts in full. <strong>What the story does with it:</strong> when everything that keeps a 16+ or 18+ ${WORD.item} out of the next younger band is condemned by the story or shown with its real cost, the band drops one step. That step never reaches below 13+, where what is on the page matters more than the message, and it never applies to strong sexual content, and the scores and warnings themselves never change. Reviews written before December 2026 don't record these yet, so their scores count in full.</p>
+  <p><strong>Drinking:</strong> adults having a drink without getting drunk (a toast, wine at dinner, a pipe) is part of everyday life, so it scores 1 or 2 and fits 7+. It is still listed in the review. Drunkenness at length, a child drinking or smoking, drugs and drunk driving score higher.</p>
   ${TEXT.bandFloor}
   <p>Anything above the 16+ limits, and any title marked adult, is 18+. This is our suggestion, not the publisher's rating, and it does not judge the message: a 13+ ${WORD.item} can still grade D for your tradition. When a ${WORD.item} is flagged "may be understated", treat the band as a minimum.</p>
   <p>Where we have it, the <strong>publisher's own rating</strong> is shown beside our band (for example VIZ "T+ (Older Teen)" or Seven Seas "Teen 13+"). It is read from the publisher's site for VIZ Media, Yen Press and Seven Seas. Kodansha and smaller publishers are not covered yet. When the publisher rates a ${WORD.item} for older readers than our band, the chip is shown in red and we suggest going with the older age. The guided results on the opening page leave such ${WORD.items} out of the younger age groups.</p>`;
