@@ -2198,7 +2198,27 @@
    "MU": "Was it right for Jefferson to flirt with someone he thought was married?",
    "DH": "What is the difference between the image and the real person here?",
    "SE": "Where do you see 'perfect life' images today, and how true are they?"
-  }
+  },
+  "turns": [
+   {
+    "who": "Elizabeth Lane",
+    "from": "keeps up a fake farm life, husband and baby for her publisher",
+    "to": "confesses the truth",
+    "trigger": "She falls for Jefferson over Christmas; after a night in jail and Yardley's accusations, she tells all",
+    "pace": "gradual",
+    "by": "another person",
+    "lasts": "shown"
+   },
+   {
+    "who": "Alexander Yardley",
+    "from": "fires Elizabeth in anger at her deception",
+    "to": "rehires her with a raise",
+    "trigger": "Felix invents a rival magazine trying to hire her",
+    "pace": "forced",
+    "by": "another person",
+    "lasts": "shown"
+   }
+  ]
  },
  {
   "slug": "how-the-grinch-stole-christmas-1966",
@@ -2479,7 +2499,18 @@
    "rating": "TV-G",
    "min_age": 0,
    "url": "https://tvinsider.com/show/how-the-grinch-stole-christmas"
-  }
+  },
+  "turns": [
+   {
+    "who": "The Grinch",
+    "from": "hates Christmas and steals it",
+    "to": "returns everything and joins the Whos' feast",
+    "trigger": "At dawn on Mt. Crumpit he hears the Whos singing with no gifts at all; his heart grows three sizes",
+    "pace": "sudden",
+    "by": "another person",
+    "lasts": "shown"
+   }
+  ]
  },
  {
   "slug": "home-alone-2-lost-in-new-york",
@@ -2754,7 +2785,27 @@
    "MU": "Was it right for Kevin to use his dad's credit card?",
    "DH": "Would the traps really be funny if they happened to real people?",
    "SE": "What should a kid do if they get separated from their family?"
-  }
+  },
+  "turns": [
+   {
+    "who": "Kevin McCallister",
+    "from": "refuses to apologize; wants Christmas alone",
+    "to": "apologizes; reconciles with his mother; gives away a turtledove",
+    "trigger": "On Christmas Eve, Mr. Duncan's toy-store charity and the Pigeon Lady's story in Central Park",
+    "pace": "gradual",
+    "by": "another person",
+    "lasts": "shown"
+   },
+   {
+    "who": "Pigeon Lady",
+    "from": "withdrawn and distrustful after a betrayal",
+    "to": "risks herself to save Kevin",
+    "trigger": "Kevin's friendship and urging to trust again; she then routs the burglars with birdseed",
+    "pace": "gradual",
+    "by": "another person",
+    "lasts": "shown"
+   }
+  ]
  },
  {
   "slug": "the-star-2017",
@@ -3045,6 +3096,35 @@
   "author_intent": [
    "Director Timothy Reckart said he took it on because few Christmas films tell the Nativity itself.",
    "https://en.wikipedia.org/wiki/The_Star_(2017_film)"
+  ],
+  "turns": [
+   {
+    "who": "Joseph",
+    "from": "frets over Mary's pregnancy",
+    "to": "accepts it and cares for Mary",
+    "trigger": "An angel appears to him in a vision",
+    "pace": "sudden",
+    "by": "God or faith",
+    "lasts": "shown"
+   },
+   {
+    "who": "Bo",
+    "from": "wants to be important; leaves to join the royal caravan",
+    "to": "turns back to protect Mary and the baby",
+    "trigger": "On the road, his friend Dave says he only wants Bo to be happy; Bo sees Mary matters more",
+    "pace": "gradual",
+    "by": "another person",
+    "lasts": "shown"
+   },
+   {
+    "who": "Thaddeus and Rufus",
+    "from": "the hunter's attack dogs",
+    "to": "come to the manger in peace",
+    "trigger": "Bo saves them as they are about to fall from a cliff",
+    "pace": "sudden",
+    "by": "another person",
+    "lasts": "implied"
+   }
   ]
  },
  {
@@ -3321,6 +3401,35 @@
    "MU": "What does the film get right and wrong about how love starts?",
    "DH": "What attachments do Iris and Amanda need to let go of?",
    "SE": "Would you swap homes with a stranger? What would you need to know first?"
-  }
+  },
+  "turns": [
+   {
+    "who": "Iris",
+    "from": "pines for Jasper, who strings her along",
+    "to": "turns Jasper away and begins with Miles",
+    "trigger": "Arthur's talks about strong film heroines, time with Miles, and Jasper admitting he is still engaged",
+    "pace": "gradual",
+    "by": "another person",
+    "lasts": "shown"
+   },
+   {
+    "who": "Amanda",
+    "from": "guarded; ends relationships; cannot cry",
+    "to": "stays with Graham",
+    "trigger": "Learning Graham is a widower raising daughters; on her way to the airport she cries and turns back",
+    "pace": "gradual",
+    "by": "another person",
+    "lasts": "shown"
+   },
+   {
+    "who": "Graham",
+    "from": "keeps romance away from his daughters",
+    "to": "brings Amanda into his family's New Year",
+    "trigger": "Falling for Amanda over the holiday",
+    "pace": "gradual",
+    "by": "another person",
+    "lasts": "shown"
+   }
+  ]
  }
 ]

@@ -288,7 +288,36 @@
   "author_intent": {
    "text": "Bezucha said the idea came from his own family, when his sister dated someone the family thought a poor match.",
    "url": "https://en.wikipedia.org/wiki/The_Family_Stone"
-  }
+  },
+  "turns": [
+   {
+    "who": "Meredith Morton",
+    "from": "stiff and trying too hard to win the family",
+    "to": "relaxed and honest; ends up with Ben",
+    "trigger": "A night out with Ben on Christmas Eve, then the family warms to her photo gift on Christmas Day",
+    "pace": "gradual",
+    "by": "another person",
+    "lasts": "shown"
+   },
+   {
+    "who": "Everett Stone",
+    "from": "set on proposing to Meredith",
+    "to": "falls for her sister Julie",
+    "trigger": "Time with Julie over the holiday; the ring sticks on Julie's finger",
+    "pace": "gradual",
+    "by": "another person",
+    "lasts": "shown"
+   },
+   {
+    "who": "Sybil Stone",
+    "from": "refuses to give Everett the family ring",
+    "to": "offers him the ring",
+    "trigger": "Facing her cancer's return over Christmas",
+    "pace": "sudden",
+    "by": "fear or loss",
+    "lasts": "shown"
+   }
+  ]
  },
  {
   "slug": "happiest-season",
@@ -584,7 +613,36 @@
   "author_intent": {
    "text": "DuVall said the film is in many ways autobiographical; she wanted to see her own experience on screen.",
    "url": "https://en.wikipedia.org/wiki/Happiest_Season"
-  }
+  },
+  "turns": [
+   {
+    "who": "Harper Caldwell",
+    "from": "hides her sexuality and Abby from her parents",
+    "to": "comes out to her parents and reconciles with Abby",
+    "trigger": "Her sister Sloane outs her on Christmas Eve; she sees her hiding may cost her Abby",
+    "pace": "sudden",
+    "by": "fear or loss",
+    "lasts": "shown"
+   },
+   {
+    "who": "Abby Holland",
+    "from": "hurt and ready to leave",
+    "to": "forgives Harper",
+    "trigger": "A talk with her friend John about his own coming out",
+    "pace": "gradual",
+    "by": "another person",
+    "lasts": "shown"
+   },
+   {
+    "who": "Ted Caldwell",
+    "from": "campaign-first father who expects perfection",
+    "to": "apologizes; turns down a donor who wanted Harper hidden",
+    "trigger": "His wife Tipper confronts him about their daughters' pain",
+    "pace": "sudden",
+    "by": "another person",
+    "lasts": "shown"
+   }
+  ]
  },
  {
   "slug": "office-christmas-party",
@@ -761,7 +819,8 @@
   ],
   "winners": "The partiers save the branch; the cost-cutting CEO comes around and the rule-keeping HR officer is mocked.",
   "verify": [
-   "Who is driving drunk in the crash (Common Sense says a very drunk character crashes; Wikipedia names Clay and Carol as drivers but not who was drunk)"
+   "Who is driving drunk in the crash (Common Sense says a very drunk character crashes; Wikipedia names Clay and Carol as drivers but not who was drunk)",
+   "Turns: whether Carol Vanstone's outlook changes at the end (Wikipedia plot does not say)"
   ],
   "sources": [
    "https://www.commonsensemedia.org/movie-reviews/office-christmas-party",
@@ -857,7 +916,18 @@
    "MU": "Why do so many comedies make drunkenness the source of fun?",
    "DH": "What does Carol learn about her brother, and he about her?",
    "SE": "Which risks in the film are brave, and which are just reckless?"
-  }
+  },
+  "turns": [
+   {
+    "who": "Clay Vanstone",
+    "from": "people-pleasing branch head; feels betrayed by his sister",
+    "to": "apologizes to Carol",
+    "trigger": "Carol closes the branch; his reckless jump attempt ends with Carol crashing his car",
+    "pace": "sudden",
+    "by": "fear or loss",
+    "lasts": "implied"
+   }
+  ]
  },
  {
   "slug": "the-night-before-2015",
@@ -1128,7 +1198,36 @@
    "MU": "The film makes drugs the joke. Does it ever show their cost?",
    "DH": "What does Ethan need to let go of?",
    "SE": "Which of the friends grows up most by the morning?"
-  }
+  },
+  "turns": [
+   {
+    "who": "Ethan",
+    "from": "fears being alone; clings to the old ritual; avoids commitment",
+    "to": "apologizes to Diana; ready to move forward",
+    "trigger": "Diana turns down his panicked proposal; the mysterious Mr. Green shows him memories of his friends",
+    "pace": "sudden",
+    "by": "supernatural",
+    "lasts": "shown"
+   },
+   {
+    "who": "Isaac",
+    "from": "terrified of becoming a father",
+    "to": "ready for fatherhood",
+    "trigger": "A false labor alarm; his wife Betsy admits she is scared too",
+    "pace": "gradual",
+    "by": "another person",
+    "lasts": "implied"
+   },
+   {
+    "who": "Chris",
+    "from": "seeks teammates' approval; hides steroid use",
+    "to": "confesses to his mother",
+    "trigger": "His teammates mock him at the ball",
+    "pace": "sudden",
+    "by": "another person",
+    "lasts": "shown"
+   }
+  ]
  },
  {
   "slug": "nativity-2009",
@@ -1414,7 +1513,36 @@
    "DH": "Mr Poppy acts like a child. What does he do that the adults can't?",
    "SE": "Was the show good because it was polished, or for some other reason?",
    "Eastern Orthodox": "How is the Nativity in the play different from the icon of the Nativity?"
-  }
+  },
+  "turns": [
+   {
+    "who": "Paul Maddens",
+    "from": "jaded teacher who dislikes Christmas; lies about Hollywood",
+    "to": "fights for the play; apologizes to Mr. Poppy",
+    "trigger": "The headmistress cancels the play and fires Poppy; he faces his disappointed class",
+    "pace": "sudden",
+    "by": "another person",
+    "lasts": "shown"
+   },
+   {
+    "who": "Mrs. Bevan",
+    "from": "cancels the play and tries to stop it",
+    "to": "has a change of heart",
+    "trigger": "Seeing the children's talents at the cathedral performance",
+    "pace": "sudden",
+    "by": "another person",
+    "lasts": "implied"
+   },
+   {
+    "who": "Gordon Shakespeare",
+    "from": "rival who exposes the Hollywood lie",
+    "to": "joins the celebration on stage",
+    "trigger": "The children's performance",
+    "pace": "sudden",
+    "by": "another person",
+    "lasts": "implied"
+   }
+  ]
  },
  {
   "slug": "shrek-the-halls",
@@ -1682,7 +1810,18 @@
    "MU": "How should we treat guests who arrive at a bad time?",
    "DH": "What happens when Shrek stops trying to control the day?",
    "SE": "What makes a family tradition worth keeping?"
-  }
+  },
+  "turns": [
+   {
+    "who": "Shrek",
+    "from": "grudging about Christmas; throws his friends out on Christmas Eve",
+    "to": "apologizes and celebrates with them",
+    "trigger": "Remorse right after his outburst; he admits he has never celebrated Christmas",
+    "pace": "sudden",
+    "by": "own choice",
+    "lasts": "implied"
+   }
+  ]
  },
  {
   "slug": "prep-and-landing",
@@ -1950,7 +2089,18 @@
    "MU": "Is it ever right to do your job badly because you feel overlooked?",
    "DH": "How does Wayne let go of wanting the promotion?",
    "SE": "What makes a job worth doing well?"
-  }
+  },
+  "turns": [
+   {
+    "who": "Wayne",
+    "from": "bitter over a lost promotion; slacks off",
+    "to": "fights to land Santa at Timmy's house; turns down the promotion to stay with Lanny",
+    "trigger": "On Christmas Eve he hears Timmy thank the elves in his sleep, then learns the landing was cancelled",
+    "pace": "sudden",
+    "by": "another person",
+    "lasts": "shown"
+   }
+  ]
  },
  {
   "slug": "olafs-frozen-adventure",
@@ -2210,7 +2360,18 @@
    "MU": "What makes a tradition belong to a family?",
    "DH": "How does remembering together keep a family close?",
    "SE": "If we started a new tradition this year, what would it be?"
-  }
+  },
+  "turns": [
+   {
+    "who": "Elsa",
+    "from": "blames herself for the sisters' lost Christmases; pulls away from Anna",
+    "to": "apologizes; joins Anna in finding Olaf",
+    "trigger": "She overhears Olaf's search for a family tradition to give them",
+    "pace": "gradual",
+    "by": "another person",
+    "lasts": "shown"
+   }
+  ]
  },
  {
   "slug": "a-christmas-prince",
@@ -2482,7 +2643,36 @@
    "MU": "How does the film show trust being earned?",
    "DH": "What is a ruler's duty to his people?",
    "SE": "Should a reporter ever pretend to be someone else?"
-  }
+  },
+  "turns": [
+   {
+    "who": "Amber Moore",
+    "from": "poses as a tutor to dig up a scoop on Prince Richard",
+    "to": "drops the exposé; quits her magazine",
+    "trigger": "Seeing Richard's kindness up close and falling for him",
+    "pace": "gradual",
+    "by": "another person",
+    "lasts": "shown"
+   },
+   {
+    "who": "Princess Emily",
+    "from": "pranks Amber to drive her out",
+    "to": "Amber's friend",
+    "trigger": "Amber treats her as capable rather than as an invalid",
+    "pace": "gradual",
+    "by": "another person",
+    "lasts": "shown"
+   },
+   {
+    "who": "Prince Richard",
+    "from": "reluctant heir ready to give up the throne",
+    "to": "takes the crown",
+    "trigger": "After the Christmas Eve ball he learns he was adopted, hears his mother's confession, and sees his cousin Simon's grab for power",
+    "pace": "sudden",
+    "by": "circumstance",
+    "lasts": "shown"
+   }
+  ]
  },
  {
   "slug": "daddys-home-2",
@@ -2754,7 +2944,36 @@
    "MU": "How should children treat a grandparent who causes trouble?",
    "DH": "What does Dusty learn about pride?",
    "SE": "Which dad would you want, and why?"
-  }
+  },
+  "turns": [
+   {
+    "who": "Dusty and his father Kurt",
+    "from": "long resentment and rivalry",
+    "to": "reconciled",
+    "trigger": "Snowed in at a movie theater on Christmas Eve, they confront each other in the lobby",
+    "pace": "sudden",
+    "by": "another person",
+    "lasts": "shown"
+   },
+   {
+    "who": "Brad and his father Don",
+    "from": "Brad unaware of his father's secrets and lies",
+    "to": "reconciled",
+    "trigger": "The same lobby confrontation, where Don's divorce comes out",
+    "pace": "sudden",
+    "by": "another person",
+    "lasts": "implied"
+   },
+   {
+    "who": "Roger",
+    "from": "about to leave the theater without his stepdaughter",
+    "to": "stays with the families",
+    "trigger": "Everyone sings together when the power comes back",
+    "pace": "sudden",
+    "by": "another person",
+    "lasts": "shown"
+   }
+  ]
  },
  {
   "slug": "the-christmasaurus",

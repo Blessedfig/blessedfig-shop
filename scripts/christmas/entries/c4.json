@@ -2154,7 +2154,27 @@
    "MU": "Is it fair for Ted to try to win Linda while she is with Jim?",
    "SE": "How does an old film show what people found funny back then?",
    "Conservative / traditional": "What does the Fourth of July number say about the country in wartime?"
-  }
+  },
+  "turns": [
+   {
+    "who": "Linda Mason",
+    "from": "Jim's partner at the inn",
+    "to": "leaves for Hollywood with Ted",
+    "trigger": "She learns Jim schemed to keep her from Ted and from her chance",
+    "pace": "sudden",
+    "by": "another person",
+    "lasts": "reverts"
+   },
+   {
+    "who": "Jim Hardy",
+    "from": "withdrawn; schemes to hide Linda instead of courting her openly",
+    "to": "goes to Hollywood to win her back",
+    "trigger": "At Thanksgiving, after Linda has left, his housekeeper Mamie urges him to fight for her",
+    "pace": "sudden",
+    "by": "another person",
+    "lasts": "shown"
+   }
+  ]
  },
  {
   "slug": "a-charlie-brown-christmas",
@@ -2432,7 +2452,27 @@
    "rating": "TV-G",
    "min_age": 0,
    "url": "https://www.tvinsider.com/show/a-charlie-brown-christmas/"
-  }
+  },
+  "turns": [
+   {
+    "who": "Charlie Brown",
+    "from": "depressed by a commercial Christmas",
+    "to": "content; decorates his small tree",
+    "trigger": "Linus recites the Gospel account of the angels' announcement to the shepherds",
+    "pace": "sudden",
+    "by": "God or faith",
+    "lasts": "shown"
+   },
+   {
+    "who": "Lucy, Violet and the gang",
+    "from": "mock Charlie Brown and his tree",
+    "to": "decorate his tree and sing with him",
+    "trigger": "Linus's recitation; they admit they were too hard on him",
+    "pace": "sudden",
+    "by": "God or faith",
+    "lasts": "shown"
+   }
+  ]
  },
  {
   "slug": "national-lampoons-christmas-vacation",
@@ -2710,7 +2750,27 @@
    "MU": "Which jokes in the film are at someone else's expense?",
    "SE": "Is the ending a happy one, given how they got there?",
    "Techno-Puritan": "Clark spends the bonus before he has it. What happens when you count on money you don't have yet?"
-  }
+  },
+  "turns": [
+   {
+    "who": "Clark Griswold",
+    "from": "obsessed with staging a perfect family Christmas; explodes at his family",
+    "to": "apologizes; content with the Christmas they have",
+    "trigger": "His father's private talk after Clark snaps at the relatives trying to leave",
+    "pace": "gradual",
+    "by": "another person",
+    "lasts": "implied"
+   },
+   {
+    "who": "Frank Shirley",
+    "from": "boss who cut the Christmas bonuses",
+    "to": "restores the bonuses and drops charges",
+    "trigger": "Eddie kidnaps him and brings him to Clark's house, where Clark tells him off",
+    "pace": "forced",
+    "by": "fear or loss",
+    "lasts": "implied"
+   }
+  ]
  },
  {
   "slug": "the-polar-express-film",
@@ -2999,7 +3059,27 @@
    "MU": "Was it right for the boy to pull the emergency brake?",
    "SE": "Can you keep a sense of wonder when you know how things work?",
    "Reformed / Presbyterian": "How does our family talk about Santa and Saint Nicholas?"
-  }
+  },
+  "turns": [
+   {
+    "who": "Hero Boy",
+    "from": "doubts Santa is real",
+    "to": "believes; keeps hearing the bell into adulthood",
+    "trigger": "At the North Pole on Christmas Eve a sleigh bell falls at his feet; he hears it only once he chooses to believe",
+    "pace": "sudden",
+    "by": "own choice",
+    "lasts": "shown"
+   },
+   {
+    "who": "Sarah",
+    "from": "hears the bell with her brother",
+    "to": "no longer hears it as she grows older",
+    "trigger": "Stated by the adult narrator at the end, with no event named",
+    "pace": "gradual",
+    "by": "circumstance",
+    "lasts": "implied"
+   }
+  ]
  },
  {
   "slug": "die-hard-1988",
@@ -3288,7 +3368,27 @@
    "MU": "How does the film make violence feel exciting, and is that a problem?",
    "SE": "Is Die Hard a Christmas movie? What makes something one?",
    "Techno-Puritan": "Hans pretends to have a cause but wants money. What does that say about greed?"
-  }
+  },
+  "turns": [
+   {
+    "who": "John McClane",
+    "from": "estranged from Holly since her move to Los Angeles for work",
+    "to": "admits his fault; reunites with Holly",
+    "trigger": "Trapped through the night, he confesses his failings to Sgt. Powell over the radio; he unclasps her company watch to save her",
+    "pace": "gradual",
+    "by": "fear or loss",
+    "lasts": "implied"
+   },
+   {
+    "who": "Sgt. Al Powell",
+    "from": "haunted by having accidentally shot a child",
+    "to": "shoots Karl to save McClane",
+    "trigger": "Karl emerges firing at McClane at the end, and Powell draws on him",
+    "pace": "sudden",
+    "by": "fear or loss",
+    "lasts": "shown"
+   }
+  ]
  },
  {
   "slug": "noelle-2019",
@@ -3565,6 +3665,35 @@
    "MU": "Is it better to be good at a job or to be kind in it? Can you be both?",
    "SE": "What does 'Christmas spirit' mean in this movie, without any religion?",
    "Conservative / traditional": "When should a family tradition change, and when should it stay?"
-  }
+  },
+  "turns": [
+   {
+    "who": "Noelle Kringle",
+    "from": "coddled; avoids responsibility",
+    "to": "takes up the role of Santa",
+    "trigger": "Hunting for her runaway brother in Phoenix, she learns to tell naughty from nice and owns her mistakes",
+    "pace": "gradual",
+    "by": "circumstance",
+    "lasts": "shown"
+   },
+   {
+    "who": "Nick Kringle",
+    "from": "overwhelmed by Santa training; runs away",
+    "to": "returns home and nominates Noelle as Santa",
+    "trigger": "Noelle finds him at a desert yoga retreat and convinces him to return",
+    "pace": "gradual",
+    "by": "another person",
+    "lasts": "shown"
+   },
+   {
+    "who": "Elf elders",
+    "from": "assume Santa must be a son",
+    "to": "accept Noelle as Santa",
+    "trigger": "They find no rule against a female Santa and see her skills",
+    "pace": "sudden",
+    "by": "circumstance",
+    "lasts": "shown"
+   }
+  ]
  }
 ]

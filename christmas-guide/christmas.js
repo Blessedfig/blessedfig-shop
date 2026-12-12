@@ -28,6 +28,7 @@
     '18+': 'Adults',
   };
   const BANDS_UP = ['7+', '10+', '13+', '16+', '18+'];
+  const cap = t => (t ? t.charAt(0).toUpperCase() + t.slice(1) : '');
   const SHELF = {
     film: 'screen',
     tv: 'screen',
@@ -174,7 +175,7 @@
           ? `<section class="fnbox turns"><p class="eyebrow">Where minds change</p><ul>${s.turns
               .map(
                 t =>
-                  `<li><strong>${esc(t.who)}</strong>: from ${esc(t.from)} to ${esc(t.to)}. Turned by ${esc(t.trigger)}, ${esc(PACE[t.pace] || t.pace)}${t.by ? `, ${esc(BY[t.by] || 'through ' + t.by)}` : ''}; ${esc(LASTS[t.lasts] || '')}.</li>`
+                  `<li><strong>${esc(t.who)}</strong><span class="tb">Before: ${esc(t.from)}.</span><span class="tb">After: ${esc(t.to)}.</span><span class="tb">What turns it: ${esc(t.trigger.replace(/[.\s]+$/, ''))} (${esc(PACE[t.pace] || t.pace)}${t.by ? `, ${esc(BY[t.by] || t.by)}` : ''}).</span><span class="tb tl">${esc(cap(LASTS[t.lasts] || ''))}.</span></li>`
               )
               .join('')}</ul></section>`
           : Array.isArray(s.turns) && s.entry && !/^(song|stage|game)$/.test(s.kind)

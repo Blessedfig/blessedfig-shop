@@ -2457,7 +2457,27 @@
    "MU": "How does Scrooge make up for the harm he did?",
    "DH": "Which choice in Scrooge's youth set his life's path?",
    "SE": "Which of the three spirits do you think changed him most?"
-  }
+  },
+  "turns": [
+   {
+    "who": "Young Scrooge (flashbacks)",
+    "from": "warm young clerk, engaged to Alice",
+    "to": "devoted to money above people",
+    "trigger": "Leaves kindly Fezziwig to follow the hard-dealing Jorkin; Alice breaks the engagement; he and Marley take over Jorkin's firm after the embezzlement",
+    "pace": "gradual",
+    "by": "another person",
+    "lasts": "shown"
+   },
+   {
+    "who": "Ebenezer Scrooge",
+    "from": "miserly; scorns Christmas, charity and his nephew",
+    "to": "generous, joins his family and helps the Cratchits",
+    "trigger": "Marley's ghost and the three spirits on Christmas Eve night: his lonely past, Fan's dying wish, the Cratchits, Tiny Tim's death and his own grave",
+    "pace": "gradual",
+    "by": "supernatural",
+    "lasts": "shown"
+   }
+  ]
  },
  {
   "slug": "the-year-without-a-santa-claus-1974",
@@ -2628,7 +2648,8 @@
   ],
   "winners": "Santa, who sets out after children around the world send him gifts; Mrs. Claus, who sends the elves and takes the Misers' quarrel to their mother.",
   "verify": [
-   "Whether a church, prayer or Nativity reference appears (Common Sense and Wikipedia mention none)"
+   "Whether a church, prayer or Nativity reference appears (Common Sense and Wikipedia mention none)",
+   "Turns: whether Iggy Thistlewhite or his father begin as doubters of Santa (not in the plot summary read)"
   ],
   "sources": [
    "https://www.commonsensemedia.org/movie-reviews/the-year-without-a-santa-claus-1974",
@@ -2738,7 +2759,36 @@
    "rating": "TV-G",
    "min_age": 0,
    "url": "https://www.imdb.com/title/tt0072424/reference"
-  }
+  },
+  "turns": [
+   {
+    "who": "Santa Claus",
+    "from": "sick and discouraged, cancels Christmas because no one cares",
+    "to": "makes his Christmas Eve trip after all",
+    "trigger": "Near the end, children around the world send him gifts and letters of thanks",
+    "pace": "sudden",
+    "by": "another person",
+    "lasts": "shown"
+   },
+   {
+    "who": "Heat Miser and Snow Miser",
+    "from": "feuding brothers, each refusing to yield",
+    "to": "a one-time deal: snow in Southtown, a warm day at the North Pole",
+    "trigger": "Their mother, Mother Nature, steps in and makes them compromise",
+    "pace": "forced",
+    "by": "another person",
+    "lasts": "unclear"
+   },
+   {
+    "who": "Mayor of Southtown",
+    "from": "laughs off the elves' story of Santa",
+    "to": "believes, and calls for a day off for Santa",
+    "trigger": "Snow falls on Southtown as he had jokingly demanded",
+    "pace": "sudden",
+    "by": "supernatural",
+    "lasts": "implied"
+   }
+  ]
  },
  {
   "slug": "jingle-all-the-way",
@@ -3009,7 +3059,27 @@
   "author_intent": {
    "text": "Writer Chris Columbus wrote it as a satire of Christmas commercialization, 'attracted to the dark side' of the holiday.",
    "url": "https://en.wikipedia.org/wiki/Jingle_All_the_Way"
-  }
+  },
+  "turns": [
+   {
+    "who": "Howard Langston",
+    "from": "workaholic father who breaks promises to his family",
+    "to": "puts his son first and owns up to his family",
+    "trigger": "Jamie's scolding over the diner phone; on Christmas Eve he cannot go through with stealing Ted's doll; then saves Jamie at the parade in the Turbo Man suit",
+    "pace": "gradual",
+    "by": "another person",
+    "lasts": "unclear"
+   },
+   {
+    "who": "Jamie Langston",
+    "from": "fixated on getting the Turbo Man doll",
+    "to": "gives the doll away to Myron's son",
+    "trigger": "His father, in the Turbo Man suit, rescues him at the parade's climax",
+    "pace": "sudden",
+    "by": "another person",
+    "lasts": "shown"
+   }
+  ]
  },
  {
   "slug": "klaus-2019",
@@ -3287,7 +3357,45 @@
   "author_intent": {
    "text": "Pablos, inspired by Batman Begins, wanted a fresh origin for Santa; he makes family films, not kids' films.",
    "url": "https://newsletter.oscars.org/article/a-santa-claus-origin-story-inspired-by-batman"
-  }
+  },
+  "turns": [
+   {
+    "who": "Jesper",
+    "from": "spoiled, using the children only to hit his letter quota",
+    "to": "genuinely generous; chooses to stay in Smeerensburg",
+    "trigger": "Seeing Márgu's joy at the sled he built for her; then the exposure of his motive and the elders' attack on the toys on Christmas Eve",
+    "pace": "gradual",
+    "by": "another person",
+    "lasts": "shown"
+   },
+   {
+    "who": "Klaus",
+    "from": "grieving recluse who won't make more toys",
+    "to": "makes and delivers toys for all the children every year",
+    "trigger": "Jesper's effort for Márgu's sled; Klaus reveals the toys were for the children he and his late wife Lydia never had",
+    "pace": "gradual",
+    "by": "another person",
+    "lasts": "shown"
+   },
+   {
+    "who": "Alva",
+    "from": "bitter former teacher selling fish, saving to leave",
+    "to": "reopens her school and teaches the children",
+    "trigger": "Children start asking her to teach them to read and write so they can send letters",
+    "pace": "gradual",
+    "by": "another person",
+    "lasts": "shown"
+   },
+   {
+    "who": "Children and townspeople",
+    "from": "an inherited clan feud",
+    "to": "kindness across the clan line",
+    "trigger": "Children do good deeds to earn toys, and small kindnesses spread through the town over the year",
+    "pace": "gradual",
+    "by": "another person",
+    "lasts": "shown"
+   }
+  ]
  },
  {
   "slug": "violent-night",
@@ -3566,6 +3674,26 @@
    "MU": "Is there a difference between defending others and enjoying violence?",
    "DH": "What made Santa decide to keep going?",
    "SE": "Why mix Christmas and action-movie gore? Does it work?"
-  }
+  },
+  "turns": [
+   {
+    "who": "Santa",
+    "from": "bitter, drinking, ready to quit after this year",
+    "to": "faith in Christmas renewed",
+    "trigger": "Protecting Trudy through the hostage night; her belief revives him after he is near death at the end",
+    "pace": "gradual",
+    "by": "another person",
+    "lasts": "implied"
+   },
+   {
+    "who": "Jason and Linda Lightstone",
+    "from": "an estranged couple; Jason secretly took the family money to leave his mother",
+    "to": "reconciled",
+    "trigger": "Jason's confession after the vault is found empty, and fighting side by side to save Trudy",
+    "pace": "gradual",
+    "by": "fear or loss",
+    "lasts": "implied"
+   }
+  ]
  }
 ]

@@ -2223,7 +2223,36 @@
    "PR": "Phil's schemes cause a lot of trouble. When is it okay to meddle in other people's lives?",
    "JW": "How did a misunderstanding almost ruin things, and how could it have been avoided?",
    "Conservative / traditional": "How do we thank people who have served our country or our town?"
-  }
+  },
+  "turns": [
+   {
+    "who": "Betty Haynes",
+    "from": "suspects Bob of exploiting the general for publicity",
+    "to": "returns to Vermont to make amends",
+    "trigger": "She sees Bob on TV asking the old 151st Division to come to Pine Tree for Christmas Eve",
+    "pace": "sudden",
+    "by": "another person",
+    "lasts": "shown"
+   },
+   {
+    "who": "Phil Davis and Judy Haynes",
+    "from": "scheming matchmakers in a fake engagement",
+    "to": "a real engaged couple",
+    "trigger": "Their scheme backfires, and by Christmas Eve they find they are in love",
+    "pace": "gradual",
+    "by": "another person",
+    "lasts": "implied"
+   },
+   {
+    "who": "General Waverly",
+    "from": "dejected after being passed over by the army; failing inn",
+    "to": "cheered and honored",
+    "trigger": "His old division arrives for a surprise reunion on Christmas Eve",
+    "pace": "sudden",
+    "by": "another person",
+    "lasts": "implied"
+   }
+  ]
  },
  {
   "slug": "rudolph-the-red-nosed-reindeer-1964",
@@ -2509,7 +2538,45 @@
    "rating": "TV-G",
    "min_age": 0,
    "url": "https://www.directv.com/guide/movies/Rudolph-the-Red-Nosed-Reindeer-5ab0ab1e-5aac-78be-ea09-e53725b333cb"
-  }
+  },
+  "turns": [
+   {
+    "who": "Rudolph",
+    "from": "ashamed of his nose; runs away",
+    "to": "returns to save his family",
+    "trigger": "Older, he decides he can't run from his problems and learns his parents and Clarice are lost looking for him",
+    "pace": "gradual",
+    "by": "own choice",
+    "lasts": "shown"
+   },
+   {
+    "who": "Donner, Comet and the reindeer",
+    "from": "hide and mock Rudolph's nose; shut him out",
+    "to": "apologize and welcome him home",
+    "trigger": "Rudolph and friends rescue the Donners and Clarice from the Bumble",
+    "pace": "sudden",
+    "by": "another person",
+    "lasts": "shown"
+   },
+   {
+    "who": "Santa Claus",
+    "from": "sees Rudolph's nose as an embarrassment",
+    "to": "asks Rudolph to lead the sleigh",
+    "trigger": "On Christmas Eve a storm threatens to cancel Christmas and he notices the glowing nose",
+    "pace": "sudden",
+    "by": "circumstance",
+    "lasts": "shown"
+   },
+   {
+    "who": "The Bumble",
+    "from": "menacing snow monster",
+    "to": "tame helper who places the tree's star",
+    "trigger": "Hermey pulls his teeth and he falls off a cliff with Yukon",
+    "pace": "forced",
+    "by": "another person",
+    "lasts": "shown"
+   }
+  ]
  },
  {
   "slug": "home-alone",
@@ -2788,7 +2855,36 @@
    "PR": "Why did Kevin wish his family away, and why did he change his mind?",
    "JW": "Kevin was wrong about Marley. Have you ever been wrong about someone?",
    "DH": "How did Kevin's mother show her love?"
-  }
+  },
+  "turns": [
+   {
+    "who": "Kate McCallister",
+    "from": "angry at Kevin; sends him to the attic",
+    "to": "desperate to get home to him",
+    "trigger": "Mid-flight to Paris she realizes Kevin was left behind",
+    "pace": "sudden",
+    "by": "fear or loss",
+    "lasts": "shown"
+   },
+   {
+    "who": "Kevin McCallister",
+    "from": "resents his family and wishes them gone",
+    "to": "wants his family back; defends the house",
+    "trigger": "Fear of the burglars and the lonely house, then his talk with Marley in church on Christmas Eve",
+    "pace": "gradual",
+    "by": "fear or loss",
+    "lasts": "implied"
+   },
+   {
+    "who": "Old Man Marley",
+    "from": "estranged from his son; avoids reconciling",
+    "to": "reunites with his son's family",
+    "trigger": "Kevin urges him in church on Christmas Eve to call his son",
+    "pace": "gradual",
+    "by": "another person",
+    "lasts": "shown"
+   }
+  ]
  },
  {
   "slug": "the-nativity-story",
@@ -3072,7 +3168,36 @@
    "MU": "How does this film's Mary compare to Maryam in the Qur'an?",
    "DH": "Why does Herod fear a baby?",
    "SE": "Which parts come from the Gospels and which did the filmmakers add?"
-  }
+  },
+  "turns": [
+   {
+    "who": "Mary",
+    "from": "reluctant about her arranged betrothal to Joseph",
+    "to": "trusts and loves Joseph",
+    "trigger": "His care and sacrifice for her on the hard journey to Bethlehem",
+    "pace": "gradual",
+    "by": "another person",
+    "lasts": "shown"
+   },
+   {
+    "who": "Joseph",
+    "from": "doubts Mary's account of her pregnancy",
+    "to": "takes Mary as his wife and protects her",
+    "trigger": "An angel speaks to him in a dream",
+    "pace": "sudden",
+    "by": "God or faith",
+    "lasts": "shown"
+   },
+   {
+    "who": "Zechariah",
+    "from": "doubts the angel's promise of a son and is struck mute",
+    "to": "speaks again and praises God",
+    "trigger": "The birth of his son John",
+    "pace": "gradual",
+    "by": "God or faith",
+    "lasts": "shown"
+   }
+  ]
  },
  {
   "slug": "love-actually",
@@ -3361,6 +3486,53 @@
    "JW": "How does the film show the effects of Harry's choice on Karen and the children?",
    "DH": "Sarah chooses her brother over romance. What do you think of her choice?",
    "Conservative / traditional": "Juliet kisses Mark and goes back to her husband; Harry buys a necklace for another woman. How does the film treat each choice, and how would you?"
-  }
+  },
+  "turns": [
+   {
+    "who": "Billy Mack",
+    "from": "cynical, self-promoting rock star",
+    "to": "spends Christmas with his manager Joe",
+    "trigger": "At a celebrity party on Christmas Eve he realizes Joe is the one who matters",
+    "pace": "sudden",
+    "by": "own choice",
+    "lasts": "shown"
+   },
+   {
+    "who": "David, the Prime Minister",
+    "from": "pushes Natalie away after the US president's advances",
+    "to": "searches for her door to door",
+    "trigger": "Reading her Christmas card on Christmas Eve",
+    "pace": "sudden",
+    "by": "another person",
+    "lasts": "shown"
+   },
+   {
+    "who": "Jamie",
+    "from": "heartbroken after his girlfriend's affair with his brother",
+    "to": "proposes to Aurélia",
+    "trigger": "Weeks writing in France beside Aurélia, then learning Portuguese at home",
+    "pace": "gradual",
+    "by": "another person",
+    "lasts": "shown"
+   },
+   {
+    "who": "Harry",
+    "from": "flirts with his secretary and buys her a necklace",
+    "to": "faces the damage to his marriage",
+    "trigger": "His wife Karen finds the necklace was not for her",
+    "pace": "sudden",
+    "by": "fear or loss",
+    "lasts": "unclear"
+   },
+   {
+    "who": "Mark",
+    "from": "hides his love for his best friend's wife",
+    "to": "confesses on cue cards, then says he will move on",
+    "trigger": "Juliet sees his wedding video focused on her",
+    "pace": "sudden",
+    "by": "own choice",
+    "lasts": "unclear"
+   }
+  ]
  }
 ]

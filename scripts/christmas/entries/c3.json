@@ -2090,7 +2090,36 @@
    "MU": "What does the film get right and wrong about angels, in your view?",
    "DH": "How does ambition get in Henry's way?",
    "SE": "Why does no one remember Dudley at the end?"
-  }
+  },
+  "turns": [
+   {
+    "who": "Henry Brougham",
+    "from": "consumed by cathedral fundraising; neglects his wife",
+    "to": "puts his wife first; turns the money toward the poor",
+    "trigger": "Jealousy as the angel Dudley charms Julia; Professor Wutheridge urges him to fight for her; Dudley reminds him he prayed for guidance",
+    "pace": "gradual",
+    "by": "fear or loss",
+    "lasts": "implied"
+   },
+   {
+    "who": "Agnes Hamilton",
+    "from": "will give only for a cathedral honoring her late husband",
+    "to": "gives her money to help the poor",
+    "trigger": "Dudley draws out her regret over the man she gave up for fear of poverty",
+    "pace": "sudden",
+    "by": "supernatural",
+    "lasts": "implied"
+   },
+   {
+    "who": "Dudley",
+    "from": "angel on a mission to help the bishop",
+    "to": "wants to stay with Julia",
+    "trigger": "Time spent cheering Julia; when Henry stands up for her, Dudley leaves",
+    "pace": "gradual",
+    "by": "another person",
+    "lasts": "reverts"
+   }
+  ]
  },
  {
   "slug": "disneys-a-christmas-carol-2009",
@@ -2360,7 +2389,18 @@
   "author_intent": {
    "text": "Zemeckis said the story had never been filmed the way Dickens imagined it, and that Dickens seemed to have written it \"to be a movie.\"",
    "url": "https://en.wikipedia.org/wiki/A_Christmas_Carol_(2009_film)"
-  }
+  },
+  "turns": [
+   {
+    "who": "Ebenezer Scrooge",
+    "from": "grumpy, hostile to Christmas and charity",
+    "to": "generous; a second father to Tiny Tim",
+    "trigger": "Marley's ghost and three spirits on Christmas Eve; his own tombstone and the Cratchits mourning Tim",
+    "pace": "gradual",
+    "by": "supernatural",
+    "lasts": "shown"
+   }
+  ]
  },
  {
   "slug": "a-christmas-story",
@@ -2531,7 +2571,9 @@
    ]
   ],
   "winners": "Ralphie, who gets his BB gun from the father who seemed not to listen; the bully gets his comeuppance when Ralphie attacks him; Mother, who quietly gets rid of the leg lamp.",
-  "verify": [],
+  "verify": [
+   "Turns: none recorded; Ralphie's one-time fight with Scut Farkus and his mother's cover-up read as reactions, not changed outlooks"
+  ],
   "sources": [
    "https://www.commonsensemedia.org/movie-reviews/a-christmas-story",
    "https://en.wikipedia.org/wiki/A_Christmas_Story",
@@ -2627,7 +2669,8 @@
    "MU": "How does Mother keep peace in the family?",
    "DH": "Ralphie loses his temper with Farkus. Was he right?",
    "Techno-Puritan": "The decoder ring was just an ad. Where do ads fool us today?"
-  }
+  },
+  "turns": []
  },
  {
   "slug": "elf",
@@ -2904,7 +2947,45 @@
   "author_intent": {
    "text": "Favreau said the first script was \"much darker\"; he reworked it as an homage to the Rankin/Bass Christmas specials, which also allowed a PG rating.",
    "url": "https://en.wikipedia.org/wiki/Elf_(film)"
-  }
+  },
+  "turns": [
+   {
+    "who": "Buddy",
+    "from": "believes he is an elf",
+    "to": "goes to New York to find his human father",
+    "trigger": "Papa Elf tells him he is human and that his father is on the naughty list",
+    "pace": "sudden",
+    "by": "another person",
+    "lasts": "shown"
+   },
+   {
+    "who": "Walter Hobbs",
+    "from": "work-first father who disowns Buddy",
+    "to": "quits his job to find Buddy and joins his family",
+    "trigger": "On Christmas Eve, his son Michael tells him Buddy has run away",
+    "pace": "sudden",
+    "by": "another person",
+    "lasts": "shown"
+   },
+   {
+    "who": "Michael Hobbs",
+    "from": "wary of the strange half-brother",
+    "to": "Buddy's ally",
+    "trigger": "Buddy wins a snowball fight against bullies for him",
+    "pace": "sudden",
+    "by": "another person",
+    "lasts": "shown"
+   },
+   {
+    "who": "Jovie",
+    "from": "deadpan; keeps her singing to herself",
+    "to": "leads a crowd in singing",
+    "trigger": "Santa's sleigh needs Christmas spirit on Christmas Eve, and she recalls Buddy's belief in singing",
+    "pace": "sudden",
+    "by": "another person",
+    "lasts": "shown"
+   }
+  ]
  },
  {
   "slug": "scrooged",
@@ -3173,7 +3254,18 @@
    "MU": "Which scenes are played for laughs that you think should not be?",
    "DH": "Which choices in Frank's past led to the man he became?",
    "SE": "Is Frank's speech at the end convincing? Why or why not?"
-  }
+  },
+  "turns": [
+   {
+    "who": "Frank Cross",
+    "from": "cynical, cruel TV president",
+    "to": "pleads on live TV for kindness; rehires Eliot; wins back Claire",
+    "trigger": "Lew's ghost and three ghosts on Christmas Eve, ending with his own cremation",
+    "pace": "gradual",
+    "by": "supernatural",
+    "lasts": "implied"
+   }
+  ]
  },
  {
   "slug": "prancer",
@@ -3334,7 +3426,8 @@
   "winners": "Jessica's persistence wins over her father and the town; the family's grief begins to heal. John tells Jessica he could bear losing the farm but not her and drops the plan to send her away; a newspaper article about her faith is read by the pastor in his sermon.",
   "verify": [
    "Whether Jessica climbs onto a roof and clings to a moving truck (in the earlier draft; not in Common Sense Media or Wikipedia)",
-   "Whether the reindeer is shown flying at the end (Wikipedia: its tracks end at a cliff edge and a light rises to meet Santa's sleigh)"
+   "Whether the reindeer is shown flying at the end (Wikipedia: its tracks end at a cliff edge and a light rises to meet Santa's sleigh)",
+   "Turns: order of Jessica's apology to Mrs. McFarland and her fall, and whether Jessica's own outlook changes"
   ],
   "sources": [
    "https://www.commonsensemedia.org/movie-reviews/prancer",
@@ -3435,6 +3528,26 @@
    "MU": "How does the family treat the injured animal?",
    "DH": "What did the reindeer give Jessica's family besides a Christmas wish?",
    "SE": "Does it matter whether the reindeer really is Prancer?"
-  }
+  },
+  "turns": [
+   {
+    "who": "John Riggs",
+    "from": "anxious, harsh widower; plans to send Jessica away and to shoot the reindeer",
+    "to": "keeps Jessica; helps her free Prancer",
+    "trigger": "Jessica's fall and injury near the end; he says losing her would kill him",
+    "pace": "sudden",
+    "by": "fear or loss",
+    "lasts": "shown"
+   },
+   {
+    "who": "Mrs. McFarland",
+    "from": "reclusive widow, angry at Jessica",
+    "to": "Jessica's friend and employer",
+    "trigger": "Jessica apologizes for wrecking her flowers and asks for work",
+    "pace": "gradual",
+    "by": "another person",
+    "lasts": "shown"
+   }
+  ]
  }
 ]

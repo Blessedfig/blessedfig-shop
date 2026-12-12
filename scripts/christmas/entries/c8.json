@@ -274,7 +274,27 @@
   },
   "kind": "film",
   "lang": "English",
-  "copyright": true
+  "copyright": true,
+  "turns": [
+   {
+    "who": "Teddy Pierce",
+    "from": "grieving his father; angry, drifting into petty crime",
+    "to": "proud of himself; looks after his sister",
+    "trigger": "Helping Santa through Christmas Eve night; he sees his father's reflection in the magic ornament",
+    "pace": "gradual",
+    "by": "supernatural",
+    "lasts": "shown"
+   },
+   {
+    "who": "Officer Poveda",
+    "from": "refuses to believe; locks Santa in a cell",
+    "to": "believes and frees Santa",
+    "trigger": "Santa's predictions come true, ending with his ex-wife's call inviting him for coffee",
+    "pace": "gradual",
+    "by": "supernatural",
+    "lasts": "shown"
+   }
+  ]
  },
  {
   "slug": "the-christmas-chronicles-part-two",
@@ -546,7 +566,27 @@
   },
   "kind": "film",
   "lang": "English",
-  "copyright": true
+  "copyright": true,
+  "turns": [
+   {
+    "who": "Kate Pierce",
+    "from": "resents her mother's new partner Bob; runs off in Cancún",
+    "to": "more accepting of Bob",
+    "trigger": "The adventure, and meeting her late father in 1990 Boston, who comforts her",
+    "pace": "gradual",
+    "by": "supernatural",
+    "lasts": "implied"
+   },
+   {
+    "who": "Belsnickel",
+    "from": "bitter elf-turned-human out to destroy Christmas",
+    "to": "reconciled with Santa; turned back into an elf",
+    "trigger": "At the climax Santa admits neglecting him and reconciles with him",
+    "pace": "sudden",
+    "by": "another person",
+    "lasts": "implied"
+   }
+  ]
  },
  {
   "slug": "four-christmases",
@@ -818,7 +858,27 @@
   },
   "kind": "film",
   "lang": "English",
-  "copyright": true
+  "copyright": true,
+  "turns": [
+   {
+    "who": "Kate",
+    "from": "wants no marriage or children",
+    "to": "wants a deeper commitment",
+    "trigger": "A day of family visits, ending with her father's advice to value family and honesty",
+    "pace": "gradual",
+    "by": "another person",
+    "lasts": "shown"
+   },
+   {
+    "who": "Brad",
+    "from": "avoids his family; opposed to marriage and children",
+    "to": "commits to Kate; they have a child",
+    "trigger": "Back in his childhood bedroom at his father's house he fears ending up bitter and alone like his father",
+    "pace": "sudden",
+    "by": "fear or loss",
+    "lasts": "shown"
+   }
+  ]
  },
  {
   "slug": "fred-claus",
@@ -1103,7 +1163,27 @@
   },
   "kind": "film",
   "lang": "English",
-  "copyright": true
+  "copyright": true,
+  "turns": [
+   {
+    "who": "Fred Claus",
+    "from": "self-centered; resents his saintly brother",
+    "to": "insists every child deserves a gift; helps deliver them",
+    "trigger": "Near Christmas Eve he sees Slam on the Naughty List and knows the boy was bullied",
+    "pace": "sudden",
+    "by": "another person",
+    "lasts": "shown"
+   },
+   {
+    "who": "Clyde Northcutt",
+    "from": "cold efficiency expert who sabotages the deliveries",
+    "to": "reformed; works with the Clauses",
+    "trigger": "Nick sees he was hurt as a boy and gives him the Superman cape he never got",
+    "pace": "sudden",
+    "by": "another person",
+    "lasts": "implied"
+   }
+  ]
  },
  {
   "slug": "christmas-with-the-kranks",
@@ -1373,7 +1453,36 @@
   },
   "kind": "film",
   "lang": "English",
-  "copyright": true
+  "copyright": true,
+  "turns": [
+   {
+    "who": "Nora Krank",
+    "from": "agrees to skip Christmas for a cruise",
+    "to": "races to throw the usual party",
+    "trigger": "On Christmas Eve, daughter Blair calls to say she is coming home",
+    "pace": "sudden",
+    "by": "circumstance",
+    "lasts": "reverts"
+   },
+   {
+    "who": "Neighbors",
+    "from": "pressure and shame the Kranks; call the police on Luther",
+    "to": "help throw the Kranks' party",
+    "trigger": "They learn Blair is coming home",
+    "pace": "sudden",
+    "by": "circumstance",
+    "lasts": "shown"
+   },
+   {
+    "who": "Luther Krank",
+    "from": "skips Christmas to save money for himself",
+    "to": "gives his cruise tickets to the Scheels",
+    "trigger": "On Christmas Eve he learns Bev Scheel's cancer has returned",
+    "pace": "sudden",
+    "by": "another person",
+    "lasts": "shown"
+   }
+  ]
  },
  {
   "slug": "deck-the-halls-2006",
@@ -1638,7 +1747,27 @@
   },
   "kind": "film",
   "lang": "English",
-  "copyright": true
+  "copyright": true,
+  "turns": [
+   {
+    "who": "Buddy Hall",
+    "from": "obsessed with a light display seen from space; neglects his family",
+    "to": "takes the lights down and makes peace",
+    "trigger": "His wife and daughters leave after he pawns Tia's vase",
+    "pace": "sudden",
+    "by": "fear or loss",
+    "lasts": "shown"
+   },
+   {
+    "who": "Steve Finch",
+    "from": "envious; sabotages Buddy and neglects his own family",
+    "to": "forgives Buddy and builds the display with him",
+    "trigger": "Seeing Buddy take down his lights after both families walk out",
+    "pace": "gradual",
+    "by": "fear or loss",
+    "lasts": "shown"
+   }
+  ]
  },
  {
   "slug": "last-christmas-2019",
@@ -1909,7 +2038,18 @@
   },
   "kind": "film",
   "lang": "English",
-  "copyright": true
+  "copyright": true,
+  "turns": [
+   {
+    "who": "Kate",
+    "from": "aimless and self-absorbed; careless with family and health",
+    "to": "cares for others; volunteers and apologizes to her sister",
+    "trigger": "Tom's gentle prodding over the season; she learns he died and was her heart donor",
+    "pace": "gradual",
+    "by": "supernatural",
+    "lasts": "shown"
+   }
+  ]
  },
  {
   "slug": "a-boy-called-christmas-film",
@@ -2178,7 +2318,45 @@
   },
   "kind": "film",
   "lang": "English",
-  "copyright": true
+  "copyright": true,
+  "turns": [
+   {
+    "who": "Nikolas",
+    "from": "loses hope when Elfhelm seems empty",
+    "to": "believes, and sets out to bring joy through gifts",
+    "trigger": "Father Topo's hope spell, and learning his late mother's tie to Elfhelm",
+    "pace": "gradual",
+    "by": "supernatural",
+    "lasts": "shown"
+   },
+   {
+    "who": "Joel",
+    "from": "joins the king's hunters and helps capture an elf child",
+    "to": "frees the captives and sacrifices himself",
+    "trigger": "In the forest, facing his son and the captured elf",
+    "pace": "sudden",
+    "by": "own choice",
+    "lasts": "shown"
+   },
+   {
+    "who": "The King",
+    "from": "despairing; demands proof of hope",
+    "to": "helps deliver gifts to the children",
+    "trigger": "Nikolas shows him a toy and takes him to the children's houses",
+    "pace": "sudden",
+    "by": "another person",
+    "lasts": "shown"
+   },
+   {
+    "who": "Aunt Carlotta",
+    "from": "selfish and cruel to Nikolas",
+    "to": "comes to believe",
+    "trigger": "Nikolas helps her believe at the end",
+    "pace": "sudden",
+    "by": "another person",
+    "lasts": "unclear"
+   }
+  ]
  },
  {
   "slug": "jingle-jangle-a-christmas-journey",
@@ -2449,7 +2627,36 @@
   },
   "kind": "film",
   "lang": "English",
-  "copyright": true
+  "copyright": true,
+  "turns": [
+   {
+    "who": "Jeronicus Jangle",
+    "from": "grief-stricken toymaker; neglects his daughter; stops inventing",
+    "to": "invents again and puts his family first",
+    "trigger": "His granddaughter Journey's arrival and help, then Jessica's confrontation, when he shows his unsent letters",
+    "pace": "gradual",
+    "by": "another person",
+    "lasts": "shown"
+   },
+   {
+    "who": "Jessica Jangle",
+    "from": "estranged and hurt by her father",
+    "to": "reconciles and helps him fix the robot",
+    "trigger": "Seeing the hundreds of letters he wrote her but never sent",
+    "pace": "sudden",
+    "by": "another person",
+    "lasts": "shown"
+   },
+   {
+    "who": "Mr. Delacroix",
+    "from": "banker pressing Jeronicus to repay his debts",
+    "to": "promises to fund his inventions",
+    "trigger": "Seeing the robot Buddy fly at the end",
+    "pace": "sudden",
+    "by": "circumstance",
+    "lasts": "implied"
+   }
+  ]
  },
  {
   "slug": "krampus-2015",
@@ -2729,7 +2936,27 @@
   },
   "kind": "film",
   "lang": "English",
-  "copyright": true
+  "copyright": true,
+  "turns": [
+   {
+    "who": "Max Engel",
+    "from": "still believes; writes to Santa",
+    "to": "renounces his family and Christmas",
+    "trigger": "His cousins read his letter aloud and mock it; he tears it up",
+    "pace": "sudden",
+    "by": "another person",
+    "lasts": "reverts"
+   },
+   {
+    "who": "Max Engel",
+    "from": "angry at family and Christmas",
+    "to": "apologizes and offers himself for his family",
+    "trigger": "Krampus and his helpers take his family one by one",
+    "pace": "gradual",
+    "by": "fear or loss",
+    "lasts": "unclear"
+   }
+  ]
  },
  {
   "slug": "red-one-2024",
@@ -2898,7 +3125,8 @@
   ],
   "winners": "Jack, who changes after a heartfelt talk with his estranged son breaks their snow-globe prison, and rides with Santa and Dylan; Santa is rescued.",
   "verify": [
-   "Exact language count"
+   "Exact language count",
+   "Turns: why Krampus switches to helping at the climax (plot summary gives no reason)"
   ],
   "sources": [
    "https://en.wikipedia.org/wiki/Red_One_(film)",
@@ -2997,7 +3225,36 @@
   },
   "kind": "film",
   "lang": "English",
-  "copyright": true
+  "copyright": true,
+  "turns": [
+   {
+    "who": "Jack O'Malley",
+    "from": "cynical hacker; absent father",
+    "to": "reconnects with his son; regains wonder",
+    "trigger": "Trapped in snow globes, he and his son Dylan talk honestly",
+    "pace": "sudden",
+    "by": "supernatural",
+    "lasts": "implied"
+   },
+   {
+    "who": "Callum Drift",
+    "from": "disillusioned with people; plans to retire",
+    "to": "decides to keep serving",
+    "trigger": "On the final Christmas Eve ride he watches Jack regain wonder and bond with Dylan",
+    "pace": "gradual",
+    "by": "another person",
+    "lasts": "implied"
+   },
+   {
+    "who": "Krampus",
+    "from": "refuses to help Callum",
+    "to": "helps stop the stolen sleigh; parts peacefully with Santa",
+    "trigger": "Grýla's threat to Christmas at the climax; the film does not say why",
+    "pace": "sudden",
+    "by": "circumstance",
+    "lasts": "shown"
+   }
+  ]
  },
  {
   "slug": "the-best-christmas-pageant-ever-2024",
@@ -3270,6 +3527,35 @@
   },
   "kind": "film",
   "lang": "English",
-  "copyright": true
+  "copyright": true,
+  "turns": [
+   {
+    "who": "Beth Bradley",
+    "from": "wishes the Herdmans would disappear",
+    "to": "cares whether they come; goes after them",
+    "trigger": "Researching the Christmas story with them at the library while her mother runs the pageant",
+    "pace": "gradual",
+    "by": "another person",
+    "lasts": "shown"
+   },
+   {
+    "who": "Bob Bradley",
+    "from": "doubts the Herdmans belong in the pageant",
+    "to": "backs his wife and welcomes them",
+    "trigger": "Delivering food-drive hams, he sees how excited the Herdmans are",
+    "pace": "sudden",
+    "by": "another person",
+    "lasts": "shown"
+   },
+   {
+    "who": "Imogene Herdman",
+    "from": "bully who seizes the role of Mary",
+    "to": "moved to real tears as Mary",
+    "trigger": "Learning the Christmas story with Beth; hearing townspeople speak badly of her family; then the pageant itself",
+    "pace": "gradual",
+    "by": "another person",
+    "lasts": "implied"
+   }
+  ]
  }
 ]

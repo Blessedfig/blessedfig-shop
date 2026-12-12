@@ -2163,7 +2163,36 @@
    "MU": "What does the film say about faithfulness in marriage?",
    "DH": "Which character is most ruled by pride, and how is it broken?",
    "SE": "Pepi saves a life just by showing up. Why do small acts matter so much?"
-  }
+  },
+  "turns": [
+   {
+    "who": "Hugo Matuschek",
+    "from": "suspicious; fires Kralik",
+    "to": "apologizes and makes Kralik manager",
+    "trigger": "A detective tells him his wife is having an affair with Vadas; his suicide attempt is stopped by Pepi",
+    "pace": "sudden",
+    "by": "fear or loss",
+    "lasts": "shown"
+   },
+   {
+    "who": "Alfred Kralik",
+    "from": "trades barbs with Klara at the shop",
+    "to": "courts her as himself",
+    "trigger": "Discovering at the café that his anonymous pen pal is Klara",
+    "pace": "gradual",
+    "by": "own choice",
+    "lasts": "shown"
+   },
+   {
+    "who": "Klara Novak",
+    "from": "scorns Kralik; idealizes her pen pal",
+    "to": "loves Kralik",
+    "trigger": "Kralik's kindness after the café, then his Christmas Eve reveal that he wrote the letters",
+    "pace": "gradual",
+    "by": "another person",
+    "lasts": "shown"
+   }
+  ]
  },
  {
   "slug": "frosty-the-snowman-1969",
@@ -2438,7 +2467,18 @@
    "rating": "TV-G",
    "min_age": 0,
    "url": "https://www.metacritic.com/tv/frosty-the-snowman/details/"
-  }
+  },
+  "turns": [
+   {
+    "who": "Professor Hinkle",
+    "from": "greedy; steals the magic hat back",
+    "to": "promises to make amends",
+    "trigger": "Santa warns him he will never get another present if he takes it",
+    "pace": "forced",
+    "by": "fear or loss",
+    "lasts": "implied"
+   }
+  ]
  },
  {
   "slug": "the-santa-clause",
@@ -2722,7 +2762,27 @@
    "DH": "Scott didn't choose his duty, but he grows by accepting it. Have you had a duty like that?",
    "SE": "Neil says believing in Santa isn't healthy. How would you argue with him, or agree?",
    "Conservative / traditional": "Scott asks Charlie to keep a secret from his mom. When is it right or wrong for a parent to ask that?"
-  }
+  },
+  "turns": [
+   {
+    "who": "Scott Calvin",
+    "from": "self-absorbed dad who doesn't believe in Santa",
+    "to": "embraces being Santa; defends his son's wonder",
+    "trigger": "After putting on Santa's suit he changes over the year in body and job, resisting until he accepts it",
+    "pace": "gradual",
+    "by": "supernatural",
+    "lasts": "shown"
+   },
+   {
+    "who": "Laura and Neil Miller",
+    "from": "disbelieve; cut off Scott's visits",
+    "to": "believe; Laura burns the custody papers",
+    "trigger": "On Christmas Eve, Scott takes off in the sleigh in front of them and the police",
+    "pace": "sudden",
+    "by": "supernatural",
+    "lasts": "shown"
+   }
+  ]
  },
  {
   "slug": "arthur-christmas",
@@ -3008,7 +3068,27 @@
    "MU": "How does the family honor Grandsanta while also moving on?",
    "DH": "Is Steve doing his duty well? What is he missing?",
    "SE": "Where have you seen 'efficiency' leave someone out?"
-  }
+  },
+  "turns": [
+   {
+    "who": "Malcolm Claus",
+    "from": "figurehead Santa who won't let go of the role",
+    "to": "lets Arthur deliver the gift; retires",
+    "trigger": "At Gwen's house he sees only Arthur truly cares about the child",
+    "pace": "sudden",
+    "by": "another person",
+    "lasts": "shown"
+   },
+   {
+    "who": "Steve Claus",
+    "from": "efficiency-first heir who shrugs off one missed child",
+    "to": "gives up his claim; serves under Arthur",
+    "trigger": "At the climax he sees Arthur's care for Gwen",
+    "pace": "sudden",
+    "by": "another person",
+    "lasts": "shown"
+   }
+  ]
  },
  {
   "slug": "bad-santa",
@@ -3293,6 +3373,35 @@
    "MU": "What does Thurman's trust do to Willie?",
    "DH": "Willie is ruled by his cravings. What finally pulls him outside himself?",
    "SE": "Is this a satire of Christmas consumerism or just a crude comedy? Make the case either way."
-  }
+  },
+  "turns": [
+   {
+    "who": "Willie T. Soke",
+    "from": "drunk thief who scorns children",
+    "to": "protects Thurman and gets him a gift",
+    "trigger": "Mid-film, about to kill himself, he sees Thurman's black eye from bullies, then confronts the bullies",
+    "pace": "gradual",
+    "by": "another person",
+    "lasts": "implied"
+   },
+   {
+    "who": "Marcus",
+    "from": "Willie's partner in the yearly heist",
+    "to": "decides to kill Willie",
+    "trigger": "Fed up with Willie's carelessness by the Christmas Eve robbery",
+    "pace": "gradual",
+    "by": "circumstance",
+    "lasts": "shown"
+   },
+   {
+    "who": "Thurman Merman",
+    "from": "bullied, passive boy",
+    "to": "stands up to the bully himself",
+    "trigger": "Willie's earlier defense of him; shown in the epilogue",
+    "pace": "sudden",
+    "by": "another person",
+    "lasts": "shown"
+   }
+  ]
  }
 ]

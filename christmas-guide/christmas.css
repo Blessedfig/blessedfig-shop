@@ -241,3 +241,13 @@ header.mast::before {
 .fnbox.turns li + li {
   margin-top: 6px;
 }
+.fnbox.turns .tb {
+  display: block;
+}
+.fnbox.turns .tl {
+  color: var(--muted);
+  font-size: 0.95em;
+}
+.fnbox.turns li {
+  padding: 2px 0;
+}

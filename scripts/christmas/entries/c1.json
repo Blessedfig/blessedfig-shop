@@ -2246,7 +2246,27 @@
    "rating": "PG",
    "min_age": 7,
    "url": "https://www.filmratings.com/search-results/?cn=48082"
-  }
+  },
+  "turns": [
+   {
+    "who": "George Bailey",
+    "from": "set on leaving Bedford Falls for college and travel",
+    "to": "stays to run the Building and Loan",
+    "trigger": "His father's death, and the board keeps the firm open only if George runs it",
+    "pace": "forced",
+    "by": "circumstance",
+    "lasts": "shown"
+   },
+   {
+    "who": "George Bailey",
+    "from": "despairing on Christmas Eve, thinks he is worth more dead",
+    "to": "grateful for his life; goes home ready to face arrest",
+    "trigger": "The angel Clarence shows him the town as it would be if he had never been born",
+    "pace": "sudden",
+    "by": "supernatural",
+    "lasts": "shown"
+   }
+  ]
  },
  {
   "slug": "a-christmas-carol-1984",
@@ -2526,7 +2546,27 @@
    "MU": "How is Scrooge's change like repentance?",
    "DH": "Which of Scrooge's past choices set his future?",
    "JW": "What does Fred keep doing every year, and why?"
-  }
+  },
+  "turns": [
+   {
+    "who": "Young Scrooge (flashbacks)",
+    "from": "young man engaged to Belle",
+    "to": "preoccupied with money",
+    "trigger": "After his father's death he grows absorbed in money; Belle releases him from the engagement",
+    "pace": "gradual",
+    "by": "circumstance",
+    "lasts": "shown"
+   },
+   {
+    "who": "Ebenezer Scrooge",
+    "from": "greedy; mocks Christmas and refuses charity",
+    "to": "generous to the Cratchits, the poor and Fred",
+    "trigger": "Marley's ghost and the three spirits on Christmas Eve; he breaks down at his own grave in the last vision",
+    "pace": "gradual",
+    "by": "supernatural",
+    "lasts": "shown"
+   }
+  ]
  },
  {
   "slug": "santa-claus-is-comin-to-town-1970",
@@ -2703,7 +2743,8 @@
   "winners": "Kris and the children, who keep giving and receiving toys in defiance of the ban; Kris escapes jail, marries Jessica and becomes Santa; the Burgermeister's family line dies out and his laws are forgotten.",
   "verify": [
    "Official TV rating (not in the MPA database; Apple TV lists G and Common Sense Media NR; no TV rating found, so none is given)",
-   "Sponsors of the original 1970 ABC broadcast"
+   "Sponsors of the original 1970 ABC broadcast",
+   "Turns: whether Miss Jessica's attitude toward Kris changes after his gift (plot summary does not say)"
   ],
   "sources": [
    "https://www.commonsensemedia.org/movie-reviews/santa-claus-is-comin-to-town",
@@ -2805,7 +2846,18 @@
    "MU": "The Burgermeister bans toys. When is a rule unfair, and what should you do about it?",
    "DH": "What did one small gift do for the Winter Warlock?",
    "Reformed / Presbyterian": "How does our family talk about Santa, and why?"
-  }
+  },
+  "turns": [
+   {
+    "who": "Winter Warlock",
+    "from": "feared, icy captor of Kris and Topper",
+    "to": "gentle friend and helper",
+    "trigger": "Kris gives him a toy train when caught in his forest; later he spends his last magic to help Kris escape jail",
+    "pace": "sudden",
+    "by": "another person",
+    "lasts": "shown"
+   }
+  ]
  },
  {
   "slug": "how-the-grinch-stole-christmas-2000-film",
@@ -3086,7 +3138,45 @@
    "MU": "Which jokes did you think went too far, and why?",
    "DH": "What finally softens the Grinch's heart?",
    "Conservative / traditional": "Martha May turns down the Mayor's proposal and his car, and chooses the Grinch. What was she choosing, and what was she turning down?"
-  }
+  },
+  "turns": [
+   {
+    "who": "The Grinch",
+    "from": "bitter recluse who avoids the Whos",
+    "to": "enjoys the Whobilation as its honoree",
+    "trigger": "Cindy Lou nominates him as Holiday Cheermeister and he attends the ceremony",
+    "pace": "sudden",
+    "by": "another person",
+    "lasts": "reverts"
+   },
+   {
+    "who": "The Grinch",
+    "from": "bent on ruining Christmas after Augustus's taunts",
+    "to": "returns the gifts and joins the Whos' feast",
+    "trigger": "On Christmas morning he hears the Whos singing below despite the theft, and saves Cindy on the teetering sleigh",
+    "pace": "sudden",
+    "by": "another person",
+    "lasts": "shown"
+   },
+   {
+    "who": "Martha May Whovier",
+    "from": "about to accept Augustus's proposal",
+    "to": "chooses the Grinch",
+    "trigger": "The Grinch returns the stolen gifts and apologizes",
+    "pace": "sudden",
+    "by": "another person",
+    "lasts": "shown"
+   },
+   {
+    "who": "The Whos",
+    "from": "caught up in gift-buying and contests",
+    "to": "gather to sing with no presents",
+    "trigger": "Waking on Christmas morning to find everything stolen; Lou Who's words on what Christmas means",
+    "pace": "sudden",
+    "by": "fear or loss",
+    "lasts": "implied"
+   }
+  ]
  },
  {
   "slug": "the-nightmare-before-christmas",
@@ -3368,7 +3458,27 @@
    "CH": "How does our family think about Halloween and about Christmas?",
    "MU": "Which parts were too scary, and which were fun?",
    "Conservative / traditional": "Santa forgives Jack. What does Jack have to do first?"
-  }
+  },
+  "turns": [
+   {
+    "who": "Jack Skellington",
+    "from": "weary of Halloween's routine",
+    "to": "set on taking over Christmas",
+    "trigger": "Stumbling through the door into Christmas Town in the woods",
+    "pace": "sudden",
+    "by": "circumstance",
+    "lasts": "reverts"
+   },
+   {
+    "who": "Jack Skellington",
+    "from": "sure he can 'improve' Christmas",
+    "to": "glad to be Pumpkin King again; puts things right",
+    "trigger": "Shot out of the sky on Christmas Eve, he lands in a cemetery and sees the harm done; he then rescues Santa and Sally",
+    "pace": "sudden",
+    "by": "fear or loss",
+    "lasts": "shown"
+   }
+  ]
  },
  {
   "slug": "the-man-who-invented-christmas",
@@ -3646,6 +3756,17 @@
    "MU": "Dickens's father kept making mistakes. How should we treat a parent who lets us down?",
    "Techno-Puritan": "Dickens risked his own money to publish. Was that wise?",
    "DH": "Scrooge was part of Dickens. What 'Scrooge' voice do you hear in yourself?"
-  }
+  },
+  "turns": [
+   {
+    "who": "Charles Dickens",
+    "from": "angry and blocked; insists Scrooge cannot change; resents his father",
+    "to": "writes Scrooge's redemption; reconciles with his father",
+    "trigger": "Near the deadline he returns to the blacking factory where he worked as a boy and faces that shame",
+    "pace": "gradual",
+    "by": "own choice",
+    "lasts": "shown"
+   }
+  ]
  }
 ]

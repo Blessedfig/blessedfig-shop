@@ -2265,7 +2265,36 @@
    "MU": "What does Kris show about honest dealing?",
    "DH": "Why is Kris happier giving than selling?",
    "Reformed / Presbyterian": "How do we talk about Santa in our family, and why?"
-  }
+  },
+  "turns": [
+   {
+    "who": "Doris Walker",
+    "from": "raised Susan to disbelieve fairy tales",
+    "to": "urges Susan to have faith; signs her letter to Kris",
+    "trigger": "Kris's kindness and Fred's defense of him through the sanity hearing",
+    "pace": "gradual",
+    "by": "another person",
+    "lasts": "shown"
+   },
+   {
+    "who": "Susan Walker",
+    "from": "skeptical of Santa and make-believe",
+    "to": "believes in Kris",
+    "trigger": "Kris's patience with her, then the house she wished for, found for sale on the drive home on Christmas Day",
+    "pace": "gradual",
+    "by": "another person",
+    "lasts": "shown"
+   },
+   {
+    "who": "Judge Harper",
+    "from": "under political pressure, stalling on the case",
+    "to": "dismisses the case against Kris",
+    "trigger": "Postal workers deliver bags of letters addressed to Santa to the courtroom",
+    "pace": "sudden",
+    "by": "circumstance",
+    "lasts": "shown"
+   }
+  ]
  },
  {
   "slug": "the-muppet-christmas-carol",
@@ -2545,7 +2574,18 @@
    "DH": "How did Scrooge's choices as a young man shape who he became?",
    "MU": "What does Scrooge do to make up for his greed?",
    "JW": "Why do you think the Muppets chose Gonzo to tell the story?"
-  }
+  },
+  "turns": [
+   {
+    "who": "Ebenezer Scrooge",
+    "from": "greedy and hostile; rejects charity and Fred",
+    "to": "generous to Fred, the charity and the Cratchits",
+    "trigger": "Marley's ghosts and three spirits on Christmas Eve; seeing his own neglected grave in the last vision",
+    "pace": "gradual",
+    "by": "supernatural",
+    "lasts": "shown"
+   }
+  ]
  },
  {
   "slug": "the-little-drummer-boy-1968",
@@ -2820,7 +2860,18 @@
    "MU": "What do we know about the birth of Isa from the Qur'an, and how is it like or unlike this?",
    "DH": "What does it mean to give something with your whole heart?",
    "JW": "How do grief and anger change Aaron, and what changes him back?"
-  }
+  },
+  "turns": [
+   {
+    "who": "Aaron",
+    "from": "vows to hate all mankind after bandits kill his parents",
+    "to": "plays his drum as his gift to the newborn Jesus",
+    "trigger": "In Bethlehem his lamb Baba is struck by a Roman chariot; the Magi suggest the newborn may help, and Baba is healed as he plays",
+    "pace": "gradual",
+    "by": "God or faith",
+    "lasts": "implied"
+   }
+  ]
  },
  {
   "slug": "the-grinch-2018",
@@ -3099,7 +3150,18 @@
    "DH": "Why does the Grinch feel so lonely at Christmas?",
    "Techno-Puritan": "The film says Christmas isn't about things. How do we show that in our house?",
    "MU": "What does the Grinch do to make things right?"
-  }
+  },
+  "turns": [
+   {
+    "who": "The Grinch",
+    "from": "lonely, bitter recluse who plans to steal Christmas",
+    "to": "returns the gifts and accepts the Whos' friendship",
+    "trigger": "On Christmas Eve, Cindy Lou's selfless wish for her mother; on Christmas morning the Whos sing anyway, without their presents",
+    "pace": "gradual",
+    "by": "another person",
+    "lasts": "shown"
+   }
+  ]
  },
  {
   "slug": "gremlins",
@@ -3287,7 +3349,8 @@
   ],
   "winners": "Billy and Kate save the town; the greedy landlady dies; Gizmo is returned to Mr. Wing, who judges that Billy's society is not ready for him, though he concedes Billy may be ready one day.",
   "verify": [
-   "Whether any scene besides Kate's chimney speech says Santa isn't real (CSM says only that characters find out)"
+   "Whether any scene besides Kate's chimney speech says Santa isn't real (CSM says only that characters find out)",
+   "Turns: whether Mr. Wing's closing concession about Billy counts as a change of mind (it is spoken, not acted on)"
   ],
   "sources": [
    "https://www.commonsensemedia.org/movie-reviews/gremlins",
@@ -3388,7 +3451,18 @@
   "author_intent": {
    "text": "Writer Chris Columbus said the idea came from hearing mice skittering in his loft at night, which he found creepy.",
    "url": "https://en.wikipedia.org/wiki/Gremlins"
-  }
+  },
+  "turns": [
+   {
+    "who": "Mr. Wing",
+    "from": "sure the family is unfit to keep a mogwai",
+    "to": "concedes Billy may one day be ready",
+    "trigger": "After the gremlins are destroyed he comes to take Gizmo back, and says so as he leaves",
+    "pace": "sudden",
+    "by": "another person",
+    "lasts": "unclear"
+   }
+  ]
  },
  {
   "slug": "spirited-2022",
@@ -3673,6 +3747,44 @@
    "DH": "How did one choice by Clint ripple out to Josh?",
    "Techno-Puritan": "What online habits would we want to teach before giving a phone?",
    "MU": "How should we speak about things others hold sacred, even in a comedy?"
-  }
+  },
+  "turns": [
+   {
+    "who": "Clint Briggs",
+    "from": "callous media consultant who profits from cruelty",
+    "to": "stops the smear video; dies saving Present",
+    "trigger": "Present shows him Josh's hurt and his promise to his dying sister; Yet-to-Come shows Josh's suicide",
+    "pace": "gradual",
+    "by": "supernatural",
+    "lasts": "shown"
+   },
+   {
+    "who": "Present",
+    "from": "refuses to retire; avoids his own past as Scrooge",
+    "to": "retires to live as a mortal; marries Kimberly",
+    "trigger": "Clint pushes him to face his own fear that he was never truly redeemed",
+    "pace": "gradual",
+    "by": "another person",
+    "lasts": "shown"
+   },
+   {
+    "who": "Kimberly",
+    "from": "carries out Clint's dirty work despite guilt",
+    "to": "quits the firm",
+    "trigger": "Her guilt over digging up the video, and Wren's choice not to post it",
+    "pace": "gradual",
+    "by": "own choice",
+    "lasts": "shown"
+   },
+   {
+    "who": "Wren",
+    "from": "ready to post a humiliating video to win an election",
+    "to": "decides not to post it",
+    "trigger": "Clint and Kimberly talk her out of it on Christmas",
+    "pace": "sudden",
+    "by": "another person",
+    "lasts": "shown"
+   }
+  ]
  }
 ]
