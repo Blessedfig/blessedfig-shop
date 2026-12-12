@@ -239,6 +239,18 @@
     "Significant",
     "Loyal friendship and hope in hard times.",
     "Witnesses do not celebrate Christmas, holding that its customs have non-Christian origins; this is a song for keeping Christmas."
+   ],
+   "Catholic": [
+    "A",
+    "Minor",
+    "Hope and loyalty in a hard year, close to Christian hope.",
+    "Never mentions the Nativity."
+   ],
+   "Reform Jewish": [
+    "A",
+    "Minor",
+    "Friendship and hope with no religious claims.",
+    "Little to raise beyond each family's December choices."
    ]
   },
   "talk": {
@@ -489,6 +501,24 @@
     "Discuss",
     "A winter sleighing song that never mentions Christmas.",
     "Witnesses do not celebrate Christmas, holding that its customs have non-Christian origins; because the song is now heard mainly as a Christmas song, families decide whether to sing it."
+   ],
+   "Catholic": [
+    "A",
+    "Minor",
+    "Clean winter fun that many schools sing.",
+    "Not about Christmas at all."
+   ],
+   "Reform Jewish": [
+    "A",
+    "Minor",
+    "A winter song with no religious content, originally not about Christmas.",
+    "Heard mainly as a Christmas song today."
+   ],
+   "Historically Black Protestant": [
+    "A",
+    "Discuss",
+    "Clean winter fun sung by families and schools for generations; the words most families know have no racial content.",
+    "Kyna Hamill's 2017 research found its earliest known performance at a Boston minstrel hall in 1857 and judges it likely sung in blackface; others dispute that reading, and she did not call the song racist."
    ]
   },
   "talk": {
@@ -728,6 +758,18 @@
     "Significant",
     "Joy and togetherness.",
     "Witnesses do not celebrate Christmas, holding that its customs have non-Christian origins; the song is about exactly those customs, such as decorating with evergreens."
+   ],
+   "Catholic": [
+    "A",
+    "Minor",
+    "Decorating, carols and seeing in the new year; January 1, the Solemnity of Mary, Mother of God, falls within the Catholic Christmas season.",
+    "Some versions say Yuletide; nothing of the Nativity."
+   ],
+   "Reform Jewish": [
+    "A",
+    "Minor",
+    "Decorating and singing with no religious claims.",
+    "A Christmas carol in practice; families decide how far to join in."
    ]
   },
   "talk": {
@@ -969,6 +1011,24 @@
     "Significant",
     "Togetherness and simple pleasures.",
     "Witnesses do not celebrate Christmas, holding that its customs have non-Christian origins; the song is about the Christmas season itself."
+   ],
+   "Catholic": [
+    "A",
+    "Minor",
+    "Gentle and reflective; from a special that reads the Gospel of Luke.",
+    "The song itself never mentions Christ."
+   ],
+   "Reform Jewish": [
+    "A",
+    "Minor",
+    "A quiet song about togetherness with no religious claims.",
+    "Tied to a special that includes a Gospel reading."
+   ],
+   "Anglican / Episcopal": [
+    "A",
+    "Minor",
+    "Sung by the children's choir of St. Paul's Episcopal Church, San Rafael; the special reads Luke 2.",
+    "The song itself is secular and never mentions Christ."
    ]
   },
   "talk": {
@@ -1225,6 +1285,18 @@
     "Significant",
     "Good wishes for a household.",
     "The English words are about Christmas, which Witnesses do not celebrate, holding its customs have non-Christian origins; the Ukrainian original is a folk New Year custom."
+   ],
+   "Catholic": [
+    "A",
+    "Minor",
+    "Joyful choral music sung in many parishes; a Ukrainian well-wishing song Ukrainian Catholics share.",
+    "No Christian content in the English words."
+   ],
+   "Reform Jewish": [
+    "A",
+    "Minor",
+    "Bells and good cheer, with no religious claims.",
+    "The English words are about Christmas."
    ]
   },
   "talk": {
@@ -1338,6 +1410,11 @@
     "Traditionalism",
     5,
     "Affirmed"
+   ],
+   [
+    "Islamic",
+    4,
+    "Explored"
    ]
   ],
   "axes": [
@@ -1473,6 +1550,30 @@
     "Significant",
     "Witnesses accept the Bible account of Jesus' birth and honor him as God's Son.",
     "A worship song for Christmas; Witnesses do not celebrate Christmas, holding that its customs have non-Christian origins."
+   ],
+   "Catholic": [
+    "S",
+    "Minor",
+    "Written by Joseph Mohr, a Catholic priest, and first sung at St. Nicholas Church, Oberndorf, on Christmas Eve; the Incarnation told reverently.",
+    "Little to raise."
+   ],
+   "Reform Jewish": [
+    "C",
+    "Discuss",
+    "A peaceful melody loved across faiths.",
+    "A Christian story; families decide how to share it, including at school concerts. Calls Jesus the Son of God, which Judaism does not accept."
+   ],
+   "Lutheran": [
+    "S",
+    "Minor",
+    "Though written by Austrian Catholics, it closes many Lutheran candlelight Christmas Eve services.",
+    "Little to raise."
+   ],
+   "Anabaptist (Mennonite, Amish, Brethren)": [
+    "S",
+    "Minor",
+    "The Nativity and heavenly peace; soldiers sang it in the 1914 Christmas truce, a picture of the peace Anabaptists value.",
+    "Little to raise."
    ]
   },
   "talk": {
@@ -1596,6 +1697,11 @@
     "Liberalism",
     3,
     "Affirmed"
+   ],
+   [
+    "Islamic",
+    4,
+    "Explored"
    ]
   ],
   "axes": [
@@ -1729,6 +1835,30 @@
     "Significant",
     "Witnesses accept that Jesus came to free humankind from sin.",
     "A worship song for Christmas; Witnesses do not celebrate Christmas, holding that its customs have non-Christian origins."
+   ],
+   "Catholic": [
+    "S",
+    "Minor",
+    "Written for Midnight Mass in Roquemaure; sin, redemption and worship of Christ, with love of neighbor.",
+    "Some French church authorities once discouraged it; today it is sung at many Christmas Masses."
+   ],
+   "Reform Jewish": [
+    "C",
+    "Discuss",
+    "Ending slavery and oppression echoes the Exodus and tikkun olam, repairing the world.",
+    "A Christian story of Christ as divine Redeemer; families decide how to share it."
+   ],
+   "Historically Black Protestant": [
+    "S",
+    "Minor",
+    "Its abolitionist verse proclaims Christ breaking the chains of the enslaved, close to the Black church's faith in God who delivers the oppressed.",
+    "Little to raise."
+   ],
+   "Unitarian Universalist": [
+    "A",
+    "Minor",
+    "English words by John Sullivan Dwight, ordained a Unitarian minister in 1840 and an abolitionist; its verse on brotherhood and freedom fits UU justice principles, and UUA writers cherish it.",
+    "Original sin and worship of Christ as Redeemer go beyond what many UUs affirm."
    ]
   },
   "talk": {
@@ -1845,6 +1975,11 @@
     "Traditionalism",
     6,
     "Affirmed"
+   ],
+   [
+    "Islamic",
+    4,
+    "Explored"
    ]
   ],
   "axes": [
@@ -1984,6 +2119,24 @@
     "Significant",
     "Witnesses honor Jesus as God's Son.",
     "Worships Jesus as God in the words of the Nicene Creed (the Trinity, which Witnesses reject) and is sung to celebrate Christmas, which they do not keep."
+   ],
+   "Catholic": [
+    "S",
+    "Minor",
+    "First found in the books of English Catholic musician John Francis Wade; the Latin Adeste Fideles is sung at Christmas Masses worldwide.",
+    "Little to raise."
+   ],
+   "Reform Jewish": [
+    "C",
+    "Discuss",
+    "The faithful gathering in joy; a beloved tune.",
+    "A direct call to adore Jesus as God; a Christian hymn, and families decide how to share it."
+   ],
+   "Anglican / Episcopal": [
+    "S",
+    "Minor",
+    "Translated by Frederick Oakeley while an Anglican priest; a fixture of Lessons and Carols and Christmas services.",
+    "Little to raise."
    ]
   },
   "talk": {
@@ -2240,6 +2393,18 @@
     "Significant",
     "Witnesses teach that Christ rules as King of God's Kingdom, a theme close to this hymn.",
     "Sung as a Christmas carol and in Christmas worship; Witnesses do not celebrate Christmas, holding that its customs have non-Christian origins."
+   ],
+   "Catholic": [
+    "S",
+    "Minor",
+    "Christ's coming and reign over all creation, with the curse of sin undone.",
+    "A Protestant hymn, widely sung at Catholic Masses too; little to raise."
+   ],
+   "Reform Jewish": [
+    "C",
+    "Discuss",
+    "Built on Psalm 98, a psalm sung in Jewish Friday-night worship.",
+    "Rereads the psalm as about Jesus; a Christian hymn, and families decide how to share it."
    ]
   },
   "talk": {
@@ -2356,6 +2521,11 @@
     "Traditionalism",
     5,
     "Affirmed"
+   ],
+   [
+    "Islamic",
+    4,
+    "Explored"
    ]
   ],
   "axes": [
@@ -2485,6 +2655,30 @@
     "Significant",
     "Witnesses believe angels announced Jesus' birth.",
     "Calls Jesus God incarnate (Trinitarian teaching Witnesses reject) and is a Christmas worship song, a holiday they do not keep."
+   ],
+   "Catholic": [
+    "S",
+    "Minor",
+    "The Incarnation, reconciliation and Christ as the new Adam, all taught in the Catechism.",
+    "Little to raise."
+   ],
+   "Reform Jewish": [
+    "C",
+    "Discuss",
+    "Peace on earth for all nations.",
+    "Applies the title Emmanuel to Jesus and calls him God made flesh; a Christian hymn, and families decide how to share it."
+   ],
+   "Methodist / Wesleyan": [
+    "S",
+    "Minor",
+    "Written by Charles Wesley, co-founder of Methodism; grace for all and new birth are at the heart of Wesleyan teaching.",
+    "Little to raise."
+   ],
+   "Anglican / Episcopal": [
+    "S",
+    "Minor",
+    "Wesley was an Anglican priest, and it closes the King's College Nine Lessons and Carols.",
+    "Little to raise."
    ]
   },
   "talk": {
@@ -2597,6 +2791,11 @@
     "Traditionalism",
     4,
     "Affirmed"
+   ],
+   [
+    "Islamic",
+    4,
+    "Explored"
    ]
   ],
   "axes": [
@@ -2729,6 +2928,24 @@
     "Significant",
     "A child's love for Jesus, whom Witnesses honor as God's Son.",
     "A carol sung to celebrate Christmas; Witnesses do not celebrate Christmas, holding that its customs have non-Christian origins."
+   ],
+   "Catholic": [
+    "S",
+    "Minor",
+    "The manger scene, as in the creche St Francis began, and a child's prayer to Jesus.",
+    "Little to raise."
+   ],
+   "Reform Jewish": [
+    "C",
+    "Discuss",
+    "A tender picture of a mother and baby.",
+    "A Christian story and prayer to Jesus as Lord; families decide how to share it, including at school concerts."
+   ],
+   "Lutheran": [
+    "S",
+    "Minor",
+    "First printed in a hymnal in a Philadelphia Lutheran children's book (1885); a Sunday-school favorite.",
+    "The old credit to Martin Luther is a legend."
    ]
   },
   "talk": {
@@ -2841,6 +3058,11 @@
    [
     "Traditionalism",
     3,
+    "Explored"
+   ],
+   [
+    "Islamic",
+    5,
     "Explored"
    ]
   ],
@@ -2982,6 +3204,36 @@
     "Significant",
     "Witnesses accept Jesus' miracles and his role as Savior.",
     "Calls Jesus God (Trinitarian teaching Witnesses reject) and is sung for Christmas, which they do not keep."
+   ],
+   "Catholic": [
+    "A",
+    "Discuss",
+    "Honors Mary and her divine Son; the Catechism teaches Mary was redeemed by her Son's merits, so the line about him saving her fits.",
+    "Luke says Mary kept these things in her heart; some Catholics find the questions understate her faith."
+   ],
+   "Reform Jewish": [
+    "C",
+    "Discuss",
+    "Wonder at a young Jewish mother and her child.",
+    "Calls Jesus Lord and God; a Christian song, and families decide how to share it."
+   ],
+   "Non-denominational Evangelical": [
+    "S",
+    "Minor",
+    "States the gospel clearly: miracles, salvation and Jesus as Lord; a staple of church Christmas programs.",
+    "Some evangelical writers note Gabriel told Mary who her son was; others hear the questions as wonder, not doubt."
+   ],
+   "Historically Black Protestant": [
+    "A",
+    "Minor",
+    "Jesus who heals, saves and delivers, sung by Black artists such as CeeLo Green.",
+    "Little to raise."
+   ],
+   "Christian Science": [
+    "B",
+    "Discuss",
+    "Jesus healing the sick and the blind, which Christian Science holds up as the model for healing today.",
+    "Christian Science teaches Jesus is the Son of God, not God; the song's closing claim goes past that."
    ]
   },
   "talk": {
@@ -3101,6 +3353,11 @@
     "Traditionalism",
     3,
     "Affirmed"
+   ],
+   [
+    "Islamic",
+    4,
+    "Explored"
    ]
   ],
   "axes": [
@@ -3249,6 +3506,18 @@
     "Significant",
     "Humble giving; Witnesses accept the Bible account of Jesus' birth.",
     "A Christmas song about a scene not in the Bible; Witnesses do not celebrate Christmas, holding that its customs have non-Christian origins."
+   ],
+   "Catholic": [
+    "A",
+    "Minor",
+    "The Magi, whom Catholics honor at Epiphany within the Christmas season, and a poor child's sincere gift.",
+    "The drummer is a legend, not Scripture."
+   ],
+   "Reform Jewish": [
+    "B",
+    "Discuss",
+    "Generosity from a poor child; giving what you have.",
+    "Honors the infant as the newborn King; a Christian story, and families decide how to share it."
    ]
   },
   "talk": {
@@ -3506,6 +3775,18 @@
     "Significant",
     "Little beyond warmth and family feeling.",
     "Entirely a Christmas album; Witnesses do not celebrate Christmas, holding that its customs have non-Christian origins."
+   ],
+   "Catholic": [
+    "A",
+    "Minor",
+    "Silent Night and Ave Maria, a Catholic prayer to Mary, among warm family standards.",
+    "Mostly secular; Santa Baby's luxury wish list."
+   ],
+   "Reform Jewish": [
+    "B",
+    "Minor",
+    "Mostly secular standards, including Irving Berlin's White Christmas.",
+    "Includes Silent Night and Ave Maria, Christian worship songs; families decide which tracks to share."
    ]
   },
   "talk": {

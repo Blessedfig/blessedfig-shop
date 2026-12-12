@@ -172,10 +172,10 @@
     "Little to raise."
    ],
    "JW": [
-    "C",
-    "Significant",
+    "B",
+    "Minor",
     "Friendship and simple shared fun on a winter night.",
-    "The whole book celebrates Christmas customs (tree, carols, Santa), which Witnesses do not observe, teaching that these customs have non-Christian origins."
+    "A celebration of Christmas customs (tree, carols, Santa) from start to finish; Jewish families who don't keep Christmas may read it as a neighbor's custom or skip it."
    ],
    "MU": [
     "B",
@@ -238,6 +238,18 @@
     "Significant",
     "Friendship and winter fun.",
     "A celebration of Christmas customs from start to finish, which Witnesses do not keep."
+   ],
+   "Catholic": [
+    "A",
+    "Minor",
+    "Carols around the tree, homemade gifts and neighborly joy on Christmas Eve.",
+    "No Nativity reported; a snowman Santa and snow magic carry the night."
+   ],
+   "Reform Jewish": [
+    "B",
+    "Minor",
+    "Friendship and simple shared fun on a winter night.",
+    "Tree, carols and Santa are the whole party; families decide whether it suits them."
    ]
   },
   "talk": {
@@ -445,10 +457,10 @@
     "A cosy, traditional family setup (little to raise)."
    ],
    "JW": [
-    "C",
-    "Significant",
-    "Family loyalty, perseverance and helping others.",
-    "The story ends with Santa and a family Christmas, which Witnesses do not celebrate."
+    "B",
+    "Minor",
+    "Perseverance, family loyalty and helping someone in trouble.",
+    "Ends with Santa and a family Christmas; Jewish families who don't keep Christmas may read it as a neighbor's custom."
    ],
    "MU": [
     "B",
@@ -517,6 +529,18 @@
     "Minor",
     "Family faithfulness and helping a neighbor in trouble.",
     "Santa appears as literally real; some Reformed families avoid telling children Santa is true."
+   ],
+   "Catholic": [
+    "A",
+    "Minor",
+    "Hope and perseverance, family love and helping someone in need; rescued Santa brings a father home.",
+    "Santa is real in the story; no Nativity."
+   ],
+   "Reform Jewish": [
+    "A",
+    "Minor",
+    "Perseverance, family loyalty and helping others.",
+    "Christmas and Santa arrive only at the end."
    ]
   },
   "talk": {
@@ -757,10 +781,10 @@
     "Relief comes through one rich man's private charity rather than wider change."
    ],
    "JW": [
-    "C",
-    "Significant",
-    "Generosity, honesty about one's faults and care for the poor.",
-    "Celebrates Christmas customs throughout, and spirits of the dead appear and speak, which Witness teaching holds the dead cannot do (Ecclesiastes 9:5)."
+    "A",
+    "Minor",
+    "Repentance proven by changed deeds (teshuvah) and generosity to the poor (tzedakah).",
+    "A Christmas story through and through, and spirits of the dead appear and speak."
    ],
    "MU": [
     "A",
@@ -823,6 +847,36 @@
     "Significant",
     "Generosity, humility and care for the poor.",
     "A celebration of Christmas, and the dead returning to speak."
+   ],
+   "Catholic": [
+    "S",
+    "Minor",
+    "Conversion shown by deeds: alms for the poor, a fair wage and care for a sick child, the works of mercy in story form.",
+    "The spirits are a literary device; the Church forbids calling up the dead (Catechism 2116), which Scrooge never does."
+   ],
+   "Reform Jewish": [
+    "A",
+    "Minor",
+    "Repentance proven by changed deeds and generosity to the poor, close to teshuvah and tzedakah.",
+    "A Christmas frame worn lightly; families decide how to share it."
+   ],
+   "Seventh-day Adventist": [
+    "B",
+    "Discuss",
+    "Repentance, generosity and care for the poor and sick.",
+    "Marley returns as a conscious spirit; Adventists teach the dead sleep until the resurrection. Much festive drink, which Adventists avoid."
+   ],
+   "Baptist": [
+    "A",
+    "Minor",
+    "Repentance shown by a changed life and care for the poor.",
+    "Punch, gin and hot spiced wine are shown as good cheer; many Baptists abstain."
+   ],
+   "Anglican / Episcopal": [
+    "S",
+    "Minor",
+    "Dickens's England: Scrooge goes to church on Christmas morning, then joins his nephew's Christmas dinner.",
+    "The faith is broad and moral more than doctrinal."
    ]
   },
   "talk": {
@@ -1042,9 +1096,9 @@
    ],
    "JW": [
     "C",
-    "Significant",
-    "Clean courtship, honesty and scripture-based values.",
-    "Built around Christmas and a Christmas dance, which Witnesses do not celebrate."
+    "Minor",
+    "Modest courtship aimed at marriage, a widow's grief and honor for the fallen.",
+    "An overtly Christian story, with church, prayer and Christian scripture, built around Christmas; Judaism does not hold Jesus to be the Messiah."
    ],
    "MU": [
     "B",
@@ -1107,6 +1161,24 @@
     "Significant",
     "Clean courtship and Bible-based values.",
     "A Christmas celebration is the setting and climax."
+   ],
+   "Catholic": [
+    "S",
+    "Minor",
+    "A widow's chaste courtship aimed at marriage, which the Church blesses; prayer and treasure in heaven over things.",
+    "An evangelical-style faith with no sacraments; little else to raise."
+   ],
+   "Reform Jewish": [
+    "B",
+    "Minor",
+    "A widow's grief, a daughter's acceptance and the memory of a WWII soldier.",
+    "An overtly Christian story with Christian scripture and Christmas; families decide how to share it."
+   ],
+   "Anabaptist (Mennonite, Amish, Brethren)": [
+    "B",
+    "Minor",
+    "Faith through grief, chaste courtship and treasure in heaven over things.",
+    "The book honors military service, from a D-Day battlefield to a Christmas military dance; Mennonite teaching holds that disciples do not take part in war or military service."
    ]
   },
   "talk": {
@@ -1226,6 +1298,11 @@
     "Communitarianism",
     3,
     "Affirmed"
+   ],
+   [
+    "Islamic",
+    4,
+    "Explored"
    ]
   ],
   "axes": [
@@ -1330,9 +1407,9 @@
    ],
    "JW": [
     "C",
-    "Significant",
-    "Reflection on Jesus' birth as told in Matthew and Luke, which Witnesses read and value.",
-    "Treats Christmas as a holy season, which Witnesses do not celebrate, and adds imaginative angel-demon fiction to scripture."
+    "Discuss",
+    "Kindness and hope for the weary and lonely.",
+    "Devotional Christian fiction centered on Jesus's birth as Savior, with Satan and demons as characters; Judaism does not hold Jesus to be the Messiah."
    ],
    "MU": [
     "C",
@@ -1401,12 +1478,24 @@
     "Significant",
     "Bible-based reflection on Jesus' birth.",
     "Christmas celebrated as holy, and spirit-battle fiction beyond scripture."
+   ],
+   "Catholic": [
+    "A",
+    "Minor",
+    "Christ-centered stories, Saint Joseph's faithfulness and angels as God's real servants (Catechism 328-336).",
+    "Evangelical in style; the angel-demon battle is imaginative, beyond scripture."
+   ],
+   "Reform Jewish": [
+    "C",
+    "Minor",
+    "Kindness and hope for the weary and lonely.",
+    "A Christian story with Jesus as Savior and Satan as a character; families decide how to share it."
    ]
   },
   "talk": {
    "CH": "Which parts of these stories come from the Bible, and which did Lucado imagine? Why might he add to the story?",
    "PR": "What do the lonely or burnt-out characters most need from other people?",
-   "JW": "How does Lucado's Joseph compare with Joseph in Matthew 1?",
+   "JW": "This is a Christian telling of the story; what does Joseph's choice to stand by Mary show about keeping faith with family?",
    "MU": "What does the Qur'an say about Mary and the birth of Isa, and where does this book differ?",
    "DH": "How do the characters let go of pride or despair?",
    "SE": "Why do you think stories reach people that arguments don't?"
@@ -1639,10 +1728,10 @@
     "Heavy themes; problems are solved by one man's kindness and providence."
    ],
    "JW": [
-    "C",
-    "Significant",
-    "Choosing life, caring for the vulnerable and condemning drunkenness.",
-    "A Christmas pageant and Christmas Day frame the story, which Witnesses do not celebrate."
+    "B",
+    "Discuss",
+    "Choosing life, which Jewish teaching holds sacred, and caring for a neglected child.",
+    "A Christian Christmas frame with a church pageant and a heavenly visitor; a suicide plan and grief for adult readers."
    ],
    "MU": [
     "B",
@@ -1705,6 +1794,24 @@
     "Significant",
     "Choosing life and caring for the vulnerable.",
     "A Christmas story from pageant to Christmas Day."
+   ],
+   "Catholic": [
+    "A",
+    "Discuss",
+    "A heavenly messenger who guards a man in despair (Catechism 336), and a life turned to serving others.",
+    "A detailed suicide plan; the Church calls suicide gravely wrong, while grave distress can lessen responsibility (Catechism 2281-2282)."
+   ],
+   "Reform Jewish": [
+    "B",
+    "Discuss",
+    "Choosing life and caring for a neglected child.",
+    "A Christian Christmas frame with an angel; suicide and grief for adult readers."
+   ],
+   "Latter-day Saint": [
+    "A",
+    "Discuss",
+    "A Salt Lake City story by a Latter-day Saint author: ministering to others, and alcohol shown as ruinous, in line with the Word of Wisdom.",
+    "A suicide plan is described. Reviewers read Gabriel as an angel; one plot summary says he is Paul's late son, which is not confirmed."
    ]
   },
   "talk": {
@@ -1914,10 +2021,10 @@
     "Little to raise."
    ],
    "JW": [
-    "C",
-    "Significant",
-    "Greed mocked and friendship valued.",
-    "Christmas, Santa and Hanukkah celebrations throughout."
+    "B",
+    "Minor",
+    "A Jewish best friend's Hanukkah party shown warmly; greed gently mocked.",
+    "Mostly Christmas, Santa and presents; families decide whether to read it as a neighbor's custom."
    ],
    "MU": [
     "B",
@@ -1980,6 +2087,18 @@
     "Significant",
     "Greed shown as foolish.",
     "Christmas and Hanukkah celebrations are the subject."
+   ],
+   "Catholic": [
+    "A",
+    "Minor",
+    "Greed outgrown; family and friends matter more than gadgets.",
+    "Santa and presents with no Nativity reported."
+   ],
+   "Reform Jewish": [
+    "A",
+    "Minor",
+    "A Jewish best friend's Hanukkah party shown warmly; greed gently mocked.",
+    "Mostly a Christmas book."
    ]
   },
   "talk": {
@@ -2231,10 +2350,10 @@
     "Little to raise."
    ],
    "JW": [
-    "C",
-    "Significant",
-    "Honest work and family loyalty.",
-    "Christmas setting throughout, with casual worldly attitudes and some language."
+    "B",
+    "Minor",
+    "Honest work, family repair and the worth of real books.",
+    "Dating, kissing, some swearing and a revealed wartime affair, in a Christmas setting."
    ],
    "MU": [
     "B",
@@ -2297,6 +2416,18 @@
     "Significant",
     "Honesty and hard work.",
     "Christmas setting and worldly romance."
+   ],
+   "Catholic": [
+    "B",
+    "Minor",
+    "Honest work, reconciled sisters, and a sincere man of quiet faith chosen over a showman.",
+    "Casual dating, some swearing, and a wartime affair revealed."
+   ],
+   "Reform Jewish": [
+    "A",
+    "Minor",
+    "Honest work, family repair and the worth of real books.",
+    "Christmas is the backdrop; some adult language."
    ]
   },
   "talk": {
@@ -2516,10 +2647,10 @@
     "Little to raise."
    ],
    "JW": [
-    "B",
-    "Discuss",
-    "Truth-seeking and justice.",
-    "Set in Christmas week with a tree and Christmas customs, which Witnesses do not keep; murder as entertainment."
+    "A",
+    "Minor",
+    "Truth-seeking, justice and honoring a parent.",
+    "Christmas week is the backdrop; murder as puzzle entertainment."
    ],
    "MU": [
     "A",
@@ -2582,6 +2713,18 @@
     "Discuss",
     "Truth and justice.",
     "A Christmas-week setting with Christmas customs."
+   ],
+   "Catholic": [
+    "B",
+    "Minor",
+    "Justice pursued patiently and a son honoring a difficult mother; Christie's Poirot is a Belgian Catholic.",
+    "Two murders as puzzle entertainment."
+   ],
+   "Reform Jewish": [
+    "A",
+    "Minor",
+    "Truth-seeking, justice and family duty.",
+    "Christmas week is only the backdrop."
    ]
   },
   "talk": {

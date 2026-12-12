@@ -274,6 +274,24 @@
     "Significant",
     "Family love and honesty.",
     "Built around a Christmas celebration, which Witnesses do not keep because they teach its customs have non-Christian origins; sexual talk and drug references."
+   ],
+   "Catholic": [
+    "C",
+    "Discuss",
+    "Family love, forgiveness of a guest's blunder, devoted care for a dying mother.",
+    "Affirms a same-sex partnership and adoption, which Catholic teaching does not, while asking respect for every person (CCC 2357-2359); unmarried couples share beds; pot and drunkenness."
+   ],
+   "Reform Jewish": [
+    "A",
+    "Minor",
+    "A gay son and his partner embraced, as the Reform movement affirms; a family facing death.",
+    "Drinking, pot and frank sexual talk."
+   ],
+   "Orthodox Jewish": [
+    "C",
+    "Discuss",
+    "Honoring a dying mother and family gathered.",
+    "Affirms a same-sex partnership, which halakha does not permit; frank sexual talk."
    ]
   },
   "talk": {
@@ -599,6 +617,30 @@
     "Significant",
     "Honesty and family reconciliation.",
     "Built around Christmas, which Witnesses do not keep, and a same-sex romance contrary to their teaching."
+   ],
+   "Catholic": [
+    "D",
+    "Significant",
+    "Honesty over hypocrisy; parents rethink pressure on their children.",
+    "The Catechism holds marriage to be between a man and a woman while asking respect for every person (CCC 1601, 2357-2359); the film ends in a same-sex engagement."
+   ],
+   "Reform Jewish": [
+    "A",
+    "Minor",
+    "A coming-out story; the Reform movement affirms LGBTQ Jews and same-sex marriage.",
+    "A Christmas-family setting; drinking."
+   ],
+   "Orthodox Jewish": [
+    "D",
+    "Significant",
+    "Honesty and family reconciliation.",
+    "Orthodox halakha forbids same-sex intimacy (Leviticus 18:22) and does not recognize same-sex marriage; the film's happy ending is an engagement."
+   ],
+   "Conservative Jewish": [
+    "B",
+    "Discuss",
+    "Honesty and family repair; the movement's law committee approved same-sex wedding rites in 2012.",
+    "Views vary by congregation; sex before marriage implied; a Christmas setting; drinking."
    ]
   },
   "talk": {
@@ -907,6 +949,18 @@
     "Significant",
     "Loyalty.",
     "A Christmas party, which Witnesses do not keep, plus drunkenness, drugs and sexual immorality."
+   ],
+   "Catholic": [
+    "F",
+    "Significant",
+    "Loyalty to coworkers and a sister reconciled.",
+    "Celebrates drunkenness, cocaine, sexual license and nudity at a Christmas party."
+   ],
+   "Reform Jewish": [
+    "D",
+    "Significant",
+    "Coworkers standing by each other.",
+    "Drug use, sexual license and reckless driving celebrated."
    ]
   },
   "talk": {
@@ -1189,6 +1243,18 @@
     "Significant",
     "Loyalty to friends.",
     "Built around Christmas, which Witnesses do not keep, plus drugs and sexual content."
+   ],
+   "Catholic": [
+    "D",
+    "Significant",
+    "Friendship, grief faced, and a man growing up to be a father; the ending rewards commitment, not the binge.",
+    "High on drugs, Isaac vomits on the church floor during Midnight Mass and flees, played for laughs in a sacred place; heavy drug use treated as comedy with few costs; nudity and constant profanity."
+   ],
+   "Reform Jewish": [
+    "C",
+    "Significant",
+    "A Jewish lead's affectionate outsider view of Christmas Eve; loyal friendship and a man readying for fatherhood.",
+    "Drug use rewarded with laughs; a joke about blame for the crucifixion; nudity and profanity. Adults only."
    ]
   },
   "talk": {
@@ -1354,6 +1420,11 @@
     "Consumerism",
     2,
     "Critiqued"
+   ],
+   [
+    "Islamic",
+    4,
+    "Explored"
    ]
   ],
   "axes": [
@@ -1503,6 +1574,18 @@
     "Minor",
     "A joyful retelling of the Nativity of Christ.",
     "A Western school setting with pop songs; Orthodox families keeping the Nativity fast or January 7 will mark the feast differently."
+   ],
+   "Catholic": [
+    "A",
+    "Minor",
+    "A Catholic primary school's nativity play; a lie confessed and put right.",
+    "The Nativity staged with pop songs and comedy; faith is more backdrop than subject."
+   ],
+   "Reform Jewish": [
+    "B",
+    "Discuss",
+    "Honesty, effort and community.",
+    "A Christian nativity play is the heart of it; families decide how to share it."
    ]
   },
   "talk": {
@@ -1801,6 +1884,18 @@
     "Discuss",
     "Family love and friendship.",
     "Centered on celebrating Christmas and Santa, which Witnesses do not keep."
+   ],
+   "Catholic": [
+    "B",
+    "Minor",
+    "Family togetherness and hospitality to difficult friends.",
+    "Christmas without its Christian meaning; crude humor."
+   ],
+   "Reform Jewish": [
+    "A",
+    "Minor",
+    "A family making its own traditions; secular customs.",
+    "Little to raise."
    ]
   },
   "talk": {
@@ -2080,6 +2175,18 @@
     "Discuss",
     "Diligence and service.",
     "Celebrates Christmas and Santa; Witnesses do not celebrate Christmas, teaching that its customs have non-Christian origins."
+   ],
+   "Catholic": [
+    "B",
+    "Minor",
+    "Humble, faithful work for a child.",
+    "Santa-centered with no Nativity."
+   ],
+   "Reform Jewish": [
+    "A",
+    "Minor",
+    "Duty and mentoring; a secular Santa fantasy.",
+    "Little to raise."
    ]
   },
   "talk": {
@@ -2351,6 +2458,18 @@
     "Discuss",
     "Family love.",
     "Celebrates Christmas customs; Witnesses do not celebrate Christmas, teaching that its customs have non-Christian origins."
+   ],
+   "Catholic": [
+    "B",
+    "Minor",
+    "Sisters reconciled; family love.",
+    "Christmas customs with no Christian meaning; franchise marketing."
+   ],
+   "Reform Jewish": [
+    "A",
+    "Minor",
+    "A Jewish family's Hanukkah is shown warmly among many traditions.",
+    "Little to raise."
    ]
   },
   "talk": {
@@ -2634,6 +2753,18 @@
     "Discuss",
     "Honesty and loyalty.",
     "Christmas celebrations are the setting; Witnesses do not celebrate Christmas, teaching that its customs have non-Christian origins."
+   ],
+   "Catholic": [
+    "A",
+    "Minor",
+    "Honesty after deception and courtship toward marriage.",
+    "No faith content."
+   ],
+   "Reform Jewish": [
+    "A",
+    "Minor",
+    "Honesty and duty; a secular holiday romance.",
+    "Little to raise."
    ]
   },
   "talk": {
@@ -2935,6 +3066,24 @@
     "Significant",
     "Family peace.",
     "Built around celebrating Christmas; Witnesses do not celebrate Christmas, teaching that its customs have non-Christian origins; suggestive humor."
+   ],
+   "Catholic": [
+    "C",
+    "Discuss",
+    "Fathers reconciling and putting children first.",
+    "Two young girls get drunk on spiked eggnog before a live nativity, a grandfather's womanizing and crude humor, all played for laughs."
+   ],
+   "Reform Jewish": [
+    "B",
+    "Minor",
+    "Fathers and grandfathers making peace; a secular-customs comedy.",
+    "Suggestive humor; young girls drunk for laughs."
+   ],
+   "Baptist": [
+    "C",
+    "Discuss",
+    "Fathers learning humility for their children.",
+    "Two young girls sneak spiked eggnog and are drunk at the live nativity, played for laughs with little cost beyond their parents' frustration; many Baptists abstain from alcohol."
    ]
   },
   "talk": {
@@ -3243,6 +3392,18 @@
     "Discuss",
     "Family love and courage.",
     "A Santa-and-Christmas fantasy; Witnesses do not celebrate Christmas, teaching that its customs have non-Christian origins."
+   ],
+   "Catholic": [
+    "B",
+    "Minor",
+    "Compassion for a grieving, disabled boy; a bully forgiven.",
+    "Santa magic and belief stand in for faith."
+   ],
+   "Reform Jewish": [
+    "A",
+    "Minor",
+    "A disabled hero, family love and forgiveness; a secular Santa fantasy.",
+    "A menacing hunter shoots William's dad."
    ]
   },
   "talk": {
@@ -3511,6 +3672,18 @@
     "Discuss",
     "Courage and kindness.",
     "A Santa-and-Christmas legend; Witnesses do not celebrate Christmas, teaching that its customs have non-Christian origins."
+   ],
+   "Catholic": [
+    "B",
+    "Minor",
+    "Kindness, courage and a star to follow.",
+    "A Santa origin story with no Nativity."
+   ],
+   "Reform Jewish": [
+    "A",
+    "Minor",
+    "Courage and kindness; a secular Santa legend.",
+    "Little to raise."
    ]
   },
   "talk": {

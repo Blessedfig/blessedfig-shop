@@ -249,6 +249,30 @@
     "Significant",
     "Honest work and care for animals.",
     "Witnesses do not celebrate Christmas, holding that its customs, including Santa, have non-Christian origins; the whole book is a Santa story."
+   ],
+   "Catholic": [
+    "B",
+    "Minor",
+    "Faithful daily work, care for animals and carols sung at home; Catholic teaching treats food and drink in moderation as good gifts.",
+    "Father Christmas with no trace of Saint Nicholas the bishop or the Nativity; the cheerful brandy, ale and cigar are worth a word on temperance."
+   ],
+   "Reform Jewish": [
+    "A",
+    "Minor",
+    "A secular, comic Father Christmas with no religious claims; honest work and a warm home.",
+    "A Christmas custom outside Jewish tradition; many Reform families enjoy secular customs, and each family decides."
+   ],
+   "Baptist": [
+    "C",
+    "Discuss",
+    "Faithful work and kindness to animals.",
+    "Many Baptists abstain from alcohol, and here drinking and smoking are the hero's cheerful reward, drawn panel by panel in a children's book."
+   ],
+   "Seventh-day Adventist": [
+    "C",
+    "Discuss",
+    "Diligent work and care for animals.",
+    "Adventists teach healthful living free of alcohol and tobacco, which the book shows as treats; a Santa story with no Nativity."
    ]
   },
   "talk": {
@@ -498,6 +522,18 @@
     "Significant",
     "Helping others.",
     "Witnesses do not celebrate Christmas or keep the Santa custom, which is the whole story."
+   ],
+   "Catholic": [
+    "B",
+    "Minor",
+    "Stepping up to help and giving generously, which fits the season's charity.",
+    "Santa stands in for the season's meaning with no Nativity or Saint Nicholas; families can add the Christian story themselves."
+   ],
+   "Reform Jewish": [
+    "A",
+    "Minor",
+    "A secular Santa story about helping and giving, with no religious claims.",
+    "A Christmas custom outside Jewish tradition; families decide how much to join in."
    ]
   },
   "talk": {
@@ -749,6 +785,18 @@
     "Significant",
     "Helpfulness.",
     "Witnesses do not celebrate Christmas or keep the Santa custom, which is the whole story."
+   ],
+   "Catholic": [
+    "B",
+    "Minor",
+    "Every creature has a gift to offer, a gentle echo of the goodness of creation.",
+    "Santa-centered with no Nativity or Saint Nicholas."
+   ],
+   "Reform Jewish": [
+    "A",
+    "Minor",
+    "A playful secular book about misheard words and belonging.",
+    "A Christmas custom outside Jewish tradition; families decide how much to join in."
    ]
   },
   "talk": {
@@ -1001,6 +1049,30 @@
     "Significant",
     "Kindness to an older woman.",
     "Witnesses do not celebrate Christmas, and the book also features magic, which they reject."
+   ],
+   "Catholic": [
+    "A",
+    "Minor",
+    "An Italian Catholic village keeping Christmas Eve together; dePaola, a Catholic, shows the feast as a time to set magic aside and give.",
+    "The Catechism (2117) rejects magic and charms; the heroine practises them the rest of the year, though she lays them down for the feast."
+   ],
+   "Reform Jewish": [
+    "A",
+    "Minor",
+    "Neighbors honoring an old woman and sharing a feast; the Christmas content is customs, not doctrine.",
+    "A Christmas setting outside Jewish tradition."
+   ],
+   "Pentecostal / Charismatic": [
+    "B",
+    "Discuss",
+    "Generosity and a feast for neighbors; the heroine sets magic aside for Christmas.",
+    "Some Pentecostal families avoid stories with a kindly witch heroine, seeing charms as real spiritual danger."
+   ],
+   "Seventh-day Adventist": [
+    "B",
+    "Discuss",
+    "Neighbors' generosity matters more than shortcuts or magic.",
+    "Adventists caution against magic and spiritualism; the heroine's charms are presented warmly."
    ]
   },
   "talk": {
@@ -1258,6 +1330,18 @@
     "Discuss",
     "Marital love and unselfishness, which Witnesses value.",
     "The story centers on Christmas gift-giving, a custom Witnesses do not keep."
+   ],
+   "Catholic": [
+    "S",
+    "Minor",
+    "Self-giving love between husband and wife, a picture of marriage as mutual gift; the close points to the Magi of Epiphany.",
+    "Little to raise."
+   ],
+   "Reform Jewish": [
+    "A",
+    "Minor",
+    "Devotion in marriage and love above possessions; the Christmas setting is mostly secular.",
+    "The closing comparison to the Magi and the Christ child is a Christian frame."
    ]
   },
   "talk": {
@@ -1537,6 +1621,18 @@
     "Discuss",
     "Generosity and neighborliness.",
     "Witnesses do not celebrate Christmas; the book treats skipping it as a fault to be overcome."
+   ],
+   "Catholic": [
+    "A",
+    "Minor",
+    "A costly gift to a neighbor facing cancer, and generosity over thrift.",
+    "Christmas is decorations, parties and charity drives; the Nativity and worship are barely in view."
+   ],
+   "Reform Jewish": [
+    "B",
+    "Discuss",
+    "Kindness to a family in trouble and a sharp satire of holiday spending.",
+    "The neighbors' pressure to decorate is rewarded; families who don't keep Christmas may want to talk about that pressure."
    ]
   },
   "talk": {
@@ -1690,6 +1786,11 @@
     "Might makes right",
     4,
     "Critiqued"
+   ],
+   [
+    "Islamic",
+    7,
+    "Explored"
    ]
   ],
   "axes": [
@@ -1839,6 +1940,24 @@
     "Minor",
     "Witnesses read and teach this account as Bible truth.",
     "They do not celebrate Christmas, noting that shepherds in the fields point away from a December birth."
+   ],
+   "Catholic": [
+    "S",
+    "Minor",
+    "The Gospels of Christmas Masses, the Annunciation and Our Lady's Magnificat, the source of the crèche and the Hail Mary's opening words.",
+    "Little to raise; children may ask about the Holy Innocents, whom the Church honors on December 28."
+   ],
+   "Reform Jewish": [
+    "C",
+    "Discuss",
+    "Jewish figures, Temple customs and Hebrew prophecy treated with reverence.",
+    "A Christian story whose claims about Jesus Reform Judaism does not share; families decide how to share it."
+   ],
+   "Anglican / Episcopal": [
+    "S",
+    "Minor",
+    "Four of the nine lessons in the Festival of Nine Lessons and Carols come from these chapters.",
+    "Little to raise."
    ]
   },
   "talk": {
@@ -2145,6 +2264,24 @@
     "Significant",
     "Honest affection and simple living.",
     "The film celebrates Christmas, Easter, Lincoln's Birthday and the Fourth of July, holidays and patriotic observances Witnesses do not keep."
+   ],
+   "Catholic": [
+    "B",
+    "Minor",
+    "Honest love, a simple life, and songs for Christmas and Easter.",
+    "Drunkenness and deceit played for laughs; the blackface number mocks people whose dignity the Church upholds."
+   ],
+   "Reform Jewish": [
+    "B",
+    "Discuss",
+    "Irving Berlin, a Jewish composer, wrote its secular holiday songs, including White Christmas; faithful love wins.",
+    "The blackface number and sung slur; a Christian and American holiday calendar."
+   ],
+   "Historically Black Protestant": [
+    "D",
+    "Significant",
+    "Honest love and a simple, hospitable home; the housekeeper Mamie's counsel at Thanksgiving sends Jim to win Linda back.",
+    "A full blackface number with a racial slur sung as comedy, in which Mamie, the film's main Black character, also sings; some broadcasts cut the number."
    ]
   },
   "talk": {
@@ -2437,6 +2574,18 @@
     "Significant",
     "Linus reads Luke 2 from the Bible and the special criticizes materialism.",
     "Witnesses do not celebrate Christmas; the special is about rescuing its celebration, with a pageant and a decorated tree."
+   ],
+   "Catholic": [
+    "S",
+    "Minor",
+    "Luke 2 read aloud as the answer, the Gospel of Christmas night; mercy to the outcast and a turn from consumerism.",
+    "Little to raise."
+   ],
+   "Reform Jewish": [
+    "C",
+    "Discuss",
+    "A critique of commercial Christmas and kindness to a lonely child.",
+    "The answer is the Christian announcement of Christ the Lord, which Reform Judaism does not share; a Christian story, and families decide how to share it."
    ]
   },
   "talk": {
@@ -2741,6 +2890,24 @@
     "Significant",
     "Family loyalty.",
     "Witnesses do not celebrate Christmas, and the film's profanity, innuendo and drunkenness run against their standards for entertainment."
+   ],
+   "Catholic": [
+    "C",
+    "Discuss",
+    "Bearing with difficult family, and the family together at the end.",
+    "Jesus's name used as a curse (the Catechism counts it against the second commandment), a lustful daydream, drunkenness and a kidnapping rewarded."
+   ],
+   "Reform Jewish": [
+    "B",
+    "Discuss",
+    "A secular satire of the perfect-holiday chase; family patience.",
+    "Crude jokes, language and a crime rewarded; a Christmas setting."
+   ],
+   "Anabaptist (Mennonite, Amish, Brethren)": [
+    "D",
+    "Discuss",
+    "Patience with family; Clark's lavish display is mocked, which fits a love of simplicity.",
+    "Cursing, drunkenness, a lustful daydream and violent slapstick are the entertainment, and a kidnapping is rewarded."
    ]
   },
   "talk": {
@@ -3050,6 +3217,24 @@
     "Significant",
     "Kindness to the lonely.",
     "Witnesses do not celebrate Christmas or keep the Santa custom, which the film treats as the heart of belief."
+   ],
+   "Catholic": [
+    "B",
+    "Minor",
+    "Courage, kindness to the lonely and a sense of wonder that can open toward faith.",
+    "Belief is aimed at Santa, not God, and Santa appears without Saint Nicholas or the Nativity."
+   ],
+   "Reform Jewish": [
+    "B",
+    "Minor",
+    "Kindness to a lonely child and courage, in a secular Santa story.",
+    "Belief in Santa is the film's virtue; a Christmas custom families may or may not share."
+   ],
+   "Seventh-day Adventist": [
+    "B",
+    "Minor",
+    "Courage and kindness to a lonely child.",
+    "A ghostly hobo appears and vanishes (a deleted scene calls him a dead man's ghost); Adventists teach the dead sleep until the resurrection."
    ]
   },
   "talk": {
@@ -3359,6 +3544,30 @@
     "Significant",
     "Protecting one's family.",
     "Witness publications counsel avoiding entertainment that dwells on violence, profanity and immorality; Christmas is only the setting."
+   ],
+   "Catholic": [
+    "B",
+    "Discuss",
+    "Risking one's life to defend the innocent, which the Catechism treats as legitimate defense (2265), and a husband fighting for his marriage.",
+    "Profanity including Jesus's name, nudity and cocaine; Christmas is only the setting."
+   ],
+   "Reform Jewish": [
+    "B",
+    "Minor",
+    "Saving lives and keeping faith with a spouse.",
+    "Graphic violence, profanity, nudity and drug use; a Christmas setting."
+   ],
+   "Historically Black Protestant": [
+    "B",
+    "Discuss",
+    "Sgt. Al Powell is a decent family man and the hero's one true ally, who regains his courage.",
+    "Heavy violence, profanity including God's name, nudity and cocaine."
+   ],
+   "Anabaptist (Mennonite, Amish, Brethren)": [
+    "D",
+    "Significant",
+    "Courage to protect others and saving a marriage.",
+    "Killing is the hero's method and the audience's thrill, against the nonresistance Mennonite confessions teach (1995 Confession, Article 22)."
    ]
   },
   "talk": {
@@ -3514,6 +3723,11 @@
     "Consumerism",
     4,
     "Critiqued"
+   ],
+   [
+    "Transhumanism",
+    4,
+    "Critiqued"
    ]
   ],
   "axes": [
@@ -3656,6 +3870,18 @@
     "Significant",
     "Kindness and family loyalty.",
     "Witnesses do not celebrate Christmas or keep the Santa custom, which is the whole film."
+   ],
+   "Catholic": [
+    "B",
+    "Minor",
+    "Compassion and paying attention to what people really need.",
+    "Santa as a family dynasty with no Saint Nicholas or Nativity; Christmas spirit is a job, not a feast of Christ."
+   ],
+   "Reform Jewish": [
+    "A",
+    "Minor",
+    "A secular comedy about kindness and fairness.",
+    "A Christmas and Santa film; families decide how much to join in."
    ]
   },
   "talk": {

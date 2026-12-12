@@ -276,6 +276,18 @@
     "Discuss",
     "Courage and protecting life.",
     "Christmas Eve is only the setting, but Witness publications counsel against entertainment that dwells on violence and profanity."
+   ],
+   "Catholic": [
+    "B",
+    "Minor",
+    "A man who will not buy his family's safety with strangers' lives; the Church teaches that defending the innocent is a grave duty.",
+    "Graphic violence as entertainment; an unmarried couple expecting a child, shown as normal; 'goddamn'; Christmas Eve only as the setting."
+   ],
+   "Reform Jewish": [
+    "B",
+    "Minor",
+    "Saving life above almost everything, and an ordinary man who takes responsibility; Christmas Eve is only the backdrop.",
+    "Bloody violence and profanity."
    ]
   },
   "talk": {
@@ -582,6 +594,18 @@
     "Discuss",
     "Family love and respect between generations.",
     "Set at Christmas and ends with Christmas greetings; Witnesses do not celebrate Christmas, teaching that its customs have non-Christian origins."
+   ],
+   "Catholic": [
+    "A",
+    "Minor",
+    "Honoring father and mother, and parents' self-giving love; the Church calls the family a domestic church.",
+    "Teen drinking that the swapped parents join; siblings pushed into a kiss as a gag; deception played for laughs."
+   ],
+   "Reform Jewish": [
+    "A",
+    "Minor",
+    "Peace in the home and generations learning to understand each other; secular Christmas customs only.",
+    "A teen party with drinking."
    ]
   },
   "talk": {
@@ -918,6 +942,18 @@
     "Discuss",
     "Generosity and neighborly love.",
     "Santa is presented to children as literally real, and the Nativity is parodied."
+   ],
+   "Catholic": [
+    "C",
+    "Discuss",
+    "Generosity, care for a lonely boy and a grieving widow, and a town that helps one another.",
+    "The school Nativity, the crib scene Catholics keep in churches and homes since St Francis, is played for jokes (a watermelon Christ Child); Santa, not Christ, is the magic at the center."
+   ],
+   "Reform Jewish": [
+    "B",
+    "Minor",
+    "Kindness, generosity and a town pulling together; mostly secular customs.",
+    "Santa and a school Nativity play are central; families decide how to share a Christmas story."
    ]
   },
   "talk": {
@@ -1215,6 +1251,24 @@
     "Discuss",
     "Truthfulness in words.",
     "Celebrates Christmas, including a Christmas Mass; Witnesses do not celebrate Christmas, teaching that its customs have non-Christian origins; lying, an accidental high and an affair are played for laughs."
+   ],
+   "Catholic": [
+    "C",
+    "Discuss",
+    "Ends in marriage; a father's gift of the family home.",
+    "An accidentally high woman improvises the Nativity reading at a Christmas Eve service and the priest praises her; cohabitation, an affair played for comedy, God's name misused often, and lies rewarded."
+   ],
+   "Reform Jewish": [
+    "C",
+    "Minor",
+    "A first love and a family home; Christmas as the setting.",
+    "Lies carry little cost, which runs against the Jewish stress on honesty; an affair and an accidental high played for laughs."
+   ],
+   "Baptist": [
+    "C",
+    "Discuss",
+    "Ends in marriage.",
+    "Many Baptists abstain from alcohol and oppose drug use; here an 18-year-old blackmails adults into buying him alcohol, and a woman accidentally high on THC gummies is praised for her reading at a Christmas Eve service; cohabitation and lying rewarded."
    ]
   },
   "talk": {
@@ -1505,6 +1559,18 @@
     "Discuss",
     "Forgiveness and overcoming envy.",
     "Celebrates Christmas and Santa; Witnesses do not celebrate Christmas, teaching that its customs have non-Christian origins."
+   ],
+   "Catholic": [
+    "A",
+    "Minor",
+    "Envy, one of the capital sins, repented; forgiveness freely given; comfort for a grieving mother.",
+    "Little faith content; Christmas magic in the background."
+   ],
+   "Reform Jewish": [
+    "A",
+    "Minor",
+    "Overcoming envy and comforting a grieving family; secular Christmas customs.",
+    "Little to raise."
    ]
   },
   "talk": {
@@ -1808,6 +1874,24 @@
     "Discuss",
     "Family unity and peace with neighbors.",
     "Centered on Christmas decorations and Santa; Witnesses do not celebrate Christmas, teaching that its customs have non-Christian origins."
+   ],
+   "Catholic": [
+    "B",
+    "Minor",
+    "A father who repents of pride; his and his wife's wedding rings complete the count; amends with a neighbor.",
+    "Santa as the moral authority; a character's 'Jesus Christ, no' dismisses Christmas's religious meaning; God's name misused often; crude jokes."
+   ],
+   "Reform Jewish": [
+    "A",
+    "Minor",
+    "A family that tells the truth and works together; secular Christmas customs.",
+    "Crude jokes and mild profanity."
+   ],
+   "Historically Black Protestant": [
+    "B",
+    "Minor",
+    "A loving Black family led by a father who confesses his failure; marriage and family dignity at the center; a Black director, Reginald Hudlin, and a Black Santa, David Alan Grier.",
+    "God's name misused nearly 25 times; Christmas's religious meaning brushed aside."
    ]
   },
   "talk": {
@@ -2115,6 +2199,24 @@
     "Discuss",
     "Truthfulness in business.",
     "Set at Christmas; Witnesses do not celebrate Christmas, teaching that its customs have non-Christian origins; casual sex and heavy drinking."
+   ],
+   "Catholic": [
+    "C",
+    "Discuss",
+    "Honesty at real cost; a father and son reconciled. The Church does not forbid wine, only drunkenness.",
+    "The romance begins with sex on the first night and is rewarded; a character's drinking problem played as a joke."
+   ],
+   "Reform Jewish": [
+    "B",
+    "Minor",
+    "Honest dealing in business over profit; Christmas is only the backdrop.",
+    "A romance that starts with a one-night stand."
+   ],
+   "Baptist": [
+    "D",
+    "Discuss",
+    "Truthfulness in business.",
+    "Many Baptists abstain from alcohol, and here champagne is the setting and the business; sex outside marriage starts the romance."
    ]
   },
   "talk": {
@@ -2246,6 +2348,11 @@
     "Consumerism",
     3,
     "Explored"
+   ],
+   [
+    "Transhumanism",
+    4,
+    "Critiqued"
    ]
   ],
   "axes": [
@@ -2417,6 +2524,18 @@
     "Discuss",
     "Fatherhood and marriage.",
     "Santa is told as literally real and the season has no reference to Christ."
+   ],
+   "Catholic": [
+    "B",
+    "Minor",
+    "Fatherhood, a son forgiven, and mercy over the letter of the law.",
+    "Santa with no tie to Saint Nicholas or Christ; a divorced man's remarriage presented simply; a marriage required by magic rules and arranged in days."
+   ],
+   "Reform Jewish": [
+    "B",
+    "Minor",
+    "Fatherhood and family peace; secular Santa customs.",
+    "A Christmas built around Santa, told as literally real; families decide how to share it."
    ]
   },
   "talk": {
@@ -2546,6 +2665,11 @@
    [
     "Jewish",
     4,
+    "Explored"
+   ],
+   [
+    "Islamic",
+    6,
     "Explored"
    ]
   ],
@@ -2731,6 +2855,24 @@
     "Discuss",
     "Draws on the Bible account of Jesus' birth.",
     "Uses non-biblical apocrypha; Witnesses do not celebrate Christmas or hold the Catholic view of Mary."
+   ],
+   "Catholic": [
+    "B",
+    "Discuss",
+    "Mary's yes, Joseph's loyalty, and Joachim and Anne and Mary's presentation in the Temple, which the Church keeps as feasts.",
+    "Invented Lucifer scenes; Mary shown in labor pains, while the Church holds that Christ's birth left her virginal integrity intact (CCC 499) and many Catholic writers hold it was painless; the Magnificat omitted; graphic violence."
+   ],
+   "Reform Jewish": [
+    "C",
+    "Discuss",
+    "Jewish Temple life and customs shown with care, with some Hebrew.",
+    "A Christian story; Reform Judaism does not hold Jesus to be the Messiah, and families decide how to share it; the priests are harsh; graphic violence."
+   ],
+   "Non-denominational Evangelical": [
+    "B",
+    "Discuss",
+    "The Gospel birth accounts honored, and Mary and Joseph's faith under threat.",
+    "Much of the story comes from the Protoevangelium of James, a second-century writing outside the Bible that Protestants do not accept as Scripture; Joseph's dream from Matthew 1 is not shown; invented scenes with Lucifer."
    ]
   },
   "talk": {
@@ -2854,6 +2996,11 @@
    [
     "Jewish",
     3,
+    "Explored"
+   ],
+   [
+    "Islamic",
+    5,
     "Explored"
    ]
   ],
@@ -3004,6 +3151,24 @@
     "Discuss",
     "A Bible-based Nativity without Santa.",
     "A Christmas concert; Witnesses do not celebrate Christmas, teaching that its customs have non-Christian origins."
+   ],
+   "Catholic": [
+    "A",
+    "Discuss",
+    "The Incarnation shown with humility; an older Mary prays her Magnificat; Catholic songwriter Matt Maher is among the performers.",
+    "Mary labors in pain, while the Church holds that Christ's birth left her virginal integrity intact (CCC 499) and many Catholic writers hold it was painless; evangelical worship rather than liturgy."
+   ],
+   "Reform Jewish": [
+    "C",
+    "Minor",
+    "A respectful Jewish setting.",
+    "A Christian worship event; Reform Judaism does not hold Jesus to be the Messiah, and families decide how to share it."
+   ],
+   "Non-denominational Evangelical": [
+    "S",
+    "Minor",
+    "A Nativity that follows Luke's account, talks on the names of God, and contemporary worship from artists such as Phil Wickham, for KING & COUNTRY and Brandon Lake.",
+    "Scenes imagined between the verses, such as Mary Magdalene's visit to an older Mary; families may compare them with Luke 1-2."
    ]
   },
   "talk": {
