@@ -712,7 +712,7 @@ const TF_HELLO = [
     'Hello, hello!',
   ],
   [
-    'Hey! Nice day to ride.',
+    '@spring,leafout,early,summer,late,color,bare|Hey! Nice day to ride.',
     'Hi! Just fixing my chain.',
     "On your left! Oh, I'm stopped. Hi.",
     'Hey there. Good roads today.',
@@ -924,7 +924,7 @@ const TF_QUIP = [
   ],
   [
     'Flat streets, quiet mornings. Good biking town.',
-    'Watch out for the potholes after the thaw.',
+    '@spring,leafout|Watch out for the potholes after the thaw.',
     'Brakes squeak. Gotta oil that.',
   ],
   [
@@ -1187,7 +1187,8 @@ function tfTalk(n) {
     const s = tfPickS(n, TF_SEAS[TF_SEASON()] || TF_SEAS.summer, 10);
     if (s) pool.push(s);
   }
-  pool.push(tfPick(n, TF_QUIP[n.fl], 11));
+  const quip = tfPickS(n, TF_QUIP[n.fl], 11); // season-gated like the hellos (Dec 13)
+  if (quip) pool.push(quip);
   const figLine = tfFill(fm < 60 ? tfPick(n, TF_FIGHERE, 12) : tfPick(n, TF_FIG, 12), V);
   // 3. town talk replaces the extras for about one in four
   const talk = n.topic && (tfPickS(n, TF_TALK[n.topic], 13) || tfPickS(n, TF_TALK.general, 13));

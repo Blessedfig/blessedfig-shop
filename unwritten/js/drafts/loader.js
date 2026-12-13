@@ -13,6 +13,8 @@ const DRAFTS = {
   'r4-world-north': 'Round 4 winner, World of Antigo: Peaceful Valley in winter (World Builder North)',
   'r4-story-shadow': 'Round 4 winner, Stories within: To Be Continued (Story Weaver Shadow)',
   'danny-trim': 'Danny, trimmed, for Christian to read (proposal 24)',
+  'r5-world-south': 'Round 5 winner, World of Antigo: the Techno-Puritan families\' Neighbors\' Feast at the fairgrounds (World Builder South)',
+  'r5-story-shadow': 'Round 5 winner, Stories within: The Clean Copy, the Techno-Puritan House at 836 Fifth (Story Weaver Shadow)',
 };
 const DRAFT_ON = (function () {
   const id = new URLSearchParams(location.search).get('draft');

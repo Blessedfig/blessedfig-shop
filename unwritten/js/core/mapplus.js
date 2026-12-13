@@ -309,7 +309,9 @@ function rideTo(p) {
         '',
         'You ride over to ' + p.name + '.' + (p.note && p.note !== 'OpenStreetMap' ? ' ' + p.note + '.' : ''),
       ],
-    ].concat(first ? [['', 'New place: ' + placesFound() + ' of ' + PL.length + ' found.']] : [])
+    ]
+    // Dec 13 (game bots, round 4): no "N of 56 found" count after a first ride; the Nov 26 UX pass dropped the map's
+    // counter for the same reason (ux.js). G.visited is still kept for the map legend.
   );
 }
 
