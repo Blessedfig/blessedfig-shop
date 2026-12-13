@@ -479,6 +479,19 @@ function drawNight() {
     wc = [255, 214, 176],
     col = [0, 1, 2].map(i => Math.round(255 + (n[i] - 255) * d + (wc[i] - 255) * w * (1 - d) * 0.6));
   ctx.fillStyle = `rgb(${col})`;
+  if (d > 0.15 && typeof G !== 'undefined' && G) {
+    // enough light to see your own way: the night tint thins to a pool around the kid. Multiply keeps his dark outline
+    // (an additive glow drawn over him washed it out; game bots, Dec 13)
+    const px = (G.x + 0.5 - camX) * T,
+      py = (G.y + 0.5 - camY) * T - 10,
+      a = Math.min(1, (d - 0.15) / 0.4),
+      mid = col.map(v => Math.round(v + (255 - v) * 0.6 * a)),
+      gr = ctx.createRadialGradient(px, py, 0, px, py, 44);
+    gr.addColorStop(0, `rgb(${mid})`);
+    gr.addColorStop(0.35, `rgb(${col.map((v, i) => Math.round((v + mid[i]) / 2))})`);
+    gr.addColorStop(1, `rgb(${col})`);
+    ctx.fillStyle = gr;
+  }
   ctx.fillRect(0, 0, SW, SH);
   if (d > 0.15) {
     ctx.globalCompositeOperation = 'lighter';
@@ -509,11 +522,6 @@ function drawNight() {
         ctx.drawImage(glowImg(30, 'rgba(255,240,200,A)'), sx + ux * 34 - 30, sy + uy * 34 - 30);
         ctx.drawImage(glowImg(6, 'rgba(255,40,30,A)'), sx - ux * 19 - 6, sy - uy * 19 - 6);
       }
-    if (typeof G !== 'undefined' && G) {
-      const px = (G.x + 0.5 - camX) * T,
-        py = (G.y + 0.5 - camY) * T;
-      ctx.drawImage(glowImg(44, 'rgba(150,170,220,A)'), px - 44, py - 54);
-    } // enough light to see your own way
   }
   ctx.restore();
   SKY.lit.length = 0;

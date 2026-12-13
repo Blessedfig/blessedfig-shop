@@ -408,16 +408,15 @@ MODES.walk = {
       }
     }
     // C opens the field menu in THE STORY (battle/hooks.js) and saves in Explore Town, so the hint says which
-    txt(
+    // a dark backing so it reads over snow and sprites (game bots, Dec 13)
+    const hint =
       typeof IS_TOUCH !== 'undefined' && IS_TOUCH
         ? 'HOLD B TO RUN'
-        : 'HOLD X: RUN  M: MAP  N: SKY  C: ' + (typeof isRPG === 'function' && isRPG() ? 'MENU' : 'SAVE'),
-      SW - 4,
-      SH - 10,
-      'rgba(255,255,255,.5)',
-      'right',
-      SMALL
-    );
+        : 'HOLD X: RUN  M: MAP  N: SKY  C: ' + (typeof isRPG === 'function' && isRPG() ? 'MENU' : 'SAVE');
+    ctx.font = SMALL;
+    const hw = Math.ceil(ctx.measureText(hint).width);
+    R(SW - hw - 8, SH - 12, hw + 7, 10, 'rgba(8,10,30,.6)');
+    txt(hint, SW - 4, SH - 10, 'rgba(255,255,255,.85)', 'right', SMALL);
     if (DLG) dlgDraw();
   },
 };

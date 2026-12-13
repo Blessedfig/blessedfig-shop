@@ -8,6 +8,8 @@ const DRAFTS = {
   'r1-story-light': 'Round 1 winner, Stories within: the door in Kingsbury Park (Story Weaver Light)',
   'r2-world-south': 'Round 2 winner, World of Antigo: the library on a December afternoon (World Builder South)',
   'r2-story-shadow': 'Round 2 winner, Stories within: Ten Thousand Strong (Story Weaver Shadow)',
+  'r3-world-south': 'Round 3 winner, World of Antigo: the Kove as a living hub (World Builder South)',
+  'r3-story-shadow': 'Round 3 winner, Stories within: The Man Who Cut the North (Story Weaver Shadow)',
 };
 const DRAFT_ON = (function () {
   const id = new URLSearchParams(location.search).get('draft');

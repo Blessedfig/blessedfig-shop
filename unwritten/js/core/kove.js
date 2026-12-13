@@ -203,7 +203,18 @@ ROOM_HOOK['The Kove'] = {
       ]);
     });
   },
-  look: (Fm, x, y, t) => {
+  look: (Fm, x, y, t, n) => {
+    // the inside mode hands over '#' for these multi-letter props, so read the room's own tile (game bots, Dec 13)
+    if (typeof roomT === 'function' && typeof roomT(Fm, x, y) === 'string' && roomT(Fm, x, y).length > 1) t = roomT(Fm, x, y);
+    if (n) return false; // people answer for themselves
+    // the counter or bakery case: the barista behind it answers
+    if (t === 'kv_ctr' || t === 'kv_case') {
+      const b = Fm.npcs.find(q => q.folk === 'server');
+      if (b && b.talk && Math.abs(b.x - x) <= 3) {
+        b.talk(Fm, b);
+        return true;
+      }
+    }
     const L = {
       kv_board: null,
       kv_menu: 'Three brown menu boards: DRINKS, FOOD, BAKERY.',
