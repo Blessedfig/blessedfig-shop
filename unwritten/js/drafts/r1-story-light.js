@@ -50,7 +50,9 @@ function lightWinter() {
 function lightChime() {
   if (typeof tone !== 'function') return;
   // a music box, a little out of tune: a slow falling major arpeggio
-  [1318.5, 1046.5, 784, 659.3, 784].forEach((f, i) => tone(f * (i === 3 ? 1.006 : 1), 0.9, 'triangle', 0.022, i * 0.32));
+  [1318.5, 1046.5, 784, 659.3, 784].forEach((f, i) =>
+    tone(f * (i === 3 ? 1.006 : 1), 0.9, 'triangle', 0.022, i * 0.32)
+  );
 }
 
 // ---------- drawing: the pocket of summer evening, the door, the fireflies ----------
@@ -222,7 +224,11 @@ extend('drawNight', function (next, ...a) {
       ctx.globalAlpha *= 0.6;
       ctx.drawImage(glowImg(60, 'rgba(255,180,90,A)'), bx - 60, by - 60); // the warm pool, centred on the opening
       for (const [cx, cy] of LIGHT_CRUMBS)
-        ctx.drawImage(glowImg(16, 'rgba(255,190,100,A)'), (cx + 0.5 - camX) * T - 16, (cy + 0.55 - camY) * T - 16); // each tuft, a small warm patch
+        ctx.drawImage(
+          glowImg(16, 'rgba(255,190,100,A)'),
+          (cx + 0.5 - camX) * T - 16,
+          (cy + 0.55 - camY) * T - 16
+        ); // each tuft, a small warm patch
       ctx.globalCompositeOperation = 'source-over';
     }
     ctx.globalAlpha = 1;
@@ -289,8 +295,14 @@ extend('lookAt', function (next, x, y) {
     if (D.wake > 0) return;
     // STAND-IN (Christian writes this)
     return say([
-      ['', 'Kingsbury Park. A pocket park in the gap on Fifth Avenue: a tree, a flag, the brick side wall of the building next door.'],
-      ['', 'Next door to 705 stood 707, the old Antigo Telephone office, one of the oldest brick blocks downtown, until a fire in August 1980. This gap is about where it was.'],
+      [
+        '',
+        'Kingsbury Park. A pocket park in the gap on Fifth Avenue: a tree, a flag, the brick side wall of the building next door.',
+      ],
+      [
+        '',
+        'Next door to 705 stood 707, the old Antigo Telephone office, one of the oldest brick blocks downtown, until a fire in August 1980. This gap is about where it was.',
+      ],
     ]);
   }
   const atDoor = Math.abs(x - D.door[0]) <= 1 && Math.abs(y - D.door[1]) <= 1;
@@ -327,17 +339,26 @@ function lightDoorTalk() {
     // STAND-IN (Christian writes this)
     say(
       [
-        ['', 'A door stands in the middle of Kingsbury Park. Just a door, in its frame, with nothing behind it.'],
+        [
+          '',
+          'A door stands in the middle of Kingsbury Park. Just a door, in its frame, with nothing behind it.',
+        ],
         ['', 'It is open a hand’s width. Gold light comes through the gap, and the smell of a warm room.'],
         ['???', '"Oh, there you are. Come in out of the street."'],
-        ['???', '"Nothing on Fifth Avenue was ever lost, you know. Every window you remember is still lit, just in here."'],
+        [
+          '???',
+          '"Nothing on Fifth Avenue was ever lost, you know. Every window you remember is still lit, just in here."',
+        ],
       ],
       () => ask('The door waits.', opts)
     );
     return;
   }
   // STAND-IN (Christian writes this)
-  ask(D.visits ? 'The door is open a little wider than before.' : 'The door is open a hand’s width. It waits.', opts);
+  ask(
+    D.visits ? 'The door is open a little wider than before.' : 'The door is open a hand’s width. It waits.',
+    opts
+  );
 }
 
 // ---------- stepping inside: the nicer story ----------
@@ -431,7 +452,9 @@ function lightDream() {
           ['???', '"There is a ledger by the bell. Your name is in it already."'],
           [
             '',
-            'It is. ' + name + ', in a hand you don’t know, in ink that is still wet. Under it, a line is waiting.',
+            'It is. ' +
+              name +
+              ', in a hand you don’t know, in ink that is still wet. Under it, a line is waiting.',
           ],
           ['???', '"Stay, and I’ll write the rest. It will be lovely. You won’t have to check any of it."'],
         ]
@@ -446,9 +469,15 @@ function lightDream() {
           ];
   // STAND-IN (Christian writes this)
   say([
-    ['', 'Inside it is a shop, or a parlor, or the best room of a house. It is hard to say which. It is exactly as nice as you would want.'],
+    [
+      '',
+      'Inside it is a shop, or a parlor, or the best room of a house. It is hard to say which. It is exactly as nice as you would want.',
+    ],
     ['???', '"It never burned. Nothing on Fifth Avenue ever burned, or fell, or stood empty."'],
-    ['???', '"Every building that was ever here is still here, a little behind the others. Look out the window."'],
+    [
+      '???',
+      '"Every building that was ever here is still here, a little behind the others. Look out the window."',
+    ],
     ...ledger,
   ]);
 }
@@ -501,7 +530,10 @@ function lightAwake() {
         : 'Just Kingsbury Park. A tree, a flag, plain grass, the brick side wall of the building next door.',
     ],
     ['', 'The air is ordinary again. It feels like waking up in your own bed.'],
-    ['', 'Somewhere east down Fifth Avenue, a single sheet of paper tumbles out of sight. Both sides were blank.'],
+    [
+      '',
+      'Somewhere east down Fifth Avenue, a single sheet of paper tumbles out of sight. Both sides were blank.',
+    ],
   ]);
 }
 
@@ -531,7 +563,10 @@ function lightArchive() {
   // STAND-IN (Christian writes this). Facts: claude/fifth-avenue-history.md (ADJ, Aug. 14, 1980, p. 1; Aug. 19, 1980, p. 10)
   say(
     [
-      ['Librarian', 'Antigo’s own papers, 1882 to 2024, all searchable. Type in a street and a year and see what comes up.'],
+      [
+        'Librarian',
+        'Antigo’s own papers, 1882 to 2024, all searchable. Type in a street and a year and see what comes up.',
+      ],
     ],
     () =>
       ask('Search the old papers for:', [

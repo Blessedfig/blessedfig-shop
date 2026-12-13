@@ -57,7 +57,10 @@ const DRAFT_SOUTH = (() => {
   // the north side of the 800 block: door tiles from the town data
   const BLOCK_X0 = 715,
     BLOCK_X1 = 752,
-    BLOCK = typeof BLD !== 'undefined' ? BLD.filter(b => b && /^8[0-3]\d 5TH AVE$/.test(b.addr || '') && b.pyMax > 955 && b.pyMax < 956) : [];
+    BLOCK =
+      typeof BLD !== 'undefined'
+        ? BLD.filter(b => b && /^8[0-3]\d 5TH AVE$/.test(b.addr || '') && b.pyMax > 955 && b.pyMax < 956)
+        : [];
   const doorName = x => {
     const b = BLOCK.find(q => q.door && q.door[0] === x);
     return b ? b.name || titleCase(b.addr) : '';
@@ -67,21 +70,177 @@ const DRAFT_SOUTH = (() => {
   // ---------- the people ----------
   const look = L => SPR.norm(L);
   const LOOKS = {
-    ringer: look({ age: 'elder', build: 2, skin: '#e2b48e', hair: '#c8c4bc', hs: 'short', beard: 1, top: 'coat', c1: '#2a3a5a', c2: '#c83a3a', neck: 'scarf', pc: '#3a3a44', hat: 'beanie', hc: '#c83a3a', mitts: '#2a2a30' }),
-    shoveler: look({ age: 'adult', build: 2, skin: '#d9a77c', hair: '#6a4a2a', hs: 'short', beard: 1, top: 'coat', c1: '#a8642a', c2: '#5a3a24', pc: '#4a4a52', hat: 'beanie', hc: '#f08a30', mitts: '#5a4a3a', sh: '#5a3a24' }),
-    kid: look({ age: 'kid', skin: '#f2d0b0', hair: '#8a5a2a', hs: 'messy', top: 'coat', c1: '#3a8ad8', c2: '#e8c030', pc: '#2a3a5a', hat: 'beanie', hc: '#e84a3a', blush: 1 }),
-    kidM: look({ age: 'kid', skin: '#f2d0b0', hair: '#8a5a2a', hs: 'messy', top: 'coat', c1: '#3a8ad8', c2: '#e8c030', pc: '#2a3a5a', hat: 'beanie', hc: '#e84a3a', blush: 1, mitts: '#e84a3a' }),
-    errand: look({ age: 'adult', build: 0, skin: '#a8714e', hair: '#2a1e18', hs: 'bun', top: 'coat', c1: '#5a2a4a', c2: '#e8e4dc', neck: 'scarf', pc: '#26262c', bag: 'side', bc: '#9a6a3a', mitts: '#e8e4dc' }),
-    owner: look({ age: 'elder', build: 1, skin: '#ecc19c', hair: '#e8e4dc', hs: 'bald', gl: 1, top: 'coat', c1: '#4a5a8a', c2: '#3a5a8a', pc: '#5a5040', hat: 'cap', hc: '#2a4a3a', aid: 'cane' }),
+    ringer: look({
+      age: 'elder',
+      build: 2,
+      skin: '#e2b48e',
+      hair: '#c8c4bc',
+      hs: 'short',
+      beard: 1,
+      top: 'coat',
+      c1: '#2a3a5a',
+      c2: '#c83a3a',
+      neck: 'scarf',
+      pc: '#3a3a44',
+      hat: 'beanie',
+      hc: '#c83a3a',
+      mitts: '#2a2a30',
+    }),
+    shoveler: look({
+      age: 'adult',
+      build: 2,
+      skin: '#d9a77c',
+      hair: '#6a4a2a',
+      hs: 'short',
+      beard: 1,
+      top: 'coat',
+      c1: '#a8642a',
+      c2: '#5a3a24',
+      pc: '#4a4a52',
+      hat: 'beanie',
+      hc: '#f08a30',
+      mitts: '#5a4a3a',
+      sh: '#5a3a24',
+    }),
+    kid: look({
+      age: 'kid',
+      skin: '#f2d0b0',
+      hair: '#8a5a2a',
+      hs: 'messy',
+      top: 'coat',
+      c1: '#3a8ad8',
+      c2: '#e8c030',
+      pc: '#2a3a5a',
+      hat: 'beanie',
+      hc: '#e84a3a',
+      blush: 1,
+    }),
+    kidM: look({
+      age: 'kid',
+      skin: '#f2d0b0',
+      hair: '#8a5a2a',
+      hs: 'messy',
+      top: 'coat',
+      c1: '#3a8ad8',
+      c2: '#e8c030',
+      pc: '#2a3a5a',
+      hat: 'beanie',
+      hc: '#e84a3a',
+      blush: 1,
+      mitts: '#e84a3a',
+    }),
+    errand: look({
+      age: 'adult',
+      build: 0,
+      skin: '#a8714e',
+      hair: '#2a1e18',
+      hs: 'bun',
+      top: 'coat',
+      c1: '#5a2a4a',
+      c2: '#e8e4dc',
+      neck: 'scarf',
+      pc: '#26262c',
+      bag: 'side',
+      bc: '#9a6a3a',
+      mitts: '#e8e4dc',
+    }),
+    owner: look({
+      age: 'elder',
+      build: 1,
+      skin: '#ecc19c',
+      hair: '#e8e4dc',
+      hs: 'bald',
+      gl: 1,
+      top: 'coat',
+      c1: '#4a5a8a',
+      c2: '#3a5a8a',
+      pc: '#5a5040',
+      hat: 'cap',
+      hc: '#2a4a3a',
+      aid: 'cane',
+    }),
   };
   const P0 = { t: 0, mx: 0, my: 0, talking: false, hidden: 0, stuck: 0, wait: 30 };
   const NPC = [
-    Object.assign({ id: 'ds_ringer', who: 'Bell Ringer', x: 727, y: 955, hx: 727, hy: 955, seed: 11, look: 'ringer', dir: 'down' }, P0),
-    Object.assign({ id: 'ds_shoveler', who: 'Shoveler', x: 743, y: 955, hx: 743, hy: 955, seed: 23, look: 'shoveler', dir: 'left', work: 0 }, P0),
-    Object.assign({ id: 'ds_kid', who: 'Sled Kid', x: 745, y: 955, hx: 745, hy: 955, seed: 37, look: 'kid', dir: 'left', route: [744, 730], leg: 1 }, P0),
-    Object.assign({ id: 'ds_errand', who: 'Errand Runner', x: 748, y: 955, hx: 748, hy: 955, seed: 41, look: 'errand', dir: 'left', stops: [741, 728, 725, 747, 750], stop: 0 }, P0),
-    Object.assign({ id: 'ds_owner', who: 'Dog Owner', x: 751, y: 955, hx: 751, hy: 955, seed: 53, look: 'owner', dir: 'left' }, P0),
-    Object.assign({ id: 'ds_biscuit', who: 'Biscuit', dog: 1, x: 739, y: 955, hx: 739, hy: 955, seed: 67, dir: 'left' }, P0),
+    Object.assign(
+      {
+        id: 'ds_ringer',
+        who: 'Bell Ringer',
+        x: 727,
+        y: 955,
+        hx: 727,
+        hy: 955,
+        seed: 11,
+        look: 'ringer',
+        dir: 'down',
+      },
+      P0
+    ),
+    Object.assign(
+      {
+        id: 'ds_shoveler',
+        who: 'Shoveler',
+        x: 743,
+        y: 955,
+        hx: 743,
+        hy: 955,
+        seed: 23,
+        look: 'shoveler',
+        dir: 'left',
+        work: 0,
+      },
+      P0
+    ),
+    Object.assign(
+      {
+        id: 'ds_kid',
+        who: 'Sled Kid',
+        x: 745,
+        y: 955,
+        hx: 745,
+        hy: 955,
+        seed: 37,
+        look: 'kid',
+        dir: 'left',
+        route: [744, 730],
+        leg: 1,
+      },
+      P0
+    ),
+    Object.assign(
+      {
+        id: 'ds_errand',
+        who: 'Errand Runner',
+        x: 748,
+        y: 955,
+        hx: 748,
+        hy: 955,
+        seed: 41,
+        look: 'errand',
+        dir: 'left',
+        stops: [741, 728, 725, 747, 750],
+        stop: 0,
+      },
+      P0
+    ),
+    Object.assign(
+      {
+        id: 'ds_owner',
+        who: 'Dog Owner',
+        x: 751,
+        y: 955,
+        hx: 751,
+        hy: 955,
+        seed: 53,
+        look: 'owner',
+        dir: 'left',
+      },
+      P0
+    ),
+    Object.assign(
+      { id: 'ds_biscuit', who: 'Biscuit', dog: 1, x: 739, y: 955, hx: 739, hy: 955, seed: 67, dir: 'left' },
+      P0
+    ),
   ];
   const byId = id => NPC.find(n => n.id === id);
   const present = n => S.on && !n.hidden && (n.id !== 'ds_ringer' || S.xmas) && !(n.dog && S.dog !== 'loose');
@@ -125,8 +284,8 @@ const DRAFT_SOUTH = (() => {
     if (n.x === tx && n.y === ty) return true;
     const dx = Math.sign(tx - n.x),
       dy = Math.sign(ty - n.y);
-    if (dy && step(n, 0, dy)) return (n.stuck = 0), false; // back onto the sidewalk as soon as it's clear
-    if (dx && step(n, dx, 0)) return (n.stuck = 0), false;
+    if (dy && step(n, 0, dy)) return ((n.stuck = 0), false); // back onto the sidewalk as soon as it's clear
+    if (dx && step(n, dx, 0)) return ((n.stuck = 0), false);
     if (++n.stuck > 3) {
       const ly = n.y === 955 ? 956 : 955;
       if (step(n, 0, ly - n.y)) n.stuck = 0;
@@ -263,7 +422,14 @@ const DRAFT_SOUTH = (() => {
     const k = x + ',' + y;
     if (!S.snow.delete(k)) return false;
     for (let i = 0; i < 5; i++)
-      S.puffs.push({ x: (x + 0.3 + Math.random() * 0.4) * T, y: (y + 0.9) * T, vx: (Math.random() - 0.5) * 1.2, vy: -1.2 - Math.random(), life: 24, snow: 1 });
+      S.puffs.push({
+        x: (x + 0.3 + Math.random() * 0.4) * T,
+        y: (y + 0.9) * T,
+        vx: (Math.random() - 0.5) * 1.2,
+        vy: -1.2 - Math.random(),
+        life: 24,
+        snow: 1,
+      });
     return true;
   }
 
@@ -316,7 +482,14 @@ const DRAFT_SOUTH = (() => {
     followUpdate();
     // idle bell: the ringer rings now and then while you're on the block
     const r = byId('ds_ringer');
-    if (S.xmas && !S.ring && !r.talking && frame % 150 === 0 && Math.abs(G.x - r.x) < 7 && Math.abs(G.y - r.y) < 5)
+    if (
+      S.xmas &&
+      !S.ring &&
+      !r.talking &&
+      frame % 150 === 0 &&
+      Math.abs(G.x - r.x) < 7 &&
+      Math.abs(G.y - r.y) < 5
+    )
       ding(0.012);
     for (const p of S.puffs) {
       p.x += p.vx;
@@ -346,9 +519,15 @@ const DRAFT_SOUTH = (() => {
   function greet() {
     if (dark()) return 'Evening!'; // STAND-IN (Christian writes this)
     const h = new Date().getHours();
-    return h < 12 && !(typeof SKY !== 'undefined' && SKY.mode === 'day' && h >= 12) ? 'Morning!' : 'Afternoon!'; // STAND-IN (Christian writes this)
+    return h < 12 && !(typeof SKY !== 'undefined' && SKY.mode === 'day' && h >= 12)
+      ? 'Morning!'
+      : 'Afternoon!'; // STAND-IN (Christian writes this)
   }
-  const SAY = (who, lines, then) => say(lines.map(l => [who, l]), then);
+  const SAY = (who, lines, then) =>
+    say(
+      lines.map(l => [who, l]),
+      then
+    );
   function nth(id) {
     const k = S.talks[id] || 0;
     S.talks[id] = k + 1;
@@ -384,10 +563,15 @@ const DRAFT_SOUTH = (() => {
         return SAY(n.who, lines, () => {
           back();
           // STAND-IN (Christian writes this)
-          ask(S.rung ? 'Take another turn at the bell?' : 'Want to take a turn at the bell? Two hands are warmer than one.', [
-            { t: 'RING IT', f: () => ringStart(n) },
-            { t: 'NOT NOW', f: () => {} },
-          ]);
+          ask(
+            S.rung
+              ? 'Take another turn at the bell?'
+              : 'Want to take a turn at the bell? Two hands are warmer than one.',
+            [
+              { t: 'RING IT', f: () => ringStart(n) },
+              { t: 'NOT NOW', f: () => {} },
+            ]
+          );
         });
       }
       case 'ds_shoveler': {
@@ -395,7 +579,9 @@ const DRAFT_SOUTH = (() => {
           // STAND-IN (Christian writes this)
           const done = [
             ['Clean down to the concrete. Thanks for the help.'],
-            ['In 1922 the city paved Fifth with asphalt over concrete, Lincoln to Superior. Same walk to shovel since.'],
+            [
+              'In 1922 the city paved Fifth with asphalt over concrete, Lincoln to Superior. Same walk to shovel since.',
+            ],
             ["It'll snow again by Tuesday. It always does."],
           ];
           return SAY(n.who, done[k % done.length], back);
@@ -449,7 +635,9 @@ const DRAFT_SOUTH = (() => {
           [
             "Grandma says the store with the bell lady in front was the dime store from 1916 until 1992. That's practically forever.",
           ],
-          ["After Mom's done we're going sledding. Pepper rides on the sled. She doesn't know she's not supposed to."],
+          [
+            "After Mom's done we're going sledding. Pepper rides on the sled. She doesn't know she's not supposed to.",
+          ],
         ][k % 3];
         return SAY(n.who, after, back);
       }
@@ -491,7 +679,10 @@ const DRAFT_SOUTH = (() => {
             'Biscuit! BISCUIT! ...Oh, sorry. My beagle slipped his collar by the bench.',
             "He's somewhere on this block with his nose in every doorway. He won't come for me. He'd come for a treat, and I'm out.",
           ],
-          ['He does this every Saturday in December. Too many good smells on Fifth.', 'Kids always have treats. Kids with dogs, anyway.'],
+          [
+            'He does this every Saturday in December. Too many good smells on Fifth.',
+            'Kids always have treats. Kids with dogs, anyway.',
+          ],
         ][k % 2];
         return SAY(n.who, lines, back);
       }
@@ -504,7 +695,10 @@ const DRAFT_SOUTH = (() => {
           if (typeof SFX !== 'undefined') SFX.ok();
           // STAND-IN (Christian writes this)
           return say([
-            ['', 'You hold out a treat. Biscuit sits, perfectly, like he has never done anything wrong in his life.'],
+            [
+              '',
+              'You hold out a treat. Biscuit sits, perfectly, like he has never done anything wrong in his life.',
+            ],
             ['', 'He trots at your heels now.'],
           ]);
         }
@@ -528,7 +722,7 @@ const DRAFT_SOUTH = (() => {
     say(
       [
         [o.who, 'Biscuit! You rascal. Where have you been?'],
-        ['', 'Biscuit leans his whole weight against the old man\'s boots.'],
+        ['', "Biscuit leans his whole weight against the old man's boots."],
         [o.who, "Thank you. Truly. He's the best company on this street, and he knows it."],
         [o.who, "Here, I'll keep him on a short leash the rest of the day."],
       ],
@@ -562,7 +756,10 @@ const DRAFT_SOUTH = (() => {
         S.mitten = 1;
         if (typeof SFX !== 'undefined') SFX.ok();
         // STAND-IN (Christian writes this)
-        return say(['A red mitten, half buried in the snowbank and frozen stiff. A kid\'s size.', 'You put it in your pocket.']);
+        return say([
+          "A red mitten, half buried in the snowbank and frozen stiff. A kid's size.",
+          'You put it in your pocket.',
+        ]);
       }
       if (S.shovel === 0 && S.snow.size && x === SHOVEL[0] && y === SHOVEL[1]) {
         // STAND-IN (Christian writes this)
@@ -620,7 +817,12 @@ const DRAFT_SOUTH = (() => {
       ]);
     } else {
       // STAND-IN (Christian writes this)
-      say([[who, R0.n > 4 ? 'You\'ve got a good wrist for it. People looked up.' : 'Every ring counts. Thank you.']]);
+      say([
+        [
+          who,
+          R0.n > 4 ? "You've got a good wrist for it. People looked up." : 'Every ring counts. Thank you.',
+        ],
+      ]);
     }
   }
   extendMethod(MODES.walk, 'update', function (next) {
@@ -635,7 +837,9 @@ const DRAFT_SOUTH = (() => {
       R0.swing = 14;
       ding(0.03);
       // the block looks up
-      for (const m of NPC) if (present(m) && !m.dog && m.t === 0 && m !== R0.ringer) m.dir = m.x < R0.ringer.x ? 'right' : 'left';
+      for (const m of NPC)
+        if (present(m) && !m.dog && m.t === 0 && m !== R0.ringer)
+          m.dir = m.x < R0.ringer.x ? 'right' : 'left';
       if (R0.n === 9) {
         // the door: the ninth ring answers from up Clermont, lower and late
         S.door.heard = true;
@@ -661,7 +865,10 @@ const DRAFT_SOUTH = (() => {
     ctx.fillRect(Math.round(x), Math.round(y), w, h);
   };
   const OUTC = '#1c1620';
-  const LAMPS = typeof PROPS !== 'undefined' ? PROPS.filter(p => p.k === 'lamp' && p.x > BLOCK_X0 && p.x < BLOCK_X1 && p.y > 956 && p.y < 956.5) : [];
+  const LAMPS =
+    typeof PROPS !== 'undefined'
+      ? PROPS.filter(p => p.k === 'lamp' && p.x > BLOCK_X0 && p.x < BLOCK_X1 && p.y > 956 && p.y < 956.5)
+      : [];
   const BANKS = [
     [715.6, 722.6],
     [723.9, 729.2],
@@ -725,9 +932,20 @@ const DRAFT_SOUTH = (() => {
     }
     SPR.draw(L, 'o', x, y, n.dir || 'down', fr);
     if (n.id === 'ds_shoveler') drawHeldShovel(x, y, n);
-    if (n.id === 'ds_ringer' && S.xmas) drawHandBell(x + 6, y - 14, S.ring && S.ring.ringer === n ? S.ring.swing : frame % 150 < 16 ? 16 - (frame % 150) : 0);
+    if (n.id === 'ds_ringer' && S.xmas)
+      drawHandBell(
+        x + 6,
+        y - 14,
+        S.ring && S.ring.ringer === n ? S.ring.swing : frame % 150 < 16 ? 16 - (frame % 150) : 0
+      );
     const mouthY = y - (kid ? 17 : L.age === 'elder' ? 22 : 23);
-    breath(x + side * 4, mouthY, n.seed, side || (n.seed & 1 ? 1 : -1), n.id === 'ds_shoveler' && S.snow.size ? 1.6 : 1);
+    breath(
+      x + side * 4,
+      mouthY,
+      n.seed,
+      side || (n.seed & 1 ? 1 : -1),
+      n.id === 'ds_shoveler' && S.snow.size ? 1.6 : 1
+    );
   }
   // a puff of breath in the cold, every few seconds, rising and fading
   function breath(x, y, seed, dir, rate) {
@@ -796,7 +1014,14 @@ const DRAFT_SOUTH = (() => {
     if (S.snow.size && n.x <= 742) r('#f6f8fb', bx - 2, by - 3, 5, 1);
     if (scoop && frame % 50 === 9)
       for (let i = 0; i < 4; i++)
-        S.puffs.push({ x: bx, y: by - 4, vx: s * (0.8 + Math.random()) * -0.2 + (Math.random() - 0.5), vy: -1.6 - Math.random(), life: 22, snow: 1 });
+        S.puffs.push({
+          x: bx,
+          y: by - 4,
+          vx: s * (0.8 + Math.random()) * -0.2 + (Math.random() - 0.5),
+          vy: -1.6 - Math.random(),
+          life: 22,
+          snow: 1,
+        });
   }
   function drawKettle(x, y) {
     // the red kettle on its tripod
@@ -872,10 +1097,11 @@ const DRAFT_SOUTH = (() => {
       ly = base - 27,
       night = typeof SKY !== 'undefined' ? SKY.d || 0 : 0;
     // lights
-    for (let x = x0, i = 0; x < x1; x += 2, i++) r('#2a3a2a', x, ly + Math.round(Math.sin(((x - x0) % 20) / 20 * Math.PI) * 2), 2, 1);
+    for (let x = x0, i = 0; x < x1; x += 2, i++)
+      r('#2a3a2a', x, ly + Math.round(Math.sin((((x - x0) % 20) / 20) * Math.PI) * 2), 2, 1);
     for (let x = x0 + 2, i = 0; x < x1 - 1; x += 5, i++) {
-      const sag = Math.round(Math.sin(((x - x0) % 20) / 20 * Math.PI) * 2),
-        on = (hash(i + b.id, frame >> 5) % 7) !== 0;
+      const sag = Math.round(Math.sin((((x - x0) % 20) / 20) * Math.PI) * 2),
+        on = hash(i + b.id, frame >> 5) % 7 !== 0;
       const c = LIGHT_C[(i + b.id) % LIGHT_C.length];
       if (night > 0.3 && on) {
         ctx.globalAlpha = 0.25 * night;
@@ -904,8 +1130,11 @@ const DRAFT_SOUTH = (() => {
         r('#d6dee9', x + (h % T), y0 + ((h >> 5) % Math.max(1, y1 - y0)), 3, 1);
       }
       // ragged edges where it meets cleared concrete
-      if (!S.snow.has(tx + 1 + ',' + ty)) for (let yy = y0; yy < y1; yy += 2) r('#c9d3df', x + T - (hash(tx, yy) % 3), yy, 1 + (hash(yy, tx) % 2), 2);
-      if (!S.snow.has(tx - 1 + ',' + ty)) for (let yy = y0; yy < y1; yy += 2) r('#c9d3df', x + (hash(yy, tx) % 3), yy, 1, 2);
+      if (!S.snow.has(tx + 1 + ',' + ty))
+        for (let yy = y0; yy < y1; yy += 2)
+          r('#c9d3df', x + T - (hash(tx, yy) % 3), yy, 1 + (hash(yy, tx) % 2), 2);
+      if (!S.snow.has(tx - 1 + ',' + ty))
+        for (let yy = y0; yy < y1; yy += 2) r('#c9d3df', x + (hash(yy, tx) % 3), yy, 1, 2);
       if (G.x === tx && G.y === ty) continue;
     }
   });
@@ -963,7 +1192,17 @@ const DRAFT_SOUTH = (() => {
       win(SW / 2 - 92, SH - 50, 184, 40);
       // STAND-IN (Christian writes this)
       txt(R0.n ? 'RING THE BELL' : 'PRESS A TO RING THE BELL', SW / 2, SH - 44, '#ffd860', 'center', SMALL);
-      txt((typeof IS_TOUCH !== 'undefined' && IS_TOUCH ? 'A: RING   B: DONE' : 'Z: RING   X: DONE') + '   ' + R0.n + '/12', SW / 2, SH - 32, '#fff', 'center', SMALL);
+      txt(
+        (typeof IS_TOUCH !== 'undefined' && IS_TOUCH ? 'A: RING   B: DONE' : 'Z: RING   X: DONE') +
+          '   ' +
+          R0.n +
+          '/12',
+        SW / 2,
+        SH - 32,
+        '#fff',
+        'center',
+        SMALL
+      );
       for (let i = 0; i < 12; i++) r(i < R0.n ? '#e8c030' : '#3a3a52', SW / 2 - 60 + i * 10, SH - 20, 7, 3);
       if (R0.echo) {
         ctx.globalAlpha = Math.min(1, R0.echo / 30);
@@ -981,8 +1220,15 @@ const DRAFT_SOUTH = (() => {
       const n = p.n,
         L = n._lk;
       if (!L) return;
-      const side = n.t > 0 ? (n.mx > 0 ? -1 : n.mx < 0 ? 1 : 0) : n._d === 'left' ? -1 : n._d === 'right' ? 1 : 0;
-      breath(Math.round(p.x * T) + side * 4, Math.round(p.y * T) - (L.age === 'kid' ? 18 : 24), n.seed, side || 1, 0.7);
+      const side =
+        n.t > 0 ? (n.mx > 0 ? -1 : n.mx < 0 ? 1 : 0) : n._d === 'left' ? -1 : n._d === 'right' ? 1 : 0;
+      breath(
+        Math.round(p.x * T) + side * 4,
+        Math.round(p.y * T) - (L.age === 'kid' ? 18 : 24),
+        n.seed,
+        side || 1,
+        0.7
+      );
     });
   return S;
 })();
