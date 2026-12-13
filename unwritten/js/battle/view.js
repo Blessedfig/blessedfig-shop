@@ -410,20 +410,22 @@ function drawFoe(u) {
   }
   // its guard pips, its weakness slots (? until found) and, for the countdown, its hands
   const h = A ? A.h : 40;
+  // a low foe's pips and tag rise to stay above the turn bar at FH-15 (game bots, Dec 13)
+  const iy = Math.min(y, FH - 37);
   let px = x - u.guardMax * 4;
   for (let i = 0; i < u.guardMax; i++) {
-    R(px + i * 8, y + 3, 6, 6, '#101018');
-    R(px + i * 8 + 1, y + 4, 4, 4, i < u.guard ? '#d8d8f0' : '#3a3a4a');
+    R(px + i * 8, iy + 3, 6, 6, '#101018');
+    R(px + i * 8 + 1, iy + 4, 4, 4, i < u.guard ? '#d8d8f0' : '#3a3a4a');
   }
-  if (u.status.open) txt('OPEN', x, y + 11, '#ffffff', 'center', SMALL);
+  if (u.status.open) txt('OPEN', x, iy + 11, '#ffffff', 'center', SMALL);
   else {
     const ws = u.f.weak.map(a => (u.seen[a] ? ASPECT_ABBR[a] : '?'));
     if (ws.length) {
       const s = ws.join(' ');
       ctx.font = SMALL;
       const w = ctx.measureText(s).width + 6;
-      R(x - w / 2, y + 11, w, 9, 'rgba(10,10,30,.75)');
-      txt(s, x, y + 12, '#ffe080', 'center', SMALL);
+      R(x - w / 2, iy + 11, w, 9, 'rgba(10,10,30,.75)');
+      txt(s, x, iy + 12, '#ffe080', 'center', SMALL);
     }
   }
   if (u.f.rule && u.f.rule.countdown) {

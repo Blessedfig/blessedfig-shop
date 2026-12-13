@@ -101,7 +101,7 @@ function uxNext() {
         : 'Go to The Blessed Fig Tree, Fifth and Clermont.';
   // the main dungeon: until its first chapter is freed, it is the next beat (playtest, Dec 11: nothing pointed at it)
   if (typeof MILL_CHAPTERS !== 'undefined' && !((G.mill && G.mill.done) || {})[MILL_CHAPTERS[0].id])
-    return 'A door has opened in the Fig Tree basement.';
+    return G.inside && G.inside.f === 'mill' ? '' : 'A door has opened in the Fig Tree basement.'; // not while you're already in it (game bots, Dec 13)
   const steps = [
     ['danny', 'Find Danny at UMA, the martial arts gym.'],
     ['cecil', 'Find Cecil at Respawn Gaming Lounge.'],

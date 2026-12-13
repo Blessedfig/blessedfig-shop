@@ -525,6 +525,7 @@ function shade(hex, k) {
 // labels for named places, drawn over the map near the camera
 function drawTownLabels(cx, cy) {
   const seen = new Set(),
+    names = new Set(), // two buildings with one name get one label, so it can't crowd out a neighbour's (game bots, Dec 13)
     placed = [];
   const list = [];
   for (let y = cy - 1; y < cy + SH / T + 3; y++)
@@ -555,6 +556,8 @@ function drawTownLabels(cx, cy) {
       placed.some(q => r[0] < q[0] + q[2] && q[0] < r[0] + r[2] && r[1] < q[1] + q[3] && q[1] < r[1] + r[3])
     )
       continue;
+    if (names.has(b.name)) continue;
+    names.add(b.name);
     placed.push(r);
     R(r[0], r[1], w, 9, 'rgba(10,12,30,.72)');
     txt(b.name, sx, sy, b.type === 'fig' ? '#9fe0a0' : '#f0e8c8', 'center', SMALL);

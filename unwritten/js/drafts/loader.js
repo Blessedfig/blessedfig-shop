@@ -10,6 +10,8 @@ const DRAFTS = {
   'r2-story-shadow': 'Round 2 winner, Stories within: Ten Thousand Strong (Story Weaver Shadow)',
   'r3-world-south': 'Round 3 winner, World of Antigo: the Kove as a living hub (World Builder South)',
   'r3-story-shadow': 'Round 3 winner, Stories within: The Man Who Cut the North (Story Weaver Shadow)',
+  'r4-world-north': 'Round 4 winner, World of Antigo: Peaceful Valley in winter (World Builder North)',
+  'r4-story-shadow': 'Round 4 winner, Stories within: To Be Continued (Story Weaver Shadow)',
 };
 const DRAFT_ON = (function () {
   const id = new URLSearchParams(location.search).get('draft');
