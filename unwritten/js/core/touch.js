@@ -200,7 +200,7 @@ if (IS_TOUCH) {
     pMap.style.visibility = L[0] ? 'visible' : 'hidden';
     pMenu.style.visibility = L[1] ? 'visible' : 'hidden';
     pLay.style.display = mode === 'map' && !MODES.map.list ? '' : 'none';
-    pSky.style.display = mode === 'walk' || mode === 'inside' ? '' : 'none';
+    pSky.style.display = mode === 'walk' ? '' : 'none'; // Dec 12: not indoors, where there is no sky to see
   }, 200);
   const orient = () => {
     document.body.classList.add('touch');

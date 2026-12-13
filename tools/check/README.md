@@ -43,3 +43,16 @@ Keep baselines in `tools/check/baselines/` (ignored by git) or `/tmp`.
 
 All scripts expect Chrome at `/usr/bin/google-chrome`; change `executable_path` if yours is elsewhere.
 Set `BASE=http://localhost:PORT` to test another server, such as a copy of an older commit.
+
+## New art for the game
+
+`artcheck.py` checks a freshly drawn sprite (a ChatGPT walk sheet on flat magenta, or a still foe) against the art
+rules in claude/sprite-art-pipeline.md before it goes into a hidden draft: background, 4x4 grid, one pixel size,
+the #1a1410 outline, no anti-aliasing, palette size, one baseline for the feet, and left/right rows that mirror.
+It prints each fault with its measurement so the image can be sent back, and exits 1 on any fault. It is meant for
+raw drawings; the game's finished, cut-out sheets were processed by hand and are not expected to pass.
+
+```sh
+python3 tools/check/artcheck.py drawn.png --kind walk
+python3 tools/check/artcheck.py foe.png --kind foe
+```

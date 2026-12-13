@@ -96,7 +96,7 @@ function uxNext() {
   if (!partyHas('christian'))
     return !G.leftRoom
       ? 'Leave your room.'
-      : G.inside && typeof FIG_FLOORS !== 'undefined' && FIG_FLOORS[G.inside.f]
+      : G.inside && /^(main|up|base)$/.test(G.inside.f) // only inside the Fig Tree itself (game bots, Dec 12: other rooms share FIG_FLOORS)
         ? 'Talk to Christian at the counter.'
         : 'Go to The Blessed Fig Tree, Fifth and Clermont.';
   // the main dungeon: until its first chapter is freed, it is the next beat (playtest, Dec 11: nothing pointed at it)

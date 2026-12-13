@@ -6,7 +6,7 @@
 const HOWTO = [
   [
     'CONTROLS',
-    'MOVE: arrow keys or WASD. A: Enter, Z or Space (talk, look, choose). B: Esc, X or Backspace (back; hold it to run). M: the town map. C: this menu. N: the sky. P: save a postcard of the view. A gamepad works too. On a phone, use the pad at the bottom of the screen.',
+    'MOVE: arrow keys or WASD. A: Enter, Z or Space (talk, look, choose). B: Esc, X or Backspace (back; hold it to run). M: the town map. C: this menu. N (SKY on a phone): sets the sky to real time, day or night. L (LAYER on a phone), on the map: town, soils, glacial deposits, elevation or people per sq mi. P: save a postcard of the view. A gamepad works too. On a phone, use the pad at the bottom of the screen.',
   ],
   [
     'GETTING AROUND',

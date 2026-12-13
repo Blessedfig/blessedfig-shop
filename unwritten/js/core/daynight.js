@@ -20,7 +20,19 @@ function skySet(m, show) {
   try {
     localStorage.setItem('unwritten2_sky', e[0]);
   } catch (er) {}
-  if (show) SKY.toast = { t: 'SKY: ' + e[1], until: performance.now() + 1800 };
+  if (show) {
+    // Dec 12: the first press says what the button does, once per device
+    let first = false;
+    try {
+      first = !localStorage.getItem('unwritten2_skyhelp');
+      localStorage.setItem('unwritten2_skyhelp', '1');
+    } catch (er) {}
+    SKY.toast = {
+      t: 'SKY: ' + e[1],
+      sub: first ? 'Steps the sky: real time, day, night.' : '',
+      until: performance.now() + (first ? 4500 : 1800),
+    };
+  }
 }
 function skyCycle() {
   const i = SKY_MODES.findIndex(q => q[0] === SKY.mode);
@@ -35,10 +47,11 @@ function skyToast() {
     return;
   }
   ctx.font = SMALL;
-  const w = Math.ceil(ctx.measureText(s.t).width) + 14;
+  const w = Math.ceil(Math.max(ctx.measureText(s.t).width, s.sub ? ctx.measureText(s.sub).width : 0)) + 14;
   ctx.globalAlpha = Math.min(1, left / 300);
-  win(SW - w - 4, 4, w, 14);
+  win(SW - w - 4, 4, w, s.sub ? 24 : 14);
   txt(s.t, SW - w + 3, 8, '#fff', 'left', SMALL);
+  if (s.sub) txt(s.sub, SW - w + 3, 17, '#c8d0ff', 'left', SMALL);
   ctx.globalAlpha = 1;
 }
 {

@@ -630,18 +630,21 @@ function btDraw() {
     const u = tm.tl[tm.ti],
       hp = u.side === 'p' && u.st ? '  HP ' + Math.max(0, Math.ceil(u.hp)) + '/' + u.st.hpMax : '',
       s = (u.name || '') + hp;
-    ctx.font = SMALL;
+    const f = btTall() ? FONT : SMALL; // the larger font where the phone has room (Dec 12)
+    ctx.font = f;
     const w = ctx.measureText(s).width + 12;
-    win(SW / 2 - w / 2, 4, w, 14);
-    txt(s, SW / 2, 8, u.side === 'p' ? '#a8f0a8' : '#fff', 'center', SMALL);
+    win(SW / 2 - w / 2, 4, w, f === FONT ? 16 : 14);
+    txt(s, SW / 2, 8, u.side === 'p' ? '#a8f0a8' : '#fff', 'center', f);
   }
   if (B.menu && (B.menu.lvl === 'sub' || B.menu.lvl === 'cmd') && !m) {
     const e = B.menu.lvl === 'sub' ? B.menu.slist[B.menu.si] : null;
     const d = e ? e.desc : null;
     if (d) {
-      const L = wrap(d, SW - 28, SMALL).slice(0, 3);
-      win(4, 4, SW - 8, 8 + L.length * 8);
-      L.forEach((l, i) => txt(l, 14, 8 + i * 8, '#e8e8ff', 'left', SMALL));
+      const f = btTall() ? FONT : SMALL,
+        lh = f === FONT ? 11 : 8,
+        L = wrap(d, SW - 28, f).slice(0, 3);
+      win(4, 4, SW - 8, 8 + L.length * lh);
+      L.forEach((l, i) => txt(l, 14, 8 + i * lh, '#e8e8ff', 'left', f));
     }
   }
   if (B.phase === 'win') drawResults();
@@ -670,20 +673,37 @@ function drawTurnOrder() {
     for (let k = 0; k < 3; k++) ev.push({ u, t: first + (k * RULES.atbFull) / rate });
   }
   ev.sort((a, b) => a.t - b.t);
-  const L = ev.slice(0, 7);
   let x = 6;
   const y = FH - 13;
   ctx.font = SMALL;
   R(2, y - 2, SW - 4, 12, 'rgba(8,10,30,.55)');
   txt('NEXT', x, y + 1, '#8a8ab8', 'left', SMALL);
   x += 30;
+  // Dec 12: names fit the bar instead of a flat 7 letters. Fewer turns with whole names beat seven cut ones: try the
+  // longest names that fit 7, 6, 5 then 4 turns, and cut a name at a word break where one is near.
+  const full = e => (e.u.side === 'p' ? e.u.name : e.u.name.replace(/^THE /, '')),
+    cut = (s, k) => {
+      if (s.length <= k) return s;
+      const sp = s.lastIndexOf(' ', k);
+      return sp >= 4 ? s.slice(0, sp) : s.slice(0, k - 1) + '.';
+    },
+    room = SW - 6 - x,
+    span = (L, k) => L.reduce((a, e) => a + ctx.measureText(cut(full(e), k)).width + 9, 0);
+  let L = ev.slice(0, 4),
+    k = 5;
+  search: for (const n of [7, 6, 5, 4])
+    for (let kk = 14; kk >= (n === 4 ? 5 : 9); kk--)
+      if (span(ev.slice(0, n), kk) <= room) {
+        L = ev.slice(0, n);
+        k = kk;
+        break search;
+      }
   for (const e of L) {
-    const n = (e.u.side === 'p' ? e.u.name : e.u.name.replace(/^THE /, '')).slice(0, 7);
+    const n = cut(full(e), k);
     const w = ctx.measureText(n).width + 6;
     R(x, y - 1, w, 10, e.u.side === 'p' ? 'rgba(60,90,180,.85)' : 'rgba(150,50,60,.85)');
     txt(n, x + 3, y + 1, '#fff', 'left', SMALL);
     x += w + 3;
-    if (x > SW - 40) break;
   }
 }
 function drawPops() {
@@ -790,80 +810,165 @@ function drawPrompts() {
     }
   }
 }
+// Dec 12: on a phone held upright base.js makes the screen taller (SH up to 480), and the windows used to be ~280 px of
+// mostly empty blue. There the party's status runs full width under the field, and the commands, foes and lists go below
+// it in the larger font, so everyone's HP stays in view while choosing. The desktop keeps its 92 px windows.
+const btTall = () => SH - FH >= 200;
+// a name cut to fit a width, at the font already set
+function fitName(s, w) {
+  if (ctx.measureText(s).width <= w) return s;
+  while (s.length > 2 && ctx.measureText(s + '.').width > w) s = s.slice(0, -1);
+  return s.trimEnd() + '.';
+}
 function drawWindows() {
   const B = BT,
+    m = B.menu,
+    tall = btTall(),
     y0 = FH,
-    m = B.menu;
-  // the foes (left)
-  win(0, y0, 140, SH - y0);
+    ly = tall ? y0 + 98 : y0, // where the foes, the commands and the lists start
+    cmdOn = m && (m.lvl === 'cmd' || (m.lvl === 'tgt' && !m.fromSub)),
+    listOn = m && (m.lvl === 'sub' || m.lvl === 'sec' || (m.lvl === 'tgt' && m.fromSub));
+  // the foes (left; on a tall screen, below the party, beside the commands)
+  const fx = tall && cmdOn ? 140 : 0,
+    fw = tall ? SW - fx : 140;
+  win(fx, ly, fw, SH - ly);
   const names = [];
   for (const u of livingFoes()) {
     const e = names.find(n => n.n === u.name);
     if (e) e.c++;
     else names.push({ n: u.name, c: 1 });
   }
-  names.slice(0, 6).forEach((e, i) => {
-    const s = e.n.length > 15 ? e.n.slice(0, 14) + '.' : e.n;
-    txt(s + (e.c > 1 ? ' x' + e.c : ''), 8, y0 + 8 + i * 13, '#fff', 'left', e.n.length > 13 ? SMALL : FONT);
-  });
-  // the party (right): name, HP (rolling), Clarity, the time gauge
-  win(140, y0, SW - 140, SH - y0);
+  if (tall) {
+    ctx.font = FONT;
+    names.slice(0, Math.floor((SH - ly - 12) / 16)).forEach((e, i) => {
+      const xc = e.c > 1 ? ' x' + e.c : '';
+      txt(
+        fitName(e.n, fw - 18 - ctx.measureText(xc).width) + xc,
+        fx + 9,
+        ly + 9 + i * 16,
+        '#fff',
+        'left',
+        FONT
+      );
+    });
+  } else
+    names.slice(0, 6).forEach((e, i) => {
+      const s = e.n.length > 15 ? e.n.slice(0, 14) + '.' : e.n;
+      txt(
+        s + (e.c > 1 ? ' x' + e.c : ''),
+        8,
+        y0 + 8 + i * 13,
+        '#fff',
+        'left',
+        e.n.length > 13 ? SMALL : FONT
+      );
+    });
+  // the party (right, or full width on a tall screen): name, HP (rolling), Clarity, the time gauge
+  const px = tall ? 0 : 140;
+  win(px, y0, SW - px, tall ? 98 : SH - y0);
   partyUnits().forEach((u, i) => {
-    const y = y0 + 7 + i * 28,
+    const y = y0 + 7 + i * (tall ? 30 : 28),
       ready = u.ready || (m && m.u === u),
       dz = u.status.dazed;
-    txt(u.name, 150, y, dz ? '#8a8a9a' : ready ? '#ffd860' : '#fff');
     const hp = Math.max(0, Math.ceil(u.hpShown)),
       low = hp < u.st.hpMax / 4;
-    txt(hp + '/' + u.st.hpMax, SW - 10, y, dz ? '#8a8a9a' : low ? '#ff9a6a' : '#fff', 'right');
-    txt('CL ' + u.cl + '/' + u.st.clMax, 150, y + 12, '#a8c8ff', 'left', SMALL);
-    const bw = 70,
+    const bw = tall ? 110 : 70,
       bx = SW - 10 - bw;
-    R(bx, y + 13, bw, 5, '#101028');
+    if (tall) {
+      ctx.font = FONT;
+      txt(fitName(u.name, 170), 10, y + 2, dz ? '#8a8a9a' : ready ? '#ffd860' : '#fff');
+      txt('HP', bx, y + 2, '#a8c8ff', 'left', FONT);
+      txt(hp + '/' + u.st.hpMax, SW - 10, y + 2, dz ? '#8a8a9a' : low ? '#ff9a6a' : '#fff', 'right');
+      txt('CL ' + u.cl + '/' + u.st.clMax, 10, y + 14, '#a8c8ff', 'left', FONT);
+    } else {
+      txt(u.name, 150, y, dz ? '#8a8a9a' : ready ? '#ffd860' : '#fff');
+      txt(hp + '/' + u.st.hpMax, SW - 10, y, dz ? '#8a8a9a' : low ? '#ff9a6a' : '#fff', 'right');
+      txt('CL ' + u.cl + '/' + u.st.clMax, 150, y + 12, '#a8c8ff', 'left', SMALL);
+    }
+    const gy = tall ? y + 15 : y + 13;
+    R(bx, gy, bw, 5, '#101028');
     R(
       bx + 1,
-      y + 14,
+      gy + 1,
       Math.round((bw - 2) * Math.min(1, u.atb / RULES.atbFull)),
       3,
       u.atb >= RULES.atbFull ? '#ffd860' : '#7ab8e8'
     );
-    if (u.hp < u.hpShown && pcfg().roll && !dz) txt('▼', bx - 8, y + 12, '#ff9a6a', 'left', SMALL);
+    if (u.hp < u.hpShown && pcfg().roll && !dz) txt('▼', bx - 8, gy - 1, '#ff9a6a', 'left', SMALL);
   });
   if (!m) return;
   // the command list over the foe window, then the lists that replace the bottom windows
-  if (m.lvl === 'cmd' || (m.lvl === 'tgt' && !m.fromSub)) {
-    win(0, y0, 140, SH - y0);
-    const sp = m.list.length > 6 ? 12 : 13;
+  if (cmdOn) {
+    win(0, ly, 140, SH - ly);
+    const sp = tall ? 16 : m.list.length > 6 ? 12 : 13;
     m.list.forEach((c, i) =>
-      txt((i === m.i ? '▶ ' : '  ') + c.t, 8, y0 + 5 + i * sp, i === m.i ? '#ffd860' : '#fff', 'left')
+      txt(
+        (i === m.i ? '▶ ' : '  ') + c.t,
+        8,
+        ly + (tall ? 9 : 5) + i * sp,
+        i === m.i ? '#ffd860' : '#fff',
+        'left'
+      )
     );
   }
-  if (m.lvl === 'sub' || m.lvl === 'sec' || (m.lvl === 'tgt' && m.fromSub)) {
+  if (listOn) {
     const L =
       m.lvl === 'sec' || (m.lvl === 'tgt' && m.sk && m.sk.pickSection)
         ? m.secs.map((s, i) => ({ t: SECTIONS[s], right: '', ok: true }))
         : m.slist;
     const sel = m.lvl === 'sec' || (m.lvl === 'tgt' && m.sk && m.sk.pickSection) ? m.ci : m.si;
-    win(0, y0, SW, SH - y0);
-    const rows = 6,
-      top = Math.max(0, Math.min(sel - rows + 1, L.length - rows * 2)),
-      cols = 2,
+    win(0, ly, SW, SH - ly);
+    // desktop: two columns of six, with a strip of everyone's HP under them; tall: one column in the larger font
+    const cols = tall ? 1 : 2,
+      sp = tall ? 16 : 12,
+      rows = tall ? Math.floor((SH - ly - 14) / sp) : 6,
+      top = tall
+        ? Math.max(0, Math.min(sel - rows + 1, L.length - rows))
+        : Math.max(0, Math.min(sel - rows + 1, L.length - rows * 2)),
       cw = (SW - 12) / cols;
     for (let k = 0; k < rows * cols; k++) {
       const i = top + k,
         e = L[i];
       if (!e) break;
       const cx = 8 + Math.floor(k / rows) * cw,
-        cy = y0 + 8 + (k % rows) * 13;
+        cy = ly + (tall ? 9 : 6) + (k % rows) * sp;
       txt(
         (i === sel ? '▶' : ' ') + e.t,
         cx,
         cy,
         !e.ok ? '#6a6a8a' : i === sel ? '#ffd860' : '#fff',
         'left',
-        e.t.length > 14 ? SMALL : FONT
+        tall || e.t.length <= 14 ? FONT : SMALL
       );
-      if (e.right) txt(e.right, cx + cw - 12, cy, !e.ok ? '#6a6a8a' : '#a8c8ff', 'right', SMALL);
+      if (e.right)
+        txt(e.right, cx + cw - 12, cy, !e.ok ? '#6a6a8a' : '#a8c8ff', 'right', tall ? FONT : SMALL);
+    }
+    if (tall) {
+      if (top > 0) txt('▲', SW - 12, ly + 5, '#a8c8ff', 'right', SMALL);
+      if (top + rows < L.length) txt('▼', SW - 12, SH - 12, '#a8c8ff', 'right', SMALL);
+    } else {
+      // HP stays in view while choosing who gets the cookie
+      const P = partyUnits(),
+        sy = y0 + 81,
+        pw = (SW - 16) / Math.max(1, P.length);
+      R(6, sy - 3, SW - 12, 1, 'rgba(255,255,255,.25)');
+      ctx.font = SMALL;
+      P.forEach((u, i) => {
+        const hp = Math.max(0, Math.ceil(u.hpShown)),
+          dz = u.status.dazed,
+          hs = hp + '/' + u.st.hpMax,
+          x = 8 + i * pw;
+        const nm = fitName(u.name, pw - ctx.measureText(hs).width - 18);
+        txt(nm, x, sy, dz ? '#8a8a9a' : '#c8d0ff', 'left', SMALL);
+        txt(
+          hs,
+          x + ctx.measureText(nm + ' ').width,
+          sy,
+          dz ? '#8a8a9a' : hp < u.st.hpMax / 4 ? '#ff9a6a' : '#fff',
+          'left',
+          SMALL
+        );
+      });
     }
   }
 }

@@ -1,0 +1,15 @@
+// ---------- Hidden contest drafts (game bots, Dec 12, 2026) ----------
+// A draft loads only with ?draft=<id> in the address, and only if its id is listed here. Without the flag this
+// file does nothing, so the public game and its saves are unchanged. Drafts wait for Christian's yes in
+// claude/game-bots-proposals.md; on a yes they are merged into the game proper and removed from this list.
+const DRAFTS = {
+  // id: 'what it is (round, side, creator)'
+  'r1-world-south': 'Round 1 winner, World of Antigo: Saturday on the 800 block (World Builder South)',
+  'r1-story-light': 'Round 1 winner, Stories within: the door in Kingsbury Park (Story Weaver Light)',
+};
+const DRAFT_ON = (function () {
+  const id = new URLSearchParams(location.search).get('draft');
+  if (!id || !/^[a-z0-9-]{1,40}$/.test(id) || !Object.prototype.hasOwnProperty.call(DRAFTS, id)) return '';
+  document.write('<script src="js/drafts/' + id + '.js"><\/script>');
+  return id;
+})();

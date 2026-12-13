@@ -194,12 +194,31 @@ function mlHere(k, cx, cy) {
       this.layer = ((this.layer | 0) + 1) % MLAY.names.length;
       const k = MLAY.keys[this.layer];
       if (k) mlUnpack(k);
+      // Dec 12: the first press says what the button does, once per device
+      try {
+        if (!localStorage.getItem('unwritten2_layerhelp')) {
+          localStorage.setItem('unwritten2_layerhelp', '1');
+          MLAY.help = performance.now() + 5000;
+        }
+      } catch (er) {}
     }
     return _u.call(this);
   };
   M.draw = function () {
     _d.call(this);
     const L = this.layer | 0;
+    if (MLAY.help && !this.list) {
+      const left = MLAY.help - performance.now();
+      if (left <= 0) MLAY.help = 0;
+      else {
+        const s = 'LAYER switches the map: ' + MLAY.names.join(', ').toLowerCase() + '.',
+          lines = wrap(s, SW - 36, SMALL);
+        ctx.globalAlpha = Math.min(1, left / 300);
+        win(8, 24, SW - 16, 8 + lines.length * 9);
+        lines.forEach((l, i) => txt(l, 16, 28 + i * 9, '#fff', 'left', SMALL));
+        ctx.globalAlpha = 1;
+      }
+    }
     if (!L || this.list) return;
     const k = MLAY.keys[L],
       w = Math.min(SW - 8, 300),
