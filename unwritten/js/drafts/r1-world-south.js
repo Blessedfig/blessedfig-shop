@@ -227,10 +227,10 @@ const DRAFT_SOUTH = (() => {
       {
         id: 'ds_owner',
         who: 'Dog Owner',
-        x: 751,
+        x: 752,
         y: 955,
-        hx: 751,
-        hy: 955,
+        hx: 752,
+        hy: 955, // the corner, one east of the Fig Tree's door cells (749-751 open the door, so he could not be talked to)
         seed: 53,
         look: 'owner',
         dir: 'left',
@@ -267,10 +267,12 @@ const DRAFT_SOUTH = (() => {
     if (typeof NPCS !== 'undefined' && NPCS.some(m => m.x === x && m.y === y)) return false;
     return !NPC.some(m => m !== n && present(m) && m.x === x && m.y === y);
   }
+  // the beagle keeps off the spare shovel's tile while it leans there (else he stands on it and hides it)
+  const onShovel = (n, x, y) => n.dog && S.shovel === 0 && S.snow.size && x === SHOVEL[0] && y === SHOVEL[1];
   function step(n, dx, dy) {
     const nx = n.x + dx,
       ny = n.y + dy;
-    if (!freeFor(n, nx, ny)) return false;
+    if (!freeFor(n, nx, ny) || onShovel(n, nx, ny)) return false;
     n.x = nx;
     n.y = ny;
     n.mx = -dx;
@@ -441,7 +443,12 @@ const DRAFT_SOUTH = (() => {
     if (b.t > 0) {
       b.t -= 1 / 8;
       if (b.t <= 0) b.t = b.mx = b.my = 0;
-    } else if (last && (last[0] !== b.x || last[1] !== b.y) && !(last[0] === G.x && last[1] === G.y)) {
+    } else if (
+      last &&
+      (last[0] !== b.x || last[1] !== b.y) &&
+      !(last[0] === G.x && last[1] === G.y) &&
+      !onShovel(b, last[0], last[1])
+    ) {
       const dx = last[0] - b.x,
         dy = last[1] - b.y;
       if (Math.abs(dx) + Math.abs(dy) === 1) {

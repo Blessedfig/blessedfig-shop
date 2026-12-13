@@ -290,9 +290,12 @@ function rideTo(p) {
   const [x, y] = db ? outsideDoorM(db) : freeNearM(Math.round(tx * CPD), Math.round(ty * CPD));
   G.x = x;
   G.y = y;
-  G.dir = 'down';
+  // arrive facing the door (it faces out toward you: the library's faces west, so you face east), else down
+  const fd = db && db.door ? FDIR[db.face || 'S'] || [0, 1] : null;
+  G.dir = !fd ? 'down' : fd[0] < 0 ? 'right' : fd[0] > 0 ? 'left' : fd[1] < 0 ? 'down' : 'up';
   P.t = 0;
   P.mx = P.my = 0;
+  BANNER = null; // a banner from before the ride (the start's 'NEW PLACE') waits while the map is open; drop it
   setMode('walk');
   if (!G.visited) G.visited = {};
   const first = !G.visited[p.name];
@@ -374,6 +377,7 @@ Object.assign(MODES.map, {
       G.dir = 'down';
       P.t = 0;
       P.mx = P.my = 0;
+      BANNER = null;
       setMode('walk');
       const b = bAt(Math.floor(x / CPD), Math.floor(y / CPD)),
         st = streetAt((x + 0.5) / CPD, (y + 0.5) / CPD);

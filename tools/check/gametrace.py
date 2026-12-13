@@ -55,6 +55,11 @@ async def main(dest):
             (os.environ.get('BASE', 'http://localhost:8765')) + '/unwritten/',
             wait_until='networkidle',
         )
+        await pg.wait_for_function(
+            'typeof loop==="function" && typeof roomEligible==="function" && typeof MODES==="object" && !!MODES.create',
+            polling=500,
+            timeout=120000,
+        )
         await pg.wait_for_timeout(1500)
         await pg.wait_for_function('() => window.__imgs.every(i => i.complete)', timeout=60000)
         await pg.wait_for_timeout(500)

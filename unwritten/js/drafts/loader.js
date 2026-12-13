@@ -6,6 +6,8 @@ const DRAFTS = {
   // id: 'what it is (round, side, creator)'
   'r1-world-south': 'Round 1 winner, World of Antigo: Saturday on the 800 block (World Builder South)',
   'r1-story-light': 'Round 1 winner, Stories within: the door in Kingsbury Park (Story Weaver Light)',
+  'r2-world-south': 'Round 2 winner, World of Antigo: the library on a December afternoon (World Builder South)',
+  'r2-story-shadow': 'Round 2 winner, Stories within: Ten Thousand Strong (Story Weaver Shadow)',
 };
 const DRAFT_ON = (function () {
   const id = new URLSearchParams(location.search).get('draft');

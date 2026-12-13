@@ -242,6 +242,18 @@ const FIG_SHELVES = [
   'SCIENCE & NATURE. Rocks, rivers, stars and the creatures in between.',
   'FICTION. Every genre the kid will meet later, waiting on the shelf.',
 ];
+// which RECOMMEND section (battle/data_core.js SECTIONS) each nonfiction shelf opens early (sectionTeach, party.js)
+const FIG_SHELF_SEC = {
+  'PLANTS & GARDENING': 'garden',
+  HISTORY: 'hist',
+  MEDICAL: 'medical',
+  CLASSICS: 'classics',
+  'RELIGION & THEOLOGY': 'faith',
+  PSYCHOLOGY: 'psych',
+  MYCOLOGY: 'myco',
+  'LOCAL HISTORY': 'local',
+  'SCIENCE & NATURE': 'science',
+};
 const GOOSE_IMG = new Image();
 GOOSE_IMG.src = 'assets/goose/dungeon.png';
 const CHRIS_IDLE = [
@@ -403,7 +415,11 @@ function figLook(x, y) {
     Y: 'The furnace, ticking as it warms.',
     G: 'A goose made of stone, in a studded harness. It is very, very still.',
   }[t];
-  if (L) say([['', L]]);
+  const sec =
+    t === 'K' && L && typeof sectionTeach === 'function'
+      ? sectionTeach(FIG_SHELF_SEC[L.split('.')[0]])
+      : null;
+  if (L) say([['', L]].concat(sec ? [['', sec]] : []));
 }
 MODES.inside = {
   update() {

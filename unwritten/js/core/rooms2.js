@@ -681,10 +681,17 @@ ROOM_HOOK['Antigo Public Library'] = {
   look: (F, x, y, t) => {
     if (t === 'K') {
       const D = DEWEY[(Math.floor(y / 2) + Math.floor(x / 8)) % 10];
-      say([
-        ['', 'Shelf ' + D[0] + ': ' + D[1] + '.'],
-        ['', D[2]],
-      ]);
+      // the library's shelves open the RECOMMEND sections the Fig Tree doesn't carry (sectionTeach, party.js)
+      const sec =
+        typeof sectionTeach === 'function'
+          ? sectionTeach({ '000': 'ref', 300: 'social', 400: 'lang', 900: 'bio' }[D[0]])
+          : null;
+      say(
+        [
+          ['', 'Shelf ' + D[0] + ': ' + D[1] + '.'],
+          ['', D[2]],
+        ].concat(sec ? [['', sec]] : [])
+      );
       return true;
     }
   },
@@ -700,7 +707,7 @@ ROOM_HOOK['Antigo Public Library'] = {
     ),
 };
 ROOM_HOOK['Antigo Post Office'] = {
-  line: 'The post office, built in 1915. Brass boxes, a high ceiling, and the smell of paper.',
+  line: 'The post office, built in 1916 and 1917. Brass boxes, a high ceiling, and the smell of paper.',
   layout: F =>
     hookTalk(F, 'clerk', () =>
       say([

@@ -166,6 +166,17 @@ function memberSections(id) {
   const M = G.party.m[id];
   return Object.keys(SECTIONS).filter(k => M.lv >= SECTION_LV[k] || (M.sections && M.sections[k]));
 }
+// a nonfiction shelf in town opens its section early (the Fig Tree's shelves, inside.js; the library's, rooms2.js).
+// RECOMMEND is Christian's, so the section is his, once he has joined. Returns the line to show, or null.
+function sectionTeach(k) {
+  if (!G || typeof isRPG !== 'function' || !isRPG() || !SECTIONS[k] || !partyHas('christian')) return null;
+  const M = G.party.m.christian;
+  if (!M) return null;
+  if (memberSections('christian').includes(k)) return null;
+  M.sections = M.sections || {};
+  M.sections[k] = 1;
+  return memberName('christian') + ' can RECOMMEND from ' + SECTIONS[k] + ' now.';
+}
 function skillCost(u, sk) {
   const c = sk.cost || 0;
   return u && u.flags && u.flags.halfCost ? Math.ceil(c / 2) : c;

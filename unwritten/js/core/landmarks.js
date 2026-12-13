@@ -36,7 +36,7 @@ const LANDMARKS = {
     style: { m: 8, roof: 'flat', roofCol: '#77726a', wall: '#c4b088', mat: 'stone', win: 'arch', parapet: 1 },
     lines: [
       'UNITED STATES POST OFFICE · 501 Clermont Street.',
-      'Classical Revival with Beaux-Arts touches, built in 1916.',
+      'Classical Revival with Beaux-Arts touches, built in 1916 and 1917.',
       'It joined the National Register of Historic Places in 2000.',
     ],
   },

@@ -627,9 +627,10 @@ function tfDir(dx, dy) {
 }
 function tfFar(m) {
   // metres, in the words people use
+  // a downtown block is about 160 m (Clermont to Superior along Fifth, Fifth to Sixth along Clermont: 39 cells)
   if (m < 45) return 'right here';
-  if (m < 150) return 'about a block';
-  if (m < 900) return 'about ' + Math.max(2, Math.round(m / 110)) + ' blocks';
+  if (m < 240) return 'about a block';
+  if (m < 900) return 'about ' + Math.max(2, Math.round(m / 160)) + ' blocks';
   const mi = m / 1609;
   return mi < 0.75 ? 'about half a mile' : mi < 1.5 ? 'about a mile' : 'about ' + Math.round(mi) + ' miles';
 }
@@ -717,7 +718,7 @@ const TF_HELLO = [
     'Hey there. Good roads today.',
   ],
   [
-    'Shh... hear that warbler?',
+    '@spring,leafout,early,summer,late,color|Shh... hear that warbler?',
     'Hello. Seen anything with feathers?',
     "Oh, hello. I'm counting birds.",
     'Hi. Binoculars are heavy today.',
@@ -769,6 +770,13 @@ const TF_STREET = [
   '{s1}. I know every crack in this sidewalk.',
   'Yep, this is {s1}.',
 ];
+// Kingsbury Park is a pocket park, the gap between 715 and 705 Fifth: only folks standing in it are 'in' it
+// (the placement data counts anyone within a few blocks of its point)
+const TF_PARKBOX = { 'Kingsbury Park': [781, 962, 784, 970] };
+function tfInPark(n, p) {
+  const b = p && TF_PARKBOX[p[0]];
+  return !b || (n.hx >= b[0] && n.hx <= b[2] && n.hy >= b[1] && n.hy <= b[3]);
+}
 const TF_INPARK = [
   'This is {park}.',
   'Welcome to {park}!',
@@ -1014,7 +1022,7 @@ const TF_TALK = {
     'The big slide at the pool is worth the wait.',
   ],
   bike: [
-    'Have you tried the Rotary pump track? Bumps and berms, hardly any pedaling.',
+    '@spring,leafout,early,summer,late,color|Have you tried the Rotary pump track? Bumps and berms, hardly any pedaling.',
     'The bike park and pump track got finished a couple summers back. Kids love it.',
     'Some volunteer keeps the bike track in shape so it can be ridden into fall.',
   ],
@@ -1097,7 +1105,7 @@ function tfTalk(n) {
   const D = TF_DATA,
     who = D.fl[n.fl],
     P = n.pi >= 0 ? D.p[n.pi] : null,
-    IN = n.inP >= 0 ? D.p[n.inP] : null;
+    IN = n.inP >= 0 && tfInPark(n, D.p[n.inP]) ? D.p[n.inP] : null;
   const fig = BLD[TOWN.fig],
     fx = (fig.pxMin + fig.pxMax) / 2,
     fy = (fig.pyMin + fig.pyMax) / 2,
@@ -1136,7 +1144,7 @@ function tfTalk(n) {
     where = tfPick(n, TF_BYPLACE, 4);
     byPlace = true;
   } else where = tfPick(n, n.env & TFE.RURAL || n.env & TFE.FARM ? TF_NOWHERE : TF_INBLOCK, 4);
-  const lines = [tfPick(n, TF_HELLO[n.fl], 5) + ' ' + tfFill(where, V)];
+  const lines = [tfPickS(n, TF_HELLO[n.fl], 5) + ' ' + tfFill(where, V)];
   // 2. the pool of things to add
   const pool = [];
   if (P && P[0] !== V.park && !byPlace)
