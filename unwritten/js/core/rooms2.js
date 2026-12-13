@@ -271,15 +271,64 @@ ROOM_HOOK['Woken Bear Coffee'] = {
       ])
     ),
 };
+// a room the size locals know inside a bigger outline (Christian, Dec 13, proposal 17: "yes, shrink them"): only the tiles
+// keep(u, v) picks stay open; the rest of the outline is the back of the building, walled off and not drawn. The front door
+// and the plan's coordinates don't move, so a save made inside before still lands in the same building.
+function roomShrink(F, keep) {
+  const R = F.R,
+    S = new Set();
+  for (let v = 0; v < F.H; v++)
+    for (let u = 0; u < F.W; u++) if (keep(u, v) && !['W', 'O', ' ', 'e'].includes(R[v][u])) S.add(u + ',' + v);
+  const near = (u, v) => {
+    for (let dv = -1; dv <= 1; dv++) for (let du = -1; du <= 1; du++) if (S.has(u + du + ',' + (v + dv))) return true;
+    return false;
+  };
+  for (let v = 0; v < F.H; v++)
+    for (let u = 0; u < F.W; u++) {
+      const t = R[v][u];
+      if (t === ' ' || t === 'e') continue;
+      R[v][u] = S.has(u + ',' + v) ? '.' : near(u, v) ? (t === 'O' ? 'O' : 'W') : ' ';
+    }
+  F.npcs.length = 0;
+  F.menuAt = null;
+}
+// Be U Nutrition: a small smoothie bar, 9 m across: the counter under the menu board, coolers behind it, stools, two tables
 ROOM_HOOK['Be U Nutrition'] = {
   line: 'Be U Nutrition, the smoothie and juice bar downtown.',
-  layout: F =>
+  layout: (F, c) => {
+    const xs = c.xs,
+      ey = F.ey,
+      u0 = xs - 4,
+      u1 = xs + 4,
+      sv = ey - 8, // the staff row behind the counter
+      cv = sv + 1, // the counter
+      R = F.R;
+    roomShrink(F, (u, v) => u >= u0 && u <= u1 && v >= sv && v <= ey);
+    const put = (u, v, t) => {
+      if (R[v] && R[v][u] === '.') R[v][u] = t;
+    };
+    for (let u = u0; u <= u1; u++) {
+      put(u, sv, u === u0 || u === u1 ? 'f' : 'x');
+      put(u, cv, u === xs + 1 ? 'k' : 'c');
+      if ((u - u0) % 2 === 1 && u !== xs) put(u, cv + 1, 's');
+    }
+    F.menuAt = new Set();
+    for (let u = xs - 2; u <= xs + 2; u++) if (R[sv - 1] && R[sv - 1][u] === 'W') F.menuAt.add(u + ',' + (sv - 1));
+    for (const u of [u0, u1 - 2]) {
+      put(u, cv + 4, 'h');
+      put(u + 1, cv + 4, 'T');
+      put(u + 2, cv + 4, 'h');
+    }
+    put(u0, ey, 'P');
+    put(u1, ey, 'P');
+    F.npcs.push({ x: xs, y: sv, folk: 'server' });
     hookTalk(F, 'server', () =>
       ask('Hi! Smoothie or juice today?', [
         { t: 'See the menu', f: () => menuOpen('Be U Nutrition', MENUS.beu, LISTED_NOTE) },
         { t: 'Just looking' },
       ])
-    ),
+    );
+  },
 };
 // Harper's Mercantile, with the creamery's ice cream and boba in the back (Christian, Nov 13)
 ROOM_HOOK["Harper's Mercantile"] = {
@@ -772,6 +821,52 @@ for (const n of [
       }
     },
   };
+// Associated Bank, 640 Superior: a normal branch lobby, 12 m by 5 m inside the door: the teller line at the far end of it,
+// a banker's desk, a check-writing stand, a waiting chair. The rest of the building is offices and the vault, walled off.
+{
+  const bankHook = ROOM_HOOK['Associated Bank'],
+    tell = bankHook.layout;
+  bankHook.layout = (F, c) => {
+    const xs = c.xs,
+      ey = F.ey,
+      u0 = xs - 5,
+      u1 = xs + 6,
+      v0 = ey - 4,
+      t0 = xs + 3, // the teller line: from here to u1, along the lobby's back wall
+      R = F.R;
+    roomShrink(F, (u, v) => u >= u0 && u <= u1 && ((v >= v0 && v <= ey) || (v === v0 - 1 && u >= t0)));
+    const put = (u, v, t) => {
+      if (R[v] && R[v][u] === '.') R[v][u] = t;
+    };
+    for (let u = t0; u <= u1; u++) {
+      put(u, v0 - 1, 'x');
+      put(u, v0, 'U');
+    }
+    for (let u = t0; u <= u1; u += 2) F.npcs.push({ x: u + 1, y: v0 - 1, folk: 'teller' });
+    put(t0 - 1, v0 + 1, 'r');
+    put(t0 - 1, v0 + 2, 'r');
+    put(u0, v0 + 1, 'd');
+    put(u0 + 1, v0 + 1, 'h');
+    put(u0 + 3, v0 + 1, 'w');
+    put(u1, v0 + 3, 'h');
+    put(u0, ey, 'P');
+    put(u1, ey, 'P');
+    tell(F, c);
+  };
+}
+// a game saved inside a room before its layout changed (Dec 13: Be U and Associated Bank shrank): if the saved spot is no
+// longer floor you can reach, step back in at the door
+extend('roomRefresh', function (next) {
+  next();
+  const f = G && G.inside && G.inside.f,
+    F = f && ROOMS[f];
+  if (!F || !/^room\d+$/.test(f)) return;
+  const { x, y } = G.inside;
+  if (!(F.reach && F.reach.has(x + ',' + y)) || !roomFree(F, x, y)) {
+    G.inside.x = F.ex;
+    G.inside.y = F.ey;
+  }
+});
 // ---------- the hospital (Christian, Nov 14: "The Hospital is going to have some nice staff") ----------
 // Aspirus Langlade Hospital, 112 E Fifth Ave. Health care may be named. Only the main lobby opens; the people in it are kind
 // stand-ins, nobody real, and nobody gives medical advice: in an emergency the game says call 911.

@@ -12,6 +12,7 @@ const ROOM_NAMES = new Set([
   'CoVantage Credit Union',
   'Antigo Public Library',
   'BMO Harris Bank',
+  'BMO Bank',
   'Chase',
   'Associated Bank',
   'United States Post Office',
@@ -534,7 +535,11 @@ function roomCheck(F) {
   F.reach = seen;
 }
 const ROOMS = {}; // built lazily: FIG_FLOORS['room<id>']
+// doors that stay shut: the Fig Tree's next-door neighbours opened a stand-in bookshop, so players hunting for the Fig Tree
+// landed in a fake one first (Christian, Dec 13: lock it). A save made inside one comes back out on the street.
+const ROOM_LOCKED = new Set(['802 5TH AVE', '808 5TH AVE']);
 function roomFloor(b) {
+  if (ROOM_LOCKED.has(b.addr) && !b.name) return null;
   const id = 'room' + b.id;
   if (FIG_FLOORS[id]) return id;
   const F = roomBuild(b);

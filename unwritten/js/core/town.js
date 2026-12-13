@@ -58,7 +58,7 @@ const BLD = TOWN.B.map(
     type,
     face,
     door,
-    name: name.replace(/'S\b/g, "'s").replace(/\bBmo\b/g, 'BMO'),
+    name: name.replace(/'S\b/g, "'s").replace(/\bBmo\b/g, 'BMO').replace(/^BMO Harris Bank$/, 'BMO Bank'), // renamed in 2023 (banks.js)
     addr,
     owner,
     okind,

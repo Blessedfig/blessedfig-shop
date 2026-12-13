@@ -1006,7 +1006,7 @@ const TF_TALK = {
     '@color,bare|Halloween Hop! Kids trick-or-treat at the shops downtown.',
     "@bare,snow|Christmas parade's usually the first Wednesday of December. Right down Fifth.",
     '@bare,snow|At Christmas they take free photos by the big tree at Fifth and Clermont.',
-    'The Dixie Lunch has been on Fifth since 1945. New folks took it over in 2026. Same counter.',
+    'The Dixie Lunch has been on Fifth since 1945.',
     'The flea market moved downtown. Free to get in, and food trucks too.',
     '@early,summer,late|See the hanging flower baskets? Downtown looks great with them.',
     '@summer,late|The car show in August fills Fifth Avenue with chrome.',

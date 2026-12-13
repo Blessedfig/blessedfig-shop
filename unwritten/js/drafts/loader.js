@@ -12,6 +12,7 @@ const DRAFTS = {
   'r3-story-shadow': 'Round 3 winner, Stories within: The Man Who Cut the North (Story Weaver Shadow)',
   'r4-world-north': 'Round 4 winner, World of Antigo: Peaceful Valley in winter (World Builder North)',
   'r4-story-shadow': 'Round 4 winner, Stories within: To Be Continued (Story Weaver Shadow)',
+  'danny-trim': 'Danny, trimmed, for Christian to read (proposal 24)',
 };
 const DRAFT_ON = (function () {
   const id = new URLSearchParams(location.search).get('draft');

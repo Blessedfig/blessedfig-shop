@@ -10,6 +10,7 @@ const PCAT = {
   fig: ['#9fe0a0', 'The Fig Tree'],
   gym: ['#f0a868', 'Gym'],
   games: ['#d890f0', 'Games'],
+  cafe: ['#d8a878', 'Cafe'], // the Kove (Christian, Dec 13: yes to the Kove in PLACES)
   movies: ['#f07a7a', 'Movies'],
   historic: ['#e8c860', 'Historic'],
   civic: ['#80b0f0', 'Public'],
