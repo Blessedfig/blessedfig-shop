@@ -11,6 +11,7 @@ different about that guide and loads the app. There is no build step: edit a fil
 | `deep.js`      | The family match quiz (`#deep`)                                                                                  |
 | `explained.js` | The glossary (`#explained`)                                                                                      |
 | `numbers.js`   | By the numbers (`#numbers`) and the worst-first sort                                                             |
+| `words.js`     | Hard words: plain meanings, the tap or hover pop-up (`term()`, `defineIn()`), and the glossary's A to Z list     |
 | `family.css`   | The family look the two book guides share (linked by `classics-guide/` and `school-guide/` only)                 |
 
 ## How a guide page works
@@ -23,12 +24,14 @@ A guide's `index.html` holds only what is its own:
    "Find them on the shelf" note;
 3. the shared footer list, kept by `scripts/sitefamily.py` (manga and classics; the School guide's is kept by hand);
 4. a `<script>` that sets `window.GUIDE` (below), then, in this order, `../guide-app/app.js`, `deep.js`,
-   `explained.js`, `numbers.js`, and the guide's own scripts.
+   `explained.js`, `words.js`, `numbers.js`, and the guide's own scripts.
 
 All of these are classic scripts, so they share one set of globals. A guide's own script can read `D` (the
 catalog), `state` (the reader's choices), call `render()`, `link()`, `esc()`, `coverImg()`, `gradeTile()`,
 `fitFor()`, `ageBand()` and the rest, and replace a view by assigning it, e.g. `window.viewStart = function () {…}`
-(see `classics-guide/family.js` and `school-guide/school.js`). Optional views are picked up when present:
+(see `classics-guide/family.js` and `school-guide/school.js`). To make a hard word tappable, wrap it with `term(name, shownText)`, or pass a whole sentence through `defineIn(text)`
+(it escapes the text and marks the first use of each word in `words.js`). New words and philosophies go in `words.js`, in
+plain, neutral, everyday words. Optional views are picked up when present:
 `window.viewAbout` (`#about`), `window.viewHistory` (wired through `viewStart` in `classics-guide/history.js`).
 
 Data stays in each guide's folder and is fetched relative to the page: `data.json`, `realign.json` (and their
