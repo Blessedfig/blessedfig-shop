@@ -836,8 +836,8 @@ const TF_KIND = {
     'Story hour, puzzles, computers. Lots going on at the library.',
   ],
   lake: [
-    'Ducks, geese, and the odd fish jumping. Good water.',
-    "Paddle out on a calm day. It's glassy.",
+    '@spring,leafout,early,summer,late,color,bare|Ducks, geese, and the odd fish jumping. Good water.',
+    "@leafout,early,summer,late,color|Paddle out on a calm day. It's glassy.",
     '@snow|Folks drill holes in the ice out there all winter.',
   ],
   fair: [
@@ -850,8 +850,8 @@ const TF_KIND = {
   ],
   fuel: ['{pl} is handy if you need a snack for the road.', 'Lots of trucks stop at {pl}.'],
   food: ['Something always smells good near {pl}.', 'I can smell lunch from here.'],
-  camp: ['Campers come up from all over in summer.', 'You can hear loons from the campground some nights.'],
-  pool: ['On hot days you can hear the splashing from a block away.'],
+  camp: ['Campers come up from all over in summer.', '@leafout,early,summer,late|You can hear loons from the campground some nights.'],
+  pool: ['@early,summer|On hot days you can hear the splashing from a block away.'],
   dog: ['Dogs run free in there. Best place to meet folks. Dogs first, names later.'],
   market: ['Fresh vegetables and flowers on market days.'],
   pitch: ['Ball games here on summer evenings. Bring a lawn chair.'],
@@ -879,7 +879,7 @@ const TF_QUIP = [
     'I can run there in like a minute!',
     'I know a shortcut. Probably.',
     'Bet I can hop on one foot the whole way.',
-    "My friend says there's a frog under that bridge. A BIG one.",
+    "@leafout,early,summer,late|My friend says there's a frog under that bridge. A BIG one.",
   ],
   [
     "I've walked this town for a long time. It changes, slow.",
@@ -959,7 +959,7 @@ const TF_GROUND = {
     'Lumber and potatoes rode these rails out to the world.',
   ],
   marsh: [
-    'Cattails and red-winged blackbirds. Wet ground, keep to the path.',
+    '@spring,leafout,early,summer|Cattails and red-winged blackbirds. Wet ground, keep to the path.',
     '@leafout,early,summer|Frogs here sing so loud at night.',
   ],
   trail: [
@@ -1035,7 +1035,7 @@ const TF_TALK = {
     'The library threw a Kindness Festival. Lots of smiles.',
   ],
   clermont: [
-    'Geese fly right over Clermont at dawn. Loud enough to wake the whole street.',
+    '@spring,color,bare|Geese fly right over Clermont at dawn. Loud enough to wake the whole street.',
     '@spring,color,bare|Hear that honking? The geese use Clermont like a highway.',
   ],
   fair: [

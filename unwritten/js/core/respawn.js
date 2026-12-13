@@ -1266,9 +1266,22 @@ function respFanSpot() {
   for (let d = 0; d <= 10; d++)
     for (const x of d ? [x0 - d, x0 + d] : [x0]) {
       const s = spot(x);
-      if (s && !solidM(s[0], s[1] + 1)) return s;
+      if (s && !solidM(s[0], s[1] + 1)) return offWalk(s);
     }
-  return spot(x0);
+  return offWalk(spot(x0));
+}
+// Round 6 playtest (Dec 13): THE STORY puts you on Fifth east of the Fig Tree, facing west (opening.js leave), and he
+// stood on that very row, so every push west replayed his pitch. On that stretch of that row he stands one cell
+// toward the curb instead, so the walk to the Fig stays clear. Same person, same lines.
+function offWalk(s) {
+  if (!s) return s;
+  try {
+    const fd = outsideDoorM(BLD[TOWN.fig]),
+      w = freeNearM(fd[0] + 26, fd[1]);
+    if (s[1] === w[1] && s[0] >= Math.min(fd[0], w[0]) - 1 && s[0] <= Math.max(fd[0], w[0]) + 1 && !solidM(s[0], s[1] + 1))
+      return [s[0], s[1] + 1];
+  } catch (e) {}
+  return s;
 }
 extend('npcSetup', function (next) {
   next();

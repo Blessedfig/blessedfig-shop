@@ -63,7 +63,7 @@ ROOM_STYLE.kove = [
   ['tile', '#ece6da', '#ded6c6'],
   ['#ddd6ca', '#7f8f74'],
 ];
-KIND_ZONE.kove = 'CAFÉ';
+KIND_ZONE.kove = 'CAFE';
 const KV_SOLID = [
   'kv_ctr',
   'kv_case',
