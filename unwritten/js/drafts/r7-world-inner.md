@@ -1,6 +1,6 @@
-# r7-world-south: the Palace block's south side on a December evening (World Builder South, round 7)
+# r7-world-inner: the Palace block's south side on a December evening (World Builder Inner (formerly South), round 7)
 
-Hidden draft. Flag: `/unwritten/?draft=r7-world-south`. The code is in `unwritten/js/drafts/r7-world-south.js`. No image file is added, changed or replaced, so nothing goes to `assets/originals/`. Nothing is written to the save. The door's state lives in localStorage `unwritten-draft-r7-world-south` (wrapped in try/catch). Without the flag the file never loads: `DRAFT_SOUTH_R7` is undefined and `drawBuilding` keeps only its core extensions, which was checked.
+Hidden draft. Flag: `/unwritten/?draft=r7-world-inner`. The code is in `unwritten/js/drafts/r7-world-inner.js`. No image file is added, changed or replaced, so nothing goes to `assets/originals/`. Nothing is written to the save. The door's state lives in localStorage `unwritten-draft-r7-world-inner` (wrapped in try/catch). Without the flag the file never loads: `DRAFT_SOUTH_R7` is undefined and `drawBuilding` keeps only its core extensions, which was checked.
 
 ## What it fixes
 Testers saw these problems on the south side of Fifth's 700 and 800 blocks:
@@ -89,7 +89,7 @@ This is a consistent restyle of one whole set: all 22 north-facing fronts on the
   The pull for the Stories side: a figure that has stepped out of the projector light and is waiting to be let in, in a town whose own records once burned.
 
 ## How to reach it
-1. Open `/unwritten/?draft=r7-world-south`. In December the snow look is on already; at other times add `&season=snow`. Add `&sun=-8` for evening.
+1. Open `/unwritten/?draft=r7-world-inner`. In December the snow look is on already; at other times add `&season=snow`. Add `&sun=-8` for evening.
 2. NEW GAME, then EXPLORE TOWN (or THE STORY). You start at the Fig Tree corner.
 3. Cross Fifth to the south side. The 800 block runs to the left (west): Simply Vintage, the Flowers From The Heart fronts, then the Palace with its line.
 4. The 700 block (Respawn, CR Realty, Be U and others) is right (east) of Clermont.
@@ -129,7 +129,7 @@ None is needed. If you want drawn tiles:
 - The line blocks the kid, and each person gives two lines in turn.
 - The fourth shadow: count, record, 1,100 (no change), "Room for everyone" (len 1.2), 700 (solved, saved, shadow gone).
 - The save holds the same keys as the public game.
-- A selection of before/after shots (resized to 1000 px wide to keep the site small) is in `unwritten/assets/drafts/r7-world-south/before-after/`: desk evening at the Palace sidewalk, the 800 block, the fourth shadow and the two fallen letters; desk day on the 700 block; phone evening at the Palace and the 800 block.
+- A selection of before/after shots (resized to 1000 px wide to keep the site small) is in `unwritten/assets/drafts/r7-world-inner/before-after/`: desk evening at the Palace sidewalk, the 800 block, the fourth shadow and the two fallen letters; desk day on the 700 block; phone evening at the Palace and the 800 block.
 
 ## Known weaknesses
 - The faces stand one sidewalk-width north of the real walls (the projection rule above).

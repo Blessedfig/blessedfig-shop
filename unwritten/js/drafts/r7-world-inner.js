@@ -1,8 +1,8 @@
 'use strict';
 // =====================================================================
-//  DRAFT r7-world-south (game bots, round 7, World of Antigo, World Builder South). Hidden: loads only with
-//  ?draft=r7-world-south. "The Palace block's south side on a December evening." Code only: no image file is added or
-//  changed, nothing is written to the save. State for the door lives in localStorage 'unwritten-draft-r7-world-south'.
+//  DRAFT r7-world-inner (game bots, round 7, World of Antigo, World Builder Inner (formerly South)). Hidden: loads only with
+//  ?draft=r7-world-inner. "The Palace block's south side on a December evening." Code only: no image file is added or
+//  changed, nothing is written to the save. State for the door lives in localStorage 'unwritten-draft-r7-world-inner'.
 //
 //  THE PROBLEM (testers, round 7 survey): the camera looks north, so the shops on the SOUTH side of Fifth (their fronts face
 //  north) showed only their roofs, lifted by their wall height right over the sidewalk and the parking lane. No faces, no
@@ -44,7 +44,7 @@
 //  ALL TEXT IS A STAND-IN for Christian to rewrite.
 // =====================================================================
 (function () {
-  const KEY = 'unwritten-draft-r7-world-south';
+  const KEY = 'unwritten-draft-r7-world-inner';
   const st = (() => {
     try {
       return JSON.parse(localStorage.getItem(KEY) || 'null') || {};
