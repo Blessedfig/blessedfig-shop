@@ -71,6 +71,7 @@ function skyUpdate() {
     hour12: false,
   }).format(new Date());
   SKY.late = +h >= 23 || +h < 5;
+  SKY.hour = +h % 24; // Antigo's hour, for townsfolk lines that only fit a time of day
 }
 skyUpdate();
 // ---- colour helpers ----

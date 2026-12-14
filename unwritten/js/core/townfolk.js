@@ -641,10 +641,22 @@ function tfFill(s, V) {
   return s.replace(/\{(\w+)\}/g, (m, k) => (V[k] !== undefined ? V[k] : m));
 }
 const TF_SEASON = () => (typeof SKY !== 'undefined' && SKY.phase) || 'summer';
-// lines may start with '@phase,phase|' to say them only in those seasons (sky.js phases)
+// lines may start with '@phase,phase|' to say them only in those seasons (sky.js phases), and/or with a time of day:
+// 'am' (5 to noon), 'pm' (noon to 9 pm), 'day' (the sun is up, so &sun= previews it). Each kind given must match.
+const TF_CLOCK = {
+  am: () => SKY.hour >= 5 && SKY.hour < 12,
+  pm: () => SKY.hour >= 12 && SKY.hour < 21,
+  day: () => SKY.d < 0.5,
+};
 function tfOk(s) {
   const m = /^@([\w,]+)\|/.exec(s);
-  return !m || m[1].split(',').includes(TF_SEASON());
+  if (!m) return true;
+  const t = m[1].split(','),
+    seas = t.filter((k) => !TF_CLOCK[k]),
+    clk = t.filter((k) => TF_CLOCK[k]);
+  if (seas.length && !seas.includes(TF_SEASON())) return false;
+  if (clk.length && typeof SKY !== 'undefined' && SKY.hour !== undefined && !clk.some((k) => TF_CLOCK[k]())) return false;
+  return true;
 }
 function tfStrip(s) {
   return s.replace(/^@[\w,]+\|/, '');
@@ -659,7 +671,7 @@ const TF_HELLO = [
   ['Hi! Hi!', 'Hey, hey!', 'Guess what?', 'Psst!', 'Oh! Hi!', 'Wanna know something?'],
   [
     'Well, hello there.',
-    'Afternoon, young one.',
+    '@pm|Afternoon, young one.',
     'Ah, a visitor.',
     'Nice day for a walk.',
     "Don't mind me, just resting my knees.",
@@ -693,7 +705,7 @@ const TF_HELLO = [
     'Heard a noise in my truck. Listening for it.',
   ],
   [
-    'Morning! In town for parts.',
+    '@am|Morning! In town for parts.',
     "Hello. Town's busy today.",
     'Well, howdy.',
     'Back to the fields soon.',
@@ -715,12 +727,12 @@ const TF_HELLO = [
     '@spring,leafout,early,summer,late,color,bare|Hey! Nice day to ride.',
     'Hi! Just fixing my chain.',
     "On your left! Oh, I'm stopped. Hi.",
-    'Hey there. Good roads today.',
+    '@spring,leafout,early,summer,late,color,bare|Hey there. Good roads today.',
   ],
   [
-    '@spring,leafout,early,summer,late,color|Shh... hear that warbler?',
-    'Hello. Seen anything with feathers?',
-    "Oh, hello. I'm counting birds.",
+    '@spring,leafout,early,summer,late,color,day|Shh... hear that warbler?',
+    '@day|Hello. Seen anything with feathers?',
+    "@day|Oh, hello. I'm counting birds.",
     'Hi. Binoculars are heavy today.',
   ],
 ];

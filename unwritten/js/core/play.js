@@ -436,6 +436,15 @@ function saveGame() {
     localStorage.setItem(SAVE_KEY, JSON.stringify(G));
   } catch (e) {}
 }
+// keep the walk when the tab is hidden or closed (a phone switching apps, or the browser dropping the tab): only while
+// walking with no box open, so the save is never taken in the middle of a scene. The save's format doesn't change.
+function saveOnHide() {
+  if (typeof G !== 'undefined' && G && mode === 'walk' && !DLG) saveGame();
+}
+window.addEventListener('pagehide', saveOnHide);
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) saveOnHide();
+});
 function loadGame() {
   try {
     const s = JSON.parse(localStorage.getItem(SAVE_KEY));

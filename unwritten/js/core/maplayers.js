@@ -228,7 +228,19 @@ function mlHere(k, cx, cy) {
     txt(MLAY.src[L], 4 + w - 8, y + 7, '#c8d0ff', 'right', SMALL);
     let s = mlHere(k, this.cx, this.cy);
     ctx.font = SMALL;
+    // two lines fit in the box: break at a space, and only cut the second line if it is still too long
+    let s2 = '';
+    if (ctx.measureText(s).width > w - 20) {
+      let i = s.length;
+      while (i > 8 && (s[i] !== ' ' || ctx.measureText(s.slice(0, i)).width > w - 20)) i--;
+      if (i > 8) {
+        s2 = s.slice(i + 1);
+        s = s.slice(0, i);
+      }
+    }
     while (s.length > 8 && ctx.measureText(s).width > w - 20) s = s.slice(0, -2) + '…';
-    txt(s, 12, y + 24, '#ffffff', 'left', SMALL);
+    while (s2.length > 8 && ctx.measureText(s2).width > w - 20) s2 = s2.slice(0, -2) + '…';
+    txt(s, 12, y + (s2 ? 20 : 24), '#ffffff', 'left', SMALL);
+    if (s2) txt(s2, 12, y + 30, '#ffffff', 'left', SMALL);
   };
 }
