@@ -475,7 +475,9 @@ function drawNight() {
   const sc = ctx.canvas.width / SW;
   ctx.scale(sc, sc);
   ctx.globalCompositeOperation = 'multiply';
-  const n = [52, 62, 112],
+  // round 8: phones are small and often dim, so on touch the night floor is lifted and the kid's pool is wider (desktop unchanged)
+  const tch = typeof IS_TOUCH !== 'undefined' && IS_TOUCH,
+    n = tch ? [80, 90, 135] : [52, 62, 112],
     wc = [255, 214, 176],
     col = [0, 1, 2].map(i => Math.round(255 + (n[i] - 255) * d + (wc[i] - 255) * w * (1 - d) * 0.6));
   ctx.fillStyle = `rgb(${col})`;
@@ -486,7 +488,7 @@ function drawNight() {
       py = (G.y + 0.5 - camY) * T - 10,
       a = Math.min(1, (d - 0.15) / 0.4),
       mid = col.map(v => Math.round(v + (255 - v) * 0.6 * a)),
-      gr = ctx.createRadialGradient(px, py, 0, px, py, 44);
+      gr = ctx.createRadialGradient(px, py, 0, px, py, tch ? 60 : 44);
     gr.addColorStop(0, `rgb(${mid})`);
     gr.addColorStop(0.35, `rgb(${col.map((v, i) => Math.round((v + mid[i]) / 2))})`);
     gr.addColorStop(1, `rgb(${col})`);

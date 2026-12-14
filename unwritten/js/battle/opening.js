@@ -289,8 +289,8 @@ function crBegin() {
       [
         '',
         (typeof IS_TOUCH !== 'undefined' && IS_TOUCH
-          ? 'The pad walks. A to look.'
-          : 'Arrows to walk. Z or Enter to look.') + ' M for the map. Nothing here will fight you.',
+          ? 'The pad walks. A to look. MAP for the map.'
+          : 'Arrows to walk. Z or Enter to look. M for the map.') + ' Nothing here will fight you.',
       ],
     ]);
     DLG.mapOk = 1;

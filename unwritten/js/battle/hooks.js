@@ -195,7 +195,7 @@ function christianBase() {
               ],
               [
                 '',
-                '(Where next: a FICTION shelf here opens the inward places. ' +
+                '(Where next: a FICTION shelf here opens the inward places. Outside, ' +
                   (typeof IS_TOUCH !== 'undefined' && IS_TOUCH ? 'MAP' : 'M') +
                   ' opens the map.)',
               ],

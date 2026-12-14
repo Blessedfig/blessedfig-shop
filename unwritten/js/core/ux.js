@@ -139,14 +139,15 @@ extend('pmDrawMain', function (next, sel) {
         touch
           ? [
               ['', 'Controls: the pad walks. A talks, looks and confirms. Hold B to run; B also goes back.'],
-              ['', 'MENU has your party and saving. MAP shows the town.'],
+              // round 8: name the button the pill shows (MENU in THE STORY, SAVE in Explore Town, where there is no party)
+              ['', (isRPG() ? 'MENU has your party and saving.' : 'SAVE keeps your place.') + ' MAP shows the town.'],
             ]
           : [
               [
                 '',
                 'Controls: arrow keys walk. Z (or Enter) talks, looks and confirms. Hold X to run; X also goes back.',
               ],
-              ['', 'C opens the menu and saves. M shows the map. A gamepad works too.'],
+              ['', (isRPG() ? 'C opens the menu, with your party and saving.' : 'C saves your place.') + ' M shows the map. A gamepad works too.'],
               ['', 'When the game says A, that is Z or Enter; B is X or Esc.'],
             ]
       );

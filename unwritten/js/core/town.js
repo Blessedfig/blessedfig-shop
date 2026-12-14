@@ -557,6 +557,11 @@ function drawTownLabels(cx, cy) {
     )
       continue;
     if (names.has(b.name)) continue;
+    // round 8: while the arrival banner names this place, its label waits, so the name isn't printed twice
+    if (typeof BANNER !== 'undefined' && BANNER && BANNER.big && BANNER.t === b.name && BANNER.f < 170) {
+      names.add(b.name);
+      continue;
+    }
     names.add(b.name);
     placed.push(r);
     R(r[0], r[1], w, 9, 'rgba(10,12,30,.72)');
