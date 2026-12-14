@@ -658,6 +658,11 @@ function tfOk(s) {
   if (clk.length && typeof SKY !== 'undefined' && SKY.hour !== undefined && !clk.some((k) => TF_CLOCK[k]())) return false;
   return true;
 }
+// one street can carry two spellings in the map data (Mendlik / Mendlick, game bots round 10), so a corner is only a corner
+// when the two names differ after folding the spelling; otherwise the street line is used.
+function tfStreetKey(s) {
+  return String(s).toLowerCase().replace(/ck/g, 'k');
+}
 function tfStrip(s) {
   return s.replace(/^@[\w,]+\|/, '');
 }
@@ -673,7 +678,7 @@ const TF_HELLO = [
     'Well, hello there.',
     '@pm|Afternoon, young one.',
     'Ah, a visitor.',
-    'Nice day for a walk.',
+    '@day|Nice day for a walk.',
     "Don't mind me, just resting my knees.",
     'Good to see somebody out and about.',
   ],
@@ -714,7 +719,7 @@ const TF_HELLO = [
   [
     'Hey. Studying, sort of.',
     'Oh, hi. Got a test tomorrow.',
-    'Hey! Between classes.',
+    '@day|Hey! Between classes.',
     "Hi. Don't tell anyone I'm outside.",
   ],
   [
@@ -725,7 +730,7 @@ const TF_HELLO = [
   ],
   [
     '@spring,leafout,early,summer,late,color,bare|Hey! Nice day to ride.',
-    'Hi! Just fixing my chain.',
+    '@spring,leafout,early,summer,late,color,bare|Hi! Just fixing my chain.',
     "On your left! Oh, I'm stopped. Hi.",
     '@spring,leafout,early,summer,late,color,bare|Hey there. Good roads today.',
   ],
@@ -861,12 +866,12 @@ const TF_KIND = {
     'The hospital serves the whole county.',
   ],
   fuel: ['{pl} is handy if you need a snack for the road.', 'Lots of trucks stop at {pl}.'],
-  food: ['Something always smells good near {pl}.', 'I can smell lunch from here.'],
+  food: ['Something always smells good near {pl}.', '@day|I can smell lunch from here.'],
   camp: ['Campers come up from all over in summer.', '@leafout,early,summer,late|You can hear loons from the campground some nights.'],
   pool: ['@early,summer|On hot days you can hear the splashing from a block away.'],
   dog: ['Dogs run free in there. Best place to meet folks. Dogs first, names later.'],
   market: ['Fresh vegetables and flowers on market days.'],
-  pitch: ['Ball games here on summer evenings. Bring a lawn chair.'],
+  pitch: ['@leafout,early,summer,late|Ball games here on summer evenings. Bring a lawn chair.'],
   playground: ['Swings! The good kind that go really high.'],
   work: ['Lots of folks in town work at places like {pl}.'],
   auto: ['{pl} is right there if your car starts making noises.'],
@@ -1036,7 +1041,7 @@ const TF_TALK = {
   bike: [
     '@spring,leafout,early,summer,late,color|Have you tried the Rotary pump track? Bumps and berms, hardly any pedaling.',
     'The bike park and pump track got finished a couple summers back. Kids love it.',
-    'Some volunteer keeps the bike track in shape so it can be ridden into fall.',
+    '@late,color|Some volunteer keeps the bike track in shape so it can be ridden into fall.',
   ],
   library: [
     "Puzzle week at the library! I'm going for the thousand-piecer.",
@@ -1139,7 +1144,7 @@ function tfTalk(n) {
     byPlace = false;
   if (IN && (IN[1] === 'park' || IN[1] === 'school' || IN[1] === 'fair') && (n.s1 < 0 || n.seed % 3 === 0))
     where = tfPick(n, TF_INPARK, 1);
-  else if (V.s1 && V.s2 && V.s1 !== V.s2) where = tfPick(n, TF_CORNER, 2);
+  else if (V.s1 && V.s2 && tfStreetKey(V.s1) !== tfStreetKey(V.s2)) where = tfPick(n, TF_CORNER, 2);
   else if (V.s1) where = tfPick(n, TF_STREET, 3);
   else if (IN) where = tfPick(n, TF_INPARK, 1);
   else if (n.env & TFE.TRAIL)

@@ -438,8 +438,12 @@ function saveGame() {
 }
 // keep the walk when the tab is hidden or closed (a phone switching apps, or the browser dropping the tab): only while
 // walking with no box open, so the save is never taken in the middle of a scene. The save's format doesn't change.
+// Round 10: also inside an ordinary room (entering one already saves; this keeps where you stood in it). Not in the
+// Story Mill or the Stacks, whose runs keep their own state and save at their own points.
 function saveOnHide() {
-  if (typeof G !== 'undefined' && G && mode === 'walk' && !DLG) saveGame();
+  if (typeof G === 'undefined' || !G || DLG) return;
+  if (mode === 'walk') saveGame();
+  else if (mode === 'inside' && G.inside && !/^(mill|stacks)$/.test(G.inside.f)) saveGame();
 }
 window.addEventListener('pagehide', saveOnHide);
 document.addEventListener('visibilitychange', () => {

@@ -23,6 +23,8 @@ const DRAFTS = {
   'r8-story-shadow': 'Round 8 winner, Stories within: the shelf that pulls, the HORROR shelf (Story Weaver Shadow)',
   'r9-world-outer': 'Round 9 winner, World of Antigo: the Courthouse square on a weekday in December (World Builder Outer)',
   'r9-story-shadow': 'Round 9 winner, Stories within: the Kefka figure\'s first poster (Story Weaver Shadow)',
+  'r10-world-inner': 'Round 10 winner, World of Antigo: the U.S. Post Office in the week before Christmas (World Builder Inner)',
+  'r10-story-light': 'Round 10 winner, Stories within: the letter that writes back, EVER YOURS (Story Weaver Light)',
 };
 const DRAFT_ON = (function () {
   const id = new URLSearchParams(location.search).get('draft');
