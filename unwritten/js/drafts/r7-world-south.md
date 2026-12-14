@@ -112,7 +112,7 @@ This is a consistent restyle of one whole set: all 22 north-facing fronts on the
 ## Art waiting (for when ChatGPT is reachable)
 None is needed. If you want drawn tiles:
 
-> "1994 Super Nintendo JRPG (Final Fantasy VI style) front elevation tile set on flat magenta (#ff00ff), 1 px #1c1618 outline, no anti-aliasing, flat 3-tone shading, 8 px per metre: a 17 m wide red-brick 1913 small-town movie theatre front (#9a4a36 brick), centred triple glass doors, a lit marquee 12 m wide with a cream letter board and a bulb border (blank board, no letters), a 2.2 x 9.5 m red vertical blade sign with a bulb border (blank, no letters), two poster cases, and two upstairs windows west of the sign. The same set at night with warm-lit windows. No text, letters or logos."
+> "1994 Super Nintendo JRPG (Final Fantasy VI style) front elevation tile set on flat magenta (#ff00ff), 1 px #1a1410 outline, no anti-aliasing, flat 3-tone shading, 8 px per metre: a 17 m wide red-brick 1913 small-town movie theatre front (#9a4a36 brick), centred triple glass doors, a lit marquee 12 m wide with a cream letter board and a bulb border (blank board, no letters), a 2.2 x 9.5 m red vertical blade sign with a bulb border (blank, no letters), two poster cases, and two upstairs windows west of the sign. The same set at night with warm-lit windows. No text, letters or logos."
 
 ## Tests (Dec 13, re-run after judging; Python Playwright and Chromium, desktop 1280x800 and phone 390x844 with touch)
 - **The judges' repro:** NEW GAME, Down 6 to (750, 961), Left 3 to 747, then Up. You step into the parking lane instead of entering the 801 garage. This was checked on both sizes.
