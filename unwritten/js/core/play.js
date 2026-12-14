@@ -158,7 +158,7 @@ function dlgUpdate() {
     return;
   } // B closes the Survey
   if (pressed.a || pressed.b) {
-    if (D.ch < L[1].length) {
+    if (D.ch < pubText(L[1]).length) {
       D.ch = 999;
       return;
     }
@@ -203,7 +203,7 @@ function dlgDraw() {
     ctx.imageSmoothingEnabled = false;
   }
   if (who) txt(who, fx, y + 6, '#ffd860');
-  wrap(s.slice(0, D.ch), SW - 16 - fx)
+  wrap(pubText(s).slice(0, D.ch), SW - 16 - fx)
     .slice(0, 5)
     .forEach((l, i) => txt(l, fx, y + (who ? 18 : 8) + i * 10, '#fff'));
   if (D.opts && D.i === D.lines.length - 1) {

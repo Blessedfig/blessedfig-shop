@@ -1234,7 +1234,7 @@ function bzPlant(K, F, ware) {
       folk: 'receptionist',
       who: 'Front desk',
       hello:
-        (F.b.name ? 'Welcome to ' + F.b.name + '. ' : 'Hi there. ') +
+        (F.b.name ? 'Welcome to ' + endDot(F.b.name) + ' ' : 'Hi there. ') +
         'Visitors sign in here, and safety glasses go on before the floor.',
       tvText: 'A TV in the lobby, playing a video about safety on the floor.',
       day: 1,
@@ -1950,7 +1950,7 @@ function bzHook(b, c) {
   if (BZ_HOOKS[b.id]) return BZ_HOOKS[b.id];
   const nm = b.name,
     ln =
-      (nm ? nm + '. ' : '') +
+      (nm ? endDot(nm) + ' ' : '') +
       (c.k === 'b_hall'
         ? {
             expo: 'A big exhibit hall.',

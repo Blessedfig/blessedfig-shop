@@ -56,7 +56,7 @@ extend('dlgDraw', function (next, ...args) {
   const fim = D.face && FACE_IMG[D.face],
     fx = fim ? 58 : 12,
     Lw = wrap(s, SW - 16 - fx, BIGFONT).length;
-  const lines = wrap(s.slice(0, D.ch), SW - 16 - fx, BIGFONT),
+  const lines = wrap(pubText(s).slice(0, D.ch), SW - 16 - fx, BIGFONT),
     h = Math.min(SH - 20, (who ? 24 : 12) + Math.max(4, Lw) * 13 + 8),
     y = SH - h - 4;
   win(4, y, SW - 8, h);

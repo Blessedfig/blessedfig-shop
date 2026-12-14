@@ -68,6 +68,10 @@ const FACADES = {
   // 10 m of wall) drew it as tall as the three-storey block next door, which is probably where that reading comes from.
   '716 5TH AVE': { name: 'Dixie Lunch', wall: '#9a6a50', mat: 'stone', awning: '#a85a48', m: 4.8, floors: 1 },
   '710 5TH AVE': { name: '', wall: '#e8e0cc', mat: 'stone', cornice: 1, awning: '#b8323a' },
+  // ---------- the 700 block, south side ----------
+  // 705, the dental office: one storey (the Street View survey reads 1 floor; the 1919 map has it one storey of brick). The
+  // lidar's 10.7 m (2017) may come from the taller 701 next door, razed in April 2024; one storey, drawn like Dixie Lunch
+  '705 5TH AVE': { m: 4.8, floors: 1 },
   // Fifth and Superior, northwest corner (owner's photo): Chase is the three-storey limestone bank on the corner itself,
   // a pediment over four tall columns and an arched door; its Superior St side has blue awnings. West of it, the taller
   // building that carries the big flag mural on its east wall above the bank's roof.

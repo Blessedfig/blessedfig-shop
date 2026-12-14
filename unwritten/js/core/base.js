@@ -81,6 +81,8 @@ function pubText(s) {
     .trim();
   return s;
 }
+// a name that already ends in a period ("Harper's Mercantile Co.") doesn't get a second one
+const endDot = n => (/[.!?]$/.test(n) ? n : n + '.');
 function wrap(s, maxW, f = FONT) {
   ctx.font = f;
   const out = [];

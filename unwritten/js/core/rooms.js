@@ -1386,7 +1386,7 @@ function enterRoom(b) {
   const line =
     hk.line ||
     (b.name
-      ? b.name + '.'
+      ? endDot(b.name)
       : 'Inside ' +
         (b.addr || 'the building')
           .toLowerCase()

@@ -155,7 +155,10 @@ function mapplusTick() {
   let near = null,
     nd = 1e9;
   for (const p of PL) {
-    const d = Math.hypot(p.x - px, p.y - py) - p.r;
+    let d = Math.hypot(p.x - px, p.y - py) - p.r;
+    // a pocket park's banner fires only inside its real box, not on the sidewalk around it
+    const box = typeof TF_PARKBOX !== 'undefined' && TF_PARKBOX[p.name];
+    if (box) d = px >= box[0] && px <= box[2] + 1 && py >= box[1] && py <= box[3] + 1 ? -1 : 1;
     if (d < 0 && d < nd) {
       nd = d;
       near = p;
@@ -282,7 +285,11 @@ function rideTo(p) {
   let tx = p.x,
     ty = p.y;
   const db = p.b && p.b.door ? p.b : p.door || null;
-  if (!db) {
+  // Dec 14 (GIS pass, round 11): a monument or a lake is the place itself, not the nearest road. Soldiers' Circle set you on a
+  // cemetery lane 24 cells west of the GAR monument, and Antigo Lake on a lawn 37 cells from the water. Now you stand one
+  // cell south of the monument, facing it (A reads it), or on the nearest shore.
+  const mem = !db && typeof MEMS !== 'undefined' ? MEMS.find(q => Math.hypot(q.x - p.x, q.y - p.y) < 1.5) : null;
+  if (!db && !mem && p.cat !== 'lake') {
     const r = roadNear(p.x, p.y, 45);
     if (r && r.d > 3) {
       const k = Math.min(1, (r.w / 2 + 2.5) / r.d);
@@ -290,12 +297,36 @@ function rideTo(p) {
       ty = r.y + (p.y - r.y) * k;
     }
   }
-  const [x, y] = db ? outsideDoorM(db) : freeNearM(Math.round(tx * CPD), Math.round(ty * CPD));
+  let [x, y] = db
+    ? outsideDoorM(db)
+    : mem
+      ? freeNearM(Math.round(mem.x * CPD), Math.round((mem.y + 1) * CPD))
+      : freeNearM(Math.round(tx * CPD), Math.round(ty * CPD));
+  // a door set on open ground in the angle of an irregular outline sends outsideDoorM to the outline's far edge (the hospital's
+  // ride stopped 7 cells out in its parking lot, Peace Lutheran's 3 cells out); stop on the first open cell in front of the door
+  // instead, so one step toward the building goes in
+  if (db && db.door) {
+    const [fx, fy] = FDIR[db.face || 'S'] || [0, 1];
+    let ax = db.door[0] * CPD,
+      ay = db.door[1] * CPD;
+    if (Math.hypot(x - ax, y - ay) > 2.5) {
+      ax += fx;
+      ay += fy;
+      for (let i = 0; i < 3 && solidM(ax, ay); i++) {
+        ax += fx;
+        ay += fy;
+      }
+      if (!solidM(ax, ay)) {
+        x = ax;
+        y = ay;
+      }
+    }
+  }
   G.x = x;
   G.y = y;
   // arrive facing the door (it faces out toward you: the library's faces west, so you face east), else down
   const fd = db && db.door ? FDIR[db.face || 'S'] || [0, 1] : null;
-  G.dir = !fd ? 'down' : fd[0] < 0 ? 'right' : fd[0] > 0 ? 'left' : fd[1] < 0 ? 'down' : 'up';
+  G.dir = mem ? 'up' : !fd ? 'down' : fd[0] < 0 ? 'right' : fd[0] > 0 ? 'left' : fd[1] < 0 ? 'down' : 'up';
   P.t = 0;
   P.mx = P.my = 0;
   BANNER = null; // a banner from before the ride (the start's 'NEW PLACE') waits while the map is open; drop it
@@ -309,7 +340,7 @@ function rideTo(p) {
     [
       [
         '',
-        'You ride over to ' + p.name + '.' + (p.note && p.note !== 'OpenStreetMap' ? ' ' + p.note + '.' : ''),
+        'You ride over to ' + endDot(p.name) + (p.note && p.note !== 'OpenStreetMap' ? ' ' + p.note + '.' : ''),
       ],
     ]
     // Dec 13 (game bots, round 4): no "N of 56 found" count after a first ride; the Nov 26 UX pass dropped the map's
