@@ -150,6 +150,7 @@ extend('pmDrawMain', function (next, sel) {
               ['', 'When the game says A, that is Z or Enter; B is X or Esc.'],
             ]
       );
+      if (DLG) DLG.mapOk = 1;
       return;
     }
     return _u.apply(this, arguments);

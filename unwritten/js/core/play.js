@@ -352,7 +352,15 @@ MODES.walk = {
   update() {
     npcUpdate();
     camFollow();
-    if (DLG) return dlgUpdate();
+    if (DLG) {
+      // The intro and controls boxes name M for the map, so M opens it straight away (round 7).
+      if (pressed.map && DLG.mapOk && !DLG.opts) {
+        DLG = null;
+        setMode('map');
+        return;
+      }
+      return dlgUpdate();
+    }
     if (P.t > 0) {
       P.t -= 1 / (held.b ? RUN_FRAMES : WALK_FRAMES);
       if (P.t <= 0) {

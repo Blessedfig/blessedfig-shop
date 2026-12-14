@@ -986,11 +986,14 @@ function drawResults() {
   if (B.picks.length && B.endT > 30) {
     const id = B.picks[0],
       keys = Object.keys(LEVEL_PICKS);
-    win(60, 120, SW - 120, 96);
+    // Sit the box under the last result line (so "Learned:" and "Found" stay readable), inside the window.
+    const shown = Math.min(n, Math.max(0, lines.length - scroll)),
+      by = Math.max(120, Math.min(FH + 64 - 100, 52 + shown * 8));
+    win(60, by, SW - 120, 96);
     txt(
       (typeof memberName === 'function' ? memberName(id) : CLASSES[id].name) + ': WHAT GREW?',
       SW / 2,
-      128,
+      by + 8,
       '#ffd860',
       'center',
       SMALL
@@ -998,8 +1001,8 @@ function drawResults() {
     keys.forEach((k, i) => {
       const d = LEVEL_PICKS[k],
         on = i === (B.pickI == null ? keys.indexOf(CLASSES[id].pick) : B.pickI);
-      txt((on ? '▶ ' : '  ') + d.name, 72, 144 + i * 20, on ? '#ffd860' : '#fff');
-      txt(d.desc, 90, 154 + i * 20, '#a8c8ff', 'left', SMALL);
+      txt((on ? '▶ ' : '  ') + d.name, 72, by + 24 + i * 20, on ? '#ffd860' : '#fff');
+      txt(d.desc, 90, by + 34 + i * 20, '#a8c8ff', 'left', SMALL);
     });
   } else if (B.endT > 40) txt('A: CONTINUE', SW / 2, FH + 52, '#ffd860', 'center', SMALL);
 }

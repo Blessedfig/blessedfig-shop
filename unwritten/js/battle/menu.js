@@ -412,7 +412,7 @@ MODES.pmenu = {
       if (pressed.up) V.sel = (V.sel + n - 1) % n;
       if (pressed.down) V.sel = (V.sel + 1) % n;
       if (V.sel < V.top) V.top = V.sel;
-      if (V.sel >= V.top + 12) V.top = V.sel - 11;
+      if (V.sel >= V.top + pmRows()) V.top = V.sel - pmRows() + 1;
       if (V.onLR && (pressed.left || pressed.right)) return V.onLR(V.sel);
       if (pressed.b) return pmBack();
       if (pressed.a && V.rows[V.sel].f) return V.rows[V.sel].f();
@@ -563,10 +563,15 @@ function pmDrawMain(sel) {
   txt('SPEED ' + C.speed + '  ' + C.challenge.toUpperCase(), 272, 242, '#a8c8ff', 'left', SMALL);
   txt('PRESSES ' + C.timing.toUpperCase(), 272, 254, '#a8c8ff', 'left', SMALL);
 }
+// Rows a list shows: 12 on the 288-high screen, more on tall phone screens so the panel isn't left empty.
+function pmRows() {
+  return Math.max(12, Math.floor((SH - 98) / 15));
+}
 function pmDrawList(V) {
   win(24, 16, SW - 48, SH - 32);
   txt(V.title, 36, 24, '#ffd860');
-  const rows = V.rows.slice(V.top, V.top + 12);
+  const R = pmRows(),
+    rows = V.rows.slice(V.top, V.top + R);
   rows.forEach((r, k) => {
     const i = V.top + k,
       on = i === V.sel;
@@ -580,9 +585,9 @@ function pmDrawList(V) {
     );
     if (r.right) txt(r.right, SW - 36, 42 + k * 15, '#a8c8ff', 'right', SMALL);
   });
-  if (V.rows.length > 12)
+  if (V.rows.length > R)
     txt(
-      V.top + 1 + '-' + Math.min(V.rows.length, V.top + 12) + ' OF ' + V.rows.length,
+      V.top + 1 + '-' + Math.min(V.rows.length, V.top + R) + ' OF ' + V.rows.length,
       SW - 36,
       24,
       '#8a8ab8',

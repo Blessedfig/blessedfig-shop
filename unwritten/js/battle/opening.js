@@ -283,7 +283,7 @@ function crBegin() {
     G = newGame({ g: 'robin', name }, false);
     G.explore = 1;
     setMode('walk');
-    return say([
+    say([
       ['', 'Antigo, Wisconsin. Every building here stands where it really stands.'],
       ['', name + ' stands outside The Blessed Fig Tree, on the corner of Fifth and Clermont.'],
       [
@@ -293,6 +293,8 @@ function crBegin() {
           : 'Arrows to walk. Z or Enter to look.') + ' M for the map. Nothing here will fight you.',
       ],
     ]);
+    DLG.mapOk = 1;
+    return;
   }
   G = newGame({ g: CR.g, name }, CR.mature);
   G.story = 1;

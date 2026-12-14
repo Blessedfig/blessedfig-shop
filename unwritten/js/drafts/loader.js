@@ -17,6 +17,8 @@ const DRAFTS = {
   'r5-story-shadow': 'Round 5 winner, Stories within: The Clean Copy, the Techno-Puritan House at 836 Fifth (Story Weaver Shadow)',
   'r6-world-north': 'Round 6 winner, World of Antigo: Fifth Avenue, one winter look (World Builder North)',
   'r6-story-light': 'Round 6 winner, Stories within: who stands behind the counter (Story Weaver Light)',
+  'r7-world-south': 'Round 7 winner, World of Antigo: the Palace block\'s south side on a December evening (World Builder South)',
+  'r7-story-shadow': 'Round 7 winner, Stories within: signs that copy themselves (Story Weaver Shadow)',
 };
 const DRAFT_ON = (function () {
   const id = new URLSearchParams(location.search).get('draft');
