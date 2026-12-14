@@ -470,7 +470,7 @@ const DRAFT_R12SA = (() => {
         first
           ? [
               ['', 'Down at the foot, in small gold letters: “Check back soon! Something wonderful is always just behind the next door.”'],
-              ['', 'The people who make games and apps have a name for this: a countdown that resets. It never reaches zero, so you never stop checking. It runs on nothing but your looking.'],
+              ['', 'A countdown that resets. It never reaches zero. It runs on nothing but looking.'],
             ]
           : [['', 'Door 21 again. Almost.']]
       ),
@@ -679,7 +679,7 @@ const DRAFT_R12SA = (() => {
   // STAND-IN (Christian rewrites). Each: the calendar's promise in their mouth; their own words; what they do.
   const NOTICE = [
     ['Only a few more sleeps till the Eighth Sunday— there isn’t one, is there.', 'Advent is four Sundays. One more candle each week, and you wait for something that really comes. The waiting is the prayer.', 'They go to check the wreath at home still has its fourth candle, unlit, for Sunday.'],
-    ['Can’t wait for the Everything Service— that’s not in any hymnal I know.', 'Romans 13 on the first Sunday: “now it is high time to awake out of sleep.” Awake. Not dreaming ahead.', 'They take their chair off the crossing and lean it on their shoulder.'],
+    ['Can’t wait for the Everything Service— that’s not in any hymnal I know.', 'Romans 13 on the first Sunday: “now it is high time to awake out of sleep.”', 'They take their chair off the crossing and lean it on their shoulder.'],
     ['I’m saving my yes for the Lantern Walk— my yes?', 'Let your yes be yes. I told my sister I’d drive her to her appointment Thursday. That’s a real day. That one gets the yes.', 'They write THURSDAY on the back of their hand in pen.'],
     ['Counting down to the Long Light— we have our own eight nights of real light.', 'At Hanukkah it’s one more candle each night, eight nights, and every night happens. You don’t count down to a miracle. You light the one you’ve got.', 'They tuck their scarf in and walk home, not looking back at the doors.'],
     ['The calendar says the festival starts— calendars say all sorts of things.', 'Our months begin when somebody actually goes out and sees the new moon. You check the sky, not the paper. A calendar that never looks up…', 'They look up, for a long moment, at the real sky over Clermont.'],
@@ -1142,7 +1142,7 @@ const DRAFT_R12SA = (() => {
     sa(
       [
         ['ANY DAY NOW', 'You kept closing my doors. And then you kept doing the plain thing behind the other ones. Shovelling. Supper.'],
-        ['ANY DAY NOW', 'I only wanted them to have something to look forward to. It’s so dark here. I didn’t understand that the twentieth was coming anyway. And the twenty-first. That they were enough.'],
+        ['ANY DAY NOW', 'I only wanted them to have something to look forward to. It’s so dark here. I didn’t understand that the twentieth was coming anyway. And the twenty-first.'],
         ['', 'The doors close, all thirty-five, and stay closed. The gold goes out of them, and they’re only painted wood.'],
         ['ANY DAY NOW', 'May I stay? Somewhere small. I could count down to real ones. Four Sundays. Twenty-four doors. Not one more.'],
         ['', 'It folds, door by door, roof and all, smaller and smaller, until it is an ordinary paper Advent calendar, twenty-four doors, the kind a child opens one of each morning. A woman from the chairs picks it up and takes it home for her grandson.'],
