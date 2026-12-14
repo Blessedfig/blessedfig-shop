@@ -29,7 +29,9 @@ const PL = (typeof PLACES !== 'undefined' ? PLACES : [])
 for (const p of PL) {
   // how close counts as 'here': the building's own size, a park's or a lake's reach
   const b = bAt(Math.floor(p.x), Math.floor(p.y));
-  p.b = b && !(b.style && b.style.canopyOnly) ? b : null;
+  // Dec 14 (GIS pass): never a home's house, garage or shed (Saint Hyacinths School's point sits on a shed behind a house on
+  // Clermont, and the ride walked you into it); the ride then stops on the street by the point instead
+  p.b = b && !(b.style && b.style.canopyOnly) && !['house', 'garage', 'shed'].includes(b.type) ? b : null;
   p.r = p.b
     ? Math.hypot(p.b.pxMax - p.b.pxMin, p.b.pyMax - p.b.pyMin) / 2 + 5
     : p.cat === 'lake'

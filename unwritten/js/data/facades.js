@@ -64,7 +64,9 @@ const FACADES = {
   '734 5TH AVE': { wall: '#e8e2d4', mat: 'panel', awning: '#5a4a3e' },
   '728 5TH AVE': { wall: '#a8503a', mat: 'brick', awning: null, upWin: 3, trim: '#e4dcc0', floors: 2 },
   '720 5TH AVE': { wall: '#c9ab84', mat: 'brick', awning: '#3a8a3a' },
-  '716 5TH AVE': { name: 'Dixie Lunch', wall: '#9a6a50', mat: 'stone', awning: '#a85a48' },
+  // Dixie Lunch is one storey (Christian, Dec 14; the Street View survey also reads 1 floor). The lidar's 12.6 m (pitched, so
+  // 10 m of wall) drew it as tall as the three-storey block next door, which is probably where that reading comes from.
+  '716 5TH AVE': { name: 'Dixie Lunch', wall: '#9a6a50', mat: 'stone', awning: '#a85a48', m: 4.8, floors: 1 },
   '710 5TH AVE': { name: '', wall: '#e8e0cc', mat: 'stone', cornice: 1, awning: '#b8323a' },
   // Fifth and Superior, northwest corner (owner's photo): Chase is the three-storey limestone bank on the corner itself,
   // a pediment over four tall columns and an arched door; its Superior St side has blue awnings. West of it, the taller

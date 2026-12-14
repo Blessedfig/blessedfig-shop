@@ -43,6 +43,9 @@ const LANDMARKS = {
   depot: {
     q: [693.58, 982.58],
     name: 'Antigo Depot',
+    // Dec 14 (GIS pass): the data put its door in the notch where the outline steps in (x 694 at row 981 is outside the
+    // walls), so a ride over left you facing an empty cell; the same east wall, at the middle of the wide part
+    door: [694, 978],
     photos: ['depot'],
     credit: 'Photo: Wikimedia Commons, public domain',
     style: { m: 8, roof: 'hip', roofCol: '#3e584c', wall: '#a24e3a', mat: 'brick', win: 'tall', parapet: 0 },
@@ -122,6 +125,7 @@ for (const [k, L] of Object.entries(LANDMARKS)) {
   b.landmark = k;
   b.name = L.name;
   if (L.type) b.type = L.type;
+  if (L.door) b.door = L.door;
   b.style = Object.assign({}, L.style, { h: Math.round(L.style.m * PM) });
 }
 function landmarkLook(b) {

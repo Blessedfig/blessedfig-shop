@@ -549,8 +549,13 @@ function drawTownLabels(cx, cy) {
           : b.face === 'S'
             ? (b.pyMax - camY) * T - h - 12
             : (b.door[1] - camY) * T - h - 4;
+    const sx0 = sx;
     sx = Math.max(w / 2 + 2, Math.min(SW - w / 2 - 2, sx));
     sy = Math.max(2, Math.min(SH - 22, sy)); // Nov 27 (UX pass): a label never runs off the screen edge
+    // Dec 14 (GIS pass): but a label pushed in from the edge mustn't land on a neighbour's front (Pampered Paws' label sat
+    // over the building next door when its own was just off screen): if the push takes it more than a cell past its own
+    // building, it waits until the building is in view
+    if (sx !== sx0 && (sx < (b.pxMin - camX) * T - T || sx > (b.pxMax - camX) * T + T)) continue;
     const r = [sx - w / 2, sy - 1, w, 10];
     if (
       placed.some(q => r[0] < q[0] + q[2] && q[0] < r[0] + r[2] && r[1] < q[1] + q[3] && q[1] < r[1] + r[3])

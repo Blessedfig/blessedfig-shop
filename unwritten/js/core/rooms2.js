@@ -228,15 +228,59 @@ function hookNpc(F, folk, x, y, talk, name) {
 }
 const STANDIN_NOTE = "Stand-in items and prices until this place's own list is added.";
 // ---------- restaurants and food ----------
+// Dixie Lunch, 716 Fifth (Christian, Dec 14: "Dixie diner isn't that tall? Single story, two sides"): a one-storey counter
+// diner in the front 12 m of its 19 m x 35 m lot; the kitchen and storage behind are walled off. Two sides either side of the
+// aisle from the door: the counter side (grill and coolers on the wall, the server's aisle, a long counter with stools, the
+// register and the pie case at its front end) and the booth side (booths along the wall, two small tables).
 ROOM_HOOK['Dixie Lunch'] = {
   line: 'Dixie Lunch. Coffee, the hiss of the grill, pie in the case. People have eaten here for about eighty years.',
-  layout: F =>
+  layout: (F, c) => {
+    const xs = c.xs,
+      ey = F.ey,
+      x0 = c.fx0,
+      x1 = c.fx1,
+      v0 = ey - 11, // the dining room's back row; the wall behind it closes off the kitchen
+      R = F.R;
+    roomShrink(F, (u, v) => u >= x0 && u <= x1 && v >= v0 && v <= ey);
+    const put = (u, v, t) => {
+      if (R[v] && R[v][u] === '.') R[v][u] = t;
+    };
+    // the counter side, on the left of the door: grill line and coolers on the wall, the server's aisle, the counter
+    const cu = Math.min(x0 + 3, xs - 3); // the counter's column
+    for (let v = v0; v <= v0 + 9; v++) {
+      put(x0, v, v === v0 ? 'B' : v <= v0 + 6 ? 'S' : 'f');
+      for (let u = x0 + 1; u < cu; u++) put(u, v, 'x');
+      put(cu, v, v === v0 + 8 ? 'k' : 'c');
+    }
+    for (let u = x0; u <= cu; u++) put(u, v0 + 10, 'E'); // the pie case closes the counter's front end
+    for (let v = v0 + 1; v <= v0 + 7; v += 2) put(cu + 1, v, 's');
+    F.menuAt = new Set();
+    for (let u = x0; u <= cu; u++) if (R[v0 - 1] && R[v0 - 1][u] === 'W') F.menuAt.add(u + ',' + (v0 - 1));
+    F.pies = 1;
+    F.npcs.push({ x: cu - 1, y: v0 + 7, folk: 'server' }); // by the register, so the counter beside it answers
+    // the booth side, on the right: booths against the wall, two tables for two between them and the aisle
+    for (const v of [v0, v0 + 4, v0 + 8]) {
+      put(x1 - 1, v, 'h');
+      put(x1, v, 'h');
+      put(x1 - 1, v + 1, 'T');
+      put(x1, v + 1, 'T');
+      put(x1 - 1, v + 2, 'h');
+      put(x1, v + 2, 'h');
+    }
+    for (const v of [v0 + 2, v0 + 7]) {
+      put(xs + 3, v, 'h');
+      put(xs + 4, v, 'T');
+      put(xs + 5, v, 'h');
+    }
+    put(x0, ey, 'P');
+    put(x1, ey, 'P');
     hookTalk(F, 'server', () =>
       ask('Server: Welcome to the Dixie! Hungry?', [
         { t: 'See the menu', f: () => menuOpen('Dixie Lunch', MENUS.dixie, MENUS.dixieNote) },
         { t: 'Just looking' },
       ])
-    ),
+    );
+  },
 };
 ROOM_HOOK['Banquet On A Bun'] = {
   line: 'Banquet On A Bun. Hot dogs, burgers, Italian beef and steak sandwiches, to eat here or carry out.',

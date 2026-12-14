@@ -842,7 +842,18 @@ function roomProp(Fm, t, x, y) {
       qp('#5a3a22', X, Y + 8, 24, 12);
       qp('#cfe0e8', X + 1, Y - 6, 22, 15);
       qp('rgba(255,255,255,.4)', X + 2, Y - 5, 20, 1);
-      if (k === 'bakery')
+      if (Fm.pies)
+        // a diner's pie case: two pies on each shelf, one of them cut
+        for (let r = 0; r < 2; r++)
+          for (let i = 0; i < 2; i++) {
+            const px = X + 3 + i * 10,
+              py = Y - 4 + r * 7;
+            qp('#c8823a', px, py, 8, 4);
+            qp('#e8b468', px + 1, py, 6, 1);
+            qp(['#a8283a', '#e8d070', '#6a3a8a', '#f4ecd8'][(h + r * 2 + i) % 4], px + 2, py + 1, 4, 2);
+            if ((h + r + i) % 3 === 0) qp('#cfe0e8', px + 5, py, 3, 2);
+          }
+      else if (k === 'bakery')
         for (let i = 0; i < 4; i++) {
           qp(['#d89a5a', '#f0d8a0', '#c87a4a', '#f4e8d0'][(i + h) % 4], X + 3 + i * 5, Y + 1, 4, 3);
           qp('#e8a0b0', X + 4 + i * 5, Y + 1, 2, 1);
