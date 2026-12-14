@@ -27,6 +27,8 @@ const DRAFTS = {
   'r10-story-light': 'Round 10 winner, Stories within: the letter that writes back, EVER YOURS (Story Weaver Light)',
   'r11-world-inner': 'Round 11 winner, World of Antigo: Antigo Lake, frozen, on a December Saturday (World Builder Inner)',
   'r11-story-shadow': 'Round 11 winner, Stories within: the Constant Voice\'s first broadcast (Story Weaver Shadow)',
+  'r12-world-inner': 'Round 12 winner, World of Antigo: the Antigo Depot in the week before Christmas (World Builder Inner)',
+  'r12-story-shadow': 'Round 12 winner, Stories within: the calendar of days that never come (Story Weaver Shadow)',
 };
 const DRAFT_ON = (function () {
   const id = new URLSearchParams(location.search).get('draft');

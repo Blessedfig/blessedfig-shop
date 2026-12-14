@@ -645,7 +645,8 @@ const TF_SEASON = () => (typeof SKY !== 'undefined' && SKY.phase) || 'summer';
 // 'am' (5 to noon), 'pm' (noon to 9 pm), 'day' (the sun is up, so &sun= previews it). Each kind given must match.
 const TF_CLOCK = {
   am: () => SKY.hour >= 5 && SKY.hour < 12,
-  pm: () => SKY.hour >= 12 && SKY.hour < 21,
+  // 'pm' also needs daylight (game bots round 11): in December it is dark by half past four
+  pm: () => SKY.hour >= 12 && SKY.hour < 21 && SKY.d < 0.5,
   day: () => SKY.d < 0.5,
 };
 function tfOk(s) {
@@ -661,7 +662,8 @@ function tfOk(s) {
 // one street can carry two spellings in the map data (Mendlik / Mendlick, game bots round 10), so a corner is only a corner
 // when the two names differ after folding the spelling; otherwise the street line is used.
 function tfStreetKey(s) {
-  return String(s).toLowerCase().replace(/ck/g, 'k');
+  // and 'East 2nd Avenue' is still 2nd Avenue (round 11)
+  return String(s).toLowerCase().replace(/^(east|west|north|south|e\.?|w\.?|n\.?|s\.?)\s+/, '').replace(/ck/g, 'k');
 }
 function tfStrip(s) {
   return s.replace(/^@[\w,]+\|/, '');
@@ -713,7 +715,7 @@ const TF_HELLO = [
     '@am|Morning! In town for parts.',
     "Hello. Town's busy today.",
     'Well, howdy.',
-    'Back to the fields soon.',
+    '@spring,leafout|Back to the fields soon.',
     'Came in for supplies.',
   ],
   [
@@ -839,7 +841,7 @@ const TF_KIND = {
   park: [
     'Kids, dogs, frisbees. Parks are the best part of town.',
     "There's room on a bench if you want to sit.",
-    'Picnic tables fill up fast on summer Sundays.',
+    '@early,summer,late|Picnic tables fill up fast on summer Sundays.',
     "@snow|They pack down a sled run here when the snow's good.",
     '@summer,early,late|Grass is soft today. Perfect for lying down and looking at clouds.',
   ],
@@ -992,7 +994,7 @@ const TF_GROUND = {
 const TF_SEAS = {
   snow: [
     "Snow squeaks underfoot when it's this cold.",
-    'Plows were out before dawn.',
+    '@day|Plows were out before dawn.',
     'Bundle up. Northwoods winter means it.',
   ],
   spring: [
@@ -1033,7 +1035,7 @@ const TF_TALK = {
     '@early,summer|Fourth of July parade comes right through. Bring a chair early.',
   ],
   citypark: [
-    "The splash pad's dolphin came back home. Kids climb all over it.",
+    "@leafout,early,summer,late|The splash pad's dolphin came back home. Kids climb all over it.",
     'The YMCA runs the aquatic center now.',
     '@early,summer,late|Splash pad on a hot day? Best idea anybody ever had.',
     'The big slide at the pool is worth the wait.',

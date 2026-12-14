@@ -66,7 +66,7 @@ function pmItems() {
         t: d ? d.name : g.name,
         right: 'x' + G.bag[id],
         desc: d ? d.desc : g.desc + ' (Wear it from EQUIP.)',
-        ok: !!(d && d.field),
+        ok: !!(d && d.field && d.tgt !== 'down'),
         f: () => {
           if (!d || !d.field) return pmMsg(g ? 'Wear it from EQUIP.' : 'That one is for battle.');
           fieldUse(d, id);
@@ -92,6 +92,9 @@ function fieldUse(d, itemId, fromId) {
   };
   if (d.tgt === 'allies') return apply(partyIds());
   if (d.tgt === 'self' && fromId) return apply([fromId]);
+  // game bots round 11: a revive item outside battle found nobody down (a battle ends with the fallen at 1 HP) but was still
+  // used up; keep it, with the bag's own words (hooks.js)
+  if (d.tgt === 'down' && itemId) return pmMsg('Nobody is down. Keep it for a fight.');
   pmWho('USE ' + d.name.toUpperCase() + ' ON?', id => apply([id]));
 }
 function fieldApply(d, id) {

@@ -1454,7 +1454,9 @@ extend('doorEnter', function (next, x, y) {
   const r = next(x, y);
   if (r) return r;
   const e = roomDoorAt(x, y);
-  return e ? () => enterRoom(e.b) : null;
+  // game bots round 11: the door table can be built while the page is idle, before a later script shuts a door (bars.js
+  // shuts the Opera House, apartments now), so ask again at the door itself
+  return e && roomEligible(e.b) ? () => enterRoom(e.b) : null;
 });
 {
   extendMethod(MODES.walk, 'update', function (next) {
