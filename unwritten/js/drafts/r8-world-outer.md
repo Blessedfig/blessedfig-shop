@@ -106,7 +106,7 @@ They wear the game's own winter sheets (`winter_m`, `winter_w`, `winter_em`). To
 ## Art waiting (for when ChatGPT is reachable)
 None is needed. If you want drawn art in place of the code-drawn grader:
 
-> "1994 Super Nintendo JRPG (Final Fantasy VI style) top-down vehicle sprite on flat magenta (#ff00ff), 1 px #16161a outline, no anti-aliasing, flat 3-tone shading, 8 px per metre: a municipal motor grader seen from directly above, 8.4 m long and 2.5 m wide, safety-orange body (#e8862a, shade #c86a1a, light #f0a040), cab at the rear third with dark glass, a long narrow front frame, an angled steel moldboard under the middle, one front axle and a rear tandem pair of black tyres, an amber beacon on the cab roof. Two frames: beacon lit and unlit. No text, letters, logos or numbers."
+> "1994 Super Nintendo JRPG (Final Fantasy VI style) top-down vehicle sprite on flat magenta (#ff00ff), 1 px #1a1410 outline, no anti-aliasing, flat 3-tone shading, 8 px per metre: a municipal motor grader seen from directly above, 8.4 m long and 2.5 m wide, safety-orange body (#e8862a, shade #c86a1a, light #f0a040), cab at the rear third with dark glass, a long narrow front frame, an angled steel moldboard under the middle, one front axle and a rear tandem pair of black tyres, an amber beacon on the cab roof. Two frames: beacon lit and unlit. No text, letters, logos or numbers."
 
 ## Tests (Dec 13; Python Playwright and Chromium, desktop 1280x800 and phone 390x844 with touch)
 - **Re-run after judging,** on both sizes, with no page or console errors:
