@@ -13,7 +13,7 @@
 // baseCol/baseH/baseMat (a different lower storey), cornice, metalBand, bandCol, signBox, pediment, temple.
 const FACADES = {
   // name fixes only (capitals as the businesses write them)
-  '734 5TH AVE': { name: 'BMO Bank' },
+  // '734 5TH AVE' (BMO Bank): its name fix is merged into its one entry below (game bots round 13; a second key used to drop it)
   // Respawn Gaming Lounge, 725 5th Ave (Christian, Nov 13, from Respawn's own contact page photo): cream stucco upstairs with two
   // windows, red brick storefront, a green-and-yellow striped awning, the shop window between two doors. Its own 8 m x 37 m
   // building since Nov 13 (scripts/town/split_respawn.py cut it from the 721 outline on the county parcel line).
@@ -61,7 +61,7 @@ const FACADES = {
   '1031 5TH AVE': { wall: '#eeede8', mat: 'siding', roof: 'gable', roofCol: '#8a7a6a', win: 'house', awning: null, parapet: 0 },
   '1046 5TH AVE': { wall: '#ecebe6', mat: 'panel', awning: null },
   // ---------- the 700 block, north side ----------
-  '734 5TH AVE': { wall: '#e8e2d4', mat: 'panel', awning: '#5a4a3e' },
+  '734 5TH AVE': { name: 'BMO Bank', wall: '#e8e2d4', mat: 'panel', awning: '#5a4a3e' },
   '728 5TH AVE': { wall: '#a8503a', mat: 'brick', awning: null, upWin: 3, trim: '#e4dcc0', floors: 2 },
   '720 5TH AVE': { wall: '#c9ab84', mat: 'brick', awning: '#3a8a3a' },
   // Dixie Lunch is one storey (Christian, Dec 14; the Street View survey also reads 1 floor). The lidar's 12.6 m (pitched, so

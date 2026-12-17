@@ -708,6 +708,19 @@ function star(x, y, r) {
   ctx.closePath();
   ctx.fill();
 }
+// a tap on a row of the Places list picks that row, so the ride goes where you tapped (game bots round 13).
+// touch.js turns the same tap into A; this listener runs first, so A rides to the tapped place. Geometry as in drawPlaces.
+cv.addEventListener('pointerdown', e => {
+  const L = mode === 'map' && MODES.map.list;
+  if (!L) return;
+  const r = cv.getBoundingClientRect(),
+    x = ((e.clientX - r.left) / r.width) * SW,
+    y = ((e.clientY - r.top) / r.height) * SH,
+    rows = 17,
+    top = Math.max(0, Math.min(PL.length - rows, L.sel - 9)),
+    i = Math.floor((y - 35) / 11);
+  if (x > SW - 206 && x < SW - 4 && i >= 0 && i < rows && top + i < PL.length) L.sel = top + i;
+});
 function drawPlaces(L) {
   const w = 206,
     x = SW - w - 4,

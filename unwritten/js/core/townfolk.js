@@ -668,6 +668,12 @@ function tfStreetKey(s) {
 function tfStrip(s) {
   return s.replace(/^@[\w,]+\|/, '');
 }
+const TF_GROWNUP = new Set([
+  "I'm job hunting. Put in applications all over town. Fingers crossed!",
+  'Anybody heading toward the highway later? I need a ride to work.',
+  'Still looking for a family doctor. Waiting lists are long, but I keep calling.',
+  "@snow|Young folks with plows clear their neighbors' walks before sunrise. Good town.",
+]);
 function tfPickS(n, arr, salt) {
   const ok = arr.filter(tfOk);
   return ok.length ? tfStrip(tfPick(n, ok, salt)) : null;
@@ -713,7 +719,7 @@ const TF_HELLO = [
   ],
   [
     '@am|Morning! In town for parts.',
-    "Hello. Town's busy today.",
+    "@day|Hello. Town's busy today.",
     'Well, howdy.',
     '@spring,leafout|Back to the fields soon.',
     'Came in for supplies.',
@@ -1210,7 +1216,9 @@ function tfTalk(n) {
   if (quip) pool.push(quip);
   const figLine = tfFill(fm < 60 ? tfPick(n, TF_FIGHERE, 12) : tfPick(n, TF_FIG, 12), V);
   // 3. town talk replaces the extras for about one in four
-  const talk = n.topic && (tfPickS(n, TF_TALK[n.topic], 13) || tfPickS(n, TF_TALK.general, 13));
+  // kids (flavour 0) skip the town talk only grown-ups would say: job hunting, a ride to work (game bots round 13)
+  const general = n.fl === 0 ? TF_TALK.general.filter(l => !TF_GROWNUP.has(l)) : TF_TALK.general;
+  const talk = n.topic && (tfPickS(n, TF_TALK[n.topic], 13) || tfPickS(n, general, 13));
   if (talk) {
     lines.push(talk);
     if ((n.seed + n.k) % 2) lines.push(figLine);
