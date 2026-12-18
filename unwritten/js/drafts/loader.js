@@ -33,6 +33,8 @@ const DRAFTS = {
   'r13-story-shadow': 'Round 13 winner, Stories within: the porch light, the Mother and the Father (Story Weaver Shadow)',
   'r14-story-light': 'Round 14 winner, Stories within: Daimon\'s final battle, a book on the table (Story Weaver Light)',
   'r14-world-inner': 'Round 14 winner, World of Antigo: where the book is put down, the bench on Spring Brook (World Builder Inner)',
+  'r15-world-inner': 'Round 15 winner, World of Antigo: Antigo High School on a school Friday in December, the yearbook in the snow (World Builder Inner)',
+  'r15-story-light': 'Round 15 winner, Stories within: the Fleer and the Doom, the gate in the park (Story Weaver Light)',
 };
 const DRAFT_ON = (function () {
   const id = new URLSearchParams(location.search).get('draft');
