@@ -206,7 +206,8 @@ MODES.create = {
       dir = dirs[(frame >> 6) % 4];
     win(20, 34, 96, 120);
     kidFrame(CR.g, dir, (frame >> 3) % KID_META[CR.g].n, 68, 142, 2);
-    txt(CR.name || ' ', 68, 136, '#fff', 'center', SMALL);
+    // the name sits at the top of the portrait frame, above the head (game bots round 14: it was drawn over the shoes)
+    txt(CR.name || ' ', 68, 41, '#fff', 'center', SMALL);
     const look =
       CR.play === 'story'
         ? '◀ ' + KID_LABEL[CR.g] + ' ▶'

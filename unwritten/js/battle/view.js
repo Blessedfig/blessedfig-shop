@@ -974,6 +974,76 @@ function drawWindows() {
     }
   }
 }
+// a tap on a battle list picks the row you tapped (game bots round 14; the core/mapplus.js and core/store.js pattern).
+// touch.js turns every tap on the game into A, so without this a tap on GUARD ran the highlighted STRIKE. Here the tapped
+// command, skill, item, section or target becomes the highlighted one first, and that same A then runs it. A tap on a
+// command or list row that's on screen behind the target picker steps back to it. A tap anywhere else is A, as before.
+// Geometry as in drawWindows and drawCursor; only while the menu is the thing A will act on.
+cv.addEventListener('pointerdown', e => {
+  if (typeof IS_TOUCH === 'undefined' || !IS_TOUCH || mode !== 'battle' || typeof BT === 'undefined' || !BT)
+    return;
+  const B = BT,
+    m = B.menu;
+  if (!m || B.phase !== 'run' || B.msg || B.msgs.length || B.act || B.queue.length) return;
+  const r = cv.getBoundingClientRect(),
+    x = ((e.clientX - r.left) / r.width) * SW,
+    y = ((e.clientY - r.top) / r.height) * SH,
+    tall = btTall(),
+    ly = tall ? FH + 98 : FH,
+    cmdOn = m.lvl === 'cmd' || (m.lvl === 'tgt' && !m.fromSub),
+    listOn = m.lvl === 'sub' || m.lvl === 'sec' || (m.lvl === 'tgt' && m.fromSub),
+    secs = m.lvl === 'sec' || (m.lvl === 'tgt' && m.sk && m.sk.pickSection);
+  if (cmdOn && x >= 0 && x < 140 && y >= ly) {
+    const sp = tall ? 16 : m.list.length > 6 ? 12 : 13,
+      i = Math.floor((y - (ly + (tall ? 9 : 5)) + (sp - 8) / 2) / sp);
+    if (i >= 0 && i < m.list.length) {
+      m.lvl = 'cmd';
+      m.i = i;
+    }
+    return;
+  }
+  if (listOn && y >= ly) {
+    const L = secs ? m.secs : m.slist,
+      sel = secs ? m.ci : m.si,
+      cols = tall ? 1 : 2,
+      sp = tall ? 16 : 12,
+      rows = tall ? Math.floor((SH - ly - 14) / sp) : 6,
+      top = tall
+        ? Math.max(0, Math.min(sel - rows + 1, L.length - rows))
+        : Math.max(0, Math.min(sel - rows + 1, L.length - rows * 2)),
+      cw = (SW - 12) / cols,
+      row = Math.floor((y - (ly + (tall ? 9 : 6)) + (sp - 8) / 2) / sp),
+      col = Math.floor((x - 8) / cw),
+      i = top + col * rows + row;
+    if (x >= 4 && x < SW - 4 && row >= 0 && row < rows && col >= 0 && col < cols && i < L.length) {
+      if (secs) {
+        m.lvl = 'sec';
+        m.ci = i;
+      } else {
+        m.lvl = 'sub';
+        m.si = i;
+      }
+    }
+    return;
+  }
+  if (m.lvl === 'tgt' && !m.all && m.tl && y < FH) {
+    let best = -1,
+      bd = 1e9;
+    m.tl.forEach((u, k) => {
+      const [ux, uy] = u.side === 'f' ? foePos(u) : partyPos(u),
+        A = u.side === 'f' ? foeArt(u) : null,
+        hw = u.side === 'f' ? (A ? A.w / 2 : 20) : 16,
+        h = u.side === 'f' ? (A ? A.h : 40) : 52;
+      if (x < ux - hw || x > ux + hw || y < uy - h || y > uy + 6) return;
+      const d = Math.hypot(x - ux, y - (uy - h / 2));
+      if (d < bd) {
+        bd = d;
+        best = k;
+      }
+    });
+    if (best >= 0) m.ti = best;
+  }
+});
 function drawResults() {
   const B = BT;
   win(20, 24, SW - 40, FH + 40);

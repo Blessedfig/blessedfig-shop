@@ -282,6 +282,9 @@ function roadNear(px, py, maxD) {
   return best;
 }
 function rideTo(p) {
+  // game bots round 14 (GIS): some doors (the Kove's) are filled in by roomDoors, which can still be waiting in the first
+  // seconds after loading; build them first, so an early ride lands at the door and faces it like a later one
+  if (typeof ROOM_DOOR !== 'undefined' && !ROOM_DOOR && typeof roomDoors === 'function') roomDoors();
   let tx = p.x,
     ty = p.y;
   const db = p.b && p.b.door ? p.b : p.door || null;
@@ -320,6 +323,27 @@ function rideTo(p) {
         x = ax;
         y = ay;
       }
+    }
+  }
+  // game bots round 14 (GIS): the Kove's monument sign stands just in front of its door, and the ride set you on top of the
+  // sign. When a sign's base is under the landing cell, stand on the open cell beside it along the front, if one step from
+  // there still goes in at the same door.
+  if (db && db.door && typeof PROPS !== 'undefined') {
+    const sg = PROPS.find(
+      q => q.k === 'brandsign' && Math.abs(q.x - (x + 0.5)) < 1.2 && Math.abs(q.y - (y + 0.5)) < 1.2
+    );
+    if (sg) {
+      const [fx, fy] = FDIR[db.face || 'S'] || [0, 1],
+        off = ([cx, cy]) => Math.hypot(cx + 0.5 - sg.x, cy + 0.5 - sg.y),
+        side = [
+          [x - fy, y + fx],
+          [x + fy, y - fx],
+        ].sort((a, b) => off(b) - off(a)); // the side farther from the sign first
+      const c = side.find(([cx, cy]) => {
+        const d = !solidM(cx, cy) && typeof roomDoorAt === 'function' && roomDoorAt(cx - fx, cy - fy);
+        return d && d.b === db;
+      });
+      if (c) [x, y] = c;
     }
   }
   G.x = x;
