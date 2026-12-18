@@ -1218,7 +1218,8 @@ function tfTalk(n) {
   // 3. town talk replaces the extras for about one in four
   // kids (flavour 0) skip the town talk only grown-ups would say: job hunting, a ride to work (game bots round 13)
   const general = n.fl === 0 ? TF_TALK.general.filter(l => !TF_GROWNUP.has(l)) : TF_TALK.general;
-  const talk = n.topic && (tfPickS(n, TF_TALK[n.topic], 13) || tfPickS(n, general, 13));
+  // the kids' filter covers the general topic itself, not only the fallback (game bots round 15)
+  const talk = n.topic && (tfPickS(n, n.topic === 'general' ? general : TF_TALK[n.topic], 13) || tfPickS(n, general, 13));
   if (talk) {
     lines.push(talk);
     if ((n.seed + n.k) % 2) lines.push(figLine);
