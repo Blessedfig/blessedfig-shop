@@ -31,6 +31,8 @@ const DRAFTS = {
   'r12-story-shadow': 'Round 12 winner, Stories within: the calendar of days that never come (Story Weaver Shadow)',
   'r13-world-inner': 'Round 13 winner, World of Antigo: the swings at Lake Park, the parent archetypes (World Builder Inner)',
   'r13-story-shadow': 'Round 13 winner, Stories within: the porch light, the Mother and the Father (Story Weaver Shadow)',
+  'r14-story-light': 'Round 14 winner, Stories within: Daimon\'s final battle, a book on the table (Story Weaver Light)',
+  'r14-world-inner': 'Round 14 winner, World of Antigo: where the book is put down, the bench on Spring Brook (World Builder Inner)',
 };
 const DRAFT_ON = (function () {
   const id = new URLSearchParams(location.search).get('draft');
