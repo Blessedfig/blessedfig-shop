@@ -32,7 +32,8 @@ Hidden draft. Flag: `/unwritten/?draft=r17-world-a`. Code: `unwritten/js/drafts/
 | After school: the runner who tags the steel | `&hour=17&day=tue` |
 | Evening: a man and his dog | `&hour=19.5&day=tue` |
 | Night: nobody; the tower dark against the sky | `&hour=23&day=tue` |
-| Saturday: the old man and the girl in the park | `&hour=10.5&day=sat` |
+| Saturday or Sunday: the old man and the girl in the park (also 1:30-4 pm) | `&hour=10.5&day=sat` or `&hour=14.5&day=sun` |
+| A school day before supper: the pair's walk round the park | `&hour=16.5&day=tue` |
 | Sunday: the old man after church | `&hour=12.2&day=sun` |
 | The drift | add `&drift=1`, `2` or `3` |
 
@@ -49,18 +50,19 @@ People walk sub-cell along their routes, step around you if you stand in the way
 
 | Who (when) | Routine | What the tower is to them (stand-ins) |
 |---|---|---|
-| **Two boys** (school days, 7:42-8:06) | Along the park walk, across Graham, in North's door | "My brother says the bird lives in the high school and comes out at night... That's not true. Right?" / "We're late. We're not late. We're almost late." |
-| **A man in a utility coat** (school days 7:00-8:36 and 12:00-2:15; Saturday 8:30-9:06; never held by the drift) | Shovels the walk at the Waterworks door, back and forth (in summer he checks the door) | The tower is the town's pressure: wells, pumped up, the weight pushing down on every tap; it fills at night and draws down by day; moving water doesn't freeze. "Put your hand on it sometime. Cold all the way through." Third talk: 150,000 gallons, then 200,000, and: "City kept its robin, you know. The one on the south side. And the roof, and some of the legs. Going to make a pavilion out of them someday, with a plaque. Where, nobody's said yet." |
+| **Two boys** (school days only, 7:42-8:06) | Along the park walk, across Graham, in North's door | "My brother says the bird lives in the high school and comes out at night... That's not true. Right?" / "We're late. We're not late. We're almost late." |
+| **A man in a utility coat** (school days 7:00-8:36 and 12:00-2:15; Saturday 8:30-9:06; never held by the drift) | Stands with his ear flat against the Waterworks wall, listening to the pump, then checks the door (a ring of keys drawn at his belt) | "Pump's running. Hear it? Like a cat that won't quit." The tower is the town's pressure: wells, pumped up, the weight pushing down on every tap; it fills at night and draws down by day; moving water doesn't freeze. "Put your hand on it sometime. Cold all the way through." Third talk: 150,000 gallons, then 200,000, and: "City kept its robin, you know. The one on the south side. And the roof, and some of the legs. Going to make a pavilion out of them someday, with a plaque. Where, nobody's said yet." |
 | **An old man in a red plaid coat** (Lutheran; school days 8:45-10:18; Sunday 11:48-12:42) | Stands at the park edge **with his back to the Robin**, facing where the old one stood | "Four legs and a pointed hat. I could see it from my mother's kitchen window..." "Had a robin on it too, south side, looking at town. They took it down. Put up the ball." / "I come back into town from anywhere and I look for it... for one second I don't know where I am. In my own town." / "Ninety-some years that old one stood." Psalm 121:1 (KJV), "Hills. In Antigo. We had the tower." |
-| **A woman with a stroller** (Muslim; school days 10:15-noon; never held) | Laps of the park | Walks the baby to sleep past the bird. "Look for the big bird with the A on its shirt," she tells her mother in Milwaukee. Second talk: tasbih beads, Subhan Allah thirty-three times, "once around the park is about thirty-three." "Now the man with the shovel waves. The grandpa nods." |
+| **A woman with a stroller** (Muslim; school days 10:15-noon; never held) | Laps of the park | Walks the baby to sleep past the bird. "Look for the big bird with the A on its shirt," she tells her mother in Milwaukee. Second talk: tasbih beads, Subhan Allah thirty-three times, "once around the park is about thirty-three." "Now the man who listens at the Waterworks wall waves. The grandpa nods." |
 | **The old man again** (school days 2:15-3:33) | Across Graham from North's door, early | "Waiting on my granddaughter. Quarter after three. I'm always early." |
-| **His granddaughter**, second grade (school days 3:12-3:33; Saturday 10-11:30) | Out North's door at a quarter past, across Graham, stands with him | "That's my bird. If I get lost I look for my bird, and then I know where school is." / "Grandpa doesn't like my bird. He liked the old one. It had LEGS... I think it walked away." |
-| **A woman in scrubs under her coat** (Catholic; school days, whenever the real sun is between about 6° up and just below the horizon, so about 3:40-4:35 in December) | Stops between home-care visits and looks up | "Watch the ball. It's the last thing in town the sun lets go of." The pink on the ball is **drawn**: a two-tone crescent on its lower-left (the sun sets in the south-west), only while the sun is that low. Second talk: a Glory Be when the light goes off the ball, and she crosses herself. |
+| **His granddaughter**, second grade, purple hat (school days 3:12-3:33 at pickup and 4:15-5:15 on a walk round the park with him; any other day, him too, 10-11:30 and 1:30-4) | Out North's door at a quarter past, across Graham, stands with him | "That's my bird. If I get lost I look for my bird, and then I know where school is." / "Grandpa doesn't like my bird. He liked the old one. It had LEGS... I think it walked away." |
+| **A woman in scrubs under her coat** (Catholic; school days, whenever the real sun is between about 6° up and just below the horizon, so about 3:40-4:35 in December) | Stops between home-care visits and looks up | "Watch the ball. It's the last thing in town the sun lets go of." The pink on the ball is **drawn**: a two-tone crescent on its lower-left (the sun sets in the south-west), only while the sun is that low. Second talk: a Glory Be when the light goes off the ball, "a mittened hand flat on her coat", and she doesn't look away until it's grey. Never held by the drift. |
 | **A high-school runner** (school days 4:30-6:15; Saturday 9:30-10:15) | Laps; stops at the tower's foot and slaps the steel | "Coach says pick something and run to it. I pick the bird." "It's always cold. Like, always." / "When the bus comes back from a meet, everybody on the bus looks for it. Nobody says anything." |
 | **A man walking a dog** (every evening, 6:15-8:30) | Laps; the dog sniffs the tower's foot | "Every dog in town signs in here." / "You can't see the bird, but you know it's up there. Like your own house in the dark." |
 
-- **Night** (8:30 pm to 7 am): nobody out. The tower look says the Robin is a dark round shape you know is there.
-- **Saturday:** the utility man's quick check, the runner, then the old man and the girl in the park all morning. He stands; she walks circles near him.
+- **Night** (8:30 pm to 7 am): nobody out. The tower look says the Robin is a dark round shape you know is there. Between sunset and real dark (the sun 0° to 6° below the horizon) a dusk line plays instead: "In the last of the light the tower is a grey shape..."
+- **Saturday, Sunday and school breaks:** the old man and the girl are in the park 10-11:30 and 1:30-4 (he stands at his spot, she walks circles near him), so the exchange can be played most of the day. The utility man checks in on Saturday morning; the runner comes Saturday morning; on Sunday the old man also comes alone after church.
+- **School breaks** (unverified dates: winter break Dec 23-Jan 1, summer June-August): no boys going into North and no 3:15 pickup. The pair keep their weekend hours instead.
 - **Sunday:** only the old man, after church, and the dog in the evening.
 
 **The exchange (consent first, then two people going together).**
@@ -107,7 +109,7 @@ It works at any hour and in any season. Out of the snow season the steel is "coo
 **What the truth does.**
 - "A drawing doesn't hold anything."
 - When that line is on screen, the drawing's pen strokes come loose and fall, and halfway down they turn to snow (or light).
-- The hatching "slides off the Robin's tank like frost off a windshield." The park's lines "are only footprints."
+- The hatching "slips down off the Robin's tank and runs off the bottom of the ball like meltwater." The park's engraving "comes apart into what was really there: a sled's two runners, a dog's zigzag to the tower and back, the stroller's tracks going round and round."
 - The postcard becomes a blank grey scrap.
 - The first two people out each recognise one real thing:
   - The old man: "There you are." (if told), or he nods once at where the old one stood: "All right."
@@ -118,9 +120,11 @@ It works at any hour and in any season. Out of the snow season the steel is "coo
   - The boys: "BELL!"
 
 **The pull never speaks through a tradition-tagged figure, and never holds the simply good.**
-- The old man (Lutheran) and the woman in scrubs (Catholic) are held, but shown only in narration.
-- The stroller woman (Muslim) keeps her laps and her beads.
-- The utility man keeps shovelling: "Water's still got to go out."
+- The old man (Lutheran) is held, but shown only in narration. His nostalgia is what the drift pulls on.
+- The simply good stay free:
+  - The woman in scrubs (Catholic) looks at the drawing once, then back at the real light on the ball, and says her Glory Be as on any day.
+  - The stroller woman (Muslim) keeps her laps and her beads.
+  - The utility man goes back to work: "Water's still got to go out."
 - Only untagged people speak while held: the girl, the runner, the boys and the dog walker.
 
 **Hooks: `window.DRAFT_R17_WORLD_A`**
@@ -172,7 +176,7 @@ It works at any hour and in any season. Out of the snow season the steel is "coo
 
 ## Art waiting (ChatGPT, when the Painter's style guide is approved)
 1. **The old man in a red buffalo-plaid coat**, an elder winter walk sheet: 4x4 grid on flat magenta, the kid's pixel size, elder height from the art-pipeline table, 1 px #1a1410 outline, flat 3-tone shading. He has a brown cap with ear flaps and a red scarf, holds a cap in one hand in the "held" frame, and has no logos. (It is now the elder winter sheet recoloured in code.)
-2. **The girl** (second grade): a red knit hat and a puffy coat. Same sheet rules, child height.
+2. **The girl** (second grade): a purple knit hat and a puffy coat. Same sheet rules, child height.
 3. **The drift's drawing**, as a prop sheet on magenta: the old water tower on four cross-braced legs with a cylindrical tank, a pointed conical roof and a catwalk, drawn as pen-and-ink line art on nothing. Three frames:
    - ink only (you see through it);
    - filled paper-white with ink hatching on the right third;
@@ -186,7 +190,7 @@ It works at any hour and in any season. Out of the snow season the steel is "coo
 - "We're late. We're not late. We're almost late."
 - "Bye. Bell."
 - "We're gonna be late," he says, and doesn't move.
-- He leans on a snow shovel at the Waterworks door. "People think the tower's a decoration with a bird on it. It's the pressure."
+- He has had his ear flat against the Waterworks wall, eyes shut. He straightens up. "Pump's running. Hear it? Like a cat that won't quit. People think the tower's a decoration with a bird on it. It's the pressure."
 - He checks the door at the Waterworks and turns around. "People think the tower's a decoration with a bird on it. It's the pressure."
 - "Water comes up out of the wells, gets pumped up into the tank, and the weight of it pushes back down on every tap in town. Six in the morning, half the town turns on a shower at once. That's the tower."
 - "Night, when nobody's using it, it fills back up. Day, it comes down. Up and down, all winter. Water that sits still up there is the kind that freezes."
@@ -211,7 +215,7 @@ It works at any hour and in any season. Out of the snow season the steel is "coo
 - "When she won't nap, I walk. Around the park, past the tower, around again. She watches the bird go by up there and her eyes get heavy."
 - "We came in August, for my husband's job. My mother calls from Milwaukee and asks where we live. I say, look for the big bird with the A on its shirt. She thinks I'm joking."
 - Prayer beads move through her fingers as she pushes, one bead at a time. "Subhan Allah, thirty-three times. Once around the park is about thirty-three. I didn't plan it. The park did."
-- "In August I didn't know anybody. Now the man with the shovel waves. The grandpa nods. It's a start."
+- "In August I didn't know anybody. Now the man who listens at the Waterworks wall waves. The grandpa nods. It's a start."
 - She pushes right past the drawing without looking up, the beads moving through her fingers, and goes on around the park.
 - "Grandpa said ROBIN. He said it right!"
 - She points straight up at the Robin. "That's my bird."
@@ -221,8 +225,8 @@ It works at any hour and in any season. Out of the snow season the steel is "coo
 - She is looking up at the lines across the tank. "Where's my bird?" she says. "Grandpa, where did my bird go?"
 - She has stopped between visits, looking up. "Watch the ball. It's the last thing in town the sun lets go of. Everything down here goes blue first, and the top stays pink a while."
 - "When it goes grey, that's my day. Not the clock. I've got two more after this."
-- "My mother said a Glory Be when the street lights came on. I say it when the light goes off the ball." She does, under her breath, and crosses herself.
-- She stands looking at the drawing with her lips still. The light goes off the ball and she doesn't see it go.
+- "My mother said a Glory Be when the street lights came on. I say it when the light goes off the ball." She does, under her breath, a mittened hand flat on her coat, and doesn't look away from the ball until it has gone grey.
+- She looks at the drawing once, then back up at the top of the real ball, where the light is, and says her Glory Be the same as any day.
 - She is jogging in place, her breath smoking. "Winter miles. Coach says pick something and run to it. I pick the bird."
 - "Every lap I tag it." She slaps the steel at the bottom of the tower. "It's always cold. Like, always. Even after I've been running an hour."
 - "When the bus comes back from a meet, everybody on the bus looks for it. Nobody says anything. You just look."
@@ -263,8 +267,8 @@ It works at any hour and in any season. Out of the snow season the steel is "coo
 - You remember the steel under your hand, cold all the way through. Up there in the dark, the town's water, pushing down on every tap. The old one did that too, for ninety-some years, and then it was done.
 - A drawing doesn't hold anything.
 - The pen lines come loose from the air and fall, slowly, and by the time they reach the ground they are only snow. (light. outside the snow season)
-- The hatching slides off the Robin's tank like frost off a windshield. The bird is looking out over town again.
-- The lines in the park are only footprints, every which way.
+- The hatching slips down off the Robin's tank and runs off the bottom of the ball like meltwater. The bird is looking out over town again.
+- The engraving comes apart into what was really there: a sled's two runners, a dog's zigzag to the tower and back, the stroller's tracks going round and round.
 - He looks up at the Robin. "There you are." He puts his cap back on.
 - He looks across Graham at where it stood, and nods once, the way you nod at a grave. "All right." He puts his cap back on.
 - "There's my bird!"
@@ -276,6 +280,7 @@ It works at any hour and in any season. Out of the snow season the steel is "coo
 - The stroller goes by. The baby is asleep.
 - The Robin's tower stands where it stands. Somebody will be along.
 - The Robin's tower. From down here the bird is looking out over your head, over the whole town.
+- In the last of the light the tower is a grey shape, and the Robin is only a darker patch up on the ball. In a few minutes you won't see it at all, and you'll still know it's there.
 - At night the tower is a dark round shape against the sky. You can't see the Robin, and you know it is there, the way you know your own front door in the dark.
 - Beside it, the thin pencil drawing of the old one keeps still.
 - You put your hand flat on the steel. It is colder than the air, cold all the way through, the deep kind of cold a full thing has.
@@ -314,5 +319,12 @@ It works at any hour and in any season. Out of the snow season the steel is "coo
   - The full truth flow still works.
   - The kept-robin tell plays.
   - The desktop landing shows the whole Robin.
+- **After the council:** re-run at both sizes, with no errors.
+  - Mashing A feeds nothing: 8 presses at the postcard leave stage 3 at 3 on desktop and stage 0 at 0 on the phone.
+  - The old save still CONTINUEs to (852, 783) with an identical save.
+  - The exchange at 3:15 and the truth from stage 3 both play.
+  - A quarter-hour sweep of a school Tuesday, a break Tuesday (Dec 29), a Saturday, a Sunday and a July Wednesday matches the cast tables.
+  - The postcard sits clear of the desktop footer.
+  - The dusk and night tower lines follow the real sun.
 - **No fight** in this draft, so nothing can start a battle in EXPLORE TOWN.
-- **Before/after:** `unwritten/assets/drafts/r17-world-a/before-after/` (the public ride; the flagged ride at 9 am; drift 1; drift 2 on a phone).
+- **Before/after:** `unwritten/assets/drafts/r17-world-a/before-after/` (the public ride; the flagged ride at 9 am; drift 1; drift 2 on a phone; the pair in the park on a Saturday afternoon).

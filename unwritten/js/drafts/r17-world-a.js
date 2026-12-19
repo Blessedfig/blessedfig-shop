@@ -99,11 +99,22 @@ const DRAFT_R17_WORLD_A = (() => {
     let dow = new Date(day + 'T12:00:00Z').getUTCDay();
     if (HOUR_FIX !== null) hr = HOUR_FIX;
     if (DAY_FIX !== null) dow = DAY_FIX;
-    if (D._fix) [hr, dow] = D._fix; // tests only (set from the console); nothing in the game sets it
+    if (D._fix) [hr, dow, day] = [D._fix[0], D._fix[1], D._fix[2] || day]; // tests only (set from the console); nothing in the game sets it
     return (CLK = { hr, dow, day });
   }
   const h = () => clock().hr;
   const weekday = () => clock().dow >= 1 && clock().dow <= 5;
+  // school breaks (unverified dates: winter break about Dec 23 to Jan 1, summer June through August): no school traffic
+  const breakDay = () => {
+    const mo = +clock().day.slice(5, 7),
+      dd = +clock().day.slice(8, 10);
+    return (mo === 12 && dd >= 23) || (mo === 1 && dd <= 1) || (mo >= 6 && mo <= 8);
+  };
+  const schoolDay = () => weekday() && !breakDay();
+  // the old man and his granddaughter: at pickup on school days (and a walk round the park before supper); on any other
+  // day, together in the park late morning and again through the afternoon
+  const pickup = () => schoolDay() && between(14.25, 15.6);
+  const together = () => (schoolDay() ? between(15.2, 15.55) || between(16.25, 17.25) : between(10, 11.5) || between(13.5, 16));
   const saturday = () => clock().dow === 6;
   const sunday = () => clock().dow === 0;
   const between = (a, b) => h() >= a && h() < b;
@@ -139,19 +150,19 @@ const DRAFT_R17_WORLD_A = (() => {
     op: { name: 'A man in a utility coat', sh: ['winter_m', 'worker', 2], free: 1 },
     gp: { name: 'A man in a plaid coat', sh: ['winter_em', 'elder_m', 0], red: 1, tag: 'Lutheran' },
     sm: { name: 'A woman with a stroller', sh: ['winter_w', 'townwoman', 3], tag: 'Muslim', free: 1 },
-    gd: { name: 'A girl in a red hat', sh: ['winter_c', 'child_b', 1], kid: 1 },
-    sw: { name: 'A woman in scrubs under her coat', sh: ['winter_w', 'townwoman', 1], tag: 'Catholic' },
+    gd: { name: 'A girl in a purple hat', sh: ['winter_c', 'child_b', 1], kid: 1 },
+    sw: { name: 'A woman in scrubs under her coat', sh: ['winter_w', 'townwoman', 1], tag: 'Catholic', free: 1 },
     rn: { name: 'A high-school runner', sh: ['runner_cool', 'runner', 1] },
     dw: { name: 'A man walking a dog', sh: ['winter_m', 'townsman', 0] },
   };
   // when each is out (weekday times are December's; the sunset watcher follows the real sun, so she moves with the season)
   const W = {
-    k1: () => weekday() && between(7.7, 8.1),
-    k2: () => weekday() && between(7.7, 8.1),
+    k1: () => schoolDay() && between(7.7, 8.1),
+    k2: () => schoolDay() && between(7.7, 8.1),
     op: () => (weekday() && (between(7, 8.6) || between(12, 14.25))) || (saturday() && between(8.5, 9.1)),
-    gp: () => (weekday() && (between(8.75, 10.3) || between(14.25, 15.55))) || (saturday() && between(10, 11.5)) || (sunday() && between(11.8, 12.7)),
+    gp: () => together() || (weekday() && between(8.75, 10.3)) || pickup() || (sunday() && between(11.8, 12.7)),
     sm: () => weekday() && between(10.25, 12),
-    gd: () => (weekday() && between(15.2, 15.55)) || (saturday() && between(10, 11.5)),
+    gd: () => together(),
     sw: () => weekday() && h() > 12 && elev() > -2.5 && elev() < 6,
     rn: () => (weekday() && between(16.5, 18.25)) || (saturday() && between(9.5, 10.25)),
     dw: () => between(18.25, 20.5),
@@ -171,14 +182,13 @@ const DRAFT_R17_WORLD_A = (() => {
   const ROUTES = {
     k1: () => [[834, 780], [862, 780], [862, 777], [863, 777], [863, 775], { gone: FOREVER }],
     k2: () => [[834, 780], { look: 'right', stay: 50 }, [862, 780], [862, 777], [863, 777], [863, 775], { gone: FOREVER }],
-    op: () => [[853, 791], { look: 'down', stay: 260 }, [857, 791], { look: 'down', stay: 260 }],
+    op: () => [[853, 791], [853, 788], { look: 'right', stay: 420 }, [853, 791], [855, 791], { look: 'up', stay: 240 }],
     gp: () => {
-      if (weekday() && between(14.25, 15.6)) return [[838, 780], [861, 780], [861, 779], { look: 'up', stay: FOREVER, until: () => girlArrived() }, { pair: 1 }];
-      if (saturday()) return [[838, 780], [846, 780], [846, 782], { look: 'gp', stay: FOREVER }];
+      if (pickup()) return [[838, 780], [861, 780], [861, 779], { look: 'up', stay: FOREVER, until: () => girlArrived() }, { pair: 1 }];
       return [[838, 780], [854, 780], [854, 779], { look: 'gp', stay: FOREVER }];
     },
     gd: () => {
-      if (saturday()) return [[849, 783], { look: 'up', stay: 300 }, [852, 783], { look: 'left', stay: 200 }, [852, 785], [849, 785], { look: 'up', stay: 240 }];
+      if (!pickup()) return [[849, 780], { look: 'up', stay: 300 }, [853, 780], { look: 'left', stay: 200 }, [853, 779], [849, 779], { look: 'up', stay: 240 }];
       return [[863, 775], [863, 778], [860, 778], [860, 779], { look: 'right', stay: 2400, arrived: 1 }, { pair: 1 }];
     },
     sm: () => [[834, 782], [851, 782], [851, 797], [834, 797]],
@@ -193,8 +203,8 @@ const DRAFT_R17_WORLD_A = (() => {
     const r = ROUTES[id]();
     const L = (LIVE[id] = { x: r[0][0], y: r[0][1], dir: 'down', r, i: 0, wait: 0, hidden: 0, pause: 0, moving: false });
     let off = OFFSET[id] | 0;
-    if (id === 'gd' && !saturday()) off = h() >= 15.25 ? 4 : 0; // she is out the door by twenty past
-    if (id === 'gp' && weekday() && between(14.25, 15.6)) off = 3;
+    if (id === 'gd' && pickup()) off = h() >= 15.25 ? 4 : 0; // she is out the door by twenty past
+
     for (let k = 0; k < off; k++) jump(L);
     return L;
   }
@@ -245,9 +255,7 @@ const DRAFT_R17_WORLD_A = (() => {
     },
     op: {
       first: () => [
-        WINTER()
-          ? '(Stand-in.) He leans on a snow shovel at the Waterworks door. "People think the tower\'s a decoration with a bird on it. It\'s the pressure."'
-          : '(Stand-in.) He checks the door at the Waterworks and turns around. "People think the tower\'s a decoration with a bird on it. It\'s the pressure."',
+        '(Stand-in.) He has had his ear flat against the Waterworks wall, eyes shut. He straightens up. "Pump\'s running. Hear it? Like a cat that won\'t quit. People think the tower\'s a decoration with a bird on it. It\'s the pressure."',
         '(Stand-in.) "Water comes up out of the wells, gets pumped up into the tank, and the weight of it pushes back down on every tap in town. Six in the morning, half the town turns on a shower at once. That\'s the tower."',
       ],
       again: () => [
@@ -267,7 +275,7 @@ const DRAFT_R17_WORLD_A = (() => {
               '(Stand-in.) He is standing where he always stands, only turned around. He is looking up at the Robin.',
               '(Stand-in.) "She looks for the bird. Seventy-some years I looked for four legs. Same water up there, I suppose."',
             ]
-          : h() >= 14 && weekday()
+          : pickup()
             ? visible('gd')
               ? ['(Stand-in.) "There she is. Came out of that door pointing at something, same as every day."']
               : ['(Stand-in.) "Waiting on my granddaughter. Quarter after three. I\'m always early. They come out that door like somebody pulled a cork."']
@@ -279,7 +287,7 @@ const DRAFT_R17_WORLD_A = (() => {
       again: () =>
         S().told
           ? ['(Stand-in.) "\'I will lift up mine eyes.\'" He does. "Getting a crick in my neck."']
-          : h() >= 14 && weekday()
+          : pickup()
             ? ['(Stand-in.) "She\'ll come out pointing at something. She always comes out that door pointing at something."']
             : [
               '(Stand-in.) "You know what it is? I come back into town from anywhere and I look for it. Every time. And it isn\'t there, and for one second I don\'t know where I am. In my own town."',
@@ -301,7 +309,7 @@ const DRAFT_R17_WORLD_A = (() => {
       ],
       again: () => [
         '(Stand-in.) Prayer beads move through her fingers as she pushes, one bead at a time. "Subhan Allah, thirty-three times. Once around the park is about thirty-three. I didn\'t plan it. The park did."',
-        '(Stand-in.) "In August I didn\'t know anybody. Now the man with the shovel waves. The grandpa nods. It\'s a start."',
+        '(Stand-in.) "In August I didn\'t know anybody. Now the man who listens at the Waterworks wall waves. The grandpa nods. It\'s a start."',
       ],
       spell: () => ['(Stand-in.) She pushes right past the drawing without looking up, the beads moving through her fingers, and goes on around the park.'],
     },
@@ -324,8 +332,8 @@ const DRAFT_R17_WORLD_A = (() => {
         '(Stand-in.) She has stopped between visits, looking up. "Watch the ball. It\'s the last thing in town the sun lets go of. Everything down here goes blue first, and the top stays pink a while."',
         '(Stand-in.) "When it goes grey, that\'s my day. Not the clock. I\'ve got two more after this."',
       ],
-      again: () => ['(Stand-in.) "My mother said a Glory Be when the street lights came on. I say it when the light goes off the ball." She does, under her breath, and crosses herself.'],
-      spell: () => ['(Stand-in.) She stands looking at the drawing with her lips still. The light goes off the ball and she doesn\'t see it go.'],
+      again: () => ['(Stand-in.) "My mother said a Glory Be when the street lights came on. I say it when the light goes off the ball." She does, under her breath, a mittened hand flat on her coat, and doesn\'t look away from the ball until it has gone grey.'],
+      spell: () => ['(Stand-in.) She looks at the drawing once, then back up at the top of the real ball, where the light is, and says her Glory Be the same as any day.'],
     },
     rn: {
       first: () => [
@@ -578,8 +586,8 @@ const DRAFT_R17_WORLD_A = (() => {
       ['', '(Stand-in.) A drawing doesn\'t hold anything.'],
     ];
     if (was) out.push(['', '(Stand-in.) The pen lines come loose from the air and fall, slowly, and by the time they reach the ground they are only ' + (WINTER() ? 'snow.' : 'light.')]);
-    if (from >= 2) out.push(['', '(Stand-in.) The hatching slides off the Robin\'s tank like frost off a windshield. The bird is looking out over town again.']);
-    if (from >= 3) out.push(['', '(Stand-in.) The lines in the park are only footprints, every which way.']);
+    if (from >= 2) out.push(['', '(Stand-in.) The hatching slips down off the Robin\'s tank and runs off the bottom of the ball like meltwater. The bird is looking out over town again.']);
+    if (from >= 3) out.push(['', '(Stand-in.) The engraving comes apart into what was really there: a sled\'s two runners, a dog\'s zigzag to the tower and back, the stroller\'s tracks going round and round.']);
     // the first two out recognise one real thing each
     const REC = {
       gp: () => [P.gp.name, S().told ? '(Stand-in.) He looks up at the Robin. "There you are." He puts his cap back on.' : '(Stand-in.) He looks across Graham at where it stood, and nods once, the way you nod at a grave. "All right." He puts his cap back on.'],
@@ -601,11 +609,14 @@ const DRAFT_R17_WORLD_A = (() => {
   // ================================================================== 5. THE REAL TOWER: look up, and put your hand on it
   function towerLook(foot) {
     const s = S();
-    const day = daylight();
+    const day = daylight(),
+      dusk = !day && elev() > -6; // between sunset and real dark (civil twilight)
     const lines = [
       day
         ? '(Stand-in.) The Robin\'s tower. From down here the bird is looking out over your head, over the whole town.'
-        : '(Stand-in.) At night the tower is a dark round shape against the sky. You can\'t see the Robin, and you know it is there, the way you know your own front door in the dark.',
+        : dusk
+          ? '(Stand-in.) In the last of the light the tower is a grey shape, and the Robin is only a darker patch up on the ball. In a few minutes you won\'t see it at all, and you\'ll still know it\'s there.'
+          : '(Stand-in.) At night the tower is a dark round shape against the sky. You can\'t see the Robin, and you know it is there, the way you know your own front door in the dark.',
     ];
     if (s.lesser && !solved()) lines.push('(Stand-in.) Beside it, the thin pencil drawing of the old one keeps still.');
     say(
@@ -845,11 +856,9 @@ const DRAFT_R17_WORLD_A = (() => {
     // the stroller goes in front of her, the dog beside him (drawn first when behind)
     if (id === 'sm') drawStroller(x, y, L.dir);
     if (pk) tfsDraw(pk, x, y, L.dir, moving ? (fr() >> 3) & 3 : (fr() >> 6) % 7 === 0 ? 3 : 0);
-    if (id === 'op' && WINTER()) {
-      F(K, x + 7, y - 22, 3, 20);
-      F('#8a6a48', x + 8, y - 21, 1, 18); // the shovel's handle
-      F(K, x + 5, y - 3, 8, 4);
-      F('#9aa4ae', x + 6, y - 2, 6, 2); // its blade, on the walk
+    if (id === 'op') {
+      F(K, x - 9, y - 17, 5, 4);
+      F('#c8a040', x - 8, y - 16, 3, 2); // a ring of keys at his belt
     }
     if (id === 'dw') drawDog(x, y, L);
     if (id === 'sm' && !moving) {
@@ -887,12 +896,12 @@ const DRAFT_R17_WORLD_A = (() => {
     if (solved()) {
       const t = fr() - T0.solvedAt;
       if (t > 90) {
-        F('#b8b8b0', Math.round(CARD[0] * T) + 12, Math.round(CARD[1] * T) + 20, 6, 3); // a scrap of grey
+        F('#b8b8b0', Math.round(CARD[0] * T) + 12, Math.round(CARD[1] * T) + 6, 6, 3); // a scrap of grey
         return;
       }
     }
     const x = Math.round(CARD[0] * T) + 10,
-      y = Math.round(CARD[1] * T) + 16;
+      y = Math.round(CARD[1] * T) + 3; // high in its cell, so the desktop footer never covers it
     F(K, x, y, 12, 9);
     F(fed() || S().lesser ? PAPER : '#f6f2ea', x + 1, y + 1, 10, 7);
     if (fed() || S().lesser) {
