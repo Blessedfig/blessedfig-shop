@@ -298,14 +298,10 @@ const DRAFT_R16SS = (() => {
         ]
       : [[HIM.name, 'Kid. Again. Got it.'], 'The page behind him has grown another row since you looked.'];
     sa(L, () =>
-      qa(
-        'The man and the page.',
-        // EXPLORE TOWN promises no battles (round 17 fix): there the way into the page is not offered, only Leave it
-        [
-          { t: 'Leave it', f: () => (DLG = null) },
-          { t: 'Look at the page', f: () => enterPage('world') },
-        ].slice(0, G.explore ? 1 : 2)
-      )
+      qa('The man and the page.', [
+        { t: 'Leave it', f: () => (DLG = null) },
+        { t: 'Look at the page', f: () => enterPage('world') },
+      ])
     );
   }
   function pageLook() {
@@ -375,7 +371,7 @@ const DRAFT_R16SS = (() => {
       () =>
         qa(
           'The page.',
-          // and if anything ever opens the page in EXPLORE TOWN, Stay (the fight) is not offered there
+          // EXPLORE TOWN promises no battles (round 17 fix): there the page offers only Leave it, never Stay (the fight)
           [
             { t: 'Leave it', f: () => out('left') },
             { t: 'Stay', f: fight },
