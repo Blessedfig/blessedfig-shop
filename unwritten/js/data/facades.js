@@ -127,7 +127,9 @@ const FACADES = {
   // outpatient and cancer-center buildings with a domed entrance canopy, joined to the north side by an enclosed walkway over Fifth.
   // its real outline, traced from the 2017 county lidar (the old map data had only a box around the whole campus):
   // the main block set at an angle, and the Antigo Clinic wing running south toward Fifth along Aurora St
-  '112 E 5TH AVE': { type: 'hospital', okind: 'health', wall: '#c9a47a', mat: 'brick', win: 'band', awning: null, glass: 1, pier: '#b09878', door: [1052, 931],
+  // game bots round 17 (GIS): door [1052,929] at the foot of the angled east wall that faces the big lot (was [1052,931], a cell
+  // and a half south of that wall corner, out on the pavement, so the PLACES ride faced an empty lot). Same corner, same face.
+  '112 E 5TH AVE': { type: 'hospital', okind: 'health', wall: '#c9a47a', mat: 'brick', win: 'band', awning: null, glass: 1, pier: '#b09878', door: [1052, 929],
     polyQ: [4139, 3792, 4121, 3792, 4116, 3788, 4118, 3765, 4114, 3756, 4118, 3752, 4118, 3735, 4114, 3731, 4114, 3709, 4131, 3710, 4140, 3702, 4128, 3689, 4132, 3676, 4142, 3671, 4140, 3666, 4148, 3659, 4152, 3652, 4150, 3648, 4164, 3638, 4203, 3638, 4235, 3650, 4236, 3694, 4232, 3691, 4236, 3688, 4229, 3682, 4211, 3720, 4206, 3720, 4181, 3712, 4174, 3717, 4174, 3725, 4169, 3732, 4164, 3727, 4166, 3716, 4162, 3712, 4156, 3714, 4148, 3720, 4146, 3756, 4150, 3767, 4144, 3774, 4146, 3788] },
   '103 E 5TH AVE': { wall: '#d8ccb4', mat: 'panel', win: 'band', dome: 1, domeDx: 2 },
   '113 E 5TH AVE': { wall: '#d8ccb4', mat: 'panel', win: 'band', skyway: [1044.7, 1046.3, 954.6, 968.6, 4.4, 8.2] },
