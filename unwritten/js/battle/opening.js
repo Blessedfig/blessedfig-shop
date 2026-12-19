@@ -242,7 +242,7 @@ MODES.create = {
         : CR.row === 1
           ? typeof IS_TOUCH !== 'undefined' && IS_TOUCH
             ? 'Tap A to type a name.'
-            : 'Type a name. Backspace erases. Arrows move on.'
+            : 'Type a name (Shift+Z for Z). Backspace erases. Arrows move on.'
           : CR.row === 2
             ? CR.play === 'story'
               ? 'Your look.'

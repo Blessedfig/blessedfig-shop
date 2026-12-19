@@ -76,9 +76,10 @@ addEventListener(
   e => {
     // typing a name (captured before the game keys, only on the name row)
     if (mode !== 'create' || CR.row !== 1) return;
-    // round 17 fix: until a name is being typed, Z and Space are the game's OK (as the footer says, Z/ENTER OK) and
-    // move on, so mashing Z reaches BEGIN; a Shift+Z, or a z after the first letter, is typed as a letter
-    if ((e.code === 'KeyZ' || e.code === 'Space') && !e.shiftKey && !CR.typing) return;
+    // round 17 fix: until a name is being typed, Z is the game's OK (as the footer says, Z/ENTER OK) and moves on, so
+    // mashing Z reaches BEGIN; Shift+Z or CapsLock types a capital Z, and once a name is started every z is a letter
+    const caps = e.getModifierState && e.getModifierState('CapsLock');
+    if (e.code === 'KeyZ' && !e.shiftKey && !caps && !CR.typing) return;
     if (/^Key[A-Z]$/.test(e.code) || e.code === 'Space' || e.code === 'Minus' || e.code === 'Quote') {
       if (!CR.named) {
         CR.name = '';
