@@ -1,38 +1,37 @@
 'use strict';
 // =====================================================================
-//  DRAFT r16-story-a · "The page of blanks" (game bots, round 16, Stories, Dec 19, 2026)
+//  DRAFT r16-story-shadow · "The page of blanks" (game bots, round 16, Stories, Dec 19, 2026)
 //  The complete-the-collection pull (addiction-research rule 14), on Daimon's side of the line, made physical in town.
-//  Hidden: loads only with ?draft=r16-story-a. It never touches the public Bestiary or the map legend.
+//  Hidden: loads only with ?draft=r16-story-shadow. It never touches the public Bestiary or the map legend.
 //  EVERY LINE OF STORY, NPC, VOICE AND BATTLE TEXT IN THIS FILE IS A STAND-IN FOR CHRISTIAN TO REWRITE. Dialog-box lines
 //  carry "(Stand-in.)", which the game strips in view; battle lines can't carry it on screen, so they sit under
-//  /* STAND-IN */ comments and are all listed in r16-story-a.md. THE PAGE OF BLANKS is a working title.
+//  /* STAND-IN */ comments and are all listed in r16-story-shadow.md. THE PAGE OF BLANKS is a working title.
 //
-//  1. THE PLACE (real, public). The little paved lot on the south side of the Antigo Public Library, off Clermont Street,
-//     one block north of Fifth: walk four steps up Clermont from the Fig Tree's corner and it is in view. Not on the
-//     Fifth/Clermont crossing, not on any business front (the lot backs onto the alley), and the library is never the pull:
-//     it is where the true sources are.
+//  1. THE PLACE (real, public). Kingsbury Park, the pocket park on the south side of Fifth Avenue just before Superior
+//     (the gap between 715 and 705 Fifth): a public spot with no building behind it, on the walk east from the Fig Tree.
+//     From the Fifth sidewalk you see the page; from the north side, blank slips of paper blowing across Fifth.
 //  2. THE PERSON (invented). An old man in a long coat with a pencil and a page taller than he is, ticking off everything
 //     that passes ("Pigeon. Got it."). He has been there since fall, at every hour. His name is said once, at the end.
-//  3. THE TOWN AROUND HIM (invented, unnamed; the widest voices). Eight people in and by the lot in the daytime, each on their
+//  3. THE TOWN AROUND HIM (invented, unnamed; the widest voices). Eight people in and by the little park in the daytime, each on their
 //     own errand, each in their own words and tradition. Nobody is asked the same question, nothing they say is counted,
 //     kept or used as a weapon: you just meet them.
 //  4. THE FIGHT (a rule you read). The page holds up one blank at a time.
 //       First: something here, now (a chickadee, the plow, your breath): STAY WITH IT. Something true (where the town's
-//       name came from): READ THE SOURCE, where it is kept, in person. TICK IT OFF and STRIKE always feed it.
+//       name came from): GO READ IT, where it is kept, in person. TICK IT OFF and STRIKE always feed it.
 //       Then the rule turns: the page has only him left. Read him, not the page. Pencil up: STAND WITH HIM. Staring at
 //       the last box: LISTEN. The last box stays blank whatever anybody says.
 //     LEAVE is first in every menu and always works. Integrated, not destroyed: the page folds to a pocket notebook with
 //     one box still empty in it, and he goes for his ride.
-//  5. THE DOORS. World: handed back on Clermont; afterwards he stands in the lot watching one bird. Daimon: an unnumbered
-//     card in a tall slanting hand. Hooks: window.DRAFT_R16_STORY_A.
+//  5. THE DOORS. World: handed back at the little park on Fifth; afterwards he stands there watching one bird. Daimon: an unnumbered
+//     card in a tall slanting hand. Hooks: window.DRAFT_R16_STORY_SHADOW.
 //  RULES KEPT: never saves while it runs (saveGame is held); party, bag and levels put back; draft state only in
-//  localStorage 'unwritten-draft-r16-story-a', tied to G.started; no counts, totals, ranks or blanks for the player to fill.
+//  localStorage 'unwritten-draft-r16-story-shadow', tied to G.started; no counts, totals, ranks or blanks for the player to fill.
 //  No new image files: all art is code on whole pixels, 1 px #1a1410 ink, flat tones; stills drawn at 1:1 and shown at 2x.
 // =====================================================================
-const DRAFT_R16SA = (() => {
+const DRAFT_R16SS = (() => {
   if (typeof extend !== 'function' || typeof MODES === 'undefined' || !MODES.walk || typeof battleStart !== 'function' || typeof solidM !== 'function') return null;
-  const ID = 'r16-story-a',
-    LK = 'unwritten-draft-r16-story-a',
+  const ID = 'r16-story-shadow',
+    LK = 'unwritten-draft-r16-story-shadow',
     K = '#1a1410';
   const SI = s => (/Stand-in/.test(s) ? s : s + ' (Stand-in.)');
   const sa = (lines, then) => say(lines.map(l => (typeof l === 'string' ? ['', SI(l)] : [l[0], SI(l[1])])), then);
@@ -49,19 +48,20 @@ const DRAFT_R16SA = (() => {
   };
   const any = a => a[Math.floor(Math.random() * a.length)];
 
-  // ================================================================== GEOMETRY (walking cells; the lot south of the library)
+  // ================================================================== GEOMETRY (walking cells; Kingsbury Park, 781-784 x 962-970)
   const PAGE = [
-    [759, 944],
-    [760, 944],
-  ]; // the page stands on its torn edge in the lot, against nothing
-  const MAN = [762, 944]; // he stands beside it, facing the street
-  const STAND = [759, 945]; // the alley, looking up at it
-  const HAND = { place: 'Clermont Street, Antigo, by the little lot on the south side of the library', x: 759, y: 945, dir: 'up' };
-  const near = (x, y) => x >= 738 && x <= 782 && y >= 930 && y <= 962;
+    [781, 964],
+    [782, 964],
+  ]; // the page stands on its torn edge in the middle of the little park, against nothing
+  const MAN = [783, 965]; // he stands beside it, facing it
+  const STAND = [782, 963]; // the park's front, from the Fifth sidewalk side
+  const HAND = { place: 'Kingsbury Park, the pocket park on the south side of Fifth Avenue, Antigo', x: 783, y: 962, dir: 'down' };
+  const near = (x, y) => x >= 756 && x <= 806 && y >= 946 && y <= 978;
+  const PARK = [778, 961, 788, 970]; // where the town's wanderers give him room (the park and its stretch of sidewalk)
   const inC = (L, x, y) => L.some(c => c[0] === x && c[1] === y);
 
   // ================================================================== STATE (own key, tied to the save; never in the save)
-  const blank = () => ({ talks: {}, man: 0, solved: 0, lost: 0, left: 0, card: 0 });
+  const blank = () => ({ talks: {}, man: 0, solved: 0, lost: 0, left: 0, card: 0, read: {} });
   let ST = null;
   const saveId = () => (typeof G !== 'undefined' && G && G.started ? String(G.started) : null);
   function S() {
@@ -107,6 +107,38 @@ const DRAFT_R16SA = (() => {
   const SNOWY = () => (typeof tfsSeason === 'function' ? tfsSeason() === 'winter' : typeof SKY !== 'undefined' && SKY.phase === 'snow');
   const daytime = () => hr() >= 8 && hr() < 18.5;
 
+  // ================================================================== WHAT YOU REALLY READ (read-only; never the save)
+  // The museum doesn't record which page you read, so while the flag is on the draft notices, in its own key, when the
+  // museum shows you one of the true things the page asks for. The cabin also counts if the game's own record says you
+  // looked at it (G.seen, read only). Nothing is shown, counted or kept on screen: the answer just carries further.
+  const READS = [
+    ['WHERE THE NAME CAME FROM', /received its name from Nequi-Antigo-Seebeh/],
+    ['WHERE THE SURVEY STARTED', /began his first survey/],
+    ['WHEN THE OLD LIBRARY OPENED', /opened (on November 7, )?(in )?1905/],
+    ['THE FIRST HOUSE', /DELEGLISE CABIN · built in 1878|The Deleglise cabin, built in 1878/],
+  ];
+  extend('say', function (next, lines, then) {
+    try {
+      if (!RUN.on && Array.isArray(lines) && typeof G !== 'undefined' && G) {
+        const txt_ = lines.map(l => (Array.isArray(l) ? l[1] : l)).join(' ');
+        for (const [cap, re] of READS)
+          if (re.test(txt_) && !S().read[cap]) {
+            S().read[cap] = 1;
+            save();
+          }
+      }
+    } catch (e) {}
+    return next(lines, then);
+  });
+  function readIt(cap) {
+    try {
+      if (RUN.sim) return !!(RUN.simRead && RUN.simRead[cap]);
+      if (S().read && S().read[cap]) return true;
+      if (cap === 'THE FIRST HOUSE' && typeof MUS_CABIN !== 'undefined' && MUS_CABIN && G && G.seen && G.seen[MUS_CABIN.id]) return true;
+    } catch (e) {}
+    return false;
+  }
+
   // ================================================================== THE TOWN AROUND HIM (invented, unnamed; STAND-IN)
   // Each on their own errand, each in their own words. Nobody is asked anything; nothing here is counted or kept.
   // sh: [winter sheet, other seasons sheet, variant] from the game's own townsfolk sheets
@@ -114,7 +146,7 @@ const DRAFT_R16SA = (() => {
   const P = {
     gm: {
       name: 'A grandmother with large-print books',
-      at: [750, 946],
+      at: [778, 961],
       dir: 'right',
       sh: ['winter_ew', 'elder_w', 0],
       first: ['Large print. Mysteries. I’ve read most of them twice and I still don’t remember who did it. That’s the nice part of eighty.'],
@@ -127,8 +159,8 @@ const DRAFT_R16SA = (() => {
     },
     fa: {
       name: 'A retired farmer, waiting',
-      at: [757, 942],
-      dir: 'down',
+      at: [780, 968],
+      dir: 'up',
       sh: ['winter_em', 'farmer', 0],
       first: ['I’m his ride. Been his ride since his truck quit. I’ll wait.'],
       second: [
@@ -141,7 +173,7 @@ const DRAFT_R16SA = (() => {
     },
     jw: {
       name: 'A woman with a library bag',
-      at: [764, 942],
+      at: [787, 961],
       dir: 'left',
       sh: ['winter_w', 'townwoman', 2],
       first: ['Three cookbooks and a book about bees. I don’t keep bees. I like knowing somebody does.'],
@@ -154,8 +186,8 @@ const DRAFT_R16SA = (() => {
     },
     mf: {
       name: 'A father and his little girl',
-      at: [771, 946],
-      dir: 'left',
+      at: [784, 969],
+      dir: 'up',
       sh: ['winter_m', 'townsman', 0],
       first: ['She’s catching snowflakes on her mitten and naming them. That one’s Bob, apparently.'],
       second: [
@@ -167,7 +199,7 @@ const DRAFT_R16SA = (() => {
     },
     ev: {
       name: 'A woman carrying a hotdish',
-      at: [751, 941],
+      at: [775, 961],
       dir: 'right',
       sh: ['winter_w', 'townwoman', 0],
       first: ['Tater tot hotdish for the family on Fourth. New baby. We’ve got a meal train going.'],
@@ -180,8 +212,8 @@ const DRAFT_R16SA = (() => {
     },
     bu: {
       name: 'A man returning a book late',
-      at: [757, 946],
-      dir: 'up',
+      at: [780, 962],
+      dir: 'down',
       sh: ['winter_m', 'townsman', 2],
       first: ['I’m bringing this back a week late. I read it slowly on purpose.'],
       second: [
@@ -193,7 +225,7 @@ const DRAFT_R16SA = (() => {
     },
     bd: {
       name: 'A woman with binoculars',
-      at: [768, 942],
+      at: [784, 963],
       dir: 'left',
       sh: ['winter_w', 'hiker', 1],
       first: ['Chickadee, nuthatch, a downy woodpecker if you’re lucky. Same three all winter. I never get tired of them.'],
@@ -206,13 +238,13 @@ const DRAFT_R16SA = (() => {
       solved: ['He was out here this morning with no pencil. Just standing. Headfirst, I told him. He said, I know.'],
     },
     ym: {
-      name: 'A young man shoveling the lot',
-      at: [755, 943],
-      dir: 'right',
+      name: 'A young man shoveling the park path',
+      at: [781, 967],
+      dir: 'up',
       sh: ['winter_m', 'worker', 1],
-      first: ['Shoveling the lot. Twenty bucks and a coffee. First job since summer.'],
+      first: ['Shoveling the path in here. Twenty bucks and a coffee. First job since summer.'],
       second: [
-        'I had this game where you collect every creature. I got every one. All of them.',
+        'I had this game where the whole point was to have one of everything. I got one of everything.',
         'Felt like nothing. Like closing the fridge.',
         'So I sold it and fixed my uncle’s snowblower instead. Now I shovel. My back hurts in a good way.',
       ],
@@ -274,7 +306,7 @@ const DRAFT_R16SA = (() => {
     );
   }
   function pageLook() {
-    if (S().solved) return sa(['The lot, half shoveled. Where the page stood the snow is smooth, like nothing was ever written on it.']);
+    if (S().solved) return sa(['The little park, its path shoveled. Where the page stood the snow is smooth, like nothing was ever written on it.']);
     return manTalk();
   }
 
@@ -331,7 +363,7 @@ const DRAFT_R16SA = (() => {
   function pageIntro() {
     sa(
       [
-        'Up close, the page goes down farther than the lot does.',
+        'Up close, the page goes down farther than the park does.',
         'Under every box, a few words in his small careful hand: a chickadee. the plow. where the name came from. the first house. a kid.',
         'At the very bottom there is one box with nothing written under it at all.',
         ['THE PAGE OF BLANKS', 'Almost done! Just a few more! Then you’ll have all of it, and you can stop!'],
@@ -360,10 +392,10 @@ const DRAFT_R16SA = (() => {
     const snowy = SNOWY();
     const L =
       how === 'won'
-        ? ['Clermont Street, by the library. The same ' + (snowy ? 'snow' : 'sky') + ' as everywhere else.', 'Down at Fifth a door opens and somebody laughs at something.', 'A chickadee lands on the lamp post, looks at you, and goes. Nobody writes it down.']
+        ? ['The little park on Fifth. The same ' + (snowy ? 'snow' : 'sky') + ' as everywhere else.', 'Across the street a door opens and somebody laughs at something.', 'A chickadee lands on the lamp post, looks at you, and goes. Nobody writes it down.']
         : how === 'lost'
-          ? ['You’re standing in the alley by the library, ' + (snowy ? 'snow on your sleeves' : 'grit on your knees') + '. Nobody wrote anything down. Nothing is lost.', 'He’s still at the page. It can wait.']
-          : ['You step back out into the alley. The page doesn’t follow. It doesn’t need to; it’s patient.', 'Clermont Street. A plow goes by, and nobody writes it down.'];
+          ? ['You’re standing at the edge of the little park, ' + (snowy ? 'snow on your sleeves' : 'grit on your knees') + '. Nobody wrote anything down. Nothing is lost.', 'He’s still at the page. It can wait.']
+          : ['You step back out onto the Fifth Avenue sidewalk. The page doesn’t follow. It doesn’t need to; it’s patient.', 'Fifth Avenue. A plow goes by, and nobody writes it down.'];
     sa(L, () => {
       for (const f of listeners.hand)
         try {
@@ -407,13 +439,13 @@ const DRAFT_R16SA = (() => {
     {
       k: 'here',
       cap: 'THE PLOW',
-      plain: ['on Clermont', 'The plow comes up Clermont slow, the blade ringing on the road. The driver lifts two fingers off the wheel at you.'],
+      plain: ['on Fifth', 'The plow comes down Fifth slow, the blade ringing on the road. The driver lifts two fingers off the wheel at you.'],
       ok: 'You stay and watch it all the way past, and lift two fingers back. He saw you. The box stays empty.',
     },
     {
       k: 'here',
       cap: 'A KID WITH A SLED',
-      plain: ['in the alley', 'A kid drags an empty sled down the alley, talking to it like a dog. “Come ON, Sled.”'],
+      plain: ['on the sidewalk', 'A kid drags an empty sled along the sidewalk, talking to it like a dog. “Come ON, Sled.”'],
       ok: 'You stay and listen. The sled’s name is Sled. It has been a good sled all winter. The box stays empty.',
     },
     {
@@ -433,24 +465,28 @@ const DRAFT_R16SA = (() => {
       cap: 'WHERE THE NAME CAME FROM',
       plain: ['where it is kept', 'The 1922 county History, on the shelf at the museum on Superior Street. Page 99.'],
       ok: 'You go and read it yourself, page 99: “Antigo received its name from Nequi-Antigo-Seebeh, the Chippewa Indian name of Spring River, signifying balsam evergreen river.” You read the next line too. Nobody ticks anything.',
+      known: 'You don’t have to go. You stood in the museum and read it yourself, off the page: balsam evergreen river. You say it the way you read it, and the box has nothing to hold.',
     },
     {
       k: 'true',
       cap: 'WHERE THE SURVEY STARTED',
       plain: ['where it is kept', 'The same old History at the museum, the same page, if you go and turn to it.'],
       ok: 'You go and read it in the book itself: Deleglise began his first survey “at the south end of what is known today as Virginia street on October 12, 1878,” “with the single assistance of his daughter, Virginia.” A father and a daughter and a chain. Nobody ticks anything.',
+      known: 'You don’t have to go. You read that page yourself, in the old History: the south end of Virginia Street, a father, a daughter, a chain. You say it like a place you’ve been, and the box has nothing to hold.',
     },
     {
       k: 'true',
       cap: 'THE FIRST HOUSE',
       plain: ['where it is kept', 'Out back of the museum on Superior Street: the cabin itself.'],
       ok: 'You go and stand at it, and read it there: the Deleglise cabin, built in 1878, the first house in Antigo. Elm log walls. You look in the window a while.',
+      known: 'You don’t have to go. You’ve stood at that cabin yourself and looked in. Elm logs. You say it like somebody who was there, and the box has nothing to hold.',
     },
     {
       k: 'true',
       cap: 'WHEN THE OLD LIBRARY OPENED',
       plain: ['where it is kept', 'The museum on Superior Street is the old library. It keeps its own story.'],
       ok: 'You go and read it in the building itself: Andrew Carnegie’s gift built it, it opened on November 7, 1905, and it was the library until 1997. You stand in the front hall a minute.',
+      known: 'You don’t have to go. You’ve stood in that front hall and heard it there: Carnegie’s gift, 1905, the library until 1997. You say it like something you were told to your face, and the box has nothing to hold.',
     },
   ];
   // the man, once the page has only him left: something passing (pencil up), or the last box (staring)
@@ -462,9 +498,9 @@ const DRAFT_R16SA = (() => {
     '“There’s one at the bottom I can’t fill. I don’t even know what goes there.”',
   ];
   const TX = {
-    rule1: 'Read the blank. Something here, now: STAY WITH IT. Something true: READ THE SOURCE, where it is kept. Ticking it off only feeds it.',
+    rule1: 'Read the blank. Something here, now: STAY WITH IT. Something true: GO READ IT, where it is kept. Ticking it off only feeds it.',
     rule2: 'Read him, not the page. Pencil up: STAND WITH HIM. Staring at the last box: LISTEN.',
-    line1: 'HERE: STAY WITH IT · TRUE: READ THE SOURCE',
+    line1: 'HERE: STAY WITH IT · TRUE: GO READ IT',
     line2: 'READ HIM, NOT THE PAGE',
     to2: ['The page runs out of things to want. It has only him left.', 'He stands in front of it with the pencil. The last box at the bottom stays empty, whatever anybody says.'],
     loud: {
@@ -490,9 +526,9 @@ const DRAFT_R16SA = (() => {
     SK[name] = id;
     return id;
   }
-  SKILLS.r16a_leave = { name: 'LEAVE', tgt: 'self', anim: 'idle', quiet: 1, fx: [], desc: 'Step back out into the alley.' };
+  SKILLS.r16a_leave = { name: 'LEAVE', tgt: 'self', anim: 'idle', quiet: 1, fx: [], desc: 'Step back out onto the sidewalk.' };
   SKILLS.r16a_strike = { name: 'STRIKE', tgt: 'foe', kind: 'phys', aspect: 'force', power: 6, anim: 'attack', fx: ['dmg'], desc: '' };
-  for (const n of ['STAY WITH IT', 'READ THE SOURCE', 'TICK IT OFF', 'STAND WITH HIM', 'LISTEN']) mkSkill(n);
+  for (const n of ['STAY WITH IT', 'GO READ IT', 'TICK IT OFF', 'STAND WITH HIM', 'LISTEN']) mkSkill(n);
   /* STAND-IN */
   FOES[FOE] = {
     name: 'THE PAGE OF BLANKS',
@@ -582,7 +618,7 @@ const DRAFT_R16SA = (() => {
                 { t: 'STRIKE', sk: 'r16a_strike', r16: 'strike' },
                 { t: 'TICK IT OFF', sk: SK['TICK IT OFF'], r16: 'tick' },
                 { t: 'STAY WITH IT', sk: SK['STAY WITH IT'], r16: 'stay' },
-                { t: 'READ THE SOURCE', sk: SK['READ THE SOURCE'], r16: 'read' },
+                { t: 'GO READ IT', sk: SK['GO READ IT'], r16: 'read' },
               ]
             : [
                 { t: 'STRIKE', sk: 'r16a_strike', r16: 'strike' },
@@ -665,9 +701,11 @@ const DRAFT_R16SA = (() => {
       const want = b.k === 'here' ? 'stay' : 'read';
       const blk = BLANKS.find(x => x.cap === b.cap);
       if (kind === want) {
-        dent(P_, piece);
-        healUnit(a.u, Math.round(a.u.st.hpMax * 0.1));
-        line = blk ? blk.ok : '';
+        // what you really went and read, this save, carries further (unseen, unnumbered)
+        const known = want === 'read' && blk && blk.known && readIt(blk.cap);
+        dent(P_, piece * (known ? 1.5 : 1));
+        healUnit(a.u, Math.round(a.u.st.hpMax * (known ? 0.16 : 0.1)));
+        line = blk ? (known ? blk.known : blk.ok) : '';
         r.met = 1;
         r.net = (r.net | 0) + 1;
       } else {
@@ -797,7 +835,7 @@ const DRAFT_R16SA = (() => {
     'The page folds once, and again, and again, until it is the size of a pocket notebook, and he is holding it.',
     'He opens it. Most of the pages are gone. On the last one there is one box left, empty, with nothing written under it.',
     'He looks at it a long time. Then he closes the book and puts it in his coat, the box still empty.',
-    'Across Clermont somebody calls, “Len! You want that ride or not?”',
+    'Out on Fifth somebody calls, “Len! You want that ride or not?”',
     'He lifts a hand. He goes. He doesn’t write it down.',
     'Where the page stood, something is left on the snow: a card, written in a tall slanting hand.',
   ];
@@ -928,11 +966,11 @@ const DRAFT_R16SA = (() => {
       }
       fill(6, 58, 50, 1, PAPER[0]);
       // the ribbon bookmark, hanging out like a tongue
-      fill(28, 56, 5, 10, RIB[1]);
-      fill(28, 56, 1, 10, RIB[2]);
-      fill(32, 56, 1, 10, RIB[0]);
-      fill(28, 66, 2, 2, RIB[1]);
-      fill(31, 66, 2, 2, RIB[1]);
+      fill(28, 56, 5, 7, RIB[1]);
+      fill(28, 56, 1, 7, RIB[2]);
+      fill(32, 56, 1, 7, RIB[0]);
+      fill(28, 63, 2, 1, RIB[1]);
+      fill(31, 63, 2, 1, RIB[1]);
       // loose blank slips blowing off it
       fill(60, 20, 6, 5, PAPER[2]);
       fill(61, 21, 4, 3, PAPER[1]);
@@ -1030,7 +1068,7 @@ const DRAFT_R16SA = (() => {
     ctx.drawImage(im, Math.round(x), Math.round(y), im.naturalWidth * 2, im.naturalHeight * 2);
   };
 
-  // the backdrop: the same alley at the uncanny-to-storied edge: a white winter sky with blank slips falling instead of
+  // the backdrop: the same little park at the uncanny-to-storied edge: a white winter sky with blank slips falling instead of
   // snow, the far roofs of Fifth, and the snow on the ground ruled into boxes
   function paintGround(c, w, h, hz) {
     const g = c.getContext('2d');
@@ -1113,7 +1151,7 @@ const DRAFT_R16SA = (() => {
   extend('foePos', function (next, u) {
     const r = next(u);
     if (!inMine() || !u || !u.f || !u.f.r16) return r;
-    return [300, 136];
+    return [300, 140];
   });
   extend('btDraw', function (next) {
     next();
@@ -1140,11 +1178,11 @@ const DRAFT_R16SA = (() => {
     const P_ = unit();
     const fx = P_ ? foePos(P_)[0] : 280;
     if (r.m === 2 && b && b.m === 2) {
-      blit(b.up ? ART.up : ART.down, fx - 104, 136 - 80);
+      blit(b.up ? ART.up : ART.down, fx - 104, 132 - 80);
       hits.push({ x: fx - 106, y: 54, w: 52, h: 84, kind: b.up ? 'standby' : 'listen' });
     } else if (b && b.m === 1) {
-      blit(ART.up, fx - 104, 136 - 80);
-      hits.push({ x: fx - 68, y: 0, w: 136, h: 136, kind: b.k === 'here' ? 'stay' : 'read' });
+      blit(ART.up, fx - 104, 132 - 80);
+      hits.push({ x: fx - 68, y: 0, w: 136, h: 130, kind: b.k === 'here' ? 'stay' : 'read' });
     }
     if (!m || m.lvl !== 'cmd' || BT.msg || !b) return;
     // the loud voice: top left, restless
@@ -1271,59 +1309,73 @@ const DRAFT_R16SA = (() => {
       blit(ART.end, SW / 2 - 92 - Math.min(80, RUN.t >> 1), base - 80);
     }
   }
-  // Clermont, handed back: looking up the street from the alley mouth (stage 1, true): the library's long south side,
-  // the lot, the lamp post; snow or no snow by the season
+  // Fifth, handed back: from inside the little park, looking north between its two side walls, across Fifth Avenue to the
+  // fronts on the far side (generic: no sign, no name, no business shown); a bench, the lamp post; snow by the season
   function drawStreet() {
     const snowy = SNOWY(),
       w = SW,
       h = SH,
       t = RUN.t;
     const sky = snowy ? ['#8e9ab2', '#9eaac0', '#b0bccf'] : ['#6e96c4', '#84a8d0', '#9cbcdc'];
-    R(0, 0, w, 40, sky[0]);
-    R(0, 40, w, 30, sky[1]);
-    R(0, 70, w, 30, sky[2]);
-    // the library's south side: a long, low tan-brick wall with a band of windows (no sign, no name)
-    R(60, 64, w - 60, 2, K);
-    R(60, 66, w - 60, 80, '#b89a6a');
-    R(60, 66, w - 60, 3, '#d0b484');
-    for (let y = 74; y < 146; y += 6) R(60, y, w - 60, 1, '#a88a5c');
-    for (let x = 76; x < w - 10; x += 26) {
-      R(x - 1, 82, 18, 26, K);
-      R(x, 83, 16, 24, '#3a4a66');
-      R(x, 83, 16, 3, '#56688a');
-      R(x + 7, 83, 2, 24, K);
+    R(0, 0, w, 36, sky[0]);
+    R(0, 36, w, 26, sky[1]);
+    R(0, 62, w, 26, sky[2]);
+    // the far side of Fifth: a row of two-storey fronts, flat roofs, upper windows only (no signs)
+    let x = 0;
+    const cols = ['#9a5a44', '#b08a5a', '#8a6a56', '#a86e52'];
+    for (let k = 0; x < w; k++) {
+      const bw = 58 + ((hash(k, 3) >>> 0) % 22),
+        bh = 70 + ((hash(k, 5) >>> 0) % 14);
+      R(x, 140 - bh - 1, bw, bh + 1, K);
+      R(x + 1, 140 - bh, bw - 2, bh, cols[k % 4]);
+      R(x + 1, 140 - bh, bw - 2, 3, '#c8b494');
+      if (snowy) R(x + 1, 140 - bh - 2, bw - 2, 2, '#f8fbff');
+      for (let wx = x + 7; wx < x + bw - 12; wx += 14) {
+        R(wx - 1, 140 - bh + 11, 10, 14, K);
+        R(wx, 140 - bh + 12, 8, 12, '#3a4a66');
+      }
+      R(x + 6, 116, bw - 12, 22, K);
+      R(x + 7, 117, bw - 14, 20, '#2e3a50');
+      R(x + 7, 117, bw - 14, 2, '#5a6a8a');
+      x += bw;
     }
-    if (snowy) R(60, 62, w - 60, 3, '#f8fbff');
-    // Clermont on the left, running away north
-    R(0, 100, 60, 46, '#5a5a62');
-    R(28, 100, 2, 46, '#8a8a92');
-    // the lot and the alley, near
-    R(0, 146, w, h - 146, snowy ? '#e6ecf4' : '#9a968e');
-    R(0, 146, w, 1, snowy ? '#cfd6e0' : '#8a867e');
-    R(0, 206, w, 30, '#6a6a72');
-    for (let x = 10; x < w; x += 30) R(x, 220, 14, 1, '#8a8a92');
-    // the wall's ink edge, and the bank the shoveling left along its foot
-    R(59, 64, 1, 82, K);
-    if (snowy) {
-      for (let x = 60; x < w; x += 8) R(x, 146, 8, 4 + ((hash(x, 9) >>> 0) % 4), '#f8fbff');
-      R(60, 153, w - 60, 1, '#cfd6e0');
+    // Fifth Avenue, and a plow's clean stripe down it
+    R(0, 140, w, 6, snowy ? '#cfd6e0' : '#b8b4aa');
+    R(0, 146, w, 34, '#5a5a62');
+    for (let xx = 8; xx < w; xx += 26) R(xx, 162, 12, 1, '#d8c060');
+    R(0, 180, w, 6, snowy ? '#cfd6e0' : '#b8b4aa');
+    // the little park, near, between its two neighbours' side walls
+    R(0, 186, w, h - 186, snowy ? '#e6ecf4' : '#7aaa60');
+    for (const [wx, ww] of [
+      [0, 74],
+      [w - 74, 74],
+    ]) {
+      R(wx, 120, ww, h - 120, K);
+      R(wx + (wx ? 1 : 0), 121, ww - 1, h - 121, '#8a5a44');
+      for (let yy = 128; yy < h; yy += 6) R(wx + (wx ? 1 : 0), yy, ww - 1, 1, '#7a4c3a');
     }
-    // the lamp post with its chickadee
-    R(40, 100, 3, 106, K);
-    R(41, 100, 1, 106, '#4a4a52');
-    R(35, 94, 13, 8, K);
-    R(36, 95, 11, 6, '#f0e0a0');
+    // the shoveled path, the bench, the lamp post with its chickadee
+    R(150, 186, 84, h - 186, snowy ? '#cfd6e0' : '#c8bca0');
+    R(96, 236, 44, 5, K);
+    R(97, 237, 42, 3, '#8a5a34');
+    R(100, 241, 3, 9, K);
+    R(133, 241, 3, 9, K);
+    if (snowy) R(97, 236, 42, 1, '#f8fbff');
+    R(262, 150, 3, 106, K);
+    R(263, 150, 1, 106, '#4a4a52');
+    R(257, 144, 13, 8, K);
+    R(258, 145, 11, 6, '#f0e0a0');
     if (t < 160) {
-      R(46, 90, 6, 4, K);
-      R(47, 90, 4, 3, '#4a4a4a');
-      R(47, 92, 4, 1, '#f0f0f0');
+      R(268, 140, 6, 4, K);
+      R(269, 140, 4, 3, '#4a4a4a');
+      R(269, 142, 4, 1, '#f0f0f0');
     }
     if (snowy)
       for (let i = 0; i < 26; i++) {
         const hh = hash(i, 33) >>> 0,
-          x = (hh % w) + Math.round(Math.sin(t / 40 + i) * 3),
-          y = (((hh >>> 8) % h) + Math.floor(t / 3)) % h;
-        R(x, y, 2, 2, '#ffffff');
+          sx = (hh % w) + Math.round(Math.sin(t / 40 + i) * 3),
+          sy = (((hh >>> 8) % h) + Math.floor(t / 3)) % h;
+        R(sx, sy, 2, 2, '#ffffff');
       }
   }
   MODES.r16a = {
@@ -1353,12 +1405,12 @@ const DRAFT_R16SA = (() => {
 
   // ================================================================== THE PLACE IN TOWN (world art and walking)
   const pick = id => (typeof TFS !== 'undefined' && TFS.find(q => q.id === id)) || null;
-  // the page in the lot: a sheet of paper taller than a man, standing on its torn edge in the snow, rows of boxes
+  // the page in the little park: a sheet of paper taller than a man, standing on its torn edge in the snow, rows of boxes
   function drawWorldPage() {
     const x0 = PAGE[0][0] * T + 2,
       yb = (PAGE[0][1] + 1) * T - 4,
       w = T * 2 - 4,
-      hgt = Math.round(T * 2.7);
+      hgt = Math.round(T * 2.3);
     const snowy = SNOWY(),
       sway = (frame >> 5) % 8 === 0 ? 1 : 0;
     F('rgba(0,0,0,.22)', x0 + 2, yb - 3, w - 2, 6);
@@ -1370,14 +1422,14 @@ const DRAFT_R16SA = (() => {
     F(PAPER[1], x0, yb - hgt, w, hgt);
     F(PAPER[2], x0, yb - hgt, w, 2);
     F(PAPER[0], x0, yb - hgt, 3, hgt);
-    // boxes: four across, eight down; the bottom-right one is empty however long you look
-    for (let r = 0; r < 8; r++)
+    // boxes: four across, six down; the bottom-right one is empty however long you look
+    for (let r = 0; r < 6; r++)
       for (let c = 0; c < 4; c++) {
         const bx = x0 + 6 + c * 13,
           by = yb - hgt + 6 + r * 10;
         F(K, bx, by, 10, 7);
         F(PAPER[2], bx + 1, by + 1, 8, 5);
-        if ((r * 4 + c) % 3 === 1 && !(r === 7 && c === 3)) {
+        if ((r * 4 + c) % 3 === 1 && !(r === 5 && c === 3)) {
           F(K, bx + 2, by + 3, 1, 1);
           F(K, bx + 3, by + 4, 1, 1);
           F(K, bx + 4, by + 3, 1, 1);
@@ -1389,6 +1441,19 @@ const DRAFT_R16SA = (() => {
     // torn edge in the snow
     for (let x = x0; x < x0 + w; x += 6) F(snowy ? '#f0f4fa' : '#9a968e', x, yb - 3, 3, 3);
     if (snowy) F('#f8fbff', x0 - 1, yb - hgt - 3, w + 2, 2);
+  }
+  // blank slips of paper blown out of the park, skittering west across Fifth: the cue from the north sidewalk
+  function drawSlips() {
+    for (let i = 0; i < 8; i++) {
+      const hh = hash(i, 4242) >>> 0,
+        span = 20 * T,
+        run = (frame * (1 + (hh % 2)) + (hh % span)) % span,
+        x = Math.round(782 * T - run),
+        y = Math.round((956 + ((hh >>> 4) % 5)) * T + Math.sin((frame + i * 40) / 14) * 5);
+      F(K, x - 1, y - 1, 11, 8);
+      F(i % 2 ? PAPER[2] : PAPER[1], x, y, 9, 6);
+      F('#8a7c64', x + 2, y + 2, 4, 1);
+    }
   }
   function drawHim() {
     const s = S(),
@@ -1437,7 +1502,10 @@ const DRAFT_R16SA = (() => {
       if (mode !== 'walk' || typeof G === 'undefined' || !G || G.inside) return v;
       if (!near(camX + SW / T / 2, camY + SH / T / 2)) return v;
       const add = [];
-      if (!S().solved) add.push({ k: 'r16a', page: 1, x: PAGE[0][0] + 1, y: PAGE[0][1] + 0.97 });
+      if (!S().solved) {
+        add.push({ k: 'r16a', page: 1, x: PAGE[0][0] + 1, y: PAGE[0][1] + 0.97 });
+        add.push({ k: 'r16a', slips: 1, x: 780, y: 961 }); // a few blank slips, blowing out across Fifth
+      }
       if (manHere()) add.push({ k: 'r16a', him: 1, x: MAN[0] + 0.5, y: MAN[1] + 1 });
       for (const id of PEOPLE) if (here(id)) add.push({ k: 'r16a', who: id, x: P[id].at[0] + 0.5, y: P[id].at[1] + 1 });
       return v.concat(add).sort((a, b) => a.y - b.y);
@@ -1450,6 +1518,7 @@ const DRAFT_R16SA = (() => {
     if (p.k !== 'r16a') return next(p);
     try {
       if (p.page) return drawWorldPage();
+      if (p.slips) return drawSlips();
       if (p.him) return drawHim();
       if (p.who) return drawPerson(p.who);
     } catch (e) {
@@ -1486,7 +1555,7 @@ const DRAFT_R16SA = (() => {
   });
   if (typeof tfOut === 'function')
     extend('tfOut', function (next, n) {
-      if (n && n.x >= 754 && n.x <= 772 && n.y >= 941 && n.y <= 947) return false;
+      if (n && n.x >= PARK[0] && n.x <= PARK[2] && n.y >= PARK[1] && n.y <= PARK[3]) return false;
       return next(n);
     });
 
@@ -1525,14 +1594,15 @@ const DRAFT_R16SA = (() => {
     return next.call(this);
   });
 
-  // ================================================================== THE DOORS (window.DRAFT_R16_STORY_A)
-  function simFight(policy, kind, lv, maxF) {
+  // ================================================================== THE DOORS (window.DRAFT_R16_STORY_SHADOW)
+  function simFight(policy, kind, lv, maxF, simRead) {
     // headless: the real battle engine, driven frame by frame with a policy over the menu the player would see
     const keepG = G,
       keepMode = mode;
     RUN.sim = 1;
     RUN.simEnd = null;
     RUN.flatMax = 0;
+    RUN.simRead = simRead || null;
     let g = newGame({ g: 'girl', name: 'Wren' }, false);
     g.story = 1;
     G = g;
@@ -1599,7 +1669,7 @@ const DRAFT_R16SA = (() => {
     state: () => ({ on: RUN.on, st: RUN.st, solved: !!S().solved, left: S().left | 0, lost: S().lost | 0, card: !!S().card }),
     // the World side: where the page stands, where you stand to look at it, and where you are handed back
     world: {
-      place: 'The little paved lot on the south side of the Antigo Public Library, off Clermont Street, one block north of Fifth',
+      place: 'Kingsbury Park, the pocket park on the south side of Fifth Avenue just before Superior Street',
       page: PAGE.map(c => c.slice()),
       man: { x: MAN[0], y: MAN[1] },
       stand: { x: STAND[0], y: STAND[1], dir: 'up' },
@@ -1623,6 +1693,6 @@ const DRAFT_R16SA = (() => {
     },
     _test: { RUN, P, S, talk, manTalk, enterPage, fight, simFight, board, PAGE, MAN, STAND, BLANKS, drawStreet, drawScene },
   });
-  window.DRAFT_R16_STORY_A = D;
+  window.DRAFT_R16_STORY_SHADOW = D;
   return D;
 })();
