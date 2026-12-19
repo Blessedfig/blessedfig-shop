@@ -1396,8 +1396,20 @@ function enterRoom(b) {
   say([['', line]]);
 }
 function roomLeave(Fm) {
-  const b = Fm.b,
-    [x, y] = outsideDoorM(b);
+  const b = Fm.b;
+  let [x, y] = outsideDoorM(b);
+  // game bots round 16 (GIS): a north or west wall that sits past the middle of its cell leaves that cell open, but
+  // outsideDoorM counts from the cell before it, so you came out two cells from the door and one step back bumped into the
+  // wall (Aspirus at 115 E 5th, Chase at 535 Superior, Woken Bear, about 680 buildings). Stand on the open cell at the door.
+  const [fx, fy] = FDIR[b.face] || [0, 1],
+    isDoor = (cx, cy) => {
+      const e = roomDoorAt(cx, cy);
+      return !!e && e.b === b;
+    };
+  if (!isDoor(x - fx, y - fy) && !solidM(x - fx, y - fy) && isDoor(x - 2 * fx, y - 2 * fy)) {
+    x -= fx;
+    y -= fy;
+  }
   G.inside = null;
   G.x = x;
   G.y = y;
