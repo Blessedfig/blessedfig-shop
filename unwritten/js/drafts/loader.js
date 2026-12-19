@@ -34,6 +34,7 @@ const DRAFTS = {
   'r14-story-light': 'Round 14 winner, Stories within: Daimon\'s final battle, a book on the table (Story Weaver Light)',
   'r14-world-inner': 'Round 14 winner, World of Antigo: where the book is put down, the bench on Spring Brook (World Builder Inner)',
   'r15-world-inner': 'Round 15 winner, World of Antigo: Antigo High School on a school Friday in December, the yearbook in the snow (World Builder Inner)',
+  'r16-world-outer': 'Round 16 winner, World of Antigo: noon on Fifth between Clermont and Superior, the sunny side (World Builder Outer)',
   'r15-story-light': 'Round 15 winner, Stories within: the Fleer and the Doom, the gate in the park (Story Weaver Light)',
 };
 const DRAFT_ON = (function () {
