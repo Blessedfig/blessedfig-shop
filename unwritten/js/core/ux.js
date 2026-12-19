@@ -63,6 +63,59 @@
   };
 }
 
+// ---------- a clicked or tapped row is the row you get (game bots round 16) ----------
+// The title, its start-over box, the new-game rows and conversation choices. The mouse did nothing on a computer, and on
+// the phone touch.js turns any tap on the game into A, which ran the highlighted row, not the tapped one. This runs after
+// touch.js (it is loaded later), so it can keep or cancel that A; on a computer it presses A itself. On the new-game
+// screen a value row (PLAY, LOOK, STORY) is only chosen, and a tap on its ◀ or ▶ turns it; only NAME and BEGIN act
+// (on a computer NAME is only chosen, so you type the name). A tap outside the rows does nothing. Geometry as drawn in
+// screens.js (title), above (start over), opening.js (create) and play.js / a11y.js (choices, 12 or 14 px rows).
+cv.addEventListener('pointerdown', e => {
+  if (e.button > 0) return;
+  const touch = typeof IS_TOUCH !== 'undefined' && IS_TOUCH,
+    r = cv.getBoundingClientRect(),
+    x = ((e.clientX - r.left) / r.width) * SW,
+    y = ((e.clientY - r.top) / r.height) * SH;
+  let act = false; // true: A runs the row; false: no A
+  if (mode === 'title') {
+    const T = MODES.title;
+    if (T.confirm) {
+      const w = 260,
+        bx = (SW - w) / 2,
+        by = SH / 2 - 35,
+        i = Math.floor((x - bx - 4) / 126);
+      if (y >= by + 38 && y < by + 62 && i >= 0 && i < 2) {
+        T.confirm.sel = i;
+        act = true;
+      }
+    } else {
+      const i = Math.floor((y - 137) / 14);
+      if (x >= SW / 2 - 56 && x < SW / 2 + 96 && i >= 0 && i < T.opts.length) {
+        T.sel = i;
+        act = true;
+      }
+    }
+  } else if (mode === 'create') {
+    const i = Math.floor((y - 41) / 21);
+    if (x >= 124 && x < 360 && y >= 34 && y < 154 && i >= 0 && i < 5) {
+      CR.row = i;
+      if (i === 4 || (i === 1 && touch)) act = true;
+      const aw = CR_ARROWS[i];
+      if (aw && x >= 352 - aw - 10 && x < 352 - aw + 14) pressed.left = true;
+      else if (aw && x >= 338) pressed.right = true;
+    }
+  } else if (mode !== 'store' && mode !== 'battle' && DLG && DLG.opts && DLG.i >= DLG.lines.length - 1 && DLG.ob) {
+    const [ox, oy, ow, sp] = DLG.ob,
+      i = Math.floor((y - oy - 4) / sp);
+    if (x >= ox && x < ox + ow && i >= 0 && i < DLG.opts.length) {
+      DLG.sel = i;
+      act = true;
+    }
+  } else return; // everywhere else, as before
+  if (act) pressed.a = true;
+  else delete pressed.a;
+});
+
 // ---------- the pause menu: PARTY, BATTLE LAB in CONFIG, a calm SAVE ----------
 extend('pmDo', function (next, c) {
   if (c === 'PARTY')

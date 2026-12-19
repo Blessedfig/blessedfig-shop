@@ -518,8 +518,10 @@ extend('pmOrder', function (next) {
       CLASSES[id].title +
       ': ' +
       CLASSES[id].medium +
-      '. A: ' +
-      (base ? 'pick, then pick another to swap.' : 'move up one.') +
+      '. ' +
+      btnName('a') +
+      ': ' +
+      (base ? 'pick, then pick another to swap.' : 'pick, then pick another of the first three to swap.') +
       ' LEFT/RIGHT: row.',
     f: () => {
       if (PMN.swap == null) {

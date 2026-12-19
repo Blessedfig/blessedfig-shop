@@ -144,7 +144,8 @@ FIG_FLOORS.myroom = {
 // Nov 16, Christian: "Remove 'the bookstore' options, in the Rpg thats the first place you go" (store.js is kept, unused, for later)
 const CR_PLAY = ['story', 'explore'],
   CR_PLAY_LABEL = { story: 'THE STORY', explore: 'EXPLORE TOWN' };
-const CR_LOOKS = ['boy', 'girl'];
+const CR_LOOKS = ['boy', 'girl'],
+  CR_ARROWS = []; // the drawn width of each row's ◀ value ▶ (0: no arrows)
 CR.play = 'story';
 CR.g = 'boy';
 CR.name = 'Eli';
@@ -227,6 +228,7 @@ MODES.create = {
         on = i === CR.row;
       txt((on ? '▶ ' : '  ') + k, 132, y, on ? '#ffd860' : '#fff', 'left', SMALL);
       txt(v, 352, y, on ? '#ffd860' : '#c8c8e0', 'right', SMALL);
+      CR_ARROWS[i] = v[0] === '◀' ? ctx.measureText(v).width : 0; // where its ◀ sits, for a click or tap (ux.js)
     });
     const help =
       CR.row === 0
@@ -252,14 +254,15 @@ MODES.create = {
                   ? 'Mature: the inward fights hit harder. Horror, drinking, grief and faith argued hard, with no padding. Never sexual.'
                   : 'Standard: teen and up. The real town, honestly, and the inward fights with a lighter hand.'
               : CR.play === 'story'
-                ? 'A to begin, in your room.'
+                ? btnName('a') + ' to begin, in your room.'
                 : CR.play === 'explore'
-                  ? 'A to begin, outside the bookstore.'
-                  : 'A to open the store.';
+                  ? btnName('a') + ' to begin, outside the bookstore.'
+                  : btnName('a') + ' to open the store.';
     win(20, 162, SW - 40, 56);
     wrap(help, SW - 60, SMALL)
       .slice(0, 4)
       .forEach((l, i) => txt(l, 30, 172 + i * 10, '#fff', 'left', SMALL));
+    txt(ctrlLine(true), SW / 2, SH - 14, '#8a8aa0', 'center', SMALL); // the controls for the input in hand (base.js)
   },
 };
 function crBegin() {

@@ -712,10 +712,10 @@ Object.assign(MODES.map, {
       this.list
         ? typeof IS_TOUCH !== 'undefined' && IS_TOUCH
           ? 'TAP A PLACE TO RIDE · B BACK TO MAP' // touch names what's really there (game bots round 15)
-          : 'UP/DOWN CHOOSE · A RIDE THERE · B BACK TO MAP'
+          : 'UP/DOWN CHOOSE · Z RIDE THERE · X BACK TO MAP'
         : typeof IS_TOUCH !== 'undefined' && IS_TOUCH
           ? 'PAD MOVES · A GO · B BACK'
-          : 'ARROWS MOVE · A GO · C ZOOM · M PLACES · L LAYER · B BACK',
+          : 'ARROWS MOVE · Z GO · C ZOOM · M PLACES · L LAYER · X BACK',
       6,
       SH - 14,
       '#fff',

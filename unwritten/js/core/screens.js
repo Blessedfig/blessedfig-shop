@@ -64,6 +64,7 @@ MODES.title = {
       ctx.drawImage(FIG_LOGO, Math.round((SW - lw) / 2), 214, lw, lh);
       ctx.restore();
     }
+    txt(ctrlLine(false), SW / 2, SH - 28, '#8a8aa0', 'center', SMALL); // the controls for the input in hand (base.js)
     txt('BETA · MORE COMBAT, CAMPAIGNS AND POLISH TO COME', SW / 2, SH - 14, '#8a8aa0', 'center', SMALL);
   },
 };
@@ -234,7 +235,7 @@ MODES.map = {
       txt(b.name, Math.min(SW - w - 2, cx + 6) + 4, cy - 13, '#fff', 'left', SMALL);
     }
     win(0, SH - 20, SW, 20);
-    txt('ARROWS MOVE · A GO THERE · C ZOOM · B BACK', 6, SH - 14, '#fff', 'left', SMALL);
+    txt('ARROWS MOVE · Z GO THERE · C ZOOM · X BACK', 6, SH - 14, '#fff', 'left', SMALL);
     txt(
       '© OSM · Microsoft · Langlade Co. · WROC 2025 · USGS · USDA',
       SW - 4,
