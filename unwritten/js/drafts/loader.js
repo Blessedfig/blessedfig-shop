@@ -36,6 +36,7 @@ const DRAFTS = {
   'r15-world-inner': 'Round 15 winner, World of Antigo: Antigo High School on a school Friday in December, the yearbook in the snow (World Builder Inner)',
   'r16-world-outer': 'Round 16 winner, World of Antigo: noon on Fifth between Clermont and Superior, the sunny side (World Builder Outer)',
   'r15-story-light': 'Round 15 winner, Stories within: the Fleer and the Doom, the gate in the park (Story Weaver Light)',
+  'r16-story-a': 'Round 16 draft A, Stories within: the page of blanks',
 };
 const DRAFT_ON = (function () {
   const id = new URLSearchParams(location.search).get('draft');
