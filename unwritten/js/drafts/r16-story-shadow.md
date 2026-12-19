@@ -28,6 +28,13 @@ Flag: `/unwritten/?draft=r16-story-shadow`. The pull the player panel named stro
 - **Folded in from the rival:** if this save really read the matching museum page, GO READ IT carries further, with its own line. The museum doesn't record pages, so while the flag is on the draft notices the museum's own lines in its own key; the cabin also counts from the game's own `G.seen` (read-only). Unseen, unnumbered, no new save field. A page read without the flag isn't noticed (except the cabin).
 - **Renamed** from r16-story-a to r16-story-shadow (files, global `DRAFT_R16_STORY_SHADOW`, storage key, screenshot folder).
 
+## After the council (round 16)
+- **The rule line** is hidden while a battle message shows, so it never covers his confession (both sizes).
+- **No numbers, no verdicts:** the victory line is "The page lets go." (no "Understood."); heals in this fight pop nothing; the foe's window name is "PAGE OF BLANKS" so it isn't cut off; the cursor always opens on STAY WITH IT / STAND WITH HIM, never a row that feeds it; the page sits 8 px lower (ribbon shortened to stay clear of the plain box).
+- **Show, don't state:** the townsfolk's glosses are cut and replaced by acts (a bead moved at the light; a farmer standing at his field in December; a dog-eared page read and closed; Shabbat candles set out). The bestiary note is seen, not explained. The Daimon card is now nearly wordless: a square of stiff paper with one empty box drawn in long thin strokes, drawn on screen; no keepsake ("The snow starts to cover it again."). "Doesn't write it down" is kept once, in the ending.
+- **Fresh, not repeated:** no "supper"; no shoveling (the young man carries his aunt's sewing machine to be fixed); the birder's birds are waxwings and the brown creeper (his hour on one bird kept); the page's bird is a cardinal; the card is no longer "in a tall slanting hand".
+- **Len has his own colours:** the elder sheet recoloured in code (greys to a warm brown coat, blues to deep green), never the plain sheet another draft uses.
+
 ## What it is
 **The place (real, public).** Kingsbury Park, the pocket park on Fifth, on the walk east from the Fig Tree: public, with no building behind the page and no business front (the neighbours' side walls only flank it), and not on the Fifth/Clermont crossing. The cure goes elsewhere in town: to the museum on Superior (the old Carnegie library) to read things in person.
 
@@ -37,14 +44,14 @@ Flag: `/unwritten/?draft=r16-story-shadow`. The pull the player panel named stro
 
 | Who | Where | Tradition, in their own words | Shown by |
 |---|---|---|---|
-| A grandmother with large-print books | 778, 961 | Catholic: her mother's rosary ("Nobody finishes a rosary to have it") | the eight o'clock Mass, every morning's beads |
-| A retired farmer, waiting | 780, 968 | Lutheran: Ecclesiastes 1:8 KJV ("the eye is not satisfied with seeing") | he is the man's ride; "you plant it, and then you eat supper" |
+| A grandmother with large-print books | 778, 961 | Catholic: her mother's rosary | moves one bead along, and waits for the light before the next |
+| A retired farmer, waiting | 780, 968 | Lutheran: Ecclesiastes 1:8 KJV ("the eye is not satisfied with seeing") | he is the man's ride; still drives out in December to stand at the edge of his field |
 | A woman with a library bag | 787, 961 | Jewish: Ben Zoma, Pirkei Avot 4:1, paraphrased; Shabbat as a week stopped on purpose | brought him soup |
 | A father and his little girl | 784, 969 | Muslim: the hadith that riches are a content heart (Bukhari, Muslim), paraphrased | she names snowflakes ("That one's Bob") |
 | A woman carrying a hotdish | 775, 961 | Evangelical: Matthew 6:21 KJV | a meal train for a new baby; would pray for him by name |
-| A man returning a book late | 780, 962 | Buddhist: Dhammapada 186, Müller (1881) | twenty minutes' sitting, "nothing to finish" |
-| A woman with binoculars | 784, 963 | Secular: Thoreau, *Walden* (1854) | the nuthatch, headfirst, every time |
-| A young man shoveling the park path | 781, 967 | None | had "one of everything" in a game; "Felt like nothing. Like closing the fridge." Now he shovels. |
+| A man returning a book late | 780, 962 | Buddhist: Dhammapada 186, Müller (1881) | opens it to a dog-eared page, reads a line to himself, closes it |
+| A woman with binoculars | 784, 963 | Secular: Thoreau, *Walden* (1854) | waxwings in the crabapples; the brown creeper he taught her, up and round the trunk |
+| A young man carrying a sewing machine | 781, 967 | None | had "one of everything" in a game; "Felt like nothing. Like closing the fridge." Now he fixes things: his aunt's machine, not fixed yet, which is why he's carrying it |
 
 **The door into the drift.** You talk to the man, then choose **Leave it** (first) or **Look at the page**. Up close it "goes down farther than the park does". Under every box is a line in his hand. At the very bottom is one box with nothing written under it. Then **Leave it** (first) or **Stay**. B also leaves.
 
@@ -52,7 +59,7 @@ Flag: `/unwritten/?draft=r16-story-shadow`. The pull the player panel named stro
 LEAVE is first in every menu and always works ("You step back out onto the Fifth Avenue sidewalk. The page doesn't follow."). The cursor opens on the second row. The menu is shuffled every turn.
 
 **First movement: read the blank.** The rule line reads "HERE: STAY WITH IT · TRUE: GO READ IT". Each turn the page holds up one blank: one box on the still lights up, and the plain box under the noise names it.
-- **HERE, NOW** (a chickadee on the lamp post, the plow, a kid with a sled, your breath, a bell ringing the hour): **STAY WITH IT.** For example: "Black cap, grey back, that small hard voice… Then it goes. The box stays empty."
+- **HERE, NOW** (a cardinal on the lamp post, the plow, a kid with a sled, your breath, a bell ringing the hour): **STAY WITH IT.** For example: "Black cap, grey back, that small hard voice… Then it goes. The box stays empty."
 - **TRUE** (where the name came from, where the survey started, the first house, when the old library opened): **GO READ IT**, where it is kept, in person. **If you really read that page in the museum this save** (or looked at the cabin), the answer carries further: a stronger effect and its own line ("You don't have to go. You stood in the museum and read it yourself…"). Nothing is shown or counted. You read the 1922 county History at the museum, page 99, the cabin's own sign, or the old library's own story. The real text is quoted, from what the game's museum already holds.
 - Looking up a living thing ("By the time you find the page, it has gone") and guessing a fact ("A guess is just a tick with feelings") both feed it. **TICK IT OFF** and **STRIKE** always feed it ("Two new boxes open under it, hungry").
 - The loud voice always pushes the wrong one ("Look it up later! NEXT!", "Just guess! Close enough!").
@@ -89,7 +96,7 @@ READ/LISTEN only is right about half the time (it guesses the kind of blank), so
   - `world.place`, `world.page`, `world.man`, `world.stand`, `world.handBack` (`{x: 783, y: 962, dir: 'down'}`, the park's front), and `world.onHandBack(fn)` with `{how: 'won' | 'left' | 'lost'}`.
   - The hand-back picture looks north from the park between its two brick side walls, across Fifth to a row of generic fronts (no signs), with a bench, the lamp post and a chickadee that nobody writes down.
   - `start({party, lv})` opens the page from elsewhere.
-- **Daimon (the Kefka figure):** `daimon.note`, `daimon.onRead(fn)`. A card on the snow where the page stood, in a tall slanting hand (Leave it first, then Read it): "Leave them one box empty. They will fill every other box for me, looking for what goes in it." Unnumbered, with no teaser.
+- **Daimon (the Kefka figure):** `daimon.note`, `daimon.onRead(fn)`. A square of stiff paper pressed face up into the snow where the page stood (Leave it first, then Look at it): one empty box, drawn in long thin strokes, nothing written. Unnumbered, with no teaser. The old written line ("Leave them one box empty…") is kept here only for Christian, not in the game.
 - `state()` and `_test`.
 
 ## Rules kept
@@ -104,7 +111,7 @@ READ/LISTEN only is right about half the time (it guesses the kind of blank), so
   - rule 10: no lecture; the north star is never stated.
   - rule 14: the pattern is shown, never used.
 - **Grief:** his wife's death is never said, only "After". There is no despair content.
-- **The simply good** (the shoveler, the hotdish, the farmer) are never condescended to.
+- **The simply good** (the young man with the sewing machine, the hotdish, the farmer) are never condescended to.
 - **Traditions:** evenhanded, each in its own words and shown by an act. The pull never speaks through a tradition-tagged figure. Ojibwe and Menominee voices are left out rather than written thinly.
 - **Art:** no image file was added (only before/after screenshots).
   - Every still (the page, the man in three poses, the notebook) is drawn at 1:1 on its own grid with 1 px #1a1410 ink and flat tones, and shown at exactly 2x.
@@ -124,7 +131,7 @@ READ/LISTEN only is right about half the time (it guesses the kind of blank), so
 - Dhammapada 186, tr. F. Max Müller (1881).
 - Thoreau, *Walden* (1854), "Where I Lived, and What I Lived For", lightly paraphrased.
 - The place: the game's own map and park box (`TF_PARKBOX['Kingsbury Park']`, core/townfolk.js). Not checked on the ground.
-- Winter birds (chickadee, nuthatch, downy woodpecker at Wisconsin feeders): common knowledge, unverified for this park.
+- Winter birds (cardinal; Bohemian and cedar waxwings in crabapples; the brown creeper's spiral up a trunk, then down to the next tree's foot): common knowledge in Wisconsin, unverified for this park.
 
 ## Every stand-in line
 **The man (before):** (ending: "Out on Fifth somebody calls, “Len! You want that ride or not?”")
@@ -138,7 +145,7 @@ READ/LISTEN only is right about half the time (it guesses the kind of blank), so
 
 **Up close:**
 - "Up close, the page goes down farther than the park does."
-- "Under every box, a few words in his small careful hand: a chickadee. the plow. where the name came from. the first house. a kid."
+- "Under every box, a few words in his small careful hand: a cardinal. the plow. where the name came from. the first house. a kid."
 - "At the very bottom there is one box with nothing written under it at all."
 - THE PAGE OF BLANKS: "Almost done! Just a few more! Then you'll have all of it, and you can stop!"
 - "He doesn't look up. The pencil keeps going."
@@ -146,13 +153,13 @@ READ/LISTEN only is right about half the time (it guesses the kind of blank), so
 
 **People** (first / second / after; plus after-solved where noted): as in the `P` table in the source, verbatim:
 - the grandmother (3 lines + after);
-- the farmer (first, 3, after, solved: "Took him for coffee yesterday. He talked the whole way about one nuthatch. One.");
+- the farmer (first, 3, after, solved: "Took him for coffee yesterday. He talked the whole way about a little brown bird going round a tree.");
 - the woman with the library bag (3 + the Shabbat line);
 - the father ("Bob");
 - the hotdish woman;
 - the late-book man;
-- the birder (solved: "He was out here this morning with no pencil. Just standing. Headfirst, I told him. He said, I know.");
-- the shoveler.
+- the birder (solved: "He was out here this morning with no pencil. watching the tree by the wall. Up and round, I told him. He said, I know.");
+- the young man with the sewing machine (first: "My aunt's sewing machine. Taking it to get fixed…"; after: "Setting it down a second. Okay. Okay. Up.").
 
 **Battle:**
 - **Intro:** "THE PAGE OF BLANKS turns toward you. Every box on it is empty, and every box wants something."
@@ -176,23 +183,23 @@ READ/LISTEN only is right about half the time (it guesses the kind of blank), so
   - true: "Just guess! Close enough! Tick!" / "Who has time to go and read it? Tick it and move on!" / "Everybody knows that one. Tick!"
   - man: "Next! Next! Don't look up!" / "Almost done! Just one more!" / "Don't stop now, you'll lose your place!"
 - **Misses:** "You look it up instead of looking at it. By the time you find the page, it has gone. The page ticks it anyway." / "You stand and stare and guess. A guess is just a tick with feelings. The page takes it." / "You tick it off. Two new boxes open under it, hungry." / "He ticks it. Two more boxes open under it." / "You tear a corner off the page. It grows back with more boxes on it." / "You swing at the page. It turns, and there's a fresh one underneath, all empty." / "You stand next to him and stare at the empty box too. It gets bigger the longer you both look." / "You wait for him to talk. He's busy. "Plow. Got it."" / "Nobody met it. The page opens another row."
-- **Met:** "You stand next to him and look at [the chickadee on the lamp post / the plow going by / the kid with the sled / the snow coming down] too. Neither of you says anything. He forgets to tick it."
+- **Met:** "You stand next to him and look at [the cardinal on the lamp post / the plow going by / the kid with the sled / the snow coming down] too. Neither of you says anything. He forgets to tick it."
 - **His four beats:**
-  1. "She knew all of them. She'd say nuthatch, and I'd say mm-hm. Forty-one years of mm-hm."
+  1. "She knew all of them. She'd say brown creeper, and I'd say mm-hm. Forty-one years of mm-hm."
   2. "After, I bought the book. I thought if I wrote every one down, I wouldn't lose any more of them."
   3. "Then birds weren't enough. The plow. Dates. Who sat where at church. Every box I filled, two more."
   4. "There's one at the bottom I can't fill. I don't even know what goes there."
 - **Foe moves:** NEXT!: "It turns a fresh page at you. Every box on it is empty. It hurts to look at that many." / ALMOST DONE: ""Just one more, and then you're done!" It is never one more."
-- **Bestiary notes** (draft-only foe, not in the public list): "Not a monster: wanting to keep every good thing, so badly there is no time to have one." / "Under the noise, very quietly: "If I miss one, I lose it.""
+- **Bestiary notes** (draft-only foe, not in the public list): "It has no eyes. Only boxes, and two of them are dark." / "Under the noise, very quietly: "If I miss one, I lose it.""
 
-**Ending:** the eight lines in `ENDING` (the page stops; the pencil "as if he isn't sure whose it is"; the fold; one box left; into his coat, still empty; "Len! You want that ride or not?"; "He lifts a hand. He goes. He doesn't write it down."; the card on the snow). The card is above. "You put it in your pocket. Somebody ought to see this."
+**Ending:** the eight lines in `ENDING` (the page stops; the pencil "as if he isn't sure whose it is"; the fold; one box left; into his coat, still empty; "Len! You want that ride or not?"; "He lifts a hand. He goes. He doesn't write it down."; "Where the page stood, a square of stiff paper is pressed face up into the snow."). Menu: "Something in the snow." Leave it · Look at it. Look: "One empty box, drawn in long thin strokes. Nothing else." (the card drawn on screen) / "The snow starts to cover it again."
 
 **Street:**
-- won: "The little park on Fifth. The same snow as everywhere else." / "Across the street a door opens and somebody laughs at something." / "A chickadee lands on the lamp post, looks at you, and goes. Nobody writes it down."
-- left: "You step back out onto the Fifth Avenue sidewalk. The page doesn't follow. It doesn't need to; it's patient." / "Fifth Avenue. A plow goes by, and nobody writes it down."
+- won: "The little park on Fifth. The same snow as everywhere else." / "Across the street a door opens and somebody laughs at something." / "A cardinal lands on the lamp post, looks at you, and goes."
+- left: "You step back out onto the Fifth Avenue sidewalk. The page doesn't follow. It doesn't need to; it's patient." / "Fifth Avenue. A plow goes by."
 - lost: above.
 
-**After:** the man ×3 lines (above). The page's spot: "The little park, its path shoveled. Where the page stood the snow is smooth, like nothing was ever written on it."
+**After:** the man ×3 lines (above). The page's spot: "The little park. Where the page stood the snow is smooth, like nothing was ever written on it."
 
 **Tester:** "(Test) The page of blanks, by flag. Who goes? Nothing is saved, and everything is put back after."
 

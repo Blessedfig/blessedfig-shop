@@ -16,14 +16,14 @@
 //     own errand, each in their own words and tradition. Nobody is asked the same question, nothing they say is counted,
 //     kept or used as a weapon: you just meet them.
 //  4. THE FIGHT (a rule you read). The page holds up one blank at a time.
-//       First: something here, now (a chickadee, the plow, your breath): STAY WITH IT. Something true (where the town's
+//       First: something here, now (a cardinal, the plow, your breath): STAY WITH IT. Something true (where the town's
 //       name came from): GO READ IT, where it is kept, in person. TICK IT OFF and STRIKE always feed it.
 //       Then the rule turns: the page has only him left. Read him, not the page. Pencil up: STAND WITH HIM. Staring at
 //       the last box: LISTEN. The last box stays blank whatever anybody says.
 //     LEAVE is first in every menu and always works. Integrated, not destroyed: the page folds to a pocket notebook with
 //     one box still empty in it, and he goes for his ride.
 //  5. THE DOORS. World: handed back at the little park on Fifth; afterwards he stands there watching one bird. Daimon: an unnumbered
-//     card in a tall slanting hand. Hooks: window.DRAFT_R16_STORY_SHADOW.
+//     square of stiff paper with one empty box drawn on it. Hooks: window.DRAFT_R16_STORY_SHADOW.
 //  RULES KEPT: never saves while it runs (saveGame is held); party, bag and levels put back; draft state only in
 //  localStorage 'unwritten-draft-r16-story-shadow', tied to G.started; no counts, totals, ranks or blanks for the player to fill.
 //  No new image files: all art is code on whole pixels, 1 px #1a1410 ink, flat tones; stills drawn at 1:1 and shown at 2x.
@@ -152,7 +152,7 @@ const DRAFT_R16SS = (() => {
       first: ['Large print. Mysteries. I’ve read most of them twice and I still don’t remember who did it. That’s the nice part of eighty.'],
       second: [
         'See these? My mother’s rosary. The same beads every morning since I was nine.',
-        'Nobody finishes a rosary to have it. You don’t keep the prayers. You say them, and you’re there while you say them.',
+        'She moves one bead along with her thumb, and waits for the light to change before she moves the next.',
         'That man by the paper thing used to sit in the back at the eight o’clock. Now he stands out here and writes down who walks by.',
       ],
       after: ['Mind the ice by the curb. It doesn’t care how old you are.'],
@@ -164,12 +164,12 @@ const DRAFT_R16SS = (() => {
       sh: ['winter_em', 'farmer', 0],
       first: ['I’m his ride. Been his ride since his truck quit. I’ll wait.'],
       second: [
-        'Pastor read a verse at a harvest supper once, and the whole hall laughed, it was so true: “the eye is not satisfied with seeing, nor the ear filled with hearing.” Ecclesiastes.',
-        'Forty years I farmed. You don’t finish a field. You plant it, and then you eat supper.',
+        'Pastor read a verse at the fall dinner once, and the whole hall laughed, it was so true: “the eye is not satisfied with seeing, nor the ear filled with hearing.” Ecclesiastes.',
+        'Forty years I farmed. In December I still drive out and stand at the edge of the field a while. Nothing to do out there. I stand there.',
         'His wife could name every bird on the line. He’d just nod. He never wrote one down, back then.',
       ],
       after: ['I’ll wait. Waiting’s half of farming.'],
-      solved: ['Took him for coffee yesterday. He talked the whole way about one nuthatch. One.'],
+      solved: ['Took him for coffee yesterday. He talked the whole way about a little brown bird going round a tree.'],
     },
     jw: {
       name: 'A woman with a library bag',
@@ -182,7 +182,7 @@ const DRAFT_R16SS = (() => {
         'My portion today is bees. Tomorrow, soup.',
         'I brought him soup in the fall. He wrote down that I brought soup. He didn’t eat it.',
       ],
-      after: ['Shabbat’s Friday. You don’t finish a week, either. You stop it, on purpose, and light the candles.'],
+      after: ['Shabbat’s Friday. I’ll be home before sundown with the candles out on the table.'],
     },
     mf: {
       name: 'A father and his little girl',
@@ -218,8 +218,7 @@ const DRAFT_R16SS = (() => {
       first: ['I’m bringing this back a week late. I read it slowly on purpose.'],
       second: [
         'There’s an old translation of the Dhammapada I like. One line: “There is no satisfying lusts, even by a shower of gold pieces.”',
-        '“Lusts” sounds dramatic. It just means wanting. Even wanting to have finished something.',
-        'I sit twenty minutes in the morning. Nothing to finish. That’s the whole idea.',
+        'He turns the book over in his hands, opens it to a dog-eared page, reads a line to himself, and closes it again.',
       ],
       after: ['Late is fine. They’re still glad when it comes back.'],
     },
@@ -228,27 +227,27 @@ const DRAFT_R16SS = (() => {
       at: [784, 963],
       dir: 'left',
       sh: ['winter_w', 'hiker', 1],
-      first: ['Chickadee, nuthatch, a downy woodpecker if you’re lucky. Same three all winter. I never get tired of them.'],
+      first: ['Waxwings in the crabapples on Fifth, if the crabapples hold out. They come through in a crowd and strip a tree in an afternoon.'],
       second: [
         'Thoreau wrote that a man is rich in proportion to the number of things he can afford to let alone.',
-        'That man there taught me the nuthatch. The one that walks headfirst down the tree. He’d watch one for an hour.',
-        'Now he doesn’t look up long enough to see which way it’s walking.',
+        'That man there taught me the brown creeper. Little bark-coloured thing, goes up a trunk in a spiral, then drops to the foot of the next tree and starts again. He’d watch one for an hour.',
+        'Now he doesn’t look up long enough to see it go round.',
       ],
-      after: ['Look. Headfirst. Every time.'],
-      solved: ['He was out here this morning with no pencil. Just standing. Headfirst, I told him. He said, I know.'],
+      after: ['There. Up and round, up and round. Then down to the next tree.'],
+      solved: ['He was out here this morning with no pencil, watching the tree by the wall. Up and round, I told him. He said, I know.'],
     },
     ym: {
-      name: 'A young man shoveling the park path',
+      name: 'A young man carrying a sewing machine',
       at: [781, 967],
       dir: 'up',
-      sh: ['winter_m', 'worker', 1],
-      first: ['Shoveling the path in here. Twenty bucks and a coffee. First job since summer.'],
+      sh: ['winter_m', 'townsman', 3],
+      first: ['My aunt’s sewing machine. Taking it to get fixed. She says it’s older than me and it’ll outlast me. Heavy enough.'],
       second: [
         'I had this game where the whole point was to have one of everything. I got one of everything.',
         'Felt like nothing. Like closing the fridge.',
-        'So I sold it and fixed my uncle’s snowblower instead. Now I shovel. My back hurts in a good way.',
+        'So I sold it and started fixing things instead. Started with this machine. Didn’t fix it. That’s why I’m carrying it.',
       ],
-      after: ['Don’t step there, I just did that part.'],
+      after: ['Setting it down a second. Okay. Okay. Up.'],
     },
   };
   const PEOPLE = Object.keys(P);
@@ -282,7 +281,7 @@ const DRAFT_R16SS = (() => {
     if (s.solved) {
       s.man = (s.man | 0) + 1;
       save();
-      const L = s.man % 3 === 1 ? ['Chickadee. Might be the same one as yesterday. I didn’t write it down.'] : s.man % 3 === 2 ? ['Len. I don’t think I ever said. Len.'] : ['Go on. I’m just going to stand here a minute and watch it.'];
+      const L = s.man % 3 === 1 ? ['Cardinal. Might be the same one as yesterday.'] : s.man % 3 === 2 ? ['Len. I don’t think I ever said. Len.'] : ['Go on. I’m just going to stand here a minute and watch it.'];
       return sa(L.map(l => ['LEN', l]));
     }
     const night = !daytime();
@@ -306,7 +305,7 @@ const DRAFT_R16SS = (() => {
     );
   }
   function pageLook() {
-    if (S().solved) return sa(['The little park, its path shoveled. Where the page stood the snow is smooth, like nothing was ever written on it.']);
+    if (S().solved) return sa(['The little park. Where the page stood the snow is smooth, like nothing was ever written on it.']);
     return manTalk();
   }
 
@@ -364,7 +363,7 @@ const DRAFT_R16SS = (() => {
     sa(
       [
         'Up close, the page goes down farther than the park does.',
-        'Under every box, a few words in his small careful hand: a chickadee. the plow. where the name came from. the first house. a kid.',
+        'Under every box, a few words in his small careful hand: a cardinal. the plow. where the name came from. the first house. a kid.',
         'At the very bottom there is one box with nothing written under it at all.',
         ['THE PAGE OF BLANKS', 'Almost done! Just a few more! Then you’ll have all of it, and you can stop!'],
         'He doesn’t look up. The pencil keeps going.',
@@ -392,10 +391,10 @@ const DRAFT_R16SS = (() => {
     const snowy = SNOWY();
     const L =
       how === 'won'
-        ? ['The little park on Fifth. The same ' + (snowy ? 'snow' : 'sky') + ' as everywhere else.', 'Across the street a door opens and somebody laughs at something.', 'A chickadee lands on the lamp post, looks at you, and goes. Nobody writes it down.']
+        ? ['The little park on Fifth. The same ' + (snowy ? 'snow' : 'sky') + ' as everywhere else.', 'Across the street a door opens and somebody laughs at something.', 'A cardinal lands on the lamp post, looks at you, and goes.']
         : how === 'lost'
           ? ['You’re standing at the edge of the little park, ' + (snowy ? 'snow on your sleeves' : 'grit on your knees') + '. Nobody wrote anything down. Nothing is lost.', 'He’s still at the page. It can wait.']
-          : ['You step back out onto the Fifth Avenue sidewalk. The page doesn’t follow. It doesn’t need to; it’s patient.', 'Fifth Avenue. A plow goes by, and nobody writes it down.'];
+          : ['You step back out onto the Fifth Avenue sidewalk. The page doesn’t follow. It doesn’t need to; it’s patient.', 'Fifth Avenue. A plow goes by.'];
     sa(L, () => {
       for (const f of listeners.hand)
         try {
@@ -432,9 +431,9 @@ const DRAFT_R16SS = (() => {
   const BLANKS = [
     {
       k: 'here',
-      cap: 'A CHICKADEE',
-      plain: ['on the lamp post', 'A chickadee on the lamp post, head tipped, looking right at you. Its feet are tiny.'],
-      ok: 'You stay with it. Black cap, grey back, that small hard voice: dee-dee-dee. It looks at you; you look at it. Then it goes. The box stays empty.',
+      cap: 'A CARDINAL',
+      plain: ['on the lamp post', 'A cardinal on the lamp post, red against all that white, head tipped, looking right at you.'],
+      ok: 'You stay with it. Red all over, a black mask, a crest that lifts when it turns its head. It looks at you; you look at it. Then it goes. The box stays empty.',
     },
     {
       k: 'here',
@@ -490,9 +489,9 @@ const DRAFT_R16SS = (() => {
     },
   ];
   // the man, once the page has only him left: something passing (pencil up), or the last box (staring)
-  const PASSING = ['the chickadee on the lamp post', 'the plow going by', 'the kid with the sled', 'the snow coming down'];
+  const PASSING = ['the cardinal on the lamp post', 'the plow going by', 'the kid with the sled', 'the snow coming down'];
   const BEATS = [
-    'He talks without looking up. “She knew all of them. She’d say nuthatch, and I’d say mm-hm. Forty-one years of mm-hm.”',
+    'He talks without looking up. “She knew all of them. She’d say brown creeper, and I’d say mm-hm. Forty-one years of mm-hm.”',
     '“After, I bought the book. I thought if I wrote every one down, I wouldn’t lose any more of them.”',
     '“Then birds weren’t enough. The plow. Dates. Who sat where at church. Every box I filled, two more.”',
     '“There’s one at the bottom I can’t fill. I don’t even know what goes there.”',
@@ -531,7 +530,7 @@ const DRAFT_R16SS = (() => {
   for (const n of ['STAY WITH IT', 'GO READ IT', 'TICK IT OFF', 'STAND WITH HIM', 'LISTEN']) mkSkill(n);
   /* STAND-IN */
   FOES[FOE] = {
-    name: 'THE PAGE OF BLANKS',
+    name: 'PAGE OF BLANKS',
     arch: 'WANTING ALL OF IT',
     boss: 1,
     lv: 1,
@@ -548,7 +547,7 @@ const DRAFT_R16SS = (() => {
     drops: [],
     intro: ['THE PAGE OF BLANKS turns toward you. Every box on it is empty, and every box wants something.'],
     rule: { tell: TX.rule1 },
-    named: 'Not a monster: wanting to keep every good thing, so badly there is no time to have one.',
+    named: 'It has no eyes. Only boxes, and two of them are dark.',
     listen: 'Under the noise, very quietly: “If I miss one, I lose it.”',
     freed: 'The page folds itself small.',
     r16: 1,
@@ -627,7 +626,9 @@ const DRAFT_R16SS = (() => {
                 { t: 'LISTEN', sk: SK['LISTEN'], r16: 'listen' },
               ];
         BT.menu.list = [{ t: 'LEAVE', sk: 'r16a_leave', r16: 'leave' }].concat(shuffle(items));
-        BT.menu.i = 1; // never on LEAVE by default, so a stray A doesn't walk you out
+        // never on LEAVE, and never on a row that feeds it: the cursor always opens on the same way of meeting it (STAY WITH IT,
+        // then STAND WITH HIM), so it gives nothing away and pressing A without reading is no better than guessing one way
+        BT.menu.i = Math.max(1, BT.menu.list.findIndex(x => x.r16 === (B0.m === 1 ? 'stay' : 'standby')));
         BT.menu.r16 = B0;
         BT.menu.r16t = 0;
         BT.menu.r16open = frame;
@@ -660,6 +661,10 @@ const DRAFT_R16SS = (() => {
     if (inMine() && m && m.r16open != null && frame - m.r16open < 6 && pressed.a) return;
     return next();
   });
+  // healing with no number popped (this fight shows no numbers at all)
+  function quietHeal(u, n) {
+    if (u && u.hp > 0) u.hp = Math.min(u.st.hpMax, u.hp + Math.max(0, n | 0));
+  }
   function dent(u, n) {
     n = Math.max(1, Math.round(n));
     u.hp = Math.max(1, u.hp - n);
@@ -704,7 +709,7 @@ const DRAFT_R16SS = (() => {
         // what you really went and read, this save, carries further (unseen, unnumbered)
         const known = want === 'read' && blk && blk.known && readIt(blk.cap);
         dent(P_, piece * (known ? 1.5 : 1));
-        healUnit(a.u, Math.round(a.u.st.hpMax * (known ? 0.16 : 0.1)));
+        quietHeal(a.u, Math.round(a.u.st.hpMax * (known ? 0.16 : 0.1)));
         line = blk ? (known ? blk.known : blk.ok) : '';
         r.met = 1;
         r.net = (r.net | 0) + 1;
@@ -718,7 +723,7 @@ const DRAFT_R16SS = (() => {
       const want = b.up ? 'standby' : 'listen';
       if (kind === want) {
         dent(P_, piece);
-        healUnit(a.u, Math.round(a.u.st.hpMax * 0.12));
+        quietHeal(a.u, Math.round(a.u.st.hpMax * 0.12));
         if (kind === 'standby') line = TX.standOk(b.pass);
         else {
           line = BEATS[Math.min(r.beat, BEATS.length - 1)];
@@ -762,6 +767,8 @@ const DRAFT_R16SS = (() => {
       r.done = 1;
       P_.understood = 1;
       freeFoe(P_);
+      // in this fight nobody is told they understood: the page just lets go
+      for (const q of BT.msgs) if (/ lets go\. Understood\.$/.test(q.text)) q.text = 'The page lets go.';
     } else if (r.m === 2 && P_.hp <= 1) P_.hp = 2; // it holds on until he has said enough
   }
   // the page's turn: an unmet round grows it; then it pushes
@@ -828,7 +835,7 @@ const DRAFT_R16SS = (() => {
     integrate();
   }
   /* STAND-IN */
-  const CARD = 'Leave them one box empty. They will fill every other box for me, looking for what goes in it.';
+  const CARD = 'One empty box, drawn in long thin strokes. Nothing else.';
   const ENDING = [
     'The page stops opening boxes.',
     'He is still holding the pencil. He looks at it as if he isn’t sure whose it is.',
@@ -837,7 +844,7 @@ const DRAFT_R16SS = (() => {
     'He looks at it a long time. Then he closes the book and puts it in his coat, the box still empty.',
     'Out on Fifth somebody calls, “Len! You want that ride or not?”',
     'He lifts a hand. He goes. He doesn’t write it down.',
-    'Where the page stood, something is left on the snow: a card, written in a tall slanting hand.',
+    'Where the page stood, a square of stiff paper is pressed face up into the snow.',
   ];
   function integrate() {
     if (typeof MUSIC !== 'undefined') MUSIC.force = 'dream';
@@ -846,10 +853,10 @@ const DRAFT_R16SS = (() => {
       s.solved = 1;
       s.man = 0;
       save();
-      qa('A card on the snow.', [
+      qa('Something in the snow.', [
         { t: 'Leave it', f: () => out('won') },
         {
-          t: 'Read it',
+          t: 'Look at it',
           f: () => {
             s.card = 1;
             save();
@@ -857,7 +864,11 @@ const DRAFT_R16SS = (() => {
               try {
                 f(CARD);
               } catch (e) {}
-            sa([['A CARD, IN A TALL SLANTING HAND', CARD], 'You put it in your pocket. Somebody ought to see this.'], () => out('won'));
+            RUN.cardShow = 1;
+            sa([CARD, 'The snow starts to cover it again.'], () => {
+              RUN.cardShow = 0;
+              out('won');
+            });
           },
         },
       ]);
@@ -966,11 +977,11 @@ const DRAFT_R16SS = (() => {
       }
       fill(6, 58, 50, 1, PAPER[0]);
       // the ribbon bookmark, hanging out like a tongue
-      fill(28, 56, 5, 7, RIB[1]);
-      fill(28, 56, 1, 7, RIB[2]);
-      fill(32, 56, 1, 7, RIB[0]);
-      fill(28, 63, 2, 1, RIB[1]);
-      fill(31, 63, 2, 1, RIB[1]);
+      fill(28, 56, 5, 4, RIB[1]);
+      fill(28, 56, 1, 4, RIB[2]);
+      fill(32, 56, 1, 4, RIB[0]);
+      fill(28, 60, 2, 1, RIB[1]);
+      fill(31, 60, 2, 1, RIB[1]);
       // loose blank slips blowing off it
       fill(60, 20, 6, 5, PAPER[2]);
       fill(61, 21, 4, 3, PAPER[1]);
@@ -1134,7 +1145,7 @@ const DRAFT_R16SS = (() => {
   });
 
   // ---------- the battlefield: the blank it holds up, the man in front of it, the plain world under the noise ----------
-  const HLMAP = { 'A CHICKADEE': 0, 'THE PLOW': 1, 'A KID WITH A SLED': 2, 'YOUR BREATH': 3, 'THE BELL': 0, 'WHERE THE NAME CAME FROM': 1, 'WHERE THE SURVEY STARTED': 2, 'THE FIRST HOUSE': 3, 'WHEN THE OLD LIBRARY OPENED': 0 };
+  const HLMAP = { 'A CARDINAL': 0, 'THE PLOW': 1, 'A KID WITH A SLED': 2, 'YOUR BREATH': 3, 'THE BELL': 0, 'WHERE THE NAME CAME FROM': 1, 'WHERE THE SURVEY STARTED': 2, 'THE FIRST HOUSE': 3, 'WHEN THE OLD LIBRARY OPENED': 0 };
   const lastBoard = () => (BT && BT.menu && BT.menu.r16) || null;
   // the page's art lights the box it is holding up (whole-pixel stills; the foe image is swapped, never scaled)
   extend('foeArt', function (next, u) {
@@ -1151,7 +1162,7 @@ const DRAFT_R16SS = (() => {
   extend('foePos', function (next, u) {
     const r = next(u);
     if (!inMine() || !u || !u.f || !u.f.r16) return r;
-    return [300, 140];
+    return [300, 148];
   });
   extend('btDraw', function (next) {
     next();
@@ -1167,13 +1178,15 @@ const DRAFT_R16SS = (() => {
       b = lastBoard() || board0(),
       m = BT.menu;
     const hits = (BT.r16hit = []);
-    // the rule, plainly, top left
-    const rl = r.m === 1 ? TX.line1 : TX.line2;
-    ctx.font = SMALL;
-    const rw = Math.ceil(ctx.measureText(rl).width) + 10;
-    R(3, 3, rw, 12, K);
-    R(4, 4, rw - 2, 10, '#1e2230');
-    txt(rl, 8, 6, '#d8e4ff', 'left', SMALL);
+    // the rule, plainly, top left (hidden while a message is showing, so it never covers one)
+    if (!BT.msg) {
+      const rl = r.m === 1 ? TX.line1 : TX.line2;
+      ctx.font = SMALL;
+      const rw = Math.ceil(ctx.measureText(rl).width) + 10;
+      R(3, 3, rw, 12, K);
+      R(4, 4, rw - 2, 10, '#1e2230');
+      txt(rl, 8, 6, '#d8e4ff', 'left', SMALL);
+    }
     // the man, in front of the page, on its left
     const P_ = unit();
     const fx = P_ ? foePos(P_)[0] : 280;
@@ -1182,7 +1195,7 @@ const DRAFT_R16SS = (() => {
       hits.push({ x: fx - 106, y: 54, w: 52, h: 84, kind: b.up ? 'standby' : 'listen' });
     } else if (b && b.m === 1) {
       blit(ART.up, fx - 104, 132 - 80);
-      hits.push({ x: fx - 68, y: 0, w: 136, h: 130, kind: b.k === 'here' ? 'stay' : 'read' });
+      hits.push({ x: fx - 68, y: 8, w: 136, h: 124, kind: b.k === 'here' ? 'stay' : 'read' });
     }
     if (!m || m.lvl !== 'cmd' || BT.msg || !b) return;
     // the loud voice: top left, restless
@@ -1308,6 +1321,19 @@ const DRAFT_R16SS = (() => {
     } else if (i < 7) {
       blit(ART.end, SW / 2 - 92 - Math.min(80, RUN.t >> 1), base - 80);
     }
+    if (RUN.cardShow) {
+      // the square of stiff paper, close up: one tall empty box in long thin strokes that run past its corners
+      const cx = Math.round(SW / 2) - 40,
+        cy = base - 104;
+      R(cx - 1, cy - 1, 82, 82, K);
+      R(cx, cy, 80, 80, '#ece2c8');
+      R(cx, cy, 80, 2, '#f8f2e2');
+      R(cx + 78, cy + 2, 2, 78, '#d0c4a4');
+      R(cx + 28, cy + 10, 1, 62, K);
+      R(cx + 52, cy + 8, 1, 64, K);
+      R(cx + 25, cy + 13, 30, 1, K);
+      R(cx + 27, cy + 69, 29, 1, K);
+    }
   }
   // Fifth, handed back: from inside the little park, looking north between its two side walls, across Fifth Avenue to the
   // fronts on the far side (generic: no sign, no name, no business shown); a bench, the lamp post; snow by the season
@@ -1354,7 +1380,7 @@ const DRAFT_R16SS = (() => {
       R(wx + (wx ? 1 : 0), 121, ww - 1, h - 121, '#8a5a44');
       for (let yy = 128; yy < h; yy += 6) R(wx + (wx ? 1 : 0), yy, ww - 1, 1, '#7a4c3a');
     }
-    // the shoveled path, the bench, the lamp post with its chickadee
+    // the path, the bench, the lamp post with its cardinal
     R(150, 186, 84, h - 186, snowy ? '#cfd6e0' : '#c8bca0');
     R(96, 236, 44, 5, K);
     R(97, 237, 42, 3, '#8a5a34');
@@ -1366,9 +1392,9 @@ const DRAFT_R16SS = (() => {
     R(257, 144, 13, 8, K);
     R(258, 145, 11, 6, '#f0e0a0');
     if (t < 160) {
-      R(268, 140, 6, 4, K);
-      R(269, 140, 4, 3, '#4a4a4a');
-      R(269, 142, 4, 1, '#f0f0f0');
+      R(268, 139, 6, 5, K);
+      R(269, 140, 4, 3, '#c0302a');
+      R(270, 139, 1, 1, '#c0302a');
     }
     if (snowy)
       for (let i = 0; i < 26; i++) {
@@ -1455,14 +1481,57 @@ const DRAFT_R16SS = (() => {
       F('#8a7c64', x + 2, y + 2, 4, 1);
     }
   }
+  // Len's own colours: the elder sheet with its greys warmed to an old brown car coat and its colours turned, so he is never
+  // mistaken for another draft's man on the same sheet (made once per sheet, from the game's own image, whole pixels)
+  const LEN = new Map();
+  function lenSheet(d) {
+    if (!d || !d.im || !d.im.width) return d;
+    if (LEN.has(d)) return LEN.get(d);
+    try {
+      const c = document.createElement('canvas');
+      c.width = d.im.width;
+      c.height = d.im.height;
+      const g = c.getContext('2d');
+      g.drawImage(d.im, 0, 0);
+      const D = g.getImageData(0, 0, c.width, c.height),
+        q = D.data;
+      for (let i = 0; i < q.length; i += 4) {
+        if (!q[i + 3]) continue;
+        const r = q[i],
+          gg = q[i + 1],
+          b = q[i + 2],
+          mx = Math.max(r, gg, b),
+          mn = Math.min(r, gg, b);
+        if (mx < 40) continue; // the ink stays
+        if (mx - mn < 30 && mx < 200) {
+          // greys (coat, trousers, cap): warm brown
+          q[i] = Math.min(255, Math.round(mx * 0.95 + 18));
+          q[i + 1] = Math.round(mx * 0.72 + 8);
+          q[i + 2] = Math.round(mx * 0.48);
+        } else if (b > r + 20) {
+          // blues: a deep green
+          q[i] = Math.round(r * 0.6);
+          q[i + 1] = Math.min(255, Math.round(b * 0.8));
+          q[i + 2] = Math.round(gg * 0.6);
+        }
+      }
+      g.putImageData(D, 0, 0);
+      const out_ = Object.assign({}, d, { im: c, var: {} });
+      LEN.set(d, out_);
+      return out_;
+    } catch (e) {
+      LEN.set(d, d);
+      return d;
+    }
+  }
   function drawHim() {
     const s = S(),
       x = Math.round((MAN[0] + 0.5) * T),
       y = Math.round((MAN[1] + 1) * T);
-    const d = pick(SNOWY() ? 'winter_em' : 'elder_m') || pick('winter_em');
+    const d = lenSheet(pick(SNOWY() ? 'winter_em' : 'elder_m') || pick('winter_em'));
     F('rgba(0,0,0,.22)', x - 8, y - 3, 16, 4);
     const dir = HIM.lookT != null && frame - HIM.lookT < 240 ? HIM.look : s.solved ? 'up' : 'left';
-    if (d && typeof tfsDraw === 'function') tfsDraw({ d, v: 1 }, x, y, dir, 0);
+    if (d && typeof tfsDraw === 'function') tfsDraw({ d, v: 0 }, x, y, dir, 0);
     if (!s.solved && !(HIM.lookT != null && frame - HIM.lookT < 240)) {
       // the pencil, ticking
       const k = (frame >> 3) % 6 < 3 ? 0 : 2;
@@ -1484,11 +1553,11 @@ const DRAFT_R16SS = (() => {
       if (c && typeof tfsDraw === 'function') tfsDraw({ d: c, v: 0 }, x - 14, y + 2, 'up', (frame >> 6) % 2);
     }
     if (id === 'ym') {
-      // his shovel
-      F(K, x + 9, y - 22, 2, 18);
-      F('#8a5a34', x + 9, y - 21, 1, 16);
-      F(K, x + 6, y - 5, 9, 4);
-      F('#9aa6b8', x + 7, y - 4, 7, 2);
+      // the sewing machine in its case, held in front of him
+      F(K, x - 9, y - 22, 18, 12);
+      F('#5a3a2a', x - 8, y - 21, 16, 10);
+      F('#7a5038', x - 8, y - 21, 16, 2);
+      F(K, x - 2, y - 25, 4, 3);
     }
     if (id === 'ev') {
       // the hotdish, under foil
