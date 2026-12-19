@@ -12,7 +12,7 @@ Flag: `/unwritten/?draft=r17-story-b`. This is the servant of Daimon from `claud
 - **The three true things:**
   - The rail is the snow ridge on the pad's east side (692, 827-830). Face it and press A.
   - The old man with the card stands at (694, 828).
-  - The young woman stands by the library's west door on Clermont (753, 936). Use PLACES > Antigo Public Library, then step up.
+  - The young woman stands on the walk along the library's south side (755, 942). Use PLACES > Antigo Public Library, then step down four cells to the walk and face her.
 - **Previews:**
   - `&hour=13&day=sat` shows everyone.
   - `&hour=10&day=tue` shows a school morning: the adults and Josie are there, but not the two younger kids (they come at 3:15 on school days, all day on weekends and Dec 21 to Jan 1).
@@ -20,6 +20,32 @@ Flag: `/unwritten/?draft=r17-story-b`. This is the servant of Daimon from `claud
   - Adults are at the park from 8 to 5. The young woman is at the library from 8 to 5.
 - **Testers:** under the flag, the title gets **THE LIFE YOU COULD HAVE**, with Back (first), Alone at level 1, Two at level 1, and My own party (only with a save). Nothing is saved.
 - **Without the flag** nothing changes. No draft script loads, `window.DRAFT_R17_STORY_B` is undefined, and the title reads NEW GAME, ALMANAC. `gametrace.py` on this branch without the flag compares **SAME** to the round's baseline.
+
+## After the council (round 17)
+- **The club's creed is a truth only.** The decoy for THE TABLE YOU WEREN'T AT is now "They really did have fun". It is true: the ten-year-old's brother went to that party ("He said it was really fun."). The frame feeds on that; the card's last line is no longer shown or used.
+- **Nothing that can read as romance near minors.**
+  - The boy copies the trick, not her: "Everybody's looking at that trick. So I'm looking at that trick. That's how it works." / "She's been looking at it forever. It must be a really good trick. I don't even skate."
+  - Josie's name now comes plainly from the ten-year-old at the gate: "Josie! The rink closes at four!" Her own "I'm Josie, by the way" is cut.
+- **A stated meaning cut.** The Bestiary's LISTEN line is now a sound: "a board hitting the concrete, and again, and again."
+- **The library epilogue reads.**
+  - The young woman stands on the walk along the library's south side (755, 942), off Clermont's roadway, in a red coat.
+  - Josie stands beside her (756, 942) in green.
+  - A recoloured sheet is now drawn without the game's variant hue-turn. That hue-turn had been turning her green coat brown, and the copying kids' yellow too.
+- **Josie looks the same in the fight as in town:** a cream knit beanie and long brown hair (the battle still is redrawn on whole pixels).
+- **Small things:**
+  - "Said to the frame." (this draft has no glass).
+  - The card man is now a different sheet and coat from the old man walking the fence.
+  - "Don't tell him." replaces "like a crazy person".
+  - The old man walking the fence no longer hangs a mitten. He holds the gate for three kids with a sled and waits till the last one is through ("Doctor says walk. So I walk this fence. Twice around, then home.").
+- **Re-tested:**
+  - Both sizes, zero errors.
+  - EXPLORE TOWN never battles, and `start()` refuses there.
+  - An old save continues at the same cell, flagged and unflagged.
+  - The save is byte-identical after leave, loss and win.
+  - The LV1 table, 20 runs each: reading 20/20 in all four columns; one wrong in five 20/20 in all four. STRIKE-only, mashing A and random lose 0/20, except random with two and all truths, 1/20.
+- **For Christian (no change made):**
+  - The decoy for THE TRICK is the city's real 2024 parks plan (grand rail, skate bench, pyramid; WXPR). It is true and kindly told, but a real civic plan is used as "a could have". Keep it, or swap in an invented one?
+  - Aesop is the lesser fiction for a third draft running. Is a different fable wanted?
 
 ## After the judging (round 17 must-fixes, and the fold-in)
 - **Desktop battle text fits.**
@@ -54,7 +80,7 @@ Flag: `/unwritten/?draft=r17-story-b`. This is the servant of Daimon from `claud
   - Each truth needs your own act: you brush the snow off the rail, ask her in person at the library, or read the card he holds out.
 - **Show, don't gloss.** Nobody explains anyone. Each tradition's line is followed by an act, and nobody points at it:
   - she stands with her arms out, not touching;
-  - he hangs the mitten thumb-up;
+  - he holds the gate till the last kid with a sled is through;
   - she gives the whole peel to the little boy;
   - he slides forward on the toboggan;
   - he tightens the nut;
@@ -63,7 +89,7 @@ Flag: `/unwritten/?draft=r17-story-b`. This is the servant of Daimon from `claud
   The ending never says what happened. The coat line was cut; the drawing turns green on its own.
 - **Checked against earlier drafts:**
   - No bird is named anywhere. No cardinal, chickadee, waxwing, creeper or crow is used. The park's own ambient birds come from the game.
-  - No supper, shovelling, soup, hotdish, thermos, cocoa, rosary or mittens-for-grandkids errand is used. One mitten is hung on a post, the old man's own habit.
+  - No supper, shovelling, soup, hotdish, thermos, cocoa, rosary or mittens-for-grandkids errand is used. No mitten either (cut after the council).
   - No "ride" call at the end. Len's "You want that ride or not?" is not echoed. She says her own name and "Wait up."
   - No numbered Kefka note.
   - None of these sources were used by r16: Dhammapada 186, Avot 4:1, Ecclesiastes 1:8, Matthew 6:21 and Thoreau. The new sources are Exodus 20:17, the Gita 3.35, Philippians 4:11, Augustine's pears, Luther's catechism meanings for the ninth and tenth commandments, Sahih Muslim on looking at those below you, and the 1912 Optimist Creed.
@@ -94,7 +120,7 @@ The ones who are copying wear the jacket's yellow. Each is drawn from the game's
 |---|---|---|
 | THE TRICK: a long new rail, a yellow jacket at the top | Brush the snow off the real rail yourself: worn paint, two dents, October's wax | The city's planned grand rail, skate bench and pyramid. True, but a "could have": "The rail in the picture gets longer." |
 | THE ONE WHO DID IT FIRST: an older girl, arms up, three summers ago | Ask her, by the library: "Forty tries. I broke my wrist on try twelve… That's the one where I'm not on the ground." | "Did you land it?" "Yeah. I landed it. Eventually." True, but it's the picture's own story |
-| THE TABLE YOU WEREN'T AT: a birthday, every chair full | Read his card: "To be just as enthusiastic about the success of others as you are about your own." (Larson, 1912) | The same card's last line: "too happy to permit the presence of trouble". True, but it's what the frame is for |
+| THE TABLE YOU WEREN'T AT: a birthday, every chair full | Read his father's card: "To be just as enthusiastic about the success of others as you are about your own." (Larson, 1912) | "They really did have fun" (the ten-year-old's brother was there). True, but it's the picture's own story |
 
 - **A made-up answer** ("Say it's fake") costs a little. One more kid turns to look, and the fight's foe has 5% more to it (at most three times).
 - **The lesser fiction:** Aesop's dog with the bone, who sees a bigger bone in the water. It quiets a picture at half strength: "The picture goes a little dim. Something in it is still shining." In the fight it carries half as far as the truth. The truth can still replace it later.
@@ -106,12 +132,12 @@ The ones who are copying wear the jacket's yellow. Each is drawn from the game's
 | An old man with his father's card | 694, 828 | Civic: the 1912 Optimist Creed, on his late father's card | holds it out for you to read yourself; "Dad could do most of it. Some of it I can do." |
 | A father fixing a skateboard | 694, 834 | Muslim: look at those who have less, not more (Sahih Muslim, paraphrased) | tightens the loose truck: "There. Same board." He also tells you the city's plan (the decoy) |
 | A mother at the bottom of a snowbank | 684, 832 | Hindu: the Gita, better your own duty badly than another's well (3.35, paraphrased) | arms out, not touching, while her son crabs up by himself |
-| An old man walking the fence | 686, 828 | Catholic: Augustine's pears ("he'd never have done it alone") | hangs a lost mitten on a post, thumb up |
+| An old man walking the fence | 686, 828 | Catholic: Augustine's pears ("he'd never have done it alone") | holds the gate for three kids with a sled till the last one is through |
 | A woman with a bag of clementines | 683, 836 | Lutheran: the commandments with their meanings, from confirmation | peels one in a single spiral and gives the peel to the little boy |
 | A man pulling a toboggan | 692, 837 | Jewish: Exodus 20:17 KJV ("nor his ox, nor his ass") | slides forward so two neighbour kids fit |
 | A woman waiting for her son | 681, 834 | Evangelical: Philippians 4:11 KJV | prayed for something wise, then asked how his day was |
 | A woman with her car keys (night) | 683, 833 | none | stays where her daughter could see her, if she ever looks |
-| A young woman with a skateboard | the library, 753, 936 | none | home for break, her brother's ride |
+| A young woman with a skateboard | the library's south walk, 755, 942 | none | home for break, her brother's ride |
 
 The simply good are most of this list. None of them is pulled, and nobody condescends to them. The pull never speaks through a tradition-tagged figure.
 
@@ -134,7 +160,7 @@ LEAVE is first in every menu and always works ("You step back off the ramp. The 
 - The frame stops changing. She looks through it at the real park.
 - She stands it in the snow at the top of the ramp, empty, and the snow falls through it.
 - Her coat is drawn green, her own colour.
-- "I'm Josie, by the way. I don't know why I said that." The other two are halfway to the gate, arguing about the rink. "Wait up."
+- From the gate the ten-year-old yells, "Josie! The rink closes at four!" The other two are already halfway out. "Wait up."
 - **Elsewhere, later, once:** by the library, the young woman says "She came to the rink. Fell on her butt eleven times. I was so proud of her." Josie, in green: "Twelve." Next time: "We're going back Thursday. She says I can borrow her old pads. They smell like feet." Then they're gone.
 
 **Losing is gentle:** "You're standing at the bottom of the ramp, snow on your sleeves. Nothing is lost." / "She's still looking up at it. It can wait."
@@ -254,7 +280,7 @@ LEAVE is first in every menu and always works ("You step back off the ramp. The 
 - the four YOURS lines;
 - COMPARE ("It holds the picture up beside you. The picture is warmer. It hurts to stand next to.");
 - EVERYBODY ELSE;
-- the Bestiary notes ("A frame with round corners. It has no back you can see." / "Under the cheering, very quietly: 'If you saw all of it, you wouldn't want it.'").
+- the Bestiary notes ("A frame with round corners. It has no back you can see." / "Under the cheering, very quietly: a board hitting the concrete, and again, and again.").
 
 **Ending:** the seven lines in `ENDING`. Street: won / left / lost, in `streetWords`.
 
@@ -262,7 +288,7 @@ LEAVE is first in every menu and always works ("You step back off the ramp. The 
 
 **After the must-fixes:**
 - The cue kid: lines as above.
-- Said to the glass: "She says it to the frame, not to you." / the line above; menu "Said to the glass." Leave it · Okay if I tell her?
+- Said to the frame: "She says it to the frame, not to you." / the line above; menu "Said to the frame." Leave it · Okay if I tell her?
 - The mother: "That's my daughter. I'm not going to drag her. I'm going to stand here."; menu "Her mother." Leave it · Tell her what she said. Then "You tell her: she knows you're there." / "Her mother doesn't say anything for a while." / "Okay." / "She puts the car keys in her pocket."
 - EXPLORE TOWN rule:
   - "It flickers. For a second it shows somebody else's again. …";
@@ -312,7 +338,8 @@ LEAVE is first in every menu and always works ("You step back off the ramp. The 
   - 2 after, desktop;
   - 3 the fight, phone;
   - 4 the empty frame, after;
-  - 5 the cue kid by the Fig Tree's door (re-run after the must-fixes).
+  - 5 the cue kid by the Fig Tree's door (re-run after the must-fixes);
+  - 6 the library epilogue (after the council).
 - **Scripts:** in the round scratchpad, `r17/story-b/`:
   - `t3.py` (walkthrough; `phone`, `explore`);
   - `t4.py` (saves, no flag, night, explore start);

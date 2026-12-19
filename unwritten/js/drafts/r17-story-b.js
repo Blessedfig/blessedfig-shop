@@ -65,7 +65,7 @@ const DRAFT_R17B = (() => {
   const LAND = { x: 690, y: 832, dir: 'up' }; // the PLACES ride, under the flag: the pad's south end, facing the frame
   const HAND = { place: 'the Optimist Skate Park, 1011 First Avenue, Antigo', x: 690, y: 832, dir: 'up' };
   const near = (x, y) => x >= 664 && x <= 716 && y >= 812 && y <= 852;
-  const LIB = { at: [753, 936] }; // by the library's door on Clermont (the west front)
+  const LIB = { at: [755, 942] }; // on the walk along the library's south side, off Clermont's roadway // by the library's door on Clermont (the west front)
   const nearL = (x, y) => x >= 730 && x <= 776 && y >= 920 && y <= 952;
   const PARK = [679, 824, 697, 840]; // the town's wanderers give the park room while the draft is on
   const inC = (L, x, y) => L.some(c => c[0] === x && c[1] === y);
@@ -151,13 +151,13 @@ const DRAFT_R17B = (() => {
       look: ['In the frame: an older girl at the top of the ramp, three summers ago, both arms up, everybody around her cheering.', 'Only the grin. Only that second.'],
       truth: { key: 'fall', opt: 'Forty tries. A broken wrist.', ok: ['You tell it what she told you herself: forty tries. A broken wrist on try twelve. Her brother took a whole pile of pictures, and this is the one where she isn’t on the ground.', 'The picture can’t hold the other thirty-nine. It shows something else.'] },
       decoy: { key: 'landed', opt: 'She landed it', bad: ['It’s true. She did land it, eventually.', 'The frame says so too, louder. The cheering in the picture gets bigger.'] },
-      where: 'She’s home for the holidays. Somebody said she’s waiting by the library door on Clermont.',
+      where: 'She’s home for the holidays. Somebody said she’s waiting by the library on Clermont, round the side.',
     },
     table: {
       cap: 'THE TABLE YOU WEREN’T AT',
       look: ['In the frame: a long table somewhere warm, kids laughing, a cake, every chair full.', 'Nobody at it is looking out of the picture. Nobody saved a chair.'],
       truth: { key: 'creed', opt: '“As enthusiastic about the success of others…”', ok: ['You say it the way you read it off his card: “To be just as enthusiastic about the success of others as you are about your own.”', 'Somebody’s birthday. A good one. The table’s just a table.', 'The frame shows something else.'] },
-      decoy: { key: 'trouble', opt: '“Too happy to permit the presence of trouble”', bad: ['It’s on the same card, the same year: too happy to permit the presence of trouble.', 'The frame loves that line. It’s what the frame is for. The laughing gets louder.'] },
+      decoy: { key: 'fun', opt: 'They really did have fun', bad: ['It’s true. They did. Her brother was there.', 'The frame shows it to you again, from a better angle. The laughing gets louder.'] },
       where: 'There’s an old man by the fence with a card in his wallet he likes to let people read.',
     },
   };
@@ -195,8 +195,8 @@ const DRAFT_R17B = (() => {
       sh: ['winter_c', 'child_b', 1],
       t: 'kids',
       kid: 0,
-      first: ['She’s not saying anything. So I’m not saying anything. That’s how it works.'],
-      second: ['Look at how she’s looking at it. I want to look at something like that.'],
+      first: ['Everybody’s looking at that trick. So I’m looking at that trick. That’s how it works.'],
+      second: ['She’s been looking at it forever. It must be a really good trick. I don’t even skate.'],
       after: ['Shh.'],
       free: ['I’m cold. Like actually cold. My own toes.', 'My mom’s over there pretending she isn’t watching me.'],
     },
@@ -208,15 +208,16 @@ const DRAFT_R17B = (() => {
       t: 'kids',
       kid: 1,
       first: ['He’s watching her, so I’m watching him. My brother says I copy everything. I don’t copy everything.'],
-      second: ['…I copy some things.'],
+      second: ['…I copy some things.', 'That picture with the cake? My brother went to that party. He said it was really fun.'],
       after: ['Shh. We’re watching.'],
-      free: ['I’m gonna go up the snowbank like a crab. Nobody’s ever done it like a crab.'],
+      free: ['I’m gonna go up the snowbank like a crab. Nobody’s ever done it like a crab.', 'That picture with the cake? My brother went to that party. He said it was really fun.'],
     },
     om: {
-      name: 'An old man with a card in his wallet',
+      name: 'A man with a card in his wallet',
       at: [694, 828],
       dir: 'left',
-      sh: ['winter_em', 'elder_m', 0],
+      sh: ['winter_m', 'townsman', 3],
+      tint: ['#2a2418', '#4a3e28', '#6e5e40'],
       t: 'day',
       first: ['Optimist. That’s the name on this park. My dad used to say it like a joke. Then he’d go out and do the thing anyway.'],
       second: ['This was his. He carried it in his wallet longer than I’ve been alive. Now I carry it.', 'He takes a soft old card out of his wallet and holds it out, so you can read it yourself.'],
@@ -256,15 +257,14 @@ const DRAFT_R17B = (() => {
       name: 'An old man walking the fence',
       at: [686, 828],
       dir: 'down',
-      sh: ['winter_em', 'elder_m', 1],
-      tint: ['#1e2a44', '#2e3e60', '#4a5a80'],
+      sh: ['winter_em', 'elder_m', 0],
       t: 'day',
-      first: ['Somebody always drops a mitten here. Every winter. I hang them on the posts so they can find them.'],
+      first: ['Doctor says walk. So I walk this fence. Twice around, then home.'],
       second: [
         'Saint Augustine stole pears when he was a boy. Didn’t even want the pears. Threw them to the pigs. He said he’d never have done it alone.',
-        'He hangs a small red mitten on top of a fence post, thumb up, where anybody coming back for it would see it first.',
+        'Three kids come through with a sled. He holds the gate open and waits till the last one is through before he lets it go.',
       ],
-      after: ['Pigs got the pears. Nobody gets this mitten but whoever lost it.'],
+      after: ['Pigs got the pears. Twice around, then home.'],
     },
     lw: {
       name: 'A woman with a bag of clementines',
@@ -306,7 +306,7 @@ const DRAFT_R17B = (() => {
         'I prayed the whole way over for something wise to say to him. Then I just asked him how his day was. He told me. All of it.',
       ],
       after: ['He wants to stay till four. Fine. Till four.'],
-      solved: ['They’re walking to the rink. I’m following them in the car at four miles an hour like a crazy person.'],
+      solved: ['They’re walking to the rink. I’m following them in the car at four miles an hour. Don’t tell him.'],
     },
     nm: {
       name: 'A woman with her car keys',
@@ -353,6 +353,7 @@ const DRAFT_R17B = (() => {
     if (id === 'nm' && s.carry === 1) return carryToMother();
     const n = (s.talks[id] = (s.talks[id] | 0) + 1);
     face(p, dirTo(p.at));
+    if (id === 'gl' && (n >= 2 || !isCopying('gl'))) s.decoy.fun = 1; // the party was real (the true decoy)
     save();
     if (p.kid != null && !isCopying(id) && p.free) return sa(p.free.map(l => [p.name, l]));
     const L = s.solved && p.solved && n > 2 ? p.solved : n === 1 ? p.first : n === 2 ? p.second : p.after;
@@ -373,12 +374,10 @@ const DRAFT_R17B = (() => {
         f: () => {
           const s = S();
           s.found.creed = 1;
-          s.decoy.trouble = 1;
           save();
           sa([
             'PROMISE YOURSELF, it says along the top, and then a long list in small print.',
             'Halfway down: “To be just as enthusiastic about the success of others as you are about your own.”',
-            'Near the bottom: “To be too large for worry, too noble for anger, too strong for fear, and too happy to permit the presence of trouble.”',
             [P.om.name, 'A man named Larson wrote that in 1912. Dad could do most of it. Some of it I can do.'],
           ]);
         },
@@ -397,7 +396,7 @@ const DRAFT_R17B = (() => {
     const L = dark() && n === 1 ? ['It’s better at night. It’s still summer in there.'] : n === 1 ? p.first : n === 2 ? p.second : p.after;
     sa(L.map(l => [p.name, l]));
   }
-  // CARRY IT: said to the glass, meant for somebody else; carried one step, and only after asking
+  // CARRY IT: said to the frame, meant for somebody else; carried one step, and only after asking
   /* STAND-IN */
   function toTheGlass() {
     const s = S();
@@ -407,7 +406,7 @@ const DRAFT_R17B = (() => {
         [P.jo.name, 'My mom stands by that fence every night till I come. I know she’s there. I just can’t look at her looking at me.'],
       ],
       () =>
-        qa('Said to the glass.', [
+        qa('Said to the frame.', [
           { t: 'Leave it', f: () => (DLG = null) },
           {
             t: 'Okay if I tell her?',
@@ -441,7 +440,7 @@ const DRAFT_R17B = (() => {
 
   // ================================================================== THE MODEL, BY THE LIBRARY (the one who did it first)
   /* STAND-IN */
-  const MODEL = { name: 'A young woman with a skateboard', at: LIB.at, dir: 'left', sh: ['winter_w', 'student_g', 2], tint: ['#1e4a4a', '#2e6a6a', '#4a8e8a'] };
+  const MODEL = { name: 'A young woman with a skateboard', at: LIB.at, dir: 'left', sh: ['winter_w', 'student_g', 2], tint: ['#6a1e1e', '#9a2e2e', '#c44a40'] };
   const modelHere = () => daytime() && !(RUN.on && RUN.from !== 'world');
   // the cue from the main walk: a kid with a board on the Fifth Avenue sidewalk by the Fig Tree, under the flag only
   /* STAND-IN */
@@ -896,7 +895,7 @@ const DRAFT_R17B = (() => {
     intro: ['THE LIFE YOU COULD HAVE turns its gold side toward you. Everything in it is somebody else’s best second.'],
     rule: { tell: TX.rule1 },
     named: 'A frame with round corners. It has no back you can see.',
-    listen: 'Under the cheering, very quietly: “If you saw all of it, you wouldn’t want it.”',
+    listen: 'Under the cheering, very quietly: a board hitting the concrete, and again, and again.',
     freed: 'The frame lets go of the picture.',
     r17b: 1,
   };
@@ -1201,8 +1200,8 @@ const DRAFT_R17B = (() => {
     'There is nothing in it. Through it, only the park: the humps of snow, the fence, the girl with her brother’s board, the boy in the too-big coat.',
     'She holds it up and looks through it a long time.',
     'Then she stands it in the snow at the top of the ramp, empty. The snow falls straight through it.',
-    '“I’m Josie, by the way,” she says. “I don’t know why I said that.”',
-    'The other two are already halfway to the gate, arguing about the rink. She picks up her board. “Wait up.”',
+    'From the gate, the girl with her brother’s board yells back: “Josie! The rink closes at four!”',
+    'The other two are already halfway out, arguing about who goes first. Josie picks up her board. “Wait up.”',
     'Behind her, the frame stays where she put it, with nothing in it.',
   ];
   function integrate() {
@@ -1420,9 +1419,15 @@ const DRAFT_R17B = (() => {
       const hy = pose === 'up' ? 4 : 5;
       fill(8, hy, 8, 8, SKIN[1]);
       fill(8, hy + 6, 8, 2, SKIN[0]);
-      fill(7, hy - 3, 10, 4, '#6a2a5a'); // a knit hat
-      fill(7, hy - 3, 10, 1, '#8a4a7a');
-      fill(11, hy - 5, 2, 2, '#8a4a7a');
+      // long brown hair down past her shoulders, under a cream knit beanie (as she is drawn in town)
+      fill(6, hy, 2, 13, '#5a3a24');
+      fill(16, hy, 2, 13, '#5a3a24');
+      fill(7, hy + 8, 1, 7, '#7a5234');
+      fill(16, hy + 8, 1, 7, '#7a5234');
+      fill(7, hy - 4, 10, 5, '#d8ccb4');
+      fill(7, hy - 4, 10, 1, '#f0e8d8');
+      fill(7, hy, 10, 1, '#b8a88c');
+      fill(10, hy - 6, 4, 2, '#f0e8d8');
       if (pose === 'up') {
         fill(9, hy + 1, 6, 1, SKIN[0]); // chin up, eyes on the frame
         put(10, hy + 2, K);
@@ -1825,7 +1830,7 @@ const DRAFT_R17B = (() => {
         q = Dd.data;
       const tones = pal.map(h => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)]);
       // the jacket only: in each cell of the sheet, find the figure's top and bottom, and recolour only the band between
-      // its shoulders and its hips (about a third of the way down to three quarters), so hats, hair, faces and legs stay
+      // its shoulders and its hips (about half way down to four fifths), so hats, hair, faces and legs stay
       const W_ = c.width,
         cw = d.cw || Math.round(W_ / 4),
         ch = d.ch || Math.round(c.height / 4);
@@ -1845,18 +1850,18 @@ const DRAFT_R17B = (() => {
           e = ext[Math.floor(px_ / cw) + ',' + Math.floor(py_ / ch)];
         if (!e) continue;
         const f = (py_ - e[0]) / Math.max(1, e[1] - e[0]);
-        if (f < 0.34 || f > 0.74) continue;
+        if (f < 0.48 || f > 0.8) continue;
         const r = q[i],
           gg = q[i + 1],
           b = q[i + 2],
           mx = Math.max(r, gg, b),
           mn = Math.min(r, gg, b);
         if (mx < 50) continue; // ink and dark trousers stay
-        const skin = r > gg && gg > b && r - b > 40 && r - b < 130 && r > 150;
+        const skin = r > gg && gg > b && r - b > 40 && r - b < 130 && r > 150 && r - gg > 24;
         if (skin) continue;
         if (r >= gg && gg >= b && r - b > 24 && mx < 175) continue; // hair, boots and gloves stay their own
         const lum = (r * 3 + gg * 6 + b) / 10;
-        const t = tones[lum < 90 ? 0 : lum < 235 ? 1 : 2];
+        const t = tones[lum < 90 ? 0 : 1];
         q[i] = t[0];
         q[i + 1] = t[1];
         q[i + 2] = t[2];
@@ -1866,6 +1871,7 @@ const DRAFT_R17B = (() => {
       cache[key] = o;
       return o;
     } catch (e) {
+      note(e);
       cache[key] = d;
       return d;
     }
@@ -1874,13 +1880,16 @@ const DRAFT_R17B = (() => {
     const x = Math.round((at[0] + 0.5) * T),
       y = Math.round((at[1] + 1) * T);
     let d = pick(SNOWY() ? sh[0] : sh[1]) || pick(sh[0]);
+    const d0 = d;
     if (id && isCopying(id)) d = tinted(d, YEL);
     else if (id === 'jolib') d = tinted(d, GRN);
     else if (look && look.tint) d = tinted(d, look.tint);
+    // a recoloured sheet is final: the game's variant hue-turn would turn its yellow and green to other colours
+    const vv = d !== d0 ? 0 : sh[2];
     F('rgba(0,0,0,.22)', x - 8, y - 3, 16, 4);
     const o = look || {};
     const dir = o.lookT != null && frame - o.lookT < 240 ? o.look : dir0;
-    if (d && typeof tfsDraw === 'function') tfsDraw({ d, v: sh[2] }, x, y, dir, 0);
+    if (d && typeof tfsDraw === 'function') tfsDraw({ d, v: vv }, x, y, dir, 0);
     if (id === 'hm' && !isCopying('hm')) {
       // her son, crabbing up the snowbank beside her
       const c = pick(SNOWY() ? 'winter_c' : 'child_b');
@@ -1926,7 +1935,7 @@ const DRAFT_R17B = (() => {
       if (nearF(cx, cy) && cueHere()) add.push({ k: 'r17b', cue: 1, x: CUE.at[0] + 0.5, y: CUE.at[1] + 1 });
       if (nearL(cx, cy) && modelHere()) {
         add.push({ k: 'r17b', model: 1, x: MODEL.at[0] + 0.5, y: MODEL.at[1] + 1 });
-        if (joAtLib()) add.push({ k: 'r17b', jolib: 1, x: MODEL.at[0] - 0.5, y: MODEL.at[1] + 1 });
+        if (joAtLib()) add.push({ k: 'r17b', jolib: 1, x: MODEL.at[0] + 1.5, y: MODEL.at[1] + 1 });
       }
       if (!add.length) return v;
       // under snow, the small grey blocks the game scatters on the pad are buried too
@@ -1952,7 +1961,7 @@ const DRAFT_R17B = (() => {
         F('#5a3a24', x + 7, y - 23, 2, 14);
         return;
       }
-      if (p.jolib) return drawPerson('jolib', [MODEL.at[0] - 1, MODEL.at[1]], 'right', P.jo.sh, null);
+      if (p.jolib) return drawPerson('jolib', [MODEL.at[0] + 1, MODEL.at[1]], 'left', P.jo.sh, null);
     } catch (e) {
       note(e);
     }
@@ -1961,7 +1970,7 @@ const DRAFT_R17B = (() => {
     for (const id of PEOPLE) if (here(id) && P[id].at[0] === x && P[id].at[1] === y) return id;
     return null;
   }
-  const modelAt = (x, y) => modelHere() && ((x === MODEL.at[0] && y === MODEL.at[1]) || (joAtLib() && x === MODEL.at[0] - 1 && y === MODEL.at[1]));
+  const modelAt = (x, y) => modelHere() && ((x === MODEL.at[0] && y === MODEL.at[1]) || (joAtLib() && x === MODEL.at[0] + 1 && y === MODEL.at[1]));
   const cueAt = (x, y) => cueHere() && x === CUE.at[0] && y === CUE.at[1];
   function blocked(x, y) {
     return !!(personAt(x, y) || inC(FRAME, x, y) || inC(RAIL, x, y) || modelAt(x, y) || cueAt(x, y));
@@ -2163,7 +2172,7 @@ const DRAFT_R17B = (() => {
       frame: FRAME.map(c => c.slice()),
       rail: RAIL.map(c => c.slice()),
       land: Object.assign({}, LAND),
-      model: { x: MODEL.at[0], y: MODEL.at[1], place: 'by the Antigo Public Library’s door on Clermont' },
+      model: { x: MODEL.at[0], y: MODEL.at[1], place: 'on the walk along the Antigo Public Library’s south side, by Clermont' },
       handBack: Object.assign({}, HAND),
       onHandBack(f) {
         if (typeof f === 'function') listeners.hand.push(f);
@@ -2184,7 +2193,7 @@ const DRAFT_R17B = (() => {
       enterFight('world', o.party || 'own', o.lv || 1);
       return true;
     },
-    _test: { RUN, P, S, PICS, MINE, SHORT, wordsRule, toTheGlass, carryToMother, cueTalk, CUE, talk, frameTalk, lookAt: lookAt_, railLook, modelTalk, enterFight, fight, simFight, board, FRAME, RAIL, LAND, MODEL, copying, here, words, integrate },
+    _test: { tinted, RUN, P, S, PICS, MINE, SHORT, wordsRule, toTheGlass, carryToMother, cueTalk, CUE, talk, frameTalk, lookAt: lookAt_, railLook, modelTalk, enterFight, fight, simFight, board, FRAME, RAIL, LAND, MODEL, copying, here, words, integrate },
   });
   window.DRAFT_R17_STORY_B = D;
   return D;
