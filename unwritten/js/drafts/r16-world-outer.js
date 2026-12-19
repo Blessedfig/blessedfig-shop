@@ -7,10 +7,11 @@
 //
 //  1. THE PLACE. The north sidewalk of the 700 block of Fifth (cells 755-788, rows 955-956), from the BMO corner at
 //     Clermont to the Chase corner at Superior, with Dixie Lunch's door (716) in the middle.
-//  2. THE LOW SUN (a study for the Painter, the whole set): by day every building in town casts its shadow away from the
-//     real sun, as long as the sun's height makes it (at a December noon in Antigo, about 21 degrees up: 2.5 times the
-//     wall's height), in one flat whole-pixel tone, cooled a step on snow. At noon the south side of Fifth throws the street
-//     into shade and the north sidewalk is the sunny side. Overcast (snowing) days and night keep the game's own shadows.
+//  2. THE LOW SUN (a study for the Painter, one whole set: the big casters): by day every building and every tree in town
+//     casts its shadow away from the real sun, as long as the sun's height makes it (at a December noon in Antigo, about 21
+//     degrees up: 2.5 times the height), in one flat whole-pixel tone, cooled a step on snow; small things keep the game's
+//     own contact marks. At noon the south side of Fifth throws the street into shade and the north sidewalk is the sunny
+//     side. Overcast (snowing) days and night keep the game's own shadows.
 //  3. STAGE 1, ALIVE. On weekdays from about 11:30 to 1:30 the sunny side fills: a mail carrier in and out of every door,
 //     a woman with a bank bag (the bank, then a to-go order at Dixie), a man who reads the noon off his shadow before Dhuhr,
 //     a young man with a thirty-minute lunch who eats in his truck, a mother and a little girl (the bank, then grilled
@@ -27,8 +28,6 @@
 //  ALL TEXT IS A STAND-IN for Christian to rewrite. No real person: everyone here is invented and unnamed; no staff or owner
 //  of any business appears, and no business front is drawn on or changed.
 // =====================================================================
-// the kid's step in progress (play.js's own P), reached here before the draft's people table shadows the name
-const R16O_STEP = () => (typeof P !== 'undefined' && P && isFinite(P.mx) ? P : { mx: 0, my: 0, t: 0 });
 const DRAFT_R16_WORLD_OUTER = (() => {
   if (typeof extend !== 'function' || typeof PROPS === 'undefined' || typeof solidM !== 'function' || typeof MODES === 'undefined' || !MODES.walk) return null;
   const LK = 'unwritten-draft-r16-world-outer';
@@ -75,7 +74,16 @@ const DRAFT_R16_WORLD_OUTER = (() => {
       skyUpdate();
     } catch (e) {}
   }
+  // the clock is read at most twice a second (antigoNow builds a date formatter each call)
+  let CLK = null,
+    CLK_T = -1e9;
   function clock() {
+    const now = performance.now();
+    if (CLK && now - CLK_T < 500) return CLK;
+    CLK_T = now;
+    return (CLK = clockNow());
+  }
+  function clockNow() {
     let hr = 12,
       day = '2026-12-18';
     try {
@@ -147,16 +155,16 @@ const DRAFT_R16_WORLD_OUTER = (() => {
   // tag: a tradition or lens; the drift never speaks through anyone tagged (their held lines are plain narration).
   const P = {
     // rc: a code recolour of the winter sheet's coat and hat (no image file): {h: hue 0..1, s: saturation scale}
-    car: { name: 'The mail carrier', sh: ['winter_w', 'townwoman', 0], rc: { h: 0.58, s: 0.55, band: 'coat' } },
-    bag: { name: 'A woman with a bank bag', sh: ['winter_w', 'townwoman', 0], rc: { h: 0.07, s: 0.5, band: 'coat' }, tag: 'Catholic' },
-    dhu: { name: 'A man on his lunch break', sh: ['winter_m', 'townsman', 0], rc: { h: 0.54, s: 0.45 }, tag: 'Muslim' },
+    car: { name: 'The mail carrier', sh: ['winter_w', 'townwoman', 3], rc: { h: 0.58, s: 0.55, band: 'coat' } },
+    bag: { name: 'A woman with a bank bag', sh: ['winter_w', 'townwoman', 2], rc: { h: 0.07, s: 0.5, band: 'coat' }, tag: 'Catholic' },
+    dhu: { name: 'A man on his lunch break', sh: ['winter_m', 'townsman', 2], rc: { h: 0.3, s: 0.4 }, tag: 'Muslim', free: 1 },
     yng: { name: 'A young man in a work jacket', sh: ['winter_m', 'townsman', 0] },
-    mom: { name: 'A mother', sh: ['winter_w', 'townwoman', 0], rc: { h: 0.38, s: 0.42, band: 'coat' } },
+    mom: { name: 'A mother', sh: ['winter_w', 'townwoman', 1], rc: { h: 0.38, s: 0.42, band: 'coat' } },
     kid: { name: 'A little girl', sh: ['winter_c', 'student_g', 1], kid: 1 },
     tch: { name: 'A retired teacher, walking', sh: ['winter_ew', 'elder_w', 0], tag: 'secular' },
     err: { name: 'A man with a bank envelope', sh: ['winter_em', 'elder_m', 0] },
     // the widower, out on the step only for the meeting at Dixie's door (no route)
-    wid: { name: 'The man from the counter', sh: ['winter_em', 'elder_m', 0], rc: { h: 0.1, s: 0.5 }, noRoute: 1, tag: 'Lutheran' },
+    wid: { name: 'The man from the counter', sh: ['winter_em', 'elder_m', 0], rc: { h: 0.1, s: 0.5 }, noRoute: 1, tag: 'Lutheran', free: 1 },
   };
   // when each is out on the block
   P.car.when = () => (weekday() || saturday()) && between(11, 13.25);
@@ -180,25 +188,25 @@ const DRAFT_R16_WORLD_OUTER = (() => {
   // ------------------------------------------------------------------ routes: walk, go in a door, come out, turn the corner
   // a route is a loop of steps: [x, y] to walk to (one axis at a time), {door: x, stay: frames}, {gone: frames} (around the
   // corner, out of sight). Eastbound walkers keep to the curb lane, westbound to the door lane, so people pass each other.
-  const fromW = [[WEST[0], WEST[1]], [754, WALK], [755, CURB]];
+  const fromW = [[WEST[0], WEST[1]], [754, WALK], [755, WALK]];
   const toW = [[755, WALK], [754, WALK], [WEST[0], WEST[1]]];
   const fromE = [[EAST[0], EAST[1]], [789, WALK], [788, WALK]];
-  const toE = [[788, CURB], [789, CURB], [EAST[0], EAST[1]]];
-  const door = (x, stay) => [[x, CURB], { door: x, stay }];
+  const toE = [[788, WALK], [789, WALK], [EAST[0], EAST[1]]];
+  const door = (x, stay) => [[x, WALK], { door: x, stay }];
   const ROUTES = {
     // in and out of every door on the block, eastbound, then up Superior and back around
     car: () => [...fromW, ...door(DOORS.bmo, 70), ...door(DOORS.koss, 60), ...door(DOORS.assoc, 70), ...door(DOORS.dixie, 60), ...door(DOORS.d710, 60), ...door(DOORS.d700, 50), ...door(DOORS.chase, 70), ...toE, { gone: 900 }],
     // the bank, then her to-go order at Dixie, then back toward Clermont (her office is around the corner)
     bag: () => [...fromW, ...door(DOORS.assoc, 300), ...door(DOORS.dixie, 360), [773, WALK], ...toW, { gone: 700 }],
     // from Superior: stops at the curb to look at his shadow on the bricks, coffee and pie at Dixie, then back east
-    dhu: () => [...fromE, [781, WALK], [781, CURB], { look: 'up', stay: 150 }, [774, CURB], ...door(DOORS.dixie, 300), [774, CURB], ...toE, { gone: 800 }],
+    dhu: () => [...fromE, [781, WALK], [781, WALK], { look: 'up', stay: 150 }, [774, WALK], ...door(DOORS.dixie, 300), [774, WALK], ...toE, { gone: 800 }],
     // from his truck up Superior: a to-go bag at Dixie, then back to the truck
-    yng: () => [...fromE, [774, WALK], [774, CURB], ...door(DOORS.dixie, 240), [774, CURB], ...toE, { gone: 1200 }],
+    yng: () => [...fromE, [774, WALK], [774, WALK], ...door(DOORS.dixie, 240), [774, WALK], ...toE, { gone: 1200 }],
     // the bank first (that's the deal), then grilled cheese
     mom: () => [...fromW, ...door(DOORS.bmo, 300), ...door(DOORS.dixie, 600), [772, WALK], ...toW, { gone: 900 }],
     // laps in the sun: east on the curb side, west by the doors
-    tch: () => [...fromW, { look: 'down', stay: 600 }, [788, CURB], [788, WALK], [755, WALK], [755, CURB], [788, CURB], [788, WALK], [755, WALK], [754, WALK], [WEST[0], WEST[1]], { gone: 600 }],
-    err: () => [...fromE, [785, WALK], { door: DOORS.chase, stay: 300 }, [785, WALK], [783, WALK], [783, CURB], ...toE, { gone: 1400 }],
+    tch: () => [...fromW, { look: 'down', stay: 600 }, [788, WALK], [788, WALK], [755, WALK], [755, WALK], [788, WALK], [788, WALK], [755, WALK], [754, WALK], [WEST[0], WEST[1]], { gone: 600 }],
+    err: () => [...fromE, [785, WALK], { door: DOORS.chase, stay: 300 }, [785, WALK], [783, WALK], [783, WALK], ...toE, { gone: 1400 }],
   };
   ROUTES.kid = ROUTES.mom;
   const SPEED = { car: 0.045, bag: 0.04, dhu: 0.04, yng: 0.055, mom: 0.03, kid: 0.03, tch: 0.035, err: 0.032 };
@@ -229,19 +237,19 @@ const DRAFT_R16_WORLD_OUTER = (() => {
   const fed = () => Math.min(3, S().fed | 0);
   const solved = () => !!S().solved;
   const spell = () => fed() > 0 && !solved();
-  const held = id => spell() && visible(id); // everyone out on the sunny side stops in the sun, facing it
+  const held = id => spell() && visible(id) && !P[id].free; // the sunny side stops in the sun, facing it; the simply good don't
 
   const LINES = {
     car: {
       first: () => [
         '(Stand-in.) A satchel on one hip, a stack of envelopes held in a rubber band. "North side at noon, south side at ten. I time it so this half\'s in the sun."',
-        '(Stand-in.) "Every door on this block, every day but Sunday. Bank, office, bank, the diner, next door, next door, bank. You learn the doors."',
+        '(Stand-in.) "Mostly businesses downtown, every day but Sunday. You learn the doors. You learn who wants it handed to them and who wants it on the counter."',
       ],
       again: () => [
         '(Stand-in.) "First thing this city ever passed, in 1885, was how wide the sidewalks had to be. Board sidewalks, then. I think about that on the ice."',
-        '(Stand-in.) "You read the number on the glass, not the sign. Signs change. Seven-sixteen\'s been seven-sixteen my whole route."',
+        '(Stand-in.) "You read the number on the glass, not the sign. Signs change. Numbers mostly don\'t."',
       ],
-      spell: () => ['(Stand-in.) "Nobody\'s waiting on the mail," the carrier says, standing in the sun with the envelopes held close. "Five more minutes."'],
+      spell: () => ['(Stand-in.) "The mail keeps," the carrier says, standing in the sun with the envelopes held close, not moving on.'],
     },
     bag: {
       first: () => [
@@ -262,7 +270,7 @@ const DRAFT_R16_WORLD_OUTER = (() => {
         '(Stand-in.) "In December up here even the noon shadow is long. Two and a half of me, up the wall. The sun never gets far off the roofs across the street."',
         '(Stand-in.) "My father checked it with a stick in the yard. I check the phone, then I check the phone against my shadow. The shadow\'s never been wrong."',
       ],
-      spell: () => ['(Stand-in.) He stands at the curb with his back to the bricks, facing the sun, not looking at his shadow any more. The time for the prayer comes and goes.'],
+      spell: () => ['(Stand-in.) He glances at his shadow on the bricks, as always. "Past the top." He goes on to work to pray, the same as any day.'],
     },
     yng: {
       first: () => [
@@ -275,7 +283,7 @@ const DRAFT_R16_WORLD_OUTER = (() => {
         '(Stand-in.) "...Open, like nobody sits there?" He looks at the white bag in his hand, then at the door.',
         '(Stand-in.) "Huh. Okay." He heads for the door.',
       ],
-      spell: () => ['(Stand-in.) "Five more minutes," the young man says, eyes shut, face up. "Nobody\'s timing me. Nobody\'s waiting."'],
+      spell: () => ['(Stand-in.) The young man has stopped with his eyes shut and his face up. "Nobody\'s timing me," he says. "Nobody\'s waiting on me."'],
     },
     mom: {
       first: () => [
@@ -283,7 +291,7 @@ const DRAFT_R16_WORLD_OUTER = (() => {
         '(Stand-in.) "I park on the far side on purpose, so we have to walk through the sun. She sleeps better."',
       ],
       again: () => ['(Stand-in.) "She asked why it\'s dark when I pick her up. I said the sun\'s tired in December. She said, \'Me too.\'"'],
-      spell: () => ['(Stand-in.) "Five more minutes," the mother says, standing still, her face up. "Then the bank. Then the rest of it." She doesn\'t move.'],
+      spell: () => ['(Stand-in.) The mother has stopped with her face up. "The bank\'ll be there," she says. "Everything will be there." She doesn\'t move.'],
     },
     kid: {
       first: () => ['(Stand-in.) "Is it lunch for everybody? Even the bank?"'],
@@ -297,11 +305,11 @@ const DRAFT_R16_WORLD_OUTER = (() => {
       ],
       again: () => [
         '(Stand-in.) "Go stand at the curb. Hold your fists out at arm\'s length, one on top of the other, and count up to the sun. Two fists. That\'s noon this week, the lowest it gets all year. In June it\'s nearly seven."',
-        '(Stand-in.) "And your shadow will be up the bricks behind you, two and a half of you long. A shadow falls away from the sun. Always. That\'s the whole lesson."',
+        '(Stand-in.) "And your shadow will be up the bricks behind you, two and a half of you long."',
       ],
       third: () => [
         '(Stand-in.) "In 1921 the city voted ornamental lamps for Fifth. The paper called it the white way." She nods at the posts. "Not these ones. But lamps right here, a hundred years."',
-        '(Stand-in.) "And Dixie\'s lot? Every fire map from 1904 to 1919 shows a one-storey building on it. Some things on this street just stay their size."',
+        '(Stand-in.) "And Dixie\'s lot? Every fire map from 1904 to 1919 shows a one-storey building on it."',
       ],
       spell: () => ['(Stand-in.) The teacher has stopped mid-lap, face up into the sun, eyes shut. She isn\'t counting.'],
     },
@@ -313,7 +321,7 @@ const DRAFT_R16_WORLD_OUTER = (() => {
     err: {
       first: () => ['(Stand-in.) "Paying the gas bill in person. My wife says it\'s the twenty-first century. I say I like the walk."'],
       again: () => ['(Stand-in.) "They know me in there. That\'s worth the walk too."'],
-      spell: () => ['(Stand-in.) "Five more minutes," he says, standing in the sun with the envelope. "Bill keeps."'],
+      spell: () => ['(Stand-in.) He stands in the sun with the envelope, not going on. "Bill keeps," he says.'],
     },
   };
   // a held person who carries a tradition or lens is shown, not voiced: their spell lines above are narration only.
@@ -336,7 +344,6 @@ const DRAFT_R16_WORLD_OUTER = (() => {
     const first = !s.met[id];
     s.met[id] = 1;
     s.talks[id] = (s.talks[id] | 0) + 1;
-    if (id === 'dhu' && !first) s.k.dhu = 1;
     save();
     const ls = first ? L.first() : s.talks[id] >= 3 && L.third ? L.third() : L.again();
     say(lines(ls), () => {
@@ -378,7 +385,7 @@ const DRAFT_R16_WORLD_OUTER = (() => {
       name: 'A man at the counter',
       first: () => [
         '(Stand-in.) He bows his head over the plate for a moment and says something under his breath: "Come, Lord Jesus, be our guest, and let these gifts to us be blessed."',
-        '(Stand-in.) "Quarter to twelve, this stool, every weekday. Forty-one years she made lunch at home. House is too quiet at noon now."',
+        '(Stand-in.) "Quarter to twelve, this stool, every weekday. House is quiet at noon. The counter isn\'t."',
       ],
       again: () =>
         S().stool
@@ -388,7 +395,7 @@ const DRAFT_R16_WORLD_OUTER = (() => {
               '(Stand-in.) "Young fella in the work jacket gets his to go and eats in his truck. End stool\'s open at twelve-fifteen, every day. Nobody wants to sit by an old man."',
             ],
       third: () => ['(Stand-in.) "December\'s the quiet month on the farm. Seed\'s in the cellar at thirty-eight, forty degrees, and you go look at it every morning, and that\'s December."'],
-      spell: () => ['(Stand-in.) He sits with his fork down and his coffee gone cold, looking out at the bright window. Nobody at the counter has gotten up in a long time.'],
+      spell: () => ['(Stand-in.) Everybody else at the counter is sitting very still, looking at the bright window. He finishes his pie, counts out exact change, slides a quarter under the saucer, and goes back to work. The window doesn\'t seem to bother him.'],
     },
     cover: {
       name: 'A man in coveralls',
@@ -400,7 +407,7 @@ const DRAFT_R16_WORLD_OUTER = (() => {
       name: 'The young man in the work jacket',
       first: () => ['(Stand-in.) "He asked where I work. Said his grandson\'s looking. Asked what I\'d tell him." He laughs. "Nobody\'s asked me what I\'d tell anybody."'],
       again: () => ['(Stand-in.) "Twelve twenty-two. Eight minutes." He doesn\'t hurry.'],
-      spell: () => ['(Stand-in.) "Five more minutes," he says, and doesn\'t look at the clock.'],
+      spell: () => ['(Stand-in.) "Nobody\'s going back yet," he says, and doesn\'t look at the clock.'],
     },
   };
   function inTalk(key) {
@@ -465,7 +472,7 @@ const DRAFT_R16_WORLD_OUTER = (() => {
   const doorH = (D.door = { hooks: [], drawHooks: [], onSolved: [], onFeed: [] });
   const knowsReal = () => {
     const k = S().k;
-    return !!(k.fists || k.dhu);
+    return !!k.fists; // only your own measure at the curb opens the truth
   };
   const fire = (L, ...a) => {
     for (const fn of L)
@@ -504,13 +511,19 @@ const DRAFT_R16_WORLD_OUTER = (() => {
       }
     }
     if (solved())
-      return say([['', daylight() && !snowing() ? '(Stand-in.) A lamp post. Its shadow lies north up the sidewalk toward the stores, the way every shadow on the block does.' : '(Stand-in.) A lamp post, an ordinary one. Its light is on the snow, and nothing else.']]);
+      return say([['', daylight() && !snowing() ? '(Stand-in.) A lamp post, an ordinary one. Nothing lies across the street from its foot.' : '(Stand-in.) A lamp post, an ordinary one. Its light is on the snow, and nothing else.']]);
     const n = fed();
     const when = !daylight()
       ? 'It is dark out. The lamp is lit. And still the post throws a long, sharp noon shadow south across Fifth, as if the sun were up over the roofs across the street.'
       : snowing()
         ? 'Under a grey sky with no sun in it, the post throws a long, sharp shadow south across Fifth, toward where the sun would be.'
-        : 'Every other shadow on the block, the stores\', the lamps\', the people\'s, lies away from the low sun. This one lies south across Fifth, toward it.';
+        : s.k.post
+          ? 'Look along the block: the stores\' shadows, the trees\', all lie away from the low sun. This one lies south across Fifth, toward it.'
+          : 'Its shadow lies long and sharp across Fifth, all the way to the far curb. Something is written in it.';
+    if (!s.k.post) {
+      s.k.post = 1;
+      save();
+    }
     const head = s.lesser
       ? ['(Stand-in.) The lamp post\'s shadow still points across the street toward the sun, only shorter now, like it is waiting.']
       : ['(Stand-in.) A lamp post at the curb in front of 710. ' + when];
@@ -572,15 +585,15 @@ const DRAFT_R16_WORLD_OUTER = (() => {
     T0.solvedAt = typeof frame !== 'undefined' ? frame : 0;
     const act = daylight()
       ? snowing()
-        ? '(Stand-in.) You turn to the bright patch in the grey, low in the south, and hold your fists out: about two up. Whatever the sun is doing behind that cloud, it is there, in the south, and every shadow falls the other way.'
-        : '(Stand-in.) You face the sun and hold your fists out at arm\'s length, one on top of the other: two fists up, low in the south. Behind you your own shadow climbs the bricks, two and a half of you long. A shadow falls away from what makes it.'
-      : '(Stand-in.) No sun. Under the lamp your own shadow falls away from the light, back toward the stores, the way every shadow falls away from what makes it. This one has nothing to make it.';
+        ? '(Stand-in.) You turn to the bright patch in the grey, low in the ' + measure().dir + ', and hold your fists out: ' + measure().fists + '. Whatever the sun is doing behind that cloud, it is there.'
+        : '(Stand-in.) You face the sun and hold your fists out at arm\'s length, one on top of the other: ' + measure().fists + ', in the ' + measure().dir + '. Behind you your own shadow lies the other way. A shadow falls away from what makes it.'
+      : '(Stand-in.) No sun. Under the lamp your own shadow falls away from the light, back toward the stores. This one has nothing to make it.';
     const out = [
       ['', act],
       [
         '',
         from >= 3
-          ? '(Stand-in.) The blue lines are only the plow\'s scrapes in the snow. The writing in the shadows is grit. The long shadow pulls back across the street like a tape measure rolling in, and lies down north at the foot of the post, where it belongs.'
+          ? '(Stand-in.) The blue lines are only ' + (SNOWY() ? 'the plow\'s scrapes in the snow' : 'the painted lines of the parking stalls') + '. The writing in the shadows is grit. The long shadow pulls back across the street like a tape measure rolling in, and lies down north at the foot of the post, where it belongs.'
           : from >= 1
             ? '(Stand-in.) The long shadow pulls back across the street like a tape measure rolling in and lies down north, at the foot of the post. Along the block, people open their eyes.'
             : was
@@ -605,6 +618,15 @@ const DRAFT_R16_WORLD_OUTER = (() => {
     say(out);
     fire(doorH.onSolved, s, from);
   }
+  // the measure, the same wherever it is told: how many fists up, and which way
+  function measure() {
+    const lo = elev(),
+      az = sunAz(),
+      f = Math.max(0, Math.round(lo / 10));
+    const fists = f <= 1 ? 'about one fist up' : 'about ' + ['', 'one', 'two', 'three', 'four', 'five', 'six', 'seven'][Math.min(7, f)] + ' fists up';
+    const dir = az < 160 ? 'southeast' : az > 200 ? 'southwest' : 'south';
+    return { lo, fists, dir };
+  }
   // the curb: your own measure of the sun (day), or of the lamp (night). Any hour, any season; this is how you know.
   function curbLook() {
     const s = S();
@@ -613,18 +635,16 @@ const DRAFT_R16_WORLD_OUTER = (() => {
     if (!daylight())
       return say([
         ['', '(Stand-in.) No sun now; it went down behind the roofs a while ago. Under the street lamp your own shadow falls back toward the stores, away from the light.'],
-        ['', '(Stand-in.) Every shadow falls away from whatever is making it.'],
       ]);
     if (snowing())
       return say([
-        ['', '(Stand-in.) Grey sky. Low in the south there is a brighter patch where the sun is. You hold your fists out at arm\'s length, one on top of the other: about two fists up.'],
+        ['', '(Stand-in.) Grey sky. Low in the ' + measure().dir + ' there is a brighter patch where the sun is. You hold your fists out at arm\'s length, one on top of the other: ' + measure().fists + '.'],
         ['', '(Stand-in.) No hard shadows today. But the sun is still there, in the south, where it always is at this time of day.'],
       ]);
-    const lo = elev();
-    const fists = Math.max(0, Math.round(lo / 10));
+    const M = measure();
     return say([
-      ['', '(Stand-in.) You stand at the curb, face the sun, and hold your fists out at arm\'s length, one on top of the other: ' + (fists <= 1 ? 'about one fist up' : 'about ' + ['', 'one', 'two', 'three', 'four', 'five', 'six', 'seven'][Math.min(7, fists)] + ' fists up') + ', in the ' + (sunAz() < 160 ? 'southeast' : sunAz() > 200 ? 'southwest' : 'south') + '.'],
-      ['', '(Stand-in.) Behind you, your own shadow climbs the bricks, ' + (lo < 30 ? 'longer than you are tall' : 'short') + '. A shadow falls away from the sun.'],
+      ['', '(Stand-in.) You face the sun and hold your fists out at arm\'s length, one on top of the other: ' + M.fists + ', in the ' + M.dir + '.'],
+      ['', '(Stand-in.) Behind you, your own shadow lies the other way, ' + (M.lo < 30 ? 'longer than you are tall' : 'short') + '.'],
     ]);
   }
 
@@ -826,26 +846,21 @@ const DRAFT_R16_WORLD_OUTER = (() => {
     return r;
   });
 
-  // ================================================================== 6. THE LOW SUN: every cast shadow, by day (three whole sets)
-  // By day every BUILDING, every LAMP POST and every PERSON (the town's walkers and neighbours, this draft's people and the
-  // kid) casts a shadow away from the real sun, as long as its height makes it (h / tan(sun height)), in one flat tone with
-  // whole-pixel edges: the shapes go into a mask at the game's own pixel size, which is thresholded, so no edge is
-  // half-covered. Cooled a step on snow. Overcast days and night keep the game's own shadows. The buildings and lamps are
-  // cached and redrawn only when the camera or the sun moves; people are stepped in each frame they move. At drift 2 and 3
-  // the block's shadows stick at noon and fill with writing.
+  // ================================================================== 6. THE LOW SUN: the big casters' shadows, by day
+  // The set: the big casters, every BUILDING and every TREE in town. By day each casts its shadow away from the real sun, as
+  // long as its height makes it (h / tan(sun height)), in one flat tone with whole-pixel edges (the shapes go into a mask at
+  // the game's own pixel size, which is thresholded), and the trees' old round marks are left out. Cooled a step on snow.
+  // Small things (people, lamps, benches, hydrants) keep the game's own contact marks under their feet: no direction, so
+  // nothing points the other way. Overcast days and night keep the game's own shadows. Cached: redrawn only when the camera or
+  // the sun moves. At drift 2 and 3 the block's shadows stick at noon and fill with writing.
   let MASK = null,
-    DYN = null,
-    DYN_IM = null,
-    DYN_SET = [],
-    DYN_ON = -1,
-    DYN_Y = 0,
+    SHADE_ON = -1,
     TONE = null,
     STAT = null,
     statKey = '',
     toneKey = '';
   const blockBox = (wx, wy) => wx >= 748 * T && wx <= 796 * T && wy >= 940 * T && wy <= 972 * T;
   const onBlockCell = (x, y) => x >= 740 && x <= 800 && y >= 938 && y <= 975;
-  const isPost = p => Math.abs(p.x - (POST[0] + 0.5)) < 0.3 && Math.abs(p.y - 956.23) < 0.3;
   const frameNo = () => (typeof frame !== 'undefined' ? frame : tick);
   // the one tone (the game's shadow green-grey, or a step cooler on snow); inside the block's stuck shadows, handwriting
   function paintTone(cv, bits, mw, mh, tr, stuck) {
@@ -877,9 +892,6 @@ const DRAFT_R16_WORLD_OUTER = (() => {
       }
     t.putImageData(out, 0, 0);
   }
-  const LAMP_H = 4.2, // metres, as buildings.js draws the post
-    FOLK_H = 1.7,
-    KID_H = 1.1;
   // the shadow vector (world px) of something hm metres tall at (x, y) cells
   function shadowVec(hm, x, y, e0, a0, stuck) {
     const st = stuck && onBlockCell(x, y);
@@ -909,8 +921,9 @@ const DRAFT_R16_WORLD_OUTER = (() => {
       const stuck = fed() >= 2 && !solved();
       const e0 = Math.max(4, elev()),
         a0 = sunAz();
-      // 1. buildings: a mask and its tone, cached; redrawn only when the camera or the sun moves
-      const sk = [Math.round(tr.e), Math.round(tr.f), mw, mh, Math.round(e0 * 10), Math.round(a0 * 10), stuck, solved(), list.length, list.length ? list[0].id : 0].join(',');
+      // buildings and trees: one mask and its tone, cached; redrawn only when the camera or the sun moves
+      const trees = visibleTrees();
+      const sk = [trees.length,Math.round(tr.e), Math.round(tr.f), mw, mh, Math.round(e0 * 10), Math.round(a0 * 10), stuck, solved(), list.length, list.length ? list[0].id : 0].join(',');
       if (sk !== statKey || !STAT) {
         const m = MASK.getContext('2d');
         m.setTransform(1, 0, 0, 1, 0, 0);
@@ -936,6 +949,28 @@ const DRAFT_R16_WORLD_OUTER = (() => {
             m.fill();
           }
         }
+        // trees: the trunk, and for a tree in leaf or an evergreen the crown, thrown the same way (bare branches: the trunk)
+        for (const p of trees) {
+          const im = typeof treeImg === 'function' ? treeImg(p.ev, p.v, p.r, p.h) : null;
+          if (!im) continue;
+          const hm = im.height / PM,
+            bare = !p.ev && typeof SKY !== 'undefined' && /^(bare|snow|spring)$/.test(SKY.phase);
+          const [vx, vy] = shadowVec(hm, p.x, p.y, e0, a0, stuck),
+            x = p.x * T,
+            y = p.y * T;
+          m.beginPath();
+          m.moveTo(x - 1.5, y);
+          m.lineTo(x + 1.5, y);
+          m.lineTo(x + 1.5 + vx * (bare ? 1 : 0.55), y + vy * (bare ? 1 : 0.55));
+          m.lineTo(x - 1.5 + vx * (bare ? 1 : 0.55), y + vy * (bare ? 1 : 0.55));
+          m.closePath();
+          m.fill();
+          if (!bare) {
+            m.beginPath();
+            m.ellipse(x + vx * 0.7, y + vy * 0.7, im.width * 0.4, im.width * 0.26, 0, 0, 6.29);
+            m.fill();
+          }
+        }
         // a building's shadow lies on the ground around it, never on its own footprint (that's under the building)
         m.globalCompositeOperation = 'destination-out';
         for (const b of list) {
@@ -957,58 +992,7 @@ const DRAFT_R16_WORLD_OUTER = (() => {
       ctx.imageSmoothingEnabled = false;
       ctx.drawImage(TONE, 0, 0, cv.width, cv.height);
       ctx.restore();
-      // 2. lamp posts and people: stepped into their own layer (no readback), drawn just after the buildings behind them so
-      // a shadow that falls north climbs the wall, and never over a building shadow (one tone, never doubled)
-      const props = visibleProps();
-      const feet = [];
-      for (const p of props) {
-        if (p.k === 'lamp' && !(isPost(p) && !solved())) feet.push([p.x, p.y, LAMP_H, 2]); // the post with the wrong shadow casts only that
-        else if (p.k === 'tf' || p.k === 'npc') feet.push([p.x, p.y, FOLK_H, 2]);
-        else if (p.k === 'r16o' && p.who) feet.push([p.x, p.y, P[p.who] && P[p.who].kid ? KID_H : FOLK_H, 2]);
-      }
-      const mv = R16O_STEP();
-      feet.push([(G.x + mv.mx * mv.t) / CPD + 0.5, (G.y + mv.my * mv.t) / CPD + 1, KID_H + 0.2, 2]);
-      const fk = statKey + '|' + feet.map(f => Math.round(f[0] * 32) + ':' + Math.round(f[1] * 32)).join(',');
-      if (fk !== toneKey) {
-        if (!DYN || DYN.width !== mw || DYN.height !== mh) {
-          DYN = document.createElement('canvas');
-          DYN.width = mw;
-          DYN.height = mh;
-          DYN_IM = DYN.getContext('2d').createImageData(mw, mh);
-          DYN_SET = [];
-        }
-        // only the pixels that change are touched: last frame's are cleared, this frame's are set
-        const od = DYN_IM.data;
-        for (const i of DYN_SET) od[i * 4 + 3] = 0;
-        DYN_SET = [];
-        const tc = SNOWY() || WINTER() ? [28, 36, 74, 84] : [10, 20, 10, 66];
-        for (const [fx, fy, hm, hw] of feet) {
-          const [vx, vy] = shadowVec(hm, fx, fy, e0, a0, stuck);
-          const mx0 = tr.a * fx * T + tr.e,
-            my0 = tr.d * fy * T + tr.f,
-            mvx = vx * tr.a,
-            mvy = vy * tr.d;
-          const N = Math.max(1, Math.ceil(Math.max(Math.abs(mvx), Math.abs(mvy))));
-          for (let k = 0; k <= N; k++) {
-            const cy = Math.round(my0 + (mvy * k) / N - 1),
-              cx = Math.round(mx0 + (mvx * k) / N);
-            if (cy < 0 || cy >= mh) continue;
-            for (let x = cx - hw; x < cx + hw; x++) {
-              const i = cy * mw + x;
-              if (x < 0 || x >= mw || STAT[i] || od[i * 4 + 3]) continue; // one tone: never over a building's shadow, never doubled
-              od[i * 4] = tc[0];
-              od[i * 4 + 1] = tc[1];
-              od[i * 4 + 2] = tc[2];
-              od[i * 4 + 3] = tc[3];
-              DYN_SET.push(i);
-            }
-          }
-        }
-        DYN.getContext('2d').putImageData(DYN_IM, 0, 0);
-        toneKey = fk;
-      }
-      DYN_ON = frameNo();
-      DYN_Y = feet.reduce((a, f) => Math.min(a, f[1]), 1e9) - 0.05;
+      SHADE_ON = frameNo();
     } catch (e) {
       note(e);
       return next(list);
@@ -1022,12 +1006,12 @@ const DRAFT_R16_WORLD_OUTER = (() => {
   // a winter sheet recoloured in code (no image file): the coat's and hat's saturated reds and pinks turned to one hue,
   // lightness kept, so the shading and the 1 px ink are the sheet's own. Skin, hair, greys and the outline stay.
   const RC = new Map();
-  function pickRc(id, rc) {
+  function pickRc(id, rc, v) {
     const base = pick(id, 0);
     if (!base || !rc || !base.d.im || !base.d.im.width) return base;
-    const key = id + ':' + rc.h + ':' + rc.s + ':' + (rc.band || 'red');
+    const key = id + ':' + (v | 0) + ':' + rc.h + ':' + rc.s + ':' + (rc.band || 'red');
     if (RC.has(key)) return RC.get(key);
-    const im = base.d.im,
+    const im = v && typeof tfsVariant === 'function' ? tfsVariant(base.d, v) : base.d.im, // the sheet's own variant (its scarf), then the coat
       c = document.createElement('canvas');
     c.width = im.width;
     c.height = im.height;
@@ -1121,7 +1105,7 @@ const DRAFT_R16_WORLD_OUTER = (() => {
   function drawPerson(id) {
     const L = LIVE[id],
       sh = P[id].sh,
-      pk = WINTER() && P[id].rc ? pickRc(sh[0], P[id].rc) : pick(WINTER() ? sh[0] : sh[1], sh[2]);
+      pk = WINTER() && P[id].rc ? pickRc(sh[0], P[id].rc, sh[2]) : pick(WINTER() ? sh[0] : sh[1], sh[2]);
     const x = Math.round((L.x + 0.5) * T),
       y = Math.round((L.y + 1) * T);
     groundMark(x, y, P[id].kid);
@@ -1163,23 +1147,22 @@ const DRAFT_R16_WORLD_OUTER = (() => {
     if (!near(cx, cy)) return v;
     const add = [];
     add.push({ k: 'r16o', page: 1, x: 770, y: 956.9 });
-    if (DYN && DYN_ON >= frameNo() - 1) add.push({ k: 'r16o', shade: 1, x: cx, y: DYN_Y }); // lamp and people shadows // the ruled page, on the roadway, under everything standing
     add.push({ k: 'r16o', ink: 1, x: POST[0] + 0.5, y: 956.3 }); // the wrong shadow, just after the lamp itself
     for (const id of Object.keys(P)) if (visible(id)) add.push({ k: 'r16o', who: id, x: LIVE[id].x + 0.5, y: LIVE[id].y + 1 });
     return v.concat(add).sort((a, b) => a.y - b.y);
   });
   extend('drawProp', function (next, p) {
+    if (p.k === 'tree' && SHADE_ON >= frameNo() - 1) {
+      // by day the tree's shadow is cast with the buildings' (above); its old round mark under the trunk is left out
+      ctx.ellipse = () => {};
+      try {
+        return next(p);
+      } finally {
+        delete ctx.ellipse;
+      }
+    }
     if (p.k !== 'r16o') return next(p);
     try {
-      if (p.shade) {
-        if (!DYN || DYN_ON < frameNo() - 1) return;
-        ctx.save();
-        ctx.setTransform(1, 0, 0, 1, 0, 0);
-        ctx.imageSmoothingEnabled = false;
-        ctx.drawImage(DYN, 0, 0, ctx.canvas.width, ctx.canvas.height);
-        ctx.restore();
-        return;
-      }
       if (p.page) return drawPage();
       if (p.ink) return drawInk();
       if (p.who) return drawPerson(p.who);
@@ -1204,7 +1187,7 @@ const DRAFT_R16_WORLD_OUTER = (() => {
         if (id) return talk(id);
         if ((x === POST[0] && y === POST[1]) || (inC(INK, x, y) && !solved())) return postLook();
         // the curb: facing south from the sunny sidewalk onto the roadway, with nothing in the way
-        if (G.dir === 'down' && G.y === CURB && y === 957 && x >= X0 && x <= X1 && !inC(INK, x, y)) return curbLook();
+        if (G.dir === 'down' && ((G.y === CURB && y === 957) || (G.y === WALK && y === CURB)) && x >= X0 && x <= X1 && !inC(INK, x, y) && !(x === POST[0] && y === POST[1])) return curbLook();
       } catch (e) {
         note(e);
       }
@@ -1247,7 +1230,7 @@ const DRAFT_R16_WORLD_OUTER = (() => {
       if (typeof setMode === 'function') setMode('walk');
       return true;
     },
-    _dbg: { shade: () => ({ on: DYN_ON, f: frameNo(), y: DYN_Y, key: toneKey.slice(0, 80), stat: statKey }), P, LIVE, here, visible, held, talk, inTalk, postLook, curbLook, truth, lesser, tellStool, stepPeople },
+    _dbg: { shade: () => ({ on: SHADE_ON, f: frameNo(), stat: statKey }), P, LIVE, here, visible, held, talk, inTalk, postLook, curbLook, truth, lesser, tellStool, stepPeople },
   });
   Object.defineProperty(D, 'drift', {
     get: () => fed(),

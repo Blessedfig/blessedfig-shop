@@ -22,8 +22,9 @@ Hidden draft. Flag: `/unwritten/?draft=r16-world-outer`. Code: `unwritten/js/dra
 | A snowing day (no hard shadows; the wrong one stays sharp) | `&hour=12&day=tue&snow` |
 | The drift | add `&drift=1`, `2` or `3` |
 
-## 1. The low sun (a study for the Painter; see "Changes after judging" for the three whole sets now drawn)
-The set is **every building's cast shadow in town**. They are all drawn by one function, `drawShadows`, and with the flag that function is replaced by day.
+## 1. The low sun (a study for the Painter, one whole set: the big casters)
+The set is **every building and every tree in town**. Buildings are all drawn by `drawShadows`, which the flag replaces by day. Trees are cast in the same pass, and their old round mark under the trunk is left out.
+- **Small things are not in the set.** People, lamps, benches, trash cans and hydrants keep the game's own contact marks under their feet. Those marks have no direction, so nothing on screen points against the sun. A first try that streaked people and lamps too was a half-set (old foot marks under new streaks, and streaks climbing onto roofs), so it was scaled back.
 - Each shadow falls away from the real sun at the game's hour. The direction is the solar azimuth from the same method `sky.js` uses. The length is the wall height ÷ tan(sun height), capped at six heights.
 - The shadow is one flat tone, filled into a mask at the game's own pixel size, thresholded, and scaled up without smoothing, so every edge falls on a whole game pixel. The tone is cooled a step (blue-grey) in the snow season.
 - At a December noon the sun is 21.4° up (computed for Antigo, Dec 19, 2026), so a two-storey south-side front throws about 5 cells of shade. The south sidewalk and most of Fifth's roadway lie in shade, and the north sidewalk is the sunny side. That is why everybody walks there, and why the people in this draft say so.
@@ -31,21 +32,21 @@ The set is **every building's cast shadow in town**. They are all drawn by one f
 - **Not done:** the Painter's "lit faces warmed a step". There was no clean single hook for every front wall, so a partial set would have broken the consistency rule. It is left out, and the rest of the set is whole.
 
 ## 2. Stage 1, alive (weekdays, about 11:30 to 1:30)
-People walk sub-cell, as smooth movement rather than cell hops. Eastbound walkers use the curb lane and westbound walkers use the door lane, so they pass each other. They go in and out of the real doors in row 955: BMO 757, 728 at 762, Associated Bank 768, Dixie Lunch 773, 710 at 779, 700 at 781, and Chase 785. They turn the corner up Clermont or up Superior.
+People walk sub-cell, as smooth movement rather than cell hops. Everyone walks on the sidewalk row by the doors (955), never in the parking stalls. They step out to the curb only to get around you. They go in and out of the real doors in row 955: BMO 757, 728 at 762, Associated Bank 768, Dixie Lunch 773, 710 at 779, 700 at 781, and Chase 785. They turn the corner up Clermont or up Superior.
 - If you stand in someone's way, they wait, then step around you.
 - Talking to someone stops them and turns them to face you.
 - Nobody blocks you for longer than one step.
 
 | Who (when) | Routine | What it means to them, in their words |
 |---|---|---|
-| **The mail carrier** (Mon–Sat 11:00–13:15) | Every door on the block, briefly | "North side at noon, south side at ten." The 1885 sidewalk ordinance. "You read the number on the glass, not the sign." |
+| **The mail carrier** (Mon–Sat 11:00–13:15) | Mostly businesses downtown; in and out of doors on this block, briefly | "North side at noon, south side at ten." The 1885 sidewalk ordinance. "You read the number on the glass, not the sign." |
 | **A woman with a bank bag** (Catholic; lunch hour) | The bank, then her to-go order at Dixie, then back around Clermont | Dark to work and dark home; "this block at noon is my sun for the day". She says the Angelus walking, as her grandmother did. |
 | **A man on his lunch break** (Muslim; 11:36–12:45) | Stops at the curb to read his shadow on the bricks, then coffee and pie at Dixie | Dhuhr comes in just after the sun passes the top ("the shadow's shortest, then it starts to grow"), about six minutes to twelve this week. "The shadow's never been wrong." |
 | **A young man in a work jacket** (12:00–12:30) | A to-go bag from Dixie, eaten in his truck | Second week at a tire shop; he doesn't know anybody yet. |
 | **A mother and a little girl** (lunch hour; Saturday 10–1) | BMO, then grilled cheese at Dixie | The kid: "Is it lunch for everybody? Even the bank?" and "My shadow is climbing the bank!" |
 | **A retired teacher, walking** (secular; 11:15–1:30, Saturday too) | Four laps, Clermont to Superior | Teaches the fist rule: two fists up at a December noon, nearly seven in June. "A shadow falls away from the sun. Always." On a third talk, the white way of 1921 and the one-storey lot at 716 on every fire map from 1904 to 1919. |
 | **A man with a bank envelope** (9–11:30, 1:30–4:30) | Pays a bill in person at the bank on the corner | "They know me in there." |
-| **Inside Dixie: a man at the counter** (Lutheran; 11:30–1:15) | Same stool every weekday | Says the common table prayer under his breath. "Forty-one years she made lunch at home. House is too quiet at noon now." "Counter's the least lonely seat in town." A potato farmer in December: seed in the cellar at 38–40°. |
+| **Inside Dixie: a man at the counter** (Lutheran; 11:30–1:15) | Same stool every weekday | Says the common table prayer under his breath. "House is quiet at noon. The counter isn't." (Earlier: "Forty-one years she made lunch at home. House is too quiet at noon now." "Counter's the least lonely seat in town." A potato farmer in December: seed in the cellar at 38–40°. |
 | **Inside: a man in coveralls** (11:45–12:30) | Soup, half a sandwich, back by 12:30 | Reads the paper's weather. |
 
 **The routine changed by a fact you carry.** On a second talk the man at the counter says the young man eats in his truck, and that "the end stool's open at twelve-fifteen, every day". After that the young man offers **Let him be** (first) or **Tell: "The end stool's open at twelve-fifteen. Every day."** He goes back in, and from then on he isn't on the street: you find him on the stool beside the widower. The widower: "Best lunch all week." Nothing is counted and nothing is rewarded.
@@ -65,18 +66,22 @@ Street furniture on the public curb: the game's own lamp in front of 710 (777.5,
 | Tell it about the North Wind and the Sun (the lesser fiction, Aesop) | People unbutton their coats and walk on. Small cost: the shadow stays, half as long, still pointing at the sun. |
 | A shadow can't point at the sun (once you know) / Something about it is wrong (a hint that sends you to the teacher, or to anyone who keeps time by the sun) | The truth. |
 
-**Reality is a measure you make yourself.** At the curb, face south from the sunny sidewalk and press A. You hold your fists out: two fists up (the count is computed from the sun's real height), in the south. Your own shadow climbs the bricks behind you. At night your shadow falls away from the street lamp instead. On a snowing day you see the brighter patch low in the south. The Dhuhr man's second talk also teaches it.
+**Reality is a measure you make yourself, and only that opens the truth.** Face south on the sunny sidewalk (from the door row or the curb row) and press A. You hold your fists out. The count ("about two fists up") and the direction (southeast, south or southwest) are computed from the sun's real height and azimuth, and the truth and the overcast lines use the same numbers. At night your shadow falls away from the street lamp instead. On a snowing day you measure the brighter patch. The teacher and the Dhuhr man tell you about it, but talking to them does not unlock the truth.
 
-Then the truth: the long shadow "pulls back across the street like a tape measure rolling in" and lies down north at the foot of the post (animated). The page lines are plow scrapes, and the writing is grit. The first two people out on the block each recognise one real thing:
+Then the truth: the long shadow "pulls back across the street like a tape measure rolling in" and lies down north at the foot of the post (animated). The page lines are the plow's scrapes in the snow season, and the painted stall lines otherwise. The writing is grit. The first two people out on the block each recognise one real thing:
 - The teacher counts two fists.
 - The woman says "Noon", crosses herself, and walks on.
 - The Dhuhr man: "Past the top. It's growing again."
 - The carrier reads "seven-sixteen" off the glass and goes in.
 - The kid: "My shadow's back on the bank!"
 
-It works at any hour and in any season.
+It works at any hour and in any season, by sun, by street lamp, or under cloud.
 
-**The pull never speaks through a tradition- or lens-tagged figure.** The widower, the bank-bag woman, the Dhuhr man and the teacher are shown as narration when held. Only untagged people voice "five more minutes": the carrier, the young man, the mother, the man with the envelope, and the kid ("Can we stay in the sun forever?").
+**The pull never speaks through a tradition- or lens-tagged figure, and it never holds the simply good.**
+- The Dhuhr man is not held. He glances at his shadow ("Past the top.") and goes on to work to pray, as on any day.
+- The man at the counter is not held either. He finishes his pie, leaves a quarter under the saucer and goes back to work: a quiet failure for the pull.
+- The bank-bag woman and the teacher are shown as narration when held.
+- Only untagged people voice the pull, in their own words, with no "five more minutes": the carrier, the young man, the mother, the man with the envelope, and the kid.
 
 **Hooks: `window.DRAFT_R16_WORLD_OUTER`**
 - `place`, `post` [777, 956], `ink` (cells), `stand`, `landing`
@@ -108,7 +113,7 @@ It works at any hour and in any season.
 - **Phone tap:** a tap opens the post, and further taps pick **Leave it** (drift stays 0).
 - **Saves:** a save made on the unflagged game CONTINUEs at the same cell (770, 956) under the flag and without it, on desktop and phone. After CONTINUE and saveGame, the save is byte-identical with and without the flag (the `saved` time field excluded). Only `unwritten2_save` and `unwritten2_sky` are written until you talk to someone.
 - **Without the flag:** no draft script is requested (`DRAFT_R16_WORLD_OUTER` undefined). `tools/check/smoke.py` against 8782: every page err=0 con=0.
-- **Frame rate (headless):** 21–36 fps with the flag against 24–25 without, so no measurable cost.
+- **Frame rate.** Phone 390 with a 4× CPU slowdown, standing at Dixie's door: noon 9.5–9.75 fps with the flag against 9.25 without; night 7.5 against 7.75–8.25. Headless desktop: 50 against 58.5. The building and tree mask is read back only when the camera or the sun moves, and the clock is read at most twice a second. The first council measurement (5 against 9) came from reading the clock on every call.
 - **No fight** in this draft.
 
 ## Questions for Christian
@@ -121,14 +126,7 @@ It works at any hour and in any season.
 `unwritten/assets/drafts/r16-world-outer/before-after/`: `before-noon.png` (public game, sun at 21.4°), `after-noon.png`, `after-drift3.png`, `phone-drift2.png`.
 
 ## Changes after judging (won 55 to 51)
-1. **Every cast shadow follows the sun, in three whole sets.** By day:
-   - every **building**;
-   - every **lamp post** (all `PROPS` lamps, 4.2 m, as buildings.js draws them);
-   - every **person**: the town's walkers (`tf`), the neighbours (`npc`), this draft's people and the kid.
-
-   Each casts its shadow away from the real sun, h / tan(sun height) long, in the same single flat tone, and never doubled where shadows overlap. The building shadows no longer cover their own footprints. Lamp and people shadows are drawn just after the buildings behind them, so a shadow that falls north climbs the bricks.
-
-   The post with the wrong shadow casts only that one until it is put right; then it gets its ordinary north shadow. The post's line now reads "Every other shadow on the block, the stores', the lamps', the people's, lies away from the low sun."
+1. **Shadows (superseded by "After the council" below).** Lamp and people streaks were tried here and then removed. The set is now buildings and trees.
 2. **Winter coats, recoloured in code (no image files).**
    - The Dhuhr man wears the winter coat sheet with its red turned blue-grey.
    - The two women who wore the same coat are now apart: the carrier in postal blue, the woman with the bank bag in camel.
@@ -154,12 +152,27 @@ It works at any hour and in any season.
 - No draft script loads without the flag.
 - `smoke.py`: err=0 on every page.
 
+## After the council (round 16)
+1. **The consistency rule.** The sun-shadow set is now complete as **buildings and trees**. Trees cast in the same pass, and their old SE marks are dropped under the flag. The people and lamp streaks are gone: they doubled the old foot marks and climbed onto roofs. Small things keep the game's own contact marks. The post's second look and the solved look were reworded to match.
+2. **The truth.** It opens only through your own fist measure (`k.fists`), from row 955 or 956 facing south. The truth and the overcast lines share the computed fists and direction. The plow line is season-gated. The claims above are corrected and backed by measurements.
+3. **Shown, not stated.**
+   - Cut: "That's the whole lesson", the night "Every shadow falls away…" line, and "Some things on this street just stay their size".
+   - "A shadow falls away from what makes it" is kept once, in the truth.
+   - The first look at the post only describes it. The second look compares it with the other shadows.
+   - On phone the text box sits below the band (checked).
+4. **The simply good.**
+   - The Dhuhr man and the widower are never held.
+   - The widower's line no longer says why the house is quiet.
+   - The carrier's route is vague.
+   - Every "five more minutes" is gone.
+5. **People.** Walkers use the door row, not the parking stalls. The three women use different sheet variants (scarves differ) under their coat recolours.
+
 ## Every stand-in line (from the code)
 - A satchel on one hip, a stack of envelopes held in a rubber band. "North side at noon, south side at ten. I time it so this half's in the sun."
-- "Every door on this block, every day but Sunday. Bank, office, bank, the diner, next door, next door, bank. You learn the doors."
+- "Mostly businesses downtown, every day but Sunday. You learn the doors. You learn who wants it handed to them and who wants it on the counter."
 - "First thing this city ever passed, in 1885, was how wide the sidewalks had to be. Board sidewalks, then. I think about that on the ice."
-- "You read the number on the glass, not the sign. Signs change. Seven-sixteen's been seven-sixteen my whole route."
-- "Nobody's waiting on the mail," the carrier says, standing in the sun with the envelopes held close. "Five more minutes."
+- "You read the number on the glass, not the sign. Signs change. Numbers mostly don't."
+- "The mail keeps," the carrier says, standing in the sun with the envelopes held close, not moving on.
 - A zippered bank bag under one arm. "Deposit, then my order at Dixie, then back. I take the north side. Everybody who works downtown knows: in December, this is the sunny side."
 - "I get to work in the dark and leave in the dark this week. Sun's up about half past seven and down by quarter after four. This block at noon is my sun for the day."
 - "My grandmother stopped whatever she was doing at noon and said the Angelus. 'The Angel of the Lord declared unto Mary.' I say it walking. It takes about one block."
@@ -168,46 +181,46 @@ It works at any hour and in any season.
 - "This week here that's about six minutes to twelve. I pray it at work, in the back room, on a clean mat. Five minutes. Then coffee and a slice of pie, and the rest of the shift."
 - "In December up here even the noon shadow is long. Two and a half of me, up the wall. The sun never gets far off the roofs across the street."
 - "My father checked it with a stick in the yard. I check the phone, then I check the phone against my shadow. The shadow's never been wrong."
-- He stands at the curb with his back to the bricks, facing the sun, not looking at his shadow any more. The time for the prayer comes and goes.
+- He glances at his shadow on the bricks, as always. "Past the top." He goes on to work to pray, the same as any day.
 - A work jacket with somebody else's name sewn over the pocket. "Thirty minutes. Clock out at twelve, clock in at twelve-thirty. I get it to go and eat in the truck."
 - "Second week. Tires, out on the highway. Good job. I don't know anybody yet."
 - "Counter's all old guys. They all know each other. I'd just be the new guy, sitting there."
 - "...Open, like nobody sits there?" He looks at the white bag in his hand, then at the door.
 - "Huh. Okay." He heads for the door.
-- "Five more minutes," the young man says, eyes shut, face up. "Nobody's timing me. Nobody's waiting."
+- The young man has stopped with his eyes shut and his face up. "Nobody's timing me," he says. "Nobody's waiting on me."
 - "Bank, then grilled cheese. That's the deal." She holds a small mittened hand. "We're on our second lap of the deal."
 - "I park on the far side on purpose, so we have to walk through the sun. She sleeps better."
 - "She asked why it's dark when I pick her up. I said the sun's tired in December. She said, 'Me too.'"
-- "Five more minutes," the mother says, standing still, her face up. "Then the bank. Then the rest of it." She doesn't move.
+- The mother has stopped with her face up. "The bank'll be there," she says. "Everything will be there." She doesn't move.
 - "Is it lunch for everybody? Even the bank?"
 - "Look! My shadow is climbing the bank! It's taller than Mom!" She stomps on it. It stays on the wall.
 - "Can we stay in the sun forever?" she asks, and nobody answers, and she stands still too.
 - Good boots, a scarf wound twice. "Clermont to Superior and back, four times, every noon. My doctor said walk. I said where. He said wherever the sun is in December. That's here."
 - "Thirty-four years of eighth-grade science. I still can't walk past a shadow without measuring it."
 - "Go stand at the curb. Hold your fists out at arm's length, one on top of the other, and count up to the sun. Two fists. That's noon this week, the lowest it gets all year. In June it's nearly seven."
-- "And your shadow will be up the bricks behind you, two and a half of you long. A shadow falls away from the sun. Always. That's the whole lesson."
+- "And your shadow will be up the bricks behind you, two and a half of you long."
 - "In 1921 the city voted ornamental lamps for Fifth. The paper called it the white way." She nods at the posts. "Not these ones. But lamps right here, a hundred years."
-- "And Dixie's lot? Every fire map from 1904 to 1919 shows a one-storey building on it. Some things on this street just stay their size."
+- "And Dixie's lot? Every fire map from 1904 to 1919 shows a one-storey building on it."
 - The teacher has stopped mid-lap, face up into the sun, eyes shut. She isn't counting.
 - He has stepped out without his coat, holding the door. "Waiting on somebody."
 - "Pie's better at the counter."
 - He stands in the doorway with the door held open, not going in or out.
 - "Paying the gas bill in person. My wife says it's the twenty-first century. I say I like the walk."
 - "They know me in there. That's worth the walk too."
-- "Five more minutes," he says, standing in the sun with the envelope. "Bill keeps."
+- He stands in the sun with the envelope, not going on. "Bill keeps," he says.
 - He bows his head over the plate for a moment and says something under his breath: "Come, Lord Jesus, be our guest, and let these gifts to us be blessed."
-- "Quarter to twelve, this stool, every weekday. Forty-one years she made lunch at home. House is too quiet at noon now."
+- "Quarter to twelve, this stool, every weekday. House is quiet at noon. The counter isn't."
 - He tips his head at the young man on the next stool. "Tires. Knows everybody's truck already. I don't know a thing about tires." He looks pleased about it. "Best lunch all week."
 - "People think a counter's lonely. It's the least lonely seat in town. You're elbow to elbow."
 - "Young fella in the work jacket gets his to go and eats in his truck. End stool's open at twelve-fifteen, every day. Nobody wants to sit by an old man."
 - "December's the quiet month on the farm. Seed's in the cellar at thirty-eight, forty degrees, and you go look at it every morning, and that's December."
-- He sits with his fork down and his coffee gone cold, looking out at the bright window. Nobody at the counter has gotten up in a long time.
+- Everybody else at the counter is sitting very still, looking at the bright window. He finishes his pie, counts out exact change, slides a quarter under the saucer, and goes back to work. The window doesn't seem to bother him.
 - He has the paper folded to the weather. "Snow tonight, it says." He turns the page. "It says that a lot."
 - "Soup, half a sandwich, back by twelve-thirty. Thirty years. My doctor would rather I walked, like her." He nods at the window, where a woman in a scarf goes by.
 - "Nobody's going back," he says, not to anybody. "Not yet. It's still noon."
 - "He asked where I work. Said his grandson's looking. Asked what I'd tell him." He laughs. "Nobody's asked me what I'd tell anybody."
 - "Twelve twenty-two. Eight minutes." He doesn't hurry.
-- "Five more minutes," he says, and doesn't look at the clock.
+- "Nobody's going back yet," he says, and doesn't look at the clock.
 - He thinks about it over his coffee. "Tell him. Don't make it sound like charity."
 - "Tell him the pie's better at the counter. That's true, too."
 - Up close the shadow is writing, small and joined-up, the same line over and over all the way across the street: stay a little longer it's still noon stay a little longer it's still noon
@@ -217,7 +230,7 @@ It works at any hour and in any season.
 - The shadow lengthens until its end touches the far curb. Nothing else on the block moves.
 - The block's shadows stop moving. Whatever the hour, they lie where noon puts them, and inside them, in rows, the same small handwriting.
 - Blue lines run across the whole street from curb to curb, evenly spaced, with a red margin line down the Clermont end. The street is a page, and at the top of every line it says noon.
-- A lamp post. Its shadow lies north up the sidewalk toward the stores, the way every shadow on the block does.
+- A lamp post, an ordinary one. Nothing lies across the street from its foot.
 - A lamp post, an ordinary one. Its light is on the snow, and nothing else.
 - The lamp post's shadow still points across the street toward the sun, only shorter now, like it is waiting.
 - A lamp post at the curb in front of 710. 
@@ -228,10 +241,10 @@ It works at any hour and in any season.
 - Along the block people unbutton their coats, blink, and walk on. The shadow pulls back halfway across the street and stays there, still pointing at the sun.
 - You can't say what yet. It feels like a break you have been owed for a long time.
 - Measure something out here that isn't writing. The teacher walking laps knows how. So does anybody who keeps time by the sun.
-- You turn to the bright patch in the grey, low in the south, and hold your fists out: about two up. Whatever the sun is doing behind that cloud, it is there, in the south, and every shadow falls the other way.
-- You face the sun and hold your fists out at arm's length, one on top of the other: two fists up, low in the south. Behind you your own shadow climbs the bricks, two and a half of you long. A shadow falls away from what makes it.
-- No sun. Under the lamp your own shadow falls away from the light, back toward the stores, the way every shadow falls away from what makes it. This one has nothing to make it.
-- The blue lines are only the plow's scrapes in the snow. The writing in the shadows is grit. The long shadow pulls back across the street like a tape measure rolling in, and lies down north at the foot of the post, where it belongs.
+- You turn to the bright patch in the grey, low in the 
+- You face the sun and hold your fists out at arm's length, one on top of the other: 
+- No sun. Under the lamp your own shadow falls away from the light, back toward the stores. This one has nothing to make it.
+- The blue lines are only 
 - The long shadow pulls back across the street like a tape measure rolling in and lies down north, at the foot of the post. Along the block, people open their eyes.
 - The short shadow swings around and lies down north at the foot of the post, where it belongs.
 - The shadow pulls back across the street and lies down north, at the foot of the post, where it belongs.
@@ -245,11 +258,10 @@ It works at any hour and in any season.
 - "Bill doesn't pay itself," he says, and goes on.
 - The lamp post stands at the curb in front of 710, the way it has. Somebody will be along.
 - No sun now; it went down behind the roofs a while ago. Under the street lamp your own shadow falls back toward the stores, away from the light.
-- Every shadow falls away from whatever is making it.
-- Grey sky. Low in the south there is a brighter patch where the sun is. You hold your fists out at arm's length, one on top of the other: about two fists up.
+- Grey sky. Low in the 
 - No hard shadows today. But the sun is still there, in the south, where it always is at this time of day.
-- You stand at the curb, face the sun, and hold your fists out at arm's length, one on top of the other: 
-- Behind you, your own shadow climbs the bricks, 
+- You face the sun and hold your fists out at arm's length, one on top of the other: 
+- Behind you, your own shadow lies the other way, 
 - "End stool's yours. I'm the one next to it. I talk about potatoes."
 - "...I don't know anything about potatoes."
 - "Good. I'll tell you." He holds the door, and they go in together.
