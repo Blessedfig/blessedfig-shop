@@ -47,7 +47,10 @@ const FACADES = {
   '907 5TH AVE': { wall: '#7e8c9a', mat: 'panel', awning: null },
   // 918: a painted white block building with tan brick corner piers and a red awning (its sign reads Pampered Paws Pet Grooming);
   // 924, west of it, is small, gabled, in red-brown vertical boards.
-  '918 5TH AVE': { name: 'Pampered Paws Pet Grooming', wall: '#efebe0', mat: 'panel', awning: '#b8282e', piers: '#c8a070', m: 4.2, floors: 1 },
+  // game bots round 17 (GIS): door [695,955] under its own narrow front (was [696,955], the town data's door, whose cell
+  // straddles its east wall at x 696.5, half over the open gap beside it: you left standing on the door, and one step back up walked
+  // into the gap instead of the shop)
+  '918 5TH AVE': { name: 'Pampered Paws Pet Grooming', wall: '#efebe0', mat: 'panel', awning: '#b8282e', piers: '#c8a070', m: 4.2, floors: 1, door: [695, 955] },
   '924 5TH AVE': { wall: '#9a5a48', mat: 'board', roof: 'gable', roofCol: '#7a5a4a', awning: null, floors: 1 },
   // ---------- the 1000 block ----------
   // Pavek's Antigo Bakery is at 1012 Fifth Ave (Chamber listing); the county footprint carried 1004. Two-storey brick, flat roof,
