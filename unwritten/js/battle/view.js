@@ -654,11 +654,11 @@ function btDraw() {
     win(40, 90, SW - 80, 70);
     txt('The story closes over you', SW / 2, 104, '#fff', 'center');
     txt('like warm water...', SW / 2, 118, '#fff', 'center');
-    if (B.endT > 40) txt('A: CONTINUE', SW / 2, 140, '#ffd860', 'center', SMALL);
+    if (B.endT > 40) txt(btnName('a') + ': CONTINUE', SW / 2, 140, '#ffd860', 'center', SMALL);
   }
   if (B.phase === 'fled' && B.endT > 20) {
     win(80, 110, SW - 160, 36);
-    txt('A: CONTINUE', SW / 2, 124, '#ffd860', 'center', SMALL);
+    txt(btnName('a') + ': CONTINUE', SW / 2, 124, '#ffd860', 'center', SMALL);
   }
 }
 // who acts next: each living unit's time to a full gauge at its current rate, then every full gauge after that
@@ -1074,5 +1074,5 @@ function drawResults() {
       txt((on ? '▶ ' : '  ') + d.name, 72, by + 24 + i * 20, on ? '#ffd860' : '#fff');
       txt(d.desc, 90, by + 34 + i * 20, '#a8c8ff', 'left', SMALL);
     });
-  } else if (B.endT > 40) txt('A: CONTINUE', SW / 2, FH + 52, '#ffd860', 'center', SMALL);
+  } else if (B.endT > 40) txt(btnName('a') + ': CONTINUE', SW / 2, FH + 52, '#ffd860', 'center', SMALL);
 }

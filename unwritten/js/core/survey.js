@@ -227,9 +227,13 @@ function surveyOpen(b) {
         (i + 1) +
         '/' +
         pages.length +
-        '   A: ' +
+        '   ' +
+        btnName('a') +
+        ': ' +
         (i + 1 < pages.length ? 'next page' : 'done') +
-        '   B: close',
+        '   ' +
+        btnName('b') +
+        ': close',
     ])
   );
   DLG.ch = 999;
