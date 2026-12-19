@@ -19,7 +19,7 @@
 //       THE ONE WHO DID IT FIRST: ask her, by the library: forty tries, a broken wrist (decoy: "Did you land it?");
 //       THE TABLE YOU WEREN'T AT: read the 1912 Optimist Creed off an old man's card (decoy: its own last line).
 //     A made-up answer ("Say it's fake") costs a little; Aesop's dog and its reflection quiets a picture at half strength.
-//  4. THE FIGHT (THE STORY only; never in EXPLORE TOWN). THEIRS: LOOK OUTSIDE IT. YOURS: KEEP IT. A truth you never went
+//  4. THE FIGHT (THE STORY only; never in EXPLORE TOWN). THEIRS: LOOK OUTSIDE. YOURS: KEEP IT. A truth you never went
 //     and got tells you where it is and ends the turn kindly. Then it has only her left: her, better, and then nothing.
 //     The empty frame is kept empty. LEAVE is first and always works. In EXPLORE TOWN the same rule is played in words.
 //  5. INTEGRATED: she looks through the empty frame at the real park, stands it in the snow, and walks to the rink with
@@ -71,7 +71,7 @@ const DRAFT_R17B = (() => {
   const inC = (L, x, y) => L.some(c => c[0] === x && c[1] === y);
 
   // ================================================================== STATE (own key, tied to the save; never in the save)
-  const blank = () => ({ talks: {}, found: {}, decoy: {}, undone: {}, made: 0, brushed: 0, solved: 0, card: 0, lost: 0, left: 0, look: 0, after: 0 });
+  const blank = () => ({ talks: {}, found: {}, decoy: {}, undone: {}, made: 0, carry: 0, brushed: 0, solved: 0, card: 0, lost: 0, left: 0, look: 0, after: 0 });
   let ST = null;
   const saveId = () => (typeof G !== 'undefined' && G && G.started ? String(G.started) : null);
   function S() {
@@ -218,9 +218,9 @@ const DRAFT_R17B = (() => {
       dir: 'left',
       sh: ['winter_em', 'elder_m', 0],
       t: 'day',
-      first: ['Optimists. The club’s name is on this park. We used to say it like a joke. Then we’d go out and do the thing anyway.'],
-      second: ['Here. Every one of us got a card. I still carry mine.', 'He takes a soft old card out of his wallet and holds it out, so you can read it yourself.'],
-      after: ['Back in the wallet. It’s been in there since before you were born.'],
+      first: ['Optimist. That’s the name on this park. My dad used to say it like a joke. Then he’d go out and do the thing anyway.'],
+      second: ['This was his. He carried it in his wallet longer than I’ve been alive. Now I carry it.', 'He takes a soft old card out of his wallet and holds it out, so you can read it yourself.'],
+      after: ['Back in the wallet. His wallet, then mine.'],
       solved: ['Saw three kids walking out the gate toward the rink, not one of them looking back at this park. Good for them.'],
     },
     mf: {
@@ -334,7 +334,7 @@ const DRAFT_R17B = (() => {
       s = S();
     if (id === 'jo') return !s.solved; // she is there at every hour until it lets her go (her mother waits at night)
     if (t === 'kids') return !s.solved && kidsTime();
-    if (t === 'night') return !s.solved && dark();
+    if (t === 'night') return !s.solved && (hr() >= 16.5 || hr() < 7.5);
     return daytime();
   }
   function face(o, dir) {
@@ -350,6 +350,7 @@ const DRAFT_R17B = (() => {
     const s = S(),
       p = P[id];
     if (id === 'jo') return joTalk();
+    if (id === 'nm' && s.carry === 1) return carryToMother();
     const n = (s.talks[id] = (s.talks[id] | 0) + 1);
     face(p, dirTo(p.at));
     save();
@@ -378,7 +379,7 @@ const DRAFT_R17B = (() => {
             'PROMISE YOURSELF, it says along the top, and then a long list in small print.',
             'Halfway down: “To be just as enthusiastic about the success of others as you are about your own.”',
             'Near the bottom: “To be too large for worry, too noble for anger, too strong for fear, and too happy to permit the presence of trouble.”',
-            [P.om.name, 'A man named Larson wrote that in 1912. Some of it I can do.'],
+            [P.om.name, 'A man named Larson wrote that in 1912. Dad could do most of it. Some of it I can do.'],
           ]);
         },
       },
@@ -392,14 +393,75 @@ const DRAFT_R17B = (() => {
     const n = (s.talks.jo = (s.talks.jo | 0) + 1);
     save();
     if (allUndone()) return sa(['She doesn’t look away from the frame. It isn’t showing the trick any more. It’s showing her.'], () => frameTalk());
+    if (n >= 3 && !s.carry) return toTheGlass();
     const L = dark() && n === 1 ? ['It’s better at night. It’s still summer in there.'] : n === 1 ? p.first : n === 2 ? p.second : p.after;
     sa(L.map(l => [p.name, l]));
+  }
+  // CARRY IT: said to the glass, meant for somebody else; carried one step, and only after asking
+  /* STAND-IN */
+  function toTheGlass() {
+    const s = S();
+    sa(
+      [
+        'She says it to the frame, not to you.',
+        [P.jo.name, 'My mom stands by that fence every night till I come. I know she’s there. I just can’t look at her looking at me.'],
+      ],
+      () =>
+        qa('Said to the glass.', [
+          { t: 'Leave it', f: () => (DLG = null) },
+          {
+            t: 'Okay if I tell her?',
+            f: () => {
+              s.carry = 1;
+              save();
+              sa([[P.jo.name, '…Tell her I know she’s there. Don’t tell her the other part.']]);
+            },
+          },
+        ])
+    );
+  }
+  function carryToMother() {
+    const s = S(),
+      nm = P.nm.name;
+    face(P.nm, dirTo(P.nm.at));
+    sa([[nm, 'That’s my daughter. I’m not going to drag her. I’m going to stand here.']], () =>
+      qa('Her mother.', [
+        { t: 'Leave it', f: () => (DLG = null) },
+        {
+          t: 'Tell her what she said',
+          f: () => {
+            s.carry = 2;
+            save();
+            sa(['You tell her: she knows you’re there.', 'Her mother doesn’t say anything for a while.', [nm, 'Okay.'], 'She puts the car keys in her pocket.']);
+          },
+        },
+      ])
+    );
   }
 
   // ================================================================== THE MODEL, BY THE LIBRARY (the one who did it first)
   /* STAND-IN */
   const MODEL = { name: 'A young woman with a skateboard', at: LIB.at, dir: 'left', sh: ['winter_w', 'student_g', 2], tint: ['#1e4a4a', '#2e6a6a', '#4a8e8a'] };
   const modelHere = () => daytime() && !(RUN.on && RUN.from !== 'world');
+  // the cue from the main walk: a kid with a board on the Fifth Avenue sidewalk by the Fig Tree, under the flag only
+  /* STAND-IN */
+  const CUE = { name: 'A kid with a skateboard', at: [746, 955], dir: 'right', sh: ['winter_c', 'child_b', 2], tint: ['#2a4a6a', '#3e6a8e', '#5e8eb0'] };
+  const nearF = (x, y) => x >= 736 && x <= 770 && y >= 946 && y <= 966;
+  const cueHere = () => daytime() && !(RUN.on && RUN.from !== 'world');
+  function cueTalk() {
+    const s = S();
+    face(CUE, dirTo(CUE.at));
+    const n = (s.talks.cue = (s.talks.cue | 0) + 1);
+    save();
+    const L = s.solved
+      ? ['The picture at the skate park? It’s just a frame now. Empty. You can see right through it.', 'Josie said I can have her old pads. They smell like feet.']
+      : n === 1
+        ? ['Everybody’s at the skate park on First, staring at some picture somebody stood up in the snow. Like, a big one.', 'It’s past the courthouse. Up toward First.']
+        : n === 2
+          ? ['I looked at it for a while. Then my stomach felt weird, so I came here. It’s warmer here.']
+          : ['Go look if you want. Then come back. It’s warmer here.'];
+    sa(L.map(l => [CUE.name, l]));
+  }
   const joAtLib = () => S().solved && (S().after | 0) < 2 && modelHere();
   function modelTalk() {
     const s = S();
@@ -577,9 +639,44 @@ const DRAFT_R17B = (() => {
       () => {
         const o = [{ t: 'Leave it', f: () => back() }];
         if (rpg()) o.push({ t: 'Stay', f: () => enterFight('world') });
-        else o.push({ t: 'Stand next to her', f: () => words(0) });
+        else o.push({ t: 'Stay a while', f: () => wordsRule(0) });
         qa('Her, better.', o);
       }
+    );
+  }
+  // EXPLORE TOWN: the fight's own rule (THEIRS: look outside it; YOURS: keep it), played in words for two pictures first.
+  // A wrong choice is a kind miss and you choose again; nothing fights, nothing is lost.
+  /* STAND-IN */
+  function wordsRule(step) {
+    const s = S();
+    if (step === 0) {
+      const k = any(THEIRS);
+      const p = PICS[k];
+      return sa(['It flickers. For a second it shows somebody else’s again. ' + SHORT[k]], () =>
+        qa('Somebody else’s.', [
+          { t: 'Leave it', f: () => back() },
+          ...shuffle([
+            {
+              t: 'Look outside it',
+              f: () => {
+                const L = s.found[p.truth.key] ? [p.truth.ok[0]] : s.undone[k] === 'fable' ? ['You think of the dog with the bone. It goes a little dim.'] : ['You don’t know what’s outside that one. You know there is an outside.'];
+                sa(L, () => wordsRule(1));
+              },
+            },
+            { t: 'Keep it', f: () => sa(['You try to keep it. It isn’t yours. It weighs more than your own board. The picture waits.'], () => wordsRule(0)) },
+          ]),
+        ])
+      );
+    }
+    const k = any(YOURS);
+    sa(['Then it shows you something of yours, greyed over. ' + SHORT[k]], () =>
+      qa('Yours.', [
+        { t: 'Leave it', f: () => back() },
+        ...shuffle([
+          { t: 'Keep it', f: () => sa([MINE[k].ok], () => qa('Her, better.', [{ t: 'Leave it', f: () => back() }, { t: 'Stand next to her', f: () => words(0) }])) },
+          { t: 'Look outside it', f: () => sa(['You look past it for something better. The frame fills the gap with gold. It waits.'], () => wordsRule(1)) },
+        ]),
+      ])
     );
   }
   // EXPLORE TOWN: the same rule, in words. A wrong choice is only a kind miss; nothing fights, nothing is lost.
@@ -746,9 +843,9 @@ const DRAFT_R17B = (() => {
     '“…It’s just the park.” She looks through it a long time. “It’s just the park.”',
   ];
   const TX = {
-    rule1: 'Read the picture. Somebody else’s best second: LOOK OUTSIDE IT. Something of your own, greyed over: KEEP IT. Copying only feeds it.',
-    rule2: 'It has only her left. Her, better: LOOK OUTSIDE IT. Nothing in it: KEEP IT, empty.',
-    line1: 'THEIRS: LOOK OUTSIDE IT · YOURS: KEEP IT',
+    rule1: 'Read the picture. Somebody else’s best second: LOOK OUTSIDE. Something of your own, greyed over: KEEP IT. Copying only feeds it.',
+    rule2: 'It has only her left. Her, better: LOOK OUTSIDE. Nothing in it: KEEP IT, empty.',
+    line1: 'THEIRS: LOOK OUTSIDE · YOURS: KEEP IT',
     line2: 'HER, BETTER: LOOK OUTSIDE · EMPTY: KEEP IT',
     to2: ['The frame runs out of other people’s lives. It has only her left.', 'She’s standing right in front of it now, looking up at herself.'],
     loud: {
@@ -778,7 +875,7 @@ const DRAFT_R17B = (() => {
   }
   SKILLS.r17b_leave = { name: 'LEAVE', tgt: 'self', anim: 'idle', quiet: 1, fx: [], desc: 'Step back off the ramp.' };
   SKILLS.r17b_strike = { name: 'STRIKE', tgt: 'foe', kind: 'phys', aspect: 'force', power: 6, anim: 'attack', fx: ['dmg'], desc: '' };
-  for (const n of ['LOOK OUTSIDE IT', 'KEEP IT', 'COPY IT']) mkSkill(n);
+  for (const n of ['LOOK OUTSIDE', 'KEEP IT', 'COPY IT']) mkSkill(n);
   /* STAND-IN */
   FOES[FOE] = {
     name: 'COULD HAVE',
@@ -857,19 +954,25 @@ const DRAFT_R17B = (() => {
     r.last = k;
     r.pic = k;
   }
+  /* STAND-IN */
+  const SHORT = {
+    trick: 'Summer. A long new rail. A yellow jacket at the very top of a trick. Never coming down.',
+    first: 'An older girl at the top of the ramp, three summers ago, arms up, everybody cheering.',
+    table: 'A long table somewhere warm. A cake. Every chair full. Nobody saved a chair.',
+    hands: 'Your own hands, red with cold. The frame has greyed them over, like they’re nothing.',
+    kid: 'The girl with her brother’s board, watching you, like you’re the picture.',
+    boots: 'Your own boots, salt-stained, the left lace coming undone. Grey, in the frame.',
+    walk: 'The way home: the same houses, the same dog in the window. Greyed over.',
+    her: 'Her, better: yellow jacket, mid-air, everybody watching. She stands looking up at it.',
+    empty: 'Nothing in it. Through it: the snowy park, and her, holding her board.',
+  };
   const kindOf = k => (THEIRS.includes(k) ? 'theirs' : YOURS.includes(k) ? 'yours' : k);
   function board() {
     const r = R7(),
       k = r.pic,
       kd = kindOf(k);
-    const plain =
-      kd === 'theirs'
-        ? PICS[k].look.join(' ')
-        : kd === 'yours'
-          ? MINE[k].plain
-          : kd === 'her'
-            ? 'Her, better: the yellow jacket, mid-air, everybody watching. She’s right in front of it, looking up at herself.'
-            : 'Nothing in it. Through it: the snowy park, the fence, her, standing there with her board.';
+    // short enough for the plain box at both sizes (three or four lines at 1280, checked in the tests)
+    const plain = SHORT[k];
     const cap = kd === 'theirs' ? PICS[k].cap : kd === 'yours' ? MINE[k].cap : kd === 'her' ? 'HER, BETTER' : 'NOTHING';
     return { m: r.m, k, kd, cap, plain, loud: any(TX.loud[kd]) };
   }
@@ -883,7 +986,7 @@ const DRAFT_R17B = (() => {
           shuffle([
             { t: 'STRIKE', sk: 'r17b_strike', r17: 'strike' },
             { t: 'COPY IT', sk: SK['COPY IT'], r17: 'copy' },
-            { t: 'LOOK OUTSIDE IT', sk: SK['LOOK OUTSIDE IT'], r17: 'look' },
+            { t: 'LOOK OUTSIDE', sk: SK['LOOK OUTSIDE'], r17: 'look' },
             { t: 'KEEP IT', sk: SK['KEEP IT'], r17: 'keep' },
           ])
         );
@@ -1107,7 +1210,9 @@ const DRAFT_R17B = (() => {
     RUN.t = 0;
     setMode(MODE);
     if (typeof MUSIC !== 'undefined') MUSIC.force = 'dream';
-    sa(ENDING, () => {
+    const E = ENDING.slice();
+    if (S().carry === 2) E.splice(6, 0, 'At the gate her mother is waiting, keys in her pocket. Josie stops beside her a second. Neither of them says anything. Then she runs to catch up.');
+    sa(E, () => {
       const s = S();
       s.solved = 1;
       save();
@@ -1514,7 +1619,7 @@ const DRAFT_R17B = (() => {
       hits.unshift({ x, y, w, h: ph, kind: want });
     } else {
       const px0 = 132,
-        L2 = wrap(b.plain, SW - px0 - 16, FONT).slice(0, 3),
+        L2 = wrap(b.plain, SW - px0 - 16, FONT).slice(0, 4),
         ph = 14 + L2.length * 11,
         py = FH - (pcfg().order ? 17 : 3) - ph;
       R(px0, py, SW - px0 - 4, ph, '#0c0c10');
@@ -1719,8 +1824,28 @@ const DRAFT_R17B = (() => {
       const Dd = g.getImageData(0, 0, c.width, c.height),
         q = Dd.data;
       const tones = pal.map(h => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)]);
+      // the jacket only: in each cell of the sheet, find the figure's top and bottom, and recolour only the band between
+      // its shoulders and its hips (about a third of the way down to three quarters), so hats, hair, faces and legs stay
+      const W_ = c.width,
+        cw = d.cw || Math.round(W_ / 4),
+        ch = d.ch || Math.round(c.height / 4);
+      const ext = {};
+      for (let y = 0; y < c.height; y++)
+        for (let x = 0; x < W_; x++) {
+          if (!q[(y * W_ + x) * 4 + 3]) continue;
+          const key = Math.floor(x / cw) + ',' + Math.floor(y / ch);
+          const e = ext[key] || (ext[key] = [y, y]);
+          if (y < e[0]) e[0] = y;
+          if (y > e[1]) e[1] = y;
+        }
       for (let i = 0; i < q.length; i += 4) {
         if (!q[i + 3]) continue;
+        const px_ = (i / 4) % W_,
+          py_ = Math.floor(i / 4 / W_),
+          e = ext[Math.floor(px_ / cw) + ',' + Math.floor(py_ / ch)];
+        if (!e) continue;
+        const f = (py_ - e[0]) / Math.max(1, e[1] - e[0]);
+        if (f < 0.34 || f > 0.74) continue;
         const r = q[i],
           gg = q[i + 1],
           b = q[i + 2],
@@ -1730,9 +1855,8 @@ const DRAFT_R17B = (() => {
         const skin = r > gg && gg > b && r - b > 40 && r - b < 130 && r > 150;
         if (skin) continue;
         if (r >= gg && gg >= b && r - b > 24 && mx < 175) continue; // hair, boots and gloves stay their own
-        if (mx - mn < 24 && mx > 200) continue; // whites (snow on the hat) stay
         const lum = (r * 3 + gg * 6 + b) / 10;
-        const t = tones[lum < 90 ? 0 : lum < 150 ? 1 : 2];
+        const t = tones[lum < 90 ? 0 : lum < 235 ? 1 : 2];
         q[i] = t[0];
         q[i + 1] = t[1];
         q[i + 2] = t[2];
@@ -1799,6 +1923,7 @@ const DRAFT_R17B = (() => {
         add.push({ k: 'r17b', frm: 1, x: FRAME[0][0] + 1, y: FRAME[0][1] + 0.97 });
         for (const id of PEOPLE) if (here(id)) add.push({ k: 'r17b', who: id, x: P[id].at[0] + 0.5, y: P[id].at[1] + 1 });
       }
+      if (nearF(cx, cy) && cueHere()) add.push({ k: 'r17b', cue: 1, x: CUE.at[0] + 0.5, y: CUE.at[1] + 1 });
       if (nearL(cx, cy) && modelHere()) {
         add.push({ k: 'r17b', model: 1, x: MODEL.at[0] + 0.5, y: MODEL.at[1] + 1 });
         if (joAtLib()) add.push({ k: 'r17b', jolib: 1, x: MODEL.at[0] - 0.5, y: MODEL.at[1] + 1 });
@@ -1819,6 +1944,14 @@ const DRAFT_R17B = (() => {
       if (p.frm) return S().solved ? drawEmptyFrame() : drawWorldFrame();
       if (p.who) return drawPerson(p.who, P[p.who].at, P[p.who].dir, P[p.who].sh, P[p.who]);
       if (p.model) return drawPerson(null, MODEL.at, MODEL.dir, MODEL.sh, MODEL);
+      if (p.cue) {
+        drawPerson(null, CUE.at, CUE.dir, CUE.sh, CUE);
+        const x = Math.round((CUE.at[0] + 0.5) * T),
+          y = Math.round((CUE.at[1] + 1) * T);
+        F(K, x + 6, y - 24, 4, 16); // his board, held upright
+        F('#5a3a24', x + 7, y - 23, 2, 14);
+        return;
+      }
       if (p.jolib) return drawPerson('jolib', [MODEL.at[0] - 1, MODEL.at[1]], 'right', P.jo.sh, null);
     } catch (e) {
       note(e);
@@ -1829,8 +1962,9 @@ const DRAFT_R17B = (() => {
     return null;
   }
   const modelAt = (x, y) => modelHere() && ((x === MODEL.at[0] && y === MODEL.at[1]) || (joAtLib() && x === MODEL.at[0] - 1 && y === MODEL.at[1]));
+  const cueAt = (x, y) => cueHere() && x === CUE.at[0] && y === CUE.at[1];
   function blocked(x, y) {
-    return !!(personAt(x, y) || inC(FRAME, x, y) || inC(RAIL, x, y) || modelAt(x, y));
+    return !!(personAt(x, y) || inC(FRAME, x, y) || inC(RAIL, x, y) || modelAt(x, y) || cueAt(x, y));
   }
   extend('lookAt', function (next, x, y) {
     if (mode === 'walk' && typeof G !== 'undefined' && G && !G.inside) {
@@ -1842,6 +1976,7 @@ const DRAFT_R17B = (() => {
           if (inC(RAIL, x, y)) return railLook();
         }
         if (nearL(G.x, G.y) && modelAt(x, y)) return modelTalk();
+        if (nearF(G.x, G.y) && cueAt(x, y)) return cueTalk();
       } catch (e) {
         note(e);
       }
@@ -1849,7 +1984,7 @@ const DRAFT_R17B = (() => {
     return next(x, y);
   });
   extend('tryMove', function (next, dir) {
-    if (mode === 'walk' && typeof G !== 'undefined' && G && !G.inside && (near(G.x, G.y) || nearL(G.x, G.y))) {
+    if (mode === 'walk' && typeof G !== 'undefined' && G && !G.inside && (near(G.x, G.y) || nearL(G.x, G.y) || nearF(G.x, G.y))) {
       const [dx, dy] = DIRS[dir];
       if (blocked(G.x + dx, G.y + dy)) {
         G.dir = dir;
@@ -2049,7 +2184,7 @@ const DRAFT_R17B = (() => {
       enterFight('world', o.party || 'own', o.lv || 1);
       return true;
     },
-    _test: { RUN, P, S, PICS, MINE, talk, frameTalk, lookAt: lookAt_, railLook, modelTalk, enterFight, fight, simFight, board, FRAME, RAIL, LAND, MODEL, copying, here, words, integrate },
+    _test: { RUN, P, S, PICS, MINE, SHORT, wordsRule, toTheGlass, carryToMother, cueTalk, CUE, talk, frameTalk, lookAt: lookAt_, railLook, modelTalk, enterFight, fight, simFight, board, FRAME, RAIL, LAND, MODEL, copying, here, words, integrate },
   });
   window.DRAFT_R17_STORY_B = D;
   return D;

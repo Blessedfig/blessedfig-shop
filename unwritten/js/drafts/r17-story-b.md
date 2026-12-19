@@ -21,13 +21,35 @@ Flag: `/unwritten/?draft=r17-story-b`. This is the servant of Daimon from `claud
 - **Testers:** under the flag, the title gets **THE LIFE YOU COULD HAVE**, with Back (first), Alone at level 1, Two at level 1, and My own party (only with a save). Nothing is saved.
 - **Without the flag** nothing changes. No draft script loads, `window.DRAFT_R17_STORY_B` is undefined, and the title reads NEW GAME, ALMANAC. `gametrace.py` on this branch without the flag compares **SAME** to the round's baseline.
 
+## After the judging (round 17 must-fixes, and the fold-in)
+- **Desktop battle text fits.**
+  - The fight's plain box now uses short lines (`SHORT`). Each is at most four lines at 1280, checked with the game's own `wrap()`, and the box grows to four lines.
+  - The row is now **LOOK OUTSIDE**, inside the command panel at 1280x800.
+- **Only the jackets are recoloured.** The copying kids keep their hats, hair, faces and legs. In each cell of the sheet, only the band between the shoulders and the hips takes the picture's yellow, so they read as children, not gold statues.
+- **The creed card is the old man's father's.**
+  - "Optimist. That's the name on this park. My dad used to say it like a joke. Then he'd go out and do the thing anyway." / "This was his. He carried it in his wallet longer than I've been alive. Now I carry it." / "…Dad could do most of it. Some of it I can do."
+  - Nothing asserts a real club's practice.
+- **EXPLORE TOWN plays the THEIRS/YOURS rule in words** before "Stand next to her", still with no battle ever.
+  - Her picture offers "Stay a while". Then it shows somebody else's picture (Look outside it / Keep it), then one of yours (Keep it / Look outside it).
+  - A wrong choice is a kind miss and you choose again. Then come "Stand next to her" and the empty frame.
+- **A cue from the main walk, under the flag only.** A kid with a skateboard stands on the Fifth Avenue sidewalk two cells west of the Fig Tree's door (746, 955), in view from the door in the daytime:
+  - "Everybody's at the skate park on First, staring at some picture somebody stood up in the snow. Like, a big one." / "It's past the courthouse. Up toward First."
+  - Again: "I looked at it for a while. Then my stomach felt weird, so I came here. It's warmer here." / "Go look if you want. Then come back. It's warmer here."
+  - After the solve: "It's just a frame now. Empty. You can see right through it." / "Josie said I can have her old pads. They smell like feet."
+- **Folded in from the rival: CARRY IT** (said to the glass, meant for the other; carried one step, with consent).
+  - The third time you talk to Josie, she says it to the frame, not to you: "My mom stands by that fence every night till I come. I know she's there. I just can't look at her looking at me."
+  - Choose **Okay if I tell her?** first, and she answers: "…Tell her I know she's there. Don't tell her the other part."
+  - Her mother waits by the fence from 4:30 pm until morning (`&hour=16.75`). Tell her, and you say only the part you were allowed: "She knows you're there." / "Okay." / "She puts the car keys in her pocket."
+  - If you carried it, the ending gains one line: "At the gate her mother is waiting, keys in her pocket. Josie stops beside her a second. Neither of them says anything. Then she runs to catch up."
+  - Nothing counts it, and nothing is lost without it.
+
 ## Answers to last round's coaching and today's panel
 - **EXPLORE TOWN never starts a battle** (today's bug in the public page of blanks).
   - In EXPLORE TOWN the frame's menu has no Stay. The last picture offers "Stand next to her", and the rule is played in words: what's outside her picture, and then keep the empty frame empty.
   - A wrong choice is only a kind miss ("The picture waits"), and you choose again.
   - `enterFight` refuses to run when `isRPG()` is false, and `start()` returns false in EXPLORE TOWN.
   - Tested: a full EXPLORE TOWN solve ends with no `BT` ever created. `start()` returned false with mode still walk.
-- **GO READ IT is a real walk, not narrated.** In the fight, LOOK OUTSIDE IT on someone else's picture works fully only if this save went and got that truth.
+- **GO READ IT is a real walk, not narrated.** In the fight, LOOK OUTSIDE on someone else's picture works fully only if this save went and got that truth.
   - If it didn't, the line says where the truth is and the turn ends kindly. Nothing hurts you and nothing grows: the frame waits too. For example: "You don't know what happened before this one. She's home for the holidays. Somebody said she's waiting by the library door on Clermont. It'll keep."
   - Each truth needs your own act: you brush the snow off the rail, ask her in person at the library, or read the card he holds out.
 - **Show, don't gloss.** Nobody explains anyone. Each tradition's line is followed by an act, and nobody points at it:
@@ -81,7 +103,7 @@ The ones who are copying wear the jacket's yellow. Each is drawn from the game's
 
 | Who | Where | Tradition, in their own words | Shown by |
 |---|---|---|---|
-| An old man with a card in his wallet | 694, 828 | Civic: the 1912 Optimist Creed | holds the card out for you to read yourself; "Some of it I can do." |
+| An old man with his father's card | 694, 828 | Civic: the 1912 Optimist Creed, on his late father's card | holds it out for you to read yourself; "Dad could do most of it. Some of it I can do." |
 | A father fixing a skateboard | 694, 834 | Muslim: look at those who have less, not more (Sahih Muslim, paraphrased) | tightens the loose truck: "There. Same board." He also tells you the city's plan (the decoy) |
 | A mother at the bottom of a snowbank | 684, 832 | Hindu: the Gita, better your own duty badly than another's well (3.35, paraphrased) | arms out, not touching, while her son crabs up by himself |
 | An old man walking the fence | 686, 828 | Catholic: Augustine's pears ("he'd never have done it alone") | hangs a lost mitten on a post, thumb up |
@@ -96,8 +118,8 @@ The simply good are most of this list. None of them is pulled, and nobody condes
 ## The fight (THE STORY only): a rule you read, then it has only her left
 LEAVE is first in every menu and always works ("You step back off the ramp. The frame doesn't follow."). The cursor opens on KEEP IT, so it gives nothing away. The menu is shuffled every turn.
 
-**Movement 1: THEIRS: LOOK OUTSIDE IT · YOURS: KEEP IT.** The foe still is the frame itself, and it changes picture every turn.
-- **Someone else's best second** (THE TRICK, THE ONE WHO DID IT FIRST, THE TABLE YOU WEREN'T AT) takes LOOK OUTSIDE IT. What it does depends on what this save got:
+**Movement 1: THEIRS: LOOK OUTSIDE · YOURS: KEEP IT.** The foe still is the frame itself, and it changes picture every turn.
+- **Someone else's best second** (THE TRICK, THE ONE WHO DID IT FIRST, THE TABLE YOU WEREN'T AT) takes LOOK OUTSIDE. What it does depends on what this save got:
   - the truth carries full, with its own line;
   - the fable carries half;
   - with neither, the kind turn says where to go.
@@ -106,7 +128,7 @@ LEAVE is first in every menu and always works ("You step back off the ramp. The 
 - The loud voice (top left) pushes COPY IT: "That could be you! Don't you want it?" / "Ugh. Nobody wants that one."
 - The plain box (bottom) says what's in the frame. Hit pops read SEEN and GOLDER, never a number.
 
-**Movement 2: it has only her left.** HER, BETTER (yellow jacket, mid-air, everybody watching) takes LOOK OUTSIDE IT. NOTHING (an empty frame, the park through it) takes KEEP IT, empty. Each right answer lets her say the next thing. It ends only when she has said all four: "…It's just the park."
+**Movement 2: it has only her left.** HER, BETTER (yellow jacket, mid-air, everybody watching) takes LOOK OUTSIDE. NOTHING (an empty frame, the park through it) takes KEEP IT, empty. Each right answer lets her say the next thing. It ends only when she has said all four: "…It's just the park."
 
 **Integrated, not destroyed.**
 - The frame stops changing. She looks through it at the real park.
@@ -125,13 +147,13 @@ LEAVE is first in every menu and always works ("You step back off the ramp. The 
 | Strategy | Alone, no truths | Two, no truths | Alone, all three truths | Two, all three truths |
 |---|---|---|---|---|
 | Reading (the right one every turn) | 20/20 | 20/20 | 20/20 | 20/20 |
-| Mostly reading (1 wrong in 5) | 19/20 | 20/20 | 20/20 | 20/20 |
+| Mostly reading (1 wrong in 5) | 20/20 | 20/20 | 20/20 | 20/20 |
 | STRIKE only | 0/20 | 0/20 | 0/20 | 0/20 |
 | COPY IT only | 0/20 | 0/20 | 0/20 | 0/20 |
-| Random (never LEAVE) | 0/20 | 0/20 | 1/20 | 0/20 |
+| Random (never LEAVE) | 0/20 | 0/20 | 0/20 | 0/20 |
 | Mashing A (default cursor) | 0/20 | 0/20 | 0/20 | 0/20 |
 | KEEP IT only | 0/20 | 0/20 | 0/20 | 0/20 |
-| LOOK OUTSIDE IT only | 0/20 | 0/20 | 3/20 | 3/20 |
+| LOOK OUTSIDE only | 0/20 | 0/20 | 2/20 | 4/20 |
 
 - Reading after three made-up answers (5% more each, the cap) still wins 20/20, alone and with two.
 - The longest run of turns that change nothing under reading is 0.
@@ -191,7 +213,7 @@ LEAVE is first in every menu and always works ("You step back off the ramp. The 
 - Girard's mimetic desire is the design idea only. It is never quoted or named on screen.
 
 **Unverified, flag for Christian:**
-- Whether the Optimist Club built or funds the park. Only the name is sourced. The old man says only "The club's name is on this park."
+- Whether the Optimist Club built or funds the park. Only the name is sourced. The old man says only "That's the name on this park", and the card is his late father's keepsake, so it asserts no club practice.
 - The rail's paint colour and its dents are invented detail.
 - Whether the skate park's real ground looks as drawn under snow.
 - The young woman, her brother and the library wait are invented.
@@ -211,7 +233,7 @@ LEAVE is first in every menu and always works ("You step back off the ramp. The 
 
 **The rail:** "A long ridge of snow along the side of the park, straight as a ruler. Something is under it." Brush the snow off: "You brush the snow off with your sleeve, a whole arm's length at a time." / "Under it, the old rail. Paint worn down to bare metal where it gets ridden. Two dents. Somebody's wax from October, still on the edge." / "It's cold enough to sting through your sleeve." After: "The old rail. Worn paint, two dents, last fall's wax. Your sleeve is still wet from it."
 
-**People:** as in the `P` table in the source, verbatim (first / second / after / free / solved). The card reading: "PROMISE YOURSELF, it says along the top…", the two creed lines, and "A man named Larson wrote that in 1912. Some of it I can do."
+**People:** as in the `P` table in the source, verbatim (first / second / after / free / solved). The card reading: "PROMISE YOURSELF, it says along the top…", the two creed lines, and "A man named Larson wrote that in 1912. Dad could do most of it. Some of it I can do."
 
 **The young woman:**
 - "Home for break. My brother's in there renewing books he hasn't read. I'm the ride."
@@ -237,6 +259,17 @@ LEAVE is first in every menu and always works ("You step back off the ramp. The 
 **Ending:** the seven lines in `ENDING`. Street: won / left / lost, in `streetWords`.
 
 **Tester:** "(Test) The life you could have, by flag. Who goes? Nothing is saved, and everything is put back after."
+
+**After the must-fixes:**
+- The cue kid: lines as above.
+- Said to the glass: "She says it to the frame, not to you." / the line above; menu "Said to the glass." Leave it · Okay if I tell her?
+- The mother: "That's my daughter. I'm not going to drag her. I'm going to stand here."; menu "Her mother." Leave it · Tell her what she said. Then "You tell her: she knows you're there." / "Her mother doesn't say anything for a while." / "Okay." / "She puts the car keys in her pocket."
+- EXPLORE TOWN rule:
+  - "It flickers. For a second it shows somebody else's again. …";
+  - "Then it shows you something of yours, greyed over. …";
+  - the misses: "You try to keep it. It isn't yours. It weighs more than your own board. The picture waits." / "You look past it for something better. The frame fills the gap with gold. It waits.";
+  - unfound: "You don't know what's outside that one. You know there is an outside."
+- The fight's short plain lines: all in `SHORT`, verbatim.
 
 ## Questions for Christian
 1. **The place.** The skate park under snow, on First Avenue. Is a fictional frame on the real pad all right? No real business, the city and the Optimists are shown only kindly.
@@ -278,7 +311,8 @@ LEAVE is first in every menu and always works ("You step back off the ramp. The 
   - 1 before, desktop;
   - 2 after, desktop;
   - 3 the fight, phone;
-  - 4 the empty frame, after.
+  - 4 the empty frame, after;
+  - 5 the cue kid by the Fig Tree's door (re-run after the must-fixes).
 - **Scripts:** in the round scratchpad, `r17/story-b/`:
   - `t3.py` (walkthrough; `phone`, `explore`);
   - `t4.py` (saves, no flag, night, explore start);
