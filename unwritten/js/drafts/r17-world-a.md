@@ -1,4 +1,4 @@
-# r17-world-a: Water Tower Park and the Waterworks on a December weekday, "turn at the bird" (round 17, World of Antigo)
+# r17-world-a (round 17 winner): Water Tower Park and the Waterworks on a December weekday, "turn at the bird" (round 17, World of Antigo)
 
 Hidden draft. Flag: `/unwritten/?draft=r17-world-a`. Code: `unwritten/js/drafts/r17-world-a.js`. Registered in `js/drafts/loader.js`.
 
@@ -15,7 +15,8 @@ Hidden draft. Flag: `/unwritten/?draft=r17-world-a`. Code: `unwritten/js/drafts/
 ## How to reach it
 1. Open `/unwritten/?draft=r17-world-a&hour=9.2&day=tue&nosnow`, then NEW GAME (or CONTINUE an old save).
 2. Go to MAP > PLACES > **Water Tower Park**. Under the flag the ride lands on the park's Graham Avenue edge, at (851, 779), facing up.
-   - The Robin's tower is in view at the upper left. The whole tower and the Robin show on a phone; on desktop the top of the ball is just cut.
+   - The Robin's tower is in view at the upper left, with the whole Robin on desktop and the whole tower on a phone.
+   - On desktop (9 rows tall) the camera eases up about two rows while you stand near the landing, so the whole ball shows.
    - North Elementary is across Graham, and the Waterworks is behind you on the right.
    - The postcard lies in the snow two steps down and one left.
    - The public ride lands at the Waterworks door with the tower off screen.
@@ -49,8 +50,8 @@ People walk sub-cell along their routes, step around you if you stand in the way
 | Who (when) | Routine | What the tower is to them (stand-ins) |
 |---|---|---|
 | **Two boys** (school days, 7:42-8:06) | Along the park walk, across Graham, in North's door | "My brother says the bird lives in the high school and comes out at night... That's not true. Right?" / "We're late. We're not late. We're almost late." |
-| **A man in a utility coat** (school days 7:00-8:36 and 12:00-2:15; Saturday 8:30-9:06; never held by the drift) | Shovels the walk at the Waterworks door, back and forth (in summer he checks the door) | The tower is the town's pressure: wells, pumped up, the weight pushing down on every tap; it fills at night and draws down by day; moving water doesn't freeze. "Put your hand on it sometime. Cold all the way through." Third talk: 150,000 gallons, then 200,000. |
-| **An old man in a red plaid coat** (Lutheran; school days 8:45-10:18; Sunday 11:48-12:42) | Stands at the park edge **with his back to the Robin**, facing where the old one stood | "Four legs and a pointed hat. I could see it from my mother's kitchen window..." / "I come back into town from anywhere and I look for it... for one second I don't know where I am. In my own town." / Psalm 121:1 (KJV), "Hills. In Antigo. We had the tower." |
+| **A man in a utility coat** (school days 7:00-8:36 and 12:00-2:15; Saturday 8:30-9:06; never held by the drift) | Shovels the walk at the Waterworks door, back and forth (in summer he checks the door) | The tower is the town's pressure: wells, pumped up, the weight pushing down on every tap; it fills at night and draws down by day; moving water doesn't freeze. "Put your hand on it sometime. Cold all the way through." Third talk: 150,000 gallons, then 200,000, and: "City kept its robin, you know. The one on the south side. And the roof, and some of the legs. Going to make a pavilion out of them someday, with a plaque. Where, nobody's said yet." |
+| **An old man in a red plaid coat** (Lutheran; school days 8:45-10:18; Sunday 11:48-12:42) | Stands at the park edge **with his back to the Robin**, facing where the old one stood | "Four legs and a pointed hat. I could see it from my mother's kitchen window..." "Had a robin on it too, south side, looking at town. They took it down. Put up the ball." / "I come back into town from anywhere and I look for it... for one second I don't know where I am. In my own town." / "Ninety-some years that old one stood." Psalm 121:1 (KJV), "Hills. In Antigo. We had the tower." |
 | **A woman with a stroller** (Muslim; school days 10:15-noon; never held) | Laps of the park | Walks the baby to sleep past the bird. "Look for the big bird with the A on its shirt," she tells her mother in Milwaukee. Second talk: tasbih beads, Subhan Allah thirty-three times, "once around the park is about thirty-three." "Now the man with the shovel waves. The grandpa nods." |
 | **The old man again** (school days 2:15-3:33) | Across Graham from North's door, early | "Waiting on my granddaughter. Quarter after three. I'm always early." |
 | **His granddaughter**, second grade (school days 3:12-3:33; Saturday 10-11:30) | Out North's door at a quarter past, across Graham, stands with him | "That's my bird. If I get lost I look for my bird, and then I know where school is." / "Grandpa doesn't like my bird. He liked the old one. It had LEGS... I think it walked away." |
@@ -71,7 +72,13 @@ People walk sub-cell along their routes, step around you if you stand in the way
    - They go off down Graham together, hand in hand, her pointing.
 5. If you told him in the morning, the same walk plays once, the next time both are out (3:15 on a school day, or Saturday morning).
 6. **After:** in the mornings he stands facing the Robin ("Seventy-some years I looked for four legs. Same water up there, I suppose."; "'I will lift up mine eyes.' He does. 'Getting a crick in my neck.'"). She says: "Grandpa said ROBIN. He said it right!"
-- Nothing is counted or rewarded. Mashing A never carries anyone's words: both choices put "Let..." first.
+**The kept robin (folded in after judging).** The old tower carried a red robin too. When it came down in March 2025 the city kept that robin, the roof and some of the legs for a future pavilion with a plaque, location undecided.
+- The utility man says so on a third talk.
+- After that the old man offers **Let him be** or **Tell: "The city kept its robin. And the roof."** It's a public fact, so no consent is asked.
+- He answers: "...Kept it?" / "A pavilion. Well. Somebody down there has some sense." He stays a while longer, looking across Graham.
+- This is the real record answering his longing, beside the girl's bird (which answers it from the other side).
+
+- Nothing is counted or rewarded. Mashing A never carries anyone's words: every choice puts "Let..." first.
 
 ## 3. The door (the drift): the postcard nobody sent
 **What it is.** A picture postcard lies face down in the snow at the park's Graham Avenue edge, (850, 781). It is public ground, not on any front, and it is there at every hour and in every season. Face it and press A to open its menu. You stop at it the way you stop at a person, so you can't walk onto it.
@@ -83,7 +90,7 @@ People walk sub-cell along their routes, step around you if you stand in the way
 | Leave it | Nothing. |
 | Turn it over / Read it again (+1) | The old tower in ink; "It's just like it was. Wish you were here." Then "Nothing has to change. Come and stand where you stood." |
 | Stand where you stood (+1, from stage 1) | "You go and stand under the drawing, between its legs... You could stay." |
-| **Stage 1** | Beside the Robin's tower, between it and the Waterworks, the old tower stands again: four legs, cross-braced, a tank and a pointed hat, drawn in 1 px pen lines on the air, true to the old tower's proportions (34 m). You see the snow through it. The old man takes his cap off and stands under it. |
+| **Stage 1** | Beside the Robin's tower, between it and the Waterworks, the old tower stands again: four legs, cross-braced, a tank and a pointed hat, drawn in 1 px pen lines on the air, about 155 ft tall (WJFW). You see the snow through it. The old man takes his cap off and stands under it. |
 | **Stage 2** | The drawing fills in paper-white and shades itself (ink hatching on its right third). Over the Robin's tank, cross-hatching covers the bird. The girl: "Grandpa, where did my bird go?" The runner can't find the bird to tag. |
 | **Stage 3** | The park's snow is hatched in ink like an old engraving (ground layer only, under everyone). Nobody in it moves. |
 | Tell it about the old street lamp (the lesser fiction: Andersen, "The Old Street Lamp", 1847, paraphrased) | The drawing "sits down, sort of": it thins to pencil lines, half as tall, and keeps still beside the Robin's tower, "like a lamp somebody kept". People go on with their day. The small cost is that it stays. |
@@ -138,7 +145,12 @@ It works at any hour and in any season. Out of the snow season the steel is "coo
     - that Well Station No. 15 is this park;
     - the exact year the old tower came down;
     - that the 1930 tower (WXPR) and the legged 150,000-gallon tank (bid) are the same tower. Both are very likely, and both fit Christian's Nov 13 note.
-  - "Ninety-some years" (1930 to 2023-24) follows from these.
+- **The old tower's height, robin and demolition:**
+  - WJFW, "Nearly century-old Antigo water tower demolition started" (March 2025): about 155 ft, the drawing's height.
+  - The Antigo Daily Journal (March 26, 2025): demolition began that Wednesday.
+  - Both sources: it carried a red robin on its south side, and the city kept the robin, the roof and some legs for a future pavilion or plaque.
+  - Checked by the round's judges. The URLs are not in hand here, so add them before merging.
+- **Its age is contested.** WXPR says built in 1930, and the Journal's "98 years old" in 2025 points to about 1927, so every line says "ninety-some years" and no year.
 - **Where the old one stood.** "Across Graham" comes from the game's data (the legs tower at 850.3, 768, from the 2017 survey). It is unverified on the ground.
 - **The utility:** groundwater only (100%), 7,780 people served, 3,895 connections. Wisconsin DNR drinking water system record, Antigo Waterworks PWS 73400866, https://apps.dnr.wi.gov/dwsportalpub/DS/View/147425. The game already says the waterworks softens and disinfects well water (DNR permit WI-0066672, summon.js).
   - **General, not Antigo-specific (flag):** towers fill at night when demand is low and draw down by day; water kept moving resists freezing; a full steel tank stays cold through.
@@ -152,7 +164,7 @@ It works at any hour and in any season. Out of the snow season the steel is "coo
 - **Invented:** every person, routine and hour; the stroller woman's move in August; the runner's coach; "once around the park is about thirty-three".
 
 ## What Christian must decide
-1. **The legs tower in the public game.** It is still drawn standing north of Graham (FURN.WT), and the look line says "by the county's 2017 laser survey" about a tank built in 2023-24. Take the legs out of the public data, and drop the survey phrase for the Robin's tower? (Automatic-lane candidate, needs your yes because it is world design.)
+1. **The legs tower in the public game** (left as it is here, for you and the GIS lane). It is still drawn standing north of Graham (FURN.WT), and the look line says "by the county's 2017 laser survey" about a tank built in 2023-24. Take the legs out of the public data, and drop the survey phrase for the Robin's tower? This draft removes it only under its own flag.
 2. **The PLACES landing** for Water Tower Park: facing the Robin from the Graham edge, as here, or keep the Waterworks door?
 3. **Where did the old tower really stand?** Across Graham, by North (as the data has it), or in the park?
 4. **Is the old man's Psalm right for him,** and the beads for the stroller woman? Is "the man in a utility coat" acceptable as a generic utility worker, or should it be a passer-by?
@@ -165,7 +177,7 @@ It works at any hour and in any season. Out of the snow season the steel is "coo
    - ink only (you see through it);
    - filled paper-white with ink hatching on the right third;
    - the same, coming apart into falling strokes.
-   It is 34 m tall at PM 8 (about 272 px tall, 86 px across the feet). No text, no letters, no logos.
+   It is about 155 ft (47 m) tall at PM 8 (about 376 px tall, 86 px across the feet). It should also show the red robin on its south side. No text, no letters, no logos.
 
 ## Every stand-in line (all marked `(Stand-in.)` in the code)
 - "My brother says the bird lives in the high school and comes out at night." He thinks about it. "That's not true. Right?"
@@ -187,13 +199,13 @@ It works at any hour and in any season. Out of the snow season the steel is "coo
 - "Waiting on my granddaughter. Quarter after three. I'm always early. They come out that door like somebody pulled a cork."
 - He stands at the edge of the park with his back to the Robin's tower, looking across Graham at where the old one stood.
 - "Right over there. Four legs and a pointed hat. I could see it from my mother's kitchen window when I was smaller than you."
-- "They took it down. Put up the ball." He doesn't turn around to look at it.
+- "Had a robin on it too, south side, looking at town. They took it down. Put up the ball." He doesn't turn around to look at it.
 - "'I will lift up mine eyes.'" He does. "Getting a crick in my neck."
 - "She'll come out pointing at something. She always comes out that door pointing at something."
 - "You know what it is? I come back into town from anywhere and I look for it. Every time. And it isn't there, and for one second I don't know where I am. In my own town."
 - "My granddaughter's across the street at North. Second grade. I get her at quarter after three. Only thing that gets me out of the house some days. That, and this."
-- "Nineteen-thirty, the old one went up. Older than me, and it went first." He doesn't sound sad about it, exactly.
-- "Nineteen-thirty, the old one went up. A hundred and fifty thousand gallons. Older than me, and it went first."
+- "Ninety-some years, the old one. Older than me, and it went first." He doesn't sound sad about it, exactly.
+- "Ninety-some years that old one stood. A hundred and fifty thousand gallons. Older than me, and it went first."
 - "My mother's verse, for when you were lost: 'I will lift up mine eyes unto the hills.'" A short laugh. "Hills. In Antigo. We had the tower."
 - He stands with his cap in his hands, looking up at the drawing. He has been standing like that a long time.
 - "When she won't nap, I walk. Around the park, past the tower, around again. She watches the bird go by up there and her eyes get heavy."
@@ -272,6 +284,11 @@ It works at any hour and in any season. Out of the snow season the steel is "coo
 - Over the Robin's tank, the hatching has covered the bird. / The whole park is an engraving, and nobody in it moves. (on the postcard at stage 2 / 3)
 
 
+- "City kept its robin, you know. The one on the south side. And the roof, and some of the legs. Going to make a pavilion out of them someday, with a plaque. Where, nobody's said yet."
+- "...Kept it?"
+- He is quiet for a while, looking across Graham.
+- "A pavilion." He nods slowly. "Well. Somebody down there has some sense." He puts his hands in his pockets and stays a while longer, looking across Graham.
+
 ## Tests (Playwright + Chrome, worktree served on 8781)
 - **Desktop 1280×800 and phone 390×844 (touch):** zero page and console errors, and `DRAFT_R17_WORLD_A.err` is empty. These were checked across:
   - the ride;
@@ -291,5 +308,11 @@ It works at any hour and in any season. Out of the snow season the steel is "coo
   - Without the flag, `r17-world-a.js` is never requested and `DRAFT_R17_WORLD_A` is undefined.
 - **`tools/check/smoke.py` against 8781:** identical to the round's smoke-before.json (13 pages; the manga guide's old console error remains).
 - **Public drafts:** the Depot draft and the page of blanks load alongside the flag with no errors.
+- **After judging (winner fixes):** re-run at both sizes, with no errors.
+  - Mashing A at the postcard still feeds nothing (desktop and phone).
+  - The old save still CONTINUEs to (852, 783) with an identical save.
+  - The full truth flow still works.
+  - The kept-robin tell plays.
+  - The desktop landing shows the whole Robin.
 - **No fight** in this draft, so nothing can start a battle in EXPLORE TOWN.
 - **Before/after:** `unwritten/assets/drafts/r17-world-a/before-after/` (the public ride; the flagged ride at 9 am; drift 1; drift 2 on a phone).

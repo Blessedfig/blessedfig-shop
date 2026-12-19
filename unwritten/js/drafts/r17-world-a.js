@@ -117,7 +117,7 @@ const DRAFT_R17_WORLD_A = (() => {
   const TOWER = { x: 848, y: 786 }; // the Robin's tower (FURN.WT), base of the pedestal
   const LAND = [851, 779]; // the PLACES landing: the park's Graham Avenue edge, facing the tower and the Robin
   const CARD = [850, 781]; // the postcard in the snow
-  const GHOST = { x: 852.8, y: 784 }; // where the drawing stands (between the Robin's tower and the Waterworks)
+  const GHOST = { x: 852.8, y: 785.5 }; // where the drawing stands (between the Robin's tower and the Waterworks)
   const SCHOOL = [863, 775]; // North Elementary's door on Graham (the game's own door cell)
   const PARK = { x0: 830, x1: 853, y0: 779, y1: 799 };
   const near = (x, y) => x >= 822 && x <= 880 && y >= 766 && y <= 806;
@@ -254,7 +254,10 @@ const DRAFT_R17_WORLD_A = (() => {
         '(Stand-in.) "Night, when nobody\'s using it, it fills back up. Day, it comes down. Up and down, all winter. Water that sits still up there is the kind that freezes."',
         '(Stand-in.) "Put your hand on it sometime. Cold all the way through, December to March. That\'s the water in it."',
       ],
-      third: () => ['(Stand-in.) "The old one? Hundred and fifty thousand gallons. This one\'s two hundred. Nothing wrong with the old one but it was ninety-some years old."'],
+      third: () => [
+        '(Stand-in.) "The old one? Hundred and fifty thousand gallons. This one\'s two hundred. Nothing wrong with the old one but it was ninety-some years old."',
+        '(Stand-in.) "City kept its robin, you know. The one on the south side. And the roof, and some of the legs. Going to make a pavilion out of them someday, with a plaque. Where, nobody\'s said yet."',
+      ],
       spell: () => ['(Stand-in.) He glances at the drawing standing beside the tower, then goes back to work. "Water\'s still got to go out," he says, to nobody in particular.'],
     },
     gp: {
@@ -271,7 +274,7 @@ const DRAFT_R17_WORLD_A = (() => {
             : [
                 '(Stand-in.) He stands at the edge of the park with his back to the Robin\'s tower, looking across Graham at where the old one stood.',
                 '(Stand-in.) "Right over there. Four legs and a pointed hat. I could see it from my mother\'s kitchen window when I was smaller than you."',
-                '(Stand-in.) "They took it down. Put up the ball." He doesn\'t turn around to look at it.',
+                '(Stand-in.) "Had a robin on it too, south side, looking at town. They took it down. Put up the ball." He doesn\'t turn around to look at it.',
               ],
       again: () =>
         S().told
@@ -284,9 +287,9 @@ const DRAFT_R17_WORLD_A = (() => {
             ],
       third: () =>
         S().told
-          ? ['(Stand-in.) "Nineteen-thirty, the old one went up. Older than me, and it went first." He doesn\'t sound sad about it, exactly.']
+          ? ['(Stand-in.) "Ninety-some years, the old one. Older than me, and it went first." He doesn\'t sound sad about it, exactly.']
           : [
-              '(Stand-in.) "Nineteen-thirty, the old one went up. A hundred and fifty thousand gallons. Older than me, and it went first."',
+              '(Stand-in.) "Ninety-some years that old one stood. A hundred and fifty thousand gallons. Older than me, and it went first."',
               '(Stand-in.) "My mother\'s verse, for when you were lost: \'I will lift up mine eyes unto the hills.\'" A short laugh. "Hills. In Antigo. We had the tower."',
             ],
       spell: () => ['(Stand-in.) He stands with his cap in his hands, looking up at the drawing. He has been standing like that a long time.'],
@@ -367,6 +370,17 @@ const DRAFT_R17_WORLD_A = (() => {
             { t: 'Let it be', f: () => (DLG = null) },
             { t: 'Ask: "Okay if I tell your grandpa what you said?"', f: askGirl },
           ]);
+        // the utility man's third talk: the city kept the old tower's robin (a public fact, no one's confidence)
+        if (id === 'op' && s.talks.op >= 3) {
+          s.k.kept = 1;
+          save();
+        }
+        // the old man, once you know they kept it: a public fact, yours to tell
+        if (id === 'gp' && s.k.kept && !s.k.keptTold && !(s.k.gok && !s.told))
+          return ask(nm + '.', [
+            { t: 'Let him be', f: () => (DLG = null) },
+            { t: 'Tell: "The city kept its robin. And the roof."', f: tellKept },
+          ]);
         // the old man, once she has said yes
         if (id === 'gp' && s.k.gok && !s.told)
           return ask(nm + '.', [
@@ -377,6 +391,16 @@ const DRAFT_R17_WORLD_A = (() => {
         note(e);
       }
     });
+  }
+  function tellKept() {
+    const s = S();
+    s.k.keptTold = 1;
+    save();
+    say([
+      [P.gp.name, '(Stand-in.) "...Kept it?"'],
+      ['', '(Stand-in.) He is quiet for a while, looking across Graham.'],
+      [P.gp.name, '(Stand-in.) "A pavilion." He nods slowly. "Well. Somebody down there has some sense." He puts his hands in his pockets and stays a while longer, looking across Graham.'],
+    ]);
   }
   function askGirl() {
     const s = S();
@@ -879,7 +903,7 @@ const DRAFT_R17_WORLD_A = (() => {
       F(K, x + 7, y + 4, 1, 3);
     } else F('#d8d0c0', x + 2, y + 3, 8, 1);
   }
-  // the drawing: the old tower on four legs, in ink on the air (the old proportions from furniture.js drawTower, 34 m)
+  // the drawing: the old tower on four legs, in ink on the air, about 155 ft (47 m) tall (WJFW), the tank and hat as furniture.js drawTower draws them
   function drawGhost() {
     const s = S(),
       n = fed();
@@ -906,7 +930,7 @@ const DRAFT_R17_WORLD_A = (() => {
     const m = v => Math.round(v * PM * sc);
     const x = Math.round(GHOST.x * T),
       y = Math.round(GHOST.y * T),
-      H = m(34),
+      H = m(47),
       tw = m(3.6),
       tb = m(5.4),
       th = m(5.5),
@@ -1101,6 +1125,20 @@ const DRAFT_R17_WORLD_A = (() => {
     }
     return next(dir);
   });
+  // the desktop view is 9 rows tall and the tower about 13: near the landing the camera eases up about two rows, so the
+  // whole Robin shows (phones see the whole tower anyway). Only under the flag, only here.
+  let CAM_UP = 0;
+  extend('camFollow', function (next) {
+    const r = next();
+    try {
+      const want = typeof G !== 'undefined' && G && !G.inside && mode === 'walk' && SH / T < 12 && G.x >= 845 && G.x <= 857 && G.y >= 777 && G.y <= 783 ? 1.9 : 0;
+      CAM_UP += Math.max(-0.08, Math.min(0.08, want - CAM_UP));
+      if (CAM_UP > 0.001) camY = Math.max(0, camY - CAM_UP);
+    } catch (e) {
+      note(e);
+    }
+    return r;
+  });
   // the PLACES ride: the park's Graham Avenue edge, facing the tower, with the Robin in view
   extend('rideTo', function (next, p) {
     const r = next(p);
@@ -1138,7 +1176,7 @@ const DRAFT_R17_WORLD_A = (() => {
       if (typeof setMode === 'function') setMode('walk');
       return true;
     },
-    _dbg: { P, LIVE, here, visible, held, talk, cardLook, towerLook, touch, truth, lesser, readIt, standIt, askGirl, tellGrandpa, playMeet, stepPeople },
+    _dbg: { P, LIVE, here, visible, held, talk, cardLook, towerLook, touch, truth, lesser, readIt, standIt, askGirl, tellGrandpa, tellKept, playMeet, stepPeople },
   });
   Object.defineProperty(D, 'drift', {
     get: () => fed(),
