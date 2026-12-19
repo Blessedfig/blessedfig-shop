@@ -152,9 +152,11 @@ CR.name = 'Eli';
 MODES.create = {
   enter() {
     CR.row = 0;
+    CR.typing = false;
     if (!CR_PLAY.includes(CR.play)) CR.play = 'story';
   },
   update() {
+    if (CR.row !== 1) CR.typing = false; // a name being typed ends when the cursor leaves NAME (screens.js)
     const rowsN = 5;
     if (pressed.up) CR.row = (CR.row + rowsN - 1) % rowsN;
     if (pressed.down) CR.row = (CR.row + 1) % rowsN;
