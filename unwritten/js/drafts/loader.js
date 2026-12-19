@@ -44,3 +44,15 @@ const DRAFT_ON = (function () {
   document.write('<script src="js/drafts/' + id + '.js"><\/script>');
   return id;
 })();
+// ---------- Drafts Christian has made public ----------
+// Christian, Dec 19, 2026: "Go for it on the drafts." These load for every player, with or without a flag. Each one
+// reaches the player in the town itself (no title-screen entry), keeps its own state in its own localStorage key tied
+// to the save, and never writes the game's save. The title-screen testers' doors they carry are hidden by public.js,
+// except when that same draft is opened by its own flag. Remove an id here to take it out of the public game again.
+const DRAFTS_PUBLIC = ['r12-world-inner', 'r16-story-shadow'];
+(function () {
+  DRAFTS_PUBLIC.forEach(function (id) {
+    if (id !== DRAFT_ON && Object.prototype.hasOwnProperty.call(DRAFTS, id)) document.write('<script src="js/drafts/' + id + '.js"><\/script>');
+  });
+  document.write('<script src="js/drafts/public.js"><\/script>');
+})();
