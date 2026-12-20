@@ -875,7 +875,7 @@ const TF_KIND = {
     'The hospital serves the whole county.',
   ],
   fuel: ['{pl} is handy if you need a snack for the road.', 'Lots of trucks stop at {pl}.'],
-  food: ['Something always smells good near {pl}.', '@day|I can smell lunch from here.'],
+  food: ['Something always smells good near {pl}.', '@pm|I can smell lunch from here.'],
   camp: ['Campers come up from all over in summer.', '@leafout,early,summer,late|You can hear loons from the campground some nights.'],
   pool: ['@early,summer|On hot days you can hear the splashing from a block away.'],
   dog: ['Dogs run free in there. Best place to meet folks. Dogs first, names later.'],
