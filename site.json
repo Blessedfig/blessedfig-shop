@@ -1,0 +1,14 @@
+{
+  "updated": "2026-12-20",
+  "sections": [
+    { "id": "bookjar", "t": "Book jar" },
+    { "id": "visit", "t": "Visit the shop" },
+    { "id": "shelves", "t": "On the shelves" },
+    { "id": "stay", "t": "Stay upstairs" },
+    { "id": "shop", "t": "Shop online" },
+    { "id": "explore", "t": "Explore Antigo" }
+  ],
+  "order": ["bookjar", "visit", "shelves", "stay", "shop", "explore"],
+  "hidden": [],
+  "notice": { "text": "", "link": "", "until": "" }
+}
