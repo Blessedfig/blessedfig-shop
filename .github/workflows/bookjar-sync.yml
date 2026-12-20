@@ -1,0 +1,47 @@
+# Book jar robot: every 30 minutes, reads Shopify "Book jar" orders and updates
+# bookjar/jar.json (tally + approved slips). See scripts/bookjar_sync.py for the rules.
+# Needs repository secrets SHOPIFY_SHOP, SHOPIFY_CLIENT_ID, SHOPIFY_CLIENT_SECRET
+# (a Shopify Dev Dashboard app with read_orders, installed on the store).
+name: Book jar sync
+on:
+  schedule:
+    - cron: '7,37 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: bookjar-sync
+  cancel-in-progress: false
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Skip until the Shopify secrets are added
+        id: ready
+        env:
+          SHOPIFY_CLIENT_ID: ${{ secrets.SHOPIFY_CLIENT_ID }}
+        run: |
+          if [ -z "$SHOPIFY_CLIENT_ID" ]; then echo "No Shopify secrets yet, nothing to do."; echo "go=no" >> "$GITHUB_OUTPUT"; else echo "go=yes" >> "$GITHUB_OUTPUT"; fi
+      - name: Read Book jar orders
+        if: steps.ready.outputs.go == 'yes'
+        env:
+          SHOPIFY_SHOP: ${{ secrets.SHOPIFY_SHOP }}
+          SHOPIFY_CLIENT_ID: ${{ secrets.SHOPIFY_CLIENT_ID }}
+          SHOPIFY_CLIENT_SECRET: ${{ secrets.SHOPIFY_CLIENT_SECRET }}
+        run: python3 scripts/bookjar_sync.py
+      - name: Save and republish the site
+        if: steps.ready.outputs.go == 'yes'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet -- bookjar/; then echo "Jar unchanged."; exit 0; fi
+          git config user.name "Book jar robot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add bookjar/jar.json bookjar/jar-orders.json
+          git commit -m "Book jar: update tally from Shopify"
+          git push
+          # pushes made with the workflow token don't start a Pages build by themselves
+          gh api -X POST "repos/${GITHUB_REPOSITORY}/pages/builds" || echo "Pages build request failed; the next push will publish it."

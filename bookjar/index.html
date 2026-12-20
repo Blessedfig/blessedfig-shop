@@ -69,6 +69,16 @@ a{color:inherit}
 .any input:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
 .any .ruler{min-width:110px;border:0;cursor:pointer}
 .small{font-size:1.05rem;opacity:.92}
+.slipform{box-sizing:border-box;width:100%;min-width:0;max-width:560px;margin:10px auto 4px;padding:14px 16px;background:rgba(0,0,0,.16);border:2px dashed rgba(244,241,232,.55);border-radius:8px;text-align:left}
+.slipform legend{font-family:"Schoolbell",cursive;font-size:1.5rem;padding:0 6px}
+.slipform .opt{display:flex;align-items:center;gap:10px;min-height:44px;font-size:1.1rem;cursor:pointer}
+.slipform input[type=radio]{width:22px;height:22px;accent-color:var(--yellow)}
+.slipform input[type=text],.slipform textarea{display:block;width:100%;box-sizing:border-box;margin:4px 0 8px;padding:8px 10px;font:inherit;font-size:1.1rem;color:var(--chalk);background:rgba(0,0,0,.18);border:2px solid rgba(244,241,232,.6);border-radius:6px}
+.slipform textarea{min-height:70px;resize:vertical}
+.slipform input:focus-visible,.slipform textarea:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+.slipform label.f{display:block;margin-top:8px;font-size:1.05rem}
+.slipform .count{float:right;opacity:.8;font-size:.95rem}
+.slipform [hidden]{display:none}
 .est{margin:8px auto 0;max-width:420px;text-align:center;font-family:"Schoolbell",cursive;font-size:1.45rem;line-height:1.3}
 .est b{color:var(--yellow)}
 .est small{display:block;font-family:inherit;font-size:1rem;opacity:.85}
@@ -150,10 +160,22 @@ a{color:inherit}
 
     <div class="give">
       <h2>Chip in</h2>
+      <fieldset class="slipform" id="slipform">
+        <legend>Your slip on the board</legend>
+        <label class="opt"><input type="radio" name="who" value="anon" checked> Keep me anonymous</label>
+        <label class="opt"><input type="radio" name="who" value="name"> Put my name on my slip</label>
+        <div id="namebox" hidden>
+          <label class="f" for="slipname">Name for the slip</label>
+          <input id="slipname" type="text" maxlength="40" autocomplete="name" placeholder="Like: The Smith family">
+        </div>
+        <label class="f" for="slipnote">A note for the board (optional) <span class="count" id="notecount">0/120</span></label>
+        <textarea id="slipnote" maxlength="120" placeholder="Like: Happy reading, Antigo!"></textarea>
+        <p class="small">We read every slip before it goes up. Please leave out kids' names.</p>
+      </fieldset>
       <div class="rulers">
-        <a class="ruler" href="https://shop.blessedfigtree.com/cart/53915243544858:1?channel=buy_button">$5</a>
-        <a class="ruler" href="https://shop.blessedfigtree.com/cart/53915243807002:1?channel=buy_button">$10</a>
-        <a class="ruler" href="https://shop.blessedfigtree.com/cart/53915243839770:1?channel=buy_button">$25</a>
+        <a class="ruler" data-v="53915243544858" href="https://shop.blessedfigtree.com/cart/53915243544858:1?channel=buy_button">$5</a>
+        <a class="ruler" data-v="53915243807002" href="https://shop.blessedfigtree.com/cart/53915243807002:1?channel=buy_button">$10</a>
+        <a class="ruler" data-v="53915243839770" href="https://shop.blessedfigtree.com/cart/53915243839770:1?channel=buy_button">$25</a>
       </div>
       <form class="any" id="any" action="https://shop.blessedfigtree.com/cart/53928342585626:1" method="get">
         <label for="amt">Any amount</label>
@@ -235,10 +257,30 @@ a{color:inherit}
 (function(){
   var el = document.getElementById('jar');
   // any amount: the $1 variant with the quantity set to the dollars (Shopify cart permalink, works while the store is locked)
+  // slip choices ride along as cart attributes; they show in the order's Notes in Shopify admin,
+  // and the jar robot (.github/workflows/bookjar-sync.yml) turns them into a slip waiting for the owner's OK.
+  var nameBox = document.getElementById('namebox'), nameIn = document.getElementById('slipname'), noteIn = document.getElementById('slipnote');
+  Array.prototype.forEach.call(document.querySelectorAll('input[name=who]'), function(r){
+    r.addEventListener('change', function(){ var on = r.value === 'name' && r.checked; if (r.checked) { nameBox.hidden = !on; if (on) nameIn.focus(); } });
+  });
+  noteIn.addEventListener('input', function(){ document.getElementById('notecount').textContent = noteIn.value.length + '/120'; });
+  function clean(t, n){ return String(t || '').replace(/[\u0000-\u001f]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, n); }
+  function go(variant, qty){
+    var named = document.querySelector('input[name=who]:checked').value === 'name' && clean(nameIn.value, 40);
+    var q = ['channel=buy_button', 'ref=bookjar',
+      'attributes%5BBook%20jar%20slip%5D=' + encodeURIComponent(named ? 'Name on slip' : 'Anonymous')];
+    if (named) q.push('attributes%5BName%20on%20slip%5D=' + encodeURIComponent(named));
+    var note = clean(noteIn.value, 120);
+    if (note) q.push('attributes%5BNote%20for%20the%20board%5D=' + encodeURIComponent(note));
+    location.href = 'https://shop.blessedfigtree.com/cart/' + variant + ':' + qty + '?' + q.join('&');
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.ruler[data-v]'), function(a){
+    a.addEventListener('click', function(e){ e.preventDefault(); go(a.getAttribute('data-v'), 1); });
+  });
   document.getElementById('any').addEventListener('submit', function(e){
     e.preventDefault(); var n = Math.round(+document.getElementById('amt').value);
     if (!(n >= 1 && n <= 10000)) { document.getElementById('amt').focus(); return; }
-    location.href = 'https://shop.blessedfigtree.com/cart/53928342585626:' + n + '?channel=buy_button';
+    go('53928342585626', n);
   });
   var list = document.getElementById('slips');
   function money(n){ return '$' + (+n || 0).toLocaleString('en-US', {maximumFractionDigits: 2}); }
