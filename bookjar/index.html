@@ -69,6 +69,9 @@ a{color:inherit}
 .any input:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
 .any .ruler{min-width:110px;border:0;cursor:pointer}
 .small{font-size:1.05rem;opacity:.92}
+.est{margin:8px auto 0;max-width:420px;text-align:center;font-family:"Schoolbell",cursive;font-size:1.45rem;line-height:1.3}
+.est b{color:var(--yellow)}
+.est small{display:block;font-family:inherit;font-size:1rem;opacity:.85}
 /* chalk tray with chalk and an eraser */
 .tray{position:absolute;left:-22px;right:-22px;bottom:-22px;height:30px;background:linear-gradient(var(--wood3),var(--wood2));border-radius:0 0 6px 6px;box-shadow:0 6px 10px rgba(0,0,0,.25)}
 .tray i{position:absolute;bottom:14px;height:9px;border-radius:4px}
@@ -126,7 +129,7 @@ a{color:inherit}
     <p class="lede">Any kid who wants a book and can't pay for it <b>gets one.</b> No forms. No questions.</p>
 
     <div class="grid">
-      <div id="jar" aria-live="polite"></div>
+      <div><div id="jar" aria-live="polite"></div><p class="est" id="est" hidden></p></div>
       <div>
         <ol class="steps">
           <li><span class="n" aria-hidden="true">1</span><span>You put money in the jar, online or at our counter. That's the part that matters.</span></li>
@@ -224,7 +227,17 @@ a{color:inherit}
     y.innerHTML = '<b>Your slip goes here</b><span>Be the reason the next kid walks out with a book.</span>';
     list.appendChild(y);
   }
-  function draw(d){ el.innerHTML = window.SSJarGraphic.jarSVG({inn:d.given, out:d.spent, books:d.books, theme:'chalk', bare:true}); slips(d.slips);
+  // rough count: what's left in the jar / a $9.99 manga plus Antigo's 5.5% sales tax
+  function estimate(d){
+    var e = document.getElementById('est'), left = (+d.given || 0) - (+d.spent || 0), n = Math.floor(left / 10.54);
+    if (n < 2) { e.hidden = true; return; }
+    e.textContent = ''; e.appendChild(document.createTextNode('That\u2019s enough for about '));
+    var b = document.createElement('b'); b.textContent = n + ' books'; e.appendChild(b);
+    e.appendChild(document.createTextNode(' for kids.'));
+    var sm = document.createElement('small'); sm.textContent = 'Our guess, based on a $9.99 manga plus sales tax. Picture books and chapter books vary.'; e.appendChild(sm);
+    e.hidden = false;
+  }
+  function draw(d){ estimate(d); el.innerHTML = window.SSJarGraphic.jarSVG({inn:d.given, out:d.spent, books:d.books, unit:10, theme:'chalk', bare:true}); slips(d.slips);
     if (d.updated) document.getElementById('upd').textContent = 'Tally updated ' + new Date(d.updated + 'T12:00:00').toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'}); }
   draw({given:20, spent:0, books:0, slips:[{no:'BJ-0001', date:'2026-12-11', amount:20, note:'The neighbor who started it all. The first gift in the jar.'}]});
   fetch('jar.json', {cache:'no-store'}).then(function(r){ return r.json(); }).then(draw).catch(function(){});
