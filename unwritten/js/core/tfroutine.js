@@ -130,7 +130,7 @@ const RT = {
     vstay: [4, 14],
     browse: [0.3, 0.75, 1], // downtown: strolls from shop to shop a day (cumulative odds of 0, 1, 2)
     browseWE: [0.05, 0.35, 1], // the same on Saturday and Sunday
-    bmin: [45, 120], // a stroll's length, minutes
+    bmin: [60, 150], // a stroll's length, minutes
     bstay: [0.3, 1.5], // minutes in each shop on a stroll
   });
   // downtown Antigo's shopping blocks (Fifth Avenue from Lincoln to Superior and a block each side), in cells

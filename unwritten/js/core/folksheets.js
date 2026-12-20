@@ -109,11 +109,109 @@ function tfsLoad() {
       TFS.push(d);
     };
     im.src = 'assets/townfolk/' + d.id + '.png';
+    if (TFS_MASKED.includes(d.id)) {
+      const mk = new Image();
+      mk.onload = () => {
+        const c = document.createElement('canvas');
+        c.width = mk.width;
+        c.height = mk.height;
+        const g = c.getContext('2d');
+        g.drawImage(mk, 0, 0);
+        const D = g.getImageData(0, 0, c.width, c.height).data,
+          M = new Uint8Array(c.width * c.height);
+        for (let i = 0; i < M.length; i++) M[i] = D[i * 4];
+        d.mask = M;
+        d.var = {};
+      };
+      mk.src = 'assets/townfolk/' + d.id + '_mask.png';
+    }
   }
+}
+// Dec 20 (Christian, on a lot full of the same woman: "Theres too many people wearing the same things"): the winter
+// sheets now come in 48 outfits each. A garment mask per sheet (assets/townfolk/<id>_mask.png, red channel: 1 coat,
+// 2 hat and matching mittens, 3 scarf) says which pixels are clothes, so skin, hair, outline and boots never change;
+// each garment is moved to a colour from the palettes below, keeping its own shading. Outfit 0 is the sheet as drawn.
+const TFS_MASKED = ['winter_w', 'winter_m', 'winter_ew', 'winter_em', 'winter_c'],
+  TFS_OUTFITS = 48,
+  TFS_COAT = ['#3a4470', '#3a5a3a', '#6a2a34', '#4a4a50', '#a07a4a', '#9a3030', '#5a3a60', '#2a5a60', '#a08a3a', '#5e4232', '#4a5e80', '#5a5a34'],
+  TFS_ACC = ['#e8dcc0', '#b03838', '#3a7a3a', '#8a8a88', '#c8a040', '#4060a0', '#7a4a8a', '#c8703a', '#d8d8d4', '#c87890', '#3a8a88', '#7a5238'];
+function tfsHls(hex) {
+  return tfsHls3(parseInt(hex.slice(1, 3), 16) / 255, parseInt(hex.slice(3, 5), 16) / 255, parseInt(hex.slice(5, 7), 16) / 255);
+}
+function tfsHls3(r, g, b) {
+  const mx = Math.max(r, g, b),
+    mn = Math.min(r, g, b),
+    l = (mx + mn) / 2,
+    d = mx - mn;
+  if (!d) return [0, l, 0];
+  const s = l > 0.5 ? d / (2 - mx - mn) : d / (mx + mn);
+  let h = mx === r ? ((g - b) / d + (g < b ? 6 : 0)) : mx === g ? (b - r) / d + 2 : (r - g) / d + 4;
+  return [h / 6, l, s];
+}
+function tfsRgb(h, l, s) {
+  if (!s) return [l, l, l];
+  const q = l < 0.5 ? l * (1 + s) : l + s - l * s,
+    p = 2 * l - q,
+    f = t => {
+      t = (t + 1) % 1;
+      return t < 1 / 6 ? p + (q - p) * 6 * t : t < 1 / 2 ? q : t < 2 / 3 ? p + (q - p) * (2 / 3 - t) * 6 : p;
+    };
+  return [f(h + 1 / 3), f(h), f(h - 1 / 3)];
+}
+const TFS_LRU = []; // outfit canvases kept, oldest first (each is a whole sheet, so keep a few dozen at most)
+function tfsOutfit(d, v) {
+  const key = v;
+  if (d.var[key]) return d.var[key];
+  const c = document.createElement('canvas');
+  c.width = d.im.width;
+  c.height = d.im.height;
+  const g = c.getContext('2d');
+  g.drawImage(d.im, 0, 0);
+  const D = g.getImageData(0, 0, c.width, c.height),
+    p = D.data,
+    M = d.mask,
+    tg = [null, tfsHls(TFS_COAT[v % 12]), tfsHls(TFS_ACC[(((v / 12) | 0) * 5 + v * 7) % 12]), tfsHls(TFS_ACC[(v * 5 + 3) % 12])];
+  if (M && M.length * 4 === p.length) {
+    const sum = [0, [0, 0, 0], [0, 0, 0], [0, 0, 0]]; // mean lightness and saturation of each garment
+    for (let i = 0; i < M.length; i++) {
+      const k = M[i];
+      if (!k || !p[i * 4 + 3]) continue;
+      const [, l, s] = tfsHls3(p[i * 4] / 255, p[i * 4 + 1] / 255, p[i * 4 + 2] / 255);
+      sum[k][0] += l;
+      sum[k][1] += s;
+      sum[k][2]++;
+    }
+    for (let i = 0; i < M.length; i++) {
+      const k = M[i];
+      if (!k || !p[i * 4 + 3] || !sum[k][2]) continue;
+      const [, l, s] = tfsHls3(p[i * 4] / 255, p[i * 4 + 1] / 255, p[i * 4 + 2] / 255),
+        ml = sum[k][0] / sum[k][2],
+        ms = Math.max(sum[k][1] / sum[k][2], 0.05),
+        [th, tl, ts] = tg[k],
+        L = Math.min(0.97, Math.max(0.03, tl + (l - ml) * 0.9)),
+        S = Math.min(1, Math.max(0, ts * (0.6 + (0.4 * s) / ms))),
+        [r, gg, b] = tfsRgb(th, L, S);
+      p[i * 4] = r * 255;
+      p[i * 4 + 1] = gg * 255;
+      p[i * 4 + 2] = b * 255;
+    }
+    g.putImageData(D, 0, 0);
+  }
+  d.var[key] = c;
+  TFS_LRU.push([d, key]);
+  if (TFS_LRU.length > 40) {
+    const [od, ok] = TFS_LRU.shift();
+    delete od.var[ok];
+  }
+  return c;
 }
 tfsLoad();
 // clothes recolour: turn the hue of saturated colours outside the skin/hair/leather band
 function tfsVariant(d, v) {
+  if (d.mask) {
+    v = (((v | 0) % TFS_OUTFITS) + TFS_OUTFITS) % TFS_OUTFITS;
+    return v ? tfsOutfit(d, v) : d.im;
+  }
   v = (((v | 0) % 4) + 4) % 4; // Nov 27: a negative name hash gave v = -3, no hue turn, and a crash that froze the game (the librarian)
   if (!v) return d.im;
   if (d.var[v]) return d.var[v];
@@ -183,7 +281,7 @@ function tfsPick(n) {
   if (!c.length) c = ok.filter(d => d.fl.includes(n.fl));
   if (!c.length && se === 'winter') c = ok.filter(d => d.any); // in winter everyone in town wears a coat
   const d = c.length ? c[n.seed % c.length] : null;
-  n._tfs = d ? { d, v: (n.seed >> 3) % 4 } : null;
+  n._tfs = d ? { d, v: TFS_MASKED.includes(d.id) ? (n.seed * 2654435761 >>> 7) % TFS_OUTFITS : (n.seed >> 3) % 4 } : null;
   n._tfsSe = se;
   n._tfsN = TFS.length;
   return n._tfs;
