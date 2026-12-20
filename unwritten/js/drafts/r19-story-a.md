@@ -2,15 +2,23 @@
 
 Flag: `/unwritten/?draft=r19-story-a`. A servant of Daimon from heart theme 5 (claude/heart-themes-from-the-store.md): **the pull of hidden knowledge**, the Gnostic temptation. It is the wish to be one of the few who know, and to have secret, special knowledge and mastery over it. Drift stage 2 (uncanny). It stands at one real public place: the Antigo Public Library, 617 Clermont Street, in December. No faith, folk practice or tradition is the villain. The folk custom in it (opening the window after a death) is honoured. The shelf's only power is the pull to make something special by keeping it secret, and it is undone by knowledge that is common.
 
-**Every line of story, NPC, voice and battle text is a stand-in for Christian to rewrite.** Dialog lines carry "(Stand-in.)", which the game strips in view. Battle lines sit under `/* STAND-IN */` comments in `r19-story-a.js`. Every line is listed at the end of this file (227 strings). THE SECRET SHELF and THE FEW are working titles. Daimon is never named, and nobody is named.
+**Every line of story, NPC, voice and battle text is a stand-in for Christian to rewrite.** Dialog lines carry "(Stand-in.)", which the game strips in view. Battle lines sit under `/* STAND-IN */` comments in `r19-story-a.js`. Every line is listed at the end of this file (253 strings, the judges' changes included). THE SECRET SHELF and THE FEW are working titles. Daimon is never named, and nobody is named.
+
+## The judges' changes (round 19, after the win)
+1. **He is seen whole in the fight at 1280.** The plain box ("A SEALED BOOK: …", "SOMEBODY ASKS: …") now runs from the left edge and stops short of him (`drawBoard`: it ends at `fx + 62`, he stands at `fx + 66`), so his boots show. At 390 the box sits under the field, as before.
+2. **The loss is in the aisle.** "You're sitting at one of the reading tables. Somebody has set a cup of water by your hand." now shows the aisle backdrop (`paintAisle`), the grey shelf with him at it, and the near edge of a reading table with a paper cup of water on it, above the dialogue box. LEAVE shows the same aisle and table, without the cup. Only the win shows Clermont Street.
+3. **The cursor opens on QUESTION,** which is never the right answer in either movement, so its place gives nothing away. Mashing A keeps questioning the shelf, which only takes it deeper: 0/20, alone and with two (table below).
+4. **Two faith traditions, each shown by an act** (folded in from r19-story-b, adapted, credited below): a Muslim mother holding the library door while her daughter reads the hours on it out loud; and an old man reading his wife the weather page and the church bulletin, then the bulletin's list of the sick, one at a time, while she says each name after him. Neither teaches. No tradition is anyone's villain, and the held ones still have none named.
+5. **"Ask him to teach you"** (from r19-story-b): from the third talk with the young man on. He tells it out loud from the start, and it takes about a minute: "Huh. It sounded bigger back there." If you asked, the ending changes one line: he holds the grey book out to you first ("You asked"), and you open it on the road atlas.
+6. **Every folded-in line is listed as a stand-in** in "Folded in from r19-story-b" below, marked as kept or adapted, and in the full list at the end.
 
 ## How to reach it
 - **MAP > PLACES > Antigo Public Library.** The ride stops at the door (the game's own landing), and one step in enters the library. Under the flag, the entry line adds: "At the far end of the middle aisle, one shelf is darker than the others." Walk straight up the middle aisle from the door to the back wall.
 - **Testers:** under the flag the title screen gets **THE SECRET SHELF**, with Back (first), Alone at level 1, Two at level 1, and My own party (only with a save). Nothing is saved, and party, bag and levels are put back afterwards.
 - **Previews** (people keep the library's real hours; the shelf keeps none):
-  - `&hour=15.5&day=tue`: after school. The young man, the old man and his grandson, and the woman in the 300s.
-  - `&hour=11.5&day=tue`: a morning. The man with the flyers and the two women at the computer.
-  - `&hour=12&day=sat`: Saturday, 10 to 2. Everyone except the man with the flyers.
+  - `&hour=15.5&day=tue`: after school. The young man, the old man and his grandson, the woman in the 300s, the mother and daughter by the door, and the couple with the paper.
+  - `&hour=11.5&day=tue`: a morning. The man with the flyers, the two women at the computer, and the couple with the paper.
+  - `&hour=12&day=sat`: Saturday, 10 to 2. Everyone except the man with the flyers and the couple.
   - `&hour=12&day=sun`: closed. The shelf only: "The library is closed. Its lights are low. The grey shelf's aren't."
 - **Without the flag** nothing changes. `r19-story-a.js` is never requested, `window.DRAFT_R19_STORY_A` is undefined, the title shows NEW GAME and ALMANAC, and the library is the game's own.
 
@@ -40,12 +48,16 @@ Flag: `/unwritten/?draft=r19-story-a`. A servant of Daimon from heart theme 5 (c
 | A woman in the 300s (about 60) | the aisle under 306.9 | weekdays 10 to 6; Saturday | stands in front of the shelf without reading it |
 | A man with a stack of flyers (about 45) | by the desk | weekdays 11 to 3 | hands you a church's Christmas Day dinner flyer, "Anybody can come. You don't have to be anything. … Take two. Give one away." (no church named) |
 | A woman at the computer (elder) and her neighbour | the side-wall computers | weekdays 9 to noon; Saturday | the neighbour teaches; the elder finds the book herself ("It says it's on the shelf. That means I can just go get it.") |
+| A mother holding the door (adult, a blue headscarf) | just inside the front door, beside it, never in the doorway | after school (3:30 on school days, 10 on days off) to 6; Saturday | holds the door for whoever is behind her; nods at her daughter, who reads the hours out loud |
+| Her daughter (about 8, a stack of books) | beside her | the same | "These are all due back. I read them all. Two twice." / "Mama says the first word was Read. The first word that came to the Prophet, peace be upon him. So we come every week." |
+| A man reading the paper to his wife (elder) | a reading table, two over and one row down from the old man's | weekdays 10 to 4 | reads her the weather and the church bulletin, then the list of the sick one name at a time, waiting while she says each one after him; asks "What do your knees say this year?" |
+| His wife (elder) | across the table from him | the same | "I can read it myself. I just like it better in his voice." |
 | The game's own librarian | the desk | always | adds two questions under the flag; at the second ("That's the back wall. The community board's there."), she frowns as if she's lost her place in a book |
 
-Only the man with the flyers carries a tradition (his unnamed church). He acts and does not teach. The held ones have no tradition named.
+Three people carry a tradition, and each is shown by what they do, not by a teaching: the man with the flyers (his unnamed church's Christmas Day dinner), the mother holding the door (Muslim; the one sentence about it is her daughter's, about why they come every week), and the man reading his wife the church bulletin's list of the sick. The held ones have no tradition named.
 
 ## The fight (THE STORY only): a rule you read, then it has only him left
-LEAVE is first in every menu and always works ("You step back from the end of the aisle. The shelf doesn't follow."). The other rows are the game's own commands, shuffled every turn: QUESTION, LISTEN, REFLECT, CITE SOURCE and RECOMMEND. The cursor always opens on LISTEN, so its place gives nothing away. Mashing A listens to the shelf every turn, which feeds it.
+LEAVE is first in every menu and always works ("You step back from the end of the aisle. The shelf doesn't follow."). The other rows are the game's own commands, shuffled every turn: QUESTION, LISTEN, REFLECT, CITE SOURCE and RECOMMEND. The cursor always opens on QUESTION, which is never the right answer, so its place gives nothing away. Mashing A questions the shelf every turn, which only takes it deeper. In the fight at 1280 the plain box stops short of the young man, so he is seen whole.
 
 - **Movement 1. RULE: "A SEALED BOOK: CITE SOURCE. SOMEBODY ASKS: RECOMMEND. Questions only take it deeper."** Each turn the shelf holds out one thing:
   - **A sealed book** takes CITE SOURCE. These are the three claims of secret knowledge ("WHAT THEY NEVER TELL YOU ABOUT THE LAKE", "THE REAL REASON FOR THE STREET NAMES", "ONLY ONE READER IN A THOUSAND…"), which open on blank pages, and the two held books:
@@ -61,11 +73,13 @@ LEAVE is first in every menu and always works ("You step back from the end of th
   - "It's not on the shelf, is it. It's just yes or no. Like everybody."
   - "…Okay. Yes."
 - **Every pop is a word.** Right answers read COMMON, its gains SECRET, your hurts APART and warmings WARMER.
-- **Losing is gentle:** "You're sitting at one of the reading tables. Somebody has set a cup of water by your hand. Nothing is lost."
+- **Losing is gentle:** "You're sitting at one of the reading tables. Somebody has set a cup of water by your hand. Nothing is lost." The picture is the aisle: the shelf with him at it, and the near edge of a reading table with a paper cup of water.
 - **EXPLORE TOWN never fights.** "Stay" isn't offered, and him offers "Stay a while" instead. The same rule plays out in words: somebody asks, a sealed book, him reaching, him plain. A wrong choice is a kind miss ("The shelf waits."), and you choose again. `start()` returns false.
 
 ## Integrated: put back on the open shelves, and let go
 "He closes the grey book. / He puts it back, between two others, and it's an ordinary book: a road atlas of Wisconsin, a few years out of date, with a number on its spine. / So are the rest of them. Every book on the grey shelf was always out on the open shelves somewhere, with a sticker and a number. / … the community board: a mitten drive, a lost cat, a free dinner on Christmas Day. / He takes the letter out of his coat… signs it on the counter, standing up. / 'Can I use the copier?' … 'My mom's going to want one.' / The lights blink twice. The library will close in fifteen minutes. / He holds the door for you on the way out. He goes left, toward Fifth. He doesn't look back." Then, outside: "Clermont Street, after closing… You can go home too. Or anywhere you like."
+
+If you asked him to teach you, the second line becomes: "He holds it out to you first. 'You asked,' he says. You open it: a road atlas of Wisconsin, a few years out of date, with a number on its spine. He puts it back, between two others."
 
 The wish to know is not destroyed. It goes back to its own size: a numbered book anyone can borrow. Daimon keeps you, and the game lets you go. After the solve, the end of the aisle is the back wall with the community board (drawn in code), every stack has its colours back, and the young man is gone. The old man, the boy and the woman each have a line for afterwards ("She said Grandma told everybody that, at every wake. So it was never just mine.").
 
@@ -90,7 +104,7 @@ The wish to know is not destroyed. It goes back to its own size: a numbered book
   - The held thing (a sealed book, an open book, him), the community board, the street front.
   - The people are the game's own look generator (`SPR.norm`/`SPR.draw`) with looks set here. No image files.
 - **Checked against earlier drafts:** no "The Emperor's New Clothes", 306.9, 567.9, grey shelf or THE FEW in any earlier draft. The library's 1897 rules, the 1905 opening and the newspaper archive (used by r2, r4 and r16) are not reused. Silt loam is in the game's own science lessons, which fits a fourth-grader knowing it.
-- **Ages and practice checked.** The young man is 19, clean-shaven, and works with his hands. The grandson is about 10 and always beside his grandfather. Nothing is romantic. The woman's custom is her grandmother's ("at every wake"); no faith is named for it. The flyer man's church is unnamed. No real church, business or person appears.
+- **Ages and practice checked.** The young man is 19, clean-shaven, and works with his hands. The grandson is about 10 and always beside his grandfather. Nothing is romantic. The woman's custom is her grandmother's ("at every wake"); no faith is named for it. The daughter by the door is about 8 and always beside her mother. The mother's headscarf is drawn with the game's own look generator (long hair in a scarf colour); no new art. The flyer man's church is unnamed. No real church, business or person appears.
 
 ## Sources (told in our own words)
 - Antigo Chamber of Commerce, library page: Antigo Public Library, 617 Clermont Street; Monday to Thursday 9 to 8, Friday 10 to 5:30, Saturday 10 to 2; "books, movies, … local newspapers, genealogy information". https://www.antigochamber.com/things-to-do/library/
@@ -105,13 +119,50 @@ The wish to know is not destroyed. It goes back to its own size: a numbered book
   - every person and their hours.
   The NRCS page says the soil was "first mapped in 1947", and the marker says it was identified in a 1933 survey. The game says neither.
 
+## Folded in from r19-story-b (credited; every line a stand-in)
+From r19-story-b (the frosted case on the library lawn, round 19's other Stories draft). Its people stood in Clermont Street; here they are inside the library, on open floor. "Kept" means word for word; "adapted" means changed to fit this draft.
+
+- **The mother holding the door** (B: "A mother holding the library door"):
+  - "A mother holding the door" (name; adapted)
+  - "She holds the door for whoever is behind her, and waits while her daughter gets her stack of books straight." (kept)
+  - "She nods at her daughter, who reads the hours on the door out loud, every word, to nobody in particular." (adapted: B's daughter reads "the sign")
+  - "She holds the door again. A man with a walker comes in out of the cold. Then she lets it close, slowly." (new here)
+  - "She holds the door. Somebody goes in." (kept)
+- **Her daughter** (B: "Her daughter, with a stack of books"):
+  - "Her daughter, with a stack of books" (name; kept)
+  - "These are all due back. I read them all. Two twice." (kept)
+  - "Mama says the first word was Read. The first word that came to the Prophet, peace be upon him. So we come every week." (adapted: in B the mother says "The first word that came down to the Prophet, peace be upon him, was Read." Here it is the daughter's, as the reason they come)
+  - "“Book drop for after hours.” See? I read it." (adapted from B's "Read the door, Mama said. …")
+- **The man reading the paper to his wife** (B: the same name):
+  - "A man reading the paper to his wife" (name; kept)
+  - "Paper says two inches tonight. Paper’s wrong half the time." (kept)
+  - "He reads her the whole weather page out loud, and then the church bulletin, because she left her glasses at home again." (kept)
+  - "He reads the list of the sick slowly, every one. After each, she says the name again, quietly, and he waits for her before he reads the next." (new here)
+  - "Then he folds the paper and asks her: “What do your knees say this year?” She tells him. He listens like it’s the news." (kept)
+  - "Her knees say a hard one. I believe her knees." (kept)
+- **His wife** (new here; in B she is spoken of, not met):
+  - "His wife" (name)
+  - "I can read it myself. I just like it better in his voice."
+  - "She puts her hand flat on the folded paper, and leaves it there."
+  - "My knees say a hard one. They’ve never been wrong yet."
+- **"Ask him to teach you"** (B's third talk with its young man at the glass):
+  - "The young man at the grey shelf." (menu title; adapted from "The young man at the glass.")
+  - "Ask him to teach you" (kept)
+  - "You ask him to teach you. What’s under everything. Just tell it to you, out loud, from the start." (adapted)
+  - "He opens his mouth. He starts with the lake, and the street names, and the reader in a thousand. It takes about a minute. Then he stops." (adapted: B's is "He opens his mouth. He starts. It takes about a minute. Then he stops.")
+  - "Huh. It sounded bigger back there." (adapted from "Huh. It sounded bigger in there.")
+  - "He looks at you, not at the shelf, for the first time." (adapted from "…not at the glass…")
+  - "He holds it out to you first. “You asked,” he says. You open it: a road atlas of Wisconsin, a few years out of date, with a number on its spine. He puts it back, between two others." (adapted from B's ending line, "On the walk he holds the book out to you first. 'You asked,' he says. …")
+
 ## Questions for Christian
 - The library is a real public building, and the shelf stands inside it. Is a wrongness inside the library fair to it? The librarian is kind and helpful throughout, and the library is what undoes the shelf.
 - Is the woman's custom (her grandmother opened the window after a death) all right in the game? It is shown as honoured and shared, never as the villain.
+- The mother holding the door is Muslim (her daughter says so in one sentence, with "peace be upon him"), and the man reads his wife the church bulletin's list of the sick. Are these two right as acts, and is one sentence about why they come too much or too little?
 - "The letter's from the electricians. The apprenticeship.": should his yes be a trade, school, the service, or left unnamed?
 
 ## Testing
 - **Desktop 1280x800 and phone 390x844** (isMobile, hasTouch), timezone America/Chicago. Zero page errors and zero console errors in every run below.
+  - **Re-run after the judges' changes (Dec 20),** every check below, at both sizes: the new people talked to twice each (and the young man three times, choosing "Ask him to teach you"; the ending then showed "You asked"); the fight at 1280 with him whole beside the plain box; the loss and LEAVE pictures in the aisle; the cursor opening on QUESTION (checked in the live fight, and mashing A lost). The LV1 table below is the re-run. A first re-run had one loss in 20 for "mostly reading, alone, no truths" (19/20); the second was 20/20.
   - **The library under the flag** (`&hour=15.5&day=tue`): every person talked to twice or three times; the librarian's two questions; the 300s found; a grey neighbour shelf; both books looked into (one with the fable, one with the truth); him.
   - **Fights:**
     - LEAVE, then back in the library;
@@ -129,7 +180,7 @@ The wish to know is not destroyed. It goes back to its own size: a numbered book
 |---|---|---|---|---|
 | Reading (the right one every turn) | 20/20 | 20/20 | 20/20 | 20/20 |
 | Mostly reading (1 wrong in 5) | 20/20 | 20/20 | 20/20 | 20/20 |
-| Mashing A | 0/20 | | 0/20 | |
+| Mashing A (the cursor opens on QUESTION) | 0/20 | | 0/20 | |
 | QUESTION only | 0/20 | | 0/20 | |
 | LISTEN only | 0/20 | | 0/20 | |
 | REFLECT only | 0/20 | | 0/20 | |
@@ -367,3 +418,29 @@ The wish to know is not destroyed. It goes back to its own size: a numbered book
 - (Test) The secret shelf, by flag. Who goes? Nothing is saved, and everything is put back after. (Stand-in.)
 - error: 
 - the Antigo Public Library, 617 Clermont Street (open Mon-Thu 9-8, Fri 10-5:30, Sat 10-2)
+- A mother holding the door
+- She holds the door for whoever is behind her, and waits while her daughter gets her stack of books straight.
+- She nods at her daughter, who reads the hours on the door out loud, every word, to nobody in particular.
+- She holds the door again. A man with a walker comes in out of the cold. Then she lets it close, slowly.
+- She holds the door. Somebody goes in.
+- Her daughter, with a stack of books
+- These are all due back. I read them all. Two twice.
+- Mama says the first word was Read. The first word that came to the Prophet, peace be upon him. So we come every week.
+- “Book drop for after hours.” See? I read it.
+- A man reading the paper to his wife
+- Paper says two inches tonight. Paper’s wrong half the time.
+- He reads her the whole weather page out loud, and then the church bulletin, because she left her glasses at home again.
+- He reads the list of the sick slowly, every one. After each, she says the name again, quietly, and he waits for her before he reads the next.
+- Then he folds the paper and asks her: “What do your knees say this year?” She tells him. He listens like it’s the news.
+- Her knees say a hard one. I believe her knees.
+- His wife
+- I can read it myself. I just like it better in his voice.
+- She puts her hand flat on the folded paper, and leaves it there.
+- My knees say a hard one. They’ve never been wrong yet.
+- The young man at the grey shelf.
+- Ask him to teach you
+- You ask him to teach you. What’s under everything. Just tell it to you, out loud, from the start.
+- He opens his mouth. He starts with the lake, and the street names, and the reader in a thousand. It takes about a minute. Then he stops.
+- Huh. It sounded bigger back there.
+- He looks at you, not at the shelf, for the first time.
+- He holds it out to you first. “You asked,” he says. You open it: a road atlas of Wisconsin, a few years out of date, with a number on its spine. He puts it back, between two others.

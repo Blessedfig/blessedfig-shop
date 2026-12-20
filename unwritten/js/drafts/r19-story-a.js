@@ -236,6 +236,48 @@ const DRAFT_R19A = (() => {
       second: ['Next week she’s showing me how to put things on hold. She already figured it out. Don’t tell her I said so.'],
       after: ['Go on. You know where it is.'],
     },
+    // Folded in from r19-story-b (the mother holding the door, her daughter, the man reading his wife the paper), adapted
+    // to the inside of the library. Each is shown by what they do. (Stand-in.)
+    mm: {
+      name: 'A mother holding the door',
+      at: 'door',
+      dir: 'left',
+      look: { age: 'adult', build: 1, skin: '#c99878', hair: '#2e5480', hs: 'long', top: 'coat', c1: '#1e3a5a', c2: '#4a74a4', pc: '#2a2a34', sh: '#2a2224' },
+      first: ['She holds the door for whoever is behind her, and waits while her daughter gets her stack of books straight.'],
+      second: ['She nods at her daughter, who reads the hours on the door out loud, every word, to nobody in particular.', 'She holds the door again. A man with a walker comes in out of the cold. Then she lets it close, slowly.'],
+      after: ['She holds the door. Somebody goes in.'],
+    },
+    lg: {
+      name: 'Her daughter, with a stack of books',
+      at: 'door2',
+      dir: 'down',
+      look: { age: 'kid', skin: '#c99878', hair: '#2a1e18', hs: 'ponytail', top: 'coat', c1: '#b04a4a', c2: '#f0d040', pc: '#3a4458', sh: '#2a2224' },
+      first: ['These are all due back. I read them all. Two twice.'],
+      second: ['Mama says the first word was Read. The first word that came to the Prophet, peace be upon him. So we come every week.'],
+      after: ['“Book drop for after hours.” See? I read it.'],
+    },
+    ln: {
+      name: 'A man reading the paper to his wife',
+      at: 'table3',
+      dir: 'left',
+      look: { age: 'elder', build: 2, skin: '#f2d0b0', hair: '#c8c4bc', hs: 'short', top: 'open', c1: '#5a4a3a', c2: '#c8b890', pc: '#3a3a44', sh: '#3a2a20', gl: 1, hold: 'book' },
+      first: ['Paper says two inches tonight. Paper’s wrong half the time.'],
+      second: [
+        'He reads her the whole weather page out loud, and then the church bulletin, because she left her glasses at home again.',
+        'He reads the list of the sick slowly, every one. After each, she says the name again, quietly, and he waits for her before he reads the next.',
+        'Then he folds the paper and asks her: “What do your knees say this year?” She tells him. He listens like it’s the news.',
+      ],
+      after: ['Her knees say a hard one. I believe her knees.'],
+    },
+    lw: {
+      name: 'His wife',
+      at: 'table4',
+      dir: 'right',
+      look: { age: 'elder', build: 1, skin: '#f2d0b0', hair: '#e8e4dc', hs: 'curly', top: 'coat', c1: '#6a7a5a', c2: '#d8d4cc', pc: '#4a4a5a', sh: '#2a2224' },
+      first: ['I can read it myself. I just like it better in his voice.'],
+      second: ['She puts her hand flat on the folded paper, and leaves it there.'],
+      after: ['My knees say a hard one. They’ve never been wrong yet.'],
+    },
   };
   const PEOPLE = Object.keys(P);
   const caught = id => !!(P[id].file && !S().undone[P[id].file] && !S().solved);
@@ -251,6 +293,8 @@ const DRAFT_R19A = (() => {
     if (id === 'wm') return d.sat || (h >= 10 && h < 18);
     if (id === 'cp') return !d.sat && h >= 11 && h < 15;
     if (id === 'pa' || id === 'pb') return d.sat || (h >= 9 && h < 12);
+    if (id === 'mm' || id === 'lg') return d.sat || (h >= (d.out ? 10 : 15.5) && h < 18); // after school, home by supper
+    if (id === 'ln' || id === 'lw') return !d.sat && h >= 10 && h < 16;
     return false;
   }
 
@@ -289,7 +333,14 @@ const DRAFT_R19A = (() => {
     if (tY > 0) {
       put('gf', tX + 2, tY);
       put('boy', tX - 1, tY);
+      // two tables over and one row down, the couple with the paper, across the table from each other
+      put('lw', tX + 9, tY + 3);
+      put('ln', tX + 12, tY + 3);
     }
+    // just inside the front door, beside it (never in the doorway): the mother holding it, her daughter beside her
+    const ey = F2.ey != null ? F2.ey : b.fy1;
+    put('mm', ex + 1, ey);
+    put('lg', ex + 2, ey);
     // the 300s: the second range of stacks from the left wall, ten rows in; she stands in the aisle under it
     const sy = fy0 + 9;
     let s0 = -1,
@@ -393,11 +444,12 @@ const DRAFT_R19A = (() => {
     if (id === 'boy' && n >= 2) s.found.soil = 1;
     save();
     if (s.solved && p.solved) return sa(p.solved.map(l => [p.name, l]));
-    if (p.file && !caught(id) && p.free) return sa(p.free.map(l => (/^(He|She) /.test(l) ? l : [p.name, l])));
+    if (p.file && !caught(id) && p.free) return sa(p.free.map(l => (acts(l) ? l : [p.name, l])));
     const L = n === 1 ? p.first : n === 2 ? p.second : p.after;
     // acts are told as plain narration; words as the person's own
-    sa(L.map(l => (/^(He|She) /.test(l) ? l : [p.name, l])));
+    sa(L.map(l => (acts(l) ? l : [p.name, l])));
   }
+  const acts = l => /^(He|She|Then he|Then she) /.test(l);
   /* STAND-IN */
   function puTalk() {
     const s = S(),
@@ -407,7 +459,22 @@ const DRAFT_R19A = (() => {
     save();
     if (n === 1) face(p, 'down');
     const L = n === 1 ? p.first : n === 2 ? p.second : p.after;
+    // from the third talk on you can ask him to teach you (folded in from r19-story-b, adapted)
+    if (n >= 3 && !s.taught) return sa(L.map(l => [p.name, l]), () => qa('The young man at the grey shelf.', [{ t: 'Leave it', f: () => (DLG = null) }, { t: 'Ask him to teach you', f: () => teach() }]));
     sa(L.map(l => [p.name, l]));
+  }
+  /* STAND-IN (adapted from r19-story-b's "Ask him to teach you") */
+  function teach() {
+    const s = S(),
+      nm = P.pu.name;
+    s.taught = 1;
+    save();
+    sa([
+      'You ask him to teach you. What’s under everything. Just tell it to you, out loud, from the start.',
+      'He opens his mouth. He starts with the lake, and the street names, and the reader in a thousand. It takes about a minute. Then he stops.',
+      [nm, 'Huh. It sounded bigger back there.'],
+      'He looks at you, not at the shelf, for the first time.',
+    ]);
   }
   /* STAND-IN */
   function libTalk(tour) {
@@ -883,9 +950,9 @@ const DRAFT_R19A = (() => {
       if (inMine() && BT.menu) {
         const B0 = board();
         BT.menu.list = [{ t: 'LEAVE', sk: 'r19a_leave', r19: 'leave' }].concat(shuffle(ROWS.map(([n, k]) => ({ t: n, sk: SK[n], r19: k }))));
-        // never on LEAVE: the cursor always opens on LISTEN, whatever the moment, so its place gives nothing away (and
-        // mashing A listens to the shelf every turn, which feeds it)
-        BT.menu.i = Math.max(1, BT.menu.list.findIndex(x => x.r19 === 'listen'));
+        // never on LEAVE: the cursor always opens on QUESTION, which is never the right answer in either movement, so
+        // its place gives nothing away (and mashing A keeps questioning the shelf, which only takes it deeper)
+        BT.menu.i = Math.max(1, BT.menu.list.findIndex(x => x.r19 === 'q'));
         BT.menu.r19 = B0;
         BT.menu.r19t = 0;
         BT.menu.r19open = frame;
@@ -1117,7 +1184,10 @@ const DRAFT_R19A = (() => {
     RUN.t = 0;
     setMode(MODE);
     if (typeof MUSIC !== 'undefined') MUSIC.force = 'dream';
-    sa(ENDING, () => {
+    const E = ENDING.slice();
+    // you asked him to teach you, and it came out thinner than it felt: he hands you the book first
+    if (S().taught) E[1] = 'He holds it out to you first. “You asked,” he says. You open it: a road atlas of Wisconsin, a few years out of date, with a number on its spine. He puts it back, between two others.';
+    sa(E, () => {
       const s = S();
       s.solved = 1;
       save();
@@ -1455,14 +1525,16 @@ const DRAFT_R19A = (() => {
       L2.forEach((l, k) => txt(l, x + 6, y + 14 + k * 12, '#f0f0f0', 'left', FONT));
       hits.unshift({ x, y, w, h: ph, kind: want });
     } else {
-      const px0 = 132,
-        L2 = wrap(b.plain, SW - px0 - 16, FONT).slice(0, 4),
+      // the plain box stops short of him (he stands at fx + 66), so he is seen whole, boots and all
+      const px0 = 4,
+        pw = Math.min(SW - 8, fx + 62) - px0,
+        L2 = wrap(b.plain, pw - 12, FONT).slice(0, 4),
         ph = 14 + L2.length * 11,
         py = FH - (pcfg().order ? 17 : 3) - ph;
-      R(px0, py, SW - px0 - 4, ph, '#0c0c10');
+      R(px0, py, pw, ph, '#0c0c10');
       txt(who, px0 + 6, py + 3, wc, 'left', SMALL);
       L2.forEach((l, k) => txt(l, px0 + 6, py + 12 + k * 11, '#f0f0f0', 'left', FONT));
-      hits.unshift({ x: px0, y: py, w: SW - px0 - 4, h: ph, kind: want });
+      hits.unshift({ x: px0, y: py, w: pw, h: ph, kind: want });
     }
   }
   // taps: the plain box and the held thing pick what they ask for; the loud voice picks what it pushes (QUESTION)
@@ -1510,6 +1582,26 @@ const DRAFT_R19A = (() => {
       if (i < 3) blit(i < 1 ? ART.shelf[0] : ART.dim, cx - 60, top);
       else drawCork(cx - 50, top + 30);
       if (i < 4) blit(ART.look, cx + 66, top + 70);
+    } else if (RUN.st === 'street' && RUN.ending !== 'won') {
+      // lost, or left: still in the library, down the aisle. The shelf at the far end with him at it; near you, the end of a
+      // reading table, and (after a loss) a paper cup of water somebody set by your hand
+      blit(ART.shelf[0], cx - 60, top);
+      blit(ART.read, cx + 66, top + 70);
+      const ty = SH - 78; // just above the dialogue box (SH - 64), below his boots
+      R(-1, ty - 1, SW + 2, 14, K);
+      R(0, ty, SW, 12, WOOD[1]);
+      R(0, ty, SW, 2, WOOD[2]);
+      R(0, ty + 12, SW, 1, K);
+      R(24, ty + 13, 8, SH - ty - 13, WOOD[0]);
+      R(SW - 32, ty + 13, 8, SH - ty - 13, WOOD[0]);
+      if (RUN.ending === 'lost') {
+        const qx = cx - 70,
+          qy = ty - 14;
+        R(qx - 1, qy - 1, 12, 16, K);
+        R(qx, qy, 10, 14, '#f4f2ea');
+        R(qx + 1, qy + 2, 8, 4, '#a8c0d8');
+        R(qx + 8, qy, 2, 14, '#c8c4b4');
+      }
     } else if (RUN.st === 'street') {
       R(0, 0, SW, SH, dark() ? '#1c2440' : '#a8bcd6');
       R(0, hz, SW, SH - hz, '#e8ecf2');
@@ -1815,7 +1907,7 @@ const DRAFT_R19A = (() => {
       enterFight('world', o.party || 'own', o.lv || 1);
       return true;
     },
-    _test: { RUN, P, S, FILES, SHORT, wordsRule, words, talk, shelfTalk, lookInto, look300, libTalk, enterFight, fight, simFight, board, here, integrate, caught, hr, today, open, plan, RM: () => RM },
+    _test: { RUN, P, S, FILES, SHORT, wordsRule, words, talk, teach, shelfTalk, lookInto, look300, libTalk, enterFight, fight, simFight, board, here, integrate, caught, hr, today, open, plan, RM: () => RM },
   });
   window.DRAFT_R19_STORY_A = D;
   return D;
