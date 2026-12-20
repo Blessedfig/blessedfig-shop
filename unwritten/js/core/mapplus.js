@@ -776,7 +776,7 @@ function drawPlaces(L) {
       d < 1000 ? Math.round(d / 10) * 10 + 'm' : (d / 1000).toFixed(1) + 'km',
       x + w - 8,
       yy + 1,
-      '#9aa0c8',
+      '#a7accf',
       'right',
       SMALL
     );

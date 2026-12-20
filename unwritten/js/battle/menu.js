@@ -539,7 +539,7 @@ function pmDrawMain(sel) {
     txt('CL ' + clOf(id) + '/' + st.clMax, 160, y + 34, '#a8c8ff', 'left', SMALL);
     const nx = M.lv < RULES.levelCap ? RULES.need(M.lv + 1) - M.und : 0;
     txt('NEXT LEVEL: ' + nx + ' UNDERSTANDING', 72, y + 46, '#c8c8e8', 'left', SMALL);
-    txt((M.row || CLASSES[id].row).toUpperCase() + ' ROW', 72, y + 58, '#8a8ab8', 'left', SMALL);
+    txt((M.row || CLASSES[id].row).toUpperCase() + ' ROW', 72, y + 58, '#ababcc', 'left', SMALL);
     if (M.picks.length)
       txt(
         M.picks.length + ' PICK' + (M.picks.length > 1 ? 'S' : '') + ' WAITING (STATUS)',
@@ -600,7 +600,7 @@ function pmDrawList(V) {
       V.top + 1 + '-' + Math.min(V.rows.length, V.top + R) + ' OF ' + V.rows.length,
       SW - 36,
       24,
-      '#8a8ab8',
+      '#ababcc',
       'right',
       SMALL
     );
@@ -658,14 +658,14 @@ function pmDrawStatus(id) {
     SW - 60,
     SMALL
   );
-  L.forEach((l, i) => txt(l, 28, 210 + i * 9, '#8a8ab8', 'left', SMALL));
+  L.forEach((l, i) => txt(l, 28, 210 + i * 9, '#ababcc', 'left', SMALL));
   txt(
     M.picks.length
       ? 'A: CHOOSE A LEVEL PICK (' + M.picks.length + ' WAITING)'
       : '← → OTHER MEMBERS   B: BACK',
     SW / 2,
     SH - 30,
-    M.picks.length ? '#ffd860' : '#8a8ab8',
+    M.picks.length ? '#ffd860' : '#ababcc',
     'center',
     SMALL
   );
@@ -720,5 +720,5 @@ function pmDrawBest(fid) {
     wrap(f.named, SW - 60, SMALL)
       .slice(0, 3)
       .forEach((l, i) => txt(l, 28, 196 + i * 9, '#e8e8ff', 'left', SMALL));
-  txt('← → MORE   A: TRY IT IN THE LAB   B: BACK', SW / 2, SH - 30, '#8a8ab8', 'center', SMALL);
+  txt('← → MORE   A: TRY IT IN THE LAB   B: BACK', SW / 2, SH - 30, '#ababcc', 'center', SMALL);
 }
