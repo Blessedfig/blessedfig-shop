@@ -167,6 +167,12 @@ a{color:inherit}
     <h2 id="how">How the jar started</h2>
     <p>In December 2026 I wrote on our Facebook page about kids who want a book and can't afford one. Neighbors read it and asked how they could help. The next morning one of them stopped by with the first gift, ready to start it. So this jar isn't ours. It belongs to that neighbor, and to everyone who has put something in since. We just keep it on the counter, ring up the books, and chalk up what you've done. <i>— Christian, owner</i></p>
   </section>
+  <section class="note story thankyou" aria-labelledby="tya">
+    <span class="pin" aria-hidden="true"></span>
+    <h2 id="tya">Thank you, Antigo</h2>
+    <p>Since December 11, you've put <b id="ty-given">$500</b> in this jar. That's enough for about <b id="ty-books">45 books</b>, and every one of them will go home with a kid who picked it out: manga, dragons, horses, history, whatever they're into. They bring it to the counter and it's theirs. No forms, no questions, nothing to explain.</p>
+    <p>All I do is ring them up. Thank you for letting me be the one who gets to hand them over. <i>— Christian, owner</i></p>
+  </section>
   <section class="note story why" aria-labelledby="own">
     <span class="pin" aria-hidden="true"></span>
     <h2 id="own">A book of their own</h2>
@@ -237,7 +243,12 @@ a{color:inherit}
     var sm = document.createElement('small'); sm.textContent = 'Our guess, based on a $9.99 manga plus sales tax. Picture books and chapter books vary.'; e.appendChild(sm);
     e.hidden = false;
   }
-  function draw(d){ estimate(d); el.innerHTML = window.SSJarGraphic.jarSVG({inn:d.given, out:d.spent, books:d.books, unit:10, theme:'chalk', bare:true}); slips(d.slips);
+  function thanks(d){
+    var left = (+d.given || 0) - (+d.spent || 0), n = Math.floor(left / 10.54);
+    document.getElementById('ty-given').textContent = money(d.given);
+    if (n >= 2) document.getElementById('ty-books').textContent = n + ' books';
+  }
+  function draw(d){ estimate(d); thanks(d); el.innerHTML = window.SSJarGraphic.jarSVG({inn:d.given, out:d.spent, books:d.books, unit:10, theme:'chalk', bare:true}); slips(d.slips);
     if (d.updated) document.getElementById('upd').textContent = 'Tally updated ' + new Date(d.updated + 'T12:00:00').toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'}); }
   draw({given:20, spent:0, books:0, slips:[{no:'BJ-0001', date:'2026-12-11', amount:20, note:'The neighbor who started it all. The first gift in the jar.'}]});
   fetch('jar.json', {cache:'no-store'}).then(function(r){ return r.json(); }).then(draw).catch(function(){});
