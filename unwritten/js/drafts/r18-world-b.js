@@ -155,7 +155,7 @@ const DRAFT_R18_WORLD_B = (() => {
   const elLower = () => open() && (sat() ? between(10.5, 15.5) : between(13, 15.25));
   const boLower = () => open() && (sat() ? between(10.75, 14.75) : breakDay() && between(13, 15));
   const PEO = {
-    el: { folk: 'r18b_el', sh: ['winter_ew', 'elder_w', 3], name: 'A woman in a purple hat', fl: 'mus0', home: [12, 8], dir: 'up', when: elLower },
+    el: { folk: 'r18b_el', sh: ['winter_ew', 'elder_w', 3], name: 'A woman in a purple hat', fl: 'mus0', home: [12, 9], dir: 'up', when: elLower },
     bo: { folk: 'r18b_bo', sh: ['winter_c', 'child_b', 0], name: 'A boy in a teal hat', fl: 'mus0', home: [16, 15], dir: 'down', when: boLower, kid: 1 },
     da: { folk: 'r18b_da', sh: ['winter_m', 'townsman', 2], name: 'His dad', fl: 'mus0', home: [20, 8], dir: 'up', when: boLower, free: 1 },
     nr: { folk: 'r18b_nr', sh: ['elder_m', 'elder_m', 2], name: 'A man with a newspaper', fl: 'mus1', home: [12, 11], dir: 'down', sit: 1, tag: 'Catholic', free: 1, when: () => open() && (sat() ? between(10, 12.5) : between(10, 11.5)) },
@@ -199,7 +199,7 @@ const DRAFT_R18_WORLD_B = (() => {
     el: {
       first: () =>
         S().told
-          ? ['(Stand-in.) She is standing under the high window beside the boy, on her toes, looking up at the ' + at('snow', 'grass') + '.', '(Stand-in.) "I\'d remembered sun down here. You can\'t see the sky from down here. You can see feet." She laughs. "I forgot all about the feet."']
+          ? ['(Stand-in.) She is standing under the high window beside the boy, on her toes, looking up at the ' + at('snow', 'grass') + '.', '(Stand-in.) "I\'d remembered sun down here. You can hardly see the sky from down here. You can see feet." She laughs. "I forgot all about the feet."']
           : [
               '(Stand-in.) "When this was the library, this was the children\'s room. Right here. I learned to read about where you\'re standing."',
               '(Stand-in.) "It was the sunniest room in town. A big round rug, and the sun coming in all Saturday afternoon. I can still see it." She is looking at the middle of the floor, not at the walls.',
@@ -262,7 +262,10 @@ const DRAFT_R18_WORLD_B = (() => {
         '(Stand-in.) She has a printed page and a red pencil. "My assistant wrote me a summary of the cabin out back. I\'m checking it, line by line, against what\'s in the boxes."',
         '(Stand-in.) "Line four: \'Deleglise built it alone.\'" She shows you the volunteer\'s copy of the National Register papers. "Five men put those logs up. It names them." She writes NO in the margin, neatly, and the five names under it.',
       ],
-      again: () => ['(Stand-in.) "We use it. We check it. Same as anybody\'s grandmother\'s stories." She smiles. "The grandmothers usually do better."'],
+      again: () => [
+        '(Stand-in.) "Line nine: \'Forty settlers came to the first Mass in the cabin.\'" She turns over the papers the volunteer brought, and the page of the old History, and turns them back.',
+        '(Stand-in.) Nothing in them says how many. She doesn\'t write forty, and she doesn\'t write a better number. In the margin, small and neat, she writes UNKNOWN.',
+      ],
       spell: () => ['(Stand-in.) She is checking line seven.'],
     },
     mw: {
@@ -514,7 +517,7 @@ const DRAFT_R18_WORLD_B = (() => {
     const n = fed();
     if (n === 1)
       return [
-        '(Stand-in.) The rug grows warm, warmer than anything on a tile floor has a right to be. A long square of gold light lies across the floor from the high window, the way the sun never comes into a basement in December.',
+        '(Stand-in.) The rug grows warm, warmer than anything on a tile floor has a right to be. A long square of gold light lies across the floor from the high window' + at(', bright and clear, though the window is half buried in snow and what comes through a drift is grey.', ', bright and clear, though the window is half grass and what comes through it is green and dim.'),
         here('el') && !S().told
           ? '(Stand-in.) The woman in the purple hat sits down at the rug\'s edge, slowly, the way you do when your knees are nearly seventy, and smiles at the middle of it.'
           : anyHeld()
@@ -611,13 +614,13 @@ const DRAFT_R18_WORLD_B = (() => {
     save();
     const out = [
       ['', '(Stand-in.) You remember the real window: up at the top of the wall, level with the lawn, with ' + at('the snow banked right against the glass', 'the grass growing right up against the glass') + '. You had to look up to see out of it, and what you could see was feet.'],
-      ['', '(Stand-in.) No sun ever came down here like that. It never needed to.'],
+      ['', '(Stand-in.) No light ever came down here like that, ' + at('not through a drift.', 'not through the grass.')],
     ];
     if (was) out.push(['', '(Stand-in.) The line of handwriting comes loose from the middle and unwinds, round and round, thinner and thinner, until there is only tile.']);
     if (from >= 2) out.push(['', '(Stand-in.) The low shelves sink back into the floor. The plow is there, and the milk cans, and the canoe.']);
     if (from >= 3) out.push(['', '(Stand-in.) The gold goes out of the windows, and the small chair is gone. Through the glass, up at the top of the wall, the ' + at('snow', 'grass') + '.']);
     const REC = {
-      el: () => [PEO.el.name, S().k.bok || S().met.meetDone ? '(Stand-in.) "' + at('Boots', 'Shoes') + '," she says, looking up at the real window. "We guessed whose ' + at('boots', 'shoes') + '."' : '(Stand-in.) She looks up at the real window for a long time. "It was a basement," she says. "It was cold down here, and you couldn\'t see the sky." She laughs a little. "I loved it anyway."'],
+      el: () => [PEO.el.name, S().k.bok || S().met.meetDone ? '(Stand-in.) "' + at('Boots', 'Shoes') + '," she says, looking up at the real window. "We guessed whose ' + at('boots', 'shoes') + '."' : '(Stand-in.) She looks up at the real window for a long time. "It was a basement," she says. "It was cold down here, and you could hardly see the sky." She laughs a little. "I loved it anyway."'],
       bo: () => [PEO.bo.name, '(Stand-in.) "FEET," he says, already back under the window.'],
       da: () => [PEO.da.name, '(Stand-in.) "Pea-vey," he reads, slowly, and gets it right.'],
     };
@@ -888,15 +891,27 @@ const DRAFT_R18_WORLD_B = (() => {
       if (d && (open() || between(8, 17))) {
         const ph = (fr() + x * 131) % 420;
         if (ph < 120) {
-          const bx = X + 2 + Math.floor((ph / 120) * 16),
+          const bx = X + 2 + Math.floor((ph / 120) * 8),
             dog = Math.floor((fr() + x * 131) / 420) % 3 === 2,
             st = (ph >> 3) & 1;
-          if (dog) for (const o of [0, 3, 7, 10]) qp('#5a3a24', Math.min(X + 21, bx + o), Y + 7 + ((o >> 1) + st) % 2, 1, 3);
+          if (dog) {
+            // four small legs and the underside of a dog, 6 px tall
+            qp(K, Math.min(X + 10, bx), Y + 3, 12, 2);
+            for (const o of [0, 3, 7, 10]) qp(K, Math.min(X + 21, bx + o), Y + 4 + ((o >> 1) + st) % 2, 2, 5);
+          }
           else {
-            qp(K, Math.min(X + 19, bx), Y + 5 + st, 3, 5 - st);
-            qp('#4a3426', Math.min(X + 20, bx + 1), Y + 6 + st, 1, 3 - st);
-            qp(K, Math.min(X + 19, bx + 5), Y + 6 - st, 3, 4 + st);
-            qp('#4a3426', Math.min(X + 20, bx + 6), Y + 7 - st, 1, 2 + st);
+            // two boots, side view, walking: a 4 px shaft and a 6 px foot, 7 px tall, inked, one lifted a pixel each step
+            const boot = (x0, lift) => {
+              const bx2 = Math.min(X + 16, x0),
+                top = Y + 4 - lift;
+              qp(K, bx2, top, 4, 7);
+              qp(K, bx2, top + 4, 6, 3);
+              qp('#5a3a24', bx2 + 1, top + 1, 2, 4);
+              qp('#5a3a24', bx2 + 1, top + 5, 4, 1);
+              qp('#7a5434', bx2 + 1, top + 1, 1, 2);
+            };
+            boot(bx, st);
+            boot(bx + 6, 1 - st);
           }
         }
       }
