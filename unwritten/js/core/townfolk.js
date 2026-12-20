@@ -145,6 +145,7 @@ function tfUpdate() {
       Math.abs(nx - n.hx) > n.r ||
       Math.abs(ny - n.hy) > n.r ||
       solidM(nx, ny) ||
+      (n.off && n.off.has(nx + ',' + ny)) ||
       (nx === G.x && ny === G.y) ||
       tfAt(nx, ny) ||
       NPCS.some(m => m.x === nx && m.y === ny)
@@ -648,6 +649,8 @@ const TF_CLOCK = {
   // 'pm' also needs daylight (game bots round 11): in December it is dark by half past four
   pm: () => SKY.hour >= 12 && SKY.hour < 21 && SKY.d < 0.5,
   day: () => SKY.d < 0.5,
+  // 'lunch' (game bots round 18): "I can smell lunch from here." only around lunch, 11 to half past one
+  lunch: () => SKY.hour >= 11 && SKY.hour < 13.5,
 };
 function tfOk(s) {
   const m = /^@([\w,]+)\|/.exec(s);
@@ -874,7 +877,7 @@ const TF_KIND = {
     'The hospital serves the whole county.',
   ],
   fuel: ['{pl} is handy if you need a snack for the road.', 'Lots of trucks stop at {pl}.'],
-  food: ['Something always smells good near {pl}.', '@day|I can smell lunch from here.'],
+  food: ['Something always smells good near {pl}.', '@lunch|I can smell lunch from here.'],
   camp: ['Campers come up from all over in summer.', '@leafout,early,summer,late|You can hear loons from the campground some nights.'],
   pool: ['@early,summer|On hot days you can hear the splashing from a block away.'],
   dog: ['Dogs run free in there. Best place to meet folks. Dogs first, names later.'],
@@ -1247,4 +1250,40 @@ for (const t of TF) {
   t.y += dy;
   t.hx += dx;
   t.hy += dy;
+}
+// game bots round 18 (GIS): 13 downtown townsfolk had their home cell out in the street (on 4th Avenue, Edison and Dorr,
+// and the 5th Avenue curb lane), so they stood and idled in traffic. Each steps to the nearest open cell off the roadway,
+// and when idling doesn't wander back onto it. Everyone else is unchanged.
+{
+  const onRoad = (x, y) => {
+    const r = typeof roadNear === 'function' ? roadNear(x + 0.5, y + 0.5, 4) : null;
+    return !!r && r.d < r.w / 2;
+  };
+  for (const t of TF) {
+    if (!(t.env & TFE.DOWNTOWN) || !onRoad(t.hx, t.hy)) continue;
+    let to = null;
+    for (let r = 1; r <= 4 && !to; r++)
+      for (let dy = -r; dy <= r && !to; dy++)
+        for (let dx = -r; dx <= r && !to; dx++) {
+          if (Math.max(Math.abs(dx), Math.abs(dy)) !== r) continue;
+          const x = t.hx + dx,
+            y = t.hy + dy;
+          if (!solidM(x * CPD, y * CPD) && !onRoad(x, y) && !TF.some(o => o !== t && o.hx === x && o.hy === y))
+            to = [dx, dy];
+        }
+    if (!to) continue;
+    const g0 = Math.floor(t.hy / TF_B) * 1000 + Math.floor(t.hx / TF_B);
+    t.x = t.hx += to[0];
+    t.y = t.hy += to[1];
+    const g1 = Math.floor(t.hy / TF_B) * 1000 + Math.floor(t.hx / TF_B);
+    if (g1 !== g0) {
+      const L = TF_GRID.get(g0);
+      L.splice(L.indexOf(t), 1);
+      if (!TF_GRID.has(g1)) TF_GRID.set(g1, []);
+      TF_GRID.get(g1).push(t);
+    }
+    t.off = new Set();
+    for (let y = t.hy - t.r; y <= t.hy + t.r; y++)
+      for (let x = t.hx - t.r; x <= t.hx + t.r; x++) if (onRoad(x, y)) t.off.add(x + ',' + y);
+  }
 }

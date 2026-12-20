@@ -6,7 +6,10 @@
 //  WINDOWS        HIGH CONTRAST draws every window as white text on solid black with a thick white frame
 //                 instead of the blue gradient.
 // =====================================================================
-Object.assign(PARTY_CFG, { motion: 'full', contrast: 0 });
+// Dec 20 (round 18): a device that asks for reduced motion starts on CALM. A saved choice still wins (party.js merges
+// PARTY_CFG under the saved cfg), so this only reaches new games and saves that never stored one.
+const A11Y_REDUCE = (function () { try { return !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (e) { return false; } })();
+Object.assign(PARTY_CFG, { motion: A11Y_REDUCE ? 'calm' : 'full', contrast: 0 });
 const a11yCfg = () => (typeof G !== 'undefined' && G && G.party && G.party.cfg) || PARTY_CFG;
 extend('win', function (next, x, y, w, h) {
   if (!a11yCfg().contrast) return next(x, y, w, h);

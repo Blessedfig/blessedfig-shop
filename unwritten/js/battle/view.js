@@ -678,8 +678,8 @@ function drawTurnOrder() {
   let x = 6;
   const y = FH - 13;
   ctx.font = SMALL;
-  R(2, y - 2, SW - 4, 12, 'rgba(8,10,30,.55)');
-  txt('NEXT', x, y + 1, '#8a8ab8', 'left', SMALL);
+  R(2, y - 2, SW - 4, 12, 'rgba(8,10,30,.8)');
+  txt('NEXT', x, y + 1, '#b8bcd8', 'left', SMALL);
   x += 30;
   // Dec 12: names fit the bar instead of a flat 7 letters. Fewer turns with whole names beat seven cut ones: try the
   // longest names that fit 7, 6, 5 then 4 turns, and cut a name at a word break where one is near.

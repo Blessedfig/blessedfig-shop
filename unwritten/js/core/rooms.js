@@ -1410,6 +1410,51 @@ function roomLeave(Fm) {
     x -= fx;
     y -= fy;
   }
+  // game bots round 18 (GIS, item 79): where the door sits in a notch or an angle of its outline, outsideDoorM still runs
+  // out to the far edge or stops beside the door, and one step back went nowhere (280 buildings: Pick 'n Save 6 cells out,
+  // Mosaic, 737 Dorr, Arby's). Then stand on the open cell in front of the nearest of the door's own cells, if it opens
+  // onto the street (a short search reaches 24 open cells), so one step back goes in. Exits that already work are unchanged.
+  if (!isDoor(x - fx, y - fy)) {
+    const [mx, my] = doorM(b),
+      open = (sx, sy) => {
+        const seen = new Set([sx + ',' + sy]),
+          q = [[sx, sy]];
+        for (let i = 0; i < q.length && seen.size < 24; i++)
+          for (const [ax, ay] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+            const nx = q[i][0] + ax,
+              ny = q[i][1] + ay,
+              k = nx + ',' + ny;
+            if (!seen.has(k) && !solidM(nx, ny) && !isDoor(nx, ny)) {
+              seen.add(k);
+              q.push([nx, ny]);
+            }
+          }
+        return seen.size >= 24;
+      };
+    let best = null,
+      bd = 1e9;
+    // the door's cells lie around doorM, on the wall line of the outline's box; a door set in an angle of the outline (the
+    // hospital's) has its cell at b.door itself, so look around both
+    const near = (cx, cy) =>
+      (Math.abs(cx - Math.floor(mx)) <= 3 && Math.abs(cy - Math.floor(my)) <= 3) ||
+      (Math.abs(cx - b.door[0]) <= 3 && Math.abs(cy - b.door[1]) <= 3);
+    const x0 = Math.min(Math.floor(mx), b.door[0]) - 3,
+      x1 = Math.max(Math.floor(mx), b.door[0]) + 3,
+      y0 = Math.min(Math.floor(my), b.door[1]) - 3,
+      y1 = Math.max(Math.floor(my), b.door[1]) + 3;
+    for (let cy = y0; cy <= y1; cy++)
+      for (let cx = x0; cx <= x1; cx++) {
+        if (!near(cx, cy)) continue;
+        const sx = cx + fx,
+          sy = cy + fy,
+          d = Math.hypot(sx - b.door[0], sy - b.door[1]);
+        if (d < bd && isDoor(cx, cy) && !isDoor(sx, sy) && !solidM(sx, sy) && open(sx, sy)) {
+          best = [sx, sy];
+          bd = d;
+        }
+      }
+    if (best) [x, y] = best;
+  }
   G.inside = null;
   G.x = x;
   G.y = y;
