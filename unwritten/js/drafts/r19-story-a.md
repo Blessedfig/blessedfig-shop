@@ -31,8 +31,8 @@ Flag: `/unwritten/?draft=r19-story-a`. A servant of Daimon from heart theme 5 (c
 
 | Sealed book | Whose | The common thing, found in person | True decoy (feeds it) |
 |---|---|---|---|
-| THE GROUND | An old man (late 70s; potatoes on the Flats for 51 years) writes in a code "so it stays ours" | His grandson (about 10, at the table with him after school), on a second talk, reads it off his science worksheet: Antigo silt loam, the state soil since 1983, four feet of wind-laid silt over glacier gravel; a sign about it stands by the airport | "Not every field is the same" (his own words) |
-| THE LAST HOUR | A woman (about 60) whose mother died in October keeps what her grandmother did (keep talking to them; open the window, after) as "the one thing I know that nobody else does" | Ask the librarian where books on sitting with someone at the end are kept ("306.9, in the 300s… Nobody has to ask me first"), then go and look at the shelf yourself: wakes, vigils, open windows, stopped clocks, covered mirrors, "A library sticker on every spine. Anybody can take one home." | "Nobody told her what to do" |
+| THE GROUND | An old man (late 70s; potatoes on the Flats for 51 years) writes in a code "so it stays ours" | His grandson (about 10, at the table with him after school), on a second talk, reads it off his science worksheet: Antigo silt loam, the state soil since 1983, a few feet of wind-laid silt over glacier gravel; a marker about it stands out on Highway 52 | "Not every field is the same" (his own words) |
+| THE LAST HOUR | A woman (about 60) whose neighbour died in October keeps what her grandmother did (keep talking to them; open the window, after) as "the one thing I know that nobody else does" | Ask the librarian where books on sitting with someone at the end are kept ("306.9, in the 300s… Nobody has to ask me first"), then go and look at the shelf yourself: wakes, vigils, open windows, stopped clocks, covered mirrors, "A library sticker on every spine. Anybody can take one home." | "Nobody told her what to do" |
 
 - **A made-up answer** ("Say you knew it all along") or a decoy costs a little: the fight's foe has 5% more to it, up to three times.
 - **The lesser fiction:** Hans Christian Andersen, "The Emperor's New Clothes" (1837, in our own words): the cloth only the clever could see, and the child who said he had nothing on. It opens a book at half strength ("Something in it still pretends to see the cloth"). In the fight, a truth you found still counts in full over it.
@@ -195,14 +195,14 @@ From r19-story-b (the frosted case on the library lawn, round 19's other Stories
 - A SEALED BOOK: THE GROUND. An old man’s notebook, written in a code only he can read: why his family’s potatoes were the best on the Flats.
 - He keeps writing in it. Nobody else is ever going to read it. That’s the point.
 - The state soil, off a fourth-grade worksheet
-- You tell it what the boy at the table told you: Antigo silt loam. Four feet of silt the wind laid over glacier gravel. The state named its soil for this town in 1983. There’s a sign about it out by the airport.
+- You tell it what the boy at the table told you: Antigo silt loam. A few feet of silt the wind laid over glacier gravel. The state named its soil for this town in 1983. There’s a sign about it out on Highway 52.
 - The code in the notebook comes apart into plain words. It was never a secret. It was the ground.
 - His grandson sits with him after school, doing science homework.
 - Not every field is the same
 - It’s true. Not every field is the same.
 - The shelf likes that one. The old man writes another line in code.
 - THE LAST HOUR
-- A SEALED BOOK: THE LAST HOUR. A woman who sat with her mother at the end, and what an old woman showed her to do.
+- A SEALED BOOK: THE LAST HOUR. A woman who sat with a neighbour at the end, and what an old woman showed her to do.
 - She keeps it shut. It’s the one thing she knows that nobody else does.
 - Shelf 306.9, out in the open
 - You tell it where you found it: 306.9, right out on the open shelf. Open windows, stopped clocks, somebody sitting up all night. People everywhere have always told each other.
@@ -230,24 +230,24 @@ From r19-story-b (the frosted case on the library lawn, round 19's other Stories
 - In a code. So it stays ours.
 - The young ones don’t ask anymore. When you know something nobody else does, you’re still somebody.
 - He covers the page with his hand and keeps writing.
-- Four feet of blown silt. The state put it in the law. Huh.
+- Blown silt, feet of it. The state put it in the law. Huh.
 - He tears the page with the code out of the notebook and slides the rest across the table to his grandson. “There. Now you know too.”
 - The boy’s taking the notebook to school. Show his teacher. Fine by me.
 - His grandson
 - I’m doing my science. Grandpa’s doing his secret thing.
 - It’s on my worksheet. Antigo silt loam. It’s the state soil. Like, of the whole state. Since 1983.
-- The wind blew it here after the glaciers. Four feet of it, on top of gravel. There’s a sign about it out by the airport.
+- The wind blew it here after the glaciers. Feet of it, on top of the gravel. There’s a sign about it out on Highway 52.
 - Grandpa says the good potatoes are a secret. It’s on my WORKSHEET.
 - Grandpa gave me his notebook. It’s mostly about rain.
 - A woman in the 300s
-- My mother died in October. I was with her.
+- The woman next door died in October. Her kids couldn’t get here in time. I sat with her.
 - Nobody tells you what to do. Nobody. My grandmother did it when Grandpa died, and I remembered: keep talking to them. Open the window, after.
 - I haven’t told anybody. It’s the one thing I know that nobody else does.
 - If I tell it, it’s just… a thing people know.
 - She stands in front of the shelf without reading it.
 - There was a woman at the desk asking. Her dad’s up at the hospital. I told her. The window and all of it.
 - She goes and takes a book off 306.9 for her, and carries it to the desk.
-- I told my sister. She cried. She said Grandma told everybody that, at every wake. So it was never just mine.
+- I told the women at coffee after church. Two of them said their grandmothers did the same, at every wake. So it was never just mine.
 - A man with a stack of flyers
 - Free dinner Christmas Day, at our church. Turkey, the works. Anybody can come. You don’t have to be anything.
 - He hands you a flyer, still warm from the copier. “Take two. Give one away.”
@@ -317,10 +317,10 @@ From r19-story-b (the frosted case on the library lawn, round 19's other Stories
 - At the end of the middle aisle there’s the back wall, and the community board: a mitten drive, a lost cat, a free dinner on Christmas Day.
 - The community board.
 - Look closer
-- Clermont Street, after closing. 
+- Clermont Street. 
 - The streetlights are on, and the snow under them is just snow.
 - The snow on the library lawn is just snow.
-- You can go home too. Or anywhere you like.
+- You can go home too.
 - You’re sitting at one of the reading tables. Somebody has set a cup of water by your hand. Nothing is lost.
 - He’s still at the shelf. It can wait.
 - You step back from the end of the aisle. The shelf doesn’t follow. It doesn’t have to. It only waits for people who come looking.
@@ -367,7 +367,7 @@ From r19-story-b (the frosted case on the library lawn, round 19's other Stories
 - You say back what the book says. Now two of you are saying it.
 - Nothing on the shelf came open. It goes back a little further into the wall.
 - A SEALED BOOK: THE GROUND. An old man’s notebook in code. Why his potatoes were the best.
-- A SEALED BOOK: THE LAST HOUR. What a woman did when her mother died, kept shut.
+- A SEALED BOOK: THE LAST HOUR. What a woman did when her neighbour died, kept shut.
 - A SEALED BOOK: WHAT THEY NEVER TELL YOU ABOUT THE LAKE.
 - A SEALED BOOK: THE REAL REASON FOR THE STREET NAMES.
 - A SEALED BOOK: ONLY ONE READER IN A THOUSAND CAN FINISH THIS.
@@ -444,3 +444,10 @@ From r19-story-b (the frosted case on the library lawn, round 19's other Stories
 - Huh. It sounded bigger back there.
 - He looks at you, not at the shelf, for the first time.
 - He holds it out to you first. “You asked,” he says. You open it: a road atlas of Wisconsin, a few years out of date, with a number on its spine. He puts it back, between two others.
+
+## The council's changes (checker, round 19)
+- THE LAST HOUR's woman now sat with the woman next door, not her mother, and tells the women at coffee after church, not a sister (the Vision Keeper: a woman with her mother at the end and a sister came too close to the heart docs' rule that the store's people and Christian's family are never recognisable). **For Christian:** may end-of-life customs appear at all? The custom (keep talking to them; open the window, after) is honoured and shared, never the villain.
+- The soil: "a few feet" of wind-laid silt (the project doc, from NRCS, says 2 to 3 feet; the 1987 marker's transcription says about four), and the marker is "out on Highway 52" (the doc: northeast of Antigo on Highway 52), not "by the airport".
+- The ending's second sentence ("Or anywhere you like.") is cut: it told what the picture already shows. "after closing" is gone from the ending, since a win can come at 10 am.
+- Still open (Vision Keeper): QUESTION always feeds the shelf, which can read as curiosity itself being the vice. Christian may want only questions asked *of the shelf alone* to feed it.
+- The library's hours come from the Chamber's listing, not a project doc: unverified.

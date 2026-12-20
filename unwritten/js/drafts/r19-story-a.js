@@ -17,8 +17,8 @@
 //     day since October, reading for what is "under" everything, so that he never has to let a plain yes be yes.
 //  3. THE UNDO: two sealed books, each opened by something common, found in person:
 //       THE GROUND (an old potato farmer's notebook in code): his grandson's science worksheet: Antigo silt loam, the
-//         state soil since 1983, four feet of wind-laid silt over glacier gravel; a sign about it stands by the airport;
-//       THE LAST HOUR (a woman who sat with her mother at the end): shelf 306.9, out in the open: how people everywhere
+//         state soil since 1983, a few feet of wind-laid silt over glacier gravel; a marker about it stands out on Highway 52;
+//       THE LAST HOUR (a woman who sat with a neighbour at the end): shelf 306.9, out in the open: how people everywhere
 //         keep watch with the dying (the librarian says where; you go and look).
 //     Each has a true decoy that feeds it. A made-up answer ("Say you knew it all along") costs a little. Andersen's "The
 //     Emperor's New Clothes" (1837) quiets a book at half strength.
@@ -136,7 +136,7 @@ const DRAFT_R19A = (() => {
       truth: {
         key: 'soil',
         opt: 'The state soil, off a fourth-grade worksheet',
-        ok: ['You tell it what the boy at the table told you: Antigo silt loam. Four feet of silt the wind laid over glacier gravel. The state named its soil for this town in 1983. There’s a sign about it out by the airport.', 'The code in the notebook comes apart into plain words. It was never a secret. It was the ground.'],
+        ok: ['You tell it what the boy at the table told you: Antigo silt loam. A few feet of silt the wind laid over glacier gravel. The state named its soil for this town in 1983. There’s a sign about it out on Highway 52.', 'The code in the notebook comes apart into plain words. It was never a secret. It was the ground.'],
       },
       where: 'His grandson sits with him after school, doing science homework.',
       decoy: { key: 'field', opt: 'Not every field is the same', bad: ['It’s true. Not every field is the same.', 'The shelf likes that one. The old man writes another line in code.'] },
@@ -144,7 +144,7 @@ const DRAFT_R19A = (() => {
     hour: {
       cap: 'THE LAST HOUR',
       who: 'wm',
-      look: ['A SEALED BOOK: THE LAST HOUR. A woman who sat with her mother at the end, and what an old woman showed her to do.', 'She keeps it shut. It’s the one thing she knows that nobody else does.'],
+      look: ['A SEALED BOOK: THE LAST HOUR. A woman who sat with a neighbour at the end, and what an old woman showed her to do.', 'She keeps it shut. It’s the one thing she knows that nobody else does.'],
       truth: {
         key: 'shelf',
         opt: 'Shelf 306.9, out in the open',
@@ -184,7 +184,7 @@ const DRAFT_R19A = (() => {
       first: ['My wife and I grew potatoes out on the Flats fifty-one years.', 'Not every field’s the same. Ours was different. I’m writing down why.'],
       second: ['In a code. So it stays ours.', 'The young ones don’t ask anymore. When you know something nobody else does, you’re still somebody.'],
       after: ['He covers the page with his hand and keeps writing.'],
-      free: ['Four feet of blown silt. The state put it in the law. Huh.', 'He tears the page with the code out of the notebook and slides the rest across the table to his grandson. “There. Now you know too.”'],
+      free: ['Blown silt, feet of it. The state put it in the law. Huh.', 'He tears the page with the code out of the notebook and slides the rest across the table to his grandson. “There. Now you know too.”'],
       solved: ['The boy’s taking the notebook to school. Show his teacher. Fine by me.'],
     },
     boy: {
@@ -193,7 +193,7 @@ const DRAFT_R19A = (() => {
       dir: 'right',
       look: { age: 'kid', skin: '#ecc19c', hair: '#8a5a2a', hs: 'short', top: 'tee', c1: '#3a6ab0', c2: '#f0d040', pc: '#3a4458', sh: '#e8e8ea', blush: 1 },
       first: ['I’m doing my science. Grandpa’s doing his secret thing.'],
-      second: ['It’s on my worksheet. Antigo silt loam. It’s the state soil. Like, of the whole state. Since 1983.', 'The wind blew it here after the glaciers. Four feet of it, on top of gravel. There’s a sign about it out by the airport.'],
+      second: ['It’s on my worksheet. Antigo silt loam. It’s the state soil. Like, of the whole state. Since 1983.', 'The wind blew it here after the glaciers. Feet of it, on top of the gravel. There’s a sign about it out on Highway 52.'],
       after: ['Grandpa says the good potatoes are a secret. It’s on my WORKSHEET.'],
       solved: ['Grandpa gave me his notebook. It’s mostly about rain.'],
     },
@@ -203,11 +203,11 @@ const DRAFT_R19A = (() => {
       dir: 'up',
       file: 'hour',
       look: { age: 'adult', build: 1, skin: '#f2d0b0', hair: '#9a9894', hs: 'bob', top: 'coat', c1: '#4a5a7a', c2: '#c8c0b0', pc: '#3a3a44', sh: '#2a2224', gl: 1 },
-      first: ['My mother died in October. I was with her.', 'Nobody tells you what to do. Nobody. My grandmother did it when Grandpa died, and I remembered: keep talking to them. Open the window, after.'],
+      first: ['The woman next door died in October. Her kids couldn’t get here in time. I sat with her.', 'Nobody tells you what to do. Nobody. My grandmother did it when Grandpa died, and I remembered: keep talking to them. Open the window, after.'],
       second: ['I haven’t told anybody. It’s the one thing I know that nobody else does.', 'If I tell it, it’s just… a thing people know.'],
       after: ['She stands in front of the shelf without reading it.'],
       free: ['There was a woman at the desk asking. Her dad’s up at the hospital. I told her. The window and all of it.', 'She goes and takes a book off 306.9 for her, and carries it to the desk.'],
-      solved: ['I told my sister. She cried. She said Grandma told everybody that, at every wake. So it was never just mine.'],
+      solved: ['I told the women at coffee after church. Two of them said their grandmothers did the same, at every wake. So it was never just mine.'],
     },
     cp: {
       name: 'A man with a stack of flyers',
@@ -745,7 +745,7 @@ const DRAFT_R19A = (() => {
   function streetWords(how) {
     const L =
       how === 'won'
-        ? ['Clermont Street, after closing. ' + (dark() ? 'The streetlights are on, and the snow under them is just snow.' : 'The snow on the library lawn is just snow.'), 'You can go home too. Or anywhere you like.']
+        ? ['Clermont Street. ' + (dark() ? 'The streetlights are on, and the snow under them is just snow.' : 'The snow on the library lawn is just snow.'), 'You can go home too.']
         : how === 'lost'
           ? ['You’re sitting at one of the reading tables. Somebody has set a cup of water by your hand. Nothing is lost.', 'He’s still at the shelf. It can wait.']
           : ['You step back from the end of the aisle. The shelf doesn’t follow. It doesn’t have to. It only waits for people who come looking.', 'Somewhere by the desk, a printer starts up.'];
@@ -825,7 +825,7 @@ const DRAFT_R19A = (() => {
   /* STAND-IN */
   const SHORT = {
     ground: 'A SEALED BOOK: THE GROUND. An old man’s notebook in code. Why his potatoes were the best.',
-    hour: 'A SEALED BOOK: THE LAST HOUR. What a woman did when her mother died, kept shut.',
+    hour: 'A SEALED BOOK: THE LAST HOUR. What a woman did when her neighbour died, kept shut.',
     lake: 'A SEALED BOOK: WHAT THEY NEVER TELL YOU ABOUT THE LAKE.',
     streets: 'A SEALED BOOK: THE REAL REASON FOR THE STREET NAMES.',
     one: 'A SEALED BOOK: ONLY ONE READER IN A THOUSAND CAN FINISH THIS.',
