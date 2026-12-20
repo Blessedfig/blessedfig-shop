@@ -649,6 +649,8 @@ const TF_CLOCK = {
   // 'pm' also needs daylight (game bots round 11): in December it is dark by half past four
   pm: () => SKY.hour >= 12 && SKY.hour < 21 && SKY.d < 0.5,
   day: () => SKY.d < 0.5,
+  // 'lunch' (game bots round 18): "I can smell lunch from here." only around lunch, 11 to half past one
+  lunch: () => SKY.hour >= 11 && SKY.hour < 13.5,
 };
 function tfOk(s) {
   const m = /^@([\w,]+)\|/.exec(s);
@@ -875,7 +877,7 @@ const TF_KIND = {
     'The hospital serves the whole county.',
   ],
   fuel: ['{pl} is handy if you need a snack for the road.', 'Lots of trucks stop at {pl}.'],
-  food: ['Something always smells good near {pl}.', '@pm|I can smell lunch from here.'],
+  food: ['Something always smells good near {pl}.', '@lunch|I can smell lunch from here.'],
   camp: ['Campers come up from all over in summer.', '@leafout,early,summer,late|You can hear loons from the campground some nights.'],
   pool: ['@early,summer|On hot days you can hear the splashing from a block away.'],
   dog: ['Dogs run free in there. Best place to meet folks. Dogs first, names later.'],
