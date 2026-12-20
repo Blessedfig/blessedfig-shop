@@ -64,6 +64,7 @@ MODES.title = {
       ctx.drawImage(FIG_LOGO, Math.round((SW - lw) / 2), 214, lw, lh);
       ctx.restore();
     }
+    txt(ctrlLine(false), SW / 2, SH - 28, '#8a8aa0', 'center', SMALL); // the controls for the input in hand (base.js)
     txt('BETA · MORE COMBAT, CAMPAIGNS AND POLISH TO COME', SW / 2, SH - 14, '#8a8aa0', 'center', SMALL);
   },
 };
@@ -75,12 +76,17 @@ addEventListener(
   e => {
     // typing a name (captured before the game keys, only on the name row)
     if (mode !== 'create' || CR.row !== 1) return;
+    // round 17 fix: until a name is being typed, Z is the game's OK (as the footer says, Z/ENTER OK) and moves on, so
+    // mashing Z reaches BEGIN; Shift+Z or CapsLock types a capital Z, and once a name is started every z is a letter
+    const caps = e.getModifierState && e.getModifierState('CapsLock');
+    if (e.code === 'KeyZ' && !e.shiftKey && !caps && !CR.typing) return;
     if (/^Key[A-Z]$/.test(e.code) || e.code === 'Space' || e.code === 'Minus' || e.code === 'Quote') {
       if (!CR.named) {
         CR.name = '';
         CR.named = true;
       }
       if (CR.name.length < 10 && e.key.length === 1) CR.name += e.key;
+      CR.typing = true;
       e.preventDefault();
       e.stopPropagation();
     } else if (e.code === 'Backspace') {
@@ -89,6 +95,7 @@ addEventListener(
         CR.named = true;
       }
       CR.name = CR.name.slice(0, -1);
+      CR.typing = true;
       e.preventDefault();
       e.stopPropagation();
     }
@@ -234,7 +241,7 @@ MODES.map = {
       txt(b.name, Math.min(SW - w - 2, cx + 6) + 4, cy - 13, '#fff', 'left', SMALL);
     }
     win(0, SH - 20, SW, 20);
-    txt('ARROWS MOVE · A GO THERE · C ZOOM · B BACK', 6, SH - 14, '#fff', 'left', SMALL);
+    txt('ARROWS MOVE · Z GO THERE · C ZOOM · X BACK', 6, SH - 14, '#fff', 'left', SMALL);
     txt(
       '© OSM · Microsoft · Langlade Co. · WROC 2025 · USGS · USDA',
       SW - 4,

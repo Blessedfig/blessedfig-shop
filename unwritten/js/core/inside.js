@@ -480,7 +480,7 @@ MODES.inside = {
     const kx = G.inside.x + P.mx * P.t,
       ky = G.inside.y + P.my * P.t;
     const ox = Math.round((SW - FW * IT) / 2),
-      oy = Math.round(Math.max(SH - IT - FH * IT, Math.min(2 * IT + 26, SH / 2 - ky * IT - IT / 2)));
+      oy = Math.round(Math.max(SH - FH * IT - 4, Math.min(2 * IT + 26, SH / 2 - ky * IT - IT / 2))); // bottom wall flush, so the room bar clears heads at the counter (game bots round 15)
     // painted rooms (your room) draw their own art: the player still has to be drawn on top, or you can't see yourself move (Nov 22 fix)
     if (fl.paint) {
       KID_DRAWN = 0;

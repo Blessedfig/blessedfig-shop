@@ -214,6 +214,7 @@ function dlgDraw() {
     ); // as wide as the longest choice
     const h = D.opts.length * 12 + 10,
       oy = y - h - 4;
+    D.ob = [SW - 4 - ow, oy, ow, 12]; // where the choice rows are, for a click or tap (ux.js)
     win(SW - 4 - ow, oy, ow, h);
     D.opts.forEach((o, i) =>
       txt(

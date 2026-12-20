@@ -21,7 +21,17 @@ function pcPlace() {
   } catch (e) {}
   return 'Antigo, Wisconsin';
 }
-const PC_SEASON = { snow: 'Winter', bare: 'Early spring', spring: 'Spring', leaf: 'Summer', color: 'Fall' };
+// keyed by the sky.js phases (game bots round 13: 'bare' is late October to November, and 'leaf' never matched)
+const PC_SEASON = {
+  snow: 'Winter',
+  spring: 'Spring',
+  leafout: 'Spring',
+  early: 'Summer',
+  summer: 'Summer',
+  late: 'Summer',
+  color: 'Fall',
+  bare: 'Fall',
+};
 // a clean frame: the world only, no labels, banners, hints or dialog (redrawn once, then the game carries on)
 function pcCleanFrame() {
   const keep = { dl: drawTownLabels, ban: typeof BANNER !== 'undefined' ? BANNER : null, dlg: DLG, txt: txt };

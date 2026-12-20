@@ -823,11 +823,20 @@ const AGES = [
 ];
 const bandChip = s => {
   const b = ageBand(s);
-  return b
-    ? `<span class="chip" style="font-weight:700" title="${floorRaised(s) ? esc('No younger than ' + s.band_floor.band + ' because readers tag it ' + s.band_floor.why.join(', ') + TEXT.bandSource) : (s._purposeDown ? 'One step younger than the scores alone, because the story condemns this content or shows its cost. ' : '') + 'Suggested from the mature content scores, not a publisher rating'}">Ages ${b}</span>`
-    : '';
+  if (!b) return '';
+  const w = writtenFor(s);
+  if (w && BANDS.indexOf(w) > BANDS.indexOf(b))
+    return `<span class="chip" style="font-weight:700" title="The youngest readers this book is written for. Its content alone would suit ages ${esc(b)}.">Ages ${w}</span><span class="chip" title="Suggested from the mature content scores, not a publisher rating">Content alone: ${b}</span>`;
+  return `<span class="chip" style="font-weight:700" title="${floorRaised(s) ? esc('No younger than ' + s.band_floor.band + ' because readers tag it ' + s.band_floor.why.join(', ') + TEXT.bandSource) : (s._purposeDown ? 'One step younger than the scores alone, because the story condemns this content or shows its cost. ' : '') + 'Suggested from the mature content scores, not a publisher rating'}">Ages ${b}</span>`;
 };
 const BAND_AGE = { '7+': 7, '10+': 10, '13+': 13, '16+': 16, '18+': 18 };
+// The youngest readers a book is written for, separate from its content scores. Only the classics guide sets this
+// (window.writtenFor in classics-guide/family.js): Pride and Prejudice has little mature content but is not a read-aloud.
+const writtenFor = s => (typeof window.writtenFor === 'function' && window.writtenFor(s)) || null;
+const suitsBand = (s, band) =>
+  BANDS.indexOf(ageBand(s)) <= BANDS.indexOf(band) &&
+  (!s.pubrating || s.pubrating.min_age <= BAND_AGE[band]) &&
+  (!writtenFor(s) || BANDS.indexOf(writtenFor(s)) <= BANDS.indexOf(band));
 const pubOlder = s => {
   const b = ageBand(s),
     r = s.pubrating;
@@ -876,9 +885,7 @@ function startList() {
   const pool = D.series.filter(
     s =>
       s.entry &&
-      (!band ||
-        (BANDS.indexOf(ageBand(s)) <= BANDS.indexOf(band) &&
-          (!s.pubrating || s.pubrating.min_age <= BAND_AGE[band])))
+      (!band || suitsBand(s, band))
   );
   const list = pool
     .filter(inGenre)
@@ -965,8 +972,7 @@ function shelf() {
         s.entry &&
         s.cover &&
         !isAdult(s) &&
-        BANDS.indexOf(ageBand(s)) <= BANDS.indexOf(band) &&
-        (!s.pubrating || s.pubrating.min_age <= BAND_AGE[band])
+        suitsBand(s, band)
     )
     .sort((a, b) => (+b.popularity || 0) - (+a.popularity || 0))
     .slice(0, 14);
@@ -992,9 +998,7 @@ function startPool() {
     s =>
       s.entry &&
       s.cover &&
-      (!band ||
-        (BANDS.indexOf(ageBand(s)) <= BANDS.indexOf(band) &&
-          (!s.pubrating || s.pubrating.min_age <= BAND_AGE[band])))
+      (!band || suitsBand(s, band))
   );
 }
 const pop = (a, b) => (+b.popularity || 0) - (+a.popularity || 0);
@@ -1687,12 +1691,18 @@ const lensArg = l => {
 };
 // The two or three things a parent most needs to know, shown next to the age rather than inside "What is on the page".
 function contentNotes(e) {
+  // Re-reviewed entries (realign.json) carry scores without a written note, so the score alone decides what is listed;
+  // the reassuring line only shows when nothing scores 3 or more and the overall score is low too.
   const top = [...(e.content || [])]
-    .filter(c => (c.score || 0) >= 3 && c.note && !/^none\.?$/i.test(c.note))
+    .filter(c => (c.score || 0) >= 3 && !(c.note && /^none\.?$/i.test(c.note)))
     .sort((a, b) => (b.score || 0) - (a.score || 0))
     .slice(0, 3);
-  if (!top.length) return '<p class="cnotes-none">Little mature content on the page.</p>';
-  return `<ul class="cnotes">${top.map(c => `<li><b>${esc(c.category)} ${esc(c.score)}/10:</b> ${esc(c.note)}</li>`).join('')}</ul>
+  if (!top.length)
+    return (+e.overall || 0) < 3
+      ? '<p class="cnotes-none">Little mature content on the page.</p>'
+      : '<p class="note" style="margin:0"><a href="#" data-open="What is on the page">Every content score</a></p>';
+  const say = c => c.note || [c.frequency, c.framing].filter(Boolean).join('; ').replace(/^./, m => m.toUpperCase());
+  return `<ul class="cnotes">${top.map(c => `<li><b>${esc(c.category)} ${esc(+c.score)}/10${say(c) ? ':' : ''}</b> ${esc(say(c))}</li>`).join('')}</ul>
     <p class="note" style="margin:0"><a href="#" data-open="What is on the page">Every content score</a></p>`;
 }
 function viewSeries(s) {

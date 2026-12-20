@@ -122,7 +122,8 @@ function shopDraw() {
   }
   // the footer: a message after buying, or the place's note and then the buttons
   ctx.font = SMALL;
-  const hint = S.hint || 'A: BUY   B: DONE';
+  // the key names follow the input in hand: Z/X on a keyboard, A/B on the touch pad (btnName, base.js; round 17)
+  const hint = (S.hint || 'A: BUY   B: DONE').replace(/\bA:/g, btnName('a') + ':').replace(/\bB:/g, btnName('b') + ':');
   const cur = S.items[S.sel],
     about = cur && cur.desc ? cur.desc : S.note; // the highlighted item's own line, else the place's note
   const lines = S.msg

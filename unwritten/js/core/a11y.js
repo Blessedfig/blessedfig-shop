@@ -78,6 +78,7 @@ extend('dlgDraw', function (next, ...args) {
     );
     const oh = D.opts.length * 14 + 10,
       oy = Math.max(2, y - oh - 4);
+    D.ob = [SW - 4 - ow, oy, ow, 14]; // the large-text rows, for a click or tap (ux.js)
     win(SW - 4 - ow, oy, ow, oh);
     D.opts.forEach((o, i) =>
       txt(

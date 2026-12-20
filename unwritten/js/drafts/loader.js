@@ -29,10 +29,32 @@ const DRAFTS = {
   'r11-story-shadow': 'Round 11 winner, Stories within: the Constant Voice\'s first broadcast (Story Weaver Shadow)',
   'r12-world-inner': 'Round 12 winner, World of Antigo: the Antigo Depot in the week before Christmas (World Builder Inner)',
   'r12-story-shadow': 'Round 12 winner, Stories within: the calendar of days that never come (Story Weaver Shadow)',
+  'r13-world-inner': 'Round 13 winner, World of Antigo: the swings at Lake Park, the parent archetypes (World Builder Inner)',
+  'r13-story-shadow': 'Round 13 winner, Stories within: the porch light, the Mother and the Father (Story Weaver Shadow)',
+  'r14-story-light': 'Round 14 winner, Stories within: Daimon\'s final battle, a book on the table (Story Weaver Light)',
+  'r14-world-inner': 'Round 14 winner, World of Antigo: where the book is put down, the bench on Spring Brook (World Builder Inner)',
+  'r15-world-inner': 'Round 15 winner, World of Antigo: Antigo High School on a school Friday in December, the yearbook in the snow (World Builder Inner)',
+  'r16-world-outer': 'Round 16 winner, World of Antigo: noon on Fifth between Clermont and Superior, the sunny side (World Builder Outer)',
+  'r15-story-light': 'Round 15 winner, Stories within: the Fleer and the Doom, the gate in the park (Story Weaver Light)',
+  'r16-story-shadow': 'Round 16 winner, Stories within: the page of blanks (Story Weaver Shadow)',
+  'r17-world-a': 'Round 17 draft r17-world-a',
+  'r17-story-b': 'Round 17 draft r17-story-b',
 };
 const DRAFT_ON = (function () {
   const id = new URLSearchParams(location.search).get('draft');
   if (!id || !/^[a-z0-9-]{1,40}$/.test(id) || !Object.prototype.hasOwnProperty.call(DRAFTS, id)) return '';
   document.write('<script src="js/drafts/' + id + '.js"><\/script>');
   return id;
+})();
+// ---------- Drafts Christian has made public ----------
+// Christian, Dec 19, 2026: "Go for it on the drafts." These load for every player, with or without a flag. Each one
+// reaches the player in the town itself (no title-screen entry), keeps its own state in its own localStorage key tied
+// to the save, and never writes the game's save. The title-screen testers' doors they carry are hidden by public.js,
+// except when that same draft is opened by its own flag. Remove an id here to take it out of the public game again.
+const DRAFTS_PUBLIC = ['r12-world-inner', 'r16-story-shadow'];
+(function () {
+  DRAFTS_PUBLIC.forEach(function (id) {
+    if (id !== DRAFT_ON && Object.prototype.hasOwnProperty.call(DRAFTS, id)) document.write('<script src="js/drafts/' + id + '.js"><\/script>');
+  });
+  document.write('<script src="js/drafts/public.js"><\/script>');
 })();

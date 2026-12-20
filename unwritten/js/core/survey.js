@@ -78,7 +78,7 @@ function surveyPages(b) {
     pages = [];
   // 1. the building
   const A = [];
-  if (b.addr) A.push(['Address', nice(b.addr)]);
+  if (b.addr) A.push(['Parcel record', nice(b.addr)]); // the county parcel's address, which can differ from the street address (game bots round 16)
   A.push(['Kind', (KIND_WORD[b.type] || 'Building') + (b.name ? ' · ' + b.name : '')]);
   const pc = String(b.pclass || '')
     .split(',')
@@ -227,9 +227,13 @@ function surveyOpen(b) {
         (i + 1) +
         '/' +
         pages.length +
-        '   A: ' +
+        '   ' +
+        btnName('a') +
+        ': ' +
         (i + 1 < pages.length ? 'next page' : 'done') +
-        '   B: close',
+        '   ' +
+        btnName('b') +
+        ': close',
     ])
   );
   DLG.ch = 999;

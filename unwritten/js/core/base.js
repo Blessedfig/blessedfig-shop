@@ -139,6 +139,17 @@ const KEYMAP = {
 };
 const held = {},
   pressed = {};
+// the name of the game's A or B button for the input in hand: on a keyboard A is Z (or Enter) and B is X (or Esc), since
+// the A key itself walks left; on the phone pad they are the A and B buttons (game bots round 16)
+function btnName(b) {
+  return typeof IS_TOUCH !== 'undefined' && IS_TOUCH ? b.toUpperCase() : b === 'a' ? 'Z' : 'X';
+}
+// one line of controls for the title and new-game screens (back: whether B does anything there)
+function ctrlLine(back) {
+  return typeof IS_TOUCH !== 'undefined' && IS_TOUCH
+    ? 'PAD · A OK' + (back ? ' · B BACK' : '')
+    : 'ARROWS · Z/ENTER OK' + (back ? ' · X BACK' : '');
+}
 addEventListener('keydown', e => {
   const k = KEYMAP[e.code];
   if (!k) return;

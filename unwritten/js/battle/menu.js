@@ -31,10 +31,17 @@ function pmList(title, rows, opt) {
 function pmMsg(text) {
   pmPush({ kind: 'msg', text });
 }
-function pmWho(title, f) {
+// opt.hp: show HP now/max instead of the level, for "USE ... ON?" (game bots round 14: the item picker showed LV, so you
+// couldn't see who needed the cookie). SKILLS: WHOSE? and EQUIP: WHO? keep the level.
+function pmWho(title, f, opt) {
+  const hp = opt && opt.hp;
   pmList(
     title,
-    partyIds().map(id => ({ t: memberName(id), right: 'LV ' + G.party.m[id].lv, f: () => f(id) }))
+    partyIds().map(id => ({
+      t: memberName(id),
+      right: hp ? 'HP ' + hpOf(id) + '/' + memberStats(id).hpMax : 'LV ' + G.party.m[id].lv,
+      f: () => f(id),
+    }))
   );
 }
 // ---------- the commands ----------
@@ -95,7 +102,7 @@ function fieldUse(d, itemId, fromId) {
   // game bots round 11: a revive item outside battle found nobody down (a battle ends with the fallen at 1 HP) but was still
   // used up; keep it, with the bag's own words (hooks.js)
   if (d.tgt === 'down' && itemId) return pmMsg('Nobody is down. Keep it for a fight.');
-  pmWho('USE ' + d.name.toUpperCase() + ' ON?', id => apply([id]));
+  pmWho('USE ' + d.name.toUpperCase() + ' ON?', id => apply([id]), { hp: 1 });
 }
 function fieldApply(d, id) {
   const M = G.party.m[id],
