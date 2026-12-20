@@ -41,6 +41,7 @@ const DRAFTS = {
   'r17-story-b': 'Round 17 draft r17-story-b',
   'r18-world-b': 'Round 18 winner, World of Antigo: the Historical Society Museum on a December Saturday, whose boots (World Builder Inner)',
   'r18-story-b': 'Round 18 winner, Stories within: the do-over, the light on the sled hill (Story Weaver Light)',
+  'r19-story-a': 'Round 19 draft r19-story-a',
 };
 const DRAFT_ON = (function () {
   const id = new URLSearchParams(location.search).get('draft');
