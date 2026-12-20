@@ -1,8 +1,8 @@
 {
-  "updated": "2026-12-19",
-  "given": 500,
-  "spent": 0,
-  "books": 0,
+  "updated": "2026-12-20",
+  "given": 525,
+  "spent": 40.09,
+  "books": 3,
   "slips": [
     {
       "no": "BJ-0001",
@@ -98,7 +98,13 @@
       "no": "BJ-0016",
       "date": "2026-12-19",
       "amount": 30,
-      "note": "From The Blessed Fig Tree. We chipped in to round the jar up to $500!"
+      "note": "From a neighbor."
+    },
+    {
+      "no": "BJ-0017",
+      "date": "2026-12-20",
+      "amount": 25,
+      "note": "From a local bookworm."
     }
   ]
 }
