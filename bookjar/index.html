@@ -129,7 +129,7 @@ a{color:inherit}
     <p class="lede">Any kid who wants a book and can't pay for it <b>gets one.</b> No forms. No questions.</p>
 
     <div class="grid">
-      <div><div id="jar" aria-live="polite"></div><p class="est" id="est" hidden></p></div>
+      <div><div id="jar" aria-live="polite"></div></div>
       <div>
         <ol class="steps">
           <li><span class="n" aria-hidden="true">1</span><span>You put money in the jar, online or at our counter. That's the part that matters.</span></li>
@@ -170,7 +170,7 @@ a{color:inherit}
   <section class="note story thankyou" aria-labelledby="tya">
     <span class="pin" aria-hidden="true"></span>
     <h2 id="tya">Thank you, Antigo</h2>
-    <p>Since December 11, you've put <b id="ty-given">$500</b> in this jar. That's enough for about <b id="ty-books">45 books</b>, and every one of them will go home with a kid who picked it out: manga, dragons, horses, history, whatever they're into. They bring it to the counter and it's theirs. No forms, no questions, nothing to explain.</p>
+    <p>Since December 11, you've put <b id="ty-given">$500</b> in this jar. That's enough for dozens of books, and every one of them will go home with a kid who picked it out: manga, dragons, horses, history, whatever they're into. They bring it to the counter and it's theirs. No forms, no questions, nothing to explain.</p>
     <p>All I do is ring them up. Thank you for letting me be the one who gets to hand them over. <i>— Christian, owner</i></p>
   </section>
   <section class="note story why" aria-labelledby="own">
@@ -233,22 +233,10 @@ a{color:inherit}
     y.innerHTML = '<b>Your slip goes here</b><span>Be the reason the next kid walks out with a book.</span>';
     list.appendChild(y);
   }
-  // rough count: what's left in the jar / a $9.99 manga plus Antigo's 5.5% sales tax
-  function estimate(d){
-    var e = document.getElementById('est'), left = (+d.given || 0) - (+d.spent || 0), n = Math.floor(left / 10.54);
-    if (n < 2) { e.hidden = true; return; }
-    e.textContent = ''; e.appendChild(document.createTextNode('That\u2019s enough for about '));
-    var b = document.createElement('b'); b.textContent = n + ' books'; e.appendChild(b);
-    e.appendChild(document.createTextNode(' for kids.'));
-    var sm = document.createElement('small'); sm.textContent = 'Our guess, based on a $9.99 manga plus sales tax. Picture books and chapter books vary.'; e.appendChild(sm);
-    e.hidden = false;
-  }
   function thanks(d){
-    var left = (+d.given || 0) - (+d.spent || 0), n = Math.floor(left / 10.54);
     document.getElementById('ty-given').textContent = money(d.given);
-    if (n >= 2) document.getElementById('ty-books').textContent = n + ' books';
   }
-  function draw(d){ estimate(d); thanks(d); el.innerHTML = window.SSJarGraphic.jarSVG({inn:d.given, out:d.spent, books:d.books, unit:10, theme:'chalk', bare:true}); slips(d.slips);
+  function draw(d){ thanks(d); el.innerHTML = window.SSJarGraphic.jarSVG({inn:d.given, out:d.spent, books:d.books, unit:10, theme:'chalk', bare:true}); slips(d.slips);
     if (d.updated) document.getElementById('upd').textContent = 'Tally updated ' + new Date(d.updated + 'T12:00:00').toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'}); }
   draw({given:20, spent:0, books:0, slips:[{no:'BJ-0001', date:'2026-12-11', amount:20, note:'The neighbor who started it all. The first gift in the jar.'}]});
   fetch('jar.json', {cache:'no-store'}).then(function(r){ return r.json(); }).then(draw).catch(function(){});
