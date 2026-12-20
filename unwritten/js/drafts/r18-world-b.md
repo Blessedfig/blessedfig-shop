@@ -13,7 +13,7 @@ Hidden draft. Flag: `/unwritten/?draft=r18-world-b`. Code: `unwritten/js/drafts/
 1. Open `/unwritten/?draft=r18-world-b&hour=11&day=sat`, NEW GAME (or CONTINUE).
 2. MAP > PLACES > **Historical Society Museum**. Under the flag the ride's caption adds the real hours ("It's open today: Thursday to Saturday, 10 to 4, this time of year." or, outside them, that the south vestibule is open around the clock).
 3. Step up into the front door: the foyer line adds Saturday ("Coats on the rack by the door, a newspaper rustling somewhere in the main room, and voices coming up the stair from the lower level.").
-4. Take the stair down (the dark well right of the red-runnered stair up). You arrive at (11, 2) facing the room; **the rug is in view** between the two old cameras, the woman in the purple hat standing at its edge. The boy is under the high windows at the bottom (walk down), his dad at the "made in Antigo" case on the right.
+4. Take the stair down (the dark well right of the red-runnered stair up). You arrive at (11, 2) facing the room; **the rug is in view** between the two old cameras, the woman in the purple hat standing a cell below it. The boy is under the high windows at the bottom (walk down), his dad at the "made in Antigo" case on the right.
 
 | Try | URL tail |
 |---|---|
@@ -27,7 +27,7 @@ Hidden draft. Flag: `/unwritten/?draft=r18-world-b`. Code: `unwritten/js/drafts/
 | The drift | add `&drift=1`, `2` or `3` |
 
 ## 1. What changes (under the flag only)
-- The **lower level's windows** (the game's own room window: same frame, glass, glint and sill) show what a basement window at lawn level shows: snow banked against the glass (grass May-October), the day or the dark above it, the streetlight's orange on the drift at night, and in the day **a pair of boots going by** every few seconds (now and then a dog's four feet). The other floors' windows are unchanged.
+- The **lower level's windows** (the game's own room window: same frame, glass, glint and sill) show what a basement window at lawn level shows: snow banked against the glass (grass May-October), the day or the dark above it, the streetlight's orange on the drift at night, and in the day **a pair of boots going by** every few seconds, drawn as two inked side-view boots 7 px tall that step as they cross (now and then a dog's four legs, 6 px). The other floors' windows are unchanged.
 - The ride caption and the foyer's arrival line (above). The museum is still never locked (Christian's open question 4); the draft only puts people in it in the real hours.
 
 ## 2. Stage 1, alive: who comes, and what the building is to them
@@ -35,12 +35,12 @@ The real hours (the society's site): October-April, Thursday to Saturday, 10 to 
 
 | Who (when) | Where | What the place is to them |
 |---|---|---|
-| **A woman in a purple hat** (not tagged; Saturday 10:30-3:30, Thu/Fri 1-3:15; held by the drift until the exchange) | Lower level, at the rug's edge, looking at the middle of the floor | Learned to read in the children's room. "It was the sunniest room in town. A big round rug, and the sun coming in all Saturday afternoon." Her mother left her there Saturdays while she shopped on Fifth. "Now there's a muskie on the wall where the picture books were." |
+| **A woman in a purple hat** (not tagged; Saturday 10:30-3:30, Thu/Fri 1-3:15; held by the drift until the exchange) | Lower level, a cell below the rug, looking at the middle of the floor | Learned to read in the children's room. "It was the sunniest room in town. A big round rug, and the sun coming in all Saturday afternoon." Her mother left her there Saturdays while she shopped on Fifth. "Now there's a muskie on the wall where the picture books were." |
 | **The same woman** (vestibule: 4-5:30 pm daily, Mon-Wed 1-3, Sun 11-3) | South vestibule | On her daily walk, in to get warm; tells the same memory. You can carry the boy's words to her here too. |
 | **A boy in a teal hat** (about eight; Saturday 10:45-2:45; on school breaks Thu/Fri 1-3) | Under the high window | Reads the cards to his dad, "on a break", guessing whose boots go by: "You have to guess before they're gone. That's the rule." |
 | **His dad** (simply good, never held) | At the "made in Antigo" case | Reads each card aloud, slowly, finger under the words, in his second language: "Saturdays we come here. The cards are short, and nobody hurries you." / "Still people learning to read in it. Me." In the drift he just keeps reading: "Pea... vey. What is a peavey?" |
 | **A man with a newspaper** (Catholic; Saturday 10-12:30, Thu/Fri 10-11:30) | Main room, seated on the bench (the old reading room) | Saturday was library day before the building (1897: Tuesdays and Saturdays, the 1922 History p. 41). Came every Saturday from nine until the library moved in 1997. Reads the obituaries first, folds that page into his coat: "That's who I'm praying for this week." Third talk: the 1897 rule, no cards under twelve. |
-| **A woman with a red pencil** (Techno-Puritan; Saturday 12:30-4, Fri 10-12) | Research room, at the table by the volunteer | Checks her assistant's summary of the cabin against the National Register papers: "Deleglise built it alone" gets NO and the five names. "We use it. We check it. Same as anybody's grandmother's stories. The grandmothers usually do better." |
+| **A woman with a red pencil** (Techno-Puritan; Saturday 12:30-4, Fri 10-12) | Research room, at the table by the volunteer | Checks her assistant's summary of the cabin against the National Register papers: "Deleglise built it alone" gets NO and the five names. Second talk (folded in from the other World draft: the honest record beside the memory): the summary says forty settlers came to the first Mass; nothing in the boxes or the 1922 History gives a number, so she writes neither forty nor a better guess, only UNKNOWN in the margin. (The "forty" is the machine's invented claim, deliberately unsourced.) |
 | **A woman in a red hat** (Jewish; mornings 6:30-9:45, Mon-Wed to 11) | South vestibule | Once round the block, then in to read what's on; two fingers to the door frame on the way out: "Forty years my hand has gone up at every door. There's nothing on this one. My hand doesn't mind." |
 | **A girl waiting for her ride** (6-9 pm) | South vestibule | Reads a snowshoe-trail brochure front and back. "I've never been downstairs in here. Is it good? Maybe I'll come in some Saturday when it's open." |
 | **A man walking home** (10:15 pm-0:36) | South vestibule | "Got my first library card in this building. Lost it the same year." / His dad dropped him here Saturday mornings and slept in the truck. |
@@ -50,11 +50,11 @@ The real hours (the society's site): October-April, Thursday to Saturday, 10 to 
 ## 3. The door (the drift): the rug nobody put there
 - **Stage 0, every hour:** a round braided rug on the lower level's tile, faded crayon colours. Close up the braid is one line of handwriting coiled from the middle out (drawn: a spiral seam of ink broken into little words). Menu: **Leave it** (first; 8 presses of A leave the drift at 0, desktop and phone), Read the braid, Sit down on it, Tell it about the owl and the pussy-cat, and either "Something about it is wrong" (a hint toward the windows) or, once you have looked out a real basement window, **"The window is up at the snow."**
 - **Feeding it** (reading or sitting), each a stage:
-  1. the rug warms and grows; a long slant of gold light lies across the floor from the high window, the way the sun never comes into a basement in December; the woman sits down at its edge (drawn seated); the boy sits in the middle: "Is it story time? When does it start?"
+  1. the rug warms and grows; a long slant of bright, clear gold light lies across the floor from the high window, though the window is half buried in snow and what comes through a drift is grey (in summer: half grass, green and dim); the woman sits down at its edge (drawn seated); the boy sits in the middle: "Is it story time? When does it start?"
   2. low shelves of picture books rise along the back wall in front of the plow, the milk cans and the canoe (drawn; their looks change); the stair down from the foyer glows warm; the newspaper man upstairs smells paste.
   3. the whole floor and the windows go gold; at the rug's top edge **a small wooden chair, facing it, empty** "the way a chair waits for whoever is going to read" (it blocks its cell). The braid reads only "Once there was a room. Once there was a room."
 - **Lesser fiction:** Edward Lear, "The Owl and the Pussy-cat" (1871, public domain; "went to sea in a beautiful pea-green boat"). The rug draws in to a doormat, cool, still; the gold goes out. Reading it again feeds it.
-- **The truth is the player's own look:** face any lower-level window: "up at the top of the wall, level with the lawn... It is a basement window. To see out of it you have to look up." (At stage 1+ it adds that the gold light isn't coming through the glass.) Then at the rug: "No sun ever came down here like that. It never needed to." The line unwinds to tile; shelves sink; the chair goes. Up to two people there recognise one real thing: the woman ("It was a basement... It was cold down here, and you couldn't see the sky... I loved it anyway." or, after the exchange, "Boots... We guessed whose boots."), the boy ("FEET"), the dad ("Pea-vey," and gets it right). Works at any hour (tested at 11 pm Saturday, alone).
+- **The truth is the player's own look:** face any lower-level window: "up at the top of the wall, level with the lawn... It is a basement window. To see out of it you have to look up." (At stage 1+ it adds that the gold light isn't coming through the glass.) Then at the rug: "No light ever came down here like that, not through a drift." The line unwinds to tile; shelves sink; the chair goes. Up to two people there recognise one real thing: the woman ("It was a basement... It was cold down here, and you couldn't see the sky... I loved it anyway." or, after the exchange, "Boots... We guessed whose boots."), the boy ("FEET"), the dad ("Pea-vey," and gets it right). Works at any hour (tested at 11 pm Saturday, alone).
 - **Never held:** the dad, the newspaper man, the woman with the red pencil, anyone tagged, and the woman herself once she has stood under the real window.
 
 ## 4. The door for the Stories side
@@ -64,6 +64,7 @@ The real hours (the society's site): October-April, Thursday to Saturday, 10 to 
 - **claude/historical-society.md** and **museum.js** (themselves from the 1978 National Register nomination, Clio's 2022 walking tour and the society's site langladehistory.org): the 1905 Carnegie library; the children's room in the basement in the 1960s; the library moved out in 1997; the 2021 south vestibule open around the clock; the hours (Oct-Apr Thu-Sat 10-4; May-Sep Tue-Sat); the five builders of the Deleglise cabin (Sophie Deleglise Leslie's account, in the nomination); the lower level's plow, milk cans, canoe, peavey and muskie.
 - **Dessureau, History of Langlade County (1922), p. 41** (public domain; already in the game): the first free library, 1897, "open two times a week, Tuesdays and Saturdays", and "No cards issued to children under 12".
 - **Edward Lear, "The Owl and the Pussy-cat"**, Nonsense Songs (1871), public domain.
+- **Which wall the windows are on:** museum.js lays every museum floor out with the front at the bottom, and the building faces east onto Superior Street, so the lower level's drawn windows are on the east (Superior) wall. Low December sun could reach an east window early in the morning, so the drift's wrongness no longer rests on "no sun in December": it is clear gold light coming through glass half buried in snow.
 - **Unverified / invented:** everything about the people; that the 1960s children's room had a round rug or any sun (it is her memory, and the draft's point is that it didn't); the holiday closures; school-break dates; that boots are visible from the lower level's windows from inside (the windows are high and at lawn level per the nomination's basement; exact sightlines are a guess); the near-wall windows' exact places (museum.js stand-ins).
 
 ## Questions for Christian
@@ -79,7 +80,7 @@ The real hours (the society's site): October-April, Thursday to Saturday, 10 to 
 
 ## Every stand-in line (all marked `(Stand-in.)` in the code; a few splice a seasonal word: snow/grass, boots/shoes)
 1. She is standing under the high window beside the boy, on her toes, looking up at the 
-2. "I'd remembered sun down here. You can't see the sky from down here. You can see feet." She laughs. "I forgot all about the feet."
+2. "I'd remembered sun down here. You can hardly see the sky from down here. You can see feet." She laughs. "I forgot all about the feet."
 3. "When this was the library, this was the children's room. Right here. I learned to read about where you're standing."
 4. "It was the sunniest room in town. A big round rug, and the sun coming in all Saturday afternoon. I can still see it." She is looking at the middle of the floor, not at the walls.
 5. "That one's a mailman." She squints. "No. Mailmen walk faster."
@@ -111,69 +112,70 @@ The real hours (the society's site): October-April, Thursday to Saturday, 10 to 
 31. He lifts his nose. Warm air is coming up the stair from the lower level. "Paste," he says. "Funny. Smells like paste." He goes back to the box scores.
 32. She has a printed page and a red pencil. "My assistant wrote me a summary of the cabin out back. I'm checking it, line by line, against what's in the boxes."
 33. "Line four: 'Deleglise built it alone.'" She shows you the volunteer's copy of the National Register papers. "Five men put those logs up. It names them." She writes NO in the margin, neatly, and the five names under it.
-34. "We use it. We check it. Same as anybody's grandmother's stories." She smiles. "The grandmothers usually do better."
-35. She is checking line seven.
-36. "Every morning, once round the block, then in here to read what's on." She reads the posters one by one, all the way to the bottom.
-37. On her way out she touches the door frame with two fingers, at shoulder height, without looking.
-38. "At home there's a mezuzah on the door frame. Forty years my hand has gone up at every door." She shrugs. "There's nothing on this one. My hand doesn't mind."
-39. "Waiting on my ride. My mom's always a little late, it's fine." She is reading a brochure about snowshoe trails, all of it, front and back.
-40. "I've never been downstairs in here. Is it good?" She thinks about it. "Maybe I'll come in some Saturday when it's open."
-41. "Walking home. I stop in here for the warm." He holds his hands out the way you would at a stove. "Got my first library card in this building. Lost it the same year."
-42. "My dad worked nights too. Saturday mornings he'd drop me here and sleep in the truck out front. Best deal either of us ever made."
-43. He looks over at her, then back up at the window, and thinks about it until a pair of 
-44. "...Okay. Tell her the dog one was the best."
-45. "...
-46. She is quiet a while. For the first time since you met her, she looks at the walls instead of the middle of the floor.
-47. "We did that. Saturdays, waiting for my mother. Her boots were green rubber, with a buckle. I'd have known them anywhere." She laughs, surprised. "I forgot the window was all the way up there."
-48. "Saturday, then. I'll go and look."
-49. "You have to guess before they're gone."
-50. "I know the rule." She goes up on her toes. "Grandpa."
-51. "Lady with groceries."
-52. "...Mailman."
-53. "That's a DOG."
-54. It was a dog. They stand under the high window a long time, side by side, looking up at the 
-55. Round and round, in a small looping hand: "Once there was a room where it was always Saturday, and the sun came in all afternoon, and somebody always came back for you."
-56. Further in, the same hand: "You never have to go up the stairs. You never have to get big. Sit down. It's about to start."
-57. "Once there was a room. Once there was a room. Once there was a room." It never gets past the first line.
-58. The rug grows warm, warmer than anything on a tile floor has a right to be. A long square of gold light lies across the floor from the high window, the way the sun never comes into a basement in December.
-59. Nobody is down here to see it. The light lies there anyway.
-60. Low shelves come up along the back wall, full of picture books with their spines out. The plow and the milk cans and the canoe are behind them somewhere.
-61. The floor goes gold, all of it. The high windows fill with gold. At the top of the rug a small wooden chair is standing, facing it, empty, the way a chair waits for whoever is going to read.
-62. A small braided rug between the old cameras, the size of a doormat now. It is cool. The handwriting in the braid has gone too small to read.
-63. A round braided rug lies on the tile, faded the colour of old crayons. Nobody has put a rug anywhere else down here.
-64. Close up, the braid isn't braid. It is one line of handwriting, coiled round and round from the middle out.
-65. The rug is warm and bright now, and the gold light lies across it from the high window.
-66. The rug is bigger than it was. Picture books look down at it from the low shelves.
-67. Gold floor, gold windows, the rug in the middle, and the small chair at its top edge, waiting for a reader.
-68. It has nothing new to say. It waits.
-69. You sit down on it, cross-legged. Up close the line of handwriting goes round you and round you. It is very quiet down here. You could stay.
-70. You tell it the one about the Owl and the Pussy-cat, who "went to sea in a beautiful pea-green boat," and sailed away for a year and a day, and came ashore, and danced by the light of the moon.
-71. The rug listens all the way to the end. Then it draws in, smaller and smaller, until it is a little rag rug the size of a doormat, and lies still. The gold goes out of the light.
-72. You can't say what yet. It looks exactly the way she says it looked.
-73. This room has walls, and the walls have windows in them. Have you looked out of one?
-74. You remember the real window: up at the top of the wall, level with the lawn, with 
-75. No sun ever came down here like that. It never needed to.
-76. The line of handwriting comes loose from the middle and unwinds, round and round, thinner and thinner, until there is only tile.
-77. The low shelves sink back into the floor. The plow is there, and the milk cans, and the canoe.
-78. The gold goes out of the windows, and the small chair is gone. Through the glass, up at the top of the wall, the 
-79. "
-80. She looks up at the real window for a long time. "It was a basement," she says. "It was cold down here, and you couldn't see the sky." She laughs a little. "I loved it anyway."
-81. "FEET," he says, already back under the window.
-82. "Pea-vey," he reads, slowly, and gets it right.
-83. The plow, the milk cans, the muskie on the wall. Up at the top of the wall, the window, and the 
-84. The window is up at the top of the wall, level with the lawn outside. 
-85. A pair of 
-86. Nobody goes by. The light down here comes in thin and sideways, along the top of the 
-87. The window is up at the top of the wall, black now, with the 
-88. It is a basement window. To see out of it you have to look up.
-89. Behind you the gold light still lies across the floor, coming from this window. It doesn't come through the glass. It isn't coming from anywhere.
-90. A small wooden chair, the size for reading aloud to people sitting on a rug. Nobody is in it yet.
-91. A low shelf of picture books, spines out, standing in front of whatever was here before. You can't see past it.
-92. Stairs down to the lower level. Warm light is coming up them, and a smell like paste and crayons.
-93. It's open today: 
-94. The museum keeps 
-95. Saturday. Coats on the rack by the door, a newspaper rustling somewhere in the main room
-96. A quiet weekday hour. The floorboards tick.
+34. "Line nine: 'Forty settlers came to the first Mass in the cabin.'" She turns over the papers the volunteer brought, and the page of the old History, and turns them back.
+35. Nothing in them says how many. She doesn't write forty, and she doesn't write a better number. In the margin, small and neat, she writes UNKNOWN.
+36. She is checking line seven.
+37. "Every morning, once round the block, then in here to read what's on." She reads the posters one by one, all the way to the bottom.
+38. On her way out she touches the door frame with two fingers, at shoulder height, without looking.
+39. "At home there's a mezuzah on the door frame. Forty years my hand has gone up at every door." She shrugs. "There's nothing on this one. My hand doesn't mind."
+40. "Waiting on my ride. My mom's always a little late, it's fine." She is reading a brochure about snowshoe trails, all of it, front and back.
+41. "I've never been downstairs in here. Is it good?" She thinks about it. "Maybe I'll come in some Saturday when it's open."
+42. "Walking home. I stop in here for the warm." He holds his hands out the way you would at a stove. "Got my first library card in this building. Lost it the same year."
+43. "My dad worked nights too. Saturday mornings he'd drop me here and sleep in the truck out front. Best deal either of us ever made."
+44. He looks over at her, then back up at the window, and thinks about it until a pair of 
+45. "...Okay. Tell her the dog one was the best."
+46. "...
+47. She is quiet a while. For the first time since you met her, she looks at the walls instead of the middle of the floor.
+48. "We did that. Saturdays, waiting for my mother. Her boots were green rubber, with a buckle. I'd have known them anywhere." She laughs, surprised. "I forgot the window was all the way up there."
+49. "Saturday, then. I'll go and look."
+50. "You have to guess before they're gone."
+51. "I know the rule." She goes up on her toes. "Grandpa."
+52. "Lady with groceries."
+53. "...Mailman."
+54. "That's a DOG."
+55. It was a dog. They stand under the high window a long time, side by side, looking up at the 
+56. Round and round, in a small looping hand: "Once there was a room where it was always Saturday, and the sun came in all afternoon, and somebody always came back for you."
+57. Further in, the same hand: "You never have to go up the stairs. You never have to get big. Sit down. It's about to start."
+58. "Once there was a room. Once there was a room. Once there was a room." It never gets past the first line.
+59. The rug grows warm, warmer than anything on a tile floor has a right to be. A long square of gold light lies across the floor from the high window
+60. Nobody is down here to see it. The light lies there anyway.
+61. Low shelves come up along the back wall, full of picture books with their spines out. The plow and the milk cans and the canoe are behind them somewhere.
+62. The floor goes gold, all of it. The high windows fill with gold. At the top of the rug a small wooden chair is standing, facing it, empty, the way a chair waits for whoever is going to read.
+63. A small braided rug between the old cameras, the size of a doormat now. It is cool. The handwriting in the braid has gone too small to read.
+64. A round braided rug lies on the tile, faded the colour of old crayons. Nobody has put a rug anywhere else down here.
+65. Close up, the braid isn't braid. It is one line of handwriting, coiled round and round from the middle out.
+66. The rug is warm and bright now, and the gold light lies across it from the high window.
+67. The rug is bigger than it was. Picture books look down at it from the low shelves.
+68. Gold floor, gold windows, the rug in the middle, and the small chair at its top edge, waiting for a reader.
+69. It has nothing new to say. It waits.
+70. You sit down on it, cross-legged. Up close the line of handwriting goes round you and round you. It is very quiet down here. You could stay.
+71. You tell it the one about the Owl and the Pussy-cat, who "went to sea in a beautiful pea-green boat," and sailed away for a year and a day, and came ashore, and danced by the light of the moon.
+72. The rug listens all the way to the end. Then it draws in, smaller and smaller, until it is a little rag rug the size of a doormat, and lies still. The gold goes out of the light.
+73. You can't say what yet. It looks exactly the way she says it looked.
+74. This room has walls, and the walls have windows in them. Have you looked out of one?
+75. You remember the real window: up at the top of the wall, level with the lawn, with 
+76. No light ever came down here like that, 
+77. The line of handwriting comes loose from the middle and unwinds, round and round, thinner and thinner, until there is only tile.
+78. The low shelves sink back into the floor. The plow is there, and the milk cans, and the canoe.
+79. The gold goes out of the windows, and the small chair is gone. Through the glass, up at the top of the wall, the 
+80. "
+81. She looks up at the real window for a long time. "It was a basement," she says. "It was cold down here, and you could hardly see the sky." She laughs a little. "I loved it anyway."
+82. "FEET," he says, already back under the window.
+83. "Pea-vey," he reads, slowly, and gets it right.
+84. The plow, the milk cans, the muskie on the wall. Up at the top of the wall, the window, and the 
+85. The window is up at the top of the wall, level with the lawn outside. 
+86. A pair of 
+87. Nobody goes by. The light down here comes in thin and sideways, along the top of the 
+88. The window is up at the top of the wall, black now, with the 
+89. It is a basement window. To see out of it you have to look up.
+90. Behind you the gold light still lies across the floor, coming from this window. It doesn't come through the glass. It isn't coming from anywhere.
+91. A small wooden chair, the size for reading aloud to people sitting on a rug. Nobody is in it yet.
+92. A low shelf of picture books, spines out, standing in front of whatever was here before. You can't see past it.
+93. Stairs down to the lower level. Warm light is coming up them, and a smell like paste and crayons.
+94. It's open today: 
+95. The museum keeps 
+96. Saturday. Coats on the rack by the door, a newspaper rustling somewhere in the main room
+97. A quiet weekday hour. The floorboards tick.
 
 
 ## Tests (Playwright + Chrome, worktree served on 8822)
@@ -183,4 +185,5 @@ The real hours (the society's site): October-April, Thursday to Saturday, 10 to 
 - **Saves:** a save made without the flag on the lower level at (12, 8) (the woman's own spot) CONTINUEs to the same cell with the flag and without it, desktop and phone; after CONTINUE and saveGame the save is identical (time excluded); no r18 key is written. She stands one cell aside.
 - **tools/check/smoke.py against 8822:** identical to the round's smoke-before.json (13 pages).
 - **No fight** in this draft.
+- **After judging (winner fixes):** re-run at both sizes with zero errors: the full play-through, mashing A at the rug (drift stays 0), the quarter-hour sweep, the old save CONTINUEs to (12, 8) with and without the flag (save identical, no draft key), no flag = file never requested, smoke.py identical (13 pages). The UNKNOWN line plays on the red-pencil woman's second talk; the boots read at 1280.
 - **Before/after:** `unwritten/assets/drafts/r18-world-b/before-after/` (the lower level before and after at Saturday 11:12, desktop and phone; the pair under the window; drift 2 and 3).
