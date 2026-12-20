@@ -4,8 +4,19 @@ Flag: `/unwritten/?draft=r18-story-b`. A servant of Daimon: the reload. Every ru
 
 **Every line of story, NPC, voice and battle text is a stand-in for Christian to rewrite.** Dialog lines carry "(Stand-in.)", which the game strips in view. Battle lines sit under `/* STAND-IN */` comments in `r18-story-b.js`; every line is listed at the end of this file. THE DO-OVER is a working title. Daimon is never named. Nobody is named.
 
+## After the judging (round 18 fixes and the fold-in)
+- **The file window in battle** is drawn only while no message box shows, and below it (y 46), at both sizes.
+- **The boy at the top keeps the sledding hours only:** from 9 on days off, from 3:15 on school days, and never after the lights go off at 8:30. At night the light turns at the top with nobody in it (a dog walker passes till 10).
+- **The girl in purple** now rides higher on the steep side (from 680, 817 to about 676, 818), clear of the spruces at its foot. Her run and its reel-back are in view at the 1280x800 landing. A held run now rests only while you stand right beside its rider, so the boy at the top loops in view too.
+- **The light no longer names the medium or looks like a famous save crystal.** The line is now "a blue light turns, slow, like a lamp somebody left on with nobody holding it." It is drawn as a round, stepped glow with two short beams that sweep round as it turns, in town and in battle.
+- **Idle kids no longer stand on their sleds.** The sled lies on the snow beside them, with the rope in a hand; this includes the held riders while they wait at the top.
+- **PUSH OFF only** now wins 1/20 with two (it was 4/20). "After" moments come up a little more often (62%), and so does the crooked half of the last movement (60%). Reading is unchanged at 20/20.
+- **Folded in from the rival: a woman by the railing** (678, 813; from 10 on days off, 3:30 on school days, till 6). "I dug two of these post holes. October, 2018. With the Rotary crew. By hand." / "We picked rocks out of this hill all morning first. Buckets of them. Then the holes. Then the railings." / She takes hold of the post and shakes it, hard. It doesn't move.
+  - Hearing her second talk is a **second true thing for THE JUMP**: "The posts somebody dug by hand". Either it or the dirt answers the file, in town and in the fight. Nobody is named.
+  - Source: Antigo Daily Journal, Oct 6, 2018, on the Rotary rebuild of the First Avenue sled hill (rocks picked, post holes dug, railings), as given by the round's rival draft. I did not read it myself. The county's own Oct 8, 2018 article confirms the rock-picking, the post holes and the railings. Her two holes are invented.
+
 ## How to reach it
-- **PLACES > Railway Activity Park.** Under the flag the ride lands just below the top of the sled hill (683, 818), facing a red sled somebody left; the turning light is up and to the left, the boy at the top beside it. Without the flag the ride is unchanged (684, 838).
+- **PLACES > Railway Activity Park.** Under the flag the ride lands just below the top of the sled hill (683, 818), facing a red sled somebody left. The turning light is up and to the left, the boy at the top beside it, and the girl in purple's run on the steep side is to the left. Without the flag the ride is unchanged (684, 838).
 - **The banner.** The skate pad's name is the nearest map point, so without the flag the game names the hill "Optimist Skate Park". Under the flag, standing on the hill names the park it is in: "Railway Activity Park" (the county news calls it "the Railway Activity Park, off First Avenue"). The banner only reads the save's visited list; it never writes it.
 - **On foot:** from the Courthouse, north-west to First Avenue; the hill is the mound in the park behind the skate pad (the game's own lidar hillshade already shows it).
 - **A cue from the main walk (flag only, 9 am to 8:45 pm):** a girl dragging a red sled home stands on the Fifth Avenue walk two cells west of the Fig Tree's door (746, 955): "I was at the sled hill off First Avenue… People go down and then they're back at the top. Like, without walking."
@@ -14,12 +25,12 @@ Flag: `/unwritten/?draft=r18-story-b`. A servant of Daimon: the reload. Every ru
   - **The dirt:** the worn patch where everybody climbs the steep side (677, 816). Kick it.
   - **Turning:** the father with his daughter (677, 815), second talk. Saturdays he comes after Shabbat is out (5:30 pm on); other days from 10 (days off) or 3:30 (school days) to 8:30.
 - **CARRY IT:** talk to the little brother at the bottom of the gentle side (689, 819) three times. He yells it up the hill at the light, not at his brother. "Okay if I tell him?" Then tell the boy at the top (682, 816).
-- **Previews:** `&hour=13&day=sat` (the Saturday crowd), `&hour=19.5&day=sat` (under the lights, the father after Shabbat, the mother calling the last run), `&hour=21` (lights off, the light at the top, a dog walker), `&hour=10&day=tue` (a school morning: only the boy at the top), `&day=sun&hour=15.5` (everyone in daylight, including the farmer and the woman with the saucer). Under the flag a preview `&hour` also sets the sky roughly (dark before 7:30 and after 4:30), unless `&sun=` is given.
+- **Previews:** `&hour=13&day=sat` (the Saturday crowd), `&hour=19.5&day=sat` (under the lights, the father after Shabbat, the mother calling the last run), `&hour=21` (lights off, the light at the top, a dog walker), `&hour=10&day=tue` (a school morning: nobody on the hill but the light), `&day=sun&hour=15.5` (everyone in daylight, including the farmer and the woman with the saucer). Under the flag a preview `&hour` also sets the sky roughly (dark before 7:30 and after 4:30), unless `&sun=` is given.
 - **Testers:** under the flag the title gets **THE DO-OVER**, with Back (first), Alone at level 1, Two at level 1, and My own party (only with a save). Nothing is saved.
 - **Without the flag** nothing changes: no draft script, `window.DRAFT_R18_STORY_B` undefined, title NEW GAME, ALMANAC; `gametrace.py` compares **SAME** to the round's baseline.
 
 ## What it is
-**The wrongness, seen.** It's a busy afternoon on the sled hill, and the snow on it has no tracks. At the top, a little above the snow, a blue light turns slowly, the way a save point turns in an old game. Runs go down the hill. Just before the bottom, each one stops and reels back up to the top, its track un-making behind it. A girl in a purple snowsuit goes down the steep side and never reaches the snowbank. A boy in a green hat goes down the gentle side, his father yells, and the run reels back to before the yell. A boy at the bottom builds a jump that goes flat every time it's nearly right. A seventeen-year-old at the top pushes off, gets a third of the way, and is back at the top. "I've been up here since lunch. I haven't gone once. I've gone like a hundred times."
+**The wrongness, seen.** It's a busy afternoon on the sled hill, and the snow on it has no tracks. At the top, a little above the snow, a blue light turns slowly, like a lamp somebody left on with nobody holding it. Runs go down the hill. Just before the bottom, each one stops and reels back up to the top, its track un-making behind it. A girl in a purple snowsuit goes down the steep side and never reaches the snowbank. A boy in a green hat goes down the gentle side, his father yells, and the run reels back to before the yell. A boy at the bottom builds a jump that goes flat every time it's nearly right. A seventeen-year-old at the top pushes off, gets a third of the way, and is back at the top. "I've been up here since lunch. I haven't gone once. I've gone like a hundred times."
 
 **The relief before the harm (rule 5) is theirs:** "Now it keeps going back, so I don't have to have done it." / "If I never go, it's still the best run anybody ever did. Nobody saw it go wrong."
 
@@ -28,7 +39,7 @@ Flag: `/unwritten/?draft=r18-story-b`. A servant of Daimon: the reload. Every ru
 | File | True thing, in person | True decoy (feeds it) |
 |---|---|---|
 | THE WIPEOUT (the girl in purple) | Go down the hill yourself, once, and wipe out. Your track stays. | "There's always another run" (the lights stay on till 8:30) |
-| THE JUMP (the boy at the bottom) | Kick the worn patch: frozen dirt. The first winter the hill was only snow and it melted, so they built it again out of dirt ("Three hundred fifty dump-truck loads", if you heard the farmer) | "It was only snow, the first year" |
+| THE JUMP (the boy at the bottom) | Kick the worn patch: frozen dirt. Or: the woman by the railing who dug two post holes by hand (folded in). The first winter the hill was only snow and it melted, so they built it again out of dirt ("Three hundred fifty dump-truck loads", if you heard the farmer) | "It was only snow, the first year" |
 | THE SHOUT (the father) | The other father's Maimonides: you don't go back to it; you'll be in the same spot some other day, and that one counts | "His boy already forgot" (he did) |
 
 - **A made-up answer** ("Say it didn't count") costs a little: one more run on the hill reels back up, and the fight's foe has 5% more to it (at most three times).
@@ -76,7 +87,7 @@ If you carried his brother's words, his brother is in front for the run, and bot
 ## Rules kept
 - Never writes the game's save. It blocks `saveGame` while a fight or tester runs; party, bag and levels are put back. Its own state is in localStorage `unwritten-draft-r18-story-b`, tied to `G.started`. Tested: the save is byte-identical after a win, a loss and LEAVE.
 - No counts, streaks, totals, ranks or real-clock hooks. The light never waits on the clock; only the people keep hours.
-- Code art only, on whole pixels, 1 px #1a1410 ink, flat tones: the turning light (world and battle still, 60x76 drawn at 1:1, shown at 2x), the boy's battle figure, the sled, the worn patch, the railings, the pole, the jump, the tracks, the old-game file window. The people are the game's own sheets with coats recoloured in code (no image files). The lamp's pool of light at night is three stepped rings of one warm tone, like the game's own light around the kid.
+- Code art only, on whole pixels, 1 px #1a1410 ink, flat tones: the turning light (a round stepped glow with two sweeping beams; world, and a battle still 60x76 drawn at 1:1, shown at 2x), the boy's battle figure, the sled, the worn patch, the railings, the pole, the jump, the tracks, the old-game file window. The people are the game's own sheets with coats recoloured in code (no image files). The lamp's pool of light at night is three stepped rings of one warm tone, like the game's own light around the kid.
 - Checked against earlier drafts: no shovelling, supper, footprints (the tracks are sled runners), mittens, widower or Aesop. Peter Pan, Lamentations, Maimonides, Sahih Muslim 2664, Luke 9:62 and the Gita 2.47 appear in no earlier draft.
 - Nothing romantic near the kid. The oldest teen is a boy of about seventeen with his little brother.
 
@@ -92,35 +103,33 @@ If you carried his brother's words, his brother is in front for the run, and bot
 ## Questions for Christian
 - The Chamber calls it the "First Avenue Rotary Sled Hill". The game says only "the sled hill" and "Railway Activity Park" (a real club's name kept out). Name the club, or keep it out?
 - The banner: under the flag, the hill is named "Railway Activity Park" instead of the skate pad. Should the public game do the same?
-- Is the turning light, "the way a save point turns in an old game", too close to naming the medium? It's the one place the narration says what it looks like.
-- The boy at the top is there from 7 am to 10:30 pm, school days too (he's caught). Fine, or keep him to after school on school days?
 - Is a Techno-Puritan father with a stopwatch fair to the House?
 
 ## Testing
 - **Desktop 1280x800 and phone 390x844** (is_mobile, has_touch), zero page errors and zero console errors in every run below.
-  - The ride and the landing; every person at their hours (`&hour=13&day=sat`, `&day=sun&hour=15.5`, `&hour=19.5&day=sat`, `&hour=21`); the dirt; your own run on each side (the scene, then the track in town); the carry; all three files answered with truths, decoys and the fable; him; the fight to the end through the menu, the ending with and without the carry, the slip; LEAVE in battle; losing (STRIKE only); the phone fight by tapping only the plain box (won in 8 taps); the cue by the Fig Tree.
+  - The ride and the landing; every person at their hours (`&hour=13&day=sat`, `&day=sun&hour=15.5`, `&hour=19.5&day=sat`, `&hour=21`); the dirt; your own run on each side (the scene, then the track in town); the carry; all three files answered with truths, decoys and the fable; him; the fight to the end through the menu, the ending with and without the carry, the slip; LEAVE in battle; losing (STRIKE only); the phone fight by tapping only the plain box (won in 8 taps); the woman by the railing and THE JUMP answered with the posts; the reel-back seen at the landing; the cue by the Fig Tree.
 - **EXPLORE TOWN:** a full solve in words with a kind miss, no battle ever (`BT` never set); `start()` returned false with the mode still walk; the light's menu has no Stay.
 - **The LV1 table** (`DRAFT_R18_STORY_B._test.simFight(policy, kind, 1, 60000, found, made)`, 20 runs each):
 
 | Policy | Alone, all truths | Alone, none | Two, all truths | Two, none |
 |---|---|---|---|---|
 | Reading (the right one every turn) | 20/20 | 20/20 | 20/20 | 20/20 |
-| Mostly reading (1 wrong in 5) | 20/20 | 17/20 | 20/20 | 20/20 |
+| Mostly reading (1 wrong in 5) | 20/20 | 8/20 | 20/20 | 19/20 |
 | STRIKE only | 0/20 | | 0/20 | |
 | REWIND only | 0/20 | | 0/20 | |
 | Random | 0/20 | 0/20 | 0/20 | 0/20 |
 | Mashing A | 0/20 | | 0/20 | |
-| PUSH OFF only | 0/20 | | 4/20 | |
+| PUSH OFF only | 0/20 | | 1/20 | |
 | LET IT STAND only | 0/20 | | 0/20 | |
 
-  Reading after three made-up answers (the cap) still wins 20/20, alone and with two. With no truths, reading still wins because the "before" moments carry it and every untold file is a kind turn; going into town makes it shorter (about 2,300 frames against 3,700 alone).
+  Reading after three made-up answers (the cap) still wins 20/20, alone and with two. With no truths, reading still wins because the "before" moments carry it and every untold file is a kind turn; going and getting them makes it shorter (about 2,300 frames against 3,900 alone). Careless play with no truths now loses more often (8/20 alone at one wrong in five).
 - **Without the flag:** no draft script, no API, title unchanged; `gametrace.py` on this branch compares SAME to `r18/trace-before.json`.
 - **Saves:** a save made unflagged CONTINUEs to the same cell flagged and unflagged (684, 821). The save is byte-identical after LEAVE, a loss and a win. The public drafts (the Depot, the page of blanks) load alongside it.
 - **Screenshots** in `unwritten/assets/drafts/r18-story-b/before-after/`: 1 before (desktop, phone), 2 after (desktop, phone), 3 under the lights at 7:30 pm, 4 the fight on a phone, 5 after the solve (everybody's tracks).
 
 ## Art waiting (ChatGPT prompts, for when art can be drawn)
 1. **The boy at the top, walk sheet.** A 4x4 walk sheet (down, up, left, right; stand, step, step, breath) of a seventeen-year-old boy in a green winter jacket (#1e3a2a, #2e5a3e, #4a7e58), dark jeans, a dark headband over brown hair, a red plastic sled's rope in one hand. Set: the game's townsfolk sheets (1994 SNES, FF6 style). 3 flat tones per material, light from the upper left, 1 px #1a1410 outline, no anti-aliasing, whole pixels, cells the same size as `assets/townfolk/runner_cool.png`, flat magenta background. Never: text, logos, brands, a real person, a phone.
-2. **THE DO-OVER, battle still.** 150x196 on flat magenta: a tall diamond of pale blue light (#3a6ab0, #6a9ade, #bfe0ff) turning a little above a stepped ring on snow, a few motes rising; no face, nothing human, nothing like any game's save crystal design; 1 px #1a1410 outline, 3 flat tones, light from the upper left, whole pixels. Never: text, symbols, arrows, logos.
+2. **THE DO-OVER, battle still.** 150x196 on flat magenta: a round glow of pale blue light (#3a6ab0, #6a9ade, #bfe0ff), like a lamp with nobody holding it, a little above a stepped ring on snow; two short beams sweep round it; no face, nothing human, no crystal or diamond, nothing like any game's save point; 1 px #1a1410 outline, 3 flat tones, light from the upper left, whole pixels. Never: text, symbols, arrows, logos.
 3. **A sled-riding frame set.** A 4-frame strip of a child sitting on a red plastic sled (#8a1e1e, #c03030, #e86050), going down, wobbling, turning sideways, tipping into snow; same grid and rules as the townsfolk child sheet. Never: faces of real people, text.
 
 ## All stand-in lines (extracted from r18-story-b.js)
@@ -142,10 +151,12 @@ If you carried his brother's words, his brother is in front for the run, and bot
 - You tell him what’s under the snow: dirt, frozen hard. The first winter this hill was only snow, and it melted. So they built it again out of dirt.
 - He kicks the bottom of his crooked jump. It holds.
 - The light shows something else.
+- The posts somebody dug by hand
+- You tell him about the woman by the railing: a whole morning picking rocks out of this hill, then two post holes, by hand. The posts don’t move.
 - It was only snow, the first year
 - It’s true. The first hill was snow, and it melted in the spring.
 - Start over, then. His jump goes flat again.
-- Where everybody climbs the steep side, the snow is worn through to something dark. Somebody could kick it.
+- Where everybody climbs the steep side, the snow is worn through to something dark. Somebody could kick it. And there’s a woman by the railing who knows those posts.
 - FILE: THE SHOUT. A father at the bottom of the gentle side, mid-yell: LEAN LEFT! His boy in the fence.
 - It reels back to the top of the run. The boy goes again. The father yells again.
 - Not back. The same spot, next time.
@@ -229,6 +240,11 @@ If you carried his brother's words, his brother is in front for the run, and bot
 - “His compassions fail not. They are new every morning.” Lamentations. I put it on the fridge.
 - Last run! she calls up the hill, and when they come down she means it. She opens the car door. Nobody argues. Much.
 - Last run means last run.
+- A woman by the railing
+- I dug two of these post holes. October, 2018. With the Rotary crew. By hand.
+- We picked rocks out of this hill all morning first. Buckets of them. Then the holes. Then the railings.
+- She takes hold of the post and shakes it, hard. It doesn’t move.
+- Still there. Told you.
 - The boy who went
 - Worst run ever. He keeps saying it. He keeps saying it like it’s a good thing.
 - Again. For real this time. He’s in front.
@@ -274,7 +290,7 @@ If you carried his brother's words, his brother is in front for the run, and bot
 - You tip over at the bottom, slowly, the way a bike tips over when you forget to put a foot down.
 - You look back up the hill. Your track is there: one crooked line from the top to where you are. Nothing reels it back.
 - Your track is there beside the first one. Nothing reels it back.
-- At the top of the hill, a little above the snow, a blue light turns, slow, the way a save point turns in an old game.
+- At the top of the hill, a little above the snow, a blue light turns, slow, like a lamp somebody left on with nobody holding it.
 - All around it, runs go down the hill and come back up before they reach the bottom.
 - The snow under it has no tracks in it at all.
 - The grass under it isn’t even bent.

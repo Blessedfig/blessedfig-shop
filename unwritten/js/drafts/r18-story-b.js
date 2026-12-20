@@ -11,8 +11,8 @@
 //  1. THE PLACE (real, public). The sled hill at Railway Activity Park, off First Avenue (built of snow the first winter,
 //     then of dirt: 350 dump-truck loads; a gentle side to the east, a steep side to the west; railings up the paths;
 //     lit from dusk to 8:30 pm). Placed where the 2017 county lidar in the game's own terrain shows the mound.
-//  2. THE WRONGNESS (shown, never used on the player). A slow blue light turns at the top of the hill, the way a save
-//     point turns in an old game. Runs go down the hill and, just before the bottom, reel back up to the top, their
+//  2. THE WRONGNESS (shown, never used on the player). A slow blue light turns at the top of the hill, like a lamp
+//     left on with nobody holding it. Runs go down the hill and, just before the bottom, reel back up to the top, their
 //     tracks un-making behind them. The snow on a crowded hill stays untracked, like a new file. The player's own run is
 //     never taken back: it is the only track on the hill that stays. The game's save is never read for it or written.
 //  3. THE UNDO: three true things, found in person, each beside a true decoy:
@@ -172,8 +172,14 @@ const DRAFT_R18B = (() => {
         opt: 'The dirt under the hill',
         ok: ['You tell him what’s under the snow: dirt, frozen hard. The first winter this hill was only snow, and it melted. So they built it again out of dirt.', 'He kicks the bottom of his crooked jump. It holds.', 'The light shows something else.'],
       },
+      // a second true thing for the same file: the posts a woman by the railing dug by hand (folded in from the rival)
+      truth2: {
+        key: 'posts',
+        opt: 'The posts somebody dug by hand',
+        ok: ['You tell him about the woman by the railing: a whole morning picking rocks out of this hill, then two post holes, by hand. The posts don’t move.', 'He kicks the bottom of his crooked jump. It holds.', 'The light shows something else.'],
+      },
       decoy: { key: 'snow', opt: 'It was only snow, the first year', bad: ['It’s true. The first hill was snow, and it melted in the spring.', 'Start over, then. His jump goes flat again.'] },
-      where: 'Where everybody climbs the steep side, the snow is worn through to something dark. Somebody could kick it.',
+      where: 'Where everybody climbs the steep side, the snow is worn through to something dark. Somebody could kick it. And there’s a woman by the railing who knows those posts.',
     },
     shout: {
       cap: 'THE SHOUT',
@@ -229,7 +235,7 @@ const DRAFT_R18B = (() => {
     },
     wg: {
       name: 'A girl in a purple snowsuit',
-      at: [680, 818],
+      at: [680, 817],
       dir: 'left',
       sh: ['winter_c', 'child_b', 0],
       tint: ['#4a2a6a', '#6a3e8e', '#8e5eb0'],
@@ -374,6 +380,17 @@ const DRAFT_R18B = (() => {
       ],
       after: ['Last run means last run.'],
     },
+    rw: {
+      name: 'A woman by the railing',
+      at: [678, 813],
+      dir: 'right',
+      sh: ['winter_w', 'townwoman', 2],
+      tint: ['#3a4a2a', '#54683a', '#748a52'],
+      t: 'rw',
+      first: ['I dug two of these post holes. October, 2018. With the Rotary crew. By hand.'],
+      second: ['We picked rocks out of this hill all morning first. Buckets of them. Then the holes. Then the railings.', 'She takes hold of the post and shakes it, hard. It doesn’t move.'],
+      after: ['Still there. Told you.'],
+    },
     p2: {
       name: 'The boy who went',
       at: [690, 819],
@@ -405,13 +422,14 @@ const DRAFT_R18B = (() => {
       s = S(),
       h = hr(),
       d = today();
-    if (id === 'pu') return !s.solved && h >= 7 && h < 22.5; // up there from 7 am till half past ten at night, until he goes
+    if (id === 'pu') return !s.solved && sledTime(); // up there whenever kids sled (after school on school days), till the lights go off at 8:30
     if (t === 'p2') return !!s.solved && sledTime(); // then he is at the bottom with his brother, in line for again
     if (t === 'sled') return sledTime();
     if (t === 'day') return h >= (d.out ? 10 : 15.5) && h < 17;
     if (t === 'jf') return d.sat ? h >= 17.5 && h < 20.5 : h >= (d.out ? 10 : 15.5) && h < 20.5; // after Shabbat is out on Saturday
     if (t === 'lf') return d.out ? h >= 9 && h < 16 : false;
     if (t === 'cw') return d.sat ? h >= 15.75 && h < 18 : d.out && h >= 13 && h < 16;
+    if (t === 'rw') return h >= (d.out ? 10 : 15.5) && h < 18;
     if (t === 'tp') return h >= (d.out ? 13 : 16) && h < 20;
     if (t === 'em') return h >= 17 && h < 20.5;
     if (t === 'dw') return (h >= 6.5 && h < 8.5) || (h >= 20.5 && h < 22);
@@ -445,6 +463,7 @@ const DRAFT_R18B = (() => {
       if (n >= 2) s.heard.loads = 1;
     }
     if (id === 'jf' && n >= 2) s.found.turn = 1;
+    if (id === 'rw' && n >= 2) s.found.posts = 1;
     save();
     sa(L.map(l => [p.name, l]));
   }
@@ -592,7 +611,7 @@ const DRAFT_R18B = (() => {
     s.talks.glow = (s.talks.glow | 0) + 1;
     save();
     const L = first
-      ? ['At the top of the hill, a little above the snow, a blue light turns, slow, the way a save point turns in an old game.', 'All around it, runs go down the hill and come back up before they reach the bottom.', SNOWY() ? 'The snow under it has no tracks in it at all.' : 'The grass under it isn’t even bent.']
+      ? ['At the top of the hill, a little above the snow, a blue light turns, slow, like a lamp somebody left on with nobody holding it.', 'All around it, runs go down the hill and come back up before they reach the bottom.', SNOWY() ? 'The snow under it has no tracks in it at all.' : 'The grass under it isn’t even bent.']
       : allUndone()
         ? ['The light. It isn’t holding anybody else’s run any more. Only his.']
         : ['The light, turning. It’s holding something different now. It always is, when you look back.'];
@@ -621,6 +640,7 @@ const DRAFT_R18B = (() => {
     sa([...p.look, ['THE DO-OVER', any(TX.loud.after)]], () => {
       const o = [];
       if (s.found[p.truth.key]) o.push({ t: p.truth.opt, f: () => answer(RUN.pic, 'truth') });
+      if (p.truth2 && s.found[p.truth2.key]) o.push({ t: p.truth2.opt, f: () => answer(RUN.pic, 'truth2') });
       if (s.decoy[p.decoy.key]) o.push({ t: p.decoy.opt, f: () => answer(RUN.pic, 'decoy') });
       if (s.undone[RUN.pic] !== 'fable') o.push({ t: FABLE.opt, f: () => answer(RUN.pic, 'fable') });
       o.push({ t: FAKE.opt, f: () => answer(RUN.pic, 'fake') });
@@ -631,10 +651,10 @@ const DRAFT_R18B = (() => {
     const s = S(),
       p = FILES[k];
     let L;
-    if (how === 'truth') {
+    if (how === 'truth' || how === 'truth2') {
       s.undone[k] = 'truth';
-      L = p.truth.ok.slice();
-      if (k === 'jump' && s.heard.loads) L.splice(1, 0, 'Three hundred fifty dump-truck loads of it.');
+      L = (how === 'truth2' ? p.truth2.ok : p.truth.ok).slice();
+      if (k === 'jump' && how === 'truth' && s.heard.loads) L.splice(1, 0, 'Three hundred fifty dump-truck loads of it.');
     } else if (how === 'fable') {
       if (s.undone[k] !== 'truth') s.undone[k] = 'fable';
       L = FABLE.ok;
@@ -699,7 +719,7 @@ const DRAFT_R18B = (() => {
           ...shuffle([
             {
               t: 'Let it stand',
-              f: () => sa([s.found[FILES[k].truth.key] ? FILES[k].truth.ok[0] : s.undone[k] === 'fable' ? 'You think of the boy and the barred window. It goes a little dim.' : 'You don’t know everything about that one. You know it happened.'], () => words(0)),
+              f: () => sa([knows(k) === 'truth' ? okOf(k)[0] : s.undone[k] === 'fable' ? 'You think of the boy and the barred window. It goes a little dim.' : 'You don’t know everything about that one. You know it happened.'], () => words(0)),
             },
             { t: 'Push off', f: () => sa(['You push it again. It already happened. The light catches it and reels it back to the top. It waits.'], () => wordsRule(1)) },
           ]),
@@ -964,19 +984,22 @@ const DRAFT_R18B = (() => {
   const R8 = () => BT.r18;
   // what this save really went and got (the sim passes its own); a fable counts at half
   function knows(k) {
-    if (RUN.sim) return RUN.simFound && RUN.simFound[FILES[k].truth.key] ? 'truth' : null;
-    const s = S();
-    return s.found[FILES[k].truth.key] ? 'truth' : s.undone[k] === 'fable' ? 'fable' : null;
+    const f = FILES[k],
+      got = RUN.sim ? RUN.simFound || {} : S().found;
+    if (got[f.truth.key] || (f.truth2 && got[f.truth2.key])) return 'truth';
+    return !RUN.sim && S().undone[k] === 'fable' ? 'fable' : null;
   }
+  // the lines of whichever true thing this save holds for a file
+  const okOf = k => (S().found[FILES[k].truth.key] || RUN.sim || !FILES[k].truth2 ? FILES[k].truth.ok : FILES[k].truth2.ok);
   function newPic() {
     const r = R8();
     let k;
     if (r.m === 1) {
-      do k = Math.random() < 0.55 ? any(FILE_IDS) : any(BEFORE);
+      do k = Math.random() < 0.62 ? any(FILE_IDS) : any(BEFORE);
       while (k === r.last);
     } else {
       // him at the top, until he has said the first of it; then at the top or crooked, either one, so it has to be read
-      do k = r.beat === 0 ? 'top' : Math.random() < 0.5 ? 'top' : 'crooked';
+      do k = r.beat === 0 ? 'top' : Math.random() < 0.4 ? 'top' : 'crooked';
       while (k === r.last && r.beat > 0 && Math.random() < 0.5);
     }
     r.last = k;
@@ -1089,7 +1112,7 @@ const DRAFT_R18B = (() => {
         if (kn === 'truth') {
           r.lastGood = dent(P_, piece * 1.3);
           quietHeal(a.u, Math.round(a.u.st.hpMax * 0.12));
-          line = FILES[b.k].truth.ok.slice(0, 2).join(' ');
+          line = okOf(b.k).slice(0, 2).join(' ');
           r.net = (r.net | 0) + 1;
         } else if (kn === 'fable') {
           r.lastGood = dent(P_, piece * 0.75); // a lesser fiction: half as far
@@ -1305,22 +1328,31 @@ const DRAFT_R18B = (() => {
     LAMP = ['#c09a30', '#f0d060', '#fff4b0'],
     GRN = ['#1e3a2a', '#2e5a3e', '#4a7e58'],
     WIN = ['#18205a', '#283890', '#4058c0']; // the old-game window
-  // the light: a turning crystal a little above a ring, the way a save point turns (60 x 76, shown at 2x)
+  // the light: a round glow a little above the snow, like a lamp left on with nobody holding it; two short beams sweep
+  // round it as it turns (60 x 76, shown at 2x)
   function paintGlow(ph, dim) {
     return paint(60, 76, ({ fill, put }) => {
-      const w = [4, 10, 14, 10, 4][ph % 5]; // half-width as it turns
       const cx = 30,
-        top = 8,
-        mid = 30,
-        bot = 52;
+        cy = 30;
       const B = dim ? ['#5a7090', '#8aa0c0', '#c8d8ec'] : BLU;
-      for (let y = top; y <= bot; y++) {
-        const f = y <= mid ? (y - top) / (mid - top) : (bot - y) / (bot - mid);
-        const hw = Math.max(1, Math.round(w * f));
-        fill(cx - hw, y, hw, 1, B[2]); // the lit face
-        fill(cx, y, hw, 1, y < mid ? B[1] : B[0]); // the turned face
-      }
-      fill(cx, top, 1, bot - top, B[1]);
+      // stepped disc: outer tone, middle, bright core (flat rings, whole pixels)
+      for (const [r, c] of [
+        [15, B[0]],
+        [11, B[1]],
+        [6, B[2]],
+      ])
+        for (let y = -r; y <= r; y++) {
+          const hw = Math.round(Math.sqrt(r * r - y * y));
+          fill(cx - hw, cy + y, hw * 2 + 1, 1, c);
+        }
+      // the beams: two short spokes on opposite sides, a fifth of a half-turn further each phase
+      const a = (ph % 5) * (Math.PI / 5);
+      for (const sd of [0, Math.PI])
+        for (let d = 17; d <= 25; d++) {
+          const x = Math.round(cx + Math.cos(a + sd) * d),
+            y = Math.round(cy + Math.sin(a + sd) * d * 0.8);
+          fill(x, y, 2, 2, d < 21 ? B[1] : B[2]);
+        }
       // the ring of light on the snow under it, stepped
       for (const [dx, dy] of [
         [-14, 66],
@@ -1544,7 +1576,7 @@ const DRAFT_R18B = (() => {
     // he stands beside it, at the top, looking down the hill (in the last movement he looks up when you stand by him)
     blit(r.m === 2 && r.beat > 0 ? ART.boyUp : ART.boy, fx - 110, 132 - 80);
     if (b) {
-      fileThumb(fx - 112, 12, 48, 34, b.k);
+      if (!BT.msg) fileThumb(fx - 112, 46, 48, 34, b.k);
       hits.push({ x: fx - 60, y: 8, w: 150, h: 124, kind: wantOf(b) });
     }
     if (!m || m.lvl !== 'cmd' || BT.msg || !b) return;
@@ -1751,7 +1783,7 @@ const DRAFT_R18B = (() => {
   }
   // the reels: a run that goes down and, just before the bottom, rewinds back to the top (its track un-making)
   const REELS = {
-    wg: { from: [680.5, 819], to: [674.6, 819.6], dir: 'left', sh: 'winter_c', v: 0, tint: ['#4a2a6a', '#6a3e8e', '#8e5eb0'], off: 0, at: [680, 818] },
+    wg: { from: [680.5, 818], to: [675.2, 818.2], dir: 'left', sh: 'winter_c', v: 0, tint: ['#4a2a6a', '#6a3e8e', '#8e5eb0'], off: 0, at: [680, 817] },
     sn: { from: [684.5, 819], to: [688.6, 823.2], dir: 'right', sh: 'winter_c', v: 3, off: 140, at: [684, 818] },
     pu: { from: [682.5, 817], to: [686.5, 819], dir: 'right', sh: 'runner_cool', any: 1, v: 2, tint: ['#1e3a2a', '#2e5a3e', '#4a7e58'], off: 60, short: 1, at: [682, 816] },
     x1: { from: [683.6, 816.2], to: [691.0, 818.4], dir: 'right', sh: 'winter_c', v: 1, off: 220 },
@@ -1769,17 +1801,26 @@ const DRAFT_R18B = (() => {
   }
   function drawReel(id) {
     const r = REELS[id];
-    // a held run rests at the top while you stand close or talk with its rider (so they can be spoken to)
-    const close = r.at && typeof G !== 'undefined' && G && Math.abs(G.x - r.at[0]) <= 2 && Math.abs(G.y - r.at[1]) <= 2;
+    // a held run rests at the top while you stand right beside its rider (so they can be spoken to)
+    const close = r.at && typeof G !== 'undefined' && G && Math.abs(G.x - r.at[0]) + Math.abs(G.y - r.at[1]) <= 1;
     const f = close ? 0 : reelPhase(r.off, r.short);
     const x = r.from[0] + (r.to[0] - r.from[0]) * f,
       y = r.from[1] + (r.to[1] - r.from[1]) * f;
     if (SNOWY()) track(r.from, [x, y], 1, SNO[0], 0); // the track exists only as far as the sled, and un-makes with it
     const px = X(x),
       py = X(y);
-    F(K, px - 9, py - 4, 18, 6); // the sled
-    F(RED[1], px - 8, py - 3, 16, 4);
-    F(RED[2], px - 8, py - 3, 16, 1);
+    if (f > 0) {
+      F(K, px - 9, py - 4, 18, 6); // the sled, ridden
+      F(RED[1], px - 8, py - 3, 16, 4);
+      F(RED[2], px - 8, py - 3, 16, 1);
+    } else {
+      // at the top, waiting: the sled on the snow beside them, nose down the hill, the rope in a hand
+      const sx = r.dir === 'left' ? px - 26 : px + 10;
+      F(K, sx, py - 7, 16, 7);
+      F(RED[1], sx + 1, py - 6, 14, 5);
+      F(RED[2], sx + 1, py - 6, 14, 1);
+      for (let i = 0; i < 4; i++) F('#d8ccb4', r.dir === 'left' ? px - 7 - i : px + 6 + i, py - 14 + i * 2, 1, 2);
+    }
     let d = pick(SNOWY() || r.any ? r.sh : 'child_b') || pick(r.sh);
     if (r.tint) d = tinted(d, r.tint);
     if (d && typeof tfsDraw === 'function') tfsDraw({ d, v: r.tint ? 0 : r.v }, px, py - 2, r.dir, 0);
@@ -1861,7 +1902,7 @@ const DRAFT_R18B = (() => {
       F(SNO[0], jx + 30 - (6 + (hJ - 1) * 5), jy + 27, 6 + (hJ - 1) * 5, 1);
     }
   }
-  // the light at the top: a turning crystal over a stepped ring (world size), lit even at night
+  // the light at the top: a round glow over a stepped ring (world size), lit even at night
   function drawWorldGlow() {
     const s = S();
     if (s.solved) return;
@@ -1869,23 +1910,30 @@ const DRAFT_R18B = (() => {
       y = X(GLOW[1] + 1),
       ph = (frame >> 4) % 5,
       bob = (frame >> 5) % 2;
-    const w = [4, 9, 13, 9, 4][ph];
     // the ring on the snow
     F(K, x - 15, y - 6, 30, 4);
     F(BLU[2], x - 14, y - 5, 28, 2);
     F(BLU[1], x - 10, y - 3, 20, 1);
-    const top = y - 66 - bob,
-      mid = y - 44 - bob,
-      bot = y - 20 - bob;
-    for (let yy = top; yy <= bot; yy++) {
-      const f = yy <= mid ? (yy - top) / (mid - top) : (bot - yy) / (bot - mid);
-      const hw = Math.max(1, Math.round(w * f));
-      F(K, x - hw - 1, yy, hw * 2 + 2, 1);
-      F(BLU[2], x - hw, yy, hw, 1);
-      F(yy < mid ? BLU[1] : BLU[0], x, yy, hw, 1);
-    }
-    F(K, x - 1, top - 1, 2, 1);
-    F(K, x - 1, bot + 1, 2, 1);
+    // a round glow a little above the snow: stepped rings, inked, and two short beams that turn
+    const cy = y - 34 - bob;
+    for (const [r, c] of [
+      [11, K],
+      [10, BLU[0]],
+      [7, BLU[1]],
+      [4, BLU[2]],
+    ])
+      for (let yy = -r; yy <= r; yy += 2) {
+        const hw = Math.round(Math.sqrt(r * r - yy * yy) / 2) * 2;
+        F(c, x - hw, cy + yy, hw * 2, 2);
+      }
+    const a = ph * (Math.PI / 5);
+    for (const sd of [0, Math.PI])
+      for (let d = 13; d <= 21; d += 2) {
+        const bx = Math.round((x + Math.cos(a + sd) * d) / 2) * 2,
+          by = Math.round((cy + Math.sin(a + sd) * d * 0.8) / 2) * 2;
+        F(K, bx - 1, by - 1, 4, 4);
+        F(d < 17 ? BLU[1] : BLU[2], bx, by, 2, 2);
+      }
   }
   // the people the light holds wear their own coats; the game's own sheets recoloured in code (no image files)
   const TINT = new Map();
@@ -1966,8 +2014,12 @@ const DRAFT_R18B = (() => {
       if (c && typeof tfsDraw === 'function') tfsDraw({ d: c, v }, x + dx, y + dy, dd, fr || 0);
     };
     if (id === 'br' || id === 'wg' || id === 'jb' || id === 'sn') {
-      F(K, x + 6, y - 10, 14, 7); // their sleds
-      F(id === 'wg' ? '#3e6a8e' : RED[1], x + 7, y - 9, 12, 5);
+      // their sleds on the snow beside them, the rope in a hand
+      const sxx = x + 10;
+      F(K, sxx, y - 7, 16, 7);
+      F(id === 'wg' ? '#3e6a8e' : RED[1], sxx + 1, y - 6, 14, 5);
+      F(id === 'wg' ? '#6a9ade' : RED[2], sxx + 1, y - 6, 14, 1);
+      for (let i = 0; i < 4; i++) F('#d8ccb4', x + 6 + i, y - 14 + i * 2, 1, 2);
     }
     if (id === 'jf') kid(1, -16, 0, 'down');
     if (id === 'tp') {
