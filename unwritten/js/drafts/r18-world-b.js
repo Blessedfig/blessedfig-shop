@@ -159,12 +159,12 @@ const DRAFT_R18_WORLD_B = (() => {
     bo: { folk: 'r18b_bo', sh: ['winter_c', 'child_b', 0], name: 'A boy in a teal hat', fl: 'mus0', home: [16, 15], dir: 'down', when: boLower, kid: 1 },
     da: { folk: 'r18b_da', sh: ['winter_m', 'townsman', 2], name: 'His dad', fl: 'mus0', home: [20, 8], dir: 'up', when: boLower, free: 1 },
     nr: { folk: 'r18b_nr', sh: ['elder_m', 'elder_m', 2], name: 'A man with a newspaper', fl: 'mus1', home: [12, 11], dir: 'down', sit: 1, tag: 'Catholic', free: 1, when: () => open() && (sat() ? between(10, 12.5) : between(10, 11.5)) },
-    tp: { folk: 'r18b_tp', sh: ['townwoman', 'townwoman', 1], name: 'A woman with a red pencil', fl: 'mus1', home: [14, 2], dir: 'down', tag: 'Techno-Puritan', free: 1, when: () => open() && (sat() ? between(12.5, 15.9) : dow() === 5 && between(10, 12)) },
+    tp: { folk: 'r18b_tp', sh: ['townwoman', 'townwoman', 1], name: 'A woman with a pencil', fl: 'mus1', home: [14, 2], dir: 'down', free: 1, when: () => open() && (sat() ? between(12.5, 15.9) : dow() === 5 && between(10, 12)) },
     // the south vestibule, open around the clock: one at a time
     ev: { folk: 'r18b_el', sh: ['winter_ew', 'elder_w', 3], name: 'A woman in a purple hat', fl: 'mus1', home: [3, 18], dir: 'up', same: 'el', when: () => !elLower() && !S().k.gone && (between(16, 17.5) || ([1, 2, 3].includes(dow()) && between(13, 15)) || (dow() === 0 && between(11, 15))) },
     mw: { folk: 'r18b_mw', sh: ['winter_ew', 'elder_w', 0], name: 'A woman in a red hat', fl: 'mus1', home: [3, 18], dir: 'up', tag: 'Jewish', free: 1, when: () => between(6.5, [1, 2, 3].includes(dow()) ? 11 : 9.75) },
     tn: { folk: 'r18b_tn', sh: ['student_g', 'student_g', 2], name: 'A girl waiting for her ride', fl: 'mus1', home: [3, 18], dir: 'up', free: 1, when: () => between(18, 21) },
-    ns: { folk: 'r18b_ns', sh: ['winter_m', 'townsman', 0], name: 'A man walking home', fl: 'mus1', home: [3, 18], dir: 'up', free: 1, when: () => between(22.25, 24) || between(0, 0.6) },
+    ns: { folk: 'r18b_ns', sh: ['winter_m', 'townsman', 0], name: 'A man walking home from work', fl: 'mus1', home: [3, 18], dir: 'up', free: 1, when: () => between(17.5, 18) },
   };
   const FOLK2ID = {};
   for (const [id, p] of Object.entries(PEO)) if (!p.same) FOLK2ID[p.folk] = id;
@@ -254,19 +254,19 @@ const DRAFT_R18_WORLD_B = (() => {
         '(Stand-in.) "I came every Saturday from when I was nine until they moved it, in \'97. I still come. The building doesn\'t seem to mind."',
       ],
       again: () => ['(Stand-in.) He reads the obituaries first, slowly, then folds that page small and puts it in his coat pocket. "That\'s who I\'m praying for this week." He shakes the paper straight. "Then the box scores."'],
-      third: () => ['(Stand-in.) "\'No cards issued to children under twelve.\' It says so on the wall, from 1897." He snorts. "By my time they\'d thought better of it. I got mine at nine and nobody stopped me."'],
+      third: () => ['(Stand-in.) "\'No cards issued to children under twelve.\' It\'s in the old History, from 1897." He snorts. "By my time they\'d thought better of it. I got mine at nine and nobody stopped me."'],
       spell: () => ['(Stand-in.) He lifts his nose. Warm air is coming up the stair from the lower level. "Paste," he says. "Funny. Smells like paste." He goes back to the box scores.'],
     },
     tp: {
       first: () => [
-        '(Stand-in.) She has a printed page and a red pencil. "My assistant wrote me a summary of the cabin out back. I\'m checking it, line by line, against what\'s in the boxes."',
-        '(Stand-in.) "Line four: \'Deleglise built it alone.\'" She shows you the volunteer\'s copy of the National Register papers. "Five men put those logs up. It names them." She writes NO in the margin, neatly, and the five names under it.',
+        '(Stand-in.) She is copying the cabin\'s story out in pencil for her daughter\'s school report, checking each line against the papers the volunteer brought up. "I wrote down what I always heard: Deleglise built it himself."',
+        '(Stand-in.) She finds the National Register papers. Five men put those logs up, and they are named. She rubs out "himself" with the end of the pencil and writes the five names in, one under the other.',
       ],
       again: () => [
-        '(Stand-in.) "Line nine: \'Forty settlers came to the first Mass in the cabin.\'" She turns over the papers the volunteer brought, and the page of the old History, and turns them back.',
-        '(Stand-in.) Nothing in them says how many. She doesn\'t write forty, and she doesn\'t write a better number. In the margin, small and neat, she writes UNKNOWN.',
+        '(Stand-in.) The next line is what her mother always said: forty settlers came to the first Mass in the cabin. She looks through the papers, then the old History, then the papers again.',
+        '(Stand-in.) Nothing gives a number. She rubs out forty, and doesn\'t write a better one. In its place, small and neat: UNKNOWN.',
       ],
-      spell: () => ['(Stand-in.) She is checking line seven.'],
+      spell: () => ['(Stand-in.) She is checking the next line.'],
     },
     mw: {
       first: () => ['(Stand-in.) "Every morning, once round the block, then in here to read what\'s on." She reads the posters one by one, all the way to the bottom.', '(Stand-in.) On her way out she touches the door frame with two fingers, at shoulder height, without looking.'],
@@ -278,7 +278,7 @@ const DRAFT_R18_WORLD_B = (() => {
     },
     ns: {
       first: () => ['(Stand-in.) "Walking home. I stop in here for the warm." He holds his hands out the way you would at a stove. "Got my first library card in this building. Lost it the same year."'],
-      again: () => ['(Stand-in.) "My dad worked nights too. Saturday mornings he\'d drop me here and sleep in the truck out front. Best deal either of us ever made."'],
+      again: () => ['(Stand-in.) "My dad worked nights. Saturday mornings he\'d drop me here and sleep in the truck out front. Best deal either of us ever made."'],
     },
   };
 
@@ -356,7 +356,7 @@ const DRAFT_R18_WORLD_B = (() => {
       [PEO.el.name, '(Stand-in.) "We did that. Saturdays, waiting for my mother. Her boots were green rubber, with a buckle. I\'d have known them anywhere." She laughs, surprised. "I forgot the window was all the way up there."'],
     ];
     if (id === 'el' && here('bo')) {
-      say(out, () => walkTo('el', [15, 15], () => playMeet()));
+      say(out, () => playMeet());
     } else {
       s.meet = 1; // they stand under the window together the next time both are downstairs (once)
       save();
@@ -374,6 +374,10 @@ const DRAFT_R18_WORLD_B = (() => {
     LIVE.el.y = 15;
     LIVE.el.dir = 'down';
     LIVE.bo.dir = 'down';
+    LIVE.el.path = null;
+    NPC.el.x = 15;
+    NPC.el.y = 15;
+    T0.meetCam = 1; // the camera eases down to the near wall for the scene and the held picture
     say([
       [PEO.bo.name, '(Stand-in.) "You have to guess before they\'re gone."'],
       [PEO.el.name, '(Stand-in.) "I know the rule." She goes up on her toes. "Grandpa."'],
@@ -381,7 +385,12 @@ const DRAFT_R18_WORLD_B = (() => {
       [PEO.el.name, '(Stand-in.) "...Mailman."'],
       [PEO.bo.name, '(Stand-in.) "That\'s a DOG."'],
       ['', '(Stand-in.) It was a dog. They stand under the high window a long time, side by side, looking up at the ' + at('snow', 'grass') + '.'],
-    ]);
+    ], () => {
+      // then the box closes and the picture holds a few seconds, silent, while a pair of boots goes by above them
+      T0.hold = 180;
+      T0.meetAt = fr();
+    });
+    if (DLG) DLG.r18top = 1; // the box at the top of the screen, so the two of them under the window stay in view
   }
 
   // ------------------------------------------------------------------ walking (one cell at a time, in whole pixels)
@@ -453,11 +462,17 @@ const DRAFT_R18_WORLD_B = (() => {
     // told earlier (in the vestibule, or with him away): now both are downstairs, so they go to the window together (once)
     if (f === 'mus0' && s.meet && here('el') && here('bo') && !LIVE.el.path) {
       const [kx, ky] = kidXY();
-      if (Math.hypot(kx - LIVE.el.x, ky - LIVE.el.y) < 7) walkTo('el', [15, 15], () => playMeet());
+      if (ky >= 6 && !DLG) playMeet();
     }
   }
   let resumed = null;
   extendMethod(MODES.inside, 'update', function (next) {
+    // the held picture after the two of them start guessing: a few seconds, nothing to press
+    if (T0.hold > 0 && !DLG && typeof G !== 'undefined' && G && G.inside && G.inside.f === 'mus0') {
+      if (--T0.hold <= 0) T0.meetCam = 0;
+      return;
+    }
+    if (T0.meetCam && !DLG && !(T0.hold > 0)) T0.meetCam = 0;
     const r = next.call(this);
     try {
       if (resumed !== saveId()) {
@@ -503,6 +518,42 @@ const DRAFT_R18_WORLD_B = (() => {
     '(Stand-in.) "Once there was a room. Once there was a room. Once there was a room." It never gets past the first line.',
   ];
   const T0 = {};
+  // the stair down from the foyer lands at the foot of the room's middle, facing the near wall: the rug, the woman, the
+  // boy and the high windows all in frame at the 1280 desktop (the public stair lands at the top, by the stair, where the
+  // 12-row desktop view can't reach the windows). Under the flag only.
+  const LAND0 = [11, 11];
+  try {
+    const lv = FIG_FLOORS.mus1.links && FIG_FLOORS.mus1.links.v;
+    if (lv && lv[0] === 'mus0') FIG_FLOORS.mus1.links.v = [lv[0], LAND0[0], LAND0[1], lv[3]];
+  } catch (e) {
+    note(e);
+  }
+  // during the scene under the window, the camera sits as low as the room allows, so the near wall's windows are whole
+  // (the room is drawn as if you stood a row or two lower; you are drawn where you are)
+  extend('roomPaint', function (next, Fm, ox, oy, kx, ky) {
+    if (Fm !== MUS0 || !T0.meetCam || typeof drawKid !== 'function') return next(Fm, ox, oy, kx, ky);
+    const d = Math.max(0, Math.min(3, 12 - ky)),
+      dk = drawKid;
+    drawKid = function (kid, x, y, ...rest) {
+      return dk(kid, x, y - Math.round(d * IT), ...rest);
+    };
+    try {
+      return next(Fm, ox, oy, kx, ky + d);
+    } finally {
+      drawKid = dk;
+    }
+  });
+  // the dialog box at the top of the screen for the lines that ask it (the two of them under the window)
+  extend('dlgDraw', function (next) {
+    if (!(DLG && DLG.r18top) || typeof SH === 'undefined') return next();
+    ctx.save();
+    ctx.translate(0, -(SH - 72));
+    try {
+      return next();
+    } finally {
+      ctx.restore();
+    }
+  });
   const doorH = (D.door = { hooks: [], drawHooks: [], onSolved: [], onFeed: [] });
   const fire = (L, ...a) => {
     for (const fn of L)
@@ -601,7 +652,12 @@ const DRAFT_R18_WORLD_B = (() => {
   function dunno() {
     say([
       ['', '(Stand-in.) You can\'t say what yet. It looks exactly the way she says it looked.'],
-      ['', '(Stand-in.) This room has walls, and the walls have windows in them. Have you looked out of one?'],
+      [
+        '',
+        daylight()
+          ? '(Stand-in.) While you stand there, a shadow crosses the tile at your feet, low and quick, the shape of a boot. Then another.'
+          : '(Stand-in.) While you stand there, you notice a thin line of orange lying along the floor at your feet. It doesn\'t move.',
+      ],
     ]);
   }
   function truth() {
@@ -889,7 +945,7 @@ const DRAFT_R18_WORLD_B = (() => {
       qp(sn ? (d ? '#eef2f4' : '#6a7080') : d ? '#5a8a3a' : '#2a3a2a', X + 2, Y + 10, 20, 7); // the snow banked against the glass (or the grass)
       qp(d ? (sn ? '#d0dae2' : '#7aaa4a') : '#c8945a', X + 2, Y + 10, 20, 1); // its top edge (at night, the streetlight on it)
       if (d && (open() || between(8, 17))) {
-        const ph = (fr() + x * 131) % 420;
+        const ph = T0.meetAt != null && fr() - T0.meetAt < 240 && (x === 15 || x === 16) ? (fr() - T0.meetAt - 30 - (x - 15) * 120 < 0 ? 999 : fr() - T0.meetAt - 30 - (x - 15) * 120) : (fr() + x * 131) % 420;
         if (ph < 120) {
           const bx = X + 2 + Math.floor((ph / 120) * 8),
             dog = Math.floor((fr() + x * 131) / 420) % 3 === 2,
@@ -1003,7 +1059,7 @@ const DRAFT_R18_WORLD_B = (() => {
       o = o || {};
       if (typeof G === 'undefined' || !G) return false;
       if (o.drift != null) D.drift = o.drift;
-      G.inside = { f: 'mus0', x: 11, y: 3 };
+      G.inside = { f: 'mus0', x: LAND0[0], y: LAND0[1] };
       G.dir = 'down';
       DLG = null;
       if (typeof P !== 'undefined') {

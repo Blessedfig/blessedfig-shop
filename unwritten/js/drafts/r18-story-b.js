@@ -25,8 +25,8 @@
 //     REWIND only feeds it. A truth you never went and got tells you where it is and ends the turn kindly. Then it has
 //     only him left: the boy at the top who has gone a hundred times and never once. LEAVE is first and always works.
 //  5. INTEGRATED: he goes once, crooked, and wipes out at the bottom, with his brother there to see it; the track stays.
-//     The light settles into the hill's own light, which goes off at 8:30. CARRY IT: the brother's words, said to the
-//     light, meant for him, carried with consent. DOORS: window.DRAFT_R18_STORY_B (World: the hill, the track, the
+//     The light settles into the hill's own light, which goes off at 8:30. You can stand next to him at the top, saying
+//     nothing, and he hears his brother's yell himself. DOORS: window.DRAFT_R18_STORY_B (World: the hill, the track, the
 //     lights; Daimon: an unnumbered slip in a tall slanting hand).
 //  RULES KEPT: never saves while it runs; party, bag and levels put back; draft state only in localStorage
 //  'unwritten-draft-r18-story-b', tied to G.started. No counts, totals or ranks. No image files: all art is code on
@@ -78,7 +78,7 @@ const DRAFT_R18B = (() => {
   const eq = (a, x, y) => a[0] === x && a[1] === y;
 
   // ================================================================== STATE (own key, tied to the save; never in the save)
-  const blank = () => ({ talks: {}, found: {}, decoy: {}, heard: {}, undone: {}, made: 0, carry: 0, runs: {}, solved: 0, slip: 0, lost: 0, left: 0, look: 0, after: 0 });
+  const blank = () => ({ talks: {}, found: {}, decoy: {}, heard: {}, undone: {}, made: 0, stood: 0, runs: {}, solved: 0, slip: 0, lost: 0, left: 0, look: 0, after: 0 });
   let ST = null;
   const saveId = () => (typeof G !== 'undefined' && G && G.started ? String(G.started) : null);
   function S() {
@@ -302,10 +302,10 @@ const DRAFT_R18B = (() => {
       dir: 'up',
       sh: ['winter_em', 'farmer', 0],
       t: 'lf',
+      firstSun: ['Church at eight, hill at ten. Same as my dad did with me.', 'First winter, this hill was just snow. City pushed it up out of snow. Melted in March.'],
       first: ['First winter, this hill was just snow. City pushed it up out of snow. Melted in March.'],
       second: [
         'So the next year they hauled in dirt. Three hundred fifty dump-truck loads. I read that and drove past twice to look at it.',
-        '“No man, having put his hand to the plough, and looking back, is fit for the kingdom of God.” Luke nine. My dad had that one by the barn door.',
         'He pulls her sled up the path by the rope and doesn’t look back to check she’s still on. “She’ll holler.”',
       ],
       after: ['She hollered. She’s on.'],
@@ -322,7 +322,7 @@ const DRAFT_R18B = (() => {
         'The Prophet, peace be upon him, said: when something happens, don’t say “if only I had done it some other way.” Say: God decreed it, and what He willed, He did. “If only” opens a door you don’t want open.',
         'She tips her boy back onto his sled, brushes off his back, and points him up the hill. “Qadarallah. Go again.”',
       ],
-      after: ['Go again, I said. Not do over. Go again.'],
+      after: ['Up he goes.'],
     },
     hg: {
       name: 'A grandmother at the top',
@@ -333,7 +333,7 @@ const DRAFT_R18B = (() => {
       t: 'day',
       first: ['Next! Who’s next. Sit down, hold on.'],
       second: [
-        'The Gita says you have a right to your work, never to what comes of it. My work is pushing. What comes of it is down there.',
+        'My grandson calls me Nani. Nani is the one who pushes.',
         'She gives the next sled a push and is already turning for the one after it. She doesn’t watch where it lands.',
       ],
       after: ['Next!'],
@@ -347,24 +347,20 @@ const DRAFT_R18B = (() => {
       first: ['I haven’t been down a hill since nineteen-seventy-something.'],
       firstSat: ['Confession was this afternoon. Then I drove past here and thought, well.'],
       second: [
-        'Father says you don’t get to take any of it back. You get to put it down, and go in peace. So.',
         'She sits down on the saucer, coat buttoned to the chin, and goes, spinning the whole way, and walks back up laughing.',
       ],
       after: ['Once was plenty. Maybe twice.'],
     },
     tp: {
-      name: 'A father with a stopwatch',
+      name: 'A father with a mended sled',
       at: [692, 821],
       dir: 'left',
       sh: ['winter_m', 'townsman', 1],
       tint: ['#3a3a44', '#54545e', '#74747e'],
       t: 'tp',
-      first: ['We’re timing runs. She’s logging them. We’re with the House on Fifth.'],
-      second: [
-        'Every run goes in the book. The crashes too. We don’t erase. You can’t learn from a run you threw away.',
-        'His daughter writes RUN 6: CRASHED, and underlines it, and shows him. He nods like it’s good news.',
-      ],
-      after: ['Run seven. Logged.'],
+      first: ['We’re with the House on Fifth. She cracked this sled last week. We riveted a patch on it Tuesday night.'],
+      second: ['He runs his thumb along the patch, checks the knot on the rope, checks it again. Then he steps back and lets her take it.'],
+      after: ['Patch held.'],
     },
     em: {
       name: 'A mother calling the last run',
@@ -373,9 +369,9 @@ const DRAFT_R18B = (() => {
       sh: ['winter_w', 'townwoman', 0],
       tint: ['#5a1e2a', '#7e2e3a', '#a84a54'],
       t: 'em',
-      first: ['Lights stay on till eight-thirty. There’s always another run till then. That’s the problem.'],
+      first: ['Lights stay on till eight-thirty. There’s always another run till then.'],
       second: [
-        '“His compassions fail not. They are new every morning.” Lamentations. I put it on the fridge.',
+        'She hums a hymn from church under her breath, the one about mornings.',
         'Last run! she calls up the hill, and when they come down she means it. She opens the car door. Nobody argues. Much.',
       ],
       after: ['Last run means last run.'],
@@ -399,7 +395,7 @@ const DRAFT_R18B = (() => {
       tint: ['#1e3a2a', '#2e5a3e', '#4a7e58'],
       t: 'p2',
       first: ['Worst run ever. He keeps saying it. He keeps saying it like it’s a good thing.'],
-      second: ['Again. For real this time. He’s in front.'],
+      second: ['That one counted. He says so. Next one, he’s in front.'],
       after: ['Again.'],
     },
     dw: {
@@ -453,7 +449,7 @@ const DRAFT_R18B = (() => {
     face(p, dirTo(p.at));
     save();
     if (p.file && !caught(id) && p.free) return sa(p.free.map(l => [p.name, l]));
-    let L = n === 1 ? (today().sat && p.firstSat ? p.firstSat : p.first) : n === 2 ? p.second : p.after;
+    let L = n === 1 ? (today().sat && p.firstSat ? p.firstSat : today().sun && p.firstSun ? p.firstSun : p.first) : n === 2 ? p.second : p.after;
     if (s.solved && p.solved) L = p.solved;
     // what is heard in person (nothing is counted on screen)
     if (id === 'sn' && n >= 1) s.decoy.forgot = 1;
@@ -474,13 +470,26 @@ const DRAFT_R18B = (() => {
       p = P.pu;
     face(p, 'right');
     if (allUndone()) return sa(['He doesn’t look at you. The light at the top has stopped showing other people. It only shows him now.'], () => glowTalk());
-    if (s.carry === 1) return carryToHim();
     const n = (s.talks.pu = (s.talks.pu | 0) + 1);
     save();
+    // your own act: on a third visit, you can just stand there with him; his brother, at the bottom, does the rest
+    if (n >= 3 && !s.stood && here('br')) return qa('The boy at the top.', [{ t: 'Leave it', f: () => (DLG = null) }, { t: 'Stand next to him', f: () => standBy() }]);
     const L = dark() && n === 1 ? p.night : n === 1 ? p.first : n === 2 ? p.second : p.after;
     sa(L.map(l => [p.name, l]));
   }
-  // CARRY IT: said to the light, meant for his brother; carried one step, and only after asking
+  /* STAND-IN */
+  function standBy() {
+    const s = S(),
+      nm = P.pu.name;
+    s.stood = 1;
+    save();
+    sa([
+      'You stand next to him at the top of the hill. You don’t say anything. You just stand there.',
+      'From the bottom, his brother yells up the hill, at the light, at nobody: “JUST GO. I don’t care if we wipe out. Wiping out is the BEST part.”',
+      'He looks down the hill at his brother, for the first time. His brother waves both arms.',
+      [nm, 'Huh.'],
+    ]);
+  }
   /* STAND-IN */
   function brTalk() {
     const s = S(),
@@ -488,48 +497,8 @@ const DRAFT_R18B = (() => {
     face(p, dirTo(p.at));
     const n = (s.talks.br = (s.talks.br | 0) + 1);
     save();
-    if (s.carry >= 1) return sa([[p.name, s.carry === 2 ? 'He looked down here! Did you see? He looked right at me.' : 'Did you tell him yet?']]);
-    if (n >= 3) return toTheLight();
-    sa((n === 1 ? p.first : p.second).map(l => [p.name, l]));
-  }
-  function toTheLight() {
-    const s = S(),
-      nm = P.br.name;
-    sa(
-      [
-        'He doesn’t say it to you. He yells it up the hill, at the turning light, not at his brother.',
-        [nm, 'JUST GO. I don’t care if we wipe out. Wiping out is the BEST part.'],
-      ],
-      () =>
-        qa('Said to the light.', [
-          { t: 'Leave it', f: () => (DLG = null) },
-          {
-            t: 'Okay if I tell him?',
-            f: () => {
-              s.carry = 1;
-              save();
-              sa([[nm, '…Tell him the wipe-out part. Don’t tell him I yelled at a light.']]);
-            },
-          },
-        ])
-    );
-  }
-  function carryToHim() {
-    const s = S(),
-      nm = P.pu.name;
-    sa([[nm, 'Hang on. Not that one.']], () =>
-      qa('The boy at the top.', [
-        { t: 'Leave it', f: () => (DLG = null) },
-        {
-          t: 'Tell him what his brother said',
-          f: () => {
-            s.carry = 2;
-            save();
-            sa(['You tell him: his brother doesn’t care if they wipe out. Wiping out is the best part.', [nm, '…He said that?'], 'He looks down the hill, at his brother, for the first time. His brother waves both arms.', [nm, 'Huh.']]);
-          },
-        },
-      ])
-    );
+    if (s.stood) return sa([[p.name, 'He looked down here! Did you see? He looked right at me.']]);
+    sa((n === 1 ? p.first : n === 2 ? p.second : p.after).map(l => [p.name, l]));
   }
 
   // ================================================================== THE TRUE THINGS (done in person)
@@ -611,7 +580,7 @@ const DRAFT_R18B = (() => {
     s.talks.glow = (s.talks.glow | 0) + 1;
     save();
     const L = first
-      ? ['At the top of the hill, a little above the snow, a blue light turns, slow, like a lamp somebody left on with nobody holding it.', 'All around it, runs go down the hill and come back up before they reach the bottom.', SNOWY() ? 'The snow under it has no tracks in it at all.' : 'The grass under it isn’t even bent.']
+      ? ['At the top of the hill, a little above the snow, a blue light turns, slow, like a lamp somebody left on with nobody holding it.', 'All around it, runs go down the hill and come back up before they reach the bottom.', SNOWY() ? (s.runs.e || s.runs.w ? 'The snow under it has no tracks in it, except yours.' : 'The snow under it has no tracks in it at all.') : 'The grass under it isn’t even bent.']
       : allUndone()
         ? ['The light. It isn’t holding anybody else’s run any more. Only his.']
         : ['The light, turning. It’s holding something different now. It always is, when you look back.'];
@@ -1062,6 +1031,13 @@ const DRAFT_R18B = (() => {
     if (inMine() && m && m.r18open != null && frame - m.r18open < 6 && pressed.a) return;
     return next();
   });
+  // in this fight every pop is a word, never a number (the player's hurts and warmings too)
+  extend('pop', function (next, u, text, col, big) {
+    try {
+      if (inMine() && /^[+-]?\d+$/.test(String(text))) text = u && u.side === 'p' ? (col === '#7ae87a' ? 'WARMER' : 'COLD') : 'AGAIN';
+    } catch (e) {}
+    return next(u, text, col, big);
+  });
   function quietHeal(u, n) {
     if (u && u.hp > 0) u.hp = Math.min(u.st.hpMax, u.hp + Math.max(0, n | 0));
   }
@@ -1246,7 +1222,7 @@ const DRAFT_R18B = (() => {
     'His brother is already there, snow in his hat, laughing so hard he has to sit down. “That was the WORST run I ever saw!”',
     'Behind them, one crooked track goes all the way from the top to the snowbank, and stays.',
     'At the top of the hill the blue light turns once more, slower, and settles into the light on the pole, ordinary and yellow.',
-    '“Again,” says his brother. “For real this time. I’m in front.”',
+    '“It counted,” says his brother, from the snow. “All of it. I’m in front next.”',
     'They go up the stairs together, dragging the sled.',
   ];
   function integrate() {
@@ -1255,13 +1231,13 @@ const DRAFT_R18B = (() => {
     setMode(MODE);
     if (typeof MUSIC !== 'undefined') MUSIC.force = 'dream';
     const E = ENDING.slice();
-    if (S().carry === 2) {
-      // carried: his brother rides in front, and sees the whole of it from there
+    if (S().stood) {
+      // you stood with him at the top and he heard his brother: his brother rides in front, and sees the whole of it
       E[1] = 'His brother is in front. It isn’t a good run. Halfway down the sled turns, and they go the rest of the way backwards, both yelling.';
       E[2] = 'Nothing reels them back.';
       E[3] = 'At the bottom they hit the snowbank and come out the other side in two directions, without the sled.';
       E[4] = 'His brother sits up with snow in his hat, laughing so hard he can’t stand. “That was the WORST run I ever saw!”';
-      E[7] = '“Again,” says his brother. “I’m in front again.”';
+      E[7] = '“It counted,” says his brother. “I was there. I’m in front again.”';
     }
     sa(E, () => {
       const s = S();
@@ -1439,14 +1415,17 @@ const DRAFT_R18B = (() => {
       g.fillStyle = col;
       g.fillRect(Math.round(x), Math.round(y), Math.round(ww), Math.round(hh));
     };
-    ['#2a3460', '#3a4878', '#4e6090'].forEach((col, i) => r(0, Math.round((hz * i) / 3), w, Math.ceil(hz / 3) + 1, col));
-    // houses along First Avenue, far off, with lit windows
+    // the sky follows the hour: night when it's dark, a pale winter day when it's light
+    const night = dark();
+    (night ? ['#2a3460', '#3a4878', '#4e6090'] : ['#8ea6c6', '#a8bcd6', '#c4d2e4']).forEach((col, i) => r(0, Math.round((hz * i) / 3), w, Math.ceil(hz / 3) + 1, col));
+    // houses along First Avenue, far off, with lit windows at night
     for (let x = 6; x < w; x += 54 + ((hash(x, 5) >>> 0) % 20)) {
       const hh = 22 + ((hash(x, 7) >>> 0) % 8);
       r(x - 1, hz - hh - 1, 38, hh + 1, K);
-      r(x, hz - hh, 36, hh, '#3a3448');
-      r(x + 6, hz - hh + 8, 5, 5, LAMP[1]);
-      r(x + 24, hz - hh + 8, 5, 5, (hash(x, 3) & 1) ? LAMP[1] : '#2a2438');
+      r(x, hz - hh, 36, hh, night ? '#3a3448' : '#8a7a70');
+      r(x, hz - hh, 36, 3, night ? '#3a3448' : SNO[2]);
+      r(x + 6, hz - hh + 8, 5, 5, night ? LAMP[1] : '#4a5468');
+      r(x + 24, hz - hh + 8, 5, 5, night && hash(x, 3) & 1 ? LAMP[1] : night ? '#2a2438' : '#4a5468');
     }
     r(0, hz, w, h - hz, SNO[1]);
     // the hill: a stepped mound, its top left (steep side) or right (gentle), inked along the crest
@@ -1464,7 +1443,7 @@ const DRAFT_R18B = (() => {
     // the pole and its light at the top
     r(cx + 22, top - 40, 2, 40, K);
     r(cx + 18, top - 44, 10, 4, K);
-    r(cx + 19, top - 43, 8, 2, LAMP[2]);
+    r(cx + 19, top - 43, 8, 2, LIT() ? LAMP[2] : '#8a8a80');
     // a few untracked flats of snow (no tracks: the uncanny part)
     for (let i = 0; i < 10; i++) {
       const hh = hash(i, 31) >>> 0;
@@ -1473,7 +1452,7 @@ const DRAFT_R18B = (() => {
   }
   const BG = {};
   function bgCanvas(kind, w, h, hz, side) {
-    const key = kind + w + 'x' + h + side;
+    const key = kind + w + 'x' + h + side + (dark() ? 'n' : 'd') + (LIT() ? 'l' : ''); // a new canvas when the hour turns it
     if (!BG[key]) {
       const c = document.createElement('canvas');
       c.width = w;
@@ -1576,7 +1555,7 @@ const DRAFT_R18B = (() => {
     // he stands beside it, at the top, looking down the hill (in the last movement he looks up when you stand by him)
     blit(r.m === 2 && r.beat > 0 ? ART.boyUp : ART.boy, fx - 110, 132 - 80);
     if (b) {
-      if (!BT.msg) fileThumb(fx - 112, 46, 48, 34, b.k);
+      if (!BT.msg) fileThumb(Math.min(SW - 54, fx + 26), 8, 48, 34, b.k);
       hits.push({ x: fx - 60, y: 8, w: 150, h: 124, kind: wantOf(b) });
     }
     if (!m || m.lvl !== 'cmd' || BT.msg || !b) return;
@@ -2023,12 +2002,15 @@ const DRAFT_R18B = (() => {
     }
     if (id === 'jf') kid(1, -16, 0, 'down');
     if (id === 'tp') {
-      kid(2, 16, 0, 'left'); // his daughter, with the notebook
-      F(K, x + 20, y - 22, 8, 9);
-      F('#f2f0e6', x + 21, y - 21, 6, 7);
-      F('#5a6a8a', x + 21, y - 19, 6, 1);
-      F(K, x - 10, y - 20, 5, 5); // the stopwatch
-      F('#d8d8e0', x - 9, y - 19, 3, 3);
+      kid(2, 16, 0, 'left'); // his daughter
+      // the mended sled on the snow between them: a riveted grey patch across the crack
+      F(K, x - 2, y - 7, 18, 7);
+      F(RED[1], x - 1, y - 6, 16, 5);
+      F(RED[2], x - 1, y - 6, 16, 1);
+      F(K, x + 4, y - 7, 6, 7);
+      F('#8a8a90', x + 5, y - 6, 4, 5);
+      F(K, x + 6, y - 5, 1, 1);
+      F(K, x + 6, y - 3, 1, 1);
     }
     if (id === 'lf') {
       F(K, x - 6, y + 4, 22, 9); // the sled on its rope, his granddaughter on it
@@ -2335,7 +2317,7 @@ const DRAFT_R18B = (() => {
   }
   Object.assign(D, {
     id: ID,
-    state: () => ({ on: RUN.on, st: RUN.st, solved: !!S().solved, found: Object.assign({}, S().found), undone: Object.assign({}, S().undone), made: S().made | 0, runs: Object.assign({}, S().runs), carry: S().carry | 0, slip: !!S().slip }),
+    state: () => ({ on: RUN.on, st: RUN.st, solved: !!S().solved, found: Object.assign({}, S().found), undone: Object.assign({}, S().undone), made: S().made | 0, runs: Object.assign({}, S().runs), stood: !!S().stood, slip: !!S().slip }),
     world: {
       place: 'the sled hill at Railway Activity Park, off First Avenue (built of snow the first winter, then of dirt)',
       glow: GLOW.slice(),
@@ -2366,7 +2348,7 @@ const DRAFT_R18B = (() => {
       enterFight('world', o.party || 'own', o.lv || 1);
       return true;
     },
-    _test: { tinted, RUN, P, S, FILES, SHORT, wordsRule, words, toTheLight, carryToHim, cueTalk, CUE, talk, glowTalk, lookInto, dirtLook, sledLook, myRun, enterFight, fight, simFight, board, GLOW, SLED, DIRT, LAND, here, integrate, caught, hr, today },
+    _test: { tinted, RUN, P, S, FILES, SHORT, wordsRule, words, standBy, cueTalk, CUE, talk, glowTalk, lookInto, dirtLook, sledLook, myRun, enterFight, fight, simFight, board, GLOW, SLED, DIRT, LAND, here, integrate, caught, hr, today },
   });
   window.DRAFT_R18_STORY_B = D;
   return D;

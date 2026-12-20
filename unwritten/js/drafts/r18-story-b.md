@@ -4,6 +4,21 @@ Flag: `/unwritten/?draft=r18-story-b`. A servant of Daimon: the reload. Every ru
 
 **Every line of story, NPC, voice and battle text is a stand-in for Christian to rewrite.** Dialog lines carry "(Stand-in.)", which the game strips in view. Battle lines sit under `/* STAND-IN */` comments in `r18-story-b.js`; every line is listed at the end of this file. THE DO-OVER is a working title. Daimon is never named. Nobody is named.
 
+## After the council (round 18)
+- **No sermon.** Only two people speak a teaching now: the Jewish father (Maimonides, which is also THE SHOUT's truth) and the Muslim mother (Sahih Muslim 2664, ending at "Qadarallah. Go again."). The rest act:
+  - the farmer pulls the sled up by the rope without looking back (on Sundays, "Church at eight, hill at ten. Same as my dad did with me."; Luke 9:62 cut);
+  - the grandmother pushes ("Nani is the one who pushes."; the Gita cut);
+  - the woman with the saucer goes down once (her confession is only "this afternoon"; the paraphrase is cut);
+  - the mother calls "Last run!" and hums a hymn from church about mornings (Lamentations cut; "That's the problem." cut);
+  - the mother with the laughing boy's after-line is now "Up he goes."
+- **The House has a new act.** It is a father with a mended sled, no longer timing or logging (that repeated r13-world-inner's stopwatch): "She cracked this sled last week. We riveted a patch on it Tuesday night." He checks the patch and the knot, checks again, and lets her take it.
+- **The run counts.** "For real this time" is gone. The brother's line from the snow is now "It counted… All of it. I'm in front next." and the boy says "That one counted. He says so."
+- **No relay.** "Okay if I tell him?" is retired. On a third talk with the boy at the top (while his brother is at the bottom), you can choose **Stand next to him**. You say nothing. His brother yells up the hill at the light, at nobody, and the boy hears it himself and looks down for the first time. If you stood there, his brother rides in front in the ending.
+- **The sky follows the hour** in the run scene, the file view and the battle. It is night when `dark()`, a pale winter day when it's light, and the pole's lamp is lit only during the lights' hours. The backdrop canvas is keyed by dark/lit, so a new one is painted when the hour turns.
+- **The file window in battle** sits above the light at the top right (y 8), clear of the boy's face, and is still hidden while a message shows.
+- **"No tracks at all"** is said only before you've been down yourself. After that it says "The snow under it has no tracks in it, except yours."
+- **Every pop in this fight is a word.** The player's hurts read COLD, the light's gains AGAIN, and warmings WARMER. No numbers, phone included (checked: pops seen in a full STRIKE fight were only AGAIN and COLD).
+
 ## After the judging (round 18 fixes and the fold-in)
 - **The file window in battle** is drawn only while no message box shows, and below it (y 46), at both sizes.
 - **The boy at the top keeps the sledding hours only:** from 9 on days off, from 3:15 on school days, and never after the lights go off at 8:30. At night the light turns at the top with nobody in it (a dog walker passes till 10).
@@ -17,14 +32,14 @@ Flag: `/unwritten/?draft=r18-story-b`. A servant of Daimon: the reload. Every ru
 
 ## How to reach it
 - **PLACES > Railway Activity Park.** Under the flag the ride lands just below the top of the sled hill (683, 818), facing a red sled somebody left. The turning light is up and to the left, the boy at the top beside it, and the girl in purple's run on the steep side is to the left. Without the flag the ride is unchanged (684, 838).
-- **The banner.** The skate pad's name is the nearest map point, so without the flag the game names the hill "Optimist Skate Park". Under the flag, standing on the hill names the park it is in: "Railway Activity Park" (the county news calls it "the Railway Activity Park, off First Avenue"). The banner only reads the save's visited list; it never writes it.
+- **The banner.** Checked by replaying the public banner logic without the flag: the public landing (684, 838) shows "Railway Activity Park"; the top of the hill (683, 818 and 681, 817) shows no place name; the hill's east foot (685, 819 and 688, 821) shows "Optimist Skate Park", the skate pad's nearer point. Under the flag, standing on the hill names the park it is in: "Railway Activity Park" (the county news calls it "the Railway Activity Park, off First Avenue"). The banner only reads the save's visited list; it never writes it.
 - **On foot:** from the Courthouse, north-west to First Avenue; the hill is the mound in the park behind the skate pad (the game's own lidar hillshade already shows it).
 - **A cue from the main walk (flag only, 9 am to 8:45 pm):** a girl dragging a red sled home stands on the Fifth Avenue walk two cells west of the Fig Tree's door (746, 955): "I was at the sled hill off First Avenue… People go down and then they're back at the top. Like, without walking."
 - **The three true things (all at the hill):**
   - **Your own run:** the red sled at the top (683, 817). Choose the gentle side or the steep side. You wipe out, either way. The track stays.
   - **The dirt:** the worn patch where everybody climbs the steep side (677, 816). Kick it.
   - **Turning:** the father with his daughter (677, 815), second talk. Saturdays he comes after Shabbat is out (5:30 pm on); other days from 10 (days off) or 3:30 (school days) to 8:30.
-- **CARRY IT:** talk to the little brother at the bottom of the gentle side (689, 819) three times. He yells it up the hill at the light, not at his brother. "Okay if I tell him?" Then tell the boy at the top (682, 816).
+- **Standing with him:** talk to the boy at the top (682, 816) a third time while his little brother is at the bottom (689, 819), and choose "Stand next to him". You say nothing; his brother's yell comes up the hill and he hears it himself.
 - **Previews:** `&hour=13&day=sat` (the Saturday crowd), `&hour=19.5&day=sat` (under the lights, the father after Shabbat, the mother calling the last run), `&hour=21` (lights off, the light at the top, a dog walker), `&hour=10&day=tue` (a school morning: nobody on the hill but the light), `&day=sun&hour=15.5` (everyone in daylight, including the farmer and the woman with the saucer). Under the flag a preview `&hour` also sets the sky roughly (dark before 7:30 and after 4:30), unless `&sun=` is given.
 - **Testers:** under the flag the title gets **THE DO-OVER**, with Back (first), Alone at level 1, Two at level 1, and My own party (only with a save). Nothing is saved.
 - **Without the flag** nothing changes: no draft script, `window.DRAFT_R18_STORY_B` undefined, title NEW GAME, ALMANAC; `gametrace.py` compares **SAME** to the round's baseline.
@@ -49,13 +64,13 @@ Flag: `/unwritten/?draft=r18-story-b`. A servant of Daimon: the reload. Every ru
 
 | Who | Where | Tradition, in their own words | Shown by |
 |---|---|---|---|
-| A farmer pulling his granddaughter | 686, 813 (days off, 9 to 4) | Lutheran: Luke 9:62 KJV, "No man, having put his hand to the plough, and looking back…", by his dad's barn door | pulls her up the path by the rope and doesn't look back ("She'll holler."); tells you the hill was snow, then dirt, 350 loads |
+| A farmer pulling his granddaughter | 686, 813 (days off, 9 to 4) | Lutheran (Sundays: "Church at eight, hill at ten. Same as my dad did with me.") | pulls her up the path by the rope and doesn't look back ("She'll holler."); tells you the hill was snow, then dirt, 350 loads |
 | A father with his daughter | 677, 815 (after Shabbat on Saturday) | Jewish: Maimonides on turning (Hilchot Teshuvah 2:1, paraphrased) | sets her sled at the top of the steep side and says "Lean back" once, quietly, and lets go |
 | A mother with a laughing boy | 690, 822 (daytime) | Muslim: "If only" (Sahih Muslim 2664, paraphrased) | tips her boy back onto his sled, brushes off his back: "Qadarallah. Go again." |
-| A grandmother at the top | 679, 814 (daytime) | Hindu: the Gita 2.47, paraphrased | pushes the next sled and is already turning to the one after; doesn't watch where it lands |
-| A woman with a saucer | 684, 814 (Saturday 3:45 to 6; other days off 1 to 4) | Catholic: confession ("you don't get to take any of it back; you put it down, and go in peace") | goes down once on the saucer, spinning, coat buttoned to the chin, and walks back up laughing |
-| A father with a stopwatch, and his daughter | 692, 821 (afternoons and evenings) | Techno-Puritan (the invented House on Fifth): every run in the book, the crashes too | she writes RUN 6: CRASHED, underlines it; he nods like it's good news |
-| A mother calling the last run | 691, 824 (5 to 8:30) | Evangelical: Lamentations 3:22-23 KJV, "new every morning", on the fridge | calls "Last run!" and means it |
+| A grandmother at the top | 679, 814 (daytime) | Hindu ("My grandson calls me Nani. Nani is the one who pushes.") | pushes the next sled and is already turning to the one after; doesn't watch where it lands |
+| A woman with a saucer | 684, 814 (Saturday 3:45 to 6; other days off 1 to 4) | Catholic (Saturday: "Confession was this afternoon. Then I drove past here and thought, well.") | goes down once on the saucer, spinning, coat buttoned to the chin, and walks back up laughing |
+| A father with a mended sled, and his daughter | 692, 821 (afternoons and evenings) | Techno-Puritan (the invented House on Fifth): "She cracked this sled last week. We riveted a patch on it Tuesday night." | checks the patch and the knot, checks again, steps back and lets her take it |
+| A mother calling the last run | 691, 824 (5 to 8:30) | Evangelical (hums a hymn from church about mornings) | calls "Last run!" and means it |
 | A man walking a dog | 692, 817 (6:30 to 8:30 am, 8:30 to 10 pm) | none | waves up at the boy every night; the dog sits down in the snow until he's done |
 | His little brother | 689, 819 | none | waits at the bottom; yells at the light |
 
@@ -76,9 +91,9 @@ LEAVE is first in every menu and always works ("You step back down the hill. The
 - **EXPLORE TOWN never fights.** "Stay" isn't offered; the last file offers "Stay a while", and the same rule plays in words (a before, an after, then him at the top and crooked). A wrong choice is a kind miss ("The light waits.") and you choose again. `start()` refuses in EXPLORE TOWN.
 
 ## Integrated: once, crooked, with someone there to see it
-"He pushes off. / It isn't a good run. Halfway down the sled turns, and he goes the rest of the way backwards, yelling. / Nothing reels him back. / At the bottom he hits the snowbank and comes out the other side without the sled. / His brother is already there, snow in his hat, laughing so hard he has to sit down. 'That was the WORST run I ever saw!' / Behind them, one crooked track goes all the way from the top to the snowbank, and stays. / At the top of the hill the blue light turns once more, slower, and settles into the light on the pole, ordinary and yellow. / 'Again,' says his brother. 'For real this time. I'm in front.' / They go up the stairs together, dragging the sled."
+"He pushes off. / It isn't a good run. Halfway down the sled turns, and he goes the rest of the way backwards, yelling. / Nothing reels him back. / At the bottom he hits the snowbank and comes out the other side without the sled. / His brother is already there, snow in his hat, laughing so hard he has to sit down. 'That was the WORST run I ever saw!' / Behind them, one crooked track goes all the way from the top to the snowbank, and stays. / At the top of the hill the blue light turns once more, slower, and settles into the light on the pole, ordinary and yellow. / 'It counted,' says his brother, from the snow. 'All of it. I'm in front next.' / They go up the stairs together, dragging the sled."
 
-If you carried his brother's words, his brother is in front for the run, and both of them come out of the snowbank. Nothing counts it, and nothing is lost without it. Afterwards the hill keeps everybody's tracks, his crooked one to the snowbank, and yours; the two brothers are at the bottom in line for again; the light is the pole's ordinary lamp. The Do-Over is not destroyed: the wish for a clean start goes back to its own size, the next run, which is "again", not "over".
+If you stood next to him at the top, his brother is in front for the run, and both of them come out of the snowbank. Nothing counts it, and nothing is lost without it. Afterwards the hill keeps everybody's tracks, his crooked one to the snowbank, and yours; the two brothers are at the bottom in line for again; the light is the pole's ordinary lamp. The Do-Over is not destroyed: the wish for a clean start goes back to its own size, the next run, which is "again", not "over".
 
 ## Doors
 - **World** (`window.DRAFT_R18_STORY_B.world`): the place, the light's cell, the sled and the worn patch, the landing, `lit()` (the hill's lights, dusk to 8:30), `lightsOff: 20.5`, `tracks()` (your runs, his), `solved()`, `onHandBack(f)` (where a fight hands the player back). The World side could hang an evening on the 8:30 lights going off: last run, the car, home.
@@ -88,7 +103,7 @@ If you carried his brother's words, his brother is in front for the run, and bot
 - Never writes the game's save. It blocks `saveGame` while a fight or tester runs; party, bag and levels are put back. Its own state is in localStorage `unwritten-draft-r18-story-b`, tied to `G.started`. Tested: the save is byte-identical after a win, a loss and LEAVE.
 - No counts, streaks, totals, ranks or real-clock hooks. The light never waits on the clock; only the people keep hours.
 - Code art only, on whole pixels, 1 px #1a1410 ink, flat tones: the turning light (a round stepped glow with two sweeping beams; world, and a battle still 60x76 drawn at 1:1, shown at 2x), the boy's battle figure, the sled, the worn patch, the railings, the pole, the jump, the tracks, the old-game file window. The people are the game's own sheets with coats recoloured in code (no image files). The lamp's pool of light at night is three stepped rings of one warm tone, like the game's own light around the kid.
-- Checked against earlier drafts: no shovelling, supper, footprints (the tracks are sled runners), mittens, widower or Aesop. Peter Pan, Lamentations, Maimonides, Sahih Muslim 2664, Luke 9:62 and the Gita 2.47 appear in no earlier draft.
+- Checked against earlier drafts: no shovelling, supper, footprints (the tracks are sled runners), mittens, widower or Aesop. Peter Pan, Maimonides and Sahih Muslim 2664 appear in no earlier draft.
 - Nothing romantic near the kid. The oldest teen is a boy of about seventeen with his little brother.
 
 ## Sources (told in our own words)
@@ -97,32 +112,33 @@ If you carried his brother's words, his brother is in front for the run, and bot
 - Langlade County news, "For local youth, no more tough sledding" (Oct 8, 2018): the hill in the old Chicago and North Western corridor off First Avenue; railings on the east and west sides along the paths to the top; fencing on the north side. https://www.langladecounty.org/media-center/langlade-county-news/for-local-youth-no-more-tough-sledding-2018-10-08/
 - Langlade County news, "Antigo adds more recreational opportunities" (Jan 29, 2020), as cited in r4-world-north.js: the sled hill got a stairway in fall 2019 ("they go up the stairs").
 - Where it stands: the 2017 county lidar hillshade already in the game (`js/data/terrain.js`) shows the mound at about (674-692, 812-826), top near (681, 817), north-west of the skate pad.
-- Luke 9:62 and Lamentations 3:22-23 (KJV); Sahih Muslim 2664 (paraphrased); Bhagavad Gita 2.47 (paraphrased); Maimonides, Mishneh Torah, Laws of Repentance 2:1 (paraphrased); J. M. Barrie, *Peter Pan in Kensington Gardens* (1906), the barred window (paraphrased; public domain).
+- Sahih Muslim 2664 (paraphrased); Maimonides, Mishneh Torah, Laws of Repentance 2:1 (paraphrased); J. M. Barrie, *Peter Pan in Kensington Gardens* (1906), the barred window (paraphrased; public domain).
 - **Unverified (placed, not surveyed):** the exact runs, the railings' and the light pole's positions, and the number of poles; the snowbank at the bottom; that kids build jumps there. The Catholic woman's confession is "this afternoon", with no parish or time asserted. Shabbat's end on Saturday evening is general practice; no time is stated in the game.
 
 ## Questions for Christian
-- The Chamber calls it the "First Avenue Rotary Sled Hill". The game says only "the sled hill" and "Railway Activity Park" (a real club's name kept out). Name the club, or keep it out?
+- The Chamber calls it the "First Avenue Rotary Sled Hill". The places and narration say only "the sled hill" and "Railway Activity Park". The one place the club is named is the woman by the railing: "With the Rotary crew". I kept it because it is a real civic act, told kindly, and the club is never more than that. Keep the name in her line, or drop it?
 - The banner: under the flag, the hill is named "Railway Activity Park" instead of the skate pad. Should the public game do the same?
-- Is a Techno-Puritan father with a stopwatch fair to the House?
+- Is a Techno-Puritan father checking a riveted sled patch fair to the House?
+- The kind-turn pointers in the fight give hours, e.g. "There's a father who comes with his daughter. Saturdays, after Shabbat is out; other days, afternoons. It'll keep." Are the hour pointers wanted, or should they only say where?
 
 ## Testing
 - **Desktop 1280x800 and phone 390x844** (is_mobile, has_touch), zero page errors and zero console errors in every run below.
-  - The ride and the landing; every person at their hours (`&hour=13&day=sat`, `&day=sun&hour=15.5`, `&hour=19.5&day=sat`, `&hour=21`); the dirt; your own run on each side (the scene, then the track in town); the carry; all three files answered with truths, decoys and the fable; him; the fight to the end through the menu, the ending with and without the carry, the slip; LEAVE in battle; losing (STRIKE only); the phone fight by tapping only the plain box (won in 8 taps); the woman by the railing and THE JUMP answered with the posts; the reel-back seen at the landing; the cue by the Fig Tree.
+  - The ride and the landing; every person at their hours (`&hour=13&day=sat`, `&day=sun&hour=15.5`, `&hour=19.5&day=sat`, `&hour=21`); the dirt; your own run on each side (the scene, then the track in town); standing with him at the top; all three files answered with truths, decoys and the fable; him; the fight to the end through the menu, the ending with and without standing with him, the slip; LEAVE in battle; losing (STRIKE only); the phone fight by tapping only the plain box (won in 8 taps); the woman by the railing and THE JUMP answered with the posts; the reel-back seen at the landing; the cue by the Fig Tree.
 - **EXPLORE TOWN:** a full solve in words with a kind miss, no battle ever (`BT` never set); `start()` returned false with the mode still walk; the light's menu has no Stay.
 - **The LV1 table** (`DRAFT_R18_STORY_B._test.simFight(policy, kind, 1, 60000, found, made)`, 20 runs each):
 
 | Policy | Alone, all truths | Alone, none | Two, all truths | Two, none |
 |---|---|---|---|---|
 | Reading (the right one every turn) | 20/20 | 20/20 | 20/20 | 20/20 |
-| Mostly reading (1 wrong in 5) | 20/20 | 8/20 | 20/20 | 19/20 |
+| Mostly reading (1 wrong in 5) | 20/20 | 9/20 | 20/20 | 20/20 |
 | STRIKE only | 0/20 | | 0/20 | |
 | REWIND only | 0/20 | | 0/20 | |
 | Random | 0/20 | 0/20 | 0/20 | 0/20 |
 | Mashing A | 0/20 | | 0/20 | |
-| PUSH OFF only | 0/20 | | 1/20 | |
+| PUSH OFF only | 0/20 | | 0/20 | |
 | LET IT STAND only | 0/20 | | 0/20 | |
 
-  Reading after three made-up answers (the cap) still wins 20/20, alone and with two. With no truths, reading still wins because the "before" moments carry it and every untold file is a kind turn; going and getting them makes it shorter (about 2,300 frames against 3,900 alone). Careless play with no truths now loses more often (8/20 alone at one wrong in five).
+  Reading after three made-up answers (the cap) still wins 20/20, alone and with two. With no truths, reading still wins because the "before" moments carry it and every untold file is a kind turn; going and getting them makes it shorter (about 2,300 frames against 3,900 alone). Careless play with no truths now loses more often (9/20 alone at one wrong in five).
 - **Without the flag:** no draft script, no API, title unchanged; `gametrace.py` on this branch compares SAME to `r18/trace-before.json`.
 - **Saves:** a save made unflagged CONTINUEs to the same cell flagged and unflagged (684, 821). The save is byte-identical after LEAVE, a loss and a win. The public drafts (the Depot, the page of blanks) load alongside it.
 - **Screenshots** in `unwritten/assets/drafts/r18-story-b/before-after/`: 1 before (desktop, phone), 2 after (desktop, phone), 3 under the lights at 7:30 pm, 4 the fight on a phone, 5 after the solve (everybody's tracks).
@@ -210,34 +226,30 @@ If you carried his brother's words, his brother is in front for the run, and bot
 - He sets her sled at the top of the steep side. This time he says “Lean back” once, quietly, and lets go.
 - She leaned back. Mostly.
 - A farmer pulling his granddaughter
+- Church at eight, hill at ten. Same as my dad did with me.
 - First winter, this hill was just snow. City pushed it up out of snow. Melted in March.
 - So the next year they hauled in dirt. Three hundred fifty dump-truck loads. I read that and drove past twice to look at it.
-- “No man, having put his hand to the plough, and looking back, is fit for the kingdom of God.” Luke nine. My dad had that one by the barn door.
 - He pulls her sled up the path by the rope and doesn’t look back to check she’s still on. “She’ll holler.”
 - She hollered. She’s on.
 - A mother with a laughing boy
 - He steered right into me. Twice. I think on purpose.
 - The Prophet, peace be upon him, said: when something happens, don’t say “if only I had done it some other way.” Say: God decreed it, and what He willed, He did. “If only” opens a door you don’t want open.
 - She tips her boy back onto his sled, brushes off his back, and points him up the hill. “Qadarallah. Go again.”
-- Go again, I said. Not do over. Go again.
 - A grandmother at the top
 - Next! Who’s next. Sit down, hold on.
-- The Gita says you have a right to your work, never to what comes of it. My work is pushing. What comes of it is down there.
+- My grandson calls me Nani. Nani is the one who pushes.
 - She gives the next sled a push and is already turning for the one after it. She doesn’t watch where it lands.
 - A woman with a saucer
 - I haven’t been down a hill since nineteen-seventy-something.
 - Confession was this afternoon. Then I drove past here and thought, well.
-- Father says you don’t get to take any of it back. You get to put it down, and go in peace. So.
 - She sits down on the saucer, coat buttoned to the chin, and goes, spinning the whole way, and walks back up laughing.
 - Once was plenty. Maybe twice.
-- A father with a stopwatch
-- We’re timing runs. She’s logging them. We’re with the House on Fifth.
-- Every run goes in the book. The crashes too. We don’t erase. You can’t learn from a run you threw away.
-- His daughter writes RUN 6: CRASHED, and underlines it, and shows him. He nods like it’s good news.
-- Run seven. Logged.
+- A father with a mended sled
+- We’re with the House on Fifth. She cracked this sled last week. We riveted a patch on it Tuesday night.
+- He runs his thumb along the patch, checks the knot on the rope, checks it again. Then he steps back and lets her take it.
 - A mother calling the last run
-- Lights stay on till eight-thirty. There’s always another run till then. That’s the problem.
-- “His compassions fail not. They are new every morning.” Lamentations. I put it on the fridge.
+- Lights stay on till eight-thirty. There’s always another run till then.
+- She hums a hymn from church under her breath, the one about mornings.
 - Last run! she calls up the hill, and when they come down she means it. She opens the car door. Nobody argues. Much.
 - Last run means last run.
 - A woman by the railing
@@ -247,7 +259,7 @@ If you carried his brother's words, his brother is in front for the run, and bot
 - Still there. Told you.
 - The boy who went
 - Worst run ever. He keeps saying it. He keeps saying it like it’s a good thing.
-- Again. For real this time. He’s in front.
+- That one counted. He says so. Next one, he’s in front.
 - A man walking a dog
 - Same loop every night. Up First, round the hill, home.
 - There’s a kid up there at the top who never goes down. Every night. I wave. He waves.
@@ -255,19 +267,12 @@ If you carried his brother's words, his brother is in front for the run, and bot
 - Round the hill, home.
 - Kid at the top went down last night. Wiped out. I saw it. Best run I ever saw.
 - He doesn’t look at you. The light at the top has stopped showing other people. It only shows him now.
-- He looked down here! Did you see? He looked right at me.
-- Did you tell him yet?
-- He doesn’t say it to you. He yells it up the hill, at the turning light, not at his brother.
-- JUST GO. I don’t care if we wipe out. Wiping out is the BEST part.
-- Said to the light.
-- Okay if I tell him?
-- …Tell him the wipe-out part. Don’t tell him I yelled at a light.
-- Hang on. Not that one.
 - The boy at the top.
-- Tell him what his brother said
-- You tell him: his brother doesn’t care if they wipe out. Wiping out is the best part.
-- …He said that?
-- He looks down the hill, at his brother, for the first time. His brother waves both arms.
+- Stand next to him
+- You stand next to him at the top of the hill. You don’t say anything. You just stand there.
+- From the bottom, his brother yells up the hill, at the light, at nobody: “JUST GO. I don’t care if we wipe out. Wiping out is the BEST part.”
+- He looks down the hill at his brother, for the first time. His brother waves both arms.
+- He looked down here! Did you see? He looked right at me.
 - The worn patch where everybody climbs. Frozen dirt, hard as a sidewalk. Your boot remembers it.
 - Where everybody climbs the steep side, the snow is worn through to something dark.
 - Where everybody climbs the steep side, the grass is worn through to bare ground.
@@ -292,6 +297,7 @@ If you carried his brother's words, his brother is in front for the run, and bot
 - Your track is there beside the first one. Nothing reels it back.
 - At the top of the hill, a little above the snow, a blue light turns, slow, like a lamp somebody left on with nobody holding it.
 - All around it, runs go down the hill and come back up before they reach the bottom.
+- The snow under it has no tracks in it, except yours.
 - The snow under it has no tracks in it at all.
 - The grass under it isn’t even bent.
 - The light. It isn’t holding anybody else’s run any more. Only his.
@@ -396,13 +402,13 @@ If you carried his brother's words, his brother is in front for the run, and bot
 - His brother is already there, snow in his hat, laughing so hard he has to sit down. “That was the WORST run I ever saw!”
 - Behind them, one crooked track goes all the way from the top to the snowbank, and stays.
 - At the top of the hill the blue light turns once more, slower, and settles into the light on the pole, ordinary and yellow.
-- “Again,” says his brother. “For real this time. I’m in front.”
+- “It counted,” says his brother, from the snow. “All of it. I’m in front next.”
 - They go up the stairs together, dragging the sled.
 - His brother is in front. It isn’t a good run. Halfway down the sled turns, and they go the rest of the way backwards, both yelling.
 - Nothing reels them back.
 - At the bottom they hit the snowbank and come out the other side in two directions, without the sled.
 - His brother sits up with snow in his hat, laughing so hard he can’t stand. “That was the WORST run I ever saw!”
-- “Again,” says his brother. “I’m in front again.”
+- “It counted,” says his brother. “I was there. I’m in front again.”
 - The hill off First? It’s normal now. Tracks everywhere. Somebody wiped out SO bad last night.
 - I wasn’t there. My cousin was. He says it was the best wipeout ever.
 - I was at the sled hill off First Avenue. Past the courthouse, up by the skate park.
