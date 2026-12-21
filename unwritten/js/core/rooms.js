@@ -1203,7 +1203,7 @@ function roomPaint(Fm, ox, oy, kx, ky) {
     W * IT <= SW
       ? Math.round((SW - W * IT) / 2)
       : Math.round(Math.max(SW - W * IT, Math.min(0, SW / 2 - kx * IT - IT / 2)));
-  oy = Math.round(Math.max(SH - IT - H * IT, Math.min(2 * IT + 26, SH / 2 - ky * IT - IT / 2)));
+  oy = Math.round(Math.max(SH - 4 - H * IT, Math.min(2 * IT + 26, SH / 2 - ky * IT - IT / 2)));
   QX = ox;
   QY = oy;
   const ya = Math.max(0, Math.floor(-oy / 24) - 1),
