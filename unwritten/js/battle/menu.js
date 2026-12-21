@@ -661,8 +661,8 @@ function pmDrawStatus(id) {
   L.forEach((l, i) => txt(l, 28, 210 + i * 9, '#ababcc', 'left', SMALL));
   txt(
     M.picks.length
-      ? 'A: CHOOSE A LEVEL PICK (' + M.picks.length + ' WAITING)'
-      : '← → OTHER MEMBERS   B: BACK',
+      ? btnName('a') + ': CHOOSE A LEVEL PICK (' + M.picks.length + ' WAITING)'
+      : '← → OTHER MEMBERS   ' + btnName('b') + ': BACK',
     SW / 2,
     SH - 30,
     M.picks.length ? '#ffd860' : '#ababcc',

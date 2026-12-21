@@ -687,7 +687,7 @@ function drawTurnOrder() {
     cut = (s, k) => {
       if (s.length <= k) return s;
       const sp = s.lastIndexOf(' ', k);
-      return sp >= 4 ? s.slice(0, sp) : s.slice(0, k - 1) + '.';
+      return sp >= 4 ? s.slice(0, sp).replace(/ (OF|THE|AND|A|IN|ON|TO)$/, '') : s.slice(0, k - 1) + '.';
     },
     room = SW - 6 - x,
     span = (L, k) => L.reduce((a, e) => a + ctx.measureText(cut(full(e), k)).width + 9, 0);

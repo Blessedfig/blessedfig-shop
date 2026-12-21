@@ -1766,6 +1766,24 @@ const DRAFT_R16SS = (() => {
     },
     _test: { RUN, P, S, talk, manTalk, enterPage, fight, simFight, board, PAGE, MAN, STAND, BLANKS, drawStreet, drawScene },
   });
+  // Christian, Dec 21, 2026 ("yes" to proposal 139): the Kingsbury Park ride set you one cell north of him, facing down,
+  // so the kid's sprite covered his head. While he's there, the ride stops at the park's front instead (STAND), looking
+  // down at the page with him beside it. No words change.
+  if (typeof rideTo === 'function') {
+    extend('rideTo', function (next, p) {
+      const r = next(p);
+      try {
+        if (p && p.name === 'Kingsbury Park' && manHere() && Math.abs(G.x - MAN[0]) + Math.abs(G.y - MAN[1]) <= 1) {
+          G.x = STAND[0];
+          G.y = STAND[1];
+          G.dir = 'down';
+        }
+      } catch (e) {
+        note(e);
+      }
+      return r;
+    });
+  }
   window.DRAFT_R16_STORY_SHADOW = D;
   return D;
 })();

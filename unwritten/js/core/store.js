@@ -1188,7 +1188,7 @@ function storeOrder() {
     {
       cashFn: () => S.cash,
       note: 'You pay 60% of the cover price (the usual 40% discount). Cover prices are placeholder averages.',
-      hint: 'A: ORDER   B: DONE',
+      hint: btnName('a') + ': ORDER   ' + btnName('b') + ': DONE',
       doneLabel: 'Done ordering',
       onPick: it => {
         SHOP = null;
@@ -1315,7 +1315,7 @@ function storeShelves() {
     note: S.window
       ? 'In the front window: ' + stSec(S.window).name + '.'
       : 'Nothing special in the front window.',
-    hint: 'A: CHOOSE   B: DONE',
+    hint: btnName('a') + ': CHOOSE   ' + btnName('b') + ': DONE',
     doneLabel: 'Done',
     onPick: it => {
       SHOP = null;
