@@ -26,6 +26,24 @@ const DRAFT_R21_WORLD_A = (() => {
   if (typeof RT !== 'object' || !RT || typeof extend !== 'function' || typeof BLD === 'undefined') return null;
   const D = (window.DRAFT_R21_WORLD_A = { err: '', on: 0, drift: 0 });
   const note = e => (D.err = String(e && e.stack ? e.stack : e));
+  // The door into the drift, for the Stories side (modelled on r21-world-b's DRAFT_R21_WORLD_B.door):
+  //   D.door.state: 0 the card not opened, 1 the card open (the block holds still), 2 undone by the tracks.
+  //   D.door.hooks: functions called as f(state, door) whenever the card opens or is undone. D.door.at / .day: when
+  //   (RT.sec, RT.day); D.door.hour: the real hour the tracks named. Nothing is saved; a reload closes the door.
+  const DOOR = (D.door = { state: 0, at: 0, day: -1, hour: null, hooks: [] });
+  function setDoor(st, hour) {
+    DOOR.state = st;
+    DOOR.at = typeof RT === 'object' ? RT.sec : 0;
+    DOOR.day = typeof RT === 'object' ? RT.day : -1;
+    if (hour !== undefined) DOOR.hour = hour;
+    D.drift = st === 1 ? 1 : 0;
+    for (const f of DOOR.hooks.slice())
+      try {
+        f(st, DOOR);
+      } catch (e) {
+        note(e);
+      }
+  }
   const H = 3600;
   const INK = '#1a1410';
 
@@ -130,6 +148,9 @@ const DRAFT_R21_WORLD_A = (() => {
     return v;
   }
 
+  // the minute in the driveway, in seconds after the car is in: the kid at the window, the wave, the door, the dome light
+  const LONG = { kid: 55, look: 60, wave: 90, out: 150, stand: 7, shut: 159, dome: 166, breath: 14 };
+
   // ------------------------------------------------------------------ cars (drawn here; never in LIFE.cars)
   // spot: where it parks (cells) and its heading there; side: 'n' pulls in from the westbound lane, 's' from the eastbound
   const CARS = [
@@ -219,7 +240,7 @@ const DRAFT_R21_WORLD_A = (() => {
     return a && s >= a * H ? a : null;
   }
 
-  // ------------------------------------------------------------------ the plow
+  // ------------------------------------------------------------------ the plow (the city's motor grader)
   const PLOW = { x0: 634, x1: 700, v: 1.35 }; // cells per second, about 5 m/s
   function plowAt(s) {
     const v = times();
@@ -325,17 +346,19 @@ const DRAFT_R21_WORLD_A = (() => {
     FIG.made = 1;
     const v0 = () => times();
     const dn = b => RT.door(b) || [b.door[0], b.door[1] + (b.face === 'N' ? -1 : 1)];
-    // 1. the long day (n3): out of the car, up the walk, a moment on the step knocking the snow off, in
-    FIG.long = Object.assign(person('long', 'adult', 8, 210377, [661, 876]), {
+    // 1. the long day (n3): the driver's door opens (the minute and a half in the car is over); out, a breath in the
+    //    cold, standing by the open door a few seconds; the door shut, up the walk, a moment on the step knocking the
+    //    snow off, in. The car faces north, so the driver's door is on its west side: they stand at the car's west edge.
+    FIG.long = Object.assign(person('long', 'adult', 8, 210377, [660, 876]), {
       plan() {
         const v = v0();
         if (!v.longDay) return null;
         const d = dn(HS.n3),
-          tS = v.n3home * H + 150; // the minute (and a half) in the car
-        const L = [[661, 876], [661, 876], [662, 876]];
-        if (d[0] !== 662 || d[1] !== 876) L.push(d.slice());
-        L.push(...rep(L[L.length - 1], 8), L[L.length - 1].slice());
-        return { t0: tS, L, pace: 1, faceEnd: 'up', line: 'long' };
+          tS = v.n3home * H + LONG.out + 1; // a second after the door opens
+        const a = [660, 876],
+          p = path(a, d) || [a, [661, 876], [662, 876], d];
+        const L = rep(a, LONG.stand).concat(p.slice(1), rep(d, 9));
+        return { t0: tS, L, pace: 1, faceAt: i => (i < LONG.stand ? 'left' : i >= L.length - 10 ? 'up' : null), off: (x, y) => (x === a[0] && y === a[1] ? -0.55 : 0), line: 'long' };
       },
     });
     // 2. the dog after supper (n2): round the block, slow, with stops
@@ -383,7 +406,8 @@ const DRAFT_R21_WORLD_A = (() => {
         return { t0: v.roaster * H, L, pace: 1.1, carry: i => (i < p1.length + wait - 25 ? 'roaster' : null), faceAt: i => (i >= p1.length - 1 && i < p1.length + wait ? 'up' : null), line: 'roaster', lineUntil: p1.length + wait - 25 };
       },
     });
-    // 4. the walk shovelled at dusk (n6), on a snow day
+    // 4. the walk shovelled at dusk (n6), on a snow day; and then, without being asked, on down the next house's
+    //    frontage and up to her step (n7: a neighbour who lives alone). Folded in from the rival draft r21-world-b.
     FIG.walk = Object.assign(person('walk', 'elder', 1, 91541, dn(HS.n6)), {
       plan() {
         const v = v0();
@@ -391,14 +415,26 @@ const DRAFT_R21_WORLD_A = (() => {
         const d = dn(HS.n6),
           L = [d, [d[0], 877]];
         // along the walk and back, a stroke a cell (two seconds each), three times over
-        for (let r = 0; r < 5; r++) {
+        for (let r = 0; r < 4; r++) {
           for (let x = d[0] - 1; x >= d[0] - 4; x--) L.push([x, 877], [x, 877]);
           for (let x = d[0] - 3; x <= d[0] + 4; x++) L.push([x, 877], [x, 877]);
           for (let x = d[0] + 3; x >= d[0]; x--) L.push([x, 877], [x, 877]);
           L.push(...rep([d[0], 877], 30)); // a breather, leaning on the shovel
         }
+        // hers: the public walk in front of n7 and the strip up to her door, shovelled once, then a look back, then home
+        const hd = HS.n7 ? dn(HS.n7) : null,
+          from = L.length;
+        if (hd && hd[0] > d[0] && hd[0] - d[0] < 10) {
+          for (let x = d[0] + 1; x <= hd[0] + 2; x++) L.push([x, 877], [x, 877]);
+          for (let y = 876; y >= hd[1]; y--) L.push([hd[0], y], [hd[0], y], [hd[0], y]);
+          L.push(...rep([hd[0], hd[1]], 4), [hd[0], 877], ...rep([hd[0], 877], 6));
+          for (let x = hd[0] - 1; x >= d[0]; x--) L.push([x, 877]);
+        }
+        const to = L.length;
         L.push(d.slice());
-        return { t0: v.shovel * H, L, pace: 3, carry: () => 'shovel', work: 1, line: null };
+        const hers = { cells: [], from, to };
+        for (let i = from; i < to; i++) if (!hers.cells.some(c => c[0] === L[i][0] && c[1] === L[i][1])) hers.cells.push([L[i][0], L[i][1], i]);
+        return { t0: v.shovel * H, L, pace: 3, carry: () => 'shovel', work: 1, line: 'hers', lineFrom: from, lineUntil: to, hers };
       },
     });
     // 5. the end of the driveway after the plow (s5)
@@ -533,7 +569,7 @@ const DRAFT_R21_WORLD_A = (() => {
     switch (h.k) {
       case 'n3': // the long day: a grandparent and a kid home all evening; on a long day supper waits
         S = v.longDay
-          ? { on: 16.1, sup: [17.2, 17.85], sup2: [v.n3home + 0.05, v.n3home + 0.7], tv: [18.0, 20.9], bed: [20.4, 21.0], out: 21.7, porch: [v.n3home + 95 / H, 22.0] }
+          ? { on: 16.1, sup: [17.2, 17.85], sup2: [v.n3home + 0.05, v.n3home + 0.7], tv: [18.0, 20.9], bed: [20.4, 21.0], out: 21.7, porch: [v.n3home + (LONG.wave + 5) / H, 22.0] }
           : { on: 16.1, sup: [17.6, 18.4], tv: [18.6, 21.2], bed: [20.4, 21.0], out: 22.0, porch: null };
         break;
       case 'n5': // a kid's bedroom upstairs, lit for the plow
@@ -548,6 +584,9 @@ const DRAFT_R21_WORLD_A = (() => {
         break;
       case 's9': // the second shift: the teen home, a lamp left on and the porch light for 11:20
         S = { on: 15.8, sup: [17.2, 17.6], tv: [19.0, 22.3], bed: [21.8, 22.6], out: 23.5, porch: [16.4, v.s9 + 4 / 60] };
+        break;
+      case 'n7': // a neighbour who lives alone, retired: the kitchen at four, the front room after supper, bed at nine
+        S = { on: 15.8, sup: [16.0, 17.4], tv: [17.9, 20.7], bed: [20.6, 21.1], out: 21.1, porch: null };
         break;
       case 's7': // retired: supper at five
         S = { on: 15.9, sup: [16.9, 17.55], tv: [18.0, 21.0], bed: [21.0, 21.6], out: 21.6, porch: [16.4, 21.0] };
@@ -615,12 +654,14 @@ const DRAFT_R21_WORLD_A = (() => {
     long: 'Sat out there a minute. I do that, after a twelve. Then the porch light came on.',
     // (Stand-in.) the neighbour with the roaster
     roaster: 'Bringing back their roaster. Borrowed it at Thanksgiving. It\'s nearly Christmas, so that\'s about right.',
+    // (Stand-in, folded in from r21-world-b.) the neighbour shovelling the next walk without being asked
+    hers: 'Mine was done. Hers was right there.',
     // (Stand-in.) the end of the driveway, after the plow; {time} is when the plow came by tonight
     dig: t => 'Plow came through at ' + clockText(t) + '. Every snow, right across the end of the driveway. The driver\'s doing a job. So am I.',
   };
   function openCard() {
-    D.drift = 1;
     FROZE.s = RT.sec;
+    setDoor(1);
     say([['', lines.open]]);
   }
   function lookCard() {
@@ -686,8 +727,13 @@ const DRAFT_R21_WORLD_A = (() => {
       y1 = camY + SH / T + 2;
     const add = [];
     for (const n of F) {
-      const x = n.x + n.mx * n.t + 0.5,
+      // a plan may stand someone off the cell's middle (the driver at the car's door), easing back as they step off it
+      const pl = planOf(n),
+        off = pl && pl.off ? pl.off(n.x, n.y) * (1 - n.t) + pl.off(n.x + n.mx, n.y + n.my) * n.t : 0;
+      const x = n.x + n.mx * n.t + 0.5 + off,
         y = n.y + n.my * n.t + 1;
+      n._px = x;
+      n._py = y;
       if (x < x0 || x > x1 || y < y0 || y > y1) continue;
       add.push({ k: 'tf', n, x, y });
       const p = planOf(n),
@@ -767,6 +813,59 @@ const DRAFT_R21_WORLD_A = (() => {
     }
   }
 
+  // ------------------------------------------------------------------ no look-alikes on one screen
+  // Folded in from the rival draft r21-world-b (its swap, as it wrote it): when someone comes into view in the same
+  // sheet as someone already on screen with a near coat colour (under 64 apart in TFS_COAT; on the unmasked sheets,
+  // the same variant), they get the nearest outfit that doesn't clash, kept for the session (tfsPick returns n._tfs).
+  // People already in view never change. Town-wide, under the flag only.
+  const COAT_RGB = (typeof TFS_COAT !== 'undefined' ? TFS_COAT : []).map(h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)));
+  const NEAR_COAT = (a, b) => {
+    const p = COAT_RGB[a % 12],
+      q = COAT_RGB[b % 12];
+    if (!p || !q) return a % 12 === b % 12;
+    return Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2]) < 64;
+  };
+  const MASKED = typeof TFS_MASKED !== 'undefined' ? TFS_MASKED : [];
+  const clash = (a, b) => a.d === b.d && (MASKED.includes(a.d.id) ? NEAR_COAT(a.v, b.v) : a.v === b.v);
+  let VIS = new Map(),
+    LASTV = new Map(),
+    VF = -1;
+  D.swaps = 0;
+  function unclash(n) {
+    if (typeof tfsPick !== 'function') return;
+    const f = typeof frame !== 'undefined' ? frame : 0;
+    if (f !== VF) {
+      LASTV = VIS;
+      VIS = new Map();
+      VF = f;
+    }
+    const pick = tfsPick(n);
+    if (!pick) return;
+    const others = [...VIS.entries()].filter(([m]) => m !== n).map(([, q]) => q);
+    if (others.some(o => clash(o, pick)) && !LASTV.has(n)) {
+      const masked = MASKED.includes(pick.d.id),
+        N = masked ? (typeof TFS_OUTFITS !== 'undefined' ? TFS_OUTFITS : 48) : 4;
+      const both = others.concat([...LASTV.entries()].filter(([m]) => m !== n && !VIS.has(m)).map(([, q]) => q));
+      for (let j = 1; j < N; j++) {
+        const cand = { d: pick.d, v: (pick.v + j * (masked ? 5 : 1)) % N };
+        if (!both.some(o => clash(o, cand))) {
+          n._tfs = cand;
+          D.swaps++;
+          break;
+        }
+      }
+    }
+    VIS.set(n, n._tfs || pick);
+  }
+  extend('drawTf', function (next, p) {
+    try {
+      if (p && p.n) unclash(p.n);
+    } catch (e) {
+      note(e);
+    }
+    return next(p);
+  });
+
   // drawn flat on the ground (screen coordinates): tracks, the windrow, the card, the cars, the plow
   function sx(x) {
     return Math.round((x - camX) * T);
@@ -782,14 +881,36 @@ const DRAFT_R21_WORLD_A = (() => {
     ctx.fillStyle = 'rgba(0,0,0,.25)';
     ctx.fillRect(-im.width / 2 + 2, -im.height / 2 + 2, im.width, im.height);
     ctx.drawImage(im, -im.width / 2, -im.height / 2);
-    if (at.sitting) {
-      // somebody in the driver's seat, engine off: a dark head behind the windshield
+    if (at.sitting) drawDriver(im, at);
+    if (at.door) {
+      // the driver's door, open: a slab swung out from its front hinge on the driver's (left) side
       const L = im.width - 2,
-        q = Math.round(L * 0.6);
-      ctx.fillStyle = INK;
-      ctx.fillRect(-im.width / 2 + q, -im.height / 2 + 3 + (at.look ? 0 : 1), 4, 4);
+        x0 = Math.round(-im.width / 2 + L * 0.62),
+        y0 = Math.round(-im.height / 2);
+      const col = (typeof CAR_COLS !== 'undefined' && CAR_COLS[c.ci]) || '#888';
+      for (let k = 0; k < 9; k++) {
+        ctx.fillStyle = INK;
+        ctx.fillRect(x0 - k - 1, y0 - k, 3, 2);
+        ctx.fillStyle = col;
+        ctx.fillRect(x0 - k, y0 - k, 1, 1);
+      }
     }
     ctx.restore();
+  }
+  // the head behind the windshield, lit from below by the dash (drawn on the car, and again over the night so it shows):
+  // a 3 px head, warm on the side the dash lights; low (chin down) until the kid is at the window, then up
+  function drawDriver(im, at) {
+    const L = im.width - 2,
+      x = Math.round(-im.width / 2 + L * 0.6) + (at.look ? 1 : 0),
+      y = Math.round(-im.height / 2) + 3;
+    ctx.fillStyle = INK;
+    ctx.fillRect(x - 1, y - 1, 5, 5);
+    ctx.fillStyle = at.look ? '#d89058' : '#a86838';
+    ctx.fillRect(x, y, 3, 3);
+    ctx.fillStyle = at.look ? '#ffc880' : '#d89058';
+    ctx.fillRect(x + 2, y, 1, 3); // the side toward the dash
+    ctx.fillStyle = '#3a2a1c';
+    ctx.fillRect(x, y, 1, 3); // the back of the head (hair)
   }
   function drawTracks(c) {
     // two packed lines from the road's edge to the car's spot
@@ -833,34 +954,61 @@ const DRAFT_R21_WORLD_A = (() => {
     if (w.n) ridge(w.n[0], w.n[1], ROADY - 1.12, true);
   }
   function drawPlow(p) {
-    // a city plow, from above: the blade angled in front, an orange cab, the box behind, a beacon on the cab
+    // The city's motor grader, from above (Antigo plows its streets with graders: antigo-city.org). Front to back: the
+    // front wheels on their axle, the long gooseneck frame, the moldboard slung under it at an angle (snow rolls off its
+    // trailing end to the right, to the curb), the cab with the amber beacon on its roof, the engine, the tandem wheels.
+    // About 8.5 m by 2.5 m, the moldboard 3.7 m (PM = 8 px a metre). Rotated half a turn westbound, so the blade still
+    // throws to the driver's right (the north curb). No name or marking on it.
     ctx.save();
     ctx.translate(sx(p.x), sy(p.y));
-    if (p.dir < 0) ctx.scale(-1, 1);
+    if (p.dir < 0) ctx.rotate(Math.PI);
     const F = (c, x, y, w, h) => {
       ctx.fillStyle = c;
       ctx.fillRect(x, y, w, h);
     };
-    F('rgba(0,0,0,.25)', -34, -8, 66, 20);
-    F(INK, -36, -10, 50, 21); // box
-    F('#c8601a', -35, -9, 48, 19);
-    F('#a84c12', -35, 6, 48, 4);
-    F('#d87a2e', -35, -9, 48, 2);
-    F(INK, 14, -10, 16, 21); // cab
-    F('#e07a1a', 15, -9, 14, 19);
-    F('#20262e', 24, -7, 4, 15); // windshield
-    F('#f09a3a', 15, -9, 8, 2);
-    const on = Math.floor(performance.now() / 380) % 2;
-    F(on ? '#ffd040' : '#8a6a10', 18, -2, 3, 3); // beacon
-    // the blade, angled to throw to the right
-    for (let k = 0; k < 26; k++) {
-      const x = 34 + Math.round(k * 0.3),
-        y = -13 + k;
-      F(INK, x - 1, y, 5, 1);
-      F('#3a3e44', x, y, 3, 1);
+    const Y1 = '#e8b828', // the grader's yellow, lit / flat / shadow
+      Y2 = '#c89a1c',
+      Y3 = '#9a7414',
+      TY = '#2a2a2e';
+    F('rgba(0,0,0,.25)', -32, -8, 68, 20); // shadow
+    // wheels: two in front, four in tandem behind (outside the frame)
+    for (const [x, y] of [[27, -12], [27, 9], [-31, -12], [-31, 9], [-21, -12], [-21, 9]]) {
+      F(INK, x - 1, y - 1, 9, 5);
+      F(TY, x, y, 7, 3);
+      F('#4a4a50', x + 1, y, 5, 1);
     }
-    F('#eef2f6', 40, 8, 3, 6); // snow rolling off the blade
-    F('#c8d2da', 41, 12, 2, 3);
+    F(INK, 26, -9, 2, 18); // the front axle
+    // the gooseneck frame, front axle to the cab
+    F(INK, -3, -3, 34, 7);
+    F(Y2, -2, -2, 32, 5);
+    F(Y1, -2, -2, 32, 1);
+    // the moldboard, angled under the frame: its leading end ahead and to the left, trailing back to the right
+    for (let k = 0; k < 30; k++) {
+      const x = 17 - Math.round(k * 0.55),
+        y = -15 + k;
+      F(INK, x - 1, y, 5, 1);
+      F('#5a6068', x, y, 3, 1);
+      F('#8a929c', x, y, 1, 1);
+    }
+    // snow rolling off the trailing end toward the curb
+    F('#eef2f6', -1, 15, 4, 2);
+    F('#c8d2da', 1, 17, 3, 2);
+    F('#eef2f6', -3, 18, 2, 1);
+    // the cab: glass all round (dark), the roof yellow, the beacon on top
+    F(INK, -15, -9, 14, 19);
+    F('#20262e', -14, -8, 12, 17);
+    F(Y1, -13, -7, 10, 15);
+    F(Y2, -13, 6, 10, 2);
+    const on = Math.floor(performance.now() / 380) % 2;
+    F(INK, -10, -2, 5, 5);
+    F(on ? '#ffd040' : '#8a6a10', -9, -1, 3, 3); // the amber beacon
+    // the engine behind the cab, a stack to one side
+    F(INK, -34, -8, 20, 17);
+    F(Y2, -33, -7, 18, 15);
+    F(Y1, -33, -7, 18, 2);
+    F(Y3, -33, 6, 18, 2);
+    for (let x = -31; x < -17; x += 3) F(Y3, x, -3, 1, 7); // the engine's louvres
+    F(INK, -17, -6, 2, 2); // the exhaust stack
     ctx.restore();
   }
   function drawCard() {
@@ -877,6 +1025,37 @@ const DRAFT_R21_WORLD_A = (() => {
     F('#ffce60', X + 4, Y + 2, 1, 1);
     F('#c8d2da', X + 5, Y + 4, 2, 1); // wet at a corner
   }
+  // the walks shovelled at dusk on a snow day: a narrow cleared strip down the middle of the public walk and up her door
+  // strip, cell by cell once the shoveller has done it (only those; yards stay white)
+  function drawCleared(s) {
+    const f = FIG.walk;
+    if (!f) return;
+    const p = planOf(f);
+    if (!p || !p.L) return;
+    const done = new Set();
+    for (let i = 1; i < p.L.length - 1; i++) {
+      if (s < p.t0 + (i + 1) * p.pace) break;
+      const c = p.L[i];
+      if (c[1] === 877 || (p.hers && i >= p.hers.from && i < p.hers.to)) done.add(c[0] + ',' + c[1]);
+    }
+    for (const k of done) {
+      const [x, y] = k.split(',').map(Number),
+        X = sx(x),
+        Y = sy(y);
+      if (X < -T || X > SW + T || Y < -T || Y > SH + T) continue;
+      if (y === 877) {
+        ctx.fillStyle = '#8c887e';
+        ctx.fillRect(X, Y + 11, T, 10);
+        ctx.fillStyle = '#a8a49a';
+        ctx.fillRect(X, Y + 12, T, 8);
+      } else {
+        ctx.fillStyle = '#8c887e';
+        ctx.fillRect(X + 11, Y, 10, T + 11);
+        ctx.fillStyle = '#a8a49a';
+        ctx.fillRect(X + 12, Y, 8, T + 12);
+      }
+    }
+  }
   const CAR_NOW = new Map();
   extend('drawStreets', function (next) {
     next();
@@ -889,15 +1068,20 @@ const DRAFT_R21_WORLD_A = (() => {
       const w = D.drift ? null : windrow(s);
       if (w) drawWindrow(w);
       if (cardHere()) drawCard();
+      drawCleared(s);
       if (!D.drift) {
         const v = times();
         for (const c of CARS) {
           const at = carAt(c, s);
           if (!at) continue;
           if (c.id === 'n3' && v.longDay && at.parked) {
-            const ta = v.n3home * H;
-            at.sitting = s >= ta && s < ta + 150;
-            at.look = s >= ta + 60; // the head comes up when the kid is at the window
+            const ta = v.n3home * H,
+              k = s - ta;
+            at.sitting = k >= 0 && k < LONG.out; // somebody in the driver's seat, the engine off
+            at.look = k >= LONG.look; // the head comes up when the kid is at the window
+            at.door = k >= LONG.out && k < LONG.shut; // the driver's door open
+            at.dome = k >= LONG.out && k < LONG.dome; // the dome light, on with the door and a few seconds after
+            at.breath = k >= LONG.out && k < LONG.out + LONG.breath ? k - LONG.out : -1;
           }
           CAR_NOW.set(c.id, at);
           drawCar(c, at);
@@ -994,7 +1178,7 @@ const DRAFT_R21_WORLD_A = (() => {
           // the long day: the kid at the front window from the minute the car is in until the door opens
           if (h.k === 'n3' && v.longDay && lowLit.length) {
             const ta = v.n3home * H;
-            if (RT.sec >= ta + 55 && RT.sec < ta + 162) kidAt.push([lowLit[0][0], RT.sec >= ta + 90]);
+            if (RT.sec >= ta + LONG.kid && RT.sec < ta + LONG.shut + 4) kidAt.push([lowLit[0][0], RT.sec >= ta + LONG.wave]);
           }
           // the plow: a kid watching from upstairs (or the front room), waving as it goes by
           if (h.k === 'n5' && v.snow && x >= v.plow1 - 0.05 && x < v.plow2 + 0.06) {
@@ -1030,16 +1214,39 @@ const DRAFT_R21_WORLD_A = (() => {
         if (X < -60 || X > SW + 60 || Y < -60 || Y > SH + 60) continue;
         if (at.plow) {
           const on = Math.floor(performance.now() / 380) % 2;
-          ctx.drawImage(glowImg(30, 'rgba(255,240,200,A)'), X + ux * 44 - 30, Y + uy * 44 - 30);
-          if (on) ctx.drawImage(glowImg(26, 'rgba(255,170,40,A)'), X + ux * 20 - 26, Y - 26);
+          ctx.drawImage(glowImg(30, 'rgba(255,240,200,A)'), X + ux * 46 - 30, Y + uy * 46 - 30);
+          if (on) ctx.drawImage(glowImg(26, 'rgba(255,170,40,A)'), X - ux * 8 - 26, Y - uy * 8 - 26);
           continue;
         }
         if (!at.back) ctx.drawImage(glowImg(30, 'rgba(255,240,200,A)'), X + ux * 34 - 30, Y + uy * 34 - 30);
         ctx.drawImage(glowImg(6, 'rgba(255,40,30,A)'), X - ux * 19 - 6, Y - uy * 19 - 6);
       }
+      // the long day: the dash's glow on the driver's face, then the dome light when the door opens
+      const lc = CAR_NOW.get('n3');
+      if (lc && (lc.sitting || lc.dome)) {
+        const X = (lc.x - camX) * T,
+          Y = (lc.y - camY) * T,
+          ux = Math.cos(lc.h),
+          uy = Math.sin(lc.h);
+        if (lc.sitting) ctx.drawImage(glowImg(7, 'rgba(255,170,80,A)'), Math.round(X + ux * 4 + uy * 4) - 7, Math.round(Y + uy * 4 - ux * 4) - 7);
+        if (lc.dome) {
+          ctx.drawImage(glowImg(24, 'rgba(255,226,160,A)'), Math.round(X - 8) - 24, Math.round(Y) - 24);
+          ctx.drawImage(glowImg(10, 'rgba(255,240,200,A)'), Math.round(X) - 10, Math.round(Y) - 10);
+        }
+      }
       // a kid at a window: a dark head and shoulders against the light, an arm up to wave
       ctx.globalCompositeOperation = 'source-over';
       ctx.globalAlpha = 1;
+      if (lc && lc.sitting) {
+        // the head, lit by the dash, over the dark (so it shows at any size)
+        const im = carImg(3);
+        ctx.save();
+        ctx.translate(Math.round((lc.x - camX) * T), Math.round((lc.y - camY) * T));
+        ctx.rotate(lc.h);
+        drawDriver(im, lc);
+        ctx.restore();
+      }
+      if (lc && lc.breath >= 0) drawBreath(lc);
       for (const [r, wave] of kidAt) {
         const X = Math.round(r[0] / sc),
           Y = Math.round(r[1] / sc),
@@ -1060,6 +1267,28 @@ const DRAFT_R21_WORLD_A = (() => {
       } catch (e2) {}
     }
   });
+
+  // a breath in the cold: small puffs rising from the driver's face, one a breath (about every 1.6 seconds), flat white
+  function drawBreath(lc) {
+    const f = FIG.long,
+      k = lc.breath;
+    let X, Y;
+    if (f && f._seen && f._px !== undefined && k >= 1) {
+      X = Math.round((f._px - camX) * T) - 7; // their face, toward the car's front (they face west, out of the car)
+      Y = Math.round((f._py - camY) * T) - 27;
+    } else {
+      X = Math.round((lc.x - camX) * T) - 10; // out of the open door
+      Y = Math.round((lc.y - camY) * T) - 6;
+    }
+    const ph = (performance.now() / 1600) % 1;
+    const P = [[0, 0, 3, 2], [-2, -3, 2, 2], [-1, -6, 3, 2], [-3, -9, 2, 1]];
+    const n = Math.min(P.length, 1 + Math.floor(ph * 5));
+    for (let i = 0; i < n; i++) {
+      const [dx, dy, w, h] = P[i];
+      ctx.fillStyle = i < 2 ? '#eef2f6' : '#c8d2da';
+      ctx.fillRect(X + dx, Y + dy, w, h);
+    }
+  }
 
   // people: solid, and they talk (the game's own first line, then one of theirs)
   function figAt(x, y) {
@@ -1085,6 +1314,7 @@ const DRAFT_R21_WORLD_A = (() => {
     if (p.line === 'long') return lines.long;
     if (p.line === 'roaster') return p.i < p.lineUntil ? lines.roaster : null;
     if (p.line === 'dig') return lines.dig(v.plow1);
+    if (p.line === 'hers') return p.i >= p.lineFrom && p.i < p.lineUntil ? lines.hers : null;
     return null;
   }
   extend('tfTalk', function (next, n) {
@@ -1119,8 +1349,8 @@ const DRAFT_R21_WORLD_A = (() => {
           const t = tracksAt(x, y);
           if (t !== null) {
             say([['', lines.tracks(t)]], () => {
-              D.drift = 0;
               D.cardGone = 1; // gone with the wind, the next time you look
+              setDoor(2, t);
             });
             return;
           }

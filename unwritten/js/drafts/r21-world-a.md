@@ -5,11 +5,22 @@ Hidden draft. Flag: `/unwritten/?draft=r21-world-a`. Code: `unwritten/js/drafts/
 **The block:** Third Avenue between Lincoln Street and Dorr Street (the 1000 block): eight houses facing south on the north side, nine facing north on the south side, short driveway aprons between the street and the south walk. It is a real block, picked because its driveways meet the street in the map (2025 aerial tiles), so cars can be seen coming home. Every household on it is **invented and unnamed**; no address is shown and no house is anyone's.
 
 - **Built on the public living town (r19-world-a); nothing of it changes.** Its clock is this draft's clock: `RT.sec`, `RT.day`, `RT.wd`, and its `&date=` / `&hour=` preview. The game's own townsfolk who live on the block keep their own day; this draft adds the evening around them.
-- **No image file is added.** Everything new is drawn in code under the 1994 rules (1 px `#1a1410` ink, flat three-tone fills, the game's palette): the plow, the windrow, tire tracks, a shovel, a roaster, a grocery bag, the card, a kid's silhouette in a window. People wear the game's own townsfolk sheets (`folksheets.js`, drawn by `drawTf`, dog and leash included). Cars are the game's own `carImg`.
+- **No image file is added.** Everything new is drawn in code under the 1994 rules (1 px `#1a1410` ink, flat three-tone fills, the game's palette): the city's motor grader, the windrow, the driver's head lit by the dash, the open car door, a breath in the cold, the cleared strip of a shovelled walk, tire tracks, a shovel, a roaster, a grocery bag, the card, a kid's silhouette in a window. People wear the game's own townsfolk sheets (`folksheets.js`, drawn by `drawTf`, dog and leash included). Cars are the game's own `carImg`.
 - **No save data and no localStorage.** The drift lasts for the page. Tested: the save changes in the same two game-owned fields (`seenCtl`, `visited`) with and without the flag; keys are `unwritten2_save` and `unwritten2_sky` only.
 - **Without the flag the file is never requested** (tested at 1280 and 390).
 - **Active:** Monday to Friday, December to February, from about 3:45 pm to 12:15 am, only when the camera is near the block. Other days and seasons: nothing changes.
-- **Every new line is a stand-in** (six lines and one three-part menu), marked `(Stand-in.)` in the code, listed below.
+- **Every new line is a stand-in** (seven lines, one folded in from r21-world-b, and one three-part menu), marked `(Stand-in.)` in the code, listed below.
+- **No car is parked on the street overnight:** Antigo bans winter street parking from 2:30 to 7 am (antigo-city.org, checked in round 8). Every car on the block parks in a driveway or on its apron; only the game's own passing traffic and the plow use the street.
+
+## Round 21, the judges' changes (this revision)
+1. **The minute in the driveway, visible at 1280 and 390.** While the driver sits, their head shows behind the windshield, 3 px and lit warm from the dash, with a small amber glow; it is low (chin down) until the kid comes to the window, then up. At 2½ minutes the driver's door swings open on the west side, the dome light comes on, and the driver stands by the open door for 7 seconds with their breath showing in the cold. Then they walk up to the step and stand there 9 seconds knocking the snow off, under the porch light the kid turned on. The dome light stays on a few seconds after the door shuts. Filmed from 19:18 to 19:20 at both sizes: `/tmp/r21wa2/mont_w1280.png`, `/tmp/r21wa2/mont_w390.png`, and the head in `/tmp/r21wa2/m1280_28_c.png`.
+2. **The plow is a motor grader**, as the city uses: front wheels, the long gooseneck frame, the moldboard slung under it at an angle (snow rolls off its trailing end toward the curb), the cab with an amber beacon on its roof, the engine, and the tandem wheels behind. It is about 8.5 by 2.5 m at the game's 8 px a metre, drawn in code, with no name or marking. Westbound it is turned half round, so it still throws to the driver's right. The windrow is kept. (`/tmp/r21wa2/plow_m.png`)
+3. **`DRAFT_R21_WORLD_A.door`**, for the Stories side, modelled on r21-world-b's: `{state, hooks, at, day, hour}`. `state` is 0 (card not opened), 1 (the card open, the block holding still) or 2 (undone by the tracks). Each function in `hooks` is called as `f(state, door)` when the card opens and when it is undone; `hour` is the real arrival hour the tracks named. `DRAFT_R21_WORLD_A.drift` still mirrors state 1. Nothing is saved. Tested: the hook saw `[1]` then `[2, hour 17.65]`.
+4. **Folded in from r21-world-b (credit: the round-21 Inner world draft):**
+   - *The walk shovelled without being asked.* On a snow evening, the retiree who shovels at dusk finishes their own walk, then goes on down the next house's public walk and up the strip to her door (n7: a neighbour who lives alone, invented; her kitchen is lit from four). They stand a moment at her step, look back, and go home. This is the one snow-evening act; it runs about 4:39 to 4:41. Only the public walk and the door strip show cleared, as a narrow strip; yards stay white (r21-world-b's judges disliked its pale slabs). Talk to them while they're at it: "Mine was done. Hers was right there." (r21-world-b's line, a stand-in.)
+   - *No look-alikes on one screen* (r21-world-b's swap, as it wrote it). When someone comes into view wearing the same sheet as someone already on screen, with a near coat colour (under 64 apart in `TFS_COAT`; on the unmasked sheets, the same variant), they get the nearest outfit that doesn't clash, kept for the session. People already in view never change. Town-wide, under the flag only (`DRAFT_R21_WORLD_A.swaps` counts the changes).
+   - Not folded in: r21-world-b's town-wide evening shares, which take minutes out over 75.
+5. **The winter parking ban** is recorded above and under "Unverified" (now verified).
 
 ## How to reach it
 
@@ -17,8 +28,9 @@ Open the URL, NEW GAME (or CONTINUE), then walk there (north-west of downtown: F
 
 | Try | URL tail | Stand at |
 |---|---|---|
-| **The minute in the driveway** (a long day: Mon, Wed, Thu). The car pulls in at about 7:16, the engine goes off, nobody gets out. About a minute later a kid comes to the front window; half a minute after, the kid waves and the porch light comes on; at 2½ minutes the driver gets out, stands on the step a moment and goes in. Talk to them on the walk. | `&date=2026-12-16&hour=19.267&snow` | 664, 878 (watch the garage drive at 660) |
+| **The minute in the driveway** (a long day: Mon, Wed, Thu). The car pulls in at about 7:16 and the engine goes off. Nobody gets out: a head shows behind the windshield, lit by the dash, chin down. About a minute later a kid comes to the front window and the head comes up. Half a minute after, the kid waves and the porch light comes on. At 2½ minutes the door opens, the dome light comes on, and the driver stands by the car with their breath showing, then walks to the step, knocks the snow off and goes in. Talk to them on the walk. | `&date=2026-12-16&hour=19.267&snow` (the head); `&hour=19.3148` (the door) | 663, 878 (the garage drive at 660) |
 | Shovelling the walk at dusk | `&date=2026-12-16&hour=16.5&snow` | 678, 878 |
+| ...and on down the neighbour's walk to her step, unasked (talk to them) | `&date=2026-12-16&hour=16.664&snow` | 682, 878 |
 | Cars home from day jobs, a grocery bag carried in | `&date=2026-12-16&hour=17.64` | 664, 879 |
 | The dog walk after supper | `&date=2026-12-16&hour=18.58` | 657, 878 |
 | The roaster comes back across the street (talk to them) | `&date=2026-12-16&hour=18.9` | 666, 878 |
@@ -55,14 +67,14 @@ A car drives in along its lane with its headlights on, slows, turns in to its ap
 **Porch lights:** about half the houses from dusk to bedtime; the long-day house only once the kid sees the car; the house across the street for the neighbour at the door.
 
 **People** (all invented; the game's own sheets; solid; talk gives the game's own first line, "where you are", then theirs if they have one):
-- a retiree shovels the walk in front of their house at 4:25-4:40 (snow days), leaning on the shovel between passes;
+- a retiree shovels the walk in front of their house at 4:27-4:39 (snow days), leaning on the shovel between passes, then goes on down the next house's walk to her step without being asked (folded in from r21-world-b);
 - the drivers coming home (above), a kid among them at 7:48;
 - the dog walk after supper, 6:35, round the block (Third, Dorr, the next avenue, Lincoln), at a dog's pace with sniffing stops (about 8 minutes; winter walks are shorter);
 - **the roaster comes back:** a retiree from the south side crosses with a blue enamel roaster at 6:54, waits at the door about three minutes (the porch light comes on), and walks home without it;
-- **the plow** (snow days): eastbound at 8:39, back westbound at 8:51, beacon flashing, blade throwing a windrow along each curb, right across the driveway aprons. A kid watches from an upstairs window and waves as it passes;
+- **the plow, the city's motor grader** (snow days): eastbound at 8:39, back westbound at 8:51, beacon flashing, blade throwing a windrow along each curb, right across the driveway aprons. A kid watches from an upstairs window and waves as it passes;
 - **the end of the driveway:** at 9:04 the first-shift neighbour digs the windrow out of the end of their driveway, and it goes as they work.
 
-**The minute in the driveway** (the coaching: one person's inner life changing on screen). After a twelve-hour shift the car pulls in and goes dark. Nobody gets out: there is a head behind the windshield, low. About a minute later a kid comes to the lit front window and the head comes up. Then the kid waves and the porch light comes on. At about two and a half minutes the door opens; they stand a moment on the step knocking the snow off, and go in; the kitchen lights for a late supper. Nothing is said unless you ask.
+**The minute in the driveway** (the coaching: one person's inner life changing on screen). After a twelve-hour shift the car pulls in and goes dark. Nobody gets out: a head shows behind the windshield, lit warm by the dash, low. About a minute later a kid comes to the lit front window and the head comes up. Then the kid waves and the porch light comes on. At about two and a half minutes the door opens and the dome light comes on; the driver stands by the car a few seconds, breath showing, then walks up, stands on the step knocking the snow off, and goes in. The kitchen lights for a late supper. Nothing is said unless you ask.
 
 ## 2. The door into the drift: the card
 
@@ -70,6 +82,7 @@ A car drives in along its lane with its headlights on, slows, turns in to its ap
 - **Open it:** the block becomes the card. Every window on the block goes the same gold, still (no TV, no kitchen, no dark bedroom, the second-shift house lit like the rest); every porch light on; no cars anywhere (the parked ones, the ones coming home, the plow and the passing traffic all gone); the snow stops falling; whoever is out stands still facing the street, like figures in a picture, and won't talk. Only the tire tracks are left in the driveways.
 - **Undone by something real you notice:** face any driveway where a car came home today and look at the tracks: "Somebody got home at 5:39 tonight, and went in." (the real hour that household's car came in today). The cars, the rooms, the TVs, the snow and the people all come back on their own times; the card is gone.
 - It is triggered only by the player, never the clock. It is not saved.
+- **For Stories:** `DRAFT_R21_WORLD_A.door` (`state` 0/1/2, `hooks` called with `(state, door)` when the card opens or is undone; see the changes above).
 
 ## 3. Measured
 
@@ -86,17 +99,23 @@ A car drives in along its lane with its headlights on, slows, turns in to its ap
 - The public game lights the same 41 windows of 60 at every hour from dusk to 11 (its lights follow a hash of the position; on work nights r19-world-a dims them from 10). Under the flag the block fills as people get home (22 at 4:30, 46 at supper), holds through the TV hours, and is nearly dark at 10:30. ("of N" counts only the windows each run saw, so the flagged totals are smaller where unlit windows aren't listed.)
 - No townsperson of the game's own was out on the block at these five times, with or without the flag: the living town already keeps people in after dark in winter, as the data says. Under the flag about a dozen people step out across the evening (the shoveller, five drivers and a kid, the dog walk, the roaster, the digger); none is out for long, as in a real December. The life is in the cars and the windows.
 
-**The census, with and without the flag** (`census.js --quick`; Fifth at the Fig corner and the 6th Avenue block; the draft is not active on either screen): the draft leaves both screens as they are.
+**The census, full run, with the flag** (`census.js --q '?draft=r21-world-a'`, after these changes; `/tmp/r21wa2/census/census_r21-world-a.md`). Fifth at the Fig corner and the neighbourhood screen; the draft is not active on either screen. The judges' full runs without the flag are in `/tmp/r21/judge/census_noflag.md`.
 
-| Slot (Dec 16 Wed / Dec 19 Sat / Dec 20 Sun) | Fifth: public / flag | 6th Avenue block: public / flag |
-|---|---|---|
-| Wed 6:00, 7:30, 12:00, 3:15 pm, 5 pm, 9 pm, 3 am | 0, 1, 2, 1, 0, 0, 0 / 0, 1, 2, 1, 0, 0, 0 | 0, 1, 0, 0, 0, 0, 0 / 0, 1, 0, 0, 0, 0, 0 |
-| Sat 6:00, 7:30, 12:00, 3:15 pm, 5 pm, 9 pm, 3 am | 0, 1, 3, 0, 0, 0, 0 / 0, 1, 3, 0, 0, 0, 0 | 0, 1, 0, 0, 0, 0, 0 / 0, 1, 0, 0, 0, 0, 0 |
-| Sun 9:30 | 0 / 0 | 0 / 0 |
+**Part B, minutes out per day** (door to door; grown-ups / retirees; target 60-75):
 
-Identical with and without the flag (one sample a slot, `--quick`); nobody in the road, no outfit twice, no page errors in either run (`/tmp/r21wa/census_noflag.md`, `/tmp/r21wa/census_flag.md`).
+| | weekday | Saturday | Sunday |
+|---|---|---|---|
+| public (the judges' run) | 64 / 66 | 70 / 71 | 36 / 36 |
+| r21-world-a, this revision | 64 / 66 | 70 / 71 | 36 / 36 |
 
-## 4. Tests (all passed)
+- **Part A (people in view)** at all 15 slots matches the public run exactly; nobody is in the road, and no outfit is seen twice. No page errors.
+- The census is unchanged because this draft never touches the living town's routines (`RT.P`). Its own figures are drawn by the draft and never join `TF`, and the folded-in shovelling is one of them. The look-alike swap only changes outfits.
+
+## 4. Tests (all passed; re-run after the judges' changes, `/tmp/r21wa2/tests.js`, `talk.js`, `savediff.js`)
+
+- **This revision:** 0 page and 0 console errors, and `DRAFT_R21_WORLD_A.err` empty, in 16 runs at 1280x800 and 390x844 (touch), with and without the flag: the real clock at both sizes, both sizes at the driver stepping out (19:18:53), the grader at both sizes, and the shovelled walk at both sizes. Without the flag `r21-world-a.js` was never requested; with it, all four public drafts and `public.js` loaded beside it, and `DRAFT_R19_WORLD_A.err` stayed empty. A save made without the flag at (666, 877) CONTINUEd in walk mode to (666, 877) without the flag, with it, and without it again. With and without the flag, the save changed only in the game's own `seenCtl` and `visited`. Talk: the shoveller at her walk gave the game's own first line, then "Mine was done. Hers was right there." The driver gave theirs. The card opened (door state 1, hook called), and the tracks undid it (state 2, hook called with the hour).
+
+Round 21's first tests (before the judges' changes):
 
 - **Errors:** 0 page and 0 console errors, and `DRAFT_R21_WORLD_A.err` empty, at 1280x800 and 390x844, with and without the flag: the block at 7:18 pm, the plow at 8:41, the roaster at 6:55 (390), the real clock, a Saturday (`&date=2026-12-19`, nothing changes), walking the block both ways, talking (Z) and walking to Fifth (`/tmp/r21wa/tests.js`). The drift run (open the card, undo by the tracks), the filmed arrival and the counts: 0 errors.
 - **Without the flag:** `r21-world-a.js` is never requested; only `loader.js`, `r12-world-inner.js`, `r16-story-shadow.js`, `r19-world-a.js`, `r19-story-a.js` and `public.js` load. `DRAFT_R21_WORLD_A` is undefined.
@@ -112,14 +131,18 @@ Identical with and without the flag (one sample a slot, `--quick`); nobody in th
 5. The driver after the minute in the car: "Sat out there a minute. I do that, after a twelve. Then the porch light came on."
 6. The neighbour with the roaster (on the way over and at the door): "Bringing back their roaster. Borrowed it at Thanksgiving. It's nearly Christmas, so that's about right."
 7. The end of the driveway: "Plow came through at {8:39}. Every snow, right across the end of the driveway. The driver's doing a job. So am I." (the hour is tonight's plow)
+8. **New in this revision, folded in from r21-world-b:** the neighbour shovelling the next walk without being asked: "Mine was done. Hers was right there." (r21-world-b's line, unchanged)
+
+No other new line in this revision: the driver's door, the dash light, the breath, the grader and the cleared walk are wordless.
 
 Everyone else says only the game's own lines.
 
 ## Unverified (norms or guesses until confirmed)
 - Shift times (first shift 6-2:30, day jobs 7:30-4:30, shops 9:30-6, hospital 7-to-7 on three days, second shift 2:30-11) and commute minutes: industry norms (town-day-data.md section 2).
-- Antigo's plow routes and hours on residential streets, and whether this block is plowed in the evening: a guess. The plow carries no name or marking.
+- Antigo's plow routes and hours on residential streets, and whether this block is plowed in the evening: a guess. That the city plows with motor graders is from the round-21 judges (antigo-city.org); I didn't re-check it this round. The grader carries no name or marking.
 - That the north-side house parks in front of its garage, and the south side on the aprons: from the map's paved tiles, not a look at the street.
-- Antigo's winter parking rules: unchecked, so no car is parked on the street.
+- (Verified, no longer a guess.) Antigo's winter street-parking ban, 2:30 to 7 am (antigo-city.org, checked in round 8), is why no car parks on the street overnight. Every car on this block parks in a driveway or on its apron.
+- That a neighbour shovels the next walk without being asked, and that she lives alone: invented (folded in from r21-world-b), not anyone's.
 
 ## Questions for Christian
 1. Is the plow coming down a side street at 8:40 pm right for Antigo, and does the windrow across the end of the driveway ring true?
