@@ -621,7 +621,7 @@ MODES.kayak = {
       win(4, SH - 46, SW - 8, 22);
       txt(KT.msg, 12, SH - 40, '#ffffff', 'left', SMALL);
     }
-    txt('ARROWS PADDLE · A TANNER · B HEAD HOME', SW / 2, SH - 14, '#c8d0ff', 'center', SMALL);
+    txt('ARROWS PADDLE · ' + btnName('a') + ' TANNER · ' + btnName('b') + ' HEAD HOME', SW / 2, SH - 14, '#c8d0ff', 'center', SMALL);
     if (KT.reward) drawTurtleReward();
     if (DLG) dlgDraw();
   },
@@ -699,5 +699,5 @@ function drawTurtleReward() {
   win(SW / 2 - 150, 30, 300, 210);
   txt("GooseGoose's turtle outfit", SW / 2, 40, '#ffd860', 'center');
   drawGooseTurtle(SW / 2, 196, 2.2);
-  txt("Tanner's reward. Press A.", SW / 2, 214, '#c8d0ff', 'center', SMALL);
+  txt("Tanner's reward. Press " + btnName('a') + '.', SW / 2, 214, '#c8d0ff', 'center', SMALL);
 }
