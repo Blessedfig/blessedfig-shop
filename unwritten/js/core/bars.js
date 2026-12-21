@@ -621,7 +621,7 @@ function dartsDraw(M) {
     }
   }
   txt(
-    M.done ? 'SCORE ' + M.score + ' · A: DONE' : M.phase === 0 ? 'A: STOP THE LINE ACROSS' : 'A: THROW',
+    M.done ? 'SCORE ' + M.score + ' · ' + btnName('a') + ': DONE' : M.phase === 0 ? btnName('a') + ': STOP THE LINE ACROSS' : btnName('a') + ': THROW',
     cx,
     y + h - 14,
     M.done ? '#a8f0a8' : '#c8d0f0',

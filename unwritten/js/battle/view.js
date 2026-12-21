@@ -640,7 +640,7 @@ function btDraw() {
   }
   if (B.menu && (B.menu.lvl === 'sub' || B.menu.lvl === 'cmd') && !m) {
     const e = B.menu.lvl === 'sub' ? B.menu.slist[B.menu.si] : null;
-    const d = e ? e.desc : null;
+    const d = e && e.desc ? e.desc.replace(/\bPress A\b/g, 'Press ' + btnName('a')) : null;
     if (d) {
       const f = btTall() ? FONT : SMALL,
         lh = f === FONT ? 11 : 8,

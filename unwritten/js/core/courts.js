@@ -310,10 +310,10 @@ MODES.hoops = {
       R(x0 + w * (0.72 - wn), SH - 30, w * wn * 2, 10, 'rgba(255,224,128,.35)');
       R(x0 + w * (0.72 - wn / 2), SH - 30, w * wn, 10, 'rgba(120,232,120,.6)');
       R(x0 + w * H.needle - 1, SH - 33, 2, 16, '#ff6060');
-      txt('A: RELEASE IN THE GREEN', SW / 2, SH - 17, '#c8c8e0', 'center', SMALL);
+      txt(btnName('a') + ': RELEASE IN THE GREEN', SW / 2, SH - 17, '#c8c8e0', 'center', SMALL);
     } else
       txt(
-        (H.msg || '') + (H.phase === 'set' ? '   A: SHOOT   B: LEAVE' : ''),
+        (H.msg || '') + (H.phase === 'set' ? '   ' + btnName('a') + ': SHOOT   ' + btnName('b') + ': LEAVE' : ''),
         SW / 2,
         SH - 26,
         '#fff',
@@ -695,7 +695,7 @@ MODES.pickle = {
             '-' +
             Math.min(P.me, P.cpu) +
             '   A'
-        : P.msg || 'A: SWING   HOLD UP: DRIVE   DOWN: DINK   B: LEAVE',
+        : P.msg || btnName('a') + ': SWING   HOLD UP: DRIVE   DOWN: DINK   ' + btnName('b') + ': LEAVE',
       SW / 2,
       SH - 22,
       '#fff',
