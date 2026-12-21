@@ -33,7 +33,7 @@ for (const p of PL) {
   // Clermont, and the ride walked you into it); the ride then stops on the street by the point instead
   p.b = b && !(b.style && b.style.canopyOnly) && !['house', 'garage', 'shed'].includes(b.type) ? b : null;
   p.r = p.b
-    ? Math.hypot(p.b.pxMax - p.b.pxMin, p.b.pyMax - p.b.pyMin) / 2 + 5
+    ? Math.hypot(p.b.pxMax - p.b.pxMin, p.b.pyMax - p.b.pyMin) / 2 + (p.cat === 'fig' ? 2 : 5)
     : p.cat === 'lake'
       ? 16
       : p.cat === 'park'

@@ -691,7 +691,7 @@ function almDraw() {
     wrap(cur.h || '', SW - 32, SMALL)
       .slice(0, 2)
       .forEach((l, k) => txt(l, 16, 198 + k * 9, '#a8e0a0', 'left', SMALL));
-  txt('A READ   B BACK', SW - 14, SH - 16, '#889', 'right', SMALL);
+  txt(btnName('a') + ' READ   ' + btnName('b') + ' BACK', SW - 14, SH - 16, '#889', 'right', SMALL);
 }
 function almDrawPage(p) {
   const V = ALMV;
