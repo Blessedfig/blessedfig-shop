@@ -207,7 +207,7 @@ const DRAFT_R21B = (() => {
       dir: 'left',
       look: { age: 'kid', skin: '#c99878', hair: '#2a1e18', hs: 'ponytail', top: 'coat', c1: '#7a3a7a', c2: '#e8c048', pc: '#3a4458', sh: '#2a2224', hold: 'clip' },
       first: ['It’s my winter-break packet. Social studies. Grandpa says if I do it here I don’t have to do it at home.'],
-      second: ['In 1928 the whole county voted. Yes or no, on a forest. On the land the loggers cut. And yes won.', 'The paper here said it was the first county forest in Wisconsin. Now it’s like a hundred and thirty thousand acres. They voted for trees they’d never even get to cut. That’s on my worksheet.'],
+      second: ['In 1928 the whole county voted. Yes or no, on a forest. On the land the loggers cut. And yes won.', 'People said it was the first county forest in Wisconsin. Now it’s like a hundred and thirty thousand acres. They voted for trees they’d never even get to cut. That’s on my worksheet.'],
       after: ['Trees take like sixty years. I’d be SEVENTY.'],
       solved: ['The bear man said his wood comes from up the county. So, from the forest. I told him it’s on my worksheet.'],
     },
@@ -217,7 +217,7 @@ const DRAFT_R21B = (() => {
       look: { age: 'elder', build: 1, skin: '#f2d0b0', hair: '#e8e4dc', hs: 'bald', top: 'coat', c1: '#5a4a3a', c2: '#c8b890', pc: '#3a3a44', sh: '#3a2a20', gl: 1, hat: 'cap', hc: '#2a3a5a' },
       first: ['I buy one stamp a day. Hello to the clerk, hello to whoever’s in line. Gets me out of the house.'],
       second: ['He holds his one stamp up to the window light, as if checking it’s a good one, and it is.'],
-      after: ['Forty-one years at the sawmill south of town. Maple, mostly. Now I’ve got time to stand in line. I like it, I found out.'],
+      after: ['Forty-one years cutting pulpwood in the county forest. Now I’ve got time to stand in line. I like it, I found out.'],
     },
     cw: {
       name: 'A woman writing Christmas cards',
@@ -236,11 +236,11 @@ const DRAFT_R21B = (() => {
       after: ['She’ll spin the dreidel in January. It spins in January too.'],
     },
     sp: {
-      name: 'A young woman with boxes of soap',
+      name: 'A young woman with boxes of dog sweaters',
       dir: 'left',
       look: { age: 'adult', build: 1, skin: '#a8714e', hair: '#2a1e18', hs: 'long', top: 'coat', c1: '#c8a040', c2: '#2a2224', pc: '#2a2a34', sh: '#2a2224' },
-      first: ['Soap. I sell it online. Find what sells and do more of it. That’s not evil, that’s rent.'],
-      second: ['But once a month I make one weird batch just for me. Pine tar and orange peel. It sells terribly. It’s my favourite.', 'You need both. The one that pays and the one that’s yours.'],
+      first: ['Dog sweaters. I knit them and sell them online. Find what sells and do more of it. That’s not evil, that’s rent.'],
+      second: ['But once a month I knit one weird one just for me. A sweater with a lighthouse on it. Nobody’s dog needs a lighthouse. It sells terribly. It’s my favourite.', 'You need both. The one that pays and the one that’s yours.'],
       after: ['She tapes her boxes with the labels all facing the same way, then turns one around, on purpose.'],
     },
     // folded in from the rival draft r21-story-a (its man with a rosary and the hand warmer, already warm): an act, not a
@@ -692,12 +692,12 @@ const DRAFT_R21B = (() => {
   function streetWords(how) {
     const L =
       how === 'won'
-        ? ['Clermont Street. ' + (dark() ? 'The streetlights are on, and the snow on the post office steps is just snow.' : 'The snow on the post office steps is just snow.'), 'You can go home too.']
+        ? ['Clermont Street. ' + (dark() ? 'The streetlights are on, and the snow on the post office steps is just snow.' : 'The snow on the post office steps is just snow.')]
         : how === 'lost'
           ? S().talks.hw
             ? ['You’re sitting on the bench by the brass boxes. Somebody has pushed a hand warmer into your mitten. It’s already warm. Nothing is lost.', 'The man at the window is back at his beads. The carver’s still at the counter. It can wait.']
             : ['You’re sitting on the bench by the brass boxes. Somebody has set your mittens beside you, warm from the radiator. Nothing is lost.', 'He’s still at the counter. It can wait.']
-          : ['You step back from the end of the counter. The stack doesn’t follow. It doesn’t have to. It only grows for people who keep wanting more of it.', 'Somewhere behind the window, the scale makes its small sound.'];
+          : ['You step back from the end of the counter. The stack doesn’t follow. It doesn’t have to.', 'Somewhere behind the window, the scale makes its small sound.'];
     sa(L, () => {
       for (const f of listeners.hand)
         try {
@@ -784,7 +784,7 @@ const DRAFT_R21B = (() => {
     stars: 'AN ORDER: “Five stars! Make a bigger one! Make a hundred!”',
     check: 'SOMEBODY IN LINE: a woman with one envelope. “My rent. I still pay by check. I like the walk.”',
     fruit: 'SOMEBODY IN LINE: a man with a box tied in string. “Fruitcake. Nobody eats it. We just mail it back and forth. Since 1979.”',
-    apps: 'SOMEBODY IN LINE: a teenager with six envelopes. “College applications. My hands are shaking. Is that dumb?”',
+    apps: 'SOMEBODY IN LINE: a teenager with one big envelope. “My portfolio. They wanted it on paper. My hands are shaking. Is that dumb?”',
     same1: 'HIS HANDS, MAKING ANOTHER: he’s reached for the tape again without looking.',
     same2: 'HIS HANDS, MAKING ANOTHER: a bear he doesn’t remember starting.',
     same3: 'HIS HANDS, MAKING ANOTHER: “Just this one. Then I’ll stop.”',

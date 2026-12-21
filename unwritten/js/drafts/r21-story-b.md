@@ -11,7 +11,7 @@ The maker is invented: a woodcarver of about sixty, a man, with a carved bear. H
 - **Testers:** under the flag the title screen gets **SAME AGAIN**, with Back (first), Alone at level 1, Two at level 1, and My own party (only with a save). Nothing is saved, and party, bag and levels are put back afterwards.
 - **Previews** (people keep the window's real hours; the stack keeps none). **School break comes from the living town's own calendar** (`RT.P.r19.breakDays`, Dec 23 to Jan 1, from the public r19-world-a; the same numbers are the fallback), so the lobby's children are out on the same days as the town's. Mon Dec 21 and Tue Dec 22 are school days. `&school=out` previews a break day (Dec 28), `&school=in` a school day (Dec 15).
   - `&hour=11&day=mon&school=out`: a break-week morning. The carver, the boy and his dad, the girl and her grandpa, the card writer, the man with the little box, and the man at the window with a rosary.
-  - `&hour=13&day=tue&school=out`: break-week afternoon. The same people, but the soap seller replaces the man with the little box.
+  - `&hour=13&day=tue&school=out`: break-week afternoon. The same people, but the sweater knitter replaces the man with the little box.
   - `&hour=11&day=mon` on the real Dec 21 or 22: a school day. No children until the bell.
   - `&hour=11&day=tue&school=in`: a school-day morning (`school=in` previews a day in mid-December). No children; the carver, the card writer and the man with the little box.
   - `&hour=15.5&day=tue&school=in`: after the bell. The children come in for the last half hour.
@@ -48,11 +48,11 @@ The maker is invented: a woodcarver of about sixty, a man, with a carved bear. H
 | A woman writing Christmas cards (elder) | across the table | weekdays 10 to 4; Saturday | writes one card at a time, front of the address book to back; her lips move over each name before she seals it ("One card, one name, one prayer.") |
 | A man with a little box (elder) | next in line at the window | weekdays 9 to noon | chocolate coins for his granddaughter; "Hanukkah was early this year. Late is still on time"; writes her name in Hebrew letters and in English |
 | A man at the window with a rosary (elder; folded in from r21-story-a) | at the front window, two steps right of the way in, looking out at Clermont Street | weekdays 10:30 to 1:30; Saturday | finishes the decade before he looks round ("I say one for whoever's in line. It's a long line today."); on the second talk he tears open a hand warmer and holds it out to you, already warm. If you've met him, losing the fight ends with a hand warmer pushed into your mitten. |
-| A young woman with boxes of soap (20s) | in the lobby | weekdays noon to 4 | "Find what sells and do more of it. That's not evil, that's rent." Then: one weird batch a month just for her ("It sells terribly. It's my favourite."). "You need both." |
+| A young woman with boxes of dog sweaters (20s) | in the lobby | weekdays noon to 4 | "Find what sells and do more of it. That's not evil, that's rent." Then: one weird batch a month just for her ("It sells terribly. It's my favourite."). "You need both." |
 | The game's own clerk | behind the window | always | three questions under the flag: stamps (the game's own line), the man with all the boxes, and "your work, this time of year" ("The line is the line. I can only do the one in front of me.") |
 
 **The lenses, widened.** Each speaks for itself in one person, and none is anybody's villain:
-- **Market and consumerism:** the soap seller, fairly ("that's rent"), and the stack's own voice ("A gift for under twenty? Bear.").
+- **Market and consumerism:** the sweater knitter, fairly ("that's rent"), and the stack's own voice ("A gift for under twenty? Bear.").
 - **Marx on alienated work:** the carver ("My hands make them. I'm somewhere else.").
 - **The Stoic:** the clerk ("I can only do the one in front of me.").
 - **Craft and tradition:** the bird carved from life, "never the same twice".
@@ -128,7 +128,7 @@ The bear isn't destroyed. The orders that are real get mailed, and the bear goes
 - Wisconsin DNR, Black Bears: "Most bears enter their dens sometime in October and emerge in late March or early April"; cubs are born "during hibernation, usually in January." https://dnr.wisconsin.gov/topic/WildlifeHabitat/BlackBears
 - Forest History Association of Wisconsin, "Langlade County Forest History": county board resolution April 26, 1928; the voters approved the forest referendum November 6, 1928, 4,486 to 2,382; first lands designated April 26, 1929 (2,082 acres). A 1928 Antigo Daily Journal editorial called it "the first in Wisconsin, and possibly in the United States." https://foresthistoryassociationwi.com/wp-content/uploads/2024/06/Langlade-County-Forest-History.pdf
 - The county forest today: "Today the county forest is **130,003 acres**, 7th largest in the state" (claude/potatoes-and-timber.md, section 6, "The cutover and the county forest", from the Forest History Association of Wisconsin history above). The girl rounds it: "a hundred and thirty thousand acres". (Round 21's first draft used the DNR's 2010 figure, 127,138; the judges asked for the project doc's.)
-- The grandpa's trade: claude/potatoes-and-timber.md, section 6: "In the early 1900s Antigo was best known for its sawmills", and a hardwood sawmill just south of Antigo, founded 1929, that "saws mostly maple" (WXPR, 2020). His line ("Forty-one years at the sawmill south of town. Maple, mostly.") names no business. It replaces the first draft's unsourced "paper mill".
+- The grandpa's trade (council, round 21): cutting pulpwood in the county forest, which is about 130,000 acres and logged (claude/potatoes-and-timber.md, section 6). The earlier "sawmill south of town, maple" pointed at one real employer and repeated an older draft's phrase, so it was replaced.
 - School break: `RT.P.r19.breakDays` in js/drafts/r19-world-a.js (Dec 23 to Jan 1; "a norm; the district calendar decides").
 - Aesop, "The Goose That Laid the Golden Eggs", paraphrased; public domain.
 - **Unverified (placed, not surveyed):**
@@ -144,7 +144,7 @@ The bear isn't destroyed. The orders that are real get mailed, and the bear goes
 ## Questions for Christian
 - Is a wrongness inside the post office fair to it? The clerk is kind throughout, and the post office's scale and counter are where it comes undone.
 - A carved bear as the bestseller: is it far enough from anything in the store's history? It could be any made thing (a painting of the Depot, a candle, a calendar).
-- Two traditions by acts (the card writer's prayer per name, the man's late Hanukkah box in two alphabets) and the soap seller's market view: right, too much or too little?
+- Two traditions by acts (the card writer's prayer per name, the man's late Hanukkah box in two alphabets) and the sweater knitter's market view: right, too much or too little?
 - His last line is "closed till spring." Should he stop for the season, or keep a smaller bear and a bird both, all year?
 
 ## Testing
@@ -213,7 +213,7 @@ The bear isn't destroyed. The orders that are real get mailed, and the bear goes
   - You’re sitting on the bench by the brass boxes. Somebody has pushed a hand warmer into your mitten. It’s already warm. Nothing is lost.
   - The man at the window is back at his beads. The carver’s still at the counter. It can wait.
   - We’re in no hurry. He’s reading. (replaces "It’s break.", since Dec 21-22 are school days)
-  - Forty-one years at the sawmill south of town. Maple, mostly. Now I’ve got time to stand in line. I like it, I found out. (replaces "the paper mill")
+  - Forty-one years cutting pulpwood in the county forest. Now I’ve got time to stand in line. I like it, I found out. (replaces "the paper mill")
 - THE BEAR THAT NEVER SLEEPS
 - AN ORDER: THE BEAR THAT NEVER SLEEPS. “Christmas doesn’t wait. Neither does the bear.”
 - It wants a bear in every box by the twenty-third, and the twenty-third every day after.
@@ -261,13 +261,13 @@ The bear isn't destroyed. The orders that are real get mailed, and the bear goes
 - A girl at the table with a packet
 - It’s my winter-break packet. Social studies. Grandpa says if I do it here I don’t have to do it at home.
 - In 1928 the whole county voted. Yes or no, on a forest. On the land the loggers cut. And yes won.
-- The paper here said it was the first county forest in Wisconsin. Now it’s like a hundred and thirty thousand acres. They voted for trees they’d never even get to cut. That’s on my worksheet.
+- People said it was the first county forest in Wisconsin. Now it’s like a hundred and thirty thousand acres. They voted for trees they’d never even get to cut. That’s on my worksheet.
 - Trees take like sixty years. I’d be SEVENTY.
 - The bear man said his wood comes from up the county. So, from the forest. I told him it’s on my worksheet.
 - Her grandpa, with one stamp
 - I buy one stamp a day. Hello to the clerk, hello to whoever’s in line. Gets me out of the house.
 - He holds his one stamp up to the window light, as if checking it’s a good one, and it is.
-- Forty-one years at the sawmill south of town. Maple, mostly. Now I’ve got time to stand in line. I like it, I found out.
+- Forty-one years cutting pulpwood in the county forest. Now I’ve got time to stand in line. I like it, I found out.
 - A woman writing Christmas cards
 - She writes one card at a time, from the front of her address book to the back, the same short line in each, by hand.
 - Before she seals each one she stops, and her lips move for a moment over the name. Then the next.
@@ -277,9 +277,9 @@ The bear isn't destroyed. The orders that are real get mailed, and the bear goes
 - Chocolate coins, for my granddaughter in Madison. Hanukkah was early this year. Late is still on time, my father used to say.
 - He writes her name on the box twice: once in Hebrew letters and once in English, so the carrier can read one and she can read both.
 - She’ll spin the dreidel in January. It spins in January too.
-- A young woman with boxes of soap
-- Soap. I sell it online. Find what sells and do more of it. That’s not evil, that’s rent.
-- But once a month I make one weird batch just for me. Pine tar and orange peel. It sells terribly. It’s my favourite.
+- A young woman with boxes of dog sweaters
+- Dog sweaters. I knit them and sell them online. Find what sells and do more of it. That’s not evil, that’s rent.
+- But once a month I knit one weird one just for me. A sweater with a lighthouse on it. Nobody’s dog needs a lighthouse. It sells terribly. It’s my favourite.
 - You need both. The one that pays and the one that’s yours.
 - She tapes her boxes with the labels all facing the same way, then turns one around, on purpose.
 - The post office, built in 1916 and 1917. Brass boxes, a high ceiling, and the smell of paper. At the end of the counter, a stack of boxes goes up and up.
@@ -334,10 +334,9 @@ The bear isn't destroyed. The orders that are real get mailed, and the bear goes
 - Clermont Street. 
 - The streetlights are on, and the snow on the post office steps is just snow.
 - The snow on the post office steps is just snow.
-- You can go home too.
 - You’re sitting on the bench by the brass boxes. Somebody has set your mittens beside you, warm from the radiator. Nothing is lost.
 - He’s still at the counter. It can wait.
-- You step back from the end of the counter. The stack doesn’t follow. It doesn’t have to. It only grows for people who keep wanting more of it.
+- You step back from the end of the counter. The stack doesn’t follow. It doesn’t have to.
 - Somewhere behind the window, the scale makes its small sound.
 - the U.S. Post Office, 501 Clermont Street
 - “Twenty-six years. I stopped counting at nine thousand. My hands know it better than I do.”
@@ -388,7 +387,7 @@ The bear isn't destroyed. The orders that are real get mailed, and the bear goes
 - AN ORDER: “Five stars! Make a bigger one! Make a hundred!”
 - SOMEBODY IN LINE: a woman with one envelope. “My rent. I still pay by check. I like the walk.”
 - SOMEBODY IN LINE: a man with a box tied in string. “Fruitcake. Nobody eats it. We just mail it back and forth. Since 1979.”
-- SOMEBODY IN LINE: a teenager with six envelopes. “College applications. My hands are shaking. Is that dumb?”
+- SOMEBODY IN LINE: a teenager with one big envelope. “My portfolio. They wanted it on paper. My hands are shaking. Is that dumb?”
 - HIS HANDS, MAKING ANOTHER: he’s reached for the tape again without looking.
 - HIS HANDS, MAKING ANOTHER: a bear he doesn’t remember starting.
 - HIS HANDS, MAKING ANOTHER: “Just this one. Then I’ll stop.”
@@ -440,3 +439,9 @@ The bear isn't destroyed. The orders that are real get mailed, and the bear goes
 - My own party, as it is
 - (Test) The bestseller at the post office, by flag. Who goes? Nothing is saved, and everything is put back after. (Stand-in.)
 - the U.S. Post Office, 501 Clermont Street (window open Mon-Fri 9-4, Sat 9-noon)
+
+## The council's changes (checker, round 21)
+- The young woman sells knitted dog sweaters, not soap (Vision Keeper: heart theme 2's rule keeps the store's own history out of reach, and the store began with handmade goods). **For Christian:** is anything else here too close?
+- "You can go home too." and "It only grows for people who keep wanting more of it." are cut: the picture already says both (why-antigo: shown, never preached).
+- "The paper here said it was the first county forest" became "People said it was…" (the doc: contemporary editorials, "a claim, not a proven first").
+- The teenager mails one portfolio envelope, not six college applications (they go online now).
