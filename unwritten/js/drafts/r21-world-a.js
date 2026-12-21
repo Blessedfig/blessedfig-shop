@@ -407,7 +407,7 @@ const DRAFT_R21_WORLD_A = (() => {
       },
     });
     // 4. the walk shovelled at dusk (n6), on a snow day; and then, without being asked, on down the next house's
-    //    frontage and up to her step (n7: a neighbour who lives alone). Folded in from the rival draft r21-world-b.
+    //    frontage and up to her step (n7: a retired neighbour). Folded in from the rival draft r21-world-b.
     FIG.walk = Object.assign(person('walk', 'elder', 1, 91541, dn(HS.n6)), {
       plan() {
         const v = v0();
@@ -585,7 +585,7 @@ const DRAFT_R21_WORLD_A = (() => {
       case 's9': // the second shift: the teen home, a lamp left on and the porch light for 11:20
         S = { on: 15.8, sup: [17.2, 17.6], tv: [19.0, 22.3], bed: [21.8, 22.6], out: 23.5, porch: [16.4, v.s9 + 4 / 60] };
         break;
-      case 'n7': // a neighbour who lives alone, retired: the kitchen at four, the front room after supper, bed at nine
+      case 'n7': // a retired neighbour: the kitchen at four, the front room after supper, bed at nine
         S = { on: 15.8, sup: [16.0, 17.4], tv: [17.9, 20.7], bed: [20.6, 21.1], out: 21.1, porch: null };
         break;
       case 's7': // retired: supper at five

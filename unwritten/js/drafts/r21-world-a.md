@@ -148,3 +148,7 @@ Everyone else says only the game's own lines.
 1. Is the plow coming down a side street at 8:40 pm right for Antigo, and does the windrow across the end of the driveway ring true?
 2. The minute in the driveway: keep it wordless, or give the kid at the window a line too?
 3. Is Third Avenue between Lincoln and Dorr a good block for this, or is there one you'd rather see?
+
+## The council's notes (checker, round 21)
+- **Houses and real addresses:** the invented households are tied to real house outlines on the 1000 block of Third (in code only; no address or name is shown). The Red Team and Vision Keeper asked for a ruling: Christian's Dec 20 rule is "no private homes shown as anyone's". The "lives alone" cue was taken out of the code's notes. **For Christian:** is a lit or dark window on a real house, with no name or address, all right?
+- **The digger at the end of the driveway** stands on the road's edge cells (668-670, 880) while clearing the plow's windrow. Kept: that is exactly where people in Antigo stand to dig one out, and only after the grader has passed.
