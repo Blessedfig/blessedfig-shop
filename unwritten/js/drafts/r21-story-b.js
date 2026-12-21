@@ -20,7 +20,7 @@
 //       THE BEAR THAT NEVER SLEEPS: a boy's library book: Wisconsin's black bears go into their dens in October and come
 //         out in late March or April; the cubs are born in January, while the mother sleeps (the Wisconsin DNR);
 //       THE ONLY THING THEY WANT: a girl's winter-break packet: in 1928 Langlade County voted yes to a county forest
-//         (4,486 to 2,382), on cut-over land; the Antigo paper called it the first in Wisconsin; it's about 127,000 acres
+//         (4,486 to 2,382), on cut-over land; the Antigo paper called it the first in Wisconsin; it's about 130,000 acres
 //         now. People voted for trees they would never cut.
 //     Each has a true decoy that feeds it. A made-up answer ("Say it's only one more year") costs a little. Aesop's goose
 //     that laid the golden eggs quiets an order at half strength.
@@ -95,7 +95,7 @@ const DRAFT_R21B = (() => {
     }
   }
   function today() {
-    // the day of the week and whether school is out (weekends; Dec 21 to Jan 1; summer); &day= previews it
+    // the day of the week and whether school is out (weekends; the living town's break days; summer); &day= previews it
     const q = (Q.get('day') || '').toLowerCase().slice(0, 3);
     const names = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
     let dow, mo, dd;
@@ -113,7 +113,14 @@ const DRAFT_R21B = (() => {
     }
     if (names.includes(q)) dow = names.indexOf(q);
     if (Q.get('school') === 'in') (mo = 12), (dd = 15);
-    const breakDay = (mo === 12 && dd >= 21) || (mo === 1 && dd <= 1) || (mo >= 6 && mo <= 8);
+    if (Q.get('school') === 'out') (mo = 12), (dd = 28); // a day inside the living town's winter break
+    // break days from the living town's own calendar (RT.P.r19.breakDays, Dec 23 to Jan 1) so this lobby's kids are out
+    // on the same days as the town's; the fallback is the same numbers, in case that draft isn't loaded
+    const W19 = typeof RT !== 'undefined' && RT && RT.P && RT.P.r19 ? RT.P.r19 : null;
+    const bd = W19 && Array.isArray(W19.breakDays) ? W19.breakDays : [[12, 23], [1, 1]];
+    const sb = W19 && Array.isArray(W19.summerBreak) ? W19.summerBreak : [6, 10];
+    const breakDay =
+      (mo === bd[0][0] && dd >= bd[0][1]) || (mo === bd[1][0] && dd <= bd[1][1]) || (mo === sb[0] && dd >= sb[1]) || mo === 7 || mo === 8;
     return { dow, out: dow === 0 || dow === 6 || breakDay, sat: dow === 6, sun: dow === 0 };
   }
   // the window's hours (the USPS locator, 501 Clermont St): Monday to Friday 9 to 4, Saturday 9 to noon, closed Sunday
@@ -151,7 +158,7 @@ const DRAFT_R21B = (() => {
       truth: {
         key: 'forest',
         opt: 'The county forest, off a winter-break packet',
-        ok: ['You tell it what the girl at the table told you: in 1928 this county voted yes to a forest, on land the loggers had left bare. The Antigo paper said it was the first in Wisconsin. It’s about 127,000 acres now.', 'People voted for trees they would never get to cut. Somebody always waits for something slow. The order comes apart in your hands.'],
+        ok: ['You tell it what the girl at the table told you: in 1928 this county voted yes to a forest, on land the loggers had left bare. The Antigo paper said it was the first in Wisconsin. It’s about a hundred and thirty thousand acres now.', 'People voted for trees they would never get to cut. Somebody always waits for something slow. The order comes apart in your hands.'],
       },
       where: 'A girl at the table is doing her winter-break packet. Ask her twice.',
       decoy: { key: 'living', opt: 'A man has to make a living', bad: ['It’s true. A man has to make a living.', 'The stack agrees with you, warmly, and sends another box down the counter.'] },
@@ -193,14 +200,14 @@ const DRAFT_R21B = (() => {
       look: { age: 'adult', build: 2, skin: '#ecc19c', hair: '#3a2a20', hs: 'short', top: 'coat', c1: '#4a5a3a', c2: '#2a2224', pc: '#3a4458', sh: '#3a2a20', hat: 'cap', hc: '#e07a2a' },
       first: ['Boots. Wrong size. I measured his foot and everything.', 'He waves the woman with the cane ahead of him in line, and then the next one too.'],
       second: ['He keeps one hand on the boy’s hat, lightly, while the boy reads.'],
-      after: ['We’re in no hurry. It’s break.'],
+      after: ['We’re in no hurry. He’s reading.'],
     },
     gl: {
       name: 'A girl at the table with a packet',
       dir: 'left',
       look: { age: 'kid', skin: '#c99878', hair: '#2a1e18', hs: 'ponytail', top: 'coat', c1: '#7a3a7a', c2: '#e8c048', pc: '#3a4458', sh: '#2a2224', hold: 'clip' },
       first: ['It’s my winter-break packet. Social studies. Grandpa says if I do it here I don’t have to do it at home.'],
-      second: ['In 1928 the whole county voted. Yes or no, on a forest. On the land the loggers cut. And yes won.', 'The paper here said it was the first county forest in Wisconsin. Now it’s like a hundred and twenty-seven thousand acres. They voted for trees they’d never even get to cut. That’s on my worksheet.'],
+      second: ['In 1928 the whole county voted. Yes or no, on a forest. On the land the loggers cut. And yes won.', 'The paper here said it was the first county forest in Wisconsin. Now it’s like a hundred and thirty thousand acres. They voted for trees they’d never even get to cut. That’s on my worksheet.'],
       after: ['Trees take like sixty years. I’d be SEVENTY.'],
       solved: ['The bear man said his wood comes from up the county. So, from the forest. I told him it’s on my worksheet.'],
     },
@@ -210,7 +217,7 @@ const DRAFT_R21B = (() => {
       look: { age: 'elder', build: 1, skin: '#f2d0b0', hair: '#e8e4dc', hs: 'bald', top: 'coat', c1: '#5a4a3a', c2: '#c8b890', pc: '#3a3a44', sh: '#3a2a20', gl: 1, hat: 'cap', hc: '#2a3a5a' },
       first: ['I buy one stamp a day. Hello to the clerk, hello to whoever’s in line. Gets me out of the house.'],
       second: ['He holds his one stamp up to the window light, as if checking it’s a good one, and it is.'],
-      after: ['Forty-one years at the paper mill. Now I’ve got time to stand in line. I like it, I found out.'],
+      after: ['Forty-one years at the sawmill south of town. Maple, mostly. Now I’ve got time to stand in line. I like it, I found out.'],
     },
     cw: {
       name: 'A woman writing Christmas cards',
@@ -236,6 +243,16 @@ const DRAFT_R21B = (() => {
       second: ['But once a month I make one weird batch just for me. Pine tar and orange peel. It sells terribly. It’s my favourite.', 'You need both. The one that pays and the one that’s yours.'],
       after: ['She tapes her boxes with the labels all facing the same way, then turns one around, on purpose.'],
     },
+    // folded in from the rival draft r21-story-a (its man with a rosary and the hand warmer, already warm): an act, not a
+    // teaching. He stands at the front window, looking out at Clermont Street, and says almost nothing.
+    hw: {
+      name: 'A man at the window with a rosary',
+      dir: 'down',
+      look: { age: 'elder', build: 2, skin: '#d8a880', hair: '#8a8478', hs: 'short', top: 'coat', c1: '#3a3a48', c2: '#a8a090', pc: '#3a3a44', sh: '#2a2224', hat: 'beanie', hc: '#7a2a2a' },
+      first: ['He has a rosary wound round his mitten. He finishes the decade before he looks round at you.', 'I say one for whoever’s in line. It’s a long line today.'],
+      second: ['He tears open a hand warmer and holds it out to you. It’s already warm.', 'Then he goes back to the window, and the beads.'],
+      after: ['He nods at you, and at the window, and at the street out there. The beads keep moving.'],
+    },
   };
   const PEOPLE = Object.keys(P);
   function here(id) {
@@ -251,6 +268,7 @@ const DRAFT_R21B = (() => {
     if (id === 'cw') return d.sat || (h >= 10 && h < 16);
     if (id === 'jm') return !d.sat && h >= 9 && h < 12;
     if (id === 'sp') return !d.sat && h >= 12 && h < 16;
+    if (id === 'hw') return d.sat || (h >= 10.5 && h < 13.5);
     return false;
   }
 
@@ -296,6 +314,13 @@ const DRAFT_R21B = (() => {
       put('gp', tx + 1, ty + 1);
     }
     put('sp', s0 + 6, tv + 4);
+    // the way in (the room's own 'e' in the front wall): the man with the rosary stands two steps to its right, at the window
+    for (let y = R2.length - 1; y > tv && !cells.hw; y--)
+      for (let x = fx0; x < (R2[y] || []).length; x++)
+        if (at(x, y) === 'e') {
+          put('hw', x + 2, y - 1);
+          break;
+        }
     return { F: F2, tv, stack: [s0, s1, tv], cells };
   }
   const cellOf = id => (RM && RM.cells[id]) || null;
@@ -346,6 +371,7 @@ const DRAFT_R21B = (() => {
   H.look = function (F2, x, y, t, n) {
     try {
       if (ensure(F2) && onStack(x, y) && !n) return stackTalk(), true;
+      if (ensure(F2) && t === 'O' && !n && y > RM.tv) return windowLook(), true;
     } catch (e) {
       note(e);
     }
@@ -392,6 +418,22 @@ const DRAFT_R21B = (() => {
     const L = n === 1 ? p.first : n === 2 ? p.second : p.after;
     if (n >= 3 && !s.showed) return sa(L.map(l => [p.name, l]), () => qa('The carver with the boxes.', [{ t: 'Leave it', f: () => (DLG = null) }, { t: 'Ask to see the grouse', f: () => grouse() }]));
     sa(L.map(l => [p.name, l]));
+  }
+  // the truth from your own looking (folded in from the rival draft r21-story-a's blue snow, made the post office's own):
+  // out the front window, the steps of 501 Clermont Street. Nobody tells you; you look.
+  /* STAND-IN */
+  function windowLook() {
+    const s = S();
+    const first = !s.saw;
+    s.saw = 1;
+    save();
+    if (!open())
+      return sa(['Out the front window, Clermont Street under the streetlights. The steps are trodden every which way from the day: big boots, little boots, the round dots of a cane, a dog. Not one print the same as the next.']);
+    sa(
+      first
+        ? ['You look out the front window yourself.', 'Clermont Street. The post office steps, trodden every which way since nine: big boots, little boots, the round dots of a cane, a dog. Somebody stopped halfway up and turned around.', 'Not one print the same as the next.']
+        : ['The steps out front. More prints since you last looked. Still not one the same.']
+    );
   }
   /* STAND-IN */
   function grouse() {
@@ -558,7 +600,7 @@ const DRAFT_R21B = (() => {
         qa(same ? 'His hands, making another.' : 'A bird.', [
           { t: 'Leave it', f: () => back() },
           ...shuffle([
-            { t: 'Reflect', f: () => (same ? sa([TX.himReflect, [P.cv.name, BEATS[1]]], () => words(1)) : sa(['You say it back to him. He stops talking about the bird. The stack waits.'], () => words(1))) },
+            { t: 'Reflect', f: () => (same ? sa([S().saw ? TX.himSaw : TX.himReflect, [P.cv.name, BEATS[1]]], () => words(1)) : sa(['You say it back to him. He stops talking about the bird. The stack waits.'], () => words(1))) },
             { t: 'Question', f: () => (same ? sa(['You ask about the bear. He tells you its price. The stack waits.'], () => words(0)) : sa([TX.himQuestion, [P.cv.name, BEATS[3]], [P.cv.name, BEATS[4]]], () => integrate())) },
           ]),
         ])
@@ -652,7 +694,9 @@ const DRAFT_R21B = (() => {
       how === 'won'
         ? ['Clermont Street. ' + (dark() ? 'The streetlights are on, and the snow on the post office steps is just snow.' : 'The snow on the post office steps is just snow.'), 'You can go home too.']
         : how === 'lost'
-          ? ['You’re sitting on the bench by the brass boxes. Somebody has set your mittens beside you, warm from the radiator. Nothing is lost.', 'He’s still at the counter. It can wait.']
+          ? S().talks.hw
+            ? ['You’re sitting on the bench by the brass boxes. Somebody has pushed a hand warmer into your mitten. It’s already warm. Nothing is lost.', 'The man at the window is back at his beads. The carver’s still at the counter. It can wait.']
+            : ['You’re sitting on the bench by the brass boxes. Somebody has set your mittens beside you, warm from the radiator. Nothing is lost.', 'He’s still at the counter. It can wait.']
           : ['You step back from the end of the counter. The stack doesn’t follow. It doesn’t have to. It only grows for people who keep wanting more of it.', 'Somewhere behind the window, the scale makes its small sound.'];
     sa(L, () => {
       for (const f of listeners.hand)
@@ -719,6 +763,8 @@ const DRAFT_R21B = (() => {
     reflectLine: 'You say back what they said, and wait. They wanted somebody to listen. The line doesn’t move.',
     rec: 'You recommend a bear. They buy one. Everybody does. The stack grows a box.',
     himReflect: 'You tell him what his hands are doing, plainly: another bear, the same as the last one.',
+    // once a fight, if you looked out the front window yourself (folded in from r21-story-a: the truth is your own looking)
+    himSaw: 'You tell him what you saw out the front window: the steps, trodden all day, not one print the same. He looks past the stack, at the window.',
     himQuestion: 'You ask him about the bird. Not about the bear.',
     m2wrong: {
       cite: 'You give him a source. He’s heard it. His hands keep going.',
@@ -842,12 +888,18 @@ const DRAFT_R21B = (() => {
     r.last = k;
     r.pic = k;
   }
+  // the plain box shows its caption once, in its own small line, so its text drops the caption prefix (judges, round 21)
+  function plainOf(k, cap) {
+    let t = String(SHORT[k] || '').replace(/^[A-Z][A-Z ,’']*:\s*/, '');
+    if (cap && t.indexOf(cap) === 0) t = t.slice(cap.length).replace(/^[.:]\s*/, '');
+    return t ? t[0].toUpperCase() + t.slice(1) : t;
+  }
   function board() {
     const r = R1(),
       k = r.pic,
       kd = kindOf(k);
     const cap = FILE_IDS.includes(k) ? FILES[k].cap : kd === 'order' ? 'AN ORDER' : kd === 'line' ? 'SOMEBODY IN LINE' : kd === 'same' ? 'HIS HANDS, MAKING ANOTHER' : 'HIM, ABOUT A BIRD';
-    return { m: r.m, k, kd, cap, plain: SHORT[k], loud: any(TX.loud[kd]) };
+    return { m: r.m, k, kd, cap, plain: plainOf(k, cap), loud: any(TX.loud[kd]) };
   }
   const wantOf = b => WANT[b.kd];
   extend('btMenuOpen', function (next, u) {
@@ -966,7 +1018,9 @@ const DRAFT_R21B = (() => {
       } else {
         dent(P_, piece);
         quietHeal(a.u, Math.round(a.u.st.hpMax * 0.12));
-        line = (b.kd === 'same' ? TX.himReflect : TX.himQuestion) + ' ' + BEATS[Math.min(r.beat, BEATS.length - 1)];
+        const saw = b.kd === 'same' && S().saw && !r.saw;
+        if (saw) r.saw = 1;
+        line = (b.kd === 'same' ? (saw ? TX.himSaw : TX.himReflect) : TX.himQuestion) + ' ' + BEATS[Math.min(r.beat, BEATS.length - 1)];
         r.beat++;
         r.net = (r.net | 0) + 1;
       }
@@ -1090,6 +1144,8 @@ const DRAFT_R21B = (() => {
     if (typeof MUSIC !== 'undefined') MUSIC.force = 'dream';
     const E = ENDING.slice();
     // you asked to see the grouse, so he has already had it out once today: he hands it to you to set down
+    // you looked out the window yourself, so he does too, on his way out (an act; nobody says what it means)
+    if (S().saw) E.splice(8, 0, 'At the door he stops on the top step and looks down at it a while, at all the prints going every which way. Then he adds his own.');
     if (S().showed) E[4] = 'Then he takes the grouse out of his coat again and hands it to you. “You asked,” he says. You set it on the counter: half a bird in pale wood, the tail still a block.';
     sa(E, () => {
       const s = S();
@@ -1651,6 +1707,63 @@ const DRAFT_R21B = (() => {
     }
     return next.call(this);
   });
+  // ================================================================== THE WAY IN (judges, round 21: the stack in view on entering)
+  // The door is twenty rows below the counter, so on coming in the view rises to the end of the counter while the entry
+  // line is up, and settles back on you once it's read (or the moment you move); the room is wider than the screen, so it
+  // swings left to the stack's end too. Only the picture moves: G.inside, the save
+  // and every cell stay exactly as they are. Not after the solve, and not in a save that was already standing near it.
+  const PAN = { last: -9, t0: 0, rel: -1, on: 0 };
+  let hideKid = 0;
+  function panTo(Fm, kx, ky) {
+    if (!RM || RM.F !== Fm || RUN.on || RUN.st !== 'off' || S().solved) return null;
+    if (frame - PAN.last > 6) {
+      // a fresh entry (the room wasn't being drawn a moment ago)
+      PAN.t0 = frame;
+      PAN.rel = -1;
+      PAN.on = ky - RM.tv > 6 ? 1 : 0;
+      PAN.at = G.inside.x + ',' + G.inside.y;
+    }
+    PAN.last = frame;
+    if (!PAN.on) return null;
+    // (P in this file is the people; whether you've moved is read from your cell, not the game's step timer)
+    // the view centres on the carver's end of the counter (the room is wider than the screen: the stack is at its left end)
+    const tx = RM.stack[1] + 1,
+      target = RM.tv + 1.5,
+      el = frame - PAN.t0,
+      still = PAN.at === G.inside.x + ',' + G.inside.y && ky % 1 === 0;
+    if (PAN.rel < 0) {
+      if ((DLG || el < 50) && el < 900 && still) return [tx, target];
+      PAN.rel = frame;
+    }
+    const u = Math.min(1, (frame - PAN.rel) / 40);
+    if (u >= 1 || !still) {
+      PAN.on = 0;
+      return null;
+    }
+    const e = u * u * (3 - 2 * u);
+    return [tx + (kx - tx) * e, target + (ky - target) * e];
+  }
+  extend('roomPaint', function (next, Fm, ox, oy, kx, ky) {
+    let cy = null;
+    try {
+      if (isPO(Fm) && ensure(Fm)) cy = panTo(Fm, kx, ky);
+    } catch (e) {
+      note(e);
+      cy = null;
+    }
+    if (cy == null) return next(Fm, ox, oy, kx, ky);
+    hideKid = 1;
+    try {
+      next(Fm, ox, oy, cy[0], cy[1]);
+    } finally {
+      hideKid = 0;
+    }
+    drawKid(G.kid, Math.round(QX + kx * IT), Math.round(QY + ky * IT), G.dir, kx % 1 !== 0 || ky % 1 !== 0, IT);
+  });
+  extend('drawKid', function (next, ...a) {
+    if (hideKid) return;
+    return next(...a);
+  });
   // the people: the game's own look generator (SPR), looks made here; each faces where they are looking
   const LOOKS = {};
   function myFolk(next, who, cx, by, t, dir, moving) {
@@ -1809,7 +1922,7 @@ const DRAFT_R21B = (() => {
       enterFight('world', o.party || 'own', o.lv || 1);
       return true;
     },
-    _test: { RUN, P, S, FILES, SHORT, wordsRule, words, talk, grouse, stackTalk, lookInto, clerkTalk, enterFight, fight, simFight, board, here, integrate, hr, today, open, plan, RM: () => RM },
+    _test: { RUN, P, S, FILES, SHORT, plainOf, windowLook, PAN, wordsRule, words, talk, grouse, stackTalk, lookInto, clerkTalk, enterFight, fight, simFight, board, here, integrate, hr, today, open, plan, RM: () => RM },
   });
   window.DRAFT_R21_STORY_B = D;
   return D;

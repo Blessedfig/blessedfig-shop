@@ -7,11 +7,12 @@ The maker is invented: a woodcarver of about sixty, a man, with a carved bear. H
 **Every line of story, NPC, voice and battle text is a stand-in for Christian to rewrite.** Dialog lines carry "(Stand-in.)", which the game strips in view. Battle lines sit under `/* STAND-IN */` comments in `r21-story-b.js`. Every line is listed at the end of this file. SAME AGAIN and THE BESTSELLER are working titles. Daimon is never named, and nobody is named.
 
 ## How to reach it
-- **MAP > PLACES > U.S. Post Office.** The ride stops at the door (the game's own landing), and one step in enters the lobby. Under the flag, the entry line adds: "At the end of the counter, a stack of boxes goes up and up." The stack is at the left end of the counter. Stand in front of it and press A. The carver stands just to its right.
+- **MAP > PLACES > U.S. Post Office.** The ride stops at the door (the game's own landing), and one step in enters the lobby. Under the flag, the entry line adds: "At the end of the counter, a stack of boxes goes up and up." **While that line is up, the view rises and swings left to the stack, with the carver beside it, and settles back on you once it's read or you move** (judges' change; only the picture moves, never your cell or the save; it doesn't happen after the solve, or when you're already standing near the counter). The stack is at the left end of the counter. Stand in front of it and press A. The carver stands just to its right.
 - **Testers:** under the flag the title screen gets **SAME AGAIN**, with Back (first), Alone at level 1, Two at level 1, and My own party (only with a save). Nothing is saved, and party, bag and levels are put back afterwards.
-- **Previews** (people keep the window's real hours; the stack keeps none):
-  - `&hour=11&day=mon`: a break-week morning (Dec 21 to Jan 1 is school break). The carver, the boy and his dad, the girl and her grandpa, the card writer and the man with the little box.
-  - `&hour=13&day=tue`: break-week afternoon. The same people, but the soap seller replaces the man with the little box.
+- **Previews** (people keep the window's real hours; the stack keeps none). **School break comes from the living town's own calendar** (`RT.P.r19.breakDays`, Dec 23 to Jan 1, from the public r19-world-a; the same numbers are the fallback), so the lobby's children are out on the same days as the town's. Mon Dec 21 and Tue Dec 22 are school days. `&school=out` previews a break day (Dec 28), `&school=in` a school day (Dec 15).
+  - `&hour=11&day=mon&school=out`: a break-week morning. The carver, the boy and his dad, the girl and her grandpa, the card writer, the man with the little box, and the man at the window with a rosary.
+  - `&hour=13&day=tue&school=out`: break-week afternoon. The same people, but the soap seller replaces the man with the little box.
+  - `&hour=11&day=mon` on the real Dec 21 or 22: a school day. No children until the bell.
   - `&hour=11&day=tue&school=in`: a school-day morning (`school=in` previews a day in mid-December). No children; the carver, the card writer and the man with the little box.
   - `&hour=15.5&day=tue&school=in`: after the bell. The children come in for the last half hour.
   - `&hour=10&day=sat`: Saturday, 9 to noon.
@@ -28,10 +29,11 @@ The maker is invented: a woodcarver of about sixty, a man, with a carved bear. H
 | Held order | What it claims | The true thing, found in a child's hands | True decoy (feeds it) |
 |---|---|---|---|
 | THE BEAR THAT NEVER SLEEPS | "Christmas doesn't wait. Neither does the bear." | A boy (about 8) in line with his dad reads it from his library book on the second talk: Wisconsin's black bears go into their dens in October and come out in late March or April, and the cubs are born in January while the mother sleeps | "People really do love that bear" (his own words) |
-| THE ONLY THING THEY WANT | "Nobody waits for anything slow. Nobody wants your birds." | A girl (about 10) at the lobby table with her grandpa reads it from her winter-break packet on the second talk: in 1928 the county voted yes to a county forest on the land the loggers cut; the Antigo paper called it the first in Wisconsin; it's about 127,000 acres now. "They voted for trees they'd never even get to cut." | "A man has to make a living" (his own words) |
+| THE ONLY THING THEY WANT | "Nobody waits for anything slow. Nobody wants your birds." | A girl (about 10) at the lobby table with her grandpa reads it from her winter-break packet on the second talk: in 1928 the county voted yes to a county forest on the land the loggers cut; the Antigo paper called it the first in Wisconsin; it's about 130,000 acres now. "They voted for trees they'd never even get to cut." | "A man has to make a living" (his own words) |
 
 - **A made-up answer** ("Say it's only one more year") or a decoy costs a little: the fight's foe has 5% more to it, up to three times.
 - **The lesser fiction:** Aesop, "The Goose That Laid the Golden Eggs" (told in our own words). It answers an order at half strength ("Something in it still wants one more egg"). In the fight, a truth you found still counts in full over it.
+- **Look for yourself (folded in from r21-story-a, where the truth is your own looking: "It's blue").** Here nobody tells you anything: face the front window (the row of windows either side of the way in) and press A. "You look out the front window yourself. / Clermont Street. The post office steps, trodden every which way since nine: big boots, little boots, the round dots of a cane, a dog. Somebody stopped halfway up and turned around. / Not one print the same as the next." If you looked, the first time you REFLECT his hands in the second movement you tell him what you saw ("He looks past the stack, at the window."), and in the ending he stops on the top step on his way out, looks down at all the prints a while, "Then he adds his own." It changes no numbers in the fight.
 - **"Ask to see the grouse"** (from the third talk with him on): he takes it out, says what it is ("Basswood. From up the county. They drum on a log in the spring, grouse."), and says "Huh. I forgot I liked this." If you asked, the ending changes one line: he hands the grouse to you to set on the counter ("You asked").
 
 **The post office's people (each shown by an act; talk twice for the second set; nothing tracks whom you heard).**
@@ -45,6 +47,7 @@ The maker is invented: a woodcarver of about sixty, a man, with a carved bear. H
 | Her grandpa, with one stamp (elder) | beside her | the same | buys one stamp a day, "hello to the clerk, hello to whoever's in line"; holds it up to the light |
 | A woman writing Christmas cards (elder) | across the table | weekdays 10 to 4; Saturday | writes one card at a time, front of the address book to back; her lips move over each name before she seals it ("One card, one name, one prayer.") |
 | A man with a little box (elder) | next in line at the window | weekdays 9 to noon | chocolate coins for his granddaughter; "Hanukkah was early this year. Late is still on time"; writes her name in Hebrew letters and in English |
+| A man at the window with a rosary (elder; folded in from r21-story-a) | at the front window, two steps right of the way in, looking out at Clermont Street | weekdays 10:30 to 1:30; Saturday | finishes the decade before he looks round ("I say one for whoever's in line. It's a long line today."); on the second talk he tears open a hand warmer and holds it out to you, already warm. If you've met him, losing the fight ends with a hand warmer pushed into your mitten. |
 | A young woman with boxes of soap (20s) | in the lobby | weekdays noon to 4 | "Find what sells and do more of it. That's not evil, that's rent." Then: one weird batch a month just for her ("It sells terribly. It's my favourite."). "You need both." |
 | The game's own clerk | behind the window | always | three questions under the flag: stamps (the game's own line), the man with all the boxes, and "your work, this time of year" ("The line is the line. I can only do the one in front of me.") |
 
@@ -54,12 +57,12 @@ The maker is invented: a woodcarver of about sixty, a man, with a carved bear. H
 - **The Stoic:** the clerk ("I can only do the one in front of me.").
 - **Craft and tradition:** the bird carved from life, "never the same twice".
 - **Civic and secular humanist:** the 1928 vote for trees nobody voting would cut.
-- **Christian:** the card writer's one prayer per name.
+- **Christian:** the card writer's one prayer per name, and the man at the window with the rosary, who says one for whoever's in line and gives you a hand warmer (an act; he doesn't explain it).
 - **Jewish:** the man's late Hanukkah box, written in two alphabets.
 - **Rest:** the bear's winter, which needs no tradition to name it. The Sabbath and the fallow season are there without being said.
 
 ## The fight (THE STORY only): a rule you read, then it has only him left
-LEAVE is first in every menu and always works ("You step back from the end of the counter. The stack doesn't follow."). The other rows are the game's own commands, shuffled every turn: QUESTION, LISTEN, REFLECT, CITE SOURCE and RECOMMEND. The cursor always opens on RECOMMEND, which is never the right answer in either movement, so its place gives nothing away. Mashing A keeps recommending the bear, which only sells more. At 1280 the plain box stops short of him, so he is seen whole. At 390 it sits under the field.
+LEAVE is first in every menu and always works ("You step back from the end of the counter. The stack doesn't follow."). The other rows are the game's own commands, shuffled every turn: QUESTION, LISTEN, REFLECT, CITE SOURCE and RECOMMEND. The cursor always opens on RECOMMEND, which is never the right answer in either movement, so its place gives nothing away. Mashing A keeps recommending the bear, which only sells more. At 1280 the plain box stops short of him, so he is seen whole. At 390 it sits under the field. The plain box shows its caption once, in its small top line (SOMEBODY IN LINE, HIS HANDS, MAKING ANOTHER…), and its text below no longer repeats it (judges' change).
 
 - **Movement 1. RULE: "AN ORDER: CITE SOURCE. SOMEBODY IN LINE: LISTEN. Recommending only sells more."** Each turn the stack holds out one thing:
   - **An order** takes CITE SOURCE. These are three ordinary orders and the two held ones:
@@ -79,7 +82,7 @@ LEAVE is first in every menu and always works ("You step back from the end of th
   - "Bears sleep all winter. Huh. Even the bear."
   - "…Okay. These ones go out. Then I'm closed till spring."
 - **Every pop is a word.** Right answers read HIS OWN, its gains SOLD, your hurts TIRED and your warmings RESTED.
-- **Losing is gentle:** "You're sitting on the bench by the brass boxes. Somebody has set your mittens beside you, warm from the radiator. Nothing is lost." The picture is the lobby: the stack with him at it, and a bench with red mittens on it. LEAVE shows the same bench, without the mittens. Only the win shows Clermont Street.
+- **Losing is gentle:** "You're sitting on the bench by the brass boxes. Somebody has set your mittens beside you, warm from the radiator. Nothing is lost." (If you've talked with the man at the window: "Somebody has pushed a hand warmer into your mitten. It's already warm. Nothing is lost.") The picture is the lobby: the stack with him at it, and a bench with red mittens on it. LEAVE shows the same bench, without the mittens. Only the win shows Clermont Street.
 - **EXPLORE TOWN never fights.** "Stay" isn't offered; once both orders are answered, "him" offers "Stay a while", which plays the same rule out in words: somebody in line, an order, his hands, a bird. A wrong choice is a kind miss ("The stack waits."), and you choose again. `start()` returns false.
 
 ## Integrated: back to its own size, and let go
@@ -117,16 +120,21 @@ The bear isn't destroyed. The orders that are real get mailed, and the bear goes
   - The card writer is an elder at a table, never at the end.
   - Nothing in the maker comes from the store's history: not a bookshop, not a woman, not a shop at all. He is a man who carves and sells by mail.
 - **Checked against earlier drafts:** no earlier draft uses the post office's stack, a carver, a bear, a grouse, Aesop's goose, the county forest or the den months. r10-world-inner (the post office the week before Christmas) is hidden and isn't touched; the two are never on together.
-- **No real business or person.** The post office is a public building whose clerk is kind throughout and whose scale is the undo's soundtrack. The paper mill, the Antigo paper of 1928 and the library are named only as places in people's lives.
+- **No real business or person.** The post office is a public building whose clerk is kind throughout and whose scale is the undo's soundtrack. A sawmill south of town (the grandpa's forty-one years), the Antigo paper of 1928 and the library are named only as places in people's lives; no business is named.
 
 ## Sources (told in our own words)
 - USPS Locator, Antigo Post Office, 501 Clermont St: window hours Monday to Friday 9 am to 4 pm, Saturday 9 am to noon, closed Sunday. https://tools.usps.com/locations/details/1353157
 - The game's own landmarks.js and the Antigo Post Office Wikipedia entry: built 1916 (the game says 1916-17), Classical Revival, architect James Wetmore, National Register 2000.
 - Wisconsin DNR, Black Bears: "Most bears enter their dens sometime in October and emerge in late March or early April"; cubs are born "during hibernation, usually in January." https://dnr.wisconsin.gov/topic/WildlifeHabitat/BlackBears
 - Forest History Association of Wisconsin, "Langlade County Forest History": county board resolution April 26, 1928; the voters approved the forest referendum November 6, 1928, 4,486 to 2,382; first lands designated April 26, 1929 (2,082 acres). A 1928 Antigo Daily Journal editorial called it "the first in Wisconsin, and possibly in the United States." https://foresthistoryassociationwi.com/wp-content/uploads/2024/06/Langlade-County-Forest-History.pdf
-- Wisconsin DNR, Langlade County Forest history: 127,138 acres (2010). https://dnr.wisconsin.gov/sites/default/files/topic/CountyForests/LANGLADEhistory.pdf
+- The county forest today: "Today the county forest is **130,003 acres**, 7th largest in the state" (claude/potatoes-and-timber.md, section 6, "The cutover and the county forest", from the Forest History Association of Wisconsin history above). The girl rounds it: "a hundred and thirty thousand acres". (Round 21's first draft used the DNR's 2010 figure, 127,138; the judges asked for the project doc's.)
+- The grandpa's trade: claude/potatoes-and-timber.md, section 6: "In the early 1900s Antigo was best known for its sawmills", and a hardwood sawmill just south of Antigo, founded 1929, that "saws mostly maple" (WXPR, 2020). His line ("Forty-one years at the sawmill south of town. Maple, mostly.") names no business. It replaces the first draft's unsourced "paper mill".
+- School break: `RT.P.r19.breakDays` in js/drafts/r19-world-a.js (Dec 23 to Jan 1; "a norm; the district calendar decides").
 - Aesop, "The Goose That Laid the Golden Eggs", paraphrased; public domain.
 - **Unverified (placed, not surveyed):**
+  - The grandpa himself, his forty-one years, and which sawmill (the trade and the maple are sourced; he is invented).
+  - The front windows and steps seen from inside: the room is the game's own, and the prints are invented; whoever goes up the steps on a December day.
+  - The district's real winter break (the living town's Dec 23 to Jan 1 is a norm).
   - The lobby's real floor plan (the room is the game's generic post office) and whether it has a table and a pen on a chain.
   - Every person and their hours.
   - That the county forest was all cut-over land. The history says the county wanted the first county forest, and the paper claimed it; the girl says only what the paper said.
@@ -140,6 +148,18 @@ The bear isn't destroyed. The orders that are real get mailed, and the bear goes
 - His last line is "closed till spring." Should he stop for the season, or keep a smaller bear and a bird both, all year?
 
 ## Testing
+- **Re-test after the judges' changes** (1280x800 and 390x844, isMobile at 390, America/Chicago, `&hour=11&day=mon&school=out` unless said): **0 page errors and 0 console errors** in every run, with and without the flag.
+  - Without the flag `r21-story-b.js` is not requested, the API is undefined, the title is NEW GAME and ALMANAC; r12-world-inner, r16-story-shadow, r19-world-a, r19-story-a and public.js load with and without the flag.
+  - A save made unflagged in the post office (room137, cell 12,15) CONTINUEs to the same cell, flagged and unflagged, and the save is unchanged.
+  - On entering, the view shows the stack and the carver while the entry line is up (both sizes), then settles back on the kid at the door.
+  - Break days: on the real Mon Dec 21 at 11 the children are away (school day) and come at 3:30; with `&school=out` they're in the lobby. `RT.P.r19.breakDays` read [[12,23],[1,1]].
+  - Everyone talked to three times, including the man at the window; the front window looked at by a real A press (and after 4:30, the streetlight version).
+  - The plain box no longer repeats its caption (checked for all four kinds and both held orders).
+  - In the lobby (THE STORY), LEAVE, a loss by mashing A (cursor opened on RECOMMEND) and a win by reading: back in the lobby at the same cell every time, and **the game's save byte-identical** after each. The win, having looked out the window, showed the window line in the fight and the top-step line in the ending; the loss, having met the man at the window, ended with the hand warmer.
+  - The testers' door (Alone, level 1) with a played save: LEAVE, loss and win each leave the save byte-identical, at both sizes.
+  - EXPLORE TOWN: `start()` false; the stack offers only Leave it / Read the top order, and him only Leave it / Stay a while; `BT` stayed null.
+  - **LV1 win rates, 20 runs each, alone and two:** reading 20/20; mashing A 0/20; random 0/20; QUESTION only, LISTEN only, REFLECT only, CITE SOURCE only and RECOMMEND only each 0/20.
+- **First round of testing** (before the judges' changes):
 - **Desktop 1280x800 and phone 390x844** (isMobile, hasTouch), timezone America/Chicago. Zero page errors and zero console errors in every run below.
   - **The lobby under the flag** (`&hour=11&day=mon`):
     - every person talked to three times, and the carver three times ("Ask to see the grouse");
@@ -172,7 +192,28 @@ The bear isn't destroyed. The orders that are real get mailed, and the bear goes
 
   Reading after three made-up answers (the cap) still wins 20/20, alone and with two. Reading with both truths is shorter: about 2,640 frames alone against 3,340 with none, because untold orders are kind turns.
 
+## Credits
+- **From the rival draft r21-story-a** (`/home/claude/wt/story-a/unwritten/js/drafts/r21-story-a.js`, "the card, courthouse lawn"), folded in at the judges' asking: the truth from your own looking (its painter's blue snow, made here the post office's front window and its steps), and its man with a rosary who says one for whoever's out there and holds out a hand warmer that's already warm. His words here are adapted from its lines ("I say one for whoever's out here"; "He tears open another hand warmer and holds it out to you. It's already warm."). Both are stand-ins.
+
 ## All stand-in lines (extracted from r21-story-b.js)
+- **Added in the judges' round (stand-ins):**
+  - A man at the window with a rosary
+  - He has a rosary wound round his mitten. He finishes the decade before he looks round at you.
+  - I say one for whoever’s in line. It’s a long line today.
+  - He tears open a hand warmer and holds it out to you. It’s already warm.
+  - Then he goes back to the window, and the beads.
+  - He nods at you, and at the window, and at the street out there. The beads keep moving.
+  - You look out the front window yourself.
+  - Clermont Street. The post office steps, trodden every which way since nine: big boots, little boots, the round dots of a cane, a dog. Somebody stopped halfway up and turned around.
+  - Not one print the same as the next.
+  - The steps out front. More prints since you last looked. Still not one the same.
+  - Out the front window, Clermont Street under the streetlights. The steps are trodden every which way from the day: big boots, little boots, the round dots of a cane, a dog. Not one print the same as the next.
+  - You tell him what you saw out the front window: the steps, trodden all day, not one print the same. He looks past the stack, at the window.
+  - At the door he stops on the top step and looks down at it a while, at all the prints going every which way. Then he adds his own.
+  - You’re sitting on the bench by the brass boxes. Somebody has pushed a hand warmer into your mitten. It’s already warm. Nothing is lost.
+  - The man at the window is back at his beads. The carver’s still at the counter. It can wait.
+  - We’re in no hurry. He’s reading. (replaces "It’s break.", since Dec 21-22 are school days)
+  - Forty-one years at the sawmill south of town. Maple, mostly. Now I’ve got time to stand in line. I like it, I found out. (replaces "the paper mill")
 - THE BEAR THAT NEVER SLEEPS
 - AN ORDER: THE BEAR THAT NEVER SLEEPS. “Christmas doesn’t wait. Neither does the bear.”
 - It wants a bear in every box by the twenty-third, and the twenty-third every day after.
@@ -187,7 +228,7 @@ The bear isn't destroyed. The orders that are real get mailed, and the bear goes
 - AN ORDER: THE ONLY THING THEY WANT. “Nobody waits for anything slow. Nobody wants your birds.”
 - It says the bear is the only thing anybody will ever want from him.
 - The county forest, off a winter-break packet
-- You tell it what the girl at the table told you: in 1928 this county voted yes to a forest, on land the loggers had left bare. The Antigo paper said it was the first in Wisconsin. It’s about 127,000 acres now.
+- You tell it what the girl at the table told you: in 1928 this county voted yes to a forest, on land the loggers had left bare. The Antigo paper said it was the first in Wisconsin. It’s about a hundred and thirty thousand acres now.
 - People voted for trees they would never get to cut. Somebody always waits for something slow. The order comes apart in your hands.
 - A girl at the table is doing her winter-break packet. Ask her twice.
 - A man has to make a living
@@ -216,17 +257,17 @@ The bear isn't destroyed. The orders that are real get mailed, and the bear goes
 - Boots. Wrong size. I measured his foot and everything.
 - He waves the woman with the cane ahead of him in line, and then the next one too.
 - He keeps one hand on the boy’s hat, lightly, while the boy reads.
-- We’re in no hurry. It’s break.
+- We’re in no hurry. He’s reading.
 - A girl at the table with a packet
 - It’s my winter-break packet. Social studies. Grandpa says if I do it here I don’t have to do it at home.
 - In 1928 the whole county voted. Yes or no, on a forest. On the land the loggers cut. And yes won.
-- The paper here said it was the first county forest in Wisconsin. Now it’s like a hundred and twenty-seven thousand acres. They voted for trees they’d never even get to cut. That’s on my worksheet.
+- The paper here said it was the first county forest in Wisconsin. Now it’s like a hundred and thirty thousand acres. They voted for trees they’d never even get to cut. That’s on my worksheet.
 - Trees take like sixty years. I’d be SEVENTY.
 - The bear man said his wood comes from up the county. So, from the forest. I told him it’s on my worksheet.
 - Her grandpa, with one stamp
 - I buy one stamp a day. Hello to the clerk, hello to whoever’s in line. Gets me out of the house.
 - He holds his one stamp up to the window light, as if checking it’s a good one, and it is.
-- Forty-one years at the paper mill. Now I’ve got time to stand in line. I like it, I found out.
+- Forty-one years at the sawmill south of town. Maple, mostly. Now I’ve got time to stand in line. I like it, I found out.
 - A woman writing Christmas cards
 - She writes one card at a time, from the front of her address book to the back, the same short line in each, by hand.
 - Before she seals each one she stops, and her lips move for a moment over the name. Then the next.
