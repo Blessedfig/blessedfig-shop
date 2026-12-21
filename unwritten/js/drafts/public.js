@@ -5,7 +5,7 @@
 // own ?draft= flag (then the testers' door stays, as before).
 (function () {
   if (typeof MODES === 'undefined' || !MODES.title || typeof extendMethod !== 'function') return;
-  const TESTER_LINES = { 'r16-story-shadow': 'THE PAGE OF BLANKS', 'r14-story-light': 'A BOOK ON THE TABLE' };
+  const TESTER_LINES = { 'r16-story-shadow': 'THE PAGE OF BLANKS', 'r14-story-light': 'A BOOK ON THE TABLE', 'r19-story-a': 'THE SECRET SHELF' };
   const hide = DRAFTS_PUBLIC.filter(id => id !== DRAFT_ON && TESTER_LINES[id]).map(id => TESTER_LINES[id]);
   if (!hide.length) return;
   extendMethod(MODES.title, 'enter', function (next) {

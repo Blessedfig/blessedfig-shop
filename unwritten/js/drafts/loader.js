@@ -55,7 +55,8 @@ const DRAFT_ON = (function () {
 // reaches the player in the town itself (no title-screen entry), keeps its own state in its own localStorage key tied
 // to the save, and never writes the game's save. The title-screen testers' doors they carry are hidden by public.js,
 // except when that same draft is opened by its own flag. Remove an id here to take it out of the public game again.
-const DRAFTS_PUBLIC = ['r12-world-inner', 'r16-story-shadow'];
+// Christian, Dec 21, 2026 ("yes" to proposals 134-139): the living town (r19-world-a) and the secret shelf (r19-story-a).
+const DRAFTS_PUBLIC = ['r12-world-inner', 'r16-story-shadow', 'r19-world-a', 'r19-story-a'];
 (function () {
   DRAFTS_PUBLIC.forEach(function (id) {
     if (id !== DRAFT_ON && Object.prototype.hasOwnProperty.call(DRAFTS, id)) document.write('<script src="js/drafts/' + id + '.js"><\/script>');
