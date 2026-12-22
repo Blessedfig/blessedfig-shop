@@ -766,13 +766,20 @@ function topicChip(s) {
   const t = state.topic && topicIn(s, state.topic);
   return t ? `<span class="chip">${esc(`${topicName(t)} · ${topicLine(t)}`)}</span>` : '';
 }
+// What a judgment rests on, and the fair case on the other side: both or neither, and each with its sources.
+function topicWhy(t) {
+  if (!t.why || !t.other) return '';
+  const part = (name, x) =>
+    `<li><b>${name}</b><p>${esc(x.text)}</p><p class="whysrc">Sources: ${x.src.map(u => `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(srcName(u))}</a>`).join(', ')}</p></li>`;
+  return `<details class="evwhy"><summary>Why we say so, and the other side</summary><ul>${part('What it rests on', t.why)}${part('The other side', t.other)}</ul></details>`;
+}
 function topicBox(s) {
   if (!s.topics) return '';
   return `<section class="agebox" aria-label="What's in it"><p class="eyebrow">What's in it</p>
       <ul class="topics">${s.topics
         .map(
           t =>
-            `<li><b>${esc(topicName(t))}</b> <span class="note">${esc(topicLine(t))}</span><br>${esc(t.note)}.${t.src ? ` <a href="${esc(t.src)}" rel="noopener">Source</a>` : ''}</li>`
+            `<li><b>${esc(topicName(t))}</b> <span class="note">${esc(topicLine(t))}</span><br>${esc(t.note)}.${t.src ? ` <a href="${esc(t.src)}" rel="noopener">Source</a>` : ''}${topicWhy(t)}</li>`
         )
         .join('')}</ul>
       <p class="note">From summaries and general knowledge, not a line-by-line read. ${TOPIC_LIMITS}</p></section>`;

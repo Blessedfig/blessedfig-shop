@@ -13,6 +13,9 @@ Each title has a list of topics, and every topic is written the same way:
     note     one line on what happens. Name what a character is only where the work or its maker does. Give an exact
              amount (one scene, one page) only where a source states it.
     src      a link, where there is one
+    why      what the judgment rests on: {"text": the scene, "src": [links]}
+    other    the fair case on the other side, in the words its own side would accept, in the same shape. Write both or
+             neither. When nobody serious disputes it, say so; do not invent a dispute.
     faiths   for the faith topic only: any of FAITHS, or an empty list for faith in God with no one religion
 
 Nothing here changes a grade or an age. The labels readers see are in guide-app/app.js (TOPICS, FAITHS).
@@ -42,6 +45,8 @@ def check(slug, topics):
         and t['note']
         and (t['topic'] == 'faith') == ('faiths' in t)
         and set(t.get('faiths', [])) <= FAITHS
+        and ('why' in t) == ('other' in t)
+        and all(t[k]['text'] and t[k]['src'] for k in ('why', 'other') if k in t)
         for t in topics
     )
     if not ok:
