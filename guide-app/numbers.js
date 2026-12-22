@@ -220,7 +220,7 @@
         <table class="nb-t">${erows.map(([k, g]) => `<tr><th>${lbl(+k)}</th><td>${gradeTile(toG(avg(g)), false)}</td><td class="nb-w">${bar(avg(g), 5, gcls(toG(avg(g))))}</td><td class="nb-n">${g.length} titles</td></tr>`).join('')}</table></section>`);
     }
     sec.push(
-      `<p class="note">Want the raw data? The <a href="/books/">Book Guide</a> has the whole catalog to download as a spreadsheet.</p>`
+      `<p class="note">Want the raw data? The <a href="/books/">Book Guide</a> has the whole catalog to download as a spreadsheet. <a href="/books/map/">Where the stories stand</a> puts every guide on a scatter plot.</p>`
     );
     return `<div class="stack numbers">${sec.join('')}</div>`;
   };

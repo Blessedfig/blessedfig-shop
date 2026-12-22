@@ -117,7 +117,7 @@
   "axes": [
    5,
    5,
-   6,
+   4,
    7
   ],
   "found": [
@@ -372,8 +372,8 @@
   ],
   "axes": [
    5,
-   4,
    6,
+   4,
    4
   ],
   "found": [
@@ -642,7 +642,7 @@
   "axes": [
    5,
    5,
-   6,
+   4,
    7
   ],
   "found": [
@@ -899,7 +899,7 @@
   "axes": [
    5,
    5,
-   6,
+   4,
    6
   ],
   "found": [
@@ -1156,7 +1156,7 @@
   "axes": [
    5,
    5,
-   6,
+   4,
    7
   ],
   "found": [
@@ -1419,8 +1419,8 @@
   ],
   "axes": [
    5,
-   6,
-   8,
+   4,
+   2,
    6
   ],
   "found": [
@@ -1510,10 +1510,10 @@
     "A Western carol outside Orthodox services, which have their own Nativity hymns."
    ],
    "Wiccan / Pagan": [
-    "B",
-    "Minor",
+    "C",
+    "Discuss",
     "A midwinter night of peace and a holy mother and child.",
-    "Christian devotion."
+    "It calls the child the Son of God and Lord, whose birth brings redeeming grace; wholly Christian devotion."
    ],
    "Scientologist": [
     "B",
@@ -1574,6 +1574,42 @@
     "Minor",
     "The Nativity and heavenly peace; soldiers sang it in the 1914 Christmas truce, a picture of the peace Anabaptists value.",
     "Little to raise."
+   ],
+   "Secular humanist": [
+    "D",
+    "Discuss",
+    "A beautiful piece of cultural heritage.",
+    "It calls the child the Son of God and Lord, whose birth brings redeeming grace. Secular humanism builds its ethics without the supernatural, so the message conflicts with it even where the art is loved."
+   ],
+   "Atheist": [
+    "D",
+    "Discuss",
+    "A beautiful piece of cultural heritage.",
+    "It calls the child the Son of God and Lord, whose birth brings redeeming grace, a belief atheists do not hold."
+   ],
+   "Agnostic": [
+    "C",
+    "Discuss",
+    "A beautiful piece of cultural heritage.",
+    "It calls the child the Son of God and Lord, whose birth brings redeeming grace, stated as certain; agnostics hold that such claims are not known."
+   ],
+   "Nothing in particular": [
+    "C",
+    "Discuss",
+    "A beautiful piece of cultural heritage.",
+    "It calls the child the Son of God and Lord, whose birth brings redeeming grace; a family with no religion may share it as tradition rather than belief."
+   ],
+   "Buddhist": [
+    "C",
+    "Discuss",
+    "Stillness, peace and a holy birth; many Hindu and Buddhist families respect Jesus.",
+    "It calls the child the Son of God and Lord, whose birth brings redeeming grace; Buddhism does not teach a creator God who saves."
+   ],
+   "Sikh": [
+    "C",
+    "Discuss",
+    "Stillness, peace and a holy birth; many Hindu and Buddhist families respect Jesus.",
+    "It calls the child the Son of God and Lord, whose birth brings redeeming grace; Sikh teaching holds that God is never born in human form."
    ]
   },
   "talk": {
@@ -1707,7 +1743,7 @@
   "axes": [
    5,
    5,
-   7,
+   3,
    7
   ],
   "found": [
@@ -1859,6 +1895,30 @@
     "Minor",
     "English words by John Sullivan Dwight, ordained a Unitarian minister in 1840 and an abolitionist; its verse on brotherhood and freedom fits UU justice principles, and UUA writers cherish it.",
     "Original sin and worship of Christ as Redeemer go beyond what many UUs affirm."
+   ],
+   "Secular humanist": [
+    "C",
+    "Discuss",
+    "Great music and a strong anti-slavery message.",
+    "It praises Jesus as the divine Redeemer from sin. Secular humanism builds its ethics without the supernatural, so the message conflicts with it even where the art is loved."
+   ],
+   "Atheist": [
+    "C",
+    "Discuss",
+    "Great music and a strong anti-slavery message.",
+    "It praises Jesus as the divine Redeemer from sin, a belief atheists do not hold."
+   ],
+   "Agnostic": [
+    "B",
+    "Discuss",
+    "Great music and a strong anti-slavery message.",
+    "It praises Jesus as the divine Redeemer from sin, stated as certain; agnostics hold that such claims are not known."
+   ],
+   "Nothing in particular": [
+    "B",
+    "Discuss",
+    "Great music and a strong anti-slavery message.",
+    "It praises Jesus as the divine Redeemer from sin; a family with no religion may share it as tradition rather than belief."
    ]
   },
   "talk": {
@@ -1984,8 +2044,8 @@
   ],
   "axes": [
    5,
-   6,
-   9,
+   4,
+   1,
    7
   ],
   "found": [
@@ -2137,6 +2197,42 @@
     "Minor",
     "Translated by Frederick Oakeley while an Anglican priest; a fixture of Lessons and Carols and Christmas services.",
     "Little to raise."
+   ],
+   "Secular humanist": [
+    "D",
+    "Discuss",
+    "Centuries-old music central to Western choral heritage.",
+    "It calls listeners to adore Jesus as God. Secular humanism builds its ethics without the supernatural, so the message conflicts with it even where the art is loved."
+   ],
+   "Atheist": [
+    "D",
+    "Discuss",
+    "Centuries-old music central to Western choral heritage.",
+    "It calls listeners to adore Jesus as God, a belief atheists do not hold."
+   ],
+   "Agnostic": [
+    "C",
+    "Discuss",
+    "Centuries-old music central to Western choral heritage.",
+    "It calls listeners to adore Jesus as God, stated as certain; agnostics hold that such claims are not known."
+   ],
+   "Nothing in particular": [
+    "C",
+    "Discuss",
+    "Centuries-old music central to Western choral heritage.",
+    "It calls listeners to adore Jesus as God; a family with no religion may share it as tradition rather than belief."
+   ],
+   "Buddhist": [
+    "C",
+    "Discuss",
+    "Joyful devotion; many Hindu and Buddhist families respect Jesus.",
+    "It calls listeners to adore Jesus as God; Buddhism does not teach a creator God who saves."
+   ],
+   "Sikh": [
+    "C",
+    "Discuss",
+    "Joyful devotion; many Hindu and Buddhist families respect Jesus.",
+    "It calls listeners to adore Jesus as God; Sikh teaching holds that God is never born in human form."
    ]
   },
   "talk": {
@@ -2258,8 +2354,8 @@
   ],
   "axes": [
    5,
-   6,
-   8,
+   4,
+   2,
    7
   ],
   "found": [
@@ -2353,10 +2449,10 @@
     "A Protestant hymn outside Orthodox worship."
    ],
    "Wiccan / Pagan": [
-    "B",
-    "Minor",
+    "C",
+    "Discuss",
     "Nature joining in the celebration.",
-    "Christian worship that speaks of the earth under a curse."
+    "It praises Jesus as Lord and King over the earth; wholly Christian devotion."
    ],
    "Scientologist": [
     "B",
@@ -2405,6 +2501,42 @@
     "Discuss",
     "Built on Psalm 98, a psalm sung in Jewish Friday-night worship.",
     "Rereads the psalm as about Jesus; a Christian hymn, and families decide how to share it."
+   ],
+   "Secular humanist": [
+    "D",
+    "Discuss",
+    "Rousing, much-loved music.",
+    "It praises Jesus as Lord and King over the earth. Secular humanism builds its ethics without the supernatural, so the message conflicts with it even where the art is loved."
+   ],
+   "Atheist": [
+    "D",
+    "Discuss",
+    "Rousing, much-loved music.",
+    "It praises Jesus as Lord and King over the earth, a belief atheists do not hold."
+   ],
+   "Agnostic": [
+    "C",
+    "Discuss",
+    "Rousing, much-loved music.",
+    "It praises Jesus as Lord and King over the earth, stated as certain; agnostics hold that such claims are not known."
+   ],
+   "Nothing in particular": [
+    "C",
+    "Discuss",
+    "Rousing, much-loved music.",
+    "It praises Jesus as Lord and King over the earth; a family with no religion may share it as tradition rather than belief."
+   ],
+   "Buddhist": [
+    "C",
+    "Discuss",
+    "Joyful praise and nature rejoicing.",
+    "It praises Jesus as Lord and King over the earth; Buddhism does not teach a creator God who saves."
+   ],
+   "Sikh": [
+    "C",
+    "Discuss",
+    "Joyful praise and nature rejoicing.",
+    "It praises Jesus as Lord and King over the earth; Sikh teaching holds that God is never born in human form."
    ]
   },
   "talk": {
@@ -2530,8 +2662,8 @@
   ],
   "axes": [
    5,
-   6,
-   8,
+   4,
+   2,
    7
   ],
   "found": [
@@ -2679,6 +2811,42 @@
     "Minor",
     "Wesley was an Anglican priest, and it closes the King's College Nine Lessons and Carols.",
     "Little to raise."
+   ],
+   "Secular humanist": [
+    "D",
+    "Discuss",
+    "Rousing music and a key piece of English choral tradition.",
+    "It calls Jesus God in human form, born to give people new life. Secular humanism builds its ethics without the supernatural, so the message conflicts with it even where the art is loved."
+   ],
+   "Atheist": [
+    "D",
+    "Discuss",
+    "Rousing music and a key piece of English choral tradition.",
+    "It calls Jesus God in human form, born to give people new life, a belief atheists do not hold."
+   ],
+   "Agnostic": [
+    "C",
+    "Discuss",
+    "Rousing music and a key piece of English choral tradition.",
+    "It calls Jesus God in human form, born to give people new life, stated as certain; agnostics hold that such claims are not known."
+   ],
+   "Nothing in particular": [
+    "C",
+    "Discuss",
+    "Rousing music and a key piece of English choral tradition.",
+    "It calls Jesus God in human form, born to give people new life; a family with no religion may share it as tradition rather than belief."
+   ],
+   "Buddhist": [
+    "C",
+    "Discuss",
+    "Joyful devotion; many Hindu and Buddhist families respect Jesus.",
+    "It calls Jesus God in human form, born to give people new life; Buddhism does not teach a creator God who saves."
+   ],
+   "Sikh": [
+    "C",
+    "Discuss",
+    "Joyful devotion; many Hindu and Buddhist families respect Jesus.",
+    "It calls Jesus God in human form, born to give people new life; Sikh teaching holds that God is never born in human form."
    ]
   },
   "talk": {
@@ -2800,8 +2968,8 @@
   ],
   "axes": [
    5,
-   6,
-   8,
+   4,
+   2,
    7
   ],
   "found": [
@@ -2888,10 +3056,10 @@
     "A Western picture of a stable rather than the cave of the icons."
    ],
    "Wiccan / Pagan": [
-    "B",
-    "Minor",
+    "C",
+    "Discuss",
     "Animals and stars on a midwinter night.",
-    "Christian prayer."
+    "It is a prayer asking Jesus to stay near and bring children to heaven; wholly Christian devotion."
    ],
    "Scientologist": [
     "B",
@@ -2946,6 +3114,42 @@
     "Minor",
     "First printed in a hymnal in a Philadelphia Lutheran children's book (1885); a Sunday-school favorite.",
     "The old credit to Martin Luther is a legend."
+   ],
+   "Secular humanist": [
+    "D",
+    "Discuss",
+    "A sweet lullaby children love.",
+    "It is a prayer asking Jesus to stay near and bring children to heaven. Secular humanism builds its ethics without the supernatural, so the message conflicts with it even where the art is loved."
+   ],
+   "Atheist": [
+    "D",
+    "Discuss",
+    "A sweet lullaby children love.",
+    "It is a prayer asking Jesus to stay near and bring children to heaven, a belief atheists do not hold."
+   ],
+   "Agnostic": [
+    "C",
+    "Discuss",
+    "A sweet lullaby children love.",
+    "It is a prayer asking Jesus to stay near and bring children to heaven, stated as certain; agnostics hold that such claims are not known."
+   ],
+   "Nothing in particular": [
+    "C",
+    "Discuss",
+    "A sweet lullaby children love.",
+    "It is a prayer asking Jesus to stay near and bring children to heaven; a family with no religion may share it as tradition rather than belief."
+   ],
+   "Buddhist": [
+    "C",
+    "Discuss",
+    "A gentle holy birth; many Hindu and Buddhist families respect Jesus.",
+    "It is a prayer asking Jesus to stay near and bring children to heaven; Buddhism does not teach a creator God who saves."
+   ],
+   "Sikh": [
+    "C",
+    "Discuss",
+    "A gentle holy birth; many Hindu and Buddhist families respect Jesus.",
+    "It is a prayer asking Jesus to stay near and bring children to heaven; Sikh teaching holds that God is never born in human form."
    ]
   },
   "talk": {
@@ -3068,8 +3272,8 @@
   ],
   "axes": [
    5,
-   6,
-   7,
+   4,
+   3,
    6
   ],
   "found": [
@@ -3234,6 +3438,42 @@
     "Discuss",
     "Jesus healing the sick and the blind, which Christian Science holds up as the model for healing today.",
     "Christian Science teaches Jesus is the Son of God, not God; the song's closing claim goes past that."
+   ],
+   "Secular humanist": [
+    "D",
+    "Discuss",
+    "A moving tune; a parent wondering about a child's future.",
+    "It calls Jesus Lord and God, who came to save. Secular humanism builds its ethics without the supernatural, so the message conflicts with it even where the art is loved."
+   ],
+   "Atheist": [
+    "D",
+    "Discuss",
+    "A moving tune; a parent wondering about a child's future.",
+    "It calls Jesus Lord and God, who came to save, a belief atheists do not hold."
+   ],
+   "Agnostic": [
+    "C",
+    "Discuss",
+    "A moving tune; a parent wondering about a child's future.",
+    "It calls Jesus Lord and God, who came to save, stated as certain; agnostics hold that such claims are not known."
+   ],
+   "Nothing in particular": [
+    "C",
+    "Discuss",
+    "A moving tune; a parent wondering about a child's future.",
+    "It calls Jesus Lord and God, who came to save; a family with no religion may share it as tradition rather than belief."
+   ],
+   "Buddhist": [
+    "C",
+    "Discuss",
+    "Wonder at a holy child; many Hindu and Buddhist families respect Jesus.",
+    "It calls Jesus Lord and God, who came to save; Buddhism does not teach a creator God who saves."
+   ],
+   "Sikh": [
+    "C",
+    "Discuss",
+    "Wonder at a holy child; many Hindu and Buddhist families respect Jesus.",
+    "It calls Jesus Lord and God, who came to save; Sikh teaching holds that God is never born in human form."
    ]
   },
   "talk": {
@@ -3363,7 +3603,7 @@
   "axes": [
    4,
    5,
-   7,
+   3,
    6
   ],
   "found": [
@@ -3651,7 +3891,7 @@
   "axes": [
    6,
    5,
-   6,
+   4,
    6
   ],
   "found": [

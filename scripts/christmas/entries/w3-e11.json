@@ -106,8 +106,8 @@
   ],
   "axes": [
    5,
-   6,
-   7,
+   4,
+   3,
    8
   ],
   "found": [
@@ -366,7 +366,7 @@
   "axes": [
    5,
    5,
-   6,
+   4,
    6
   ],
   "found": [
@@ -895,7 +895,7 @@
   ],
   "axes": [
    5,
-   4,
+   6,
    5,
    7
   ],
@@ -1161,7 +1161,7 @@
   "axes": [
    5,
    5,
-   4,
+   6,
    3
   ],
   "found": [
@@ -1441,8 +1441,8 @@
   ],
   "axes": [
    5,
-   4,
-   4,
+   6,
+   6,
    4
   ],
   "found": [
@@ -1707,8 +1707,8 @@
   ],
   "axes": [
    5,
-   4,
-   4,
+   6,
+   6,
    4
   ],
   "found": [
@@ -1963,8 +1963,8 @@
   ],
   "axes": [
    5,
-   6,
-   7,
+   4,
+   3,
    9
   ],
   "found": [
@@ -2113,6 +2113,42 @@
     "Minor",
     "States the gospel clearly (birth, cross, return) and is used by worship teams.",
     "Little to raise."
+   ],
+   "Secular humanist": [
+    "D",
+    "Discuss",
+    "An uplifting tune about hope in dark times.",
+    "It worships Jesus as the Savior who died on the cross and will return. Secular humanism builds its ethics without the supernatural, so the message conflicts with it even where the art is loved."
+   ],
+   "Atheist": [
+    "D",
+    "Discuss",
+    "An uplifting tune about hope in dark times.",
+    "It worships Jesus as the Savior who died on the cross and will return, a belief atheists do not hold."
+   ],
+   "Agnostic": [
+    "C",
+    "Discuss",
+    "An uplifting tune about hope in dark times.",
+    "It worships Jesus as the Savior who died on the cross and will return, stated as certain; agnostics hold that such claims are not known."
+   ],
+   "Nothing in particular": [
+    "C",
+    "Discuss",
+    "An uplifting tune about hope in dark times.",
+    "It worships Jesus as the Savior who died on the cross and will return; a family with no religion may share it as tradition rather than belief."
+   ],
+   "Buddhist": [
+    "C",
+    "Discuss",
+    "Light over darkness, a theme shared with many traditions.",
+    "It worships Jesus as the Savior who died on the cross and will return; Buddhism does not teach a creator God who saves."
+   ],
+   "Sikh": [
+    "C",
+    "Discuss",
+    "Light over darkness, a theme shared with many traditions.",
+    "It worships Jesus as the Savior who died on the cross and will return; Sikh teaching holds that God is never born in human form."
    ]
   },
   "talk": {

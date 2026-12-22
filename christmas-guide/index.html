@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -18,10 +18,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Boldonse&family=Work+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap">
-
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Source+Sans+3:wght@400;600;700&display=swap">
-
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="/helper/helper.css">
 <script src="/helper/helper.js" defer></script>
 <script src="about.js" defer></script><style>.brand,h1{text-transform:none!important;letter-spacing:0!important}h1{text-shadow:none!important}</style>
@@ -49,7 +46,7 @@
     </nav>
   </div>
 </header>
-<main class="wrap" id="app"><div class="mload" role="status"><h1>Goose Goose's Christmas List</h1><p class="lede">Books, films, TV, songs and shows for the season: what each one teaches, before your family reads or watches it.</p><p class="whatis">Every title is described the same way for everyone: what it holds up as good, what it pushes against, and what's on the page. Pick your family's tradition if you'd like a grade. <a href="#about">About this guide</a></p><div class="bar" aria-hidden="true"><i id="mload-bar"></i></div><p class="note">Loading the Christmas titles and their grades: <span id="mload-pct">0%</span>. The first visit takes a little while on a phone; after that it opens quickly.</p></div></main>
+<main class="wrap" id="app"><div class="mload" role="status"><h1>Goose Goose's Christmas List</h1><p class="lede">Books, films, TV, songs and shows for the season: what each one teaches, before your family reads or watches it.</p><p class="whatis">Every title is described the same way for everyone: what it holds up as good, what it pushes against, and what's on the page. Pick your family's tradition if you'd like a grade. <a href="#about">About this guide</a></p><div class="bar" aria-hidden="true"><i id="mload-bar"></i></div><p class="note">Loading the Christmas titles and their grades: <span id="mload-pct">0%</span></p></div></main>
 <aside class="mshelf" aria-label="Find them on the shelf"><h2>Find them on the shelf</h2><p>The Blessed Fig Tree, 800 5th Ave, Antigo, keeps Christmas books new and used, from board books to old illustrated editions. Bring a list from this guide, or ask us about any title. Not on the shelf? We special-order it; special orders are paid up front. Call or text <a href="tel:+17156280468">715-628-0468</a>. <a href="../#visit">Hours and directions</a> · <a href="../book-guide/">How to date and value an old copy</a></p></aside><footer class="wrap" id="foot"></footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
@@ -58,7 +55,8 @@
 window.GUIDE = {
   storage: { key: "xwg-state2", inherit: "cwg-state2" },
   words: { item: "title", items: "titles", Item: "Title", Items: "Titles", kind: "Christmas title", kinds: "Christmas titles" },
-  loadingSizes: { "data.slim.json": 5961368, "realign.slim.json": 30528 },
+  entryFiles: true, // each title opens from series/<id>.json (scripts/guide_slim.py)
+  loadingSizes: { "data.slim.json": 1990774, "realign.slim.json": 5190, "data.json": 6039609, "realign.json": 30528 },
   startHero: "",
   publishersInSubline: false,
   findLabelClass: "fam-ask",
@@ -87,7 +85,7 @@ window.GUIDE = {
     labelSummaries: "Built from the work's well-known plot, publisher and studio information, encyclopedias, parent guides and reviews. It was not reread or rewatched for the entry.",
     labelFull: "Checked against the full work and signed off by a reviewer.",
     sources: "The works themselves, Open Library, Project Gutenberg, Wikipedia, official ratings, parent guides and reviews.",
-    dataCredit: "Open Library, Project Gutenberg, Wikipedia",
+    dataCredit: "Open Library, Project Gutenberg, Wikipedia. Posters and covers belong to their studios and publishers and are shown small, beside our reviews; to have one taken down, call the shop at 715-628-0468",
   },
   previewSources: {
     gutenberg: v => ['Read the whole text free', v.note || 'On Project Gutenberg, the free library of public-domain books'],
