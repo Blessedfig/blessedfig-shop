@@ -90,7 +90,7 @@ cv.addEventListener('pointerdown', e => {
       }
     } else {
       const i = Math.floor((y - 137) / 14);
-      if (x >= SW / 2 - 56 && x < SW / 2 + 96 && i >= 0 && i < T.opts.length) {
+      if (x >= SW / 2 - 56 && x < SW / 2 + 96 && i >= 0 && T.opts && i < T.opts.length) {
         T.sel = i;
         act = true;
       }

@@ -42,6 +42,7 @@ function outOwn(b) {
   v =
     !!(b.poly && b.poly.length >= 3) &&
     !b.landmark &&
+    !(b.style && b.style.canopyOnly) && // game bots round 21 (GIS): a pump canopy is a roof on posts, never a shed
     !roomSkip(b) &&
     !(b.name && ROOM_HOOK[b.name]) &&
     !(b.addr && ROOM_HOOK[b.addr]) &&

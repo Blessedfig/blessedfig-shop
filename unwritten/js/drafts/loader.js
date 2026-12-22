@@ -43,6 +43,8 @@ const DRAFTS = {
   'r18-story-b': 'Round 18 winner, Stories within: the do-over, the light on the sled hill (Story Weaver Light)',
   'r19-world-a': 'Round 19 winner, World of Antigo: the living town, who is out, where and when, as lived (World Builder Inner)',
   'r19-story-a': 'Round 19 winner, Stories within: the secret shelf at the library, THE FEW (Story Weaver Shadow)',
+  'r21-world-a': 'Round 21 winner, World of Antigo: a December weeknight on the 1000 block of Third Avenue (World Builder Outer)',
+  'r21-story-b': 'Round 21 winner, Stories within: SAME AGAIN, the bestseller at the post office (Story Weaver Shadow)',
 };
 const DRAFT_ON = (function () {
   const id = new URLSearchParams(location.search).get('draft');
