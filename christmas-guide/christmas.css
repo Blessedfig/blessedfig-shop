@@ -54,6 +54,23 @@ header.mast .brand {
 header.mast::before {
   background: var(--berry) !important;
 }
+/* Explore menu: green on the white menu card (the header's cream link colour stops at the menu), and a clear open state */
+header.mast .menu-list a {
+  color: var(--accent) !important;
+}
+header.mast .menu-list a:hover,
+header.mast .menu-list a:focus-visible {
+  background: var(--accent-soft);
+}
+header.mast .menu-list a[aria-current='page'] {
+  background: var(--accent);
+  color: #f6f1e4 !important;
+}
+header.mast details.menu[open] > summary,
+header.mast details.menu > summary[aria-current='page'] {
+  background: var(--cream);
+  color: var(--accent) !important;
+}
 /* a string of lights hung under the header; it scrolls away with the page, so it never covers the text */
 main.wrap::before {
   content: '';
