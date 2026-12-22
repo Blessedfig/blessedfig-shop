@@ -9,4 +9,5 @@ Christian: "begin an alternative to manga page for the classics. So similar in a
   talk {group or frame: question}.
 - Groups: CH = 15 Christian traditions incl. Historically Black Protestant; PR = Mainline progressive Protestant, Reform Jewish, Unitarian Universalist, Secular progressive;
   JW = Orthodox + Conservative Jewish; MU = Muslim; DH = Hindu, Buddhist, Sikh, Shinto; SE = Secular humanist, Atheist, Agnostic, Nothing in particular.
+- Grade what the work says against what the tradition teaches, never the music, art, fame or heritage. A hymn, prayer or service of one faith is graded by its worship: nonreligious frames D (C if it also carries a strong human message), and each of the four SE frames gets its own reason.
 - House rules: neutral words, grade the message (not intensity), quotes under 15 words, no critical-theory framing, evenhanded.
