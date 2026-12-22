@@ -2,7 +2,7 @@
 """Add per-series lens corrections (scripts/manga/lens_fixes.json) to manga-guide/realign.json as 'lens_fixes'.
 The page applies them at load time (applyRealign), after deep entries replace quick reads; data.json is never edited.
 Dec 5, 2026: the Naturalism audit (/home/claude/audits/manga_naturalism.md): 56 drops, 7 stance/strength fixes.
-Re-run after deep/realign/merge.py, then scripts/manga_slim.py."""
+Re-run after deep/realign/merge.py, then scripts/guide_slim.py."""
 
 import json
 import os

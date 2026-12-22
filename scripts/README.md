@@ -6,6 +6,7 @@ committed. Every script is safe to re-run. `build.sh` runs the common ones by na
 ```sh
 scripts/build.sh classics   # classics-guide/*.json from scripts/classics/entries
 scripts/build.sh school     # school-guide/*.json from the classics entries it covers
+scripts/build.sh christmas  # christmas-guide/*.json from scripts/christmas/entries, with pictures from pictures.json
 scripts/build.sh catalog    # books/ (the Book Guide and its map) from every guide's data
 scripts/build.sh manga      # lens corrections into manga-guide/realign.json, then the small first-load copies
 scripts/build.sh reorder    # the manga reorder list by tradition (CSV files for the ordering sheet)
@@ -25,7 +26,7 @@ a change there reaches every guide with no build step (see [guide-app/README.md]
 | `map_build.py` | `books/map/map.json`, where every reviewed title sits by worldview, for the scatter plots |
 | `technopuritan.py` | An estimated Techno-Puritan grade for every graded series |
 | `manga_lens_fixes.py` | Per-series lens corrections from `manga/lens_fixes.json`, run after the realign merge |
-| `manga_slim.py` | Small first-load copies of the manga catalog |
+| `guide_slim.py` | Small first-load copies of the manga and Christmas catalogs, and one write-up file per title |
 | `manga_cast.py`, `manga_creators.py` | The "Who's who" cast lists, and the creator's own words shown beside the grades |
 | `manga_reorder/` | The reorder list by tradition, for ordering stock from direct suppliers |
 | `top500_merge.py` | A ranked selection list of school-age books for future guides |

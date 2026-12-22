@@ -52,6 +52,12 @@ if _opt('--out'):
 CG.mkdir(exist_ok=True)
 CACHE = ROOT / 'scripts' / 'classics' / 'olcache.json'
 OFFLINE = '--offline' in sys.argv
+# Pictures for titles Open Library has no cover for (films, carols...): {slug: {url, credit, page}}. Deleting a line
+# takes that picture off the site at the next build.
+PICTURES = json.loads((ROOT / _opt('--pictures')).read_text(encoding='utf-8')) if _opt('--pictures') else {}
+# What the makers said they were after, researched apart from the write-ups: {slug: {text, url}}, or {none: true} where a
+# search found no statement. A line here replaces the entry's own author_intent.
+INTENT = json.loads((ROOT / _opt('--intent')).read_text(encoding='utf-8')) if _opt('--intent') else {}
 
 GROUPS = {
     'CH': [
@@ -326,6 +332,9 @@ def main():
         cover = COVER_FIX.get(e['title']) or (
             f'https://covers.openlibrary.org/b/id/{ol["cover_i"]}-M.jpg' if ol.get('cover_i') else None
         )
+        picture = PICTURES.get(e['slug'])
+        if picture:
+            cover = picture['url']
         series.append(
             {
                 'id': e['id'],
@@ -361,7 +370,7 @@ def main():
                     if e.get('rating')
                     else None
                 ),
-                'intent': e.get('author_intent'),
+                'intent': INTENT.get(e['slug']) or e.get('author_intent'),
                 'turns': e.get('turns'),  # where minds change (Dec 12): who, from, to, trigger, pace, by, lasts
                 'entry': entry,
                 'lang': e.get('lang'),
@@ -369,6 +378,7 @@ def main():
                 'ol': ol.get('key'),
                 'wiki': next((s for s in e.get('sources', []) if 'wikipedia.org' in s), None),
                 'grades': GRADES.get(e['slug']),
+                **({'picture': [picture['credit'], picture['page']]} if picture else {}),
                 'kind': e.get('kind') or e['_kind'],
             }
         )
