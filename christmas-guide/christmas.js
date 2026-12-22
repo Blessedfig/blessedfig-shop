@@ -198,7 +198,9 @@
         : '';
       // where minds change; nothing until the title's own file is in, or for a song, stage show or game with none
       const turns =
-        Array.isArray(s.turns) && (s.turns.length || !/^(song|stage|game)$/.test(s.kind)) ? turnsBlock(s) : '';
+        Array.isArray(s.turns) && (s.turns.length || !/^(song|stage|game)$/.test(s.kind))
+          ? turnsBlock(s)
+          : '';
       const i = body.indexOf('<section class="fnbox"');
       const add = intent + turns;
       if (add) body = i >= 0 ? body.slice(0, i) + add + body.slice(i) : body + add;
