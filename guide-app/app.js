@@ -492,6 +492,9 @@ const PLAIN = {
   Islamic: 'Islamic ideas',
 };
 const plain = l => PLAIN[l.lens] || (l.label || l.lens || '').toLowerCase();
+// Hard words: tap or hover for a plain meaning (guide-app/words.js). Plain text if that file is missing.
+const T = (n, shown) => (window.term ? term(n, shown) : esc(shown == null ? n : shown));
+const DEF = t => (window.defineIn ? defineIn(t) : esc(t));
 function ideasLine(e) {
   const ls = (e && e.lenses) || [],
     by = k => ls.filter(l => stanceKey(l.stance) === k).sort((a, b) => (b.strength || 0) - (a.strength || 0));
@@ -531,7 +534,7 @@ const pushBar = m =>
 const mfLine = (s, size = 'sm') => {
   const m = mainFn(s.entry);
   return m
-    ? `<div class="mf ${size} k-${m.k}"><span class="verb">${VERB[m.k]}</span><span class="idea" title="${esc(m.label)}">${esc(PLAIN_CAP(m.lens))}</span></div>`
+    ? `<div class="mf ${size} k-${m.k}"><span class="verb">${VERB[m.k]}</span><span class="idea" title="${esc(m.label)}">${size === 'lg' ? T(m.lens, PLAIN_CAP(m.lens)) : esc(PLAIN_CAP(m.lens))}</span></div>`
     : '';
 };
 const coverGrade = (s, tile, cls = 'cover', size = 'small') =>
@@ -953,7 +956,7 @@ const EXPLORE = [
     'Family match quiz',
     `Answer a few questions (or all of them) and get ${WORD.kinds} ranked for your family.`,
   ],
-  ['#explained', 'Glossary', 'Every tradition, philosophy and culture in plain words.'],
+  ['#explained', 'Glossary', 'Every tradition, philosophy, culture and hard word in plain words.'],
   [
     '#numbers',
     'By the numbers',
@@ -1366,6 +1369,7 @@ function viewIdeas() {
       <label for="isort">Sort by<select id="isort">${IDEA_SORTS.map(([k, l]) => `<option value="${k}" ${key === k ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
       <label for="idir">Stance<select id="idir">${IDEA_DIRS.map(([k, l]) => `<option value="${k}" ${dir === k ? 'selected' : ''}>${l} (${k ? cnt(k) : all.length})</option>`).join('')}</select></label>
       ${key === 'grade' ? `<label for="profile4">Grades for${profileSelect('profile4', p)}</label>` : ''}</div></div>
+    ${(d => (d ? `<p class="lensdef"><b>${esc(state.idea)}</b> in plain words: ${esc(d.d)} <a href="#explained-l-${tslug(d.t)}">More in the glossary</a></p>` : ''))(window.wordDef && wordDef(state.idea))}
     <p class="note" aria-live="polite" style="margin:0">${rows.length} of ${all.length} ${WORD.items}${dir ? ' · ' + esc(IDEA_DIRS.find(([k]) => k === dir)[1].toLowerCase()) + ' only' : ''}</p>
     <div class="list">${rows.map(({ s, l, c }) => row(s, gradeTile(c, false, 'lg'), `<div class="sub" style="margin-top:4px">${esc(l.label)}: strength ${l.strength} / 10, ${esc(l.stance.toLowerCase())}</div>`, mine(s))).join('') || `<p class="empty">${all.length ? 'No ' + WORD.items + ' take this stance on it yet.' : 'No analyzed ' + WORD.items + ' engage this one yet.'}</p>`}</div>
     <p class="note">Only analyzed ${WORD.items} appear. The list of philosophies will keep growing.</p></div>`;
@@ -1729,20 +1733,20 @@ function viewSeries(s) {
     const per = (d.personified || []).slice(0, 5);
     if (m || e.life_message)
       h += `<section class="fnbox"><span class="eyebrow">Its main function as a vehicle for ideas</span>
-      ${m ? mfLine(s, 'lg') + pushBar(m) + `<p class="how">${d.style ? `How it pushes: <b>${esc(d.style)}</b>. ` : ''}${d.opposing_views && OVW[d.opposing_views] ? `Opposing views get ${OVW[d.opposing_views]} hearing.` : ''}</p>` : ''}
-      ${e.life_message ? `<p class="message">${esc(e.life_message)}</p>` : ''}
+      ${m ? mfLine(s, 'lg') + pushBar(m) + `<p class="how">${d.style ? `How it pushes: <b>${T(d.style)}</b>. ` : ''}${d.opposing_views && OVW[d.opposing_views] ? `Opposing views get ${DEF(OVW[d.opposing_views])} hearing.` : ''}</p>` : ''}
+      ${e.life_message ? `<p class="message">${DEF(e.life_message)}</p>` : ''}
       ${
         others.length
           ? `<div class="carry"><span class="eyebrow">Also carries</span>${others
               .map(l => {
                 const k = dirOf(l.stance);
-                return `<span class="tagk k-${k}" title="${esc(l.label || l.lens)}">${k === 'for' ? 'For' : 'Against'}: ${esc(PLAIN[l.lens] || l.lens)}</span>`;
+                return `<span class="tagk k-${k}" title="${esc(l.label || l.lens)}">${k === 'for' ? 'For' : 'Against'}: ${T(l.lens, PLAIN[l.lens] || l.lens)}</span>`;
               })
               .join('')}</div>`
           : ''
       }
       ${evBlock(e)}
-      ${per.length ? `<div class="scroll"><table><thead><tr><th>Who carries each idea</th><th>Idea</th><th>Role</th></tr></thead><tbody>${per.map(x => `<tr><td><b>${esc(x.character)}</b></td><td>${esc(x.ideology)}</td><td>${esc(x.role)}${x.treatment ? `, drawn ${esc(String(x.treatment).toLowerCase())}` : ''}</td></tr>`).join('')}</tbody></table></div>` : ''}
+      ${per.length ? `<div class="scroll"><table><thead><tr><th>Who carries each idea</th><th>Idea</th><th>Role</th></tr></thead><tbody>${per.map(x => `<tr><td><b>${esc(x.character)}</b></td><td>${DEF(x.ideology)}</td><td>${esc(x.role)}${x.treatment ? `, drawn ${esc(String(x.treatment).toLowerCase())}` : ''}</td></tr>`).join('')}</tbody></table></div>` : ''}
       ${s.hope ? `<div class="olrow" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:.9rem;color:var(--muted)">${outlookChip(s)}<span>${esc(HOPE[s.hope][1])}${s.hopeEst ? ' Estimated from the analysis; not yet checked by hand.' : ''}</span></div>` : ''}</section>`;
   }
   if (s.warning)
@@ -1752,7 +1756,7 @@ function viewSeries(s) {
     h += `<section class="verdict${p ? '' : ' nop'}">${fit ? gradeTile(fit.g, fit.prov, 'lg') : p ? gradeTile(null, false, 'lg') : ''}<div class="stack" style="gap:6px;min-width:0">
       <label class="eyebrow" for="profile2">${p ? 'Grade for' : 'Grade for your family (optional)'}</label>${profileSelect('profile2', p)}
       <p>${fit ? `<b>${GRADE_TEXT[fit.g][0]}.</b> ${esc(GRADE_TEXT[fit.g][1])}.${fit.range ? ` Christian traditions range ${fit.range}.` : ''}${fit.prov ? ' Provisional grade.' : ''}` : p ? 'This tradition has not been graded for this ' + WORD.item + ' yet.' : 'You do not need to pick a tradition. Everything above describes this ' + WORD.item + ' the same way for every reader. Pick one only if you want a grade from your family\u2019s point of view, or <a href="#" data-open="How every tradition grades it">see how all ' + e.frames.length + ' traditions grade it</a>.'}</p></div>
-      ${fit ? `<div class="why vwhy"><span><b>What fits your tradition:</b> ${esc(fit.f.aligns)}</span><span><b>What may concern:</b> ${esc(fit.f.concerns)}</span></div>` : ''}</section>
+      ${fit ? `<div class="why vwhy"><span><b>What fits your tradition:</b> ${DEF(fit.f.aligns)}</span><span><b>What may concern:</b> ${DEF(fit.f.concerns)}</span></div>` : ''}</section>
       <section class="agebox" aria-label="Age and content"><p class="chips"><span class="eyebrow" style="align-self:center;margin-right:4px">Age and content</span>${bandChip(s)}${pubChip(s)}${mcChip(s)}${confChip(s)}</p>
       ${contentNotes(e)}<p>${pubLine(s)}</p></section>`;
   }
@@ -1770,10 +1774,10 @@ function viewSeries(s) {
         )
         .map(
           l =>
-            `${gradeTile(closeness(l), false, 'sm')}<span>${esc(l.label)}<div class="note" style="font-size:.8rem">${esc(stanceKey(l.stance))}</div></span><span class="b"><span style="width:${(l.strength || 0) * 10}%"></span></span><span class="v">${l.strength}</span>${lensArg(l)}`
+            `${gradeTile(closeness(l), false, 'sm')}<span>${T(l.lens, l.label)}<div class="note" style="font-size:.8rem">${esc(stanceKey(l.stance))}</div></span><span class="b"><span style="width:${(l.strength || 0) * 10}%"></span></span><span class="v">${l.strength}</span>${lensArg(l)}`
         )
         .join('')}</div>
-      <p class="note">S means the story strongly affirms the idea, C means it explores it, D or F means it critiques it.</p>`
+      <p class="note">S means the story strongly affirms the idea, C means it explores it, D or F means it critiques it. Tap a dotted word for what it means, or see <a href="#explained-words">every hard word in plain English</a>.</p>`
     );
     if (e.delivery) {
       const d = e.delivery,
@@ -1792,9 +1796,9 @@ function viewSeries(s) {
       h += sect(
         'How the message is delivered',
         `${esc(d.style)}, preachiness ${esc(d.preachiness)} / 10${d.opposing_views ? `, opposing views: ${esc(d.opposing_views.toLowerCase())}` : ''}`,
-        `<p><b>${esc(d.style)}:</b> ${esc(ST[d.style] || '')}. The story ${esc(OV[d.opposing_views] || 'has not been checked for how it treats opposing views')}.</p>
+        `<p><b>${T(d.style)}:</b> ${esc(ST[d.style] || '')}. The story ${esc(OV[d.opposing_views] || 'has not been checked for how it treats opposing views')}.</p>
         ${d.note ? `<p>${esc(d.note)}</p>` : ''}
-        ${(d.personified || []).length ? `<h3>Ideas given a face</h3><div class="scroll"><table><thead><tr><th>Character</th><th>Stands for</th><th>Role</th><th>Drawn</th></tr></thead><tbody>${d.personified.map(x => `<tr><td>${esc(x.character)}</td><td>${esc(x.ideology)}</td><td>${esc(x.role)}</td><td>${esc(x.treatment)}</td></tr>`).join('')}</tbody></table></div>` : ''}
+        ${(d.personified || []).length ? `<h3>Ideas given a face</h3><div class="scroll"><table><thead><tr><th>Character</th><th>Stands for</th><th>Role</th><th>Drawn</th></tr></thead><tbody>${d.personified.map(x => `<tr><td>${esc(x.character)}</td><td>${DEF(x.ideology)}</td><td>${esc(x.role)}</td><td>${esc(x.treatment)}</td></tr>`).join('')}</tbody></table></div>` : ''}
         ${d.evidence ? `<p class="note">Evidence: ${esc(d.evidence)}</p>` : ''}
         <p class="note">"Strawman" means the other side's view is shown only through hateful or foolish characters and never in its best form. We use "Heavy-handed" or "Strawman" only when a review or summary supports it. Anything marked "not yet checked" comes from general knowledge and is our default until someone reads the ${WORD.item}.</p>`
       );
@@ -1819,7 +1823,7 @@ function viewSeries(s) {
       ${e.frames
         .map(f => {
           const g = provisional(f);
-          return `<tr><td>${esc(f.frame)}${f.legacy ? '<div class="note" style="font-size:.8rem">Older combined grade</div>' : ''}</td><td>${gradeTile(g.g, g.prov, 'sm')}</td><td data-l="Depiction concern">${esc(f.weight || '')}</td><td data-l="What fits">${esc(f.aligns)}</td><td data-l="What may concern">${esc(f.concerns)}</td></tr>`;
+          return `<tr><td>${esc(f.frame)}${f.legacy ? '<div class="note" style="font-size:.8rem">Older combined grade</div>' : ''}</td><td>${gradeTile(g.g, g.prov, 'sm')}</td><td data-l="Depiction concern">${esc(f.weight || '')}</td><td data-l="What fits">${DEF(f.aligns)}</td><td data-l="What may concern">${DEF(f.concerns)}</td></tr>`;
         })
         .join('')}</tbody></table></div>
       <p class="note">Traditions not listed here have not been graded for this ${WORD.item} yet.</p>`

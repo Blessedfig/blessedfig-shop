@@ -394,7 +394,9 @@
     ['leanings', 'Political and moral leanings'],
     ['values', 'Everyday values and cultures'],
     ['hope', 'Where stories find hope'],
+    ['words', 'Hard words, A to Z'],
   ];
+  const DEF = t => (window.defineIn ? defineIn(t) : esc(t));
 
   const dl = items => `<dl>${items.map(([t, d]) => `<div><dt>${t}</dt><dd>${d}</dd></div>`).join('')}</dl>`;
 
@@ -499,7 +501,7 @@
       n === 'Christian (any)'
         ? ''
         : `<a class="note" href="#method-${encodeURIComponent(n)}">Read the full guide</a>`;
-    return `<div class="xc" id="xt-${tslug(n)}"><h4>${esc(n)}</h4><p>${esc(TRAD[n] || '')}</p>${st}${full}</div>`;
+    return `<div class="xc" id="xt-${tslug(n)}"><h4>${esc(n)}</h4><p>${DEF(TRAD[n] || '')}</p>${st}${full}</div>`;
   }
   const tradBody = () =>
     GROUPS.map(
@@ -512,7 +514,7 @@
     return (
       LENSES.map(
         ([g, items]) =>
-          `<h3>${esc(g)}</h3><div class="xcards">${items.map(([n, d, eg]) => `<div class="xc"><h4>${esc(n)}</h4><p>${esc(d)}</p><p class="eg"><strong>In a story:</strong> ${esc(eg)}</p><a class="note" href="#ideas" data-idea="${esc(n)}">See ${WORD.kinds} that engage it</a></div>`).join('')}</div>`
+          `<h3>${esc(g)}</h3><div class="xcards">${items.map(([n, d, eg]) => `<div class="xc" id="x-l-${tslug(n)}"><h4>${esc(n)}</h4>${(window.PHIL_PLAIN || {})[n] ? `<p class="plain"><b>In plain words:</b> ${esc(PHIL_PLAIN[n])}</p>` : ''}<p>${DEF(d)}</p><p class="eg"><strong>In a story:</strong> ${esc(eg)}</p><a class="note" href="#ideas" data-idea="${esc(n)}">See ${WORD.kinds} that engage it</a></div>`).join('')}</div>`
       ).join('') + (extra.length ? `<p class="note">Also checked: ${extra.map(esc).join(', ')}.</p>` : '')
     );
   }
@@ -555,6 +557,17 @@
   ${dl(HOPE_ORDER.map(k => [esc(HOPE[k][0]), esc(HOPE[k][1])]))}
   <p class="note">The 300 most-read ${WORD.items} were tagged by hand; the rest are estimated and marked so on the ${WORD.item} page.</p>`;
 
+  // Every hard word the guides use, A to Z, with a letter bar to jump through them.
+  function wordsBody() {
+    const ws = window.WORD_LIST || [];
+    if (!ws.length) return '<p class="empty">The word list did not load.</p>';
+    const L = w => w.t.normalize('NFD')[0].toUpperCase(),
+      letters = [...new Set(ws.map(L))];
+    return `<p>Words the guide uses that not everyone runs into every day, in plain English. Anywhere in the guide, a word with a dotted line under it can be tapped (or hovered over) for its meaning. The philosophies have their own plain meanings above, under <a href="#explained-philosophies">Philosophies</a>.</p>
+  <nav class="az" aria-label="Jump to a letter">${letters.map(c => `<a href="#explained-w-${tslug(ws.find(w => L(w) === c).t)}">${c}</a>`).join('')}</nav>
+  <dl class="xws">${ws.map(w => `<div class="xw" id="x-w-${tslug(w.t)}"><dt>${esc(w.t)}</dt><dd>${esc(w.d)}</dd></div>`).join('')}</dl>`;
+  }
+
   window.viewExplained = function () {
     const body = {
       breakdown,
@@ -565,16 +578,26 @@
       leanings: leaningsBody,
       values: valuesBody,
       hope: hopeBody,
+      words: wordsBody,
     };
     return `<div class="stack xp"><div class="stack" style="gap:8px"><h1>Glossary</h1>
-  <p class="lede">What every part of a ${WORD.item} breakdown means, and a plain description of each tradition, philosophy and culture the guide uses. Every description is written to be fair to the people who hold it.</p>
+  <p class="lede">What every part of a ${WORD.item} breakdown means, a plain description of each tradition, philosophy and culture the guide uses, and every hard word in plain English. Every description is written to be fair to the people who hold it.</p>
   <nav class="jump" aria-label="On this page">${SECTIONS.map(([k, t]) => `<a href="#explained-${k}">${esc(t)}</a>`).join('')}</nav></div>
   ${SECTIONS.map(([k, t]) => `<section class="xs" id="x-${k}"><h2>${esc(t)}</h2>${body[k]()}</section>`).join('')}</div>`;
   };
 
   window.bindExplained = function (h) {
     const sec = h.startsWith('explained-') ? h.slice(10) : '';
-    if (sec) setTimeout(() => document.getElementById('x-' + sec)?.scrollIntoView(), 0);
+    if (sec)
+      setTimeout(() => {
+        const el = document.getElementById('x-' + sec);
+        if (!el) return;
+        el.scrollIntoView({ block: /^[lw]-/.test(sec) ? 'center' : 'start' });
+        if (/^[lw]-/.test(sec)) {
+          el.classList.add('flash');
+          setTimeout(() => el.classList.remove('flash'), 1800);
+        }
+      }, 0);
     document.querySelectorAll('.xp a[data-idea]').forEach(a =>
       a.addEventListener('click', () => {
         state.idea = a.dataset.idea;
