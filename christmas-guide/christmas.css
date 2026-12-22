@@ -200,7 +200,7 @@ main.wrap {
   font:
     800 1.35rem/1.2 'Alegreya',
     Georgia,
-    serif;
+    serif !important;
   color: var(--accent);
 }
 
