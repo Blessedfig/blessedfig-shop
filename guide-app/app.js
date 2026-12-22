@@ -131,6 +131,11 @@ const state = {
   genre: '',
   adult: false,
   age: '',
+  topic: '', // "What's in it" on All titles: '' (off), a key of TOPICS, or 'faith:' and a key of FAITHS
+  has: '', // '' for titles marked with the topic, 'no' for titles that are not
+  amount: '', // how much of it there is: one key of AMOUNT_PICK
+  side: '', // which side the story takes: '' (any) or one key of SIDES
+  suits: '', // All titles only: a reader's age, one of AGES (the start page keeps its own in `age`)
 };
 // Saved choices: this guide's own key (or an older key it also reads); failing that, the tradition, age and band
 // saved by the guide it inherits from (GUIDE.storage).
@@ -655,7 +660,7 @@ function row(s, tile, body = '', chips = '') {
       '">Content warning</span>' +
       mat;
   const m = mainFn(s.entry);
-  return `<a class="row" href="${link(s)}">${coverGrade(s, tile)}<div style="min-width:0"><div class="t">${esc(s.title)}</div>${m ? `<div style="display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center">${mfLine(s)}${pushBar(m)}</div>` : ''}${philo(s)}${body}<div class="sub">${subline(s)}</div><div class="chips">${outlookChip(s)}${chips}${mat}${confChip(s)}</div></div></a>`;
+  return `<a class="row" href="${link(s)}">${coverGrade(s, tile)}<div style="min-width:0"><div class="t">${esc(s.title)}</div>${m ? `<div style="display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center">${mfLine(s)}${pushBar(m)}</div>` : ''}${philo(s)}${body}<div class="sub">${subline(s)}</div><div class="chips">${outlookChip(s)}${topicChip(s)}${chips}${mat}${confChip(s)}</div></div></a>`;
 }
 function profileSelect(id, p) {
   return `<select id="${id}" aria-label="Your tradition"><option value="" ${p ? '' : 'selected'}>Choose your tradition to see grades</option>${GROUPS.map(([g, items]) => `<optgroup label="${esc(g)}">${items.map(v => `<option value="${esc(v)}" ${v === p ? 'selected' : ''}>${esc(LABEL(v))}</option>`).join('')}</optgroup>`).join('')}</select>`;
@@ -667,6 +672,110 @@ function genreBar(pool) {
   pool.forEach(s => (s.genres || []).forEach(g => (c[g] = (c[g] || 0) + 1)));
   const gs = Object.keys(c).sort((a, b) => c[b] - c[a]);
   return `<div class="genres" role="tablist" aria-label="Genre">${[['', 'All genres', pool.length], ...gs.map(g => [g, g, c[g]])].map(([v, l, n]) => `<button type="button" role="tab" data-genre="${esc(v)}" aria-selected="${state.genre === v}">${esc(l)}<span class="count">${n}</span></button>`).join('')}</div>`;
+}
+// ---- What's in it: the topics a title touches, how much of it there is, and whether the story takes a side. ----
+// Every topic is written and shown the same way, and none is part of a grade or an age. topics.json holds the notes
+// (scripts/topics_build.py); a guide without that file shows none of this.
+const TOPICS = {
+  adoption: ['Adoption and orphans', 'Family'],
+  children: ['Having children', 'Family'],
+  divorce: ['Divorce and separation', 'Family'],
+  parent: ['Losing a parent', 'Family'],
+  lgbtq: ['LGBTQ', 'Life and society'],
+  racism: ['Racism and prejudice', 'Life and society'],
+  drink: ['Drinking and drugs', 'Life and society'],
+  war: ['War', 'Life and society'],
+  faith: ['Any faith', 'Faith'],
+};
+const FAITHS = {
+  christian: 'Christian',
+  jewish: 'Jewish',
+  muslim: 'Muslim',
+  hindu: 'Hindu',
+  buddhist: 'Buddhist',
+  sikh: 'Sikh',
+  other: 'Other and ancient faiths',
+};
+const AMOUNT = { 1: 'A moment', 2: 'A thread', 3: 'The heart of it' };
+const AMOUNT_PICK = {
+  '': ['Any amount', [1, 2, 3]],
+  1: ['Only a moment', [1]],
+  2: ['A thread or more', [2, 3]],
+  3: ['The heart of it', [3]],
+};
+const SIDES = { for: 'speaks for it', against: 'speaks against it', none: 'takes no clear side' };
+const TOPIC_LIMITS = 'A topic that is not listed is one we have not marked, not proof that it is absent.';
+const hasTopics = () => D.series.some(s => s.topics);
+const topicName = t =>
+  t.topic === 'faith'
+    ? ['Faith', t.faiths.map(f => FAITHS[f]).join(', ')].filter(Boolean).join(': ')
+    : TOPICS[t.topic][0];
+// Grieving a parent has no side to take, so none is shown for it.
+const topicSide = t => (t.topic === 'parent' ? '' : SIDES[t.side || 'none']);
+const topicIn = (s, pick) => {
+  const [topic, faith] = pick.split(':');
+  return (s.topics || []).find(t => t.topic === topic && (!faith || t.faiths.includes(faith)));
+};
+function topicOk(s) {
+  if (!state.topic || !hasTopics()) return true;
+  const t = topicIn(s, state.topic);
+  if (state.has === 'no') return !t;
+  return (
+    !!t &&
+    (AMOUNT_PICK[state.amount] || AMOUNT_PICK[''])[1].includes(t.amount) &&
+    (!state.side || state.side === (t.side || 'none'))
+  );
+}
+const optionList = (pairs, on) =>
+  pairs
+    .map(([v, l]) => `<option value="${esc(v)}" ${on === v ? 'selected' : ''}>${esc(l)}</option>`)
+    .join('');
+function topicSelects() {
+  if (!hasTopics()) return '';
+  const counted = ([v, l]) => [v, `${l} (${D.series.filter(s => topicIn(s, v)).length})`];
+  const groups = {};
+  Object.entries(TOPICS).forEach(([k, [name, group]]) =>
+    (groups[group] = groups[group] || []).push([k, name])
+  );
+  groups.Faith.push(...Object.entries(FAITHS).map(([k, name]) => ['faith:' + k, name]));
+  const off = state.topic && state.has !== 'no' ? '' : 'disabled';
+  return `<label for="topic">What's in it<select id="topic">${optionList([['', 'Any topic']], state.topic)}${Object.entries(
+    groups
+  )
+    .map(
+      ([g, items]) => `<optgroup label="${esc(g)}">${optionList(items.map(counted), state.topic)}</optgroup>`
+    )
+    .join('')}</select></label>
+      <label for="has">Show titles<select id="has" ${state.topic ? '' : 'disabled'}>${optionList(
+        [
+          ['', 'Marked with it'],
+          ['no', 'Not marked with it'],
+        ],
+        state.has
+      )}</select></label>
+      <label for="amount">How much<select id="amount" ${off}>${optionList(
+        Object.entries(AMOUNT_PICK)
+          .sort(([a], [b]) => a - b)
+          .map(([k, x]) => [k, x[0]]),
+        state.amount
+      )}</select></label>
+      <label for="side">Which side<select id="side" ${off}>${optionList([['', 'Any side'], ...Object.entries(SIDES).map(([k, l]) => [k, 'The story ' + l])], state.side)}</select></label>`;
+}
+const topicLine = t => [AMOUNT[t.amount], topicSide(t)].filter(Boolean).join(', ');
+function topicChip(s) {
+  const t = state.topic && topicIn(s, state.topic);
+  return t ? `<span class="chip">${esc(`${topicName(t)} · ${topicLine(t)}`)}</span>` : '';
+}
+function topicBox(s) {
+  if (!s.topics) return '';
+  return `<section class="agebox" aria-label="What's in it"><p class="eyebrow">What's in it</p>
+      <ul class="topics">${s.topics
+        .map(
+          t =>
+            `<li><b>${esc(topicName(t))}</b> <span class="note">${esc(topicLine(t))}</span><br>${esc(t.note)}.${t.src ? ` <a href="${esc(t.src)}" rel="noopener">Source</a>` : ''}</li>`
+        )
+        .join('')}</ul>
+      <p class="note">From summaries and general knowledge, not a line-by-line read. ${TOPIC_LIMITS}</p></section>`;
 }
 let ALL = [];
 const isAdult = s => s.adult === true || s.mdex_rating === 'pornographic';
@@ -947,6 +1056,11 @@ const EXPLORE = [
   ],
   ['#popular', TEXT.popularName, TEXT.popularBlurb],
   ['#browse', `All ${WORD.kinds}`, TEXT.browseBlurb],
+  [
+    '#see-in',
+    "What's in it",
+    `Find ${WORD.items} by topic, such as adoption, faith or war, by how much is there and which side the story takes.`,
+  ],
   ['#ideas', 'By philosophy', `Which ${WORD.kinds} lean toward Stoicism, nihilism, faith and more.`],
   [
     '#deep',
@@ -961,8 +1075,11 @@ const EXPLORE = [
   ],
   ['#method', 'How we grade', 'What the grades, age bands and labels mean.'],
 ];
+const explore = () => EXPLORE.filter(([h]) => h !== '#see-in' || hasTopics());
 const exploreCards = () =>
-  `<section class="stack" style="gap:10px"><h2>More ways to explore</h2><div class="explore">${EXPLORE.map(([h, t, d]) => `<a href="${h}"><strong>${t}</strong><span>${d}</span></a>`).join('')}</div></section>`;
+  `<section class="stack" style="gap:10px"><h2>More ways to explore</h2><div class="explore">${explore()
+    .map(([h, t, d]) => `<a href="${h}"><strong>${t}</strong><span>${d}</span></a>`)
+    .join('')}</div></section>`;
 function shelf() {
   const band = pickedBand() || '10+',
     p = state.profile;
@@ -1065,7 +1182,9 @@ function viewStart() {
         '#see-mf-' + encodeURIComponent(k)
       );
     });
-  h += `<nav class="morelinks" aria-label="More ways to explore">${EXPLORE.map(([hr, tt]) => `<a href="${hr}">${tt}</a>`).join('')}</nav>`;
+  h += `<nav class="morelinks" aria-label="More ways to explore">${explore()
+    .map(([hr, tt]) => `<a href="${hr}">${tt}</a>`)
+    .join('')}</nav>`;
   return h + `</div>`;
 }
 function genreSelect(pool) {
@@ -1084,7 +1203,8 @@ const moreFilters = (active, body) => {
   return `<details class="morefilters" ${open ? 'open' : ''}><summary>More filters${n ? ` <span class="fxn">${n} on</span>` : ''}</summary><div class="ctl-more">${body}</div></details>`;
 };
 function viewBrowse() {
-  const allPubs = [...new Set(D.series.flatMap(pubs))].sort();
+  const allPubs = [...new Set(D.series.flatMap(pubs))].sort(),
+    suits = AGES.find(a => a[0] === state.suits);
   let list = D.series.filter(s => {
     if (!inGenre(s)) return false;
     if (state.analyzed && !s.entry) return false;
@@ -1092,6 +1212,8 @@ function viewBrowse() {
     if (state.hope && !outlookOk(s)) return false;
     if (state.mf && !mfOk(s)) return false;
     if (state.pub && !pubs(s).includes(state.pub)) return false;
+    if (!topicOk(s)) return false;
+    if (suits && !(s.entry && suitsBand(s, suits[1]))) return false;
     if (state.q) {
       const q = state.q.toLowerCase();
       if (
@@ -1111,24 +1233,32 @@ function viewBrowse() {
       <div class="ctl-main"><label for="q" class="grow">Search title or creator<input id="q" type="search" value="${esc(state.q)}" placeholder="e.g. Frieren, Oda"></label>
       ${sortSelect('sort', state.sort)}</div>
       ${moreFilters(
-        [state.mf, state.hope, state.maxLevel !== 'any', state.pub, state.analyzed, state.adult],
+        [
+          state.mf,
+          state.hope,
+          hasTopics() && state.topic,
+          suits,
+          state.maxLevel !== 'any',
+          state.pub,
+          state.analyzed,
+          state.adult,
+        ],
         `${mfSelect('mf2')}${outlookSelect('olk2')}
+      ${topicSelects()}
+      <label for="suits">Suits a reader aged<select id="suits">${optionList([['', 'Any age'], ...AGES.map(([a]) => [a, a])], state.suits || '')}</select></label>
       <label for="lvl">Mature content at most<select id="lvl">${['any', 4, 6, 8].map(v => `<option value="${v}" ${String(state.maxLevel) === String(v) ? 'selected' : ''}>${v === 'any' ? 'Any' : v + ' / 10'}</option>`).join('')}</select></label>
       <label for="pub">English publisher<select id="pub"><option value="">All</option>${allPubs.map(x => `<option ${state.pub === x ? 'selected' : ''}>${esc(x)}</option>`).join('')}</select></label>
       <label class="check" for="an"><input id="an" type="checkbox" ${state.analyzed ? 'checked' : ''}> Analyzed only</label>${adultToggle()}`
       )}</div>
     ${genreBar(D.series)}
-    <p class="count">${list.length} of ${D.series.length} ${WORD.items} · ${D.series.filter(s => s.entry).length} analyzed so far</p>
+    <p class="count">${list.length} of ${D.series.length} ${WORD.items} · ${D.series.filter(s => s.entry).length} analyzed so far${state.topic && hasTopics() ? `. ${TOPIC_LIMITS}` : ''}</p>
     <div class="list">${
       list
         .map(s => {
           const fit = s.entry && fitFor(s.entry, p);
           return row(s, fit ? gradeTile(fit.g, fit.prov, 'lg') : gradeTile(null, false, 'lg'));
         })
-        .join('') ||
-      '<p class="empty">No ' +
-        WORD.items +
-        ' match. Clear the search, change where it finds hope, or raise the intensity limit.</p>'
+        .join('') || '<p class="empty">No ' + WORD.items + ' match. Clear the search, or change a filter.</p>'
     }</div></div>`;
 }
 
@@ -1757,6 +1887,7 @@ function viewSeries(s) {
       <section class="agebox" aria-label="Age and content"><p class="chips"><span class="eyebrow" style="align-self:center;margin-right:4px">Age and content</span>${bandChip(s)}${pubChip(s)}${mcChip(s)}${confChip(s)}</p>
       ${contentNotes(e)}<p>${pubLine(s)}</p></section>`;
   }
+  h += topicBox(s);
   h += previewBlock(s);
   if (e) {
     const top = [...(e.content || [])].sort((a, b) => (b.score || 0) - (a.score || 0))[0];
@@ -1942,6 +2073,17 @@ function viewMethod() {
   <h2>Where it finds hope</h2><p>Each ${WORD.item} is also tagged with <strong>where it finds hope</strong>: the one thing the story holds out as the way through. This says what kind of hope it offers, not whether that hope fits your family or how good the story is.</p>
   <div class="olkey">${HOPE_ORDER.map(k => `<div><span class="ol ol-${k === 'N' ? 'b' : 'h'}">${esc(HOPE[k][0])}</span><span>${esc(HOPE[k][1])}</span></div>`).join('')}</div>
   <p>The 300 most-read ${WORD.items} were tagged by hand. The rest are estimated from each series' existing analysis (its core message, genres and the philosophies it affirms) and are marked as estimated on the ${WORD.item} page until checked. A story with little hope can still be worth reading as a warning. Maturity and age are rated separately and shown as small badges.</p>
+  ${
+    hasTopics()
+      ? `<h2>What's in it</h2><p>A ${WORD.item} page can list topics some readers look for or would rather avoid: ${Object.values(
+          TOPICS
+        )
+          .map(([n]) => n)
+          .join(
+            '; '
+          )}. Every topic is treated the same way, and two things are kept apart. <strong>How much</strong> is a moment, a thread that runs through the story, or the heart of it. <strong>Which side</strong> is whether the story, by what happens and what it rewards, speaks for it, speaks against it, or takes no clear side. The note says what happens, and it names what a character is only where the story or its maker does. None of this changes a grade or an age. ${TOPIC_LIMITS}</p>`
+      : ''
+  }
   <h2>The S to F grade</h2><p>Each analyzed ${WORD.item} is read from inside each tradition using that tradition's own teaching, such as the Catechism for Catholics, the Baptist Faith and Message for many Baptists, or the Five Precepts for Buddhists.</p>
   <ul>${GRADES.map(g => `<li><strong>${g}: ${GRADE_TEXT[g][0]}.</strong> ${GRADE_TEXT[g][1]}.</li>`).join('')}</ul>
   <p>The grade is about the message: how well what the ${WORD.item} holds up as good fits the tradition's teaching, including its own teaching on art and stories. It is not lowered just because a ${WORD.item} is intense. What is shown on the page is rated separately as a <strong>depiction concern</strong> for each tradition: Minor (little to raise), Discuss (worth talking through) or Significant (many families would hold off or read together).</p><p>A grade with a dashed border is provisional. It is worked out from the depiction concern until the entry is graded directly. A row marked "Older combined grade" was written before the tradition was split into branches and will be re-graded.</p>
@@ -2019,7 +2161,30 @@ function render() {
     md = s?.entry?.slug;
     CUR = s;
   } else if (h.startsWith('see-hope')) {
-    Object.assign(state, { hope: h.slice(9) || 'y', mf: '', analyzed: true, sort: 'popularity', genre: '' });
+    Object.assign(state, {
+      hope: h.slice(9) || 'y',
+      mf: '',
+      topic: '',
+      suits: '',
+      analyzed: true,
+      sort: 'popularity',
+      genre: '',
+    });
+    save();
+    location.replace('#browse');
+    return;
+  } else if (h === 'see-in') {
+    // starts from every title, so a filter left on from last time doesn't hide some
+    Object.assign(state, {
+      mf: '',
+      hope: '',
+      genre: '',
+      q: '',
+      pub: '',
+      maxLevel: 'any',
+      analyzed: false,
+    });
+    MOREFX = true;
     save();
     location.replace('#browse');
     return;
@@ -2028,6 +2193,8 @@ function render() {
       mf: decodeURIComponent(h.slice(7)),
       hope: '',
       analyzed: true,
+      topic: '',
+      suits: '',
       sort: 'push',
       genre: '',
     });
@@ -2161,6 +2328,11 @@ function bind() {
     'mf2:mf',
     'mf3:mf',
     'agesel:age',
+    'topic:topic',
+    'has:has',
+    'amount:amount',
+    'side:side',
+    'suits:suits',
   ].forEach(x => {
     const [id, k] = x.split(':');
     on(id, 'change', set(k));
@@ -2339,6 +2511,9 @@ fetch('previews.json', { cache: 'no-cache' })
 const OLOAD = fetch('outlook.json', { cache: 'no-cache' })
   .then(r => (r.ok ? r.json() : {}))
   .catch(() => ({}));
+const TOPICLOAD = fetch('topics.json', { cache: 'no-cache' })
+  .then(r => (r.ok ? r.json() : {}))
+  .catch(() => ({}));
 const TLOAD = fetch('technopuritan.json', { cache: 'no-cache' })
   .then(r => (r.ok ? r.json() : null))
   .catch(() => null);
@@ -2347,6 +2522,12 @@ function LOADCAT() {
     .then(r => r.json())
     .then(d => RALIGN.then(a => applyRealign(d, a)))
     .then(renameData)
+    .then(d =>
+      TOPICLOAD.then(c => {
+        d.series.forEach(s => (s.topics = c[String(s.id)]));
+        return d;
+      })
+    )
     .then(d =>
       OLOAD.then(o => {
         const O = (o && o.series) || {};
