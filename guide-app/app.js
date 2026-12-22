@@ -1442,7 +1442,7 @@ const loadReasons = () =>
       RLOAD = null;
       return null;
     }));
-// One series' long write-up (series/<id>.json, made by scripts/manga_slim.py): the fields the slim catalog leaves
+// One series' long write-up (series/<id>.json, made by scripts/guide_slim.py): the fields the slim catalog leaves
 // out, merged into the entry already on the page, and that series' graded reasons.
 const ONE = new Map(),
   ONE_DONE = new Set(),
@@ -1451,6 +1451,7 @@ function mergeOne(s, x) {
   const e = s.entry;
   if (!e) return;
   Object.assign(e, x.more || {});
+  Object.assign(s, x.series || {});
   const fx = {};
   Object.entries(x.frames || {}).forEach(([n, v]) => (fx[FRAME_RENAME[n] || n] = v));
   (e.frames || []).forEach(f => {

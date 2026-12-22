@@ -12,9 +12,14 @@ school() {
     --pick scripts/school/classics_grades.json --grades scripts/school/notes_grades.json
   sizes school-guide
 }
-christmas() { python3 scripts/classics_build.py --out christmas-guide --dirs scripts/christmas/entries --pick scripts/christmas/pick.json --offline && sizes christmas-guide; }
+christmas() {
+  python3 scripts/classics_build.py --out christmas-guide --dirs scripts/christmas/entries \
+    --pick scripts/christmas/pick.json --pictures scripts/christmas/pictures.json --offline
+  python3 scripts/guide_slim.py christmas-guide
+  sizes christmas-guide
+}
 catalog() { python3 scripts/catalog_build.py; }
-manga() { python3 scripts/manga_lens_fixes.py && python3 scripts/manga_shown.py && python3 scripts/manga_slim.py && sizes manga-guide; }
+manga() { python3 scripts/manga_lens_fixes.py && python3 scripts/manga_shown.py && python3 scripts/guide_slim.py manga-guide && sizes manga-guide; }
 reorder() { python3 scripts/manga_reorder/build.py && python3 scripts/manga_reorder/csvs.py; }
 
 case "${1:-}" in
