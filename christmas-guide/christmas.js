@@ -28,7 +28,6 @@
     '18+': 'Adults',
   };
   const BANDS_UP = ['7+', '10+', '13+', '16+', '18+'];
-  const cap = t => (t ? t.charAt(0).toUpperCase() + t.slice(1) : '');
   const SHELF = {
     film: 'screen',
     tv: 'screen',
@@ -197,37 +196,11 @@
       const intent = said
         ? `<section class="fnbox intent"><p class="eyebrow">What the makers said</p><p>${esc(said)}${source}</p></section>`
         : '';
-      // Where minds change: each turn in the story, what turns it, how fast, and whether the change holds (Dec 12)
-      const BY = {
-        'own choice': 'by their own choice',
-        'another person': 'through another person',
-        'fear or loss': 'through fear or loss',
-        supernatural: 'through the supernatural',
-        'God or faith': 'through faith',
-        circumstance: 'by circumstance',
-      };
-      const PACE = {
-        sudden: 'all at once',
-        gradual: 'over time',
-        forced: 'under pressure more than conviction',
-      };
-      const LASTS = {
-        shown: 'the story shows it holding',
-        implied: 'the story implies it holds',
-        unclear: 'the story never shows it in action',
-        reverts: 'it does not hold',
-      };
+      // where minds change; nothing until the title's own file is in, or for a song, stage show or game with none
       const turns =
-        Array.isArray(s.turns) && s.turns.length
-          ? `<section class="fnbox turns"><p class="eyebrow">Where minds change</p><ul>${s.turns
-              .map(
-                t =>
-                  `<li><strong>${esc(t.who)}</strong><span class="tb">Before: ${esc(t.from)}.</span><span class="tb">After: ${esc(t.to)}.</span><span class="tb">What turns it: ${esc(t.trigger.replace(/[.\s]+$/, ''))} (${esc(PACE[t.pace] || t.pace)}${t.by ? `, ${esc(BY[t.by] || t.by)}` : ''}).</span><span class="tb tl">${esc(cap(LASTS[t.lasts] || ''))}.</span></li>`
-              )
-              .join('')}</ul></section>`
-          : Array.isArray(s.turns) && s.entry && !/^(song|stage|game)$/.test(s.kind)
-            ? '<section class="fnbox turns"><p class="eyebrow">Where minds change</p><p>No one\'s outlook really changes in this story.</p></section>'
-            : '';
+        Array.isArray(s.turns) && (s.turns.length || !/^(song|stage|game)$/.test(s.kind))
+          ? turnsBlock(s)
+          : '';
       const i = body.indexOf('<section class="fnbox"');
       const add = intent + turns;
       if (add) body = i >= 0 ? body.slice(0, i) + add + body.slice(i) : body + add;
