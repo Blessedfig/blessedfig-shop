@@ -3648,5 +3648,3161 @@
    "Is it luck, a curse, or people's choices?",
    "Which small kindness in the book matters most?"
   ]
+ },
+ "wuthering-heights": {
+  "turns": [
+   {
+    "who": "Heathcliff",
+    "from": "living only for revenge",
+    "to": "no longer caring to finish it",
+    "trigger": "seeing Catherine's eyes in young Cathy and Hareton, and feeling her ghost near",
+    "pace": "sudden",
+    "by": "supernatural",
+    "lasts": "shown"
+   },
+   {
+    "who": "Young Cathy",
+    "from": "mocking Hareton for being unable to read",
+    "to": "teaching him, and loving him",
+    "trigger": "loneliness at the Heights, and being sorry for how she hurt him",
+    "pace": "gradual",
+    "by": "own choice",
+    "lasts": "shown"
+   }
+  ],
+  "ask": [
+   "Is what Heathcliff and Catherine feel for each other love?",
+   "Why do Cathy and Hareton manage what the older pair could not?"
+  ]
+ },
+ "moby-dick": {
+  "turns": [
+   {
+    "who": "Ishmael",
+    "from": "afraid of Queequeg, the stranger he has to share a bed with",
+    "to": "his closest friend",
+    "trigger": "a night under one roof, and Queequeg's plain kindness",
+    "pace": "sudden",
+    "by": "another person",
+    "lasts": "shown"
+   },
+   {
+    "who": "Ishmael",
+    "from": "swept up in Ahab's oath to kill the whale",
+    "to": "turning away from it",
+    "trigger": "squeezing whale oil beside his shipmates, and nearly steering the ship over at night",
+    "pace": "gradual",
+    "by": "own choice",
+    "lasts": "implied"
+   },
+   {
+    "who": "Ahab",
+    "from": "softened, with a tear for his wife and child",
+    "to": "back to the hunt",
+    "trigger": "his own will, which he calls fate, after Starbuck begs him to go home",
+    "pace": "sudden",
+    "by": "own choice",
+    "lasts": "reverts"
+   }
+  ],
+  "ask": [
+   "Starbuck knows the hunt is wrong. Why doesn't he stop it?",
+   "What does Ahab see when he looks at the whale?"
+  ]
+ },
+ "little-women": {
+  "turns": [
+   {
+    "who": "Jo",
+    "from": "too angry to forgive Amy for burning her book",
+    "to": "working hard to master her temper",
+    "trigger": "Amy nearly drowning because Jo did not warn her about the ice",
+    "pace": "sudden",
+    "by": "fear or loss",
+    "lasts": "shown"
+   },
+   {
+    "who": "Amy",
+    "from": "set on marrying for money",
+    "to": "choosing Laurie for love",
+    "trigger": "time abroad, turning down a rich man, and grief for Beth",
+    "pace": "gradual",
+    "by": "own choice",
+    "lasts": "shown"
+   },
+   {
+    "who": "Laurie",
+    "from": "idle and sulking after Jo turns him down",
+    "to": "working, and content to be her brother",
+    "trigger": "Amy telling him plainly that he is wasting himself",
+    "pace": "gradual",
+    "by": "another person",
+    "lasts": "shown"
+   }
+  ],
+  "ask": [
+   "Which sister's fault is most like yours?",
+   "Was Jo right to say no to Laurie?"
+  ]
+ },
+ "crime-and-punishment": {
+  "turns": [
+   {
+    "who": "Raskolnikov",
+    "from": "sure that a great man may kill for a good reason",
+    "to": "confessing to the police",
+    "trigger": "guilt he cannot reason away, and Sonya asking him to",
+    "pace": "gradual",
+    "by": "another person",
+    "lasts": "shown"
+   },
+   {
+    "who": "Raskolnikov",
+    "from": "in prison but still not sorry",
+    "to": "weeping at Sonya's feet, ready to live again",
+    "trigger": "a fever dream, an illness, and Sonya waiting for him",
+    "pace": "sudden",
+    "by": "another person",
+    "lasts": "implied"
+   }
+  ],
+  "ask": [
+   "When does his punishment really begin?",
+   "Sonya and Raskolnikov have both broken the law. How are they different?"
+  ]
+ },
+ "the-count-of-monte-cristo": {
+  "turns": [
+   {
+    "who": "Edmond Dantès",
+    "from": "trusting and happy",
+    "to": "cold, patient and bent on revenge",
+    "trigger": "fourteen years in prison, and learning who put him there",
+    "pace": "gradual",
+    "by": "fear or loss",
+    "lasts": "shown"
+   },
+   {
+    "who": "Dantès",
+    "from": "certain he is carrying out God's justice",
+    "to": "doubting it, and sparing his last enemy",
+    "trigger": "the death of a child he never meant to harm",
+    "pace": "sudden",
+    "by": "fear or loss",
+    "lasts": "shown"
+   },
+   {
+    "who": "Mercédès's son Albert",
+    "from": "ready to kill the Count for shaming his father",
+    "to": "apologizing to him in public",
+    "trigger": "his mother telling him the truth",
+    "pace": "sudden",
+    "by": "another person",
+    "lasts": "shown"
+   }
+  ],
+  "ask": [
+   "Does the Count have a right to his revenge?",
+   "Who gets hurt that he never planned to hurt?"
+  ]
+ },
+ "les-miserables": {
+  "turns": [
+   {
+    "who": "Jean Valjean",
+    "from": "hardened and hating everyone",
+    "to": "honest and merciful",
+    "trigger": "the bishop giving him the silver he stole, and then the shame of robbing a boy",
+    "pace": "sudden",
+    "by": "another person",
+    "lasts": "shown"
+   },
+   {
+    "who": "Javert",
+    "from": "certain the law is always right",
+    "to": "unable to live with what he has done",
+    "trigger": "Valjean sparing his life, and letting Valjean go in return",
+    "pace": "sudden",
+    "by": "another person",
+    "lasts": "shown"
+   },
+   {
+    "who": "Marius",
+    "from": "pushing Valjean away as a criminal",
+    "to": "calling him a saint",
+    "trigger": "learning who carried him out through the sewers",
+    "pace": "sudden",
+    "by": "circumstance",
+    "lasts": "shown"
+   }
+  ],
+  "ask": [
+   "The bishop lies to the police to protect Valjean. Was that right?",
+   "Why can't Javert accept being shown mercy?"
+  ]
+ },
+ "dracula": {
+  "turns": [
+   {
+    "who": "Dr. Seward",
+    "from": "trusting only what science can explain",
+    "to": "joining the fight against a vampire",
+    "trigger": "seeing Lucy walk from her tomb",
+    "pace": "sudden",
+    "by": "supernatural",
+    "lasts": "shown"
+   },
+   {
+    "who": "Jonathan Harker",
+    "from": "broken, and doubting his own mind",
+    "to": "determined and brave",
+    "trigger": "Van Helsing telling him that what he saw was real",
+    "pace": "sudden",
+    "by": "another person",
+    "lasts": "shown"
+   }
+  ],
+  "ask": [
+   "The men keep things from Mina to protect her. What happens because of it?",
+   "What finally beats Dracula: faith, science or friendship?"
+  ]
+ },
+ "the-picture-of-dorian-gray": {
+  "turns": [
+   {
+    "who": "Dorian",
+    "from": "simple and unspoiled",
+    "to": "living for pleasure and youth",
+    "trigger": "Lord Henry's talk, and the sight of his own portrait",
+    "pace": "sudden",
+    "by": "another person",
+    "lasts": "shown"
+   },
+   {
+    "who": "Dorian",
+    "from": "resolved to be good and marry Sibyl",
+    "to": "shrugging off her death",
+    "trigger": "Lord Henry persuading him to see it as a play",
+    "pace": "sudden",
+    "by": "another person",
+    "lasts": "shown"
+   },
+   {
+    "who": "Dorian",
+    "from": "trying one good deed so the picture will improve",
+    "to": "trying to destroy the picture",
+    "trigger": "seeing that even the good deed was vanity",
+    "pace": "sudden",
+    "by": "own choice",
+    "lasts": "shown"
+   }
+  ],
+  "ask": [
+   "How much of what happens is Lord Henry's fault?",
+   "If no one could see what you had done, would it still matter?"
+  ]
+ },
+ "don-quixote": {
+  "turns": [
+   {
+    "who": "Don Quixote",
+    "from": "sure he is a knight in a world of giants",
+    "to": "sane, and calling himself Alonso Quixano again",
+    "trigger": "defeat, a long journey home and a last illness",
+    "pace": "sudden",
+    "by": "circumstance",
+    "lasts": "shown"
+   },
+   {
+    "who": "Sancho Panza",
+    "from": "following for the promise of an island to rule",
+    "to": "giving up his governorship and going back to his master",
+    "trigger": "a week of ruling, which he does well and hates",
+    "pace": "gradual",
+    "by": "own choice",
+    "lasts": "shown"
+   }
+  ],
+  "ask": [
+   "Is Don Quixote better off mad or sane?",
+   "Why does Sancho stay with him?"
+  ]
+ },
+ "treasure-island": {
+  "turns": [
+   {
+    "who": "Jim",
+    "from": "charmed by Long John Silver",
+    "to": "knowing what he is",
+    "trigger": "overhearing him from inside the apple barrel",
+    "pace": "sudden",
+    "by": "circumstance",
+    "lasts": "shown"
+   },
+   {
+    "who": "Ben Gunn",
+    "from": "a pirate greedy for treasure",
+    "to": "glad to give it up for company and home",
+    "trigger": "three years alone on the island",
+    "pace": "gradual",
+    "by": "circumstance",
+    "lasts": "implied"
+   }
+  ],
+  "ask": [
+   "Silver is a liar and a killer. Why do people still like him?",
+   "Jim breaks the rules more than once. When does it help, and when is it luck?"
+  ]
+ },
+ "the-pilgrims-progress": {
+  "turns": [
+   {
+    "who": "Christian",
+    "from": "weighed down and terrified",
+    "to": "free of his burden",
+    "trigger": "coming to the Cross",
+    "pace": "sudden",
+    "by": "God or faith",
+    "lasts": "shown"
+   },
+   {
+    "who": "Christian",
+    "from": "ready to give up in Doubting Castle",
+    "to": "walking out the door",
+    "trigger": "remembering the key called Promise that he had all along",
+    "pace": "sudden",
+    "by": "God or faith",
+    "lasts": "shown"
+   },
+   {
+    "who": "Christiana",
+    "from": "refusing to go with her husband",
+    "to": "setting out with the children",
+    "trigger": "his death, and a letter calling her to come",
+    "pace": "sudden",
+    "by": "God or faith",
+    "lasts": "shown"
+   }
+  ],
+  "ask": [
+   "Which place on the road have you been in yourself?",
+   "Which of his companions helps him most?"
+  ]
+ },
+ "robinson-crusoe": {
+  "turns": [
+   {
+    "who": "Crusoe",
+    "from": "never thinking of God",
+    "to": "praying, and giving thanks",
+    "trigger": "a fever, a frightening dream and the Bible he saved from the ship",
+    "pace": "sudden",
+    "by": "God or faith",
+    "lasts": "shown"
+   },
+   {
+    "who": "Crusoe",
+    "from": "planning to kill the visitors to his island",
+    "to": "leaving the judgment to God",
+    "trigger": "asking himself what right he has",
+    "pace": "gradual",
+    "by": "own choice",
+    "lasts": "shown"
+   }
+  ],
+  "ask": [
+   "Crusoe calls Friday his servant from the first day. What do you think Friday would say?",
+   "What would you miss most after a year alone?"
+  ]
+ },
+ "gullivers-travels": {
+  "turns": [
+   {
+    "who": "Gulliver",
+    "from": "proud of his country",
+    "to": "ashamed of it",
+    "trigger": "the giant king's questions, and then life among the reasoning horses",
+    "pace": "gradual",
+    "by": "another person",
+    "lasts": "shown"
+   },
+   {
+    "who": "Gulliver",
+    "from": "a loving husband and father",
+    "to": "unable to bear his family's smell",
+    "trigger": "deciding that all people are Yahoos",
+    "pace": "gradual",
+    "by": "own choice",
+    "lasts": "shown"
+   }
+  ],
+  "ask": [
+   "Is Gulliver wiser at the end, or has he gone wrong?",
+   "Which of the lands is most like ours?"
+  ]
+ },
+ "anna-karenina": {
+  "turns": [
+   {
+    "who": "Anna",
+    "from": "a respected wife resisting Vronsky",
+    "to": "leaving her husband for him",
+    "trigger": "a passion she decides not to fight",
+    "pace": "gradual",
+    "by": "own choice",
+    "lasts": "shown"
+   },
+   {
+    "who": "Karenin",
+    "from": "cold, and set on punishing his wife",
+    "to": "forgiving her and caring for her baby",
+    "trigger": "sitting by what they think is her deathbed",
+    "pace": "sudden",
+    "by": "fear or loss",
+    "lasts": "reverts"
+   },
+   {
+    "who": "Levin",
+    "from": "close to despair because he can find no meaning",
+    "to": "at peace, and trying to live for goodness",
+    "trigger": "a peasant's passing remark about living for the soul",
+    "pace": "sudden",
+    "by": "another person",
+    "lasts": "shown"
+   }
+  ],
+  "ask": [
+   "Anna's brother is unfaithful too, and nobody shuns him. Why?",
+   "What does Levin find that Anna does not?"
+  ]
+ },
+ "the-brothers-karamazov": {
+  "turns": [
+   {
+    "who": "Alyosha",
+    "from": "shaken, with his faith in doubt",
+    "to": "certain, and ready to go out into the world",
+    "trigger": "the elder's body decaying, a kindness from Grushenka, and a dream",
+    "pace": "sudden",
+    "by": "God or faith",
+    "lasts": "shown"
+   },
+   {
+    "who": "Dmitri",
+    "from": "wild and ruled by his feelings",
+    "to": "willing to suffer and become a new man",
+    "trigger": "his arrest, and a dream of a crying child",
+    "pace": "sudden",
+    "by": "fear or loss",
+    "lasts": "implied"
+   },
+   {
+    "who": "Ivan",
+    "from": "sure he is not to blame for his father's death",
+    "to": "confessing in court that he shares the guilt",
+    "trigger": "Smerdyakov telling him he only acted on Ivan's ideas",
+    "pace": "gradual",
+    "by": "another person",
+    "lasts": "shown"
+   }
+  ],
+  "ask": [
+   "Who is guilty of the father's death?",
+   "Does anyone in the book answer Ivan's questions about why children suffer?"
+  ]
+ },
+ "the-lion-the-witch-and-the-wardrobe": {
+  "turns": [
+   {
+    "who": "Edmund",
+    "from": "spiteful, and out for himself",
+    "to": "brave and fair to the others",
+    "trigger": "the Witch's cruelty, and Aslan taking his place",
+    "pace": "gradual",
+    "by": "another person",
+    "lasts": "shown"
+   },
+   {
+    "who": "Peter and Susan",
+    "from": "sure that Lucy is lying",
+    "to": "believing her",
+    "trigger": "walking through the wardrobe themselves",
+    "pace": "sudden",
+    "by": "circumstance",
+    "lasts": "shown"
+   }
+  ],
+  "ask": [
+   "Why does Edmund lie about Narnia after he has been there?",
+   "Aslan could have let Edmund pay for what he did. Why doesn't he?"
+  ]
+ },
+ "the-adventures-of-tom-sawyer": {
+  "turns": [
+   {
+    "who": "Tom",
+    "from": "keeping quiet about the murder out of fear",
+    "to": "telling the truth in court",
+    "trigger": "a guilty conscience while an innocent man sits in jail",
+    "pace": "gradual",
+    "by": "own choice",
+    "lasts": "shown"
+   },
+   {
+    "who": "Becky",
+    "from": "furious with Tom",
+    "to": "calling him noble",
+    "trigger": "Tom taking her whipping at school",
+    "pace": "sudden",
+    "by": "another person",
+    "lasts": "shown"
+   },
+   {
+    "who": "Huck",
+    "from": "running from the rich widow's rules",
+    "to": "promising to try them for a month",
+    "trigger": "Tom telling him he can't join the robber gang otherwise",
+    "pace": "sudden",
+    "by": "another person",
+    "lasts": "unclear"
+   }
+  ],
+  "ask": [
+   "When is Tom's mischief funny, and when does it hurt someone?",
+   "Would you rather live with the widow or in Huck's barrel?"
+  ]
+ },
+ "alices-adventures-in-wonderland": {
+  "turns": [
+   {
+    "who": "Alice",
+    "from": "confused, and trying to be polite to everyone",
+    "to": "telling the whole court it is nonsense",
+    "trigger": "growing back to her full size at the trial",
+    "pace": "gradual",
+    "by": "own choice",
+    "lasts": "shown"
+   }
+  ],
+  "ask": [
+   "Which person in Wonderland would you least like to meet?",
+   "How does Alice know when to stop being polite?"
+  ]
+ },
+ "strange-case-of-dr-jekyll-and-mr-hyde": {
+  "turns": [
+   {
+    "who": "Dr. Jekyll",
+    "from": "enjoying Hyde's freedom",
+    "to": "horrified, and swearing never to be Hyde again",
+    "trigger": "the murder of Sir Danvers Carew",
+    "pace": "sudden",
+    "by": "fear or loss",
+    "lasts": "reverts"
+   },
+   {
+    "who": "Dr. Lanyon",
+    "from": "a cheerful man sure of his science",
+    "to": "a dying man who does not want to live",
+    "trigger": "watching Hyde turn into Jekyll",
+    "pace": "sudden",
+    "by": "supernatural",
+    "lasts": "shown"
+   }
+  ],
+  "ask": [
+   "Is Hyde someone else, or is he Jekyll?",
+   "Utterson suspects something is wrong for a long time. What should he have done?"
+  ]
+ },
+ "anne-of-green-gables": {
+  "turns": [
+   {
+    "who": "Marilla",
+    "from": "wanting a boy for the farm and no nonsense",
+    "to": "loving Anne as her own",
+    "trigger": "Anne's honesty, and a few bad frights",
+    "pace": "gradual",
+    "by": "another person",
+    "lasts": "shown"
+   },
+   {
+    "who": "Anne",
+    "from": "refusing to forgive Gilbert",
+    "to": "making him her friend",
+    "trigger": "Gilbert giving up the Avonlea school for her",
+    "pace": "sudden",
+    "by": "another person",
+    "lasts": "shown"
+   },
+   {
+    "who": "Anne",
+    "from": "set on college",
+    "to": "staying home with Marilla",
+    "trigger": "Matthew's death, and Marilla's failing eyes",
+    "pace": "sudden",
+    "by": "own choice",
+    "lasts": "shown"
+   }
+  ],
+  "ask": [
+   "Anne holds her grudge for years. Was it worth it?",
+   "Did Anne give up her dream, or change it?"
+  ]
+ },
+ "the-secret-garden": {
+  "turns": [
+   {
+    "who": "Mary",
+    "from": "sour, bossy and interested in nobody",
+    "to": "curious, and caring about other people",
+    "trigger": "the garden, fresh air, and Dickon and Martha's friendship",
+    "pace": "gradual",
+    "by": "another person",
+    "lasts": "shown"
+   },
+   {
+    "who": "Colin",
+    "from": "certain he will die",
+    "to": "well, and wanting to live",
+    "trigger": "Mary shouting the truth at him, and then the garden",
+    "pace": "gradual",
+    "by": "another person",
+    "lasts": "shown"
+   },
+   {
+    "who": "Mr. Craven",
+    "from": "running away from his grief and his son",
+    "to": "coming home to him",
+    "trigger": "a dream of his wife calling him from the garden",
+    "pace": "sudden",
+    "by": "supernatural",
+    "lasts": "shown"
+   }
+  ],
+  "ask": [
+   "Mary and Colin are both spoiled. Why are they good for each other?",
+   "What was the garden doing for them that people could not?"
+  ]
+ },
+ "peter-pan": {
+  "turns": [
+   {
+    "who": "Wendy",
+    "from": "eager to stay in Neverland",
+    "to": "wanting to go home",
+    "trigger": "telling the story of the parents left behind",
+    "pace": "sudden",
+    "by": "own choice",
+    "lasts": "shown"
+   },
+   {
+    "who": "Mr. Darling",
+    "from": "proud, and cross about the dog",
+    "to": "so sorry that he lives in the kennel",
+    "trigger": "losing his children",
+    "pace": "sudden",
+    "by": "fear or loss",
+    "lasts": "shown"
+   },
+   {
+    "who": "Tinker Bell",
+    "from": "so jealous that she tries to have Wendy shot",
+    "to": "drinking poison to save Peter",
+    "trigger": "Peter being about to drink it himself",
+    "pace": "sudden",
+    "by": "own choice",
+    "lasts": "shown"
+   }
+  ],
+  "ask": [
+   "Would you stay in Neverland?",
+   "What does Peter lose by never growing up?"
+  ]
+ },
+ "the-wonderful-wizard-of-oz": {
+  "turns": [
+   {
+    "who": "The Wizard",
+    "from": "hiding behind tricks",
+    "to": "admitting that he is just a man",
+    "trigger": "Toto knocking over the screen",
+    "pace": "sudden",
+    "by": "circumstance",
+    "lasts": "shown"
+   },
+   {
+    "who": "The Cowardly Lion",
+    "from": "sure that he is a coward",
+    "to": "taking on a giant spider for the other animals",
+    "trigger": "a journey full of brave acts, and a drink from the Wizard",
+    "pace": "gradual",
+    "by": "circumstance",
+    "lasts": "shown"
+   }
+  ],
+  "ask": [
+   "Did the Wizard give the friends anything real?",
+   "Oz is full of wonders. Why does Dorothy want gray old Kansas?"
+  ]
+ },
+ "black-beauty": {
+  "turns": [
+   {
+    "who": "Ginger",
+    "from": "biting and kicking because people were cruel to her",
+    "to": "gentle",
+    "trigger": "kind handling at Birtwick",
+    "pace": "gradual",
+    "by": "another person",
+    "lasts": "shown"
+   },
+   {
+    "who": "Ginger",
+    "from": "spirited and ready to fight back",
+    "to": "worn out and past caring",
+    "trigger": "hard owners and overwork in London",
+    "pace": "gradual",
+    "by": "circumstance",
+    "lasts": "shown"
+   },
+   {
+    "who": "Joe Green",
+    "from": "a careless stable boy who nearly kills Beauty",
+    "to": "a skilled groom who speaks up for horses",
+    "trigger": "learning that his ignorance did the harm",
+    "pace": "gradual",
+    "by": "fear or loss",
+    "lasts": "shown"
+   }
+  ],
+  "ask": [
+   "One groom says that not knowing is almost as bad as being wicked. Is he right?",
+   "Who in the story hurts horses without meaning to?"
+  ]
+ },
+ "heidi": {
+  "turns": [
+   {
+    "who": "Heidi's grandfather",
+    "from": "bitter, and cut off from God and the village",
+    "to": "back at church and at peace with his neighbors",
+    "trigger": "Heidi reading him the story of the lost son",
+    "pace": "sudden",
+    "by": "God or faith",
+    "lasts": "shown"
+   },
+   {
+    "who": "Peter",
+    "from": "so jealous that he smashes Clara's wheelchair",
+    "to": "sorry and forgiven",
+    "trigger": "fear of being caught, and the grandmother's kindness",
+    "pace": "sudden",
+    "by": "another person",
+    "lasts": "shown"
+   },
+   {
+    "who": "Clara",
+    "from": "sure that she can never walk",
+    "to": "taking her first steps",
+    "trigger": "needing to, with her chair gone and friends on both sides",
+    "pace": "gradual",
+    "by": "circumstance",
+    "lasts": "shown"
+   }
+  ],
+  "ask": [
+   "What does Heidi have that everyone around her needs?",
+   "Why does Frankfurt make her ill?"
+  ]
+ },
+ "the-jungle-book": {
+  "turns": [
+   {
+    "who": "Mowgli",
+    "from": "sure that he is a wolf",
+    "to": "knowing that he belongs to neither jungle nor village",
+    "trigger": "the pack turning on him, and then the village doing the same",
+    "pace": "gradual",
+    "by": "fear or loss",
+    "lasts": "shown"
+   },
+   {
+    "who": "Mowgli",
+    "from": "proud, and playing with the monkeys against the rules",
+    "to": "accepting his punishment",
+    "trigger": "Baloo and Bagheera being hurt rescuing him",
+    "pace": "sudden",
+    "by": "fear or loss",
+    "lasts": "shown"
+   },
+   {
+    "who": "Kotick, the white seal",
+    "from": "carefree like the other pups",
+    "to": "searching the seas for a safe beach",
+    "trigger": "seeing the hunters kill his friends",
+    "pace": "sudden",
+    "by": "fear or loss",
+    "lasts": "shown"
+   }
+  ],
+  "ask": [
+   "What is the Law of the Jungle for?",
+   "Where do you think Mowgli belongs?"
+  ]
+ },
+ "the-wind-in-the-willows": {
+  "turns": [
+   {
+    "who": "Mole",
+    "from": "shut away at home",
+    "to": "living a wide new life on the river",
+    "trigger": "spring, and Rat's friendship",
+    "pace": "sudden",
+    "by": "another person",
+    "lasts": "shown"
+   },
+   {
+    "who": "Toad",
+    "from": "boastful and reckless",
+    "to": "modest, at least for one evening",
+    "trigger": "his friends telling him firmly that there will be no speeches",
+    "pace": "forced",
+    "by": "another person",
+    "lasts": "unclear"
+   }
+  ],
+  "ask": [
+   "Do you think Toad has really changed?",
+   "What makes Rat a good friend?"
+  ]
+ },
+ "winnie-the-pooh": {
+  "turns": [],
+  "ask": [
+   "Which of the animals is most like someone you know?",
+   "Christopher Robin says \"Silly old Bear.\" What does he mean by it?"
+  ]
+ },
+ "the-tale-of-peter-rabbit": {
+  "turns": [
+   {
+    "who": "Peter",
+    "from": "naughty and greedy",
+    "to": "frightened, and wanting only to get home",
+    "trigger": "Mr. McGregor chasing him",
+    "pace": "sudden",
+    "by": "fear or loss",
+    "lasts": "unclear"
+   }
+  ],
+  "ask": [
+   "Why do you think Peter went into the garden?",
+   "How did his mother know what he needed?"
+  ]
+ },
+ "the-velveteen-rabbit": {
+  "turns": [
+   {
+    "who": "The Rabbit",
+    "from": "ashamed of being plain beside the grand toys",
+    "to": "content to be shabby",
+    "trigger": "the Boy loving him",
+    "pace": "gradual",
+    "by": "another person",
+    "lasts": "shown"
+   }
+  ],
+  "ask": [
+   "What does it mean to be Real?",
+   "Do you have something that is worn out because you love it?"
+  ]
+ },
+ "the-adventures-of-pinocchio": {
+  "turns": [
+   {
+    "who": "Pinocchio",
+    "from": "lazy, and quick to break every promise",
+    "to": "sorry, and promising to be good",
+    "trigger": "hunger, prison, and thinking the Blue Fairy has died",
+    "pace": "sudden",
+    "by": "fear or loss",
+    "lasts": "reverts"
+   },
+   {
+    "who": "Pinocchio",
+    "from": "thinking of his own fun",
+    "to": "working day and night for Geppetto",
+    "trigger": "finding his father inside the great fish",
+    "pace": "sudden",
+    "by": "own choice",
+    "lasts": "shown"
+   }
+  ],
+  "ask": [
+   "Pinocchio promises to be good many times. Why does it work at the end?",
+   "How can you tell that the Fox and the Cat are not real friends?"
+  ]
+ },
+ "a-little-princess": {
+  "turns": [
+   {
+    "who": "Sara",
+    "from": "kind when she has everything",
+    "to": "kind when she is cold and hungry, though it is far harder",
+    "trigger": "losing her father and her money",
+    "pace": "forced",
+    "by": "own choice",
+    "lasts": "shown"
+   },
+   {
+    "who": "Mr. Carrisford",
+    "from": "ill with guilt about the child he cannot find",
+    "to": "happy, and a father to her",
+    "trigger": "learning that she was next door all along",
+    "pace": "sudden",
+    "by": "circumstance",
+    "lasts": "shown"
+   },
+   {
+    "who": "Miss Amelia",
+    "from": "always giving way to her sister",
+    "to": "telling Miss Minchin what she really thinks",
+    "trigger": "Sara being taken away to a new home",
+    "pace": "sudden",
+    "by": "own choice",
+    "lasts": "shown"
+   }
+  ],
+  "ask": [
+   "What does Sara mean by being a princess inside?",
+   "Miss Minchin is kind to Sara at first. Was it real kindness?"
+  ]
+ },
+ "charlottes-web": {
+  "turns": [
+   {
+    "who": "Wilbur",
+    "from": "frightened of dying and thinking about himself",
+    "to": "taking care of Charlotte's eggs, whatever it costs him",
+    "trigger": "learning that Charlotte is dying",
+    "pace": "sudden",
+    "by": "fear or loss",
+    "lasts": "shown"
+   },
+   {
+    "who": "Templeton the rat",
+    "from": "helping only when it pays",
+    "to": "helping again, still for a price",
+    "trigger": "Wilbur promising him first go at the trough",
+    "pace": "sudden",
+    "by": "another person",
+    "lasts": "shown"
+   },
+   {
+    "who": "Fern",
+    "from": "spending every day with the animals",
+    "to": "thinking about Henry Fussy instead",
+    "trigger": "growing up",
+    "pace": "gradual",
+    "by": "circumstance",
+    "lasts": "shown"
+   }
+  ],
+  "ask": [
+   "Why does Charlotte help Wilbur?",
+   "Fern stops visiting as much. Is that sad?"
+  ]
+ },
+ "little-house-in-the-big-woods": {
+  "turns": [
+   {
+    "who": "Laura",
+    "from": "jealous of Mary's golden curls",
+    "to": "comforted about her own brown hair",
+    "trigger": "Pa pointing out that his hair is brown too",
+    "pace": "sudden",
+    "by": "another person",
+    "lasts": "shown"
+   }
+  ],
+  "ask": [
+   "Which of the family's jobs would you like to try?",
+   "What makes the little house feel safe?"
+  ]
+ },
+ "charlie-and-the-chocolate-factory": {
+  "turns": [
+   {
+    "who": "Grandpa Joe",
+    "from": "in bed for twenty years",
+    "to": "dancing around the room",
+    "trigger": "Charlie's golden ticket",
+    "pace": "sudden",
+    "by": "circumstance",
+    "lasts": "shown"
+   }
+  ],
+  "ask": [
+   "Which child do you feel sorry for?",
+   "Is Mr. Wonka fair to them?"
+  ]
+ },
+ "watership-down": {
+  "turns": [
+   {
+    "who": "Hazel",
+    "from": "an ordinary rabbit who only wants his brother safe",
+    "to": "a leader the others will follow",
+    "trigger": "having to decide for everyone on the journey",
+    "pace": "gradual",
+    "by": "circumstance",
+    "lasts": "shown"
+   },
+   {
+    "who": "Bigwig",
+    "from": "a tough officer who trusts in strength",
+    "to": "loyal to Hazel, and holding the tunnel for him",
+    "trigger": "nearly dying in the snare, and Hazel's leadership",
+    "pace": "gradual",
+    "by": "another person",
+    "lasts": "shown"
+   },
+   {
+    "who": "Hazel",
+    "from": "showing off on a farm raid",
+    "to": "more careful, and listening to Fiver again",
+    "trigger": "being shot",
+    "pace": "sudden",
+    "by": "fear or loss",
+    "lasts": "shown"
+   }
+  ],
+  "ask": [
+   "What makes Hazel a better chief than General Woundwort?",
+   "Why do the well-fed rabbits refuse to talk about the snares?"
+  ]
+ },
+ "the-sun-also-rises": {
+  "turns": [
+   {
+    "who": "Brett",
+    "from": "wanting Romero whatever it costs",
+    "to": "sending him away",
+    "trigger": "deciding that she will not ruin a boy",
+    "pace": "sudden",
+    "by": "own choice",
+    "lasts": "shown"
+   },
+   {
+    "who": "Jake",
+    "from": "willing to do anything Brett asks",
+    "to": "answering her last daydream with a wry line",
+    "trigger": "arranging her affair with Romero, and paying for it",
+    "pace": "gradual",
+    "by": "circumstance",
+    "lasts": "unclear"
+   }
+  ],
+  "ask": [
+   "What does Jake do that he is ashamed of?",
+   "Do any of these friends treat each other well?"
+  ]
+ },
+ "east-of-eden": {
+  "turns": [
+   {
+    "who": "Adam Trask",
+    "from": "numb after Cathy leaves him",
+    "to": "able to live again",
+    "trigger": "Samuel Hamilton and Lee refusing to let him give up",
+    "pace": "gradual",
+    "by": "another person",
+    "lasts": "shown"
+   },
+   {
+    "who": "Cal",
+    "from": "sure that he has inherited his mother's evil",
+    "to": "believing that he can choose",
+    "trigger": "seeing her for himself, and his father's blessing",
+    "pace": "gradual",
+    "by": "another person",
+    "lasts": "implied"
+   },
+   {
+    "who": "Cal",
+    "from": "trying hard to earn his father's love",
+    "to": "taking revenge on his brother",
+    "trigger": "his father refusing his gift",
+    "pace": "sudden",
+    "by": "fear or loss",
+    "lasts": "shown"
+   }
+  ],
+  "ask": [
+   "\"Thou mayest.\" Why does that word matter so much to Lee and Samuel?",
+   "Was Adam wrong to refuse Cal's money?"
+  ]
+ },
+ "the-iliad": {
+  "turns": [
+   {
+    "who": "Achilles",
+    "from": "sulking over an insult while his own side dies",
+    "to": "back in battle, and pitiless",
+    "trigger": "Hector killing Patroclus",
+    "pace": "sudden",
+    "by": "fear or loss",
+    "lasts": "shown"
+   },
+   {
+    "who": "Achilles",
+    "from": "dragging Hector's body in the dust",
+    "to": "weeping with Hector's father and giving the body back",
+    "trigger": "Priam kissing his hands and speaking of his own father",
+    "pace": "sudden",
+    "by": "another person",
+    "lasts": "shown"
+   }
+  ],
+  "ask": [
+   "Is Achilles right to be angry at the beginning?",
+   "Which side does the poem want you to care about?"
+  ]
+ },
+ "the-aeneid": {
+  "turns": [
+   {
+    "who": "Aeneas",
+    "from": "settled in Carthage with Dido",
+    "to": "leaving her for Italy",
+    "trigger": "the gods sending Mercury to remind him",
+    "pace": "sudden",
+    "by": "supernatural",
+    "lasts": "shown"
+   },
+   {
+    "who": "Dido",
+    "from": "a strong queen building her city",
+    "to": "consumed by love, and then by rage",
+    "trigger": "the gods making her love Aeneas, and Aeneas leaving",
+    "pace": "gradual",
+    "by": "supernatural",
+    "lasts": "shown"
+   },
+   {
+    "who": "Aeneas",
+    "from": "about to spare Turnus",
+    "to": "killing him in fury",
+    "trigger": "seeing the belt that belonged to his young friend Pallas",
+    "pace": "sudden",
+    "by": "fear or loss",
+    "lasts": "shown"
+   }
+  ],
+  "ask": [
+   "Was Aeneas right to leave Dido?",
+   "What do you make of the way the poem ends?"
+  ]
+ },
+ "inferno": {
+  "turns": [
+   {
+    "who": "Dante",
+    "from": "fainting with pity for the damned",
+    "to": "hard toward the worst of them",
+    "trigger": "going deeper, with Virgil correcting him",
+    "pace": "gradual",
+    "by": "another person",
+    "lasts": "shown"
+   },
+   {
+    "who": "Dante",
+    "from": "lost and afraid at the edge of the dark wood",
+    "to": "willing to go down",
+    "trigger": "hearing that Beatrice sent Virgil to help him",
+    "pace": "sudden",
+    "by": "another person",
+    "lasts": "shown"
+   }
+  ],
+  "ask": [
+   "Virgil scolds Dante for feeling pity. Do you agree with him?",
+   "Which punishment seems to fit best, and which seems unfair?"
+  ]
+ },
+ "sir-gawain-and-the-green-knight": {
+  "turns": [
+   {
+    "who": "Gawain",
+    "from": "proud of his perfect honor",
+    "to": "humbled, and wearing the green sash as a sign of his fault",
+    "trigger": "the Green Knight showing him that he hid it to save his life",
+    "pace": "sudden",
+    "by": "another person",
+    "lasts": "shown"
+   }
+  ],
+  "ask": [
+   "How serious was Gawain's lie?",
+   "The court laughs and wears green too. Have they understood him?"
+  ]
+ },
+ "paradise-lost": {
+  "turns": [
+   {
+    "who": "Satan",
+    "from": "shaken with remorse at the sight of the new world",
+    "to": "choosing evil for good",
+    "trigger": "his pride, which will not let him ask for pardon",
+    "pace": "sudden",
+    "by": "own choice",
+    "lasts": "shown"
+   },
+   {
+    "who": "Eve",
+    "from": "content in the garden",
+    "to": "eating the fruit",
+    "trigger": "the serpent's flattery, and wanting to be wise",
+    "pace": "sudden",
+    "by": "another person",
+    "lasts": "shown"
+   },
+   {
+    "who": "Adam and Eve",
+    "from": "blaming each other bitterly",
+    "to": "sorry, and praying together",
+    "trigger": "Eve asking Adam to forgive her",
+    "pace": "sudden",
+    "by": "another person",
+    "lasts": "shown"
+   }
+  ],
+  "ask": [
+   "Satan gets some of the best speeches. How does the poem show he is wrong?",
+   "Adam eats because he won't lose Eve. Is that love?"
+  ]
+ },
+ "le-morte-darthur": {
+  "turns": [
+   {
+    "who": "Lancelot",
+    "from": "promising on the Grail quest to give up the queen",
+    "to": "loving her again",
+    "trigger": "coming home to Camelot",
+    "pace": "gradual",
+    "by": "own choice",
+    "lasts": "reverts"
+   },
+   {
+    "who": "Gawain",
+    "from": "hunting Lancelot for revenge",
+    "to": "asking him to come back and help Arthur",
+    "trigger": "his own death from the wound Lancelot gave him",
+    "pace": "sudden",
+    "by": "fear or loss",
+    "lasts": "shown"
+   },
+   {
+    "who": "Guinevere",
+    "from": "risking the kingdom for Lancelot",
+    "to": "a nun who will not see him again",
+    "trigger": "the war and all its dead",
+    "pace": "sudden",
+    "by": "God or faith",
+    "lasts": "shown"
+   }
+  ],
+  "ask": [
+   "Who is most to blame for the end of the Round Table?",
+   "Can Lancelot be loyal to both Arthur and Guinevere?"
+  ]
+ },
+ "doctor-faustus": {
+  "turns": [
+   {
+    "who": "Faustus",
+    "from": "about to turn back to God",
+    "to": "signing his soul over again",
+    "trigger": "the devils' threats",
+    "pace": "forced",
+    "by": "fear or loss",
+    "lasts": "shown"
+   },
+   {
+    "who": "Faustus",
+    "from": "mocking the idea of hell",
+    "to": "begging for one more hour",
+    "trigger": "the clock on his last night",
+    "pace": "sudden",
+    "by": "fear or loss",
+    "lasts": "shown"
+   }
+  ],
+  "ask": [
+   "Could Faustus have repented, right up to the end?",
+   "What does he actually do with all that power?"
+  ]
+ },
+ "faust-part-one": {
+  "turns": [
+   {
+    "who": "Faust",
+    "from": "ready to drink poison",
+    "to": "putting the cup down",
+    "trigger": "Easter bells and the memory of his childhood",
+    "pace": "sudden",
+    "by": "circumstance",
+    "lasts": "shown"
+   },
+   {
+    "who": "Gretchen",
+    "from": "innocent and trusting",
+    "to": "in love, and hiding what she does",
+    "trigger": "Faust, and gifts supplied by the devil",
+    "pace": "gradual",
+    "by": "another person",
+    "lasts": "shown"
+   },
+   {
+    "who": "Gretchen",
+    "from": "half mad with fear in prison",
+    "to": "refusing escape and giving herself to God",
+    "trigger": "seeing Mephistopheles at the door",
+    "pace": "sudden",
+    "by": "God or faith",
+    "lasts": "shown"
+   }
+  ],
+  "ask": [
+   "What does Faust want that he cannot get from books?",
+   "How much of Gretchen's ruin is Faust's doing, and how much the devil's?"
+  ]
+ },
+ "candide": {
+  "turns": [
+   {
+    "who": "Candide",
+    "from": "sure that all is for the best",
+    "to": "done with theories, and tending his garden",
+    "trigger": "one disaster after another, and a farmer who works his land",
+    "pace": "gradual",
+    "by": "circumstance",
+    "lasts": "shown"
+   }
+  ],
+  "ask": [
+   "What does it mean to cultivate our garden?",
+   "Why does Pangloss never change his mind?"
+  ]
+ },
+ "tartuffe": {
+  "turns": [
+   {
+    "who": "Orgon",
+    "from": "worshipping Tartuffe and deaf to his family",
+    "to": "seeing the fraud",
+    "trigger": "hiding under the table and hearing him court his wife",
+    "pace": "sudden",
+    "by": "circumstance",
+    "lasts": "shown"
+   },
+   {
+    "who": "Orgon",
+    "from": "trusting any man who seems holy",
+    "to": "swearing off holy men altogether",
+    "trigger": "being fooled, until Cléante asks him to be fair",
+    "pace": "sudden",
+    "by": "fear or loss",
+    "lasts": "unclear"
+   }
+  ],
+  "ask": [
+   "Why does Orgon refuse to see what everyone else can?",
+   "How could you tell a sincere person from a Tartuffe?"
+  ]
+ },
+ "the-song-of-roland": {
+  "turns": [
+   {
+    "who": "Roland",
+    "from": "too proud to call for help",
+    "to": "blowing the horn",
+    "trigger": "seeing nearly all his men dead",
+    "pace": "sudden",
+    "by": "fear or loss",
+    "lasts": "shown"
+   }
+  ],
+  "ask": [
+   "Was Roland brave or foolish?",
+   "How would the other side have told this story?"
+  ]
+ },
+ "the-tale-of-genji": {
+  "turns": [
+   {
+    "who": "Genji",
+    "from": "chasing one love after another",
+    "to": "devoted to Murasaki, and lost without her",
+    "trigger": "exile, the years, and her death",
+    "pace": "gradual",
+    "by": "fear or loss",
+    "lasts": "shown"
+   },
+   {
+    "who": "Ukifune",
+    "from": "torn between two lovers and wanting to die",
+    "to": "a nun who will not go back",
+    "trigger": "being rescued by a monk after she disappears",
+    "pace": "sudden",
+    "by": "God or faith",
+    "lasts": "shown"
+   }
+  ],
+  "ask": [
+   "How do the women in Genji's life feel about him?",
+   "Why does Ukifune refuse to answer the letters at the end?"
+  ]
+ },
+ "the-merchant-of-venice": {
+  "turns": [
+   {
+    "who": "Shylock",
+    "from": "bitter, but still talking of a bargain",
+    "to": "demanding his pound of flesh",
+    "trigger": "his daughter running off with his money and a Christian",
+    "pace": "sudden",
+    "by": "fear or loss",
+    "lasts": "shown"
+   }
+  ],
+  "ask": [
+   "Portia praises mercy. Does Shylock get any?",
+   "How does the play want you to feel about Shylock? How do you feel?"
+  ]
+ },
+ "twelfth-night": {
+  "turns": [
+   {
+    "who": "Olivia",
+    "from": "shut away in mourning for seven years",
+    "to": "in love in an afternoon",
+    "trigger": "the messenger Cesario, who is really Viola",
+    "pace": "sudden",
+    "by": "another person",
+    "lasts": "shown"
+   },
+   {
+    "who": "Orsino",
+    "from": "in love with being in love",
+    "to": "wanting to marry Viola",
+    "trigger": "finding out that his page is a woman",
+    "pace": "sudden",
+    "by": "circumstance",
+    "lasts": "shown"
+   }
+  ],
+  "ask": [
+   "Is the trick on Malvolio still funny by the end?",
+   "Who in the play is honest about what they feel?"
+  ]
+ },
+ "much-ado-about-nothing": {
+  "turns": [
+   {
+    "who": "Beatrice and Benedick",
+    "from": "swearing they will never marry",
+    "to": "in love",
+    "trigger": "overhearing that the other one is pining",
+    "pace": "sudden",
+    "by": "another person",
+    "lasts": "shown"
+   },
+   {
+    "who": "Benedick",
+    "from": "always on his friends' side in a joke",
+    "to": "ready to fight Claudio for Hero's sake",
+    "trigger": "Beatrice asking him to",
+    "pace": "sudden",
+    "by": "another person",
+    "lasts": "shown"
+   },
+   {
+    "who": "Claudio",
+    "from": "shaming Hero in church",
+    "to": "mourning her",
+    "trigger": "learning that he was deceived",
+    "pace": "sudden",
+    "by": "circumstance",
+    "lasts": "shown"
+   }
+  ],
+  "ask": [
+   "Were Beatrice and Benedick in love before the trick?",
+   "Should Hero have taken Claudio back?"
+  ]
+ },
+ "sense-and-sensibility": {
+  "turns": [
+   {
+    "who": "Marianne",
+    "from": "giving way to every feeling",
+    "to": "governing herself, and thinking of others",
+    "trigger": "a nearly fatal illness she knows she brought on",
+    "pace": "gradual",
+    "by": "fear or loss",
+    "lasts": "shown"
+   },
+   {
+    "who": "Marianne",
+    "from": "thinking that no one can love twice",
+    "to": "marrying Colonel Brandon",
+    "trigger": "time, and seeing his steady goodness",
+    "pace": "gradual",
+    "by": "another person",
+    "lasts": "shown"
+   }
+  ],
+  "ask": [
+   "Elinor hides her pain. Is that strength, or does it cost her too much?",
+   "What do you make of Willoughby coming to explain himself?"
+  ]
+ },
+ "emma": {
+  "turns": [
+   {
+    "who": "Emma",
+    "from": "sure she knows what is best for everyone",
+    "to": "ashamed, and trying to be kinder",
+    "trigger": "Mr. Knightley's anger over her joke about Miss Bates",
+    "pace": "sudden",
+    "by": "another person",
+    "lasts": "shown"
+   },
+   {
+    "who": "Emma",
+    "from": "sure she will never marry",
+    "to": "knowing that she loves Mr. Knightley",
+    "trigger": "Harriet saying that she loves him too",
+    "pace": "sudden",
+    "by": "circumstance",
+    "lasts": "shown"
+   }
+  ],
+  "ask": [
+   "Emma means well by Harriet. Does that excuse her?",
+   "Why does the joke at Box Hill matter so much?"
+  ]
+ },
+ "persuasion": {
+  "turns": [
+   {
+    "who": "Captain Wentworth",
+    "from": "still angry with Anne, and acting as if she were nothing to him",
+    "to": "asking her again",
+    "trigger": "her calm when Louisa falls, and overhearing her speak of love",
+    "pace": "gradual",
+    "by": "another person",
+    "lasts": "shown"
+   },
+   {
+    "who": "Anne",
+    "from": "letting others decide for her",
+    "to": "trusting her own judgment",
+    "trigger": "eight years of regret",
+    "pace": "gradual",
+    "by": "own choice",
+    "lasts": "shown"
+   }
+  ],
+  "ask": [
+   "Was Anne wrong to take Lady Russell's advice when she was nineteen?",
+   "What has changed in eight years, and what has not?"
+  ]
+ },
+ "a-dolls-house": {
+  "turns": [
+   {
+    "who": "Nora",
+    "from": "playing the happy little wife",
+    "to": "leaving to find out who she is",
+    "trigger": "Torvald caring only for his own name when her secret comes out",
+    "pace": "sudden",
+    "by": "own choice",
+    "lasts": "shown"
+   },
+   {
+    "who": "Krogstad",
+    "from": "ready to ruin Nora to save himself",
+    "to": "sending back her bond",
+    "trigger": "Kristine offering to share her life with him",
+    "pace": "sudden",
+    "by": "another person",
+    "lasts": "shown"
+   }
+  ],
+  "ask": [
+   "What did Nora hope Torvald would do?",
+   "She leaves her children too. How does that change what you think?"
+  ]
+ },
+ "the-importance-of-being-earnest": {
+  "turns": [
+   {
+    "who": "Lady Bracknell",
+    "from": "against Cecily",
+    "to": "all in favor of her",
+    "trigger": "hearing how much money she has",
+    "pace": "sudden",
+    "by": "circumstance",
+    "lasts": "shown"
+   }
+  ],
+  "ask": [
+   "Is anyone in the play ever punished for lying?",
+   "Which character says the silliest thing that is also a little bit true?"
+  ]
+ },
+ "pygmalion": {
+  "turns": [
+   {
+    "who": "Eliza",
+    "from": "wanting only to work in a flower shop",
+    "to": "demanding to be treated as a person",
+    "trigger": "hearing herself discussed like a finished experiment",
+    "pace": "gradual",
+    "by": "another person",
+    "lasts": "shown"
+   },
+   {
+    "who": "Alfred Doolittle",
+    "from": "cheerfully poor and unmarried",
+    "to": "respectable, and miserable about it",
+    "trigger": "coming into money",
+    "pace": "forced",
+    "by": "circumstance",
+    "lasts": "shown"
+   }
+  ],
+  "ask": [
+   "What does Colonel Pickering do for Eliza that Higgins never does?",
+   "Does Higgins change at all?"
+  ]
+ },
+ "cyrano-de-bergerac": {
+  "turns": [
+   {
+    "who": "Roxane",
+    "from": "in love with a handsome face",
+    "to": "loving the soul in the letters",
+    "trigger": "the letters from the war",
+    "pace": "gradual",
+    "by": "another person",
+    "lasts": "shown"
+   },
+   {
+    "who": "Christian",
+    "from": "content to win Roxane with borrowed words",
+    "to": "insisting that she be told and allowed to choose",
+    "trigger": "her saying she would love him even if he were ugly",
+    "pace": "sudden",
+    "by": "own choice",
+    "lasts": "shown"
+   }
+  ],
+  "ask": [
+   "Is Cyrano's silence noble, or is it unfair to Roxane?",
+   "Why doesn't he tell her after Christian dies?"
+  ]
+ },
+ "the-cherry-orchard": {
+  "turns": [
+   {
+    "who": "Anya",
+    "from": "grieving for the orchard",
+    "to": "glad to leave it and begin again",
+    "trigger": "Trofimov's talk of a new life",
+    "pace": "gradual",
+    "by": "another person",
+    "lasts": "shown"
+   },
+   {
+    "who": "Lopakhin",
+    "from": "trying to save the family from ruin",
+    "to": "buying the estate himself, amazed and triumphant",
+    "trigger": "the auction",
+    "pace": "sudden",
+    "by": "circumstance",
+    "lasts": "shown"
+   }
+  ],
+  "ask": [
+   "They were warned again and again. Why did no one do anything?",
+   "Do you feel sorry for them, or are you cheering for Lopakhin?"
+  ]
+ },
+ "oliver-twist": {
+  "turns": [
+   {
+    "who": "Nancy",
+    "from": "helping to drag Oliver back to the thieves",
+    "to": "risking her life to save him",
+    "trigger": "seeing him beaten, and pity for what she once was",
+    "pace": "gradual",
+    "by": "own choice",
+    "lasts": "shown"
+   },
+   {
+    "who": "Charley Bates",
+    "from": "laughing at everything",
+    "to": "turning on Sikes, and choosing honest work",
+    "trigger": "Nancy's murder",
+    "pace": "sudden",
+    "by": "fear or loss",
+    "lasts": "shown"
+   }
+  ],
+  "ask": [
+   "Nancy could have left Sikes. Why does she stay?",
+   "What would have become of Oliver if Mr. Brownlow had not trusted him?"
+  ]
+ },
+ "david-copperfield": {
+  "turns": [
+   {
+    "who": "David",
+    "from": "ruled by a heart that has not learned to choose",
+    "to": "knowing that he has loved Agnes all along",
+    "trigger": "Dora's death, and three years abroad",
+    "pace": "gradual",
+    "by": "fear or loss",
+    "lasts": "shown"
+   },
+   {
+    "who": "Betsey Trotwood",
+    "from": "walking out because the baby was not a girl",
+    "to": "a mother to David",
+    "trigger": "the ragged boy who turns up in her garden",
+    "pace": "sudden",
+    "by": "another person",
+    "lasts": "shown"
+   },
+   {
+    "who": "Mrs. Gummidge",
+    "from": "always sorry for herself",
+    "to": "the strongest helper in the house",
+    "trigger": "Little Em'ly running away",
+    "pace": "sudden",
+    "by": "fear or loss",
+    "lasts": "shown"
+   }
+  ],
+  "ask": [
+   "Why is David so slow to see through Steerforth?",
+   "Was marrying Dora a mistake?"
+  ]
+ },
+ "middlemarch": {
+  "turns": [
+   {
+    "who": "Dorothea",
+    "from": "sure that her husband's great work deserves her life",
+    "to": "pitying him, and thinking for herself",
+    "trigger": "seeing him as he is, on their honeymoon and after",
+    "pace": "gradual",
+    "by": "circumstance",
+    "lasts": "shown"
+   },
+   {
+    "who": "Rosamond",
+    "from": "thinking only of herself",
+    "to": "doing one generous thing",
+    "trigger": "Dorothea coming to her with open kindness",
+    "pace": "sudden",
+    "by": "another person",
+    "lasts": "reverts"
+   },
+   {
+    "who": "Fred Vincy",
+    "from": "living on hopes and borrowed money",
+    "to": "earning an honest living",
+    "trigger": "hurting the Garths with his debt, and Mary's plain terms",
+    "pace": "gradual",
+    "by": "another person",
+    "lasts": "shown"
+   }
+  ],
+  "ask": [
+   "Which marriage in the book goes wrong first, and why?",
+   "Mrs. Bulstrode learns what her husband did. What do you think of how she acts?"
+  ]
+ },
+ "madame-bovary": {
+  "turns": [
+   {
+    "who": "Emma",
+    "from": "hoping marriage will be like her novels",
+    "to": "bored, and resenting Charles",
+    "trigger": "one night at a marquis's ball",
+    "pace": "gradual",
+    "by": "circumstance",
+    "lasts": "shown"
+   },
+   {
+    "who": "Emma",
+    "from": "devout and trying to be good after her illness",
+    "to": "starting another affair",
+    "trigger": "meeting Léon again at the opera",
+    "pace": "sudden",
+    "by": "own choice",
+    "lasts": "shown"
+   }
+  ],
+  "ask": [
+   "How much of Emma's trouble comes from the books she read?",
+   "Is Charles blameless?"
+  ]
+ },
+ "silas-marner": {
+  "turns": [
+   {
+    "who": "Silas",
+    "from": "living alone for his gold",
+    "to": "a father, and part of the village",
+    "trigger": "a child on his hearth where he thought he saw his gold",
+    "pace": "sudden",
+    "by": "another person",
+    "lasts": "shown"
+   },
+   {
+    "who": "Godfrey Cass",
+    "from": "hiding that Eppie is his",
+    "to": "telling his wife the truth",
+    "trigger": "his brother's bones and the stolen gold being found",
+    "pace": "sudden",
+    "by": "fear or loss",
+    "lasts": "shown"
+   }
+  ],
+  "ask": [
+   "Eppie could have been rich. Why does she say no?",
+   "What does Silas get from Dolly Winthrop?"
+  ]
+ },
+ "war-and-peace": {
+  "turns": [
+   {
+    "who": "Pierre",
+    "from": "drifting, rich and unhappy",
+    "to": "quietly content",
+    "trigger": "prison, and the peasant Platon Karataev",
+    "pace": "gradual",
+    "by": "another person",
+    "lasts": "shown"
+   },
+   {
+    "who": "Prince Andrei",
+    "from": "hungry for glory",
+    "to": "seeing how small it is",
+    "trigger": "lying wounded under the sky at Austerlitz",
+    "pace": "sudden",
+    "by": "fear or loss",
+    "lasts": "shown"
+   },
+   {
+    "who": "Prince Andrei",
+    "from": "unable to forgive",
+    "to": "forgiving Anatole and Natasha",
+    "trigger": "seeing his enemy suffer in the tent beside him",
+    "pace": "sudden",
+    "by": "fear or loss",
+    "lasts": "shown"
+   }
+  ],
+  "ask": [
+   "What do the characters learn from losing things?",
+   "Do great men make history, or are they carried along by it?"
+  ]
+ },
+ "the-hunchback-of-notre-dame": {
+  "turns": [
+   {
+    "who": "Quasimodo",
+    "from": "doing whatever Frollo says",
+    "to": "guarding Esmeralda with his life",
+    "trigger": "her giving him water when the crowd jeers",
+    "pace": "sudden",
+    "by": "another person",
+    "lasts": "shown"
+   },
+   {
+    "who": "Frollo",
+    "from": "a learned priest who raised an abandoned child",
+    "to": "obsessed and cruel",
+    "trigger": "desire for Esmeralda, which he calls fate",
+    "pace": "gradual",
+    "by": "own choice",
+    "lasts": "shown"
+   },
+   {
+    "who": "The recluse",
+    "from": "cursing Esmeralda",
+    "to": "dying to save her",
+    "trigger": "recognizing her as the baby she lost",
+    "pace": "sudden",
+    "by": "circumstance",
+    "lasts": "shown"
+   }
+  ],
+  "ask": [
+   "Who in the book is a monster?",
+   "Why does Esmeralda love Phoebus?"
+  ]
+ },
+ "the-three-musketeers": {
+  "turns": [
+   {
+    "who": "D'Artagnan",
+    "from": "picking fights with three musketeers",
+    "to": "sworn to them for life",
+    "trigger": "fighting on their side against the Cardinal's guards",
+    "pace": "sudden",
+    "by": "circumstance",
+    "lasts": "shown"
+   },
+   {
+    "who": "John Felton",
+    "from": "Milady's strict jailer",
+    "to": "a killer on her behalf",
+    "trigger": "her pretending to share his faith",
+    "pace": "gradual",
+    "by": "another person",
+    "lasts": "shown"
+   }
+  ],
+  "ask": [
+   "Do the four friends have the right to judge Milady?",
+   "What would you do for a friend that you would not do for yourself?"
+  ]
+ },
+ "ivanhoe": {
+  "turns": [
+   {
+    "who": "Bois-Guilbert",
+    "from": "taking Rebecca by force",
+    "to": "offering to give up everything to save her",
+    "trigger": "her courage in refusing him",
+    "pace": "gradual",
+    "by": "another person",
+    "lasts": "unclear"
+   },
+   {
+    "who": "Cedric",
+    "from": "disowning his son",
+    "to": "blessing his marriage",
+    "trigger": "King Richard asking him to forgive",
+    "pace": "sudden",
+    "by": "another person",
+    "lasts": "shown"
+   }
+  ],
+  "ask": [
+   "Rebecca heals people who despise her. Why?",
+   "Would the book have been better if Ivanhoe had married Rebecca?"
+  ]
+ },
+ "the-last-of-the-mohicans": {
+  "turns": [
+   {
+    "who": "Heyward",
+    "from": "a confident officer who trusts army ways",
+    "to": "willing to learn the forest from Hawkeye and the Mohicans",
+    "trigger": "the journey, and their skill keeping him alive",
+    "pace": "gradual",
+    "by": "another person",
+    "lasts": "shown"
+   },
+   {
+    "who": "David Gamut",
+    "from": "a harmless singer whom nobody takes seriously",
+    "to": "risking his life to help Uncas escape",
+    "trigger": "the captivity of the sisters",
+    "pace": "gradual",
+    "by": "own choice",
+    "lasts": "shown"
+   }
+  ],
+  "ask": [
+   "Magua has been wronged. Does that explain what he does?",
+   "How does Cooper picture the Native characters? Where does that seem fair or unfair?"
+  ]
+ },
+ "fathers-and-sons": {
+  "turns": [
+   {
+    "who": "Bazarov",
+    "from": "sure that love is nonsense",
+    "to": "in love, and angry about it",
+    "trigger": "meeting Anna Odintsova",
+    "pace": "gradual",
+    "by": "another person",
+    "lasts": "shown"
+   },
+   {
+    "who": "Arkady",
+    "from": "copying Bazarov in everything",
+    "to": "his own man, happy at home",
+    "trigger": "falling in love with Katya",
+    "pace": "gradual",
+    "by": "another person",
+    "lasts": "shown"
+   }
+  ],
+  "ask": [
+   "Why do Bazarov and his parents find it so hard to talk?",
+   "Is Bazarov different at the end?"
+  ]
+ },
+ "the-idiot": {
+  "turns": [
+   {
+    "who": "Rogozhin",
+    "from": "calling Myshkin his brother and trading crosses with him",
+    "to": "raising a knife to him",
+    "trigger": "jealousy over Nastasya",
+    "pace": "sudden",
+    "by": "fear or loss",
+    "lasts": "shown"
+   },
+   {
+    "who": "Myshkin",
+    "from": "hopeful, and drawn back into the world",
+    "to": "lost to his illness again",
+    "trigger": "Nastasya's murder",
+    "pace": "sudden",
+    "by": "fear or loss",
+    "lasts": "shown"
+   }
+  ],
+  "ask": [
+   "Is Myshkin foolish, or is everyone else?",
+   "Does his kindness help the people he loves?"
+  ]
+ },
+ "tess-of-the-durbervilles": {
+  "turns": [
+   {
+    "who": "Angel Clare",
+    "from": "turning from Tess when she tells him her past",
+    "to": "knowing that he was wrong",
+    "trigger": "illness in Brazil, and a stranger's words",
+    "pace": "gradual",
+    "by": "another person",
+    "lasts": "shown"
+   },
+   {
+    "who": "Alec",
+    "from": "a seducer",
+    "to": "a fiery preacher",
+    "trigger": "meeting Angel's father, and his mother's death",
+    "pace": "sudden",
+    "by": "another person",
+    "lasts": "reverts"
+   },
+   {
+    "who": "Tess",
+    "from": "enduring everything",
+    "to": "striking back at Alec",
+    "trigger": "Angel coming home too late",
+    "pace": "sudden",
+    "by": "fear or loss",
+    "lasts": "shown"
+   }
+  ],
+  "ask": [
+   "Angel confesses first and is forgiven. Why won't he forgive Tess?",
+   "At which point could someone have helped her?"
+  ]
+ },
+ "twenty-thousand-leagues-under-the-seas": {
+  "turns": [
+   {
+    "who": "Aronnax",
+    "from": "so fascinated that he hardly wants to leave",
+    "to": "ready to escape",
+    "trigger": "watching Nemo sink a ship with everyone on it",
+    "pace": "sudden",
+    "by": "circumstance",
+    "lasts": "shown"
+   }
+  ],
+  "ask": [
+   "What do you think happened to Captain Nemo to make him this way?",
+   "Would you have stayed on the Nautilus?"
+  ]
+ },
+ "around-the-world-in-eighty-days": {
+  "turns": [
+   {
+    "who": "Phileas Fogg",
+    "from": "living by the clock and caring for nobody",
+    "to": "giving up precious time to save people",
+    "trigger": "Aouda, and then Passepartout, in danger",
+    "pace": "gradual",
+    "by": "own choice",
+    "lasts": "shown"
+   },
+   {
+    "who": "Passepartout",
+    "from": "sure that his master is heartless",
+    "to": "devoted to him",
+    "trigger": "the rescue of Aouda",
+    "pace": "sudden",
+    "by": "another person",
+    "lasts": "shown"
+   }
+  ],
+  "ask": [
+   "What did Fogg really win?",
+   "Why does it take everyone so long to see what Fogg feels?"
+  ]
+ },
+ "journey-to-the-center-of-the-earth": {
+  "turns": [
+   {
+    "who": "Axel",
+    "from": "afraid, and looking for reasons to stay home",
+    "to": "the one eager to blast the way ahead",
+    "trigger": "surviving the dark, and finding signs of the explorer before them",
+    "pace": "gradual",
+    "by": "circumstance",
+    "lasts": "shown"
+   },
+   {
+    "who": "Professor Lidenbrock",
+    "from": "hard on his nephew",
+    "to": "tender with him",
+    "trigger": "Axel nearly dying of thirst",
+    "pace": "sudden",
+    "by": "fear or loss",
+    "lasts": "shown"
+   }
+  ],
+  "ask": [
+   "When is the professor brave, and when is he just stubborn?",
+   "Would you have gone down?"
+  ]
+ },
+ "kidnapped": {
+  "turns": [
+   {
+    "who": "David",
+    "from": "a Lowlander who distrusts rebels like Alan",
+    "to": "his loyal friend",
+    "trigger": "fighting side by side on the ship, and the flight through the heather",
+    "pace": "gradual",
+    "by": "another person",
+    "lasts": "shown"
+   },
+   {
+    "who": "David and Alan",
+    "from": "ready to fight each other",
+    "to": "friends again",
+    "trigger": "David falling ill in the middle of the quarrel",
+    "pace": "sudden",
+    "by": "fear or loss",
+    "lasts": "shown"
+   }
+  ],
+  "ask": [
+   "David and Alan disagree about almost everything. What keeps them friends?",
+   "Alan gambles away David's money. Would you have forgiven him?"
+  ]
+ },
+ "the-prince-and-the-pauper": {
+  "turns": [
+   {
+    "who": "Edward",
+    "from": "a prince who has never felt the law from below",
+    "to": "a king who shows mercy",
+    "trigger": "living as a beggar and seeing people punished",
+    "pace": "gradual",
+    "by": "circumstance",
+    "lasts": "shown"
+   },
+   {
+    "who": "Tom",
+    "from": "dazzled by being king",
+    "to": "ashamed and wanting it to end",
+    "trigger": "denying his own mother in the crowd",
+    "pace": "sudden",
+    "by": "fear or loss",
+    "lasts": "shown"
+   }
+  ],
+  "ask": [
+   "Would people treat you differently in different clothes?",
+   "Tom could have kept the throne. Why didn't he?"
+  ]
+ },
+ "siddhartha": {
+  "turns": [
+   {
+    "who": "Siddhartha",
+    "from": "a holy man above ordinary life",
+    "to": "a rich, tired gambler",
+    "trigger": "Kamala and the merchant's trade",
+    "pace": "gradual",
+    "by": "own choice",
+    "lasts": "shown"
+   },
+   {
+    "who": "Siddhartha",
+    "from": "ready to drown himself",
+    "to": "at peace by the river",
+    "trigger": "the word Om, and learning to listen from the ferryman",
+    "pace": "gradual",
+    "by": "another person",
+    "lasts": "shown"
+   },
+   {
+    "who": "Siddhartha",
+    "from": "clinging to his son",
+    "to": "letting him go",
+    "trigger": "remembering that he left his own father the same way",
+    "pace": "gradual",
+    "by": "fear or loss",
+    "lasts": "shown"
+   }
+  ],
+  "ask": [
+   "He meets the Buddha and still walks away. Why?",
+   "Can wisdom be taught?"
+  ]
+ },
+ "ethan-frome": {
+  "turns": [
+   {
+    "who": "Ethan",
+    "from": "resigned to a cold marriage",
+    "to": "planning to run away with Mattie",
+    "trigger": "Zeena sending Mattie away",
+    "pace": "sudden",
+    "by": "fear or loss",
+    "lasts": "reverts"
+   },
+   {
+    "who": "Zeena",
+    "from": "always ill and complaining",
+    "to": "nursing Ethan and Mattie",
+    "trigger": "the sledding accident",
+    "pace": "forced",
+    "by": "circumstance",
+    "lasts": "shown"
+   }
+  ],
+  "ask": [
+   "Is Ethan trapped, or does he trap himself?",
+   "What do you think Zeena's side of the story is?"
+  ]
+ },
+ "the-jungle": {
+  "turns": [
+   {
+    "who": "Jurgis",
+    "from": "sure that hard work will be enough",
+    "to": "broken and living by crime",
+    "trigger": "injury, cheating bosses, and the deaths of his wife and son",
+    "pace": "gradual",
+    "by": "fear or loss",
+    "lasts": "shown"
+   },
+   {
+    "who": "Jurgis",
+    "from": "out for himself",
+    "to": "a socialist with a purpose",
+    "trigger": "a speech he walks into to keep warm",
+    "pace": "sudden",
+    "by": "another person",
+    "lasts": "shown"
+   }
+  ],
+  "ask": [
+   "Who could have stopped what happened to this family?",
+   "Is the ending as convincing to you as the beginning?"
+  ]
+ },
+ "the-stranger": {
+  "turns": [
+   {
+    "who": "Meursault",
+    "from": "indifferent to nearly everything",
+    "to": "feeling that he has been happy, and ready to die",
+    "trigger": "his fury at the chaplain",
+    "pace": "sudden",
+    "by": "own choice",
+    "lasts": "shown"
+   }
+  ],
+  "ask": [
+   "What is Meursault really on trial for?",
+   "He won't say what people want to hear. Is that honest, or is something missing?"
+  ]
+ },
+ "all-quiet-on-the-western-front": {
+  "turns": [
+   {
+    "who": "Paul",
+    "from": "believing his teacher's talk of honor",
+    "to": "trusting only his friends",
+    "trigger": "training, and the first bombardment",
+    "pace": "gradual",
+    "by": "fear or loss",
+    "lasts": "shown"
+   },
+   {
+    "who": "Paul",
+    "from": "seeing the enemy as an enemy",
+    "to": "seeing a man like himself",
+    "trigger": "spending hours beside the soldier he stabbed",
+    "pace": "sudden",
+    "by": "fear or loss",
+    "lasts": "implied"
+   }
+  ],
+  "ask": [
+   "Why can't Paul talk to his family when he goes home?",
+   "Who does Paul blame for the war?"
+  ]
+ },
+ "the-age-of-innocence": {
+  "turns": [
+   {
+    "who": "Newland Archer",
+    "from": "sure that his world and May are all he wants",
+    "to": "longing for Ellen and a freer life",
+    "trigger": "Ellen coming home from Europe",
+    "pace": "gradual",
+    "by": "another person",
+    "lasts": "shown"
+   },
+   {
+    "who": "Archer",
+    "from": "about to follow Ellen",
+    "to": "staying with his wife",
+    "trigger": "May telling him that she is expecting a child",
+    "pace": "sudden",
+    "by": "circumstance",
+    "lasts": "shown"
+   }
+  ],
+  "ask": [
+   "How much did May know?",
+   "Why doesn't he go up the stairs at the end?"
+  ]
+ },
+ "the-house-of-the-seven-gables": {
+  "turns": [
+   {
+    "who": "Holgrave",
+    "from": "holding power over Phoebe as his ancestor did over hers",
+    "to": "choosing not to use it",
+    "trigger": "seeing how much she trusts him",
+    "pace": "sudden",
+    "by": "own choice",
+    "lasts": "shown"
+   },
+   {
+    "who": "Holgrave",
+    "from": "wanting to tear down everything old",
+    "to": "ready to plant a family and build in stone",
+    "trigger": "loving Phoebe",
+    "pace": "gradual",
+    "by": "another person",
+    "lasts": "shown"
+   },
+   {
+    "who": "Clifford",
+    "from": "timid and broken",
+    "to": "briefly wild with freedom",
+    "trigger": "the Judge's death",
+    "pace": "sudden",
+    "by": "circumstance",
+    "lasts": "reverts"
+   }
+  ],
+  "ask": [
+   "Can a family be made to pay for what its ancestors did?",
+   "What does Phoebe bring into the house?"
+  ]
+ },
+ "the-turn-of-the-screw": {
+  "turns": [
+   {
+    "who": "The governess",
+    "from": "charmed by two perfect children",
+    "to": "sure that they are lying to her",
+    "trigger": "seeing figures that no one else admits to seeing",
+    "pace": "gradual",
+    "by": "supernatural",
+    "lasts": "unclear"
+   }
+  ],
+  "ask": [
+   "Are the ghosts real?",
+   "If you were Mrs. Grose, what would you have done?"
+  ]
+ },
+ "the-portrait-of-a-lady": {
+  "turns": [
+   {
+    "who": "Isabel",
+    "from": "sure that Osmond is a man of fine feeling",
+    "to": "knowing that she was chosen for her money",
+    "trigger": "a long night of thinking, and the truth about Madame Merle",
+    "pace": "gradual",
+    "by": "circumstance",
+    "lasts": "shown"
+   },
+   {
+    "who": "Isabel",
+    "from": "obeying her husband",
+    "to": "going to her dying cousin against his orders",
+    "trigger": "learning whose child Pansy is",
+    "pace": "sudden",
+    "by": "own choice",
+    "lasts": "shown"
+   }
+  ],
+  "ask": [
+   "Why do you think she goes back to Rome?",
+   "Ralph gave her a fortune to set her free. Did it?"
+  ]
+ },
+ "my-antonia": {
+  "turns": [
+   {
+    "who": "Jim",
+    "from": "disappointed in Ántonia after her trouble",
+    "to": "seeing in her something that lasts",
+    "trigger": "finding her on her farm with all her children",
+    "pace": "gradual",
+    "by": "another person",
+    "lasts": "shown"
+   },
+   {
+    "who": "Ántonia",
+    "from": "a schoolgirl eager to learn",
+    "to": "proud of doing a man's work",
+    "trigger": "her father's death",
+    "pace": "sudden",
+    "by": "fear or loss",
+    "lasts": "shown"
+   }
+  ],
+  "ask": [
+   "Jim says Ántonia is part of him. What does he mean?",
+   "Who had the better life, Jim or Ántonia?"
+  ]
+ },
+ "o-pioneers": {
+  "turns": [
+   {
+    "who": "Alexandra",
+    "from": "alone with her land and expecting nothing more",
+    "to": "ready to marry Carl",
+    "trigger": "her brother's death, and Carl coming back",
+    "pace": "gradual",
+    "by": "fear or loss",
+    "lasts": "shown"
+   },
+   {
+    "who": "Frank Shabata",
+    "from": "jealous and brooding",
+    "to": "broken with remorse",
+    "trigger": "killing his wife and Emil",
+    "pace": "sudden",
+    "by": "fear or loss",
+    "lasts": "shown"
+   }
+  ],
+  "ask": [
+   "Alexandra forgives Frank and blames the lovers. Does that seem right?",
+   "What does she know about the land that her brothers don't?"
+  ]
+ },
+ "death-comes-for-the-archbishop": {
+  "turns": [
+   {
+    "who": "Father Latour",
+    "from": "lonely, and doubting that his work bears fruit",
+    "to": "filled with peace",
+    "trigger": "finding the old slave Sada at the church door on a winter night",
+    "pace": "sudden",
+    "by": "God or faith",
+    "lasts": "shown"
+   },
+   {
+    "who": "Father Latour",
+    "from": "planning to retire to France",
+    "to": "staying to die in New Mexico",
+    "trigger": "the light morning air of the desert",
+    "pace": "gradual",
+    "by": "own choice",
+    "lasts": "shown"
+   }
+  ],
+  "ask": [
+   "How are the two priests different, and why do they need each other?",
+   "Latour thinks about how the Navajo were treated. Did he do enough?"
+  ]
+ },
+ "the-virginian": {
+  "turns": [
+   {
+    "who": "Molly",
+    "from": "too proud to love a cowboy",
+    "to": "marrying him",
+    "trigger": "nursing him after he is shot, and getting to know him",
+    "pace": "gradual",
+    "by": "another person",
+    "lasts": "shown"
+   },
+   {
+    "who": "Molly",
+    "from": "ready to leave him if he fights",
+    "to": "running to him",
+    "trigger": "the shots, and finding him alive",
+    "pace": "sudden",
+    "by": "fear or loss",
+    "lasts": "shown"
+   }
+  ],
+  "ask": [
+   "He helps hang a man who was his friend. Could he have done anything else?",
+   "What does his code ask of him?"
+  ]
+ },
+ "gone-with-the-wind": {
+  "turns": [
+   {
+    "who": "Scarlett",
+    "from": "a spoiled girl",
+    "to": "hard, and swearing that she will never be hungry again",
+    "trigger": "starvation at Tara after the war reaches it",
+    "pace": "sudden",
+    "by": "fear or loss",
+    "lasts": "shown"
+   },
+   {
+    "who": "Scarlett",
+    "from": "dreaming of Ashley",
+    "to": "knowing that she loves Rhett",
+    "trigger": "Melanie's death",
+    "pace": "sudden",
+    "by": "fear or loss",
+    "lasts": "unclear"
+   },
+   {
+    "who": "Rhett",
+    "from": "patiently in love with Scarlett",
+    "to": "past caring",
+    "trigger": "their daughter's death, and years of being shut out",
+    "pace": "gradual",
+    "by": "fear or loss",
+    "lasts": "shown"
+   }
+  ],
+  "ask": [
+   "What do you admire in Scarlett, and what can't you excuse?",
+   "The book shows slavery as gentle. What does it leave out?"
+  ]
+ },
+ "a-tree-grows-in-brooklyn": {
+  "turns": [
+   {
+    "who": "Francie",
+    "from": "loving her father without question",
+    "to": "seeing her mother's worth too",
+    "trigger": "his death, and helping when the baby is born",
+    "pace": "gradual",
+    "by": "fear or loss",
+    "lasts": "shown"
+   },
+   {
+    "who": "Katie",
+    "from": "promising to love both children alike",
+    "to": "knowing that she loves her son more, and fighting it",
+    "trigger": "his birth, and years of hard work",
+    "pace": "gradual",
+    "by": "own choice",
+    "lasts": "shown"
+   }
+  ],
+  "ask": [
+   "Is Johnny a good father?",
+   "What does the tree have in common with Francie?"
+  ]
+ },
+ "the-good-earth": {
+  "turns": [
+   {
+    "who": "Wang Lung",
+    "from": "humble, and proud of his plain wife",
+    "to": "ashamed of her, and taking a second one",
+    "trigger": "money and idleness",
+    "pace": "gradual",
+    "by": "circumstance",
+    "lasts": "shown"
+   },
+   {
+    "who": "Wang Lung",
+    "from": "taking O-lan for granted",
+    "to": "sorry for how he treated her",
+    "trigger": "her last illness",
+    "pace": "gradual",
+    "by": "fear or loss",
+    "lasts": "shown"
+   }
+  ],
+  "ask": [
+   "What does Wang Lung owe O-lan?",
+   "His sons smile over his head at the end. What will they do?"
+  ]
+ },
+ "the-chosen": {
+  "turns": [
+   {
+    "who": "Reuven",
+    "from": "hating Danny for hurting him",
+    "to": "his closest friend",
+    "trigger": "his father telling him to listen, and Danny's visit to the hospital",
+    "pace": "sudden",
+    "by": "another person",
+    "lasts": "shown"
+   },
+   {
+    "who": "Reb Saunders",
+    "from": "silent with his son",
+    "to": "speaking to him, and giving him his blessing",
+    "trigger": "knowing that Danny will leave to be a psychologist",
+    "pace": "sudden",
+    "by": "own choice",
+    "lasts": "shown"
+   }
+  ],
+  "ask": [
+   "Reb Saunders raised Danny in silence to teach him to feel others' pain. Was he right?",
+   "What does each boy learn from the other's father?"
+  ]
+ },
+ "mrs-dalloway": {
+  "turns": [
+   {
+    "who": "Clarissa",
+    "from": "brooding on age and her choices",
+    "to": "glad to be alive",
+    "trigger": "hearing at her party of a young man's death",
+    "pace": "sudden",
+    "by": "fear or loss",
+    "lasts": "implied"
+   }
+  ],
+  "ask": [
+   "Clarissa never meets Septimus. Why are they in the same book?",
+   "Did she marry the right man?"
+  ]
+ },
+ "a-passage-to-india": {
+  "turns": [
+   {
+    "who": "Dr. Aziz",
+    "from": "eager to be friends with the English",
+    "to": "wanting nothing to do with them",
+    "trigger": "being accused and tried",
+    "pace": "sudden",
+    "by": "fear or loss",
+    "lasts": "shown"
+   },
+   {
+    "who": "Adela",
+    "from": "sure that Aziz attacked her",
+    "to": "taking it back in open court",
+    "trigger": "going over it again on the witness stand",
+    "pace": "sudden",
+    "by": "own choice",
+    "lasts": "shown"
+   },
+   {
+    "who": "Mrs. Moore",
+    "from": "kind and full of faith",
+    "to": "weary, and indifferent to everything",
+    "trigger": "the echo in the cave",
+    "pace": "sudden",
+    "by": "circumstance",
+    "lasts": "shown"
+   }
+  ],
+  "ask": [
+   "What do you think happened in the cave?",
+   "Why can't Aziz and Fielding be friends yet?"
+  ]
+ },
+ "howards-end": {
+  "turns": [
+   {
+    "who": "Margaret",
+    "from": "excusing her husband",
+    "to": "telling him the truth about himself",
+    "trigger": "his refusing to let Helen spend one night in the house",
+    "pace": "sudden",
+    "by": "own choice",
+    "lasts": "shown"
+   },
+   {
+    "who": "Henry Wilcox",
+    "from": "never connecting what he forgives in himself with what he blames in others",
+    "to": "humbled, and leaving Margaret the house",
+    "trigger": "his son going to prison",
+    "pace": "sudden",
+    "by": "fear or loss",
+    "lasts": "shown"
+   }
+  ],
+  "ask": [
+   "\"Only connect.\" What needs connecting?",
+   "Helen wants to help Leonard Bast. Does she?"
+  ]
+ },
+ "lord-jim": {
+  "turns": [
+   {
+    "who": "Jim",
+    "from": "dreaming that he is a hero",
+    "to": "haunted by one moment of cowardice",
+    "trigger": "jumping from the ship and leaving the passengers",
+    "pace": "sudden",
+    "by": "fear or loss",
+    "lasts": "shown"
+   },
+   {
+    "who": "Jim",
+    "from": "always running from the story",
+    "to": "staying to answer for what went wrong",
+    "trigger": "being trusted by the people of Patusan",
+    "pace": "gradual",
+    "by": "own choice",
+    "lasts": "shown"
+   }
+  ],
+  "ask": [
+   "Is Jim's death brave, or is he running away again?",
+   "Why does Marlow care about him so much?"
+  ]
+ },
+ "brideshead-revisited": {
+  "turns": [
+   {
+    "who": "Lord Marchmain",
+    "from": "sending the priest away",
+    "to": "making the sign of the cross",
+    "trigger": "the last moments of his life",
+    "pace": "sudden",
+    "by": "God or faith",
+    "lasts": "shown"
+   },
+   {
+    "who": "Julia",
+    "from": "ready to divorce and marry Charles",
+    "to": "giving him up",
+    "trigger": "her father's deathbed",
+    "pace": "sudden",
+    "by": "God or faith",
+    "lasts": "shown"
+   },
+   {
+    "who": "Charles",
+    "from": "calling the family's faith nonsense",
+    "to": "praying in their chapel",
+    "trigger": "Lord Marchmain's sign, and the years after",
+    "pace": "gradual",
+    "by": "God or faith",
+    "lasts": "implied"
+   }
+  ],
+  "ask": [
+   "Is Julia right to leave Charles?",
+   "What happens to Sebastian? Is it sad?"
+  ]
+ },
+ "the-lord-of-the-rings": {
+  "turns": [
+   {
+    "who": "Boromir",
+    "from": "trying to take the Ring from Frodo",
+    "to": "dying to defend Merry and Pippin",
+    "trigger": "horror at what he has just done",
+    "pace": "sudden",
+    "by": "own choice",
+    "lasts": "shown"
+   },
+   {
+    "who": "Théoden",
+    "from": "old and hopeless, listening to Wormtongue",
+    "to": "leading his people to war",
+    "trigger": "Gandalf waking him",
+    "pace": "sudden",
+    "by": "another person",
+    "lasts": "shown"
+   },
+   {
+    "who": "Frodo",
+    "from": "wishing that Bilbo had killed Gollum",
+    "to": "sparing him",
+    "trigger": "meeting him, and knowing what the Ring does",
+    "pace": "sudden",
+    "by": "another person",
+    "lasts": "shown"
+   },
+   {
+    "who": "Frodo",
+    "from": "set on destroying the Ring",
+    "to": "claiming it for himself",
+    "trigger": "its power at the edge of the fire",
+    "pace": "sudden",
+    "by": "supernatural",
+    "lasts": "shown"
+   }
+  ],
+  "ask": [
+   "Frodo fails at the last moment. Is he still a hero?",
+   "Why does it matter that Bilbo, Frodo and Sam all spare Gollum?"
+  ]
+ },
+ "the-screwtape-letters": {
+  "turns": [
+   {
+    "who": "The patient",
+    "from": "drifting away from his new faith with clever friends",
+    "to": "turning back to God",
+    "trigger": "a book he enjoys and a walk to an old mill",
+    "pace": "sudden",
+    "by": "God or faith",
+    "lasts": "shown"
+   }
+  ],
+  "ask": [
+   "Which of Screwtape's tricks would work on you?",
+   "Why does he prefer small sins to big ones?"
+  ]
+ },
+ "rebecca": {
+  "turns": [
+   {
+    "who": "The narrator",
+    "from": "timid, and sure that she can never match Rebecca",
+    "to": "calm and unafraid",
+    "trigger": "Maxim telling her that he hated his first wife",
+    "pace": "sudden",
+    "by": "another person",
+    "lasts": "shown"
+   }
+  ],
+  "ask": [
+   "She learns what Maxim did and stays on his side. What do you think of that?",
+   "Why does the author never tell us her name?"
+  ]
+ },
+ "the-little-prince": {
+  "turns": [
+   {
+    "who": "The little prince",
+    "from": "hurt by his rose, and thinking she is common",
+    "to": "knowing that she is the only one for him",
+    "trigger": "the fox teaching him about taming",
+    "pace": "sudden",
+    "by": "another person",
+    "lasts": "shown"
+   },
+   {
+    "who": "The pilot",
+    "from": "busy with his engine",
+    "to": "caring more about the prince's questions",
+    "trigger": "the little prince crying",
+    "pace": "sudden",
+    "by": "another person",
+    "lasts": "shown"
+   }
+  ],
+  "ask": [
+   "What does the fox mean about seeing with the heart?",
+   "Which of the grown-ups on the little planets have you met?"
+  ]
+ },
+ "one-hundred-years-of-solitude": {
+  "turns": [
+   {
+    "who": "Colonel Aureliano Buendía",
+    "from": "fighting for a cause",
+    "to": "fighting only out of pride, and feeling nothing",
+    "trigger": "years of war",
+    "pace": "gradual",
+    "by": "circumstance",
+    "lasts": "shown"
+   },
+   {
+    "who": "Amaranta Úrsula and Aureliano",
+    "from": "alone in the family house",
+    "to": "in love, the first of the line to be",
+    "trigger": "being the last ones left",
+    "pace": "gradual",
+    "by": "another person",
+    "lasts": "shown"
+   }
+  ],
+  "ask": [
+   "Why do the Buendías keep giving their children the same names?",
+   "Which people in the family are the loneliest?"
+  ]
+ },
+ "the-plague": {
+  "turns": [
+   {
+    "who": "Rambert, the journalist",
+    "from": "planning to escape to the woman he loves",
+    "to": "staying to fight the plague",
+    "trigger": "seeing that he belongs to the town's trouble too",
+    "pace": "gradual",
+    "by": "own choice",
+    "lasts": "shown"
+   },
+   {
+    "who": "Father Paneloux",
+    "from": "preaching that the plague is a punishment",
+    "to": "saying \"we\" instead of \"you,\" and less sure",
+    "trigger": "watching a child die",
+    "pace": "sudden",
+    "by": "fear or loss",
+    "lasts": "shown"
+   }
+  ],
+  "ask": [
+   "What does Dr. Rieux mean when he calls it plain decency?",
+   "How did people around you change when something frightening went on for a long time?"
+  ]
+ },
+ "one-day-in-the-life-of-ivan-denisovich": {
+  "turns": [],
+  "ask": [
+   "How does Shukhov keep his dignity?",
+   "He ends the day almost happy. How does that make you feel?"
+  ]
+ },
+ "doctor-zhivago": {
+  "turns": [
+   {
+    "who": "Yuri",
+    "from": "welcoming the revolution as something splendid",
+    "to": "worn out by it",
+    "trigger": "hunger, violence and forced service with the partisans",
+    "pace": "gradual",
+    "by": "fear or loss",
+    "lasts": "shown"
+   },
+   {
+    "who": "Pasha Antipov",
+    "from": "a gentle teacher",
+    "to": "the merciless commander Strelnikov",
+    "trigger": "learning about Lara's past, and the war",
+    "pace": "gradual",
+    "by": "fear or loss",
+    "lasts": "shown"
+   }
+  ],
+  "ask": [
+   "Yuri loves two women. Does he treat either of them well?",
+   "What does his poetry give him that politics can't?"
+  ]
+ },
+ "the-master-and-margarita": {
+  "turns": [
+   {
+    "who": "Ivan the poet",
+    "from": "sure that there is no God or devil",
+    "to": "giving up his bad poems, and dreaming of Pilate",
+    "trigger": "the devil proving him wrong, and the Master in the next room",
+    "pace": "gradual",
+    "by": "supernatural",
+    "lasts": "shown"
+   },
+   {
+    "who": "Pontius Pilate",
+    "from": "sending an innocent man to die",
+    "to": "longing for two thousand years to speak with him again",
+    "trigger": "his own cowardice",
+    "pace": "sudden",
+    "by": "fear or loss",
+    "lasts": "shown"
+   }
+  ],
+  "ask": [
+   "The devil does some good in this book. Why might that be?",
+   "Pilate's dream names cowardice as the worst fault. Do you agree?"
+  ]
+ },
+ "journey-to-the-west": {
+  "turns": [
+   {
+    "who": "Monkey",
+    "from": "at war with heaven",
+    "to": "guarding the monk faithfully",
+    "trigger": "five hundred years under a mountain, a magic headband, and the journey",
+    "pace": "forced",
+    "by": "supernatural",
+    "lasts": "shown"
+   },
+   {
+    "who": "The monk Tripitaka",
+    "from": "quick to send Monkey away",
+    "to": "trusting him",
+    "trigger": "being rescued by him again and again",
+    "pace": "gradual",
+    "by": "another person",
+    "lasts": "shown"
+   }
+  ],
+  "ask": [
+   "Would Monkey have become good without the headband?",
+   "Which of the travelers would you want beside you?"
+  ]
+ },
+ "the-leopard": {
+  "turns": [
+   {
+    "who": "Prince Fabrizio",
+    "from": "a lord of the old order",
+    "to": "quietly helping the new one in",
+    "trigger": "his nephew saying things must change if they are to stay the same",
+    "pace": "gradual",
+    "by": "another person",
+    "lasts": "shown"
+   }
+  ],
+  "ask": [
+   "What does the Prince lose, and what does he let go of?",
+   "Is Tancredi clever or disloyal?"
+  ]
+ },
+ "hedda-gabler": {
+  "turns": [
+   {
+    "who": "Hedda",
+    "from": "enjoying her power over other people",
+    "to": "trapped, and shooting herself",
+    "trigger": "Judge Brack knowing whose pistol it was",
+    "pace": "sudden",
+    "by": "fear or loss",
+    "lasts": "shown"
+   },
+   {
+    "who": "Løvborg",
+    "from": "sober and working",
+    "to": "drunk and in despair",
+    "trigger": "Hedda daring him, and his lost manuscript",
+    "pace": "sudden",
+    "by": "another person",
+    "lasts": "shown"
+   }
+  ],
+  "ask": [
+   "Why does Hedda burn the manuscript?",
+   "What would she have needed to be happy?"
+  ]
+ },
+ "a-streetcar-named-desire": {
+  "turns": [
+   {
+    "who": "Mitch",
+    "from": "wanting to marry Blanche",
+    "to": "throwing her past in her face",
+    "trigger": "Stanley telling him about it",
+    "pace": "sudden",
+    "by": "another person",
+    "lasts": "shown"
+   },
+   {
+    "who": "Stella",
+    "from": "close to believing her sister",
+    "to": "staying with Stanley",
+    "trigger": "deciding that she cannot believe Blanche and go on living with him",
+    "pace": "sudden",
+    "by": "own choice",
+    "lasts": "shown"
+   }
+  ],
+  "ask": [
+   "Is Stella right to stay?",
+   "Blanche lies to everyone. When is she telling the truth?"
+  ]
+ },
+ "waiting-for-godot": {
+  "turns": [],
+  "ask": [
+   "Why don't they leave?",
+   "What do Vladimir and Estragon do for each other?"
+  ]
+ },
+ "long-days-journey-into-night": {
+  "turns": [
+   {
+    "who": "Mary",
+    "from": "home and well",
+    "to": "lost to morphine again",
+    "trigger": "fear for Edmund, and the family watching her",
+    "pace": "gradual",
+    "by": "fear or loss",
+    "lasts": "shown"
+   },
+   {
+    "who": "James Tyrone",
+    "from": "defending his stinginess",
+    "to": "admitting that he threw away his gift for money",
+    "trigger": "a long night of drink and truth with Edmund",
+    "pace": "sudden",
+    "by": "another person",
+    "lasts": "unclear"
+   }
+  ],
+  "ask": [
+   "The Tyrones hurt and forgive each other all day long. Do they love each other?",
+   "Whose fault does each of them think it is?"
+  ]
+ },
+ "matilda": {
+  "turns": [
+   {
+    "who": "Miss Honey",
+    "from": "too frightened to stand up for herself",
+    "to": "in her own home, with a daughter",
+    "trigger": "Matilda believing in her, and acting on it",
+    "pace": "gradual",
+    "by": "another person",
+    "lasts": "shown"
+   },
+   {
+    "who": "Miss Trunchbull",
+    "from": "ruling by terror",
+    "to": "gone in the night",
+    "trigger": "writing on the blackboard that seems to come from a ghost",
+    "pace": "sudden",
+    "by": "fear or loss",
+    "lasts": "shown"
+   }
+  ],
+  "ask": [
+   "Are Matilda's tricks on her parents fair?",
+   "What does Miss Honey give Matilda that her family never did?"
+  ]
  }
 }
