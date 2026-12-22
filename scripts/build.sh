@@ -13,7 +13,7 @@ school() {
   sizes school-guide
 }
 christmas() { python3 scripts/classics_build.py --out christmas-guide --dirs scripts/christmas/entries --pick scripts/christmas/pick.json --offline && sizes christmas-guide; }
-catalog() { python3 scripts/catalog_build.py; }
+catalog() { python3 scripts/catalog_build.py && python3 scripts/map_build.py; }
 manga() { python3 scripts/manga_lens_fixes.py && python3 scripts/manga_shown.py && python3 scripts/manga_slim.py && sizes manga-guide; }
 reorder() { python3 scripts/manga_reorder/build.py && python3 scripts/manga_reorder/csvs.py; }
 
