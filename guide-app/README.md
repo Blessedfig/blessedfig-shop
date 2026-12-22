@@ -11,7 +11,7 @@ different about that guide and loads the app. There is no build step: edit a fil
 | `deep.js`      | The family match quiz (`#deep`)                                                                                  |
 | `explained.js` | The glossary (`#explained`)                                                                                      |
 | `numbers.js`   | By the numbers (`#numbers`) and the worst-first sort                                                             |
-| `story.js`     | What happens in it, Where minds change and Talk about it on a title page (on when `GUIDE.storyBlocks` is set)     |
+| `story.js`     | What happens in it, Where minds change, Actions over words and Talk about it on a title page (on when `GUIDE.storyBlocks` is set) |
 | `family.css`   | The family look the two book guides share (linked by `classics-guide/` and `school-guide/` only)                 |
 
 ## How a guide page works
@@ -49,7 +49,7 @@ the manga guide `entries/*.md`. The scripts in `scripts/` build them.
 | `entryFiles`          | `true` when each entry has its own write-up file in `series/<id>.json` plus `frames.json` (the manga guide; made by `scripts/manga_slim.py`). Opening an entry then downloads only that file, not the whole catalog.         |
 | `startHero`           | HTML for the picture beside the start page headline (`''` for none).                                                                                                                                                         |
 | `publishersInSubline` | `true` to list publishers under each title (manga).                                                                                                                                                                          |
-| `storyBlocks`         | `true` to show the story blocks from `story.js` on title pages. They read `turns` and `ask`, from `scripts/classics/turns.json`. |
+| `storyBlocks`         | `true` to show the story blocks from `story.js` on title pages. They read `turns`, `actions` and `ask`, from `scripts/classics/turns.json`. |
 | `findLabelClass`      | Class for the search box label on the start page (`eyebrow`, or `fam-ask` in the book guides).                                                                                                                               |
 | `previewSources`      | `{src: v => [link text, line under it]}` for each kind of link in `previews.json` (VIZ, MANGA Plus…; Gutenberg, Standard Ebooks, ask the shop).                                                                              |
 | `facts(s)`            | Returns the `[label, value]` rows of a title's facts table; empty values are dropped.                                                                                                                                        |

@@ -623,6 +623,9 @@ a {
 .fnbox.turns {
   border-left: 3px solid var(--cloth);
 }
+.fnbox.actions {
+  border-left: 3px solid var(--accent);
+}
 .fnbox.ask {
   border-left: 3px solid var(--lamp);
 }

@@ -10,4 +10,6 @@ Christian: "begin an alternative to manga page for the classics. So similar in a
 - Groups: CH = 15 Christian traditions incl. Historically Black Protestant; PR = Mainline progressive Protestant, Reform Jewish, Unitarian Universalist, Secular progressive;
   JW = Orthodox + Conservative Jewish; MU = Muslim; DH = Hindu, Buddhist, Sikh, Shinto; SE = Secular humanist, Atheist, Agnostic, Nothing in particular.
 - House rules: neutral words, grade the message (not intensity), quotes under 15 words, no critical-theory framing, evenhanded.
-- Where minds change and the two "Talk about it" questions: `turns.json`, by slug (the fields are section 7 of scripts/codebook/age-rule.md). An entry's own `turns` or `ask` wins. The School guide's 175 titles have them; the Classics guide shows them for the titles it shares.
+- Where minds change and the two "Talk about it" questions: `turns.json`, by slug (the fields are section 7 of scripts/codebook/age-rule.md). An entry's own `turns` or `ask` wins. All 292 titles have them.
+- Actions over words (section 6): `actions` in `turns.json`, a short neutral note written only where what people do, and what comes of it, differs from the message or needs explaining beside it (160 titles). All 292 were compared on Dec 22, 2026.
+- Why the author wrote it: `WHY` in `classics-guide/authors.js` (`scripts/authors_merge.py` copies it to the School guide), with the pages each note was checked against in `WHY_SOURCES`. Say "We found no statement" when there is none.
