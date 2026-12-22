@@ -2,7 +2,8 @@
 """Build manga-guide/technopuritan.json: an estimated Techno-Puritan grade for every analyzed series.
 
 Christian, Nov 24, 2026: add a "techno puritan" tradition (from Malcolm and Simone Collins, authors of the
-Pragmatist's Guide books) and make it the starting choice under the Christian section of "Your tradition".
+Pragmatist's Guide books). Christian, Dec 13, 2026: "remove my faith from techno puritanism": it is not listed
+under the Christian section, is not called the shop's or owner's lens, and the Christian lens no longer feeds its grade.
 
 The guide's own build rewrites data.json, so these grades live in their own file and index.html merges them in.
 Re-run after the guide data changes:  python3 scripts/technopuritan.py
@@ -28,7 +29,6 @@ W = {
     'Traditionalism': (1.5, 'handing down a lasting culture'),
     'Progressivism': (1.0, 'faith in progress'),
     'Communitarianism': (1.0, 'strong community'),
-    'Christian': (1.0, 'Christian moral roots'),
     'Anti-natalism': (-3.0, 'anti-natalism (having children framed as wrong or futile)'),
     'Hedonism': (-3.0, 'pleasure-seeking'),
     'Consumerism': (-2.0, 'consumerism'),

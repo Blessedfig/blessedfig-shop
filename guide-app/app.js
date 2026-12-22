@@ -149,7 +149,8 @@ try {
 if (!state.tp1) {
   state.tp1 = 1;
 }
-// The guide opens with no tradition picked (neutral start); the shop's own Techno-Puritan lens is one choice among the rest.
+// The guide opens with no tradition picked (neutral start); Techno-Puritan is one choice among the rest.
+// Christian, Dec 13, 2026: "remove my faith from techno puritanism": it is not under the Christian section and is not called the shop's or owner's lens.
 // Display names follow Pew's Religious Landscape Study where it has one; political outlooks are grouped as values, not faiths.
 const FRAME_RENAME = {
   'Conservative / traditional': 'Traditional values',
@@ -216,8 +217,7 @@ const GROUP_PLAN = [
   ['Hindu, Buddhist, Sikh and Shinto', ['Hindu', 'Buddhist', 'Sikh', 'Shinto']],
   ['Other religions', ["Bahá'í", 'Unitarian Universalist', 'Wiccan / Pagan', 'Satanist', 'Scientologist']],
   ['Not religious', ['Atheist', 'Agnostic', 'Nothing in particular']],
-  ['Values, not a religion', ['Secular humanist', 'Traditional values', 'Progressive values']],
-  ["The Blessed Fig Tree's own lens", ['Techno-Puritan']],
+  ['Values, not a religion', ['Secular humanist', 'Traditional values', 'Progressive values', 'Techno-Puritan']],
 ];
 function setGroups(g) {
   const have = new Set(g.flatMap(x => x[1])),
@@ -238,7 +238,7 @@ function setGroups(g) {
     .flatMap(x => x[1])
     .filter(x => !synth.has(x));
 }
-const LABEL = v => (v === 'Techno-Puritan' ? "Techno-Puritan (the shop's own lens)" : v);
+const LABEL = v => v;
 function renameData(d) {
   const fr = n => FRAME_RENAME[n] || n,
     lr = n => LENS_RENAME[n] || n;
@@ -1952,7 +1952,7 @@ function viewMethod() {
   <li><strong>Record sources and confidence.</strong> Every entry lists the pages used, a confidence level, and what still needs checking against the printed pages.</li></ol>
   <h2>Why these traditions, and how they are grouped</h2>
   <p>The traditions are grouped the way the Pew Research Center's Religious Landscape Study groups American religion. Latter-day Saints, Jehovah's Witnesses and Christian Science are listed as other Christian traditions, as Pew does; each describes itself in its own guide. The Christian list is more detailed than the others because most families near our shop in Antigo are Christian, and the differences between churches matter to them. Traditional values and progressive values are outlooks, not religions: a family of any faith can hold either, so they are listed separately.</p>
-  <p>Every grade is our reading of the story through that tradition's published teaching. No church, faith or organization has reviewed or endorsed it. Corrections from clergy and members are welcome at the shop. Techno-Puritan is the lens of the shop's owner; it is offered as one choice and is never the default.</p>
+  <p>Every grade is our reading of the story through that tradition's published teaching. No church, faith or organization has reviewed or endorsed it. Corrections from clergy and members are welcome at the shop. Techno-Puritan, a newer movement started by Malcolm and Simone Collins, is listed with the values outlooks; it is one choice among the rest and is never the default.</p>
   <p>Atheists, agnostics and people with no particular religion are listed separately under Not religious, following Pew's three groups of the religiously unaffiliated. Historically Black Protestant churches have their own guide. Not yet included: Hmong traditional religion and the traditions of Wisconsin's Native nations, which we are still researching.</p>
   <p>Every graded ${WORD.item} has a <strong>How we reached this grade</strong> section that walks through these steps for each tradition. Deep entries also name the specific teaching cited, such as a Catechism paragraph or a verse. Quick reads show the matching positions from the tradition's guide instead, and say so.</p>
   <h2>Mature content (0 to 10)</h2>${MC_LEGEND}
