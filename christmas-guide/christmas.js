@@ -60,7 +60,8 @@
   // One small picture per shelf, for the doors and for the card a title gets when it has no cover or poster.
   const ART = {
     '': '<path d="M12 1l5 6.5h-3l4 5h-3l4.5 6.5h-15L9 12.5H6l4-5H7zM10.5 20h3v3h-3z"/>',
-    picture: '<path d="M2 5c4-1.5 7-1 9.3 1v14C9 18.3 6 17.8 2 19zM22 5c-4-1.5-7-1-9.3 1v14c2.3-1.7 5.3-2.2 9.3-1z"/>',
+    picture:
+      '<path d="M2 5c4-1.5 7-1 9.3 1v14C9 18.3 6 17.8 2 19zM22 5c-4-1.5-7-1-9.3 1v14c2.3-1.7 5.3-2.2 9.3-1z"/>',
     read: '<path d="M4 9h7v12H4zM13 9h7v12h-7zM3 5.5h8V8H3zM13 5.5h8V8h-8zM12 5C9 5 6.5 3.8 7.6 2S12 2.5 12 5zM12 5c3 0 5.5-1.2 4.4-3S12 2.5 12 5z"/>',
     story: '<path d="M9 9h6v13H9zM12 1c2.5 3 2.8 6 0 7-2.8-1-2.5-4 0-7zM5 20h14v2H5z"/>',
     screen: '<path d="M2 9h20v12H2zM2 4.5L20.5 1l.6 3L2.6 7.5zM10 12v6l5-3z" fill-rule="evenodd"/>',
@@ -68,7 +69,8 @@
     stage: '<path d="M2 2h20v3H2zM2 6h8c0 6-2.5 10-6 12v4H2zM22 6h-8c0 6 2.5 10 6 12v4h2z"/>',
     game: '<path d="M7 7h10c4 0 5 5 5 9s-4 4-6 0H8c-2 4-6 4-6 0s1-9 5-9zM7 9v2H5v2h2v2h2v-2h2v-2H9V9zM16 9v2h2V9zM14 12v2h2v-2z" fill-rule="evenodd"/>',
   };
-  const art = k => `<svg class="xi" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">${ART[k]}</svg>`;
+  const art = k =>
+    `<svg class="xi" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">${ART[k]}</svg>`;
   const titleCard = s =>
     `<span class="cloth c${s.id % 5}" aria-hidden="true">${art(shelfOf(s))}<b>${esc(s.title)}</b></span>`;
   // The traditions offered as buttons; the menu beside them has every one.
@@ -174,14 +176,26 @@
     window.viewSeries = function (s) {
       let body = _vs(s);
       if (s.picture)
-        body = body.replace(TEXT.coverCredit, `<a href="${esc(s.picture[1])}" rel="noopener">${esc(s.picture[0])}</a>`);
+        body = body.replace(
+          TEXT.coverCredit,
+          `<a href="${esc(s.picture[1])}" rel="noopener">${esc(s.picture[0])}</a>`
+        );
       else if (!s.cover)
-        body = body.replace('<div class="shead">', `<div class="shead"><span class="xcard">${titleCard(s)}</span>`);
+        body = body.replace(
+          '<div class="shead">',
+          `<div class="shead"><span class="xcard">${titleCard(s)}</span>`
+        );
       const r = s.pubrating;
       const line = `<p class="gradeline">${esc(kindWord(s))}${r ? ` · Rated ${esc(r.rating)} (${esc(r.publisher)})` : ''}</p>`;
       const it = Array.isArray(s.intent) ? { text: s.intent[0], url: s.intent[1] } : s.intent;
-      const intent = it
-        ? `<section class="fnbox intent"><p class="eyebrow">In the makers' own words</p><p>${esc(typeof it === 'string' ? it : it.text || '')}${it && it.url ? ` <a href="${esc(it.url)}" rel="noopener">Source</a>` : ''}</p></section>`
+      const said = it?.none
+        ? 'We looked and found no interview or statement where the makers explain what they meant.'
+        : typeof it === 'string'
+          ? it
+          : it?.text;
+      const source = it?.url ? ` <a href="${esc(it.url)}" rel="noopener">Source</a>` : '';
+      const intent = said
+        ? `<section class="fnbox intent"><p class="eyebrow">What the makers said</p><p>${esc(said)}${source}</p></section>`
         : '';
       // Where minds change: each turn in the story, what turns it, how fast, and whether the change holds (Dec 12)
       const BY = {

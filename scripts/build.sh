@@ -14,7 +14,8 @@ school() {
 }
 christmas() {
   python3 scripts/classics_build.py --out christmas-guide --dirs scripts/christmas/entries \
-    --pick scripts/christmas/pick.json --pictures scripts/christmas/pictures.json --offline
+    --pick scripts/christmas/pick.json --pictures scripts/christmas/pictures.json \
+    --intent scripts/christmas/intent.json --offline
   python3 scripts/guide_slim.py christmas-guide
   sizes christmas-guide
 }

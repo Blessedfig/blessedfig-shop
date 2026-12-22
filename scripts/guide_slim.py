@@ -71,7 +71,7 @@ def write_entry_files():
         e = entries.get(k) or s.get('entry')
         if not k or not isinstance(e, dict):
             continue
-        more = {f: e[f] for f in ENTRY_DROP if f in e}
+        more = {f: e[f] for f in sorted(ENTRY_DROP) if f in e}
         if CUT:  # the page puts these whole fields back in place of the trimmed ones
             more.update({f: e[f] for f in ('content', 'delivery') if f in e})
         own = {f: s[f] for f in CUT['series'] if s.get(f) is not None} if CUT else {}
