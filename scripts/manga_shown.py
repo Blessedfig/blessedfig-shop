@@ -4,7 +4,7 @@
 The judgments live in scripts/manga/shown.json, {id: {category: [shown, purpose, why]}}, beside the reviews rather
 than inside them (scripts/codebook/age-rule.md). realign.json gets {id: {category: [shown, purpose]}} under "shown",
 which the page and the Book Guide apply on load; the one-line reasons go under "shown_why", which only the
-per-series write-up files carry (scripts/manga_slim.py). Run before manga_slim.py (`scripts/build.sh manga` does).
+per-series write-up files carry (scripts/guide_slim.py). Run before guide_slim.py (`scripts/build.sh manga` does).
 """
 
 import json
