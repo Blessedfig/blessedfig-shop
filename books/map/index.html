@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where the stories stand: a map of every guide · The Blessed Fig Tree</title>
+<meta name="description" content="Scatter plots of every reviewed title in The Blessed Fig Tree's guides: how traditional or progressive each story leans, and how close it sits to a Christian reading, or to any of 35 traditions.">
+<link rel="canonical" href="https://www.theblessedfigtree.com/books/map/">
+<link rel="icon" href="../../og.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Karla:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="map.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top"><a class="mark" href="/">The Blessed Fig Tree</a><nav aria-label="Site"><a href="../">The Book Guide</a><a href="/#visit">Visit the shop</a></nav></header>
+
+  <section class="intro">
+    <h1>Where the stories stand</h1>
+    <p>Each dot is one title we've reviewed. The higher it sits, the better it fits the tradition you pick. Side to side is the way it leans, and the middle takes no side.</p>
+  </section>
+
+  <form class="filters" id="filters" aria-label="Change the maps">
+    <label for="tradition">Up and down: how well it fits<select id="tradition"></select></label>
+    <label for="leaning">Side to side<select id="leaning">
+      <option value="cultural">Traditional to progressive</option>
+      <option value="community">Individual first to community first</option></select></label>
+    <label for="philosophy">Pick out titles that uphold<select id="philosophy"><option value="">Any philosophy</option></select></label>
+    <label for="age">Suggested for<select id="age">
+      <option value="18+">All ages</option><option value="7+">Ages 7 and up</option><option value="10+">Ages 10 and up</option>
+      <option value="13+">Ages 13 and up</option><option value="16+">Ages 16 and up</option></select></label>
+  </form>
+
+  <p class="status" id="status" aria-live="polite">Loading the maps…</p>
+  <section class="maps" id="maps" aria-label="One map for each guide"></section>
+
+  <section class="block" id="compare" hidden>
+    <h2>The guides side by side</h2>
+    <p id="compare-note"></p>
+    <div class="scroll"><table><thead><tr><th scope="col">Guide</th><th scope="col">Titles</th><th scope="col">Average grade</th><th scope="col">Graded S or A</th><th scope="col">Graded D or F</th><th scope="col" id="low-head"></th><th scope="col">No side</th><th scope="col" id="high-head"></th><th scope="col">Spread, side to side</th></tr></thead><tbody id="compare-rows"></tbody></table></div>
+    <p class="note">Spread is the usual distance of a title from its guide's average, on the 0 to 10 scale. A bigger number means the titles are more scattered.</p>
+  </section>
+
+  <section class="block" id="uphold" hidden>
+    <h2>What each guide upholds</h2>
+    <p>The share of titles that clearly hold up each philosophy as good. Pick one to see its titles on the maps.</p>
+    <div class="scroll"><table><thead><tr id="uphold-head"></tr></thead><tbody id="uphold-rows"></tbody></table></div>
+  </section>
+
+  <section class="block" id="list" hidden>
+    <h2>Every title on the maps</h2>
+    <label class="find" for="find">Find a title or an author<input id="find" type="search" autocomplete="off" placeholder="e.g. Silent Night or One Piece"></label>
+    <p class="status" id="list-status" aria-live="polite"></p>
+    <div class="scroll"><table><thead><tr><th scope="col">Title</th><th scope="col">Guide</th><th scope="col">Grade</th><th scope="col">Leaning, 0 to 10</th></tr></thead><tbody id="list-rows"></tbody></table></div>
+    <button type="button" id="more" hidden>Show more</button>
+  </section>
+
+  <section class="block" id="limits">
+    <h2>How to read these maps, and their limits</h2>
+    <p><strong>Christian overall</strong> is the average of our grades for 15 Christian traditions, from Catholic and Orthodox to Baptist and Pentecostal. Jehovah's Witness is left out of the average because Witnesses don't keep Christmas, which would pull down every Christmas title. You can still pick it from the list.</p>
+    <p><strong>Many titles share a score,</strong> so dots are nudged a little to keep them from hiding each other. The list above has the exact scores.</p>
+    <p><strong>The traditions may look more alike than they are.</strong> In the Classics, School and Christmas guides, one grade is often written for a whole family of traditions, then changed only where a tradition reads the title differently. Manga grades were written separately and in a different way, so small gaps between manga and the other guides don't mean much.</p>
+    <p><strong>These are our readings.</strong> They were written with an AI model from summaries and reviews, not from the full works, and no church or group has endorsed them. A low dot isn't a verdict on a book. If something looks misplaced, tell us at the shop.</p>
+  </section>
+  <!-- bft-family:start --><style>.bft-family{display:block;clear:both;margin:22px 0 0;padding:14px 0 0;border-top:1px solid color-mix(in srgb,currentColor 28%,transparent);color:inherit;font:inherit;text-align:left}.bft-family .bft-h{margin:0;font-weight:700}.bft-family ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:0 20px}.bft-family li{margin:0;padding:0}.bft-family li::before{content:none}.bft-family a{display:inline-flex;align-items:center;min-height:44px;color:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}.bft-family a[aria-current]{font-weight:700;text-decoration:none}.bft-family .bft-end{margin:4px 0 0}.bft-wrap{max-width:1100px;margin:0 auto;padding:6px 20px 34px;box-sizing:border-box}</style><div class="bft-wrap"><div class="bft-family" role="navigation" aria-label="All Blessed Fig Tree sites"><p class="bft-h">More from The Blessed Fig Tree</p><ul><li><a href="https://www.theblessedfigtree.com/#visit">Visit the bookstore</a></li><li><a href="https://stays.theblessedfigtree.com/">Stay upstairs</a></li><li><a href="https://www.theblessedfigtree.com/manga-guide/">Manga guide for parents</a></li><li><a href="https://www.theblessedfigtree.com/classics-guide/">Classics guide for families</a></li><li><a href="https://www.theblessedfigtree.com/school-guide/">School reading guide</a></li><li><a href="https://www.theblessedfigtree.com/christmas-guide/">Christmas books, stories and films</a></li><li><a href="https://www.theblessedfigtree.com/books/">The Book Guide, every guide in one list</a></li><li><a href="https://www.theblessedfigtree.com/book-guide/">Old book guide</a></li><li><a href="https://www.theblessedfigtree.com/foraging/">Foraging Langlade County</a></li><li><a href="https://www.theblessedfigtree.com/almanac/">Antigo Almanac</a></li><li><a href="https://www.theblessedfigtree.com/unwritten/">Play The Unwritten</a></li><li><a href="https://www.theblessedfigtree.com/goose.html">Meet Goose Goose</a></li><li><a href="https://the-blessed-fig-tree-llc-shop.fourthwall.com" target="_blank" rel="noopener">Shirts, stickers and puzzles</a></li><li><a href="https://www.theblessedfigtree.com/bookjar/">Give a kid a book (the book jar)</a></li><li><a href="https://www.paypal.me/blessedfigtree" target="_blank" rel="noopener">Support the shop on PayPal</a></li></ul><p class="bft-end">Everything on these sites is free. Support helps pay for all of it. Come see us at 800 5th Ave, Antigo, Wisconsin. <a href="https://www.theblessedfigtree.com/#visit">Hours and directions</a></p></div></div><!-- bft-family:end -->
+</div>
+<footer><div class="wrap">Everything here is free. Come see us at 800 5th Ave, Antigo, Wisconsin · <a href="/#visit">Hours and directions</a></div></footer>
+<script src="map.js"></script>
+</body>
+</html>

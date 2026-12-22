@@ -3,7 +3,7 @@ Christian: "begin an alternative to manga page for the classics. So similar in a
 - App: classics-guide/ in the shop repo: a page shell with its window.GUIDE settings over the shared guide-app/ (see guide-app/README.md). About page: classics-guide/about.js (hand-written).
 - Entries: scripts/classics/entries/*.json in the repo (the build's default). Copyrighted books: "copyright": true (no free-text link; an 'ask us for a copy' link instead). olkey/ol_q pin the Open Library work. Build: scripts/classics_build.py -> classics-guide/{data,realign,reasons,outlook,technopuritan,previews}.json (+ .slim copies).
 - Entry format (compact): slug,id(900001+),title,author,year,lang,native?,pg (Gutenberg no.),genres,premise,life,overall,hope(G R F L E S P K J N),outlook(h m b),
-  content [[cat,score,framing,note]x8], lenses [[lens,strength,stance]], axes [econ,social,cultural,community], found [care,loyalty,fairness,sanctity,authority,liberty],
+  content [[cat,score,framing,note]x8], lenses [[lens,strength,stance]], axes [econ,social,cultural,community] (0-10, 5 takes no side; see Leanings below), found [care,loyalty,fairness,sanctity,authority,liberty],
   delivery [style,preachiness,opposing,evidence,[[char,ideology,role,treatment]]], winners, verify[], sources[],
   G {CH,PR,JW,MU,DH,SE: [grade,weight,aligns,concerns]}, F {frame: [...]} overrides incl. Wiccan / Pagan, Scientologist, Satanist, Conservative / traditional, Techno-Puritan, Bahá'í,
   talk {group or frame: question}.
@@ -11,3 +11,4 @@ Christian: "begin an alternative to manga page for the classics. So similar in a
   JW = Orthodox + Conservative Jewish; MU = Muslim; DH = Hindu, Buddhist, Sikh, Shinto; SE = Secular humanist, Atheist, Agnostic, Nothing in particular.
 - Grade what the work says against what the tradition teaches, never the music, art, fame or heritage. A hymn, prayer or service of one faith is graded by its worship: nonreligious frames D (C if it also carries a strong human message), and each of the four SE frames gets its own reason.
 - House rules: neutral words, grade the message (not intensity), quotes under 15 words, no critical-theory framing, evenhanded.
+- Leanings: every batch must run the four scales the same way, as the title pages label them. Economic 0 collective, 10 free market. Social 0 authority, 10 liberty. Cultural 0 traditional, 10 progressive. Community 0 individual first, 10 community first. (On Dec 22, 2026, 31 batches were found with cultural, and mostly social too, written backwards and were turned round.)
