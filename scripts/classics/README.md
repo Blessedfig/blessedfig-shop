@@ -10,3 +10,4 @@ Christian: "begin an alternative to manga page for the classics. So similar in a
 - Groups: CH = 15 Christian traditions incl. Historically Black Protestant; PR = Mainline progressive Protestant, Reform Jewish, Unitarian Universalist, Secular progressive;
   JW = Orthodox + Conservative Jewish; MU = Muslim; DH = Hindu, Buddhist, Sikh, Shinto; SE = Secular humanist, Atheist, Agnostic, Nothing in particular.
 - House rules: neutral words, grade the message (not intensity), quotes under 15 words, no critical-theory framing, evenhanded.
+- Where minds change and the two "Talk about it" questions: `turns.json`, by slug (the fields are section 7 of scripts/codebook/age-rule.md). An entry's own `turns` or `ask` wins. The School guide's 175 titles have them; the Classics guide shows them for the titles it shares.

@@ -192,6 +192,13 @@ SHOWN_FILE = ROOT / 'scripts' / 'classics' / 'shown.json'
 SHOWN = json.loads(SHOWN_FILE.read_text(encoding='utf-8')) if SHOWN_FILE.exists() else {}
 
 
+# Where minds change, and two questions to talk about, kept beside the entries for the same reason:
+# {slug: {turns: [{who, from, to, trigger, pace, by, lasts}], ask: [question, question]}}. No "turns" means the work
+# has no story for minds to change in (a speech, a document); an empty list means no one's outlook changes.
+TURNS_FILE = ROOT / 'scripts' / 'classics' / 'turns.json'
+TURNS = json.loads(TURNS_FILE.read_text(encoding='utf-8')) if TURNS_FILE.exists() else {}
+
+
 def content_item(slug, c):
     """[category, score, framing, note], plus shown, purpose and their reason when the review has them."""
     item = {'category': c[0], 'score': c[1], 'framing': c[2], 'note': c[3]}
@@ -362,7 +369,9 @@ def main():
                     else None
                 ),
                 'intent': e.get('author_intent'),
-                'turns': e.get('turns'),  # where minds change (Dec 12): who, from, to, trigger, pace, by, lasts
+                # where minds change (Dec 12): who, from, to, trigger, pace, by, lasts
+                'turns': e.get('turns', TURNS.get(e['slug'], {}).get('turns')),
+                'ask': e.get('ask') or TURNS.get(e['slug'], {}).get('ask'),
                 'entry': entry,
                 'lang': e.get('lang'),
                 'pages': ol.get('number_of_pages_median'),

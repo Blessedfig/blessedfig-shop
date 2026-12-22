@@ -616,3 +616,39 @@ a {
   margin: 0 0 20px;
   box-shadow: 0 2px 0 var(--rule);
 }
+/* Story blocks on a title page (guide-app/story.js) */
+.fnbox.story {
+  border-left: 3px solid var(--sage);
+}
+.fnbox.turns {
+  border-left: 3px solid var(--cloth);
+}
+.fnbox.ask {
+  border-left: 3px solid var(--lamp);
+}
+.fnbox.story summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--accent);
+  padding: 10px 0;
+}
+.fnbox.turns ul,
+.fnbox.ask ul {
+  margin: 4px 0 0;
+  padding-left: 1.1em;
+}
+.fnbox.turns li,
+.fnbox.ask li {
+  padding: 2px 0;
+}
+.fnbox.turns li + li,
+.fnbox.ask li + li {
+  margin-top: 6px;
+}
+.fnbox.turns .tb {
+  display: block;
+}
+.fnbox.turns .tl {
+  color: var(--muted);
+  font-size: 0.95em;
+}

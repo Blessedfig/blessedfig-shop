@@ -830,8 +830,8 @@ const bandChip = s => {
   return `<span class="chip" style="font-weight:700" title="${floorRaised(s) ? esc('No younger than ' + s.band_floor.band + ' because readers tag it ' + s.band_floor.why.join(', ') + TEXT.bandSource) : (s._purposeDown ? 'One step younger than the scores alone, because the story condemns this content or shows its cost. ' : '') + 'Suggested from the mature content scores, not a publisher rating'}">Ages ${b}</span>`;
 };
 const BAND_AGE = { '7+': 7, '10+': 10, '13+': 13, '16+': 16, '18+': 18 };
-// The youngest readers a book is written for, separate from its content scores. Only the classics guide sets this
-// (window.writtenFor in classics-guide/family.js): Pride and Prejudice has little mature content but is not a read-aloud.
+// The youngest readers a book is written for, separate from its content scores. Two guides set it
+// (window.writtenFor in classics-guide/family.js and school-guide/school.js): Pride and Prejudice has little mature content but is not a read-aloud.
 const writtenFor = s => (typeof window.writtenFor === 'function' && window.writtenFor(s)) || null;
 const suitsBand = (s, band) =>
   BANDS.indexOf(ageBand(s)) <= BANDS.indexOf(band) &&
