@@ -118,6 +118,12 @@ a{color:inherit}
 .note .pin{position:absolute;top:-10px;left:50%;width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ff9c8a,#C0392B);box-shadow:0 3px 4px rgba(0,0,0,.3)}
 .note.story{margin-top:46px;transform:rotate(-.4deg)}
 .note.why li{margin-bottom:6px}.note.why a{color:#B5542C;font-size:.9em}
+.note.memory{display:grid;grid-template-columns:minmax(0,220px) 1fr;gap:18px 24px;align-items:center;transform:rotate(.3deg)}
+.note.memory figure{margin:0 0 0 20px;background:#fff;padding:10px 10px 30px;box-shadow:0 6px 12px rgba(0,0,0,.22);transform:rotate(-2.5deg);position:relative}
+.note.memory figure img{display:block;width:100%;height:auto}
+.note.memory figcaption{position:absolute;left:0;right:0;bottom:6px;text-align:center;font-size:.95rem;color:#5a4636}
+.note.memory .dates{color:#7a6552;margin-top:-4px}
+@media (max-width:560px){.note.memory{grid-template-columns:1fr}.note.memory figure{max-width:220px;margin:0 auto}}
 .note.tilt1{transform:rotate(-1.2deg)}.note.tilt2{transform:rotate(1deg)}
 .apple{display:inline-block;width:22px;height:22px;vertical-align:-3px}
 .fine{margin-top:30px;text-align:center;font-size:1.05rem;color:#5a4636}
@@ -174,6 +180,17 @@ a{color:inherit}
         <p class="hint" aria-hidden="true">Slide to see every slip</p>
       </div>
     <div class="tray" aria-hidden="true"><i class="c1"></i><i class="c2"></i><i class="er"></i><i class="c3"></i></div>
+  </section>
+
+  <section class="note story memory" aria-labelledby="donna">
+    <span class="pin" aria-hidden="true"></span>
+    <figure><img src="donna.jpg" alt="Donna at Christmas, sitting in front of the tree with her two young sons in matching plaid pajamas" width="694" height="720" loading="lazy" decoding="async"><figcaption>Mom, at Christmas</figcaption></figure>
+    <div>
+      <h2 id="donna">In memory of Donna Lee Radcliff</h2>
+      <p class="dates">1964 to 2023</p>
+      <p>My mom, Donna, loved reading her whole life. A stack of books was never far from her side. When she passed, she asked that instead of flowers, people give in her name to a library or to anything that helps people read.</p>
+      <p>This jar carries that on. Every book that goes home with a kid is a little bit of her.</p>
+    </div>
   </section>
 
   <section class="note story" aria-labelledby="how">
