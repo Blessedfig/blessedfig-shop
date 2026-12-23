@@ -39,6 +39,7 @@ a change there reaches every guide with no build step (see [guide-app/README.md]
 | Script | Makes |
 | --- | --- |
 | `sitefamily.py` | The shared "More from The Blessed Fig Tree" list and tap-target fixes on every page (the School guide's list is kept by hand in its `index.html`) |
+| `bookjar_strip.py` | The ways to give, book jar and shop support (`bookjar/strip.js`), near the bottom of every page; run it after adding or rebuilding a page |
 | `almanac_ux.py`, `forage_ux.py`, `goose_ux.py` | Each page held to the *Laws of UX* rules the site uses |
 | `almanac_maps.py` | The Almanac's GIS maps |
 | `town_aisles.py` | Parking aisles for the game's town map, from OpenStreetMap |
