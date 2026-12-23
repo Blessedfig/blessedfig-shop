@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Put the book jar strip near the bottom of every page of the site.
+"""Put the ways to give (the book jar, and support for the shop and site) near the bottom of every page.
 
 The strip itself is bookjar/strip.js; this only places its tag, just above each page's footer or list of sites.
 Idempotent: re-run after adding a page or rebuilding one (the foraging pages are generated).
@@ -28,8 +28,9 @@ FLUSH += ('books/map/index.html', 'books/ideas/index.html')
 def tag(name):
     kind = 'flush' if name in FLUSH else ''
     return (
-        f'{START}<aside data-bookjar-strip="{kind}" aria-label="The book jar">'
-        '<a href="/bookjar/">Give a kid a book: chip in to the book jar</a></aside>'
+        f'{START}<aside data-bookjar-strip="{kind}" aria-label="Ways to give">'
+        '<a href="/bookjar/">Give a kid a book: chip in to the book jar</a> · '
+        '<a href="https://www.paypal.me/blessedfigtree">Support the shop and this site on PayPal</a></aside>'
         f'<script src="/bookjar/strip.js" defer></script>{END}'
     )
 

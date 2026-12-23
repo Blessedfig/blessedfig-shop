@@ -1,4 +1,5 @@
-/* The book jar strip: a small chalkboard near the bottom of every page, so anyone can chip in from where they are.
+/* Ways to give, near the bottom of every page: the book jar's chalkboard (books for kids, through Shopify), and under it
+   a plain panel for the shop and the site themselves (PayPal). Two funds, so each panel says what its money is for.
    One file, shared by the whole site. Pages carry only <aside data-bookjar-strip>, placed by scripts/bookjar_strip.py;
    its plain link is what shows if this script can't run. Styles live in a shadow root, so no page's CSS reaches in. */
 (function () {
@@ -25,6 +26,9 @@
     );
   }).join('');
 
+  // The shop's own PayPal page, the same one the list of sites links to.
+  var PAYPAL = 'https://www.paypal.me/blessedfigtree';
+
   var css =
     ':host{all:initial;display:block;clear:both;container-type:inline-size;box-sizing:border-box;max-width:1100px;margin:32px auto 24px;padding:0 20px;text-align:left}' +
     ':host([data-bookjar-strip=flush]){padding:0}' +
@@ -44,7 +48,13 @@
     '.give a.any{background:none;color:#F4F1E8;box-shadow:inset 0 0 0 2px rgba(244,241,232,.75)}' +
     '.give a.any:hover{background:rgba(244,241,232,.14)}' +
     'a:focus-visible{outline:3px solid #F6D77A;outline-offset:3px}' +
-    '@container (max-width:700px){.board{grid-template-columns:52px minmax(0,1fr);gap:12px 14px;padding:16px 14px}svg{width:52px;align-self:start}.give{grid-column:1/-1}}' +
+    '.shop{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 22px;align-items:center;margin-top:12px;padding:16px 22px;border:3px solid #B7793F;border-radius:6px;' +
+    'background:#FFF9E8;color:#2A1D14;font:400 16px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}' +
+    '.shop h2{font-size:19px;color:#6B2A14}' +
+    '.shop .pay{display:flex;align-items:center;justify-content:center;min-height:46px;padding:4px 18px;border-radius:6px;background:#6B2A14;color:#FFF9E8;font-weight:700;text-decoration:none}' +
+    '.shop .pay:hover{background:#87391D}' +
+    '.shop a:focus-visible{outline-color:#6B2A14}' +
+    '@container (max-width:700px){.board{grid-template-columns:52px minmax(0,1fr);gap:12px 14px;padding:16px 14px}svg{width:52px;align-self:start}.give{grid-column:1/-1}.shop{grid-template-columns:1fr;padding:16px 14px}}' +
     '@media print{:host{display:none}}';
 
   var jar =
@@ -64,7 +74,13 @@
     '<p class="fine">We\u2019re a small business, not a charity, so gifts aren\u2019t tax-deductible.</p></div>' +
     '<div class="give">' +
     buttons +
-    '<a class="any" href="/bookjar/#any">Any amount</a></div></div>';
+    '<a class="any" href="/bookjar/#any">Any amount</a></div></div>' +
+    '<div class="shop"><div><h2>Keep the shop and this site going</h2>' +
+    '<p>Everything on this site is free. Your support helps pay for it and for running the store.</p>' +
+    '<p class="fine">This is separate from the book jar, and isn\u2019t tax-deductible either.</p></div>' +
+    '<a class="pay" href="' +
+    PAYPAL +
+    '" target="_blank" rel="noopener">Support us on PayPal</a></div>';
 
   // The running total, from the same file the book jar page reads. Without it, the strip still works.
   fetch('/bookjar/jar.json', { cache: 'no-cache' })
