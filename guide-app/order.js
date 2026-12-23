@@ -12,7 +12,8 @@
   // no box, since the shop checks ID for those.
   const canOrder = s => !isAdult(s) && (!s.kind || s.kind === 'book');
 
-  const author = s => (isManga ? '' : (s.creators || []).filter(c => c.role === 'Author').map(c => c.name)[0] || '');
+  const author = s =>
+    isManga ? '' : (s.creators || []).filter(c => c.role === 'Author').map(c => c.name)[0] || '';
 
   function message(box) {
     const by = box.dataset.author ? ` by ${box.dataset.author}` : '';
