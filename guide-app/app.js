@@ -1474,16 +1474,16 @@ function viewIdeas() {
       .forEach(l => all.push({ s, l, c: closeness(l), d: dirOf(l.stance) }))
   );
   const key = IDEA_SORTS.some(([k]) => k === state.ideaSort) ? state.ideaSort : 'close';
+  const byGrade = key === 'grade' || key === 'gradeWorst';
   const dir = IDEA_DIRS.some(([k]) => k === state.ideaDir) ? state.ideaDir : '';
   const rows = sortIdeaRows(dir ? all.filter(r => r.d === dir) : all, key, p);
   const cnt = k => all.filter(r => r.d === k).length;
-  const mine =
-    key === 'grade'
-      ? s => {
-          const f = s.entry && fitFor(s.entry, p);
-          return `<span class="chip" style="font-weight:700" title="${f ? esc(GRADE_TEXT[f.g][0]) : 'Not graded yet'} for ${esc(pName(p))}">Your grade (${esc(pName(p))}): ${f ? f.g : '–'}</span>`;
-        }
-      : () => '';
+  const mine = byGrade
+    ? s => {
+        const f = s.entry && fitFor(s.entry, p);
+        return `<span class="chip" style="font-weight:700" title="${f ? esc(GRADE_TEXT[f.g][0]) : 'Not graded yet'} for ${esc(pName(p))}">Your grade (${esc(pName(p))}): ${f ? f.g : '–'}</span>`;
+      }
+    : () => '';
   return `<div class="stack"><div class="stack" style="gap:8px"><h1>By philosophy</h1>
     <p class="lede">Pick a philosophy or worldview to see which ${WORD.kinds} sit closest to it. S means the story strongly affirms it, C means it explores the idea without settling, and D or F means it critiques it.</p></div>
     <div class="controls"><div class="ctl-main ideas-ctl"><label for="idea" class="grow">Philosophy or worldview<select id="idea">${(() => {
@@ -1502,7 +1502,7 @@ function viewIdeas() {
     })()}</select></label>
       <label for="isort">Sort by<select id="isort">${IDEA_SORTS.map(([k, l]) => `<option value="${k}" ${key === k ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
       <label for="idir">Stance<select id="idir">${IDEA_DIRS.map(([k, l]) => `<option value="${k}" ${dir === k ? 'selected' : ''}>${l} (${k ? cnt(k) : all.length})</option>`).join('')}</select></label>
-      ${key === 'grade' ? `<label for="profile4">Grades for${profileSelect('profile4', p)}</label>` : ''}</div></div>
+      ${byGrade ? `<label for="profile4">Grades for${profileSelect('profile4', p)}</label>` : ''}</div></div>
     <p class="note" aria-live="polite" style="margin:0">${rows.length} of ${all.length} ${WORD.items}${dir ? ' · ' + esc(IDEA_DIRS.find(([k]) => k === dir)[1].toLowerCase()) + ' only' : ''}</p>
     <div class="list">${rows.map(({ s, l, c }) => row(s, gradeTile(c, false, 'lg'), `<div class="sub" style="margin-top:4px">${esc(l.label)}: strength ${l.strength} / 10, ${esc(l.stance.toLowerCase())}</div>`, mine(s))).join('') || `<p class="empty">${all.length ? 'No ' + WORD.items + ' take this stance on it yet.' : 'No analyzed ' + WORD.items + ' engage this one yet.'}</p>`}</div>
     <p class="note">Only analyzed ${WORD.items} appear. The list of philosophies will keep growing.</p></div>`;
@@ -1510,10 +1510,12 @@ function viewIdeas() {
 // Sorting for the By philosophy list. Rows are {s: title, l: its lens entry for the chosen philosophy, c: closeness grade, d: for/explores/against}.
 const IDEA_SORTS = [
   ['close', 'Closest match (S to F)'],
+  ['far', 'Least match (F to S)'],
   ['strength', 'Strongest on this idea'],
   ['stance', 'Stance: affirms first'],
   ['push', 'Strongest push first'],
   ['grade', 'Your grade, best first'],
+  ['gradeWorst', 'Your grade, worst first'],
   ['level', 'Least mature content'],
   ['popularity', 'Most read'],
   ['title', 'Title A to Z'],
@@ -1531,6 +1533,11 @@ function sortIdeaRows(rows, key, p) {
   const close = (a, b) => ci(a) - ci(b) || st(b) - st(a);
   const base = [...rows].sort(close); // the original order, and the tie-break for everything else
   if (key === 'close') return base;
+  if (key === 'far') {
+    // The strongest critique comes first, and the strongest support last
+    const push = r => (r.d === 'against' ? -st(r) : st(r));
+    return base.sort((a, b) => ci(b) - ci(a) || push(a) - push(b));
+  }
   if (key === 'strength') return base.sort((a, b) => st(b) - st(a));
   if (key === 'stance') {
     const o = { for: 0, explores: 1, against: 2 };
