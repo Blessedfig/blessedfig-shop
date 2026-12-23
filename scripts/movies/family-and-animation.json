@@ -1,0 +1,657 @@
+{
+  "slug": "family-and-animation",
+  "name": "Family and animation",
+  "eras": [
+    [
+      "Before 1990",
+      0,
+      1989
+    ],
+    [
+      "1990s",
+      1990,
+      1999
+    ],
+    [
+      "2000s",
+      2000,
+      2009
+    ],
+    [
+      "2010 on",
+      2010,
+      9999
+    ]
+  ],
+  "answers": {
+    "defies": {
+      "right": "Yes, and is proved right",
+      "wrong": "Yes, and it goes wrong",
+      "no": "No"
+    },
+    "amends": {
+      "owned": "Owned up to, or paid for",
+      "let off": "Let off",
+      "none": "None to speak of"
+    },
+    "villain": {
+      "dies": "Dies",
+      "punished": "Jailed, beaten or shamed",
+      "changes": "Has a change of heart",
+      "gets away": "Gets away",
+      "none": "There is none"
+    },
+    "killer": {
+      "hero": "The hero or a friend",
+      "not the hero": "An accident, or their own doing",
+      "none": "Nobody"
+    },
+    "elders": {
+      "right": "Right from the start",
+      "changes": "Come round in the end",
+      "wrong": "Wrong to the end",
+      "none": "Hardly in it"
+    }
+  },
+  "facts": [
+    [
+      "The hero disobeys",
+      "defies"
+    ],
+    [
+      "Hero's worst wrong",
+      "amends"
+    ],
+    [
+      "The villain",
+      "villain"
+    ],
+    [
+      "Parents and elders",
+      "elders"
+    ],
+    [
+      "What wins",
+      "wins"
+    ]
+  ],
+  "measures": [
+    [
+      "The hero disobeys and is proved right",
+      {
+        "defies": [
+          "right"
+        ]
+      }
+    ],
+    [
+      "The hero hides something big",
+      {
+        "lie": [
+          true
+        ]
+      }
+    ],
+    [
+      "The villain dies",
+      {
+        "villain": [
+          "dies"
+        ]
+      }
+    ],
+    [
+      "The villain has a change of heart",
+      {
+        "villain": [
+          "changes"
+        ]
+      }
+    ],
+    [
+      "A parent is dead, missing or gone",
+      {
+        "missing": [
+          true
+        ]
+      }
+    ]
+  ],
+  "stories": [
+    [
+      "The hero disobeys and is proved right",
+      {
+        "defies": [
+          "right"
+        ]
+      }
+    ],
+    [
+      "The hero disobeys and it goes wrong",
+      {
+        "defies": [
+          "wrong"
+        ]
+      }
+    ],
+    [
+      "The hero hides something big",
+      {
+        "lie": [
+          true
+        ]
+      }
+    ],
+    [
+      "A wrong is owned up to",
+      {
+        "amends": [
+          "owned"
+        ]
+      }
+    ],
+    [
+      "A wrong is let off",
+      {
+        "amends": [
+          "let off"
+        ]
+      }
+    ],
+    [
+      "The hero or a friend kills the villain",
+      {
+        "killer": [
+          "hero"
+        ]
+      }
+    ],
+    [
+      "The villain has a change of heart",
+      {
+        "villain": [
+          "changes"
+        ]
+      }
+    ],
+    [
+      "There is no villain",
+      {
+        "villain": [
+          "none"
+        ]
+      }
+    ],
+    [
+      "Parents or elders come round",
+      {
+        "elders": [
+          "changes"
+        ]
+      }
+    ],
+    [
+      "Parents or elders are right",
+      {
+        "elders": [
+          "right"
+        ]
+      }
+    ],
+    [
+      "A parent is dead, missing or gone",
+      {
+        "missing": [
+          true
+        ]
+      }
+    ]
+  ],
+  "numbers": {
+    "n_old": {
+      "years": [
+        0,
+        1989
+      ]
+    },
+    "n_new": {
+      "years": [
+        2010,
+        9999
+      ]
+    },
+    "right": {
+      "defies": [
+        "right"
+      ]
+    },
+    "wrong": {
+      "defies": [
+        "wrong"
+      ]
+    },
+    "right_old": {
+      "defies": [
+        "right"
+      ],
+      "years": [
+        0,
+        1989
+      ]
+    },
+    "wrong_old": {
+      "defies": [
+        "wrong"
+      ],
+      "years": [
+        0,
+        1989
+      ]
+    },
+    "right_new": {
+      "defies": [
+        "right"
+      ],
+      "years": [
+        2010,
+        9999
+      ]
+    },
+    "wrong_new": {
+      "defies": [
+        "wrong"
+      ],
+      "years": [
+        2010,
+        9999
+      ]
+    },
+    "round": {
+      "elders": [
+        "changes"
+      ]
+    },
+    "elder_right": {
+      "elders": [
+        "right"
+      ]
+    },
+    "elder_wrong": {
+      "elders": [
+        "wrong"
+      ]
+    },
+    "dies": {
+      "villain": [
+        "dies"
+      ]
+    },
+    "by_hero": {
+      "killer": [
+        "hero"
+      ]
+    },
+    "n_90s": {
+      "years": [
+        1990,
+        1999
+      ]
+    },
+    "dies_90s": {
+      "villain": [
+        "dies"
+      ],
+      "years": [
+        1990,
+        1999
+      ]
+    },
+    "dies_new": {
+      "villain": [
+        "dies"
+      ],
+      "years": [
+        2010,
+        9999
+      ]
+    },
+    "heart_new": {
+      "villain": [
+        "changes"
+      ],
+      "years": [
+        2010,
+        9999
+      ]
+    },
+    "heart_before": {
+      "villain": [
+        "changes"
+      ],
+      "years": [
+        0,
+        2009
+      ]
+    },
+    "owned": {
+      "amends": [
+        "owned"
+      ]
+    },
+    "letoff": {
+      "amends": [
+        "let off"
+      ]
+    },
+    "missing": {
+      "missing": [
+        true
+      ]
+    },
+    "force": {
+      "wins": [
+        "force"
+      ]
+    },
+    "teamwork": {
+      "wins": [
+        "teamwork"
+      ]
+    },
+    "love": {
+      "wins": [
+        "love"
+      ]
+    },
+    "kindness": {
+      "wins": [
+        "kindness"
+      ]
+    },
+    "yourself": {
+      "wins": [
+        "being yourself"
+      ]
+    },
+    "defied": {
+      "defies": [
+        "right",
+        "wrong"
+      ]
+    }
+  },
+  "findings": [
+    [
+      "Breaking the rules tends to pay off now",
+      "The hero defies a parent, ruler or boss in {defied} films. In {right} the story proves them right, and in {wrong} it goes wrong and they learn from it. Before 1990 it was {right_old} to {wrong_old}. Since 2010 it is {right_new} to {wrong_new}."
+    ],
+    [
+      "The grown-ups are the ones who learn",
+      "In {round} films a parent or other elder has to change their mind. They are right from the start in only {elder_right}, and wrong to the end in {elder_wrong}."
+    ],
+    [
+      "Fewer villains die now",
+      "The villain dies in {dies_90s} of the {n_90s} films from the 1990s and {dies_new} of the {n_new} since 2010. A change of heart ends {heart_new} of the newer films, against {heart_before} in all the years before 2010."
+    ],
+    [
+      "When a villain dies, a hero often does it",
+      "Of the {dies} villains who die, the hero or a friend brings it about in {by_hero}. The rest die by accident or by their own doing."
+    ],
+    [
+      "Heroes say sorry",
+      "In {owned} films the hero does something wrong and owns up or pays for it. In only {letoff} are they let off."
+    ],
+    [
+      "Force is rarely what settles it",
+      "We asked what settles each story. Teamwork came first with {teamwork}, then love with {love}, and kindness and being yourself with {kindness} each. Many have a fight, but in only {force} is force the whole answer."
+    ]
+  ],
+  "chart": [
+    ["Snow White and the Seven Dwarfs", 1937, 184.9, null, 109.0],
+    ["101 Dalmatians", 1961, 144.9, null, 99.9],
+    ["The Lion King", 1994, 424.0, 988.4, 89.1],
+    ["Fantasia", 1940, 83.3, null, 84.4],
+    ["Mary Poppins", 1964, 102.3, null, 78.2],
+    ["Sleeping Beauty", 1959, 51.6, null, 77.4],
+    ["The Jungle Book", 1967, 141.8, null, 73.7],
+    ["Shrek 2", 2004, 441.4, 933.8, 71.1],
+    ["Pinocchio", 1940, 84.3, null, 67.4],
+    ["Incredibles 2", 2018, 608.6, 1242.8, 66.3],
+    ["Bambi", 1942, 102.8, null, 63.7],
+    ["Finding Nemo", 2003, 380.5, 936.1, 61.6],
+    ["The Lion King (2019)", 2019, 543.6, null, 60.3],
+    ["Cinderella", 1950, 93.1, null, 60.3],
+    ["Inside Out 2", 2024, 653.0, 1698.9],
+    ["Finding Dory", 2016, 486.3, 1025.0, 56.2],
+    ["Lady and the Tramp", 1955, 93.6, null, 55.7],
+    ["Toy Story 3", 2010, 415.0, 1068.9, 53.3],
+    ["The Super Mario Bros. Movie", 2023, 574.9, 1367.4],
+    ["Aladdin", 1992, 217.4, 504.1, 52.4],
+    ["Frozen II", 2019, 477.4, 1451.7, 50.9],
+    ["Song of the South", 1946, 65.0, null, 49.5],
+    ["Monsters, Inc.", 2001, 290.1, 560.5, 49.4],
+    ["Frozen", 2013, 401.0, 1269.3, 49.1],
+    ["Toy Story 4", 2019, 434.0, 1071.2, 48.2],
+    ["How the Grinch Stole Christmas", 2000, 261.9, null, 48.1],
+    ["Toy Story", 1995, 199.2, 375.5, 48.0],
+    ["Toy Story 2", 1999, 245.9, 511.4, 47.8],
+    ["Shrek", 2001, 268.0, 494.3, 47.3],
+    ["Shrek the Third", 2007, 322.7, 807.3, 46.9],
+    ["Despicable Me 2", 2013, 368.1, 975.2, 46.9],
+    ["Peter Pan", 1953, 87.4, null, 45.6],
+    ["Beauty and the Beast", 1991, 206.3, 438.7, 45.4],
+    ["The Secret Life of Pets", 2016, 369.1, 886.0, 43.3],
+    ["Toy Story 5", 2026, 480.3, 1149.7],
+    ["Inside Out", 2015, 356.5, 858.8],
+    ["The Incredibles", 2004, 261.4, 631.4, 42.0],
+    ["Moana 2", 2024, 460.4, 1059.2],
+    ["Minions", 2015, 336.0, 1157.3, 40.7],
+    ["Zootopia", 2016, 341.3, 1018.5, 39.6],
+    ["Up", 2009, 293.0, 731.5, 39.3],
+    ["The Super Mario Galaxy Movie", 2026, 429.8, 1013.3],
+    ["Zootopia 2", 2025, 428.1, 1870.3],
+    ["Lilo & Stitch (2025)", 2025, 423.8],
+    ["A Minecraft Movie", 2025, 423.9],
+    ["Cars", 2006, 244.1, 485.5, 37.3],
+    ["Night at the Museum", 2006, 250.9, null, 37.0],
+    ["Minions: The Rise of Gru", 2022, 370.3, 942.0],
+    ["Spider-Man: Across the Spider-Verse", 2023, 381.6, 690.8],
+    ["The Santa Clause", 1994, 145.5, null, 34.6],
+    ["A Bug's Life", 1998, 162.8, 363.1, 34.1],
+    ["Tarzan", 1999, 171.1, 448.2, 33.7],
+    ["Monsters University", 2013, 268.5, 741.7, 33.2],
+    ["Despicable Me", 2010, 252.8, 544.7, 32.6],
+    ["Pocahontas", 1995, 141.6, 347.1, 32.5],
+    ["The Lego Movie", 2014, 257.8, 467.2, 32.3],
+    ["Charlie and the Chocolate Factory", 2005, 206.5, null, 32.2],
+    ["The Polar Express", 2004, 198.9],
+    ["Despicable Me 4", 2024, 361.0, 986.7],
+    ["WALL-E", 2008, 223.8, 532.5, 31.2],
+    ["Alvin and the Chipmunks", 2007, 217.3, null, 31.0],
+    ["101 Dalmatians (1996)", 1996, 136.2],
+    ["Sing", 2016, 270.3, 631.1, 30.7],
+    ["Doctor Dolittle", 1998, 144.2, null, 30.7],
+    ["The Muppet Movie", 1979, 76.7],
+    ["Ice Age", 2002, 176.4, 386.1, 30.4],
+    ["Shrek Forever After", 2010, 238.7, 756.2, 30.3],
+    ["Madagascar", 2005, 193.6, 557.3, 30.2],
+    ["The Grinch", 2018, 272.7, 518.3, 30.0],
+    ["Ratatouille", 2007, 206.4, 626.5, 30.0],
+    ["Kung Fu Panda", 2008, 215.4, 632.2, 30.0],
+    ["Happy Feet", 2006, 198.0, 385.0, 30.0],
+    ["Elf", 2003, 181.1],
+    ["Brave", 2012, 237.3, 554.6, 30.0],
+    ["Ice Age: The Meltdown", 2006, 195.3, 651.9, 29.8],
+    ["Despicable Me 3", 2017, 264.6, 1035.4, 29.6],
+    ["The Nutty Professor", 1996, 128.8],
+    ["Hook", 1991, 119.7, null, 28.7],
+    ["Moana", 2016, 248.8, 684.4, 28.3],
+    ["Alvin and the Chipmunks: The Squeakquel", 2009, 219.6, null, 28.3],
+    ["How to Train Your Dragon", 2010, 217.9, 494.3, 27.6],
+    ["The Little Mermaid (2023)", 2023, 298.2],
+    ["The Lorax", 2012, 214.2, 351.1, 26.9],
+    ["Madagascar 3", 2012, 216.4, 746.9, 26.9],
+    ["Big Hero 6", 2014, 222.5, 646.6, 26.9],
+    ["Stuart Little", 1999, 140.0, null, 26.7],
+    ["The Simpsons Movie", 2007, 183.1, 527.1, 26.6],
+    ["Monsters vs. Aliens", 2009, 198.4, 381.7, 26.6],
+    ["The Little Mermaid", 1989, 111.5, null, 26.5],
+    ["Scooby-Doo", 2002, 153.3, null, 26.4],
+    ["Ice Age: Dawn of the Dinosaurs", 2009, 196.6, 886.7, 26.3],
+    ["Shark Tale", 2004, 161.4, 371.7, 25.9],
+    ["Mulan", 1998, 120.6, null, 25.7],
+    ["Dinosaur", 2000, 137.7, 356.1, 25.6],
+    ["Tangled", 2010, 200.8, 581.9, 25.2],
+    ["Lilo & Stitch", 2002, 145.8, null, 25.1],
+    ["Madagascar: Escape 2 Africa", 2008, 180.2, 599.7, 25.0],
+    ["The Aristocats", 1970, 55.7, null, 24.5],
+    ["The Santa Clause 2", 2002, 139.2],
+    ["Cars 2", 2011, 191.5, 558.6, 23.9],
+    ["Over the Hedge", 2006, 155.0, null, 23.7],
+    ["Wreck-It Ralph", 2012, 189.4, null, 23.6],
+    ["George of the Jungle", 1997, 105.3],
+    ["Coco", 2017, 210.5, null, 22.9],
+    ["The Croods", 2013, 187.2, null, 22.8],
+    ["The Hunchback of Notre Dame", 1996, 100.1, null, 22.7],
+    ["Mufasa: The Lion King", 2024, 254.6],
+    ["Ralph Breaks the Internet", 2018, 201.1, null, 22.3],
+    ["The Rescuers", 1977, 48.8],
+    ["Hercules", 1997, 99.1, null, 21.6],
+    ["How to Train Your Dragon 2", 2014, 177.0, null, 21.5],
+    ["Horton Hears a Who!", 2008, 154.5, null, 21.5],
+    ["The Rugrats Movie", 1998, 100.5, null, 21.2],
+    ["Spider-Man: Into the Spider-Verse", 2018, 190.2, null, 21.1],
+    ["Chicken Little", 2005, 135.4, null, 21.1],
+    ["The Prince of Egypt", 1998, 101.4, null, 20.9],
+    ["Ice Age: Continental Drift", 2012, 161.3, null, 20.7],
+    ["Home", 2015, 177.4, null, 20.6],
+    ["Kung Fu Panda 2", 2011, 165.2, null, 20.5],
+    ["Space Jam", 1996, 90.5, null, 20.4],
+    ["Flubber", 1997, 93.0, null, 20.1],
+    ["Wonka", 2023, 218.4],
+    ["The SpongeBob Movie: Sponge Out of Water", 2015, 163.0, null, 20.0],
+    ["Robots", 2005, 128.2, null, 20.0],
+    ["Dr. Dolittle 2", 2001, 113.0, null, 20.0],
+    ["The Lego Batman Movie", 2017, 175.8, null, 19.9],
+    ["Spy Kids", 2001, 112.7, null, 19.9],
+    ["Chicken Run", 2000, 106.8, null, 19.8],
+    ["The Boss Baby", 2017, 175.0, null, 19.6],
+    ["Hotel Transylvania 2", 2015, 169.7, null, 19.5],
+    ["Antz", 1998, 90.8, null, 19.3],
+    ["Inspector Gadget", 1999, 97.4, null, 19.2],
+    ["Puss in Boots", 2011, 149.3, null, 19.1],
+    ["Mary Poppins Returns", 2018, 172.0, null, 19.1],
+    ["Lemony Snicket's A Series of Unfortunate Events", 2004, 118.6],
+    ["Popeye", 1980, 49.8],
+    ["Sonic the Hedgehog 2", 2022, 190.9],
+    ["Oliver & Company", 1988, 74.2],
+    ["Robin Hood", 1973, 32.1],
+    ["Pete's Dragon", 1977, 36.0],
+    ["The Fox and the Hound", 1981, 43.9],
+    ["The Sword in the Stone", 1963, 22.2, null, 15.0],
+    ["An American Tail", 1986, 47.5],
+    ["Willy Wonka & the Chocolate Factory", 1971, 4.0]
+  ],
+  "films": [
+    {"title": "Snow White and the Seven Dwarfs", "about": "A princess hides from a jealous queen in the cottage of seven miners.", "rewards": "Being gentle and doing the housework cheerfully. Kindness wins her every friend she needs.", "pays": "The queen, who kills to stay the fairest. Lightning drops her off a cliff.", "lie": false, "defies": "no", "amends": "none", "villain": "dies", "killer": "not the hero", "missing": true, "elders": "wrong", "wins": "kindness", "hooks": ["Fairy tale", "Songs"], "critics": 97, "budget": 1.5, "oscars": "1 honorary", "source": "https://en.wikipedia.org/wiki/Snow_White_and_the_Seven_Dwarfs_(1937_film)"},
+    {"title": "101 Dalmatians", "about": "Two dogs cross England to rescue their stolen puppies from a woman who wants a coat.", "rewards": "Parents who never give up, and strangers who pass a message on.", "pays": "Cruella ends in a ditch with a wrecked car and no puppies.", "lie": false, "defies": "no", "amends": "none", "villain": "punished", "killer": "none", "missing": true, "elders": "none", "wins": "teamwork", "hooks": ["Talking animals", "Adventure"], "critics": 98, "budget": 3.6, "source": "https://en.wikipedia.org/wiki/One_Hundred_and_One_Dalmatians"},
+    {"title": "The Lion King", "about": "A lion cub blames himself for his father's death, runs away, and has to come back.", "rewards": "Facing your past and doing the job you were born to.", "pays": "Scar, who murdered his brother, is torn apart by the hyenas he betrayed.", "lie": false, "defies": "wrong", "amends": "owned", "villain": "dies", "killer": "not the hero", "missing": true, "elders": "right", "wins": "courage", "hooks": ["Talking animals", "Songs"], "critics": 92, "cinemascore": "A+", "budget": 45.0, "oscars": "2", "source": "https://en.wikipedia.org/wiki/The_Lion_King"},
+    {"title": "Fantasia", "about": "Cartoons set to classical music. We marked the best known one, where Mickey borrows his master's magic.", "rewards": "Patience. Magic you haven't earned floods the house.", "pays": "Mickey gets a swat with the broom and goes back to carrying water.", "lie": false, "defies": "wrong", "amends": "owned", "villain": "none", "killer": "none", "missing": false, "elders": "right", "wins": "nothing to win", "hooks": ["Magic", "Songs"], "critics": 95, "budget": 2.28, "oscars": "2 honorary", "source": "https://en.wikipedia.org/wiki/Fantasia_(1940_film)"},
+    {"title": "Mary Poppins", "about": "A magical nanny takes over a house where the father has no time for his children.", "rewards": "Time with your children over getting ahead at the bank.", "pays": "Nobody for long. The father loses his job, laughs, and gets it back.", "lie": false, "defies": "no", "amends": "none", "villain": "none", "killer": "none", "missing": false, "elders": "changes", "wins": "love", "hooks": ["Magic", "Songs"], "critics": 95, "budget": 4.4, "oscars": "5", "source": "https://en.wikipedia.org/wiki/Mary_Poppins_(film)"},
+    {"title": "Sleeping Beauty", "about": "Three fairies hide a cursed princess until her sixteenth birthday.", "rewards": "Faithful guardians and a prince who fights. She sleeps through most of it.", "pays": "Maleficent takes a sword in the heart.", "lie": false, "defies": "no", "amends": "none", "villain": "dies", "killer": "hero", "missing": true, "elders": "right", "wins": "force", "hooks": ["Fairy tale", "Magic"], "critics": 90, "budget": 6.0, "source": "https://en.wikipedia.org/wiki/Sleeping_Beauty_(1959_film)"},
+    {"title": "The Jungle Book", "about": "A boy raised by wolves doesn't want to be sent back to live with people.", "rewards": "Loyal friends, and in the end going where you belong.", "pays": "The tiger runs off with a burning branch tied to his tail.", "lie": false, "defies": "wrong", "amends": "none", "villain": "punished", "killer": "none", "missing": true, "elders": "right", "wins": "courage", "hooks": ["Talking animals", "Songs"], "critics": 86, "budget": 4.0, "source": "https://en.wikipedia.org/wiki/The_Jungle_Book_(1967_film)"},
+    {"title": "Shrek 2", "about": "An ogre meets his wife's royal parents, who wanted a prince.", "rewards": "Staying as you are when the in-laws want someone else.", "pays": "The Fairy Godmother is hit by her own spell and turns to bubbles.", "lie": false, "defies": "no", "amends": "none", "villain": "dies", "killer": "not the hero", "missing": false, "elders": "changes", "wins": "being yourself", "hooks": ["Fairy tale", "Laughs"], "critics": 89, "cinemascore": "A", "budget": 150.0, "source": "https://en.wikipedia.org/wiki/Shrek_2"},
+    {"title": "Pinocchio", "about": "A puppet has to prove he deserves to be a real boy.", "rewards": "Truth, and risking your life for your father.", "pays": "Boys who skip school to drink and smoke are turned into donkeys and sold. The men who trick them are never caught.", "lie": true, "defies": "wrong", "amends": "owned", "villain": "gets away", "killer": "none", "missing": true, "elders": "right", "wins": "courage", "hooks": ["Fairy tale", "Songs"], "critics": 100, "budget": 2.6, "oscars": "2", "source": "https://en.wikipedia.org/wiki/Pinocchio_(1940_film)"},
+    {"title": "Incredibles 2", "about": "A superhero mother goes out to work while the father learns to run the house.", "rewards": "A family that pulls together, and a father who admits he needs help.", "pays": "The inventor who tricked everyone goes to jail. The hero who caught her saved her life first.", "lie": false, "defies": "right", "amends": "none", "villain": "punished", "killer": "none", "missing": false, "elders": "changes", "wins": "teamwork", "hooks": ["Heroes", "Laughs"], "critics": 93, "cinemascore": "A+", "budget": 200.0, "source": "https://en.wikipedia.org/wiki/Incredibles_2"},
+    {"title": "Bambi", "about": "A young deer grows up, loses his mother to a hunter, and lives through a fire.", "rewards": "Listening to your elders, and getting up again.", "pays": "His mother dies. The hunters, never seen, don't pay for anything.", "lie": false, "defies": "no", "amends": "none", "villain": "gets away", "killer": "none", "missing": true, "elders": "right", "wins": "courage", "hooks": ["Talking animals"], "critics": 91, "budget": 2.0, "source": "https://en.wikipedia.org/wiki/Bambi"},
+    {"title": "Finding Nemo", "about": "A nervous father fish crosses the ocean to find his son.", "rewards": "A father who learns to let go, and friends who keep swimming.", "pays": "Nobody much. Nemo's dare gets him caught, and he and his father both say sorry.", "lie": false, "defies": "wrong", "amends": "owned", "villain": "none", "killer": "none", "missing": true, "elders": "changes", "wins": "love", "hooks": ["Talking animals", "Adventure"], "critics": 99, "cinemascore": "A+", "budget": 94.0, "oscars": "1", "source": "https://en.wikipedia.org/wiki/Finding_Nemo"},
+    {"title": "The Lion King (2019)", "about": "The same story again with lifelike animals.", "rewards": "Facing your past and doing the job you were born to.", "pays": "Scar is torn apart by the hyenas he betrayed.", "lie": false, "defies": "wrong", "amends": "owned", "villain": "dies", "killer": "not the hero", "missing": true, "elders": "right", "wins": "courage", "hooks": ["Talking animals", "Remake"], "critics": 52, "cinemascore": "A", "budget": 250.0, "source": "https://en.wikipedia.org/wiki/The_Lion_King_(2019_film)"},
+    {"title": "Cinderella", "about": "A girl kept as a servant by her stepmother gets one night at the ball.", "rewards": "Patience and staying kind when nobody is kind to you.", "pays": "The stepmother loses, and nothing worse is shown.", "lie": true, "defies": "right", "amends": "none", "villain": "gets away", "killer": "none", "missing": true, "elders": "wrong", "wins": "kindness", "hooks": ["Fairy tale", "Songs"], "critics": 95, "budget": 2.2, "source": "https://en.wikipedia.org/wiki/Cinderella_(1950_film)"},
+    {"title": "Inside Out 2", "about": "A 13-year-old's new feelings take over at hockey camp.", "rewards": "Being all of yourself, the bad moments too.", "pays": "Riley hurts her old friends, says sorry, and is forgiven.", "lie": true, "defies": "wrong", "amends": "owned", "villain": "changes", "killer": "none", "missing": false, "elders": "none", "wins": "owning up", "hooks": ["Growing up", "Laughs"], "critics": 91, "cinemascore": "A", "budget": 200.0, "source": "https://en.wikipedia.org/wiki/Inside_Out_2"},
+    {"title": "Finding Dory", "about": "A forgetful fish goes looking for the parents she lost.", "rewards": "Doing things your own way. Her parents never stopped leaving a trail.", "pays": "Marlin says a cruel thing and has to make up for it.", "lie": false, "defies": "no", "amends": "none", "villain": "none", "killer": "none", "missing": true, "elders": "right", "wins": "being yourself", "hooks": ["Talking animals", "Sequel"], "critics": 94, "cinemascore": "A", "budget": 200.0, "source": "https://en.wikipedia.org/wiki/Finding_Dory"},
+    {"title": "Lady and the Tramp", "about": "A house dog falls for a stray with no collar.", "rewards": "Loyalty and settling down.", "pays": "The rat that threatens the baby is killed. Tramp gives up the open road.", "lie": false, "defies": "no", "amends": "none", "villain": "dies", "killer": "hero", "missing": false, "elders": "changes", "wins": "courage", "hooks": ["Talking animals", "Romance"], "critics": 91, "budget": 4.0, "source": "https://en.wikipedia.org/wiki/Lady_and_the_Tramp"},
+    {"title": "Toy Story 3", "about": "Toys left behind by a grown boy land in a day care run by a bitter bear.", "rewards": "Sticking together, and letting go when it is time.", "pays": "Lotso is given a chance, betrays them, and ends up tied to a garbage truck.", "lie": false, "defies": "no", "amends": "none", "villain": "punished", "killer": "none", "missing": false, "elders": "none", "wins": "teamwork", "hooks": ["Toys", "Sequel"], "critics": 98, "cinemascore": "A", "budget": 200.0, "oscars": "2", "source": "https://en.wikipedia.org/wiki/Toy_Story_3"},
+    {"title": "The Super Mario Bros. Movie", "about": "Two plumber brothers are pulled into a world with a turtle king who wants to rule it.", "rewards": "Getting back up every time you are knocked down.", "pays": "Bowser is shrunk and kept in a jar.", "lie": false, "defies": "no", "amends": "none", "villain": "punished", "killer": "none", "missing": false, "elders": "changes", "wins": "courage", "hooks": ["Video games", "Adventure"], "critics": 59, "cinemascore": "A", "budget": 100.0, "source": "https://en.wikipedia.org/wiki/The_Super_Mario_Bros._Movie"},
+    {"title": "Aladdin", "about": "A street thief uses a genie's wishes to pass as a prince.", "rewards": "Telling the truth and keeping a promise when it costs you.", "pays": "Jafar's greed shuts him in a lamp.", "lie": true, "defies": "right", "amends": "owned", "villain": "punished", "killer": "none", "missing": true, "elders": "changes", "wins": "cleverness", "hooks": ["Fairy tale", "Songs"], "critics": 96, "cinemascore": "A+", "crowd": "Children and adults alike", "budget": 28.0, "oscars": "2", "source": "https://en.wikipedia.org/wiki/Aladdin_(1992_Disney_film)"},
+    {"title": "Frozen II", "about": "Two sisters look for the cause of an old wrong done by their grandfather.", "rewards": "Putting right what your family did, even at your own cost.", "pays": "The grandfather is long dead. Anna breaks his dam knowing her home could flood.", "lie": false, "defies": "no", "amends": "none", "villain": "none", "killer": "none", "missing": true, "elders": "wrong", "wins": "owning up", "hooks": ["Songs", "Sequel"], "critics": 77, "cinemascore": "A-", "crowd": "Mostly female, about 70% families", "budget": 150.0, "source": "https://en.wikipedia.org/wiki/Frozen_2"},
+    {"title": "Song of the South", "about": "A boy on a Georgia plantation learns from an old man's rabbit stories.", "rewards": "Wits over strength, and an old man's kindness to a lonely boy.", "pays": "Uncle Remus is wrongly told to stay away. Many critics call the film's picture of Black plantation life racist, and Disney keeps it out of stores.", "lie": false, "defies": "wrong", "amends": "none", "villain": "punished", "killer": "none", "missing": true, "elders": "changes", "wins": "cleverness", "hooks": ["Talking animals", "Songs"], "critics": 50, "budget": 2.125, "source": "https://en.wikipedia.org/wiki/Song_of_the_South"},
+    {"title": "Monsters, Inc.", "about": "Two monsters whose job is scaring children have to hide a little girl.", "rewards": "Doing right by a child when your boss says not to.", "pays": "The boss is arrested and his helper thrown out of the monster world.", "lie": true, "defies": "right", "amends": "none", "villain": "punished", "killer": "none", "missing": false, "elders": "wrong", "wins": "kindness", "hooks": ["Monsters", "Laughs"], "critics": 96, "cinemascore": "A+", "budget": 115.0, "oscars": "1", "source": "https://en.wikipedia.org/wiki/Monsters,_Inc."},
+    {"title": "Frozen", "about": "A princess goes after her sister, who has run from her own freezing powers.", "rewards": "A sister's love over romance, and an end to hiding.", "pays": "Hans, the charming prince, is sent home in disgrace.", "lie": true, "defies": "wrong", "amends": "owned", "villain": "punished", "killer": "none", "missing": true, "elders": "wrong", "wins": "love", "hooks": ["Songs", "Fairy tale"], "critics": 89, "cinemascore": "A+", "crowd": "81% families on opening weekend", "budget": 150.0, "oscars": "2", "source": "https://en.wikipedia.org/wiki/Frozen_(2013_film)"},
+    {"title": "Toy Story 4", "about": "Woody looks after a homemade toy and meets a doll nobody ever wanted.", "rewards": "Caring for others, then being allowed to choose your own life.", "pays": "Nobody. The doll who took his voice box is given a child of her own.", "lie": false, "defies": "no", "amends": "none", "villain": "changes", "killer": "none", "missing": false, "elders": "none", "wins": "kindness", "hooks": ["Toys", "Sequel"], "critics": 96, "cinemascore": "A", "budget": 200.0, "oscars": "1", "source": "https://en.wikipedia.org/wiki/Toy_Story_4"},
+    {"title": "How the Grinch Stole Christmas", "about": "A bullied outcast robs a town of Christmas, and a girl still believes in him.", "rewards": "Welcoming the person everyone made fun of.", "pays": "The Grinch owns up and is forgiven. The mayor who bullied him loses his fiancée.", "lie": false, "defies": "right", "amends": "owned", "villain": "changes", "killer": "none", "missing": false, "elders": "changes", "wins": "kindness", "hooks": ["Christmas", "Laughs"], "critics": 50, "budget": 123.0, "oscars": "1", "source": "https://en.wikipedia.org/wiki/How_the_Grinch_Stole_Christmas_(2000_film)"},
+    {"title": "Toy Story", "about": "A cowboy doll is jealous of the new space toy and gets them both lost.", "rewards": "Getting past jealousy and helping a rival.", "pays": "Woody is shunned by his friends until he makes it right. The boy who wrecks toys gets a scare.", "lie": false, "defies": "no", "amends": "owned", "villain": "punished", "killer": "none", "missing": false, "elders": "none", "wins": "teamwork", "hooks": ["Toys", "Laughs"], "critics": 100, "cinemascore": "A", "crowd": "Children and adults alike", "budget": 30.0, "oscars": "1 special", "source": "https://en.wikipedia.org/wiki/Toy_Story"},
+    {"title": "Toy Story 2", "about": "Woody is stolen by a collector and has to choose between a museum and a child.", "rewards": "Being loved for a while over being kept forever.", "pays": "The old prospector gets a child who draws on her toys. The collector loses his sale.", "lie": false, "defies": "no", "amends": "none", "villain": "punished", "killer": "none", "missing": false, "elders": "none", "wins": "love", "hooks": ["Toys", "Sequel"], "critics": 100, "cinemascore": "A+", "budget": 90.0, "source": "https://en.wikipedia.org/wiki/Toy_Story_2"},
+    {"title": "Shrek", "about": "An ogre fetches a princess for a short lord and falls for her himself.", "rewards": "Seeing past looks, your own included.", "pays": "Lord Farquaad is eaten by the dragon.", "lie": true, "defies": "no", "amends": "owned", "villain": "dies", "killer": "hero", "missing": false, "elders": "wrong", "wins": "being yourself", "hooks": ["Fairy tale", "Laughs"], "critics": 89, "cinemascore": "A", "crowd": "Children and adults alike", "budget": 60.0, "oscars": "1", "source": "https://en.wikipedia.org/wiki/Shrek"},
+    {"title": "Shrek the Third", "about": "Shrek looks for someone else to be king and gets ready to be a father.", "rewards": "Believing you are more than what people call you.", "pays": "The other villains are talked into quitting. Prince Charming isn't, and a tower falls on him.", "lie": false, "defies": "no", "amends": "none", "villain": "dies", "killer": "hero", "missing": true, "elders": "none", "wins": "being yourself", "hooks": ["Fairy tale", "Sequel"], "critics": 41, "cinemascore": "B+", "budget": 160.0, "source": "https://en.wikipedia.org/wiki/Shrek_the_Third"},
+    {"title": "Despicable Me 2", "about": "A retired villain is hired to catch one, and his girls want a mother.", "rewards": "Family life, and asking the woman out.", "pays": "El Macho is knocked flat.", "lie": false, "defies": "no", "amends": "none", "villain": "punished", "killer": "none", "missing": true, "elders": "right", "wins": "teamwork", "hooks": ["Minions", "Laughs"], "critics": 75, "cinemascore": "A", "budget": 76.0, "source": "https://en.wikipedia.org/wiki/Despicable_Me_2"},
+    {"title": "Peter Pan", "about": "A boy who won't grow up takes three children to an island of pirates.", "rewards": "Play and pretending, but going home to grow up.", "pays": "Hook swims off with the crocodile after him. The film's jokes about Native people are ones Disney now warns viewers about.", "lie": false, "defies": "wrong", "amends": "none", "villain": "punished", "killer": "none", "missing": false, "elders": "changes", "wins": "courage", "hooks": ["Magic", "Adventure"], "critics": 79, "budget": 4.0, "source": "https://en.wikipedia.org/wiki/Peter_Pan_(1953_film)"},
+    {"title": "Beauty and the Beast", "about": "A girl takes her father's place as the prisoner of an enchanted beast.", "rewards": "Giving up what you want for the one you love.", "pays": "Gaston, handsome and cruel, stabs the Beast and falls to his death.", "lie": false, "defies": "no", "amends": "owned", "villain": "dies", "killer": "not the hero", "missing": true, "elders": "none", "wins": "love", "hooks": ["Fairy tale", "Songs"], "critics": 95, "cinemascore": "A+", "crowd": "Sold to adults as well as children", "budget": 25.0, "oscars": "2", "source": "https://en.wikipedia.org/wiki/Beauty_and_the_Beast_(1991_film)"},
+    {"title": "The Secret Life of Pets", "about": "A spoiled terrier and the new dog get lost in the city.", "rewards": "Making room for someone new at home.", "pays": "Nobody. The rabbit who wants to end humans is adopted by a girl.", "lie": true, "defies": "no", "amends": "owned", "villain": "changes", "killer": "none", "missing": false, "elders": "none", "wins": "teamwork", "hooks": ["Talking animals", "Laughs"], "critics": 71, "cinemascore": "A-", "budget": 75.0, "source": "https://en.wikipedia.org/wiki/The_Secret_Life_of_Pets"},
+    {"title": "Toy Story 5", "about": "Jessie fears losing her girl to a talking tablet.", "rewards": "Playing together over staring at a screen.", "pays": "Nobody. The tablet turns out to want what is good for the girl and helps.", "lie": false, "defies": "no", "amends": "none", "villain": "changes", "killer": "none", "missing": false, "elders": "none", "wins": "love", "hooks": ["Toys", "Sequel"], "critics": 92, "cinemascore": "A", "budget": 250.0, "source": "https://en.wikipedia.org/wiki/Toy_Story_5"},
+    {"title": "Inside Out", "about": "The feelings inside an 11-year-old try to keep her happy after a move.", "rewards": "Letting yourself be sad and saying so.", "pays": "Riley steals her mother's card to run away, turns back, and is held.", "lie": true, "defies": "wrong", "amends": "owned", "villain": "none", "killer": "none", "missing": false, "elders": "changes", "wins": "owning up", "hooks": ["Growing up", "Laughs"], "critics": 98, "cinemascore": "A", "crowd": "Mostly female, about 71% families", "budget": 175.0, "oscars": "1", "source": "https://en.wikipedia.org/wiki/Inside_Out_(2015_film)"},
+    {"title": "The Incredibles", "about": "A retired superhero sneaks back to work and drags his whole family into it.", "rewards": "Using your gifts, and telling your family the truth.", "pays": "Syndrome, the fan he once brushed off, is pulled into a jet engine by his own cape.", "lie": true, "defies": "right", "amends": "owned", "villain": "dies", "killer": "hero", "missing": false, "elders": "changes", "wins": "teamwork", "hooks": ["Heroes", "Laughs"], "critics": 97, "cinemascore": "A+", "budget": 92.0, "oscars": "2", "source": "https://en.wikipedia.org/wiki/The_Incredibles"},
+    {"title": "Moana 2", "about": "Moana sails to break a curse that keeps the islands apart.", "rewards": "Going first, and bringing your people together.", "pays": "She dies for a moment and comes back changed. The storm god is still out there, angry.", "lie": false, "defies": "no", "amends": "none", "villain": "gets away", "killer": "none", "missing": false, "elders": "right", "wins": "courage", "hooks": ["Songs", "Sequel"], "critics": 61, "cinemascore": "A-", "budget": 150.0, "source": "https://en.wikipedia.org/wiki/Moana_2"},
+    {"title": "Minions", "about": "Three small yellow helpers go looking for the worst boss in the world.", "rewards": "Sticking together. Being bad is the joke.", "pays": "Scarlet is frozen by an even smaller villain, whom the Minions adore.", "lie": false, "defies": "no", "amends": "none", "villain": "punished", "killer": "none", "missing": false, "elders": "wrong", "wins": "teamwork", "hooks": ["Minions", "Laughs"], "critics": 55, "cinemascore": "A", "budget": 74.0, "source": "https://en.wikipedia.org/wiki/Minions_(film)"},
+    {"title": "Zootopia", "about": "A rabbit police officer and a fox con man solve a case that has a city turning on itself.", "rewards": "Admitting your own prejudice and saying sorry.", "pays": "The assistant mayor who stirred up the fear goes to jail.", "lie": false, "defies": "right", "amends": "owned", "villain": "punished", "killer": "none", "missing": false, "elders": "changes", "wins": "owning up", "hooks": ["Talking animals", "Mystery"], "critics": 98, "cinemascore": "A", "budget": 150.0, "oscars": "1", "source": "https://en.wikipedia.org/wiki/Zootopia"},
+    {"title": "Up", "about": "A widower ties balloons to his house and finds a boy on the porch.", "rewards": "Letting go of the past for someone who needs you now.", "pays": "The explorer who would kill for his good name falls from his airship.", "lie": false, "defies": "right", "amends": "owned", "villain": "dies", "killer": "not the hero", "missing": true, "elders": "changes", "wins": "kindness", "hooks": ["Adventure", "Laughs"], "critics": 98, "cinemascore": "A+", "crowd": "57% under 17, 53% female", "budget": 175.0, "oscars": "2", "source": "https://en.wikipedia.org/wiki/Up_(2009_film)"},
+    {"title": "The Super Mario Galaxy Movie", "about": "Bowser's son kidnaps a star princess, and the brothers go into space after her.", "rewards": "A father and son making up, and friends who show up.", "pays": "Bowser goes back to jail.", "lie": false, "defies": "no", "amends": "none", "villain": "punished", "killer": "none", "missing": false, "elders": "none", "wins": "teamwork", "hooks": ["Video games", "Sequel"], "critics": 42, "cinemascore": "A-", "budget": 110.0, "source": "https://en.wikipedia.org/wiki/The_Super_Mario_Galaxy_Movie"},
+    {"title": "Zootopia 2", "about": "Judy and Nick are framed and have to clear a snake's family name.", "rewards": "Telling your partner the truth, and giving back what was stolen.", "pays": "The rich family that lied about the city's history is arrested.", "lie": false, "defies": "right", "amends": "owned", "villain": "punished", "killer": "none", "missing": false, "elders": "wrong", "wins": "owning up", "hooks": ["Talking animals", "Sequel"], "critics": 92, "cinemascore": "A", "budget": 150.0, "source": "https://en.wikipedia.org/wiki/Zootopia_2"},
+    {"title": "Lilo & Stitch (2025)", "about": "A lonely girl adopts a runaway experiment who passes for a dog.", "rewards": "Family that makes room, even for the one who breaks things.", "pays": "The scientist who made Stitch is arrested. Nani gets to go to college.", "lie": true, "defies": "wrong", "amends": "owned", "villain": "punished", "killer": "none", "missing": true, "elders": "changes", "wins": "love", "hooks": ["Remake", "Laughs"], "critics": 72, "cinemascore": "A", "budget": 100.0, "source": "https://en.wikipedia.org/wiki/Lilo_%26_Stitch_(2025_film)"},
+    {"title": "A Minecraft Movie", "about": "Four misfits are pulled into a world made of blocks and need a miner's help to get home.", "rewards": "Making things over taking them.", "pays": "The piglin queen falls apart in the sunlight.", "lie": true, "defies": "right", "amends": "none", "villain": "dies", "killer": "hero", "missing": true, "elders": "none", "wins": "cleverness", "hooks": ["Video games", "Laughs"], "critics": 47, "cinemascore": "B+", "crowd": "Children under 12 gave it 5 of 5 stars", "budget": 150.0, "source": "https://en.wikipedia.org/wiki/A_Minecraft_Movie"},
+    {"title": "Cars", "about": "A cocky race car is stuck in a forgotten town and has to mend its road.", "rewards": "Friends over trophies. He stops short of the line to help an old rival.", "pays": "Chick wins by cheating, and nobody claps.", "lie": false, "defies": "no", "amends": "owned", "villain": "punished", "killer": "none", "missing": false, "elders": "right", "wins": "kindness", "hooks": ["Racing", "Laughs"], "critics": 74, "cinemascore": "A", "budget": 120.0, "source": "https://en.wikipedia.org/wiki/Cars_(film)"},
+    {"title": "Night at the Museum", "about": "A divorced father takes a night guard job where everything comes alive.", "rewards": "Sticking with a job, so your son can be proud of you.", "pays": "The old guards who framed him are caught.", "lie": false, "defies": "no", "amends": "none", "villain": "punished", "killer": "none", "missing": true, "elders": "changes", "wins": "cleverness", "hooks": ["Magic", "Laughs"], "critics": 42, "cinemascore": "A-", "budget": 110.0, "source": "https://en.wikipedia.org/wiki/Night_at_the_Museum"},
+    {"title": "Minions: The Rise of Gru", "about": "Young Gru steals from his heroes, and the Minions learn kung fu to save him.", "rewards": "Loyalty, even among thieves. Gru keeps what he stole.", "pays": "The Vicious 6 are arrested. His hero fakes his own death and gets away.", "lie": false, "defies": "right", "amends": "let off", "villain": "punished", "killer": "none", "missing": false, "elders": "wrong", "wins": "teamwork", "hooks": ["Minions", "Laughs"], "critics": 70, "cinemascore": "A", "crowd": "An unusual 34% were 13 to 17", "budget": 80.0, "source": "https://en.wikipedia.org/wiki/Minions:_The_Rise_of_Gru"},
+    {"title": "Spider-Man: Across the Spider-Verse", "about": "A teenage Spider-Man is told his father has to die, and says no.", "rewards": "Writing your own story. It stops before we learn if he is right.", "pays": "Nobody yet. The villain is loose when the film ends.", "lie": true, "defies": "right", "amends": "none", "villain": "gets away", "killer": "none", "missing": false, "elders": "wrong", "wins": "being yourself", "hooks": ["Heroes", "Sequel"], "critics": 95, "cinemascore": "A", "budget": 125.0, "source": "https://en.wikipedia.org/wiki/Spider-Man:_Across_the_Spider-Verse"},
+    {"title": "The Santa Clause", "about": "A divorced father puts on Santa's coat and has to do the job.", "rewards": "Belief, and a father who turns up.", "pays": "He loses his visits for a while. His ex-wife and her husband say sorry for doubting.", "lie": false, "defies": "no", "amends": "owned", "villain": "none", "killer": "none", "missing": true, "elders": "changes", "wins": "believing", "hooks": ["Christmas", "Laughs"], "critics": 73, "cinemascore": "A-", "budget": 22.0, "source": "https://en.wikipedia.org/wiki/The_Santa_Clause"},
+    {"title": "A Bug's Life", "about": "An ant hires circus bugs by mistake to fight off grasshoppers.", "rewards": "The odd one out, and the many standing up to the few.", "pays": "Hopper is fed to baby birds.", "lie": true, "defies": "no", "amends": "owned", "villain": "dies", "killer": "hero", "missing": false, "elders": "changes", "wins": "teamwork", "hooks": ["Talking animals", "Laughs"], "critics": 92, "budget": 40.0, "source": "https://en.wikipedia.org/wiki/A_Bug%27s_Life"},
+    {"title": "Tarzan", "about": "A man raised by gorillas meets his first humans.", "rewards": "Loyalty to the family that raised you.", "pays": "The hunter hangs in the vines he was slashing at.", "lie": false, "defies": "wrong", "amends": "owned", "villain": "dies", "killer": "not the hero", "missing": true, "elders": "changes", "wins": "love", "hooks": ["Adventure", "Songs"], "critics": 90, "cinemascore": "A", "budget": 130.0, "oscars": "1", "source": "https://en.wikipedia.org/wiki/Tarzan_(1999_film)"},
+    {"title": "Monsters University", "about": "Two rivals team up to win back a place in the scaring class.", "rewards": "Hard work and knowing your limits. Not everyone gets the dream.", "pays": "Sulley cheats, confesses, and both are expelled. They start in the mail room.", "lie": true, "defies": "wrong", "amends": "owned", "villain": "none", "killer": "none", "missing": false, "elders": "right", "wins": "owning up", "hooks": ["Monsters", "School"], "critics": 80, "cinemascore": "A", "crowd": "56% female, 60% under 25", "budget": 200.0, "source": "https://en.wikipedia.org/wiki/Monsters_University"},
+    {"title": "Despicable Me", "about": "A villain adopts three orphans to help him steal the moon.", "rewards": "Being a father over being famous.", "pays": "His rival is stuck on the moon. Gru says sorry to the girls and keeps them.", "lie": true, "defies": "no", "amends": "owned", "villain": "punished", "killer": "none", "missing": true, "elders": "changes", "wins": "love", "hooks": ["Minions", "Laughs"], "critics": 80, "cinemascore": "A", "budget": 69.0, "source": "https://en.wikipedia.org/wiki/Despicable_Me_(film)"},
+    {"title": "Pocahontas", "about": "A chief's daughter and an English sailor stand between two sides ready for war.", "rewards": "Refusing to hate. She stays with her people instead of leaving with him.", "pays": "The governor goes home in chains. The real history was far harsher.", "lie": true, "defies": "right", "amends": "none", "villain": "punished", "killer": "none", "missing": true, "elders": "changes", "wins": "love", "hooks": ["Songs", "Romance"], "critics": 59, "cinemascore": "A-", "budget": 55.0, "oscars": "2", "source": "https://en.wikipedia.org/wiki/Pocahontas_(1995_film)"},
+    {"title": "The Lego Movie", "about": "An ordinary builder is mistaken for the chosen one.", "rewards": "Making things your own way. Anyone can be special.", "pays": "Nobody. The tyrant is talked round, and so is the father he stands for.", "lie": true, "defies": "right", "amends": "owned", "villain": "changes", "killer": "none", "missing": false, "elders": "changes", "wins": "being yourself", "hooks": ["Toys", "Laughs"], "critics": 96, "cinemascore": "A", "crowd": "41% under 18", "budget": 60.0, "source": "https://en.wikipedia.org/wiki/The_Lego_Movie"},
+    {"title": "Charlie and the Chocolate Factory", "about": "A poor boy wins a tour of a strange candy factory with four spoiled children.", "rewards": "Good manners and family over a fortune. He turns the factory down to stay home.", "pays": "Each greedy child gets a fitting punishment.", "lie": false, "defies": "no", "amends": "none", "villain": "punished", "killer": "none", "missing": false, "elders": "changes", "wins": "kindness", "hooks": ["Familiar book", "Magic"], "critics": 83, "cinemascore": "A-", "crowd": "54% under 18, mostly female", "budget": 150.0, "source": "https://en.wikipedia.org/wiki/Charlie_and_the_Chocolate_Factory_(film)"},
+    {"title": "The Polar Express", "about": "A boy who doubts Santa rides a train to the North Pole.", "rewards": "Believing without proof.", "pays": "Nobody, though most people stop hearing the bell as they grow up.", "lie": false, "defies": "no", "amends": "none", "villain": "none", "killer": "none", "missing": false, "elders": "right", "wins": "believing", "hooks": ["Christmas", "Familiar book"], "critics": 55, "cinemascore": "A+", "budget": 165.0, "source": "https://en.wikipedia.org/wiki/The_Polar_Express_(film)"},
+    {"title": "Despicable Me 4", "about": "Gru's family goes into hiding from an old schoolmate.", "rewards": "Family. A little stealing along the way is fine.", "pays": "Maxime goes to prison, where Gru drops by to sing with him.", "lie": true, "defies": "right", "amends": "let off", "villain": "punished", "killer": "none", "missing": false, "elders": "none", "wins": "teamwork", "hooks": ["Minions", "Sequel"], "critics": 56, "cinemascore": "A", "budget": 100.0, "source": "https://en.wikipedia.org/wiki/Despicable_Me_4"},
+    {"title": "WALL-E", "about": "A trash robot follows a visitor into space, where people have forgotten how to walk.", "rewards": "Care and hard work over comfort.", "pays": "The ship's autopilot, which hid the truth, is switched off.", "lie": false, "defies": "right", "amends": "none", "villain": "punished", "killer": "none", "missing": false, "elders": "changes", "wins": "love", "hooks": ["Robots", "Romance"], "critics": 95, "cinemascore": "A", "budget": 180.0, "oscars": "1", "source": "https://en.wikipedia.org/wiki/WALL-E"},
+    {"title": "Alvin and the Chipmunks", "about": "A songwriter takes in three singing chipmunks, and a record man works them to exhaustion.", "rewards": "Home over fame.", "pays": "The record man is ruined.", "lie": false, "defies": "no", "amends": "owned", "villain": "punished", "killer": "none", "missing": false, "elders": "changes", "wins": "love", "hooks": ["Songs", "Talking animals"], "critics": 28, "cinemascore": "A", "budget": 55.0, "source": "https://en.wikipedia.org/wiki/Alvin_and_the_Chipmunks_(film)"},
+    {"title": "101 Dalmatians (1996)", "about": "A fashion boss has two dogs' puppies stolen for a coat.", "rewards": "Animals helping each other.", "pays": "Cruella is dragged through a farmyard and arrested.", "lie": false, "defies": "no", "amends": "none", "villain": "punished", "killer": "none", "missing": true, "elders": "none", "wins": "teamwork", "hooks": ["Remake", "Laughs"], "critics": 39, "cinemascore": "A", "budget": 67.0, "source": "https://en.wikipedia.org/wiki/101_Dalmatians_(1996_film)"},
+    {"title": "Sing", "about": "A broke theater owner runs a singing contest with a prize he doesn't have.", "rewards": "Getting on stage as yourself.", "pays": "His theater collapses. He owns up, washes cars, and starts over.", "lie": true, "defies": "right", "amends": "owned", "villain": "none", "killer": "none", "missing": false, "elders": "changes", "wins": "being yourself", "hooks": ["Songs", "Talking animals"], "critics": 71, "cinemascore": "A", "budget": 75.0, "source": "https://en.wikipedia.org/wiki/Sing_(2016_American_film)"},
+    {"title": "Doctor Dolittle", "about": "A doctor finds he can talk to animals and tries to hide it.", "rewards": "Accepting your gift over a big payday.", "pays": "He loses his practice for a time, then turns down the deal.", "lie": true, "defies": "right", "amends": "owned", "villain": "none", "killer": "none", "missing": false, "elders": "changes", "wins": "being yourself", "hooks": ["Talking animals", "Laughs"], "critics": 43, "cinemascore": "A-", "budget": 71.5, "source": "https://en.wikipedia.org/wiki/Dr._Dolittle_(film)"},
+    {"title": "The Muppet Movie", "about": "A frog heads to Hollywood and picks up friends on the way.", "rewards": "A dream shared with friends, and keeping a promise to yourself.", "pays": "The frog-leg man gets one heartfelt talk, ignores it, and is scared off.", "lie": false, "defies": "no", "amends": "none", "villain": "punished", "killer": "none", "missing": false, "elders": "none", "wins": "teamwork", "hooks": ["Songs", "Laughs"], "critics": 89, "budget": 8.0, "source": "https://en.wikipedia.org/wiki/The_Muppet_Movie"},
+    {"title": "Ice Age", "about": "A mammoth, a sloth and a tiger carry a human baby home.", "rewards": "Helping the child of someone who hurt you.", "pays": "The tiger who planned to betray them changes sides. His pack leader dies.", "lie": true, "defies": "no", "amends": "owned", "villain": "dies", "killer": "hero", "missing": true, "elders": "changes", "wins": "kindness", "hooks": ["Talking animals", "Laughs"], "critics": 76, "cinemascore": "A", "budget": 59.0, "source": "https://en.wikipedia.org/wiki/Ice_Age_(2002_film)"},
+    {"title": "Shrek Forever After", "about": "A bored father trades away one day and loses his whole life.", "rewards": "Being thankful for what you have.", "pays": "Rumpelstiltskin ends up in a cage at the party.", "lie": false, "defies": "no", "amends": "owned", "villain": "punished", "killer": "none", "missing": false, "elders": "none", "wins": "love", "hooks": ["Fairy tale", "Sequel"], "critics": 58, "cinemascore": "A", "budget": 135.0, "source": "https://en.wikipedia.org/wiki/Shrek_Forever_After"},
+    {"title": "Madagascar", "about": "Zoo animals wash up in the wild, and the lion gets hungry.", "rewards": "Friendship over instinct.", "pays": "Nobody much. The lion bites his friend, hides away, and comes back to save him.", "lie": false, "defies": "wrong", "amends": "owned", "villain": "punished", "killer": "none", "missing": false, "elders": "none", "wins": "courage", "hooks": ["Talking animals", "Laughs"], "critics": 55, "cinemascore": "A-", "budget": 75.0, "source": "https://en.wikipedia.org/wiki/Madagascar_(2005_film)"},
+    {"title": "The Grinch", "about": "A lonely grouch steals Christmas from the town below.", "rewards": "Asking the lonely man to dinner.", "pays": "Nobody. He gives it all back and says sorry.", "lie": false, "defies": "no", "amends": "owned", "villain": "changes", "killer": "none", "missing": true, "elders": "none", "wins": "kindness", "hooks": ["Christmas", "Familiar book"], "critics": 60, "cinemascore": "A-", "budget": 75.0, "source": "https://en.wikipedia.org/wiki/The_Grinch_(film)"},
+    {"title": "Ratatouille", "about": "A rat with a gift for cooking works a kitchen boy like a puppet.", "rewards": "Talent, wherever it comes from.", "pays": "The restaurant is shut when the truth comes out. The head chef loses his job.", "lie": true, "defies": "right", "amends": "owned", "villain": "punished", "killer": "none", "missing": true, "elders": "changes", "wins": "being yourself", "hooks": ["Laughs", "Talking animals"], "critics": 96, "cinemascore": "A", "budget": 150.0, "oscars": "1", "source": "https://en.wikipedia.org/wiki/Ratatouille_(film)"},
+    {"title": "Kung Fu Panda", "about": "A clumsy noodle seller is named the great warrior.", "rewards": "Believing in yourself. There is no secret ingredient.", "pays": "The snow leopard, who thought he was owed the title, is destroyed.", "lie": false, "defies": "no", "amends": "none", "villain": "dies", "killer": "hero", "missing": false, "elders": "changes", "wins": "being yourself", "hooks": ["Adventure", "Laughs"], "critics": 87, "cinemascore": "A-", "budget": 130.0, "source": "https://en.wikipedia.org/wiki/Kung_Fu_Panda_(film)"},
+    {"title": "Happy Feet", "about": "A penguin who can't sing dances instead and is blamed for the lack of fish.", "rewards": "Being different and going to find the real cause.", "pays": "The elders who sent him away were wrong. So were the fishing fleets, who stop.", "lie": false, "defies": "right", "amends": "none", "villain": "none", "killer": "none", "missing": false, "elders": "changes", "wins": "being yourself", "hooks": ["Songs", "Talking animals"], "critics": 76, "cinemascore": "A-", "budget": 100.0, "oscars": "1", "source": "https://en.wikipedia.org/wiki/Happy_Feet"},
+    {"title": "Elf", "about": "A man raised by elves goes to New York to find his father.", "rewards": "Cheerfulness that never gives up.", "pays": "The father walks out on his job to say sorry.", "lie": false, "defies": "no", "amends": "none", "villain": "none", "killer": "none", "missing": true, "elders": "changes", "wins": "kindness", "hooks": ["Christmas", "Laughs"], "critics": 86, "cinemascore": "A-", "budget": 33.0, "source": "https://en.wikipedia.org/wiki/Elf_(2003_film)"},
+    {"title": "Brave", "about": "A princess who won't marry turns her mother into a bear.", "rewards": "Saying sorry, and a mother who listens.", "pays": "Merida nearly loses her mother. The demon bear is crushed, and thanks them.", "lie": false, "defies": "wrong", "amends": "owned", "villain": "dies", "killer": "hero", "missing": false, "elders": "changes", "wins": "owning up", "hooks": ["Fairy tale", "Adventure"], "critics": 78, "cinemascore": "A", "crowd": "57% female", "budget": 185.0, "oscars": "1", "source": "https://en.wikipedia.org/wiki/Brave_(2012_film)"},
+    {"title": "Ice Age: The Meltdown", "about": "The herd runs from a flood and meets a mammoth who thinks she is a possum.", "rewards": "Found family, and facing fears.", "pays": "Two sea reptiles are crushed under a boulder.", "lie": false, "defies": "no", "amends": "none", "villain": "dies", "killer": "hero", "missing": false, "elders": "none", "wins": "teamwork", "hooks": ["Talking animals", "Sequel"], "critics": 56, "cinemascore": "A", "budget": 80.0, "source": "https://en.wikipedia.org/wiki/Ice_Age:_The_Meltdown"},
+    {"title": "Despicable Me 3", "about": "Fired from catching villains, Gru meets a twin who wants to be one.", "rewards": "Brothers forgiving each other. The twin steals off as a villain at the end.", "pays": "The former child star floats away in his own bubble gum.", "lie": true, "defies": "no", "amends": "owned", "villain": "punished", "killer": "none", "missing": false, "elders": "changes", "wins": "teamwork", "hooks": ["Minions", "Sequel"], "critics": 58, "cinemascore": "A-", "budget": 75.0, "source": "https://en.wikipedia.org/wiki/Despicable_Me_3"},
+    {"title": "The Nutty Professor", "about": "A kind, heavy professor drinks a potion that makes him thin and rude.", "rewards": "Liking yourself as you are.", "pays": "He confesses in front of everyone, and his other self is gone.", "lie": true, "defies": "no", "amends": "owned", "villain": "dies", "killer": "hero", "missing": false, "elders": "none", "wins": "being yourself", "hooks": ["Laughs", "Magic"], "critics": 65, "cinemascore": "A-", "budget": 54.0, "oscars": "1", "source": "https://en.wikipedia.org/wiki/The_Nutty_Professor_(1996_film)"},
+    {"title": "Hook", "about": "A grown-up Peter Pan, too busy for his children, has to win them back from Hook.", "rewards": "Showing up for your children.", "pays": "Hook is swallowed by the crocodile. One lost boy dies.", "lie": false, "defies": "no", "amends": "owned", "villain": "dies", "killer": "not the hero", "missing": true, "elders": "changes", "wins": "love", "hooks": ["Magic", "Adventure"], "critics": 37, "cinemascore": "A-", "budget": 70.0, "source": "https://en.wikipedia.org/wiki/Hook_(film)"},
+    {"title": "Moana", "about": "A chief's daughter sails past the reef to return a stolen heart.", "rewards": "Going when you are called, even past your father's rule.", "pays": "Nobody. The lava monster is the goddess who was robbed, and she is healed.", "lie": false, "defies": "right", "amends": "none", "villain": "changes", "killer": "none", "missing": false, "elders": "changes", "wins": "kindness", "hooks": ["Songs", "Adventure"], "critics": 95, "cinemascore": "A", "budget": 150.0, "source": "https://en.wikipedia.org/wiki/Moana_(2016_film)"},
+    {"title": "Alvin and the Chipmunks: The Squeakquel", "about": "The chipmunks go to school and meet three girl singers.", "rewards": "Brothers before being popular.", "pays": "The record man is dragged off again.", "lie": false, "defies": "wrong", "amends": "owned", "villain": "punished", "killer": "none", "missing": false, "elders": "none", "wins": "owning up", "hooks": ["Songs", "School"], "critics": 21, "cinemascore": "A", "budget": 70.0, "source": "https://en.wikipedia.org/wiki/Alvin_and_the_Chipmunks:_The_Squeakquel"},
+    {"title": "How to Train Your Dragon", "about": "A Viking boy hides his friendship with the dragon he was meant to kill.", "rewards": "Refusing to kill, and looking closer at an enemy.", "pays": "His father disowns him, then says sorry. Hiccup loses a leg. The giant dragon dies.", "lie": true, "defies": "right", "amends": "none", "villain": "dies", "killer": "hero", "missing": true, "elders": "changes", "wins": "kindness", "hooks": ["Adventure", "Adventure"], "critics": 99, "cinemascore": "A", "budget": 165.0, "source": "https://en.wikipedia.org/wiki/How_to_Train_Your_Dragon_(2010_film)"},
+    {"title": "The Little Mermaid (2023)", "about": "A mermaid trades her voice for legs to follow a prince.", "rewards": "Curiosity about people your father fears.", "pays": "Ariel kills the sea witch herself.", "lie": true, "defies": "right", "amends": "none", "villain": "dies", "killer": "hero", "missing": true, "elders": "changes", "wins": "love", "hooks": ["Remake", "Songs"], "critics": 67, "cinemascore": "A", "budget": 240.2, "source": "https://en.wikipedia.org/wiki/The_Little_Mermaid_(2023_film)"},
+    {"title": "The Lorax", "about": "A boy looks for a real tree and hears how the last ones were cut down.", "rewards": "Caring enough to plant one.", "pays": "The man who cut them all lives alone with it for years, then is forgiven.", "lie": false, "defies": "right", "amends": "owned", "villain": "punished", "killer": "none", "missing": false, "elders": "changes", "wins": "owning up", "hooks": ["Familiar book", "Songs"], "critics": 53, "cinemascore": "A", "budget": 70.0, "source": "https://en.wikipedia.org/wiki/The_Lorax_(film)"},
+    {"title": "Madagascar 3", "about": "Runaway zoo animals pass themselves off as a circus.", "rewards": "Finding out the pretend life is the one you want.", "pays": "They are thrown out when the lie is found, then come back to help.", "lie": true, "defies": "no", "amends": "owned", "villain": "punished", "killer": "none", "missing": false, "elders": "none", "wins": "teamwork", "hooks": ["Talking animals", "Sequel"], "critics": 78, "cinemascore": "A", "budget": 145.0, "source": "https://en.wikipedia.org/wiki/Madagascar_3:_Europe%27s_Most_Wanted"},
+    {"title": "Big Hero 6", "about": "A boy genius and his late brother's nurse robot go after the man behind the fire.", "rewards": "Healing over revenge.", "pays": "The professor, himself grieving, is arrested.", "lie": false, "defies": "wrong", "amends": "owned", "villain": "punished", "killer": "none", "missing": true, "elders": "right", "wins": "kindness", "hooks": ["Heroes", "Robots"], "critics": 90, "cinemascore": "A", "budget": 165.0, "oscars": "1", "source": "https://en.wikipedia.org/wiki/Big_Hero_6_(film)"},
+    {"title": "Stuart Little", "about": "A family adopts a mouse, and the cat objects.", "rewards": "A family is whoever sticks with you.", "pays": "The alley cat is chased off by dogs. The house cat owns up and is forgiven.", "lie": false, "defies": "no", "amends": "none", "villain": "punished", "killer": "none", "missing": true, "elders": "right", "wins": "love", "hooks": ["Talking animals", "Laughs"], "critics": 67, "cinemascore": "A-", "budget": 105.0, "source": "https://en.wikipedia.org/wiki/Stuart_Little_(film)"},
+    {"title": "The Simpsons Movie", "about": "Homer poisons the lake, and the town is sealed under a dome.", "rewards": "Saying sorry and thinking of other people.", "pays": "His wife leaves him and his house is gone until he changes. The official gets a rock on the head.", "lie": true, "defies": "wrong", "amends": "owned", "villain": "punished", "killer": "none", "missing": false, "elders": "wrong", "wins": "owning up", "hooks": ["Laughs", "TV favorite"], "critics": 87, "cinemascore": "A-", "budget": 75.0, "source": "https://en.wikipedia.org/wiki/The_Simpsons_Movie"},
+    {"title": "Monsters vs. Aliens", "about": "A bride grows fifty feet tall and is locked up with other monsters.", "rewards": "Liking your own strength over a selfish man.", "pays": "The alien blows up with his ship. The fiancé is swallowed and spat out.", "lie": false, "defies": "no", "amends": "none", "villain": "dies", "killer": "hero", "missing": false, "elders": "wrong", "wins": "being yourself", "hooks": ["Monsters", "Laughs"], "critics": 73, "cinemascore": "A-", "budget": 175.0, "source": "https://en.wikipedia.org/wiki/Monsters_vs._Aliens"},
+    {"title": "The Little Mermaid", "about": "A mermaid defies her father and trades her voice for legs.", "rewards": "Following your heart. Her father pays her debt, then gives his blessing.", "pays": "The prince runs a ship through the sea witch.", "lie": true, "defies": "right", "amends": "let off", "villain": "dies", "killer": "hero", "missing": true, "elders": "changes", "wins": "love", "hooks": ["Fairy tale", "Songs"], "critics": 92, "budget": 40.0, "oscars": "2", "source": "https://en.wikipedia.org/wiki/The_Little_Mermaid_(1989_film)"},
+    {"title": "Scooby-Doo", "about": "Four friends who fell out are called to a haunted island park.", "rewards": "Friends sharing the credit.", "pays": "The villain is Scrappy, the puppy they once threw out. He is arrested.", "lie": false, "defies": "no", "amends": "owned", "villain": "punished", "killer": "none", "missing": false, "elders": "none", "wins": "teamwork", "hooks": ["TV favorite", "Mystery"], "critics": 32, "cinemascore": "B+", "budget": 84.0, "source": "https://en.wikipedia.org/wiki/Scooby-Doo_(film)"},
+    {"title": "Ice Age: Dawn of the Dinosaurs", "about": "Sid takes three dinosaur eggs and their mother takes him.", "rewards": "Friends who come for you, and giving children back.", "pays": "The great white dinosaur falls off a cliff but roars again.", "lie": false, "defies": "wrong", "amends": "owned", "villain": "gets away", "killer": "none", "missing": false, "elders": "none", "wins": "teamwork", "hooks": ["Dinosaurs", "Sequel"], "critics": 46, "cinemascore": "A-", "budget": 90.0, "source": "https://en.wikipedia.org/wiki/Ice_Age:_Dawn_of_the_Dinosaurs"},
+    {"title": "Shark Tale", "about": "A small fish gets famous for killing a shark he never touched.", "rewards": "Coming clean, and the friend who liked you before.", "pays": "He gives up the fame. The shark boss accepts his gentle son.", "lie": true, "defies": "right", "amends": "owned", "villain": "changes", "killer": "none", "missing": false, "elders": "changes", "wins": "owning up", "hooks": ["Laughs", "Talking animals"], "critics": 35, "cinemascore": "A-", "budget": 75.0, "source": "https://en.wikipedia.org/wiki/Shark_Tale"},
+    {"title": "Mulan", "about": "A daughter disguises herself as a man to take her father's place in the army.", "rewards": "Courage and wits, done for family.", "pays": "The invader is blown up with fireworks. Mulan is thrown out of the army when found, then bowed to.", "lie": true, "defies": "right", "amends": "none", "villain": "dies", "killer": "hero", "missing": false, "elders": "changes", "wins": "cleverness", "hooks": ["Songs", "Adventure"], "critics": 92, "cinemascore": "A+", "budget": 90.0, "source": "https://en.wikipedia.org/wiki/Mulan_(1998_film)"},
+    {"title": "Dinosaur", "about": "An orphaned dinosaur joins a herd crossing the desert.", "rewards": "Waiting for the weak and old.", "pays": "The leader who left them behind dies alone.", "lie": false, "defies": "right", "amends": "none", "villain": "dies", "killer": "hero", "missing": true, "elders": "wrong", "wins": "kindness", "hooks": ["Dinosaurs", "Adventure"], "critics": 65, "cinemascore": "A", "budget": 127.5, "source": "https://en.wikipedia.org/wiki/Dinosaur_(2000_film)"},
+    {"title": "Tangled", "about": "A girl kept in a tower sneaks out with a thief.", "rewards": "Leaving to see for yourself when you are being lied to.", "pays": "The false mother falls from the tower. The thief is pardoned.", "lie": true, "defies": "right", "amends": "none", "villain": "dies", "killer": "not the hero", "missing": true, "elders": "wrong", "wins": "love", "hooks": ["Fairy tale", "Songs"], "critics": 89, "cinemascore": "A+", "budget": 260.0, "source": "https://en.wikipedia.org/wiki/Tangled"},
+    {"title": "Lilo & Stitch", "about": "A lonely girl in Hawaii adopts a runaway experiment.", "rewards": "Nobody gets left behind, not even the one who broke the house.", "pays": "The captain is fired. The scientist joins the family.", "lie": true, "defies": "wrong", "amends": "owned", "villain": "changes", "killer": "none", "missing": true, "elders": "changes", "wins": "love", "hooks": ["Laughs", "Adventure"], "critics": 86, "cinemascore": "A", "budget": 80.0, "source": "https://en.wikipedia.org/wiki/Lilo_%26_Stitch"},
+    {"title": "Madagascar: Escape 2 Africa", "about": "The lion finds the parents he was taken from.", "rewards": "Dancing your own way until your father sees it.", "pays": "The rival who tricked them is dragged off by an old lady.", "lie": false, "defies": "no", "amends": "none", "villain": "punished", "killer": "none", "missing": true, "elders": "changes", "wins": "being yourself", "hooks": ["Talking animals", "Sequel"], "critics": 64, "cinemascore": "A-", "budget": 150.0, "source": "https://en.wikipedia.org/wiki/Madagascar:_Escape_2_Africa"},
+    {"title": "The Aristocats", "about": "A butler dumps a rich lady's cats in the country to get her money.", "rewards": "Good company, high or low.", "pays": "The butler is shipped to Timbuktu in his own trunk.", "lie": false, "defies": "no", "amends": "none", "villain": "punished", "killer": "none", "missing": true, "elders": "right", "wins": "teamwork", "hooks": ["Talking animals", "Songs"], "critics": 64, "budget": 4.0, "source": "https://en.wikipedia.org/wiki/The_Aristocats"},
+    {"title": "The Santa Clause 2", "about": "Santa has to find a wife by Christmas while a toy copy runs the shop.", "rewards": "Time with your son, and telling the truth on a date.", "pays": "The toy Santa is shrunk back to size.", "lie": true, "defies": "wrong", "amends": "owned", "villain": "punished", "killer": "none", "missing": true, "elders": "changes", "wins": "owning up", "hooks": ["Christmas", "Sequel"], "critics": 55, "cinemascore": "A", "budget": 65.0, "source": "https://en.wikipedia.org/wiki/The_Santa_Clause_2"},
+    {"title": "Cars 2", "about": "A tow truck is mistaken for a spy.", "rewards": "A loyal friend, dents and all.", "pays": "The oil man behind the plot is arrested. McQueen says sorry to his friend.", "lie": false, "defies": "no", "amends": "owned", "villain": "punished", "killer": "none", "missing": false, "elders": "none", "wins": "being yourself", "hooks": ["Racing", "Sequel"], "critics": 40, "cinemascore": "A-", "budget": 200.0, "source": "https://en.wikipedia.org/wiki/Cars_2"}
+  ]
+}

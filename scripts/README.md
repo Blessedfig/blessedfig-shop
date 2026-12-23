@@ -11,7 +11,7 @@ scripts/build.sh catalog    # books/ (the Book Guide, its map and Explore by ide
 scripts/build.sh manga      # lens corrections into manga-guide/realign.json, then the small first-load copies
 scripts/build.sh topics     # each guide's topics.json (What's in it) from scripts/topics
 scripts/build.sh reorder    # the manga reorder list by tradition (CSV files for the ordering sheet)
-scripts/build.sh movies     # movies/<type>/films.json, the top 100 pages, from scripts/movies
+scripts/build.sh movies     # movies/<genre>.json, for the Movies page, from scripts/movies
 scripts/build.sh all        # all of these but christmas and reorder
 ```
 
@@ -28,7 +28,7 @@ a change there reaches every guide with no build step (see [guide-app/README.md]
 | `map_build.py` | `books/map/map.json`, where every reviewed title sits by worldview, for the scatter plots |
 | `ideas_build.py` | `books/ideas/ideas.json`, every reviewed title under each tradition and philosophy, for Explore by ideology |
 | `topics_build.py` | `topics.json` in the classics, school and Christmas guides, the "What's in it" notes from `topics/` |
-| `movies_build.py` | `movies/<type>/films.json`, the top 100 movie pages, from `movies/` ([how films are chosen and marked](movies/README.md)) |
+| `movies_build.py` | `movies/<genre>.json`, for the Movies page, from `movies/` ([how films are chosen and marked](movies/README.md)) |
 | `technopuritan.py` | An estimated Techno-Puritan grade for every graded series |
 | `manga_lens_fixes.py` | Per-series lens corrections from `manga/lens_fixes.json`, run after the realign merge |
 | `guide_slim.py` | Small first-load copies of the manga and Christmas catalogs, and one write-up file per title |

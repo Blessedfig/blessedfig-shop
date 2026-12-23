@@ -1,4 +1,33 @@
-/* The top 100 movie pages. The colors, type and form controls come from ../books/map/map.css. */
+/* The Movies page. The colors, type and form controls come from ../books/map/map.css. */
+[hidden] {
+  display: none;
+}
+.genres {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 18px 0 10px;
+}
+.genres a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--paper);
+  color: inherit;
+  font-weight: 700;
+  text-decoration: none;
+}
+.genres a:hover {
+  border-color: currentColor;
+}
+.genres a[aria-current] {
+  background: var(--wood-dark);
+  color: #f4e6c2;
+}
+
 .eras {
   background: var(--wood-dark);
   color: #f4e6c2;
@@ -118,6 +147,9 @@
 }
 .facts dd {
   margin: 0;
+}
+.facts dd::first-letter {
+  text-transform: uppercase;
 }
 
 @media (max-width: 900px) {

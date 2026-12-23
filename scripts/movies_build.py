@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Build the top 100 movie pages' data (movies/<type>/films.json) from scripts/movies/<type>.json.
+"""Build the Movies page's data (movies/<genre>.json) from scripts/movies/<genre>.json.
 
     python3 scripts/movies_build.py
 
-Ranks each type's chart by tickets sold, joins the marks, and fills the numbers into the findings.
+Ranks each genre's chart by tickets sold, joins the marks, and fills the numbers into the findings.
 The rules for choosing and marking films are in scripts/movies/README.md.
 """
 
@@ -14,12 +14,6 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC = ROOT / 'scripts' / 'movies'
 PRICES = {int(y): p for y, p in json.loads((SRC / 'ticket-prices.json').read_text(encoding='utf-8')).items()}
 TOP = 100
-ALLOWED = {
-    'end': {'married', 'engaged', 'together', 'apart'},
-    'amends': {'owned', 'let off', 'paid', 'none'},
-    'changes': {'him', 'her', 'both', 'neither'},
-    'richer': {'him', 'her', 'even'},
-}
 
 
 def ticket_price(year):
@@ -33,17 +27,24 @@ def ticket_price(year):
     return PRICES[before] + (PRICES[after] - PRICES[before]) * (year - before) / (after - before)
 
 
+def tickets(row):
+    """Millions of tickets sold: the chart's own count where it has one, or gross divided by price."""
+    _title, year, gross, *rest = row
+    return rest[1] if len(rest) > 1 else gross / ticket_price(year)
+
+
 def ranked(source):
     marks = {f['title']: f for f in source['films']}
-    chart = sorted(source['chart'], key=lambda row: -row[2] / ticket_price(row[1]))[:TOP]
+    chart = sorted(source['chart'], key=tickets, reverse=True)[:TOP]
     missing = [row[0] for row in chart if row[0] not in marks]
     if missing:
         raise SystemExit(f'{source["slug"]}: no marks for {missing}')
     films = []
-    for rank, (title, year, gross, *world) in enumerate(chart, 1):
+    for rank, row in enumerate(chart, 1):
+        title, year, gross, *rest = row
         film = marks[title]
-        for field, values in ALLOWED.items():
-            if film[field] not in values:
+        for field, answers in source['answers'].items():
+            if film[field] not in answers:
                 raise SystemExit(f'{title}: {field} is {film[field]!r}')
         films.append(
             {
@@ -51,45 +52,31 @@ def ranked(source):
                 **film,
                 'year': year,
                 'gross': gross,
-                'tickets': round(gross / ticket_price(year), 1),
-                **({'world': world[0]} if world else {}),
+                'tickets': round(tickets(row), 1),
+                **({'world': rest[0]} if rest and rest[0] else {}),
             }
         )
     return films
 
 
-def counts(films):
-    """Every number the findings can use."""
+def fits(film, test):
+    """Whether a film meets a test such as {"end": ["married"], "years": [2000, 9999]}. movies.js has the same rule."""
+    return all(
+        wanted[0] <= film['year'] <= wanted[1] if field == 'years' else film[field] in wanted
+        for field, wanted in test.items()
+    )
 
-    def tally(rows, field, value=True):
-        return sum(f[field] == value for f in rows)
 
-    old = [f for f in films if f['year'] < 1970]
-    new = [f for f in films if f['year'] >= 2000]
-    lied = [f for f in films if f['lie']]
-    apart = [f['title'] for f in films if f['end'] == 'apart']
+def counts(films, tests):
+    """Every number the findings can use: one per test, plus the ones that name films."""
+    numbers = {name: sum(fits(f, test) for f in films) for name, test in tests.items()}
+    apart = [f['title'] for f in films if f.get('end') == 'apart']
     split = [f for f in films if f.get('critics', 100) < 50 and f.get('cinemascore', '').startswith('A')]
     lowest = min(split, key=lambda f: f['critics'], default=None)
     return {
         'n': len(films),
-        'n_old': len(old),
-        'n_new': len(new),
-        'paired': len(films) - len(apart),
-        'apart': len(apart),
-        'apart_titles': ', '.join(apart[:-1]) + ' and ' + apart[-1] if len(apart) > 1 else ''.join(apart),
-        'lied': len(lied),
-        'lied_won': len(lied) - tally(lied, 'end', 'apart'),
-        'owned': tally(films, 'amends', 'owned'),
-        'letoff': tally(films, 'amends', 'let off'),
-        'letoff_old': tally(old, 'amends', 'let off'),
-        'letoff_new': tally(new, 'amends', 'let off'),
-        **{who: tally(films, 'changes', who) for who in ('him', 'her', 'both')},
-        'rich_him': tally(films, 'richer', 'him'),
-        'rich_her': tally(films, 'richer', 'her'),
-        'married_old': tally(old, 'end', 'married'),
-        'married_new': tally(new, 'end', 'married'),
-        'sex_old': tally(old, 'sex'),
-        'sex_new': tally(new, 'sex'),
+        **numbers,
+        'titles_apart': ', '.join(apart[:-1]) + ' and ' + apart[-1] if len(apart) > 1 else ''.join(apart),
         'split': len(split),
         'split_low': f'{lowest["title"]}, {lowest["critics"]}%' if lowest else '',
     }
@@ -101,16 +88,14 @@ def main():
             continue
         source = json.loads(path.read_text(encoding='utf-8'))
         films = ranked(source)
-        numbers = counts(films)
-        findings = [[head, text.format(**numbers)] for head, text in source['findings']]
-        out = ROOT / 'movies' / source['slug'] / 'films.json'
-        out.parent.mkdir(parents=True, exist_ok=True)
-        out.write_text(
-            json.dumps({'findings': findings, 'films': films}, ensure_ascii=False, separators=(',', ':')),
-            encoding='utf-8',
-        )
+        numbers = counts(films, source['numbers'])
+        page = {key: source[key] for key in ('name', 'eras', 'answers', 'facts', 'measures', 'stories')}
+        page['findings'] = [[head, text.format(**numbers)] for head, text in source['findings']]
+        page['films'] = films
+        out = ROOT / 'movies' / f'{source["slug"]}.json'
+        out.write_text(json.dumps(page, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
         print(f'{source["slug"]}: {len(films)} films')
-        for head, text in findings:
+        for head, text in page['findings']:
             print(f'  {head}. {text}')
 
 

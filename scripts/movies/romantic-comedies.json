@@ -1,10 +1,343 @@
 {
   "slug": "romantic-comedies",
-  "title": "The 100 biggest romantic comedies",
+  "name": "Romantic comedies",
+  "eras": [
+    [
+      "Before 1970",
+      0,
+      1969
+    ],
+    [
+      "1970s and 80s",
+      1970,
+      1989
+    ],
+    [
+      "1990s",
+      1990,
+      1999
+    ],
+    [
+      "2000 on",
+      2000,
+      9999
+    ]
+  ],
+  "answers": {
+    "end": {
+      "married": "Married",
+      "engaged": "Engaged",
+      "together": "Together",
+      "apart": "Apart"
+    },
+    "amends": {
+      "owned": "Owned up to, or paid for",
+      "let off": "Let off",
+      "paid": "Costs them the love",
+      "none": "None to speak of"
+    },
+    "changes": {
+      "him": "He does",
+      "her": "She does",
+      "both": "Both",
+      "neither": "Neither"
+    },
+    "richer": {
+      "him": "Him",
+      "her": "Her",
+      "even": "About even"
+    }
+  },
+  "facts": [
+    [
+      "Ending",
+      "end"
+    ],
+    [
+      "Their worst wrong",
+      "amends"
+    ],
+    [
+      "Who changes",
+      "changes"
+    ],
+    [
+      "Love over",
+      "over"
+    ]
+  ],
+  "measures": [
+    [
+      "The couple ends up married",
+      {
+        "end": [
+          "married"
+        ]
+      }
+    ],
+    [
+      "They sleep together before marriage",
+      {
+        "sex": [
+          true
+        ]
+      }
+    ],
+    [
+      "One of them hides something big",
+      {
+        "lie": [
+          true
+        ]
+      }
+    ],
+    [
+      "Someone is unfaithful",
+      {
+        "cheat": [
+          true
+        ]
+      }
+    ],
+    [
+      "A wrong is let off",
+      {
+        "amends": [
+          "let off"
+        ]
+      }
+    ]
+  ],
+  "stories": [
+    [
+      "One of them lies and still gets the love",
+      {
+        "lie": [
+          true
+        ],
+        "end": [
+          "married",
+          "engaged",
+          "together"
+        ]
+      }
+    ],
+    [
+      "A wrong is owned up to",
+      {
+        "amends": [
+          "owned"
+        ]
+      }
+    ],
+    [
+      "A wrong is let off",
+      {
+        "amends": [
+          "let off"
+        ]
+      }
+    ],
+    [
+      "A wrong costs them the love",
+      {
+        "amends": [
+          "paid"
+        ]
+      }
+    ],
+    [
+      "Someone is unfaithful",
+      {
+        "cheat": [
+          true
+        ]
+      }
+    ],
+    [
+      "One of them is already taken",
+      {
+        "taken": [
+          true
+        ]
+      }
+    ],
+    [
+      "They wait for marriage, or the film never says",
+      {
+        "sex": [
+          false
+        ]
+      }
+    ],
+    [
+      "He changes most",
+      {
+        "changes": [
+          "him"
+        ]
+      }
+    ],
+    [
+      "She changes most",
+      {
+        "changes": [
+          "her"
+        ]
+      }
+    ],
+    [
+      "One is much richer",
+      {
+        "richer": [
+          "him",
+          "her"
+        ]
+      }
+    ],
+    [
+      "They end up apart",
+      {
+        "end": [
+          "apart"
+        ]
+      }
+    ]
+  ],
+  "numbers": {
+    "n_old": {
+      "years": [
+        0,
+        1969
+      ]
+    },
+    "n_new": {
+      "years": [
+        2000,
+        9999
+      ]
+    },
+    "paired": {
+      "end": [
+        "married",
+        "engaged",
+        "together"
+      ]
+    },
+    "apart": {
+      "end": [
+        "apart"
+      ]
+    },
+    "lied": {
+      "lie": [
+        true
+      ]
+    },
+    "lied_won": {
+      "lie": [
+        true
+      ],
+      "end": [
+        "married",
+        "engaged",
+        "together"
+      ]
+    },
+    "owned": {
+      "amends": [
+        "owned"
+      ]
+    },
+    "letoff": {
+      "amends": [
+        "let off"
+      ]
+    },
+    "letoff_old": {
+      "amends": [
+        "let off"
+      ],
+      "years": [
+        0,
+        1969
+      ]
+    },
+    "letoff_new": {
+      "amends": [
+        "let off"
+      ],
+      "years": [
+        2000,
+        9999
+      ]
+    },
+    "him": {
+      "changes": [
+        "him"
+      ]
+    },
+    "her": {
+      "changes": [
+        "her"
+      ]
+    },
+    "both": {
+      "changes": [
+        "both"
+      ]
+    },
+    "rich_him": {
+      "richer": [
+        "him"
+      ]
+    },
+    "rich_her": {
+      "richer": [
+        "her"
+      ]
+    },
+    "married_old": {
+      "end": [
+        "married"
+      ],
+      "years": [
+        0,
+        1969
+      ]
+    },
+    "married_new": {
+      "end": [
+        "married"
+      ],
+      "years": [
+        2000,
+        9999
+      ]
+    },
+    "sex_old": {
+      "sex": [
+        true
+      ],
+      "years": [
+        0,
+        1969
+      ]
+    },
+    "sex_new": {
+      "sex": [
+        true
+      ],
+      "years": [
+        2000,
+        9999
+      ]
+    }
+  },
   "findings": [
     [
       "Nearly every one ends with the couple together",
-      "In {paired} of {n}, the main couple finish the film as a couple. Only {apart} leave them apart: {apart_titles}."
+      "In {paired} of {n}, the main couple finish the film as a couple. Only {apart} leave them apart: {titles_apart}."
     ],
     [
       "Lying is the engine, and love forgives it",

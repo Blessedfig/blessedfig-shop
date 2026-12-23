@@ -1,21 +1,9 @@
-// The top 100 movie pages: draws one type's films.json (made by scripts/movies_build.py) on its page.
+// The Movies page: draws the picked genre's file (made by scripts/movies_build.py). The address says which: #romantic-comedies.
 (() => {
   'use strict';
   const $ = id => document.getElementById(id);
 
-  const ERAS = [
-    ['Before 1970', 0, 1969],
-    ['1970s and 80s', 1970, 1989],
-    ['1990s', 1990, 1999],
-    ['2000 on', 2000, 9999],
-  ];
-  const MEASURES = [
-    ['The couple ends up married', f => f.end === 'married'],
-    ['They sleep together before marriage', f => f.sex],
-    ['One of them hides something big', f => f.lie],
-    ['Someone is unfaithful', f => f.cheat],
-    ['A wrong is let off', f => f.amends === 'let off'],
-  ];
+  const GENRES = ['romantic-comedies', 'family-and-animation'];
   const SORTS = [
     ['Most tickets sold', (a, b) => a.rank - b.rank],
     ['Critics liked it most', (a, b) => (b.critics ?? -1) - (a.critics ?? -1)],
@@ -24,31 +12,15 @@
     ['Newest', (a, b) => b.year - a.year],
     ['Oldest', (a, b) => a.year - b.year],
   ];
-  const STORIES = [
-    ['Anything', () => true],
-    ['One of them lies and still gets the love', f => f.lie && f.end !== 'apart'],
-    ['A wrong is owned up to', f => f.amends === 'owned'],
-    ['A wrong is let off', f => f.amends === 'let off'],
-    ['A wrong costs them the love', f => f.amends === 'paid'],
-    ['Someone is unfaithful', f => f.cheat],
-    ['One of them is already taken', f => f.taken],
-    ['They wait for marriage, or the film never says', f => !f.sex],
-    ['He changes most', f => f.changes === 'him'],
-    ['She changes most', f => f.changes === 'her'],
-    ['One is much richer', f => f.richer !== 'even'],
-    ['They end up apart', f => f.end === 'apart'],
-  ];
   const GRADES = ['A+', 'A', 'A-', 'B+', 'B', 'B-', 'C+', 'C'];
-  const ENDS = { married: 'Married', engaged: 'Engaged', together: 'Together', apart: 'Apart' };
-  const AMENDS = {
-    owned: 'Owned up to, or paid for',
-    'let off': 'Let off',
-    paid: 'Costs them the love',
-    none: 'None to speak of',
-  };
-  const CHANGES = { him: 'He does', her: 'She does', both: 'Both', neither: 'Neither' };
 
+  let genre; // one genre's file: its films, and the eras, measures and filters that fit it
   let films = [];
+
+  // Whether a film meets a test such as {"end": ["married"]}. scripts/movies_build.py has the same rule.
+  function fits(film, test) {
+    return Object.entries(test).every(([field, wanted]) => wanted.includes(film[field]));
+  }
 
   function crowdRank(film) {
     return film.cinemascore ? GRADES.indexOf(film.cinemascore) : GRADES.length;
@@ -70,13 +42,13 @@
   }
 
   function drawEras() {
-    const groups = ERAS.map(era => films.filter(film => inEra(film, era)));
+    const groups = genre.eras.map(era => films.filter(film => inEra(film, era)));
     $('eras').replaceChildren(
-      ...MEASURES.map(([name, test]) => {
+      ...genre.measures.map(([name, test]) => {
         const box = make('div', undefined, 'measure');
         const list = make('dl');
         groups.forEach((group, i) => {
-          const hits = group.filter(test).length;
+          const hits = group.filter(film => fits(film, test)).length;
           const share = group.length ? Math.round((100 * hits) / group.length) : 0;
           const row = make('dd');
           const track = make('span', undefined, 'track');
@@ -85,7 +57,7 @@
           track.append(bar);
           row.title = `${hits} of ${group.length} films`;
           row.append(track, make('output', share + '%'));
-          list.append(make('dt', ERAS[i][0]), row);
+          list.append(make('dt', genre.eras[i][0]), row);
         });
         box.append(make('h3', name), list);
         return box;
@@ -103,10 +75,7 @@
       ['Opening crowd', film.cinemascore && film.cinemascore.replace('-', ' minus').replace('+', ' plus')],
       ['Who came', film.crowd],
       ['Oscars won', film.oscars],
-      ['Ending', ENDS[film.end]],
-      ['Their worst wrong', AMENDS[film.amends]],
-      ['Who changes', CHANGES[film.changes]],
-      ['Love over', film.over],
+      ...genre.facts.map(([label, field]) => [label, genre.answers[field]?.[film[field]] ?? film[field]]),
       ['Draw', film.hooks.join(', ')],
     ];
     const list = make('dl', undefined, 'facts');
@@ -143,12 +112,12 @@
   }
 
   function draw() {
-    const era = ERAS[$('era').value - 1];
+    const era = genre.eras[$('era').value - 1];
     const hook = $('hook').selectedIndex > 0 && $('hook').selectedOptions[0].text;
-    const story = STORIES[$('story').value][1];
+    const story = genre.stories[$('story').value - 1]?.[1] ?? {};
     const words = $('find').value.trim().toLowerCase();
     const shown = films
-      .filter(f => (!era || inEra(f, era)) && (!hook || f.hooks.includes(hook)) && story(f))
+      .filter(f => (!era || inEra(f, era)) && (!hook || f.hooks.includes(hook)) && fits(f, story))
       .filter(f => f.title.toLowerCase().includes(words))
       .sort(SORTS[$('sort').value][1]);
     $('films').replaceChildren(...shown.map(card));
@@ -158,18 +127,12 @@
   }
 
   function start(data) {
+    genre = data;
     films = data.films;
-    const hooks = [...new Set(films.flatMap(f => f.hooks))].sort();
-    options(
-      'sort',
-      SORTS.map(s => s[0])
-    );
-    options('era', ['Any time', ...ERAS.map(e => e[0])]);
-    options('hook', ['Anything', ...hooks]);
-    options(
-      'story',
-      STORIES.map(s => s[0])
-    );
+    options('era', ['Any time', ...data.eras.map(e => e[0])]);
+    options('hook', ['Anything', ...[...new Set(films.flatMap(f => f.hooks))].sort()]);
+    options('story', ['Anything', ...data.stories.map(s => s[0])]);
+    $('find').value = '';
     $('findings').replaceChildren(
       ...data.findings.map(([head, text]) => {
         const box = make('div');
@@ -179,14 +142,33 @@
     );
     drawEras();
     draw();
-    $('filters').addEventListener('input', draw);
-    $('filters').addEventListener('submit', event => event.preventDefault());
   }
 
-  fetch('films.json')
-    .then(response => (response.ok ? response.json() : Promise.reject(response.status)))
-    .then(start)
-    .catch(() => {
-      $('status').textContent = "The films didn't load. Try refreshing the page.";
-    });
+  function pick() {
+    const asked = location.hash.slice(1);
+    const slug = GENRES.includes(asked) ? asked : GENRES[0];
+    for (const link of document.querySelectorAll('#genres a')) {
+      if (link.hash === '#' + slug) link.setAttribute('aria-current', 'true');
+      else link.removeAttribute('aria-current');
+    }
+    for (const part of document.querySelectorAll('[data-genre]')) part.hidden = part.dataset.genre !== slug;
+    fetch(slug + '.json')
+      .then(response => (response.ok ? response.json() : Promise.reject(response.status)))
+      .then(data => {
+        const now = document.querySelector('#genres a[aria-current]').hash.slice(1);
+        if (now === slug) start(data); // a slow file must not replace a genre picked after it
+      })
+      .catch(() => {
+        $('status').textContent = "The films didn't load. Try refreshing the page.";
+      });
+  }
+
+  options(
+    'sort',
+    SORTS.map(s => s[0])
+  );
+  $('filters').addEventListener('input', () => genre && draw());
+  $('filters').addEventListener('submit', event => event.preventDefault());
+  addEventListener('hashchange', pick);
+  pick();
 })();

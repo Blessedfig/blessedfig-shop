@@ -3,27 +3,32 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The 100 biggest romantic comedies · The Blessed Fig Tree</title>
-<meta name="description" content="The 100 romantic comedies that sold the most tickets: how they did, what critics and crowds thought, and what each story rewards and punishes.">
-<link rel="canonical" href="https://www.theblessedfigtree.com/movies/romantic-comedies/">
-<link rel="icon" href="../../og.png">
+<title>The 100 biggest movies of each genre · The Blessed Fig Tree</title>
+<meta name="description" content="Pick a genre and see the 100 movies that sold the most tickets: how they did, what critics and crowds thought, and what each story rewards and punishes.">
+<link rel="canonical" href="https://www.theblessedfigtree.com/movies/">
+<link rel="icon" href="../og.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Karla:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="../../books/map/map.css">
-<link rel="stylesheet" href="../movies.css">
+<link rel="stylesheet" href="../books/map/map.css">
+<link rel="stylesheet" href="movies.css">
 </head>
 <body>
 <div class="wrap">
   <header class="top"><a class="mark" href="/">The Blessed Fig Tree</a><nav aria-label="Site"><a href="/books/">The Book Guide</a><a href="/christmas-guide/">Christmas films</a><a href="/#visit">Visit the shop</a></nav></header>
 
   <section class="intro">
-    <h1>The 100 biggest romantic comedies</h1>
-    <p>These sold the most tickets in the US and Canada, from 1947 to 2018. For each one: how it did, who liked it, and what the story rewards when you watch what people do instead of what they say.</p>
+    <h1>The 100 biggest movies of each genre</h1>
+    <p>These sold the most tickets in the US and Canada. For each one: how it did, who liked it, and what the story rewards when you watch what people do instead of what they say.</p>
+    <nav class="genres" id="genres" aria-label="Pick a genre">
+      <a href="#romantic-comedies">Romantic comedies</a>
+      <a href="#family-and-animation">Family and animation</a>
+    </nav>
+    <p>More genres are on the way.</p>
   </section>
 
   <section class="eras" aria-labelledby="eras-title">
-    <h2 id="eras-title">How the story changed</h2>
+    <h2 id="eras-title">How the stories changed</h2>
     <p>Share of each era's films where this happens.</p>
     <div id="eras"></div>
   </section>
@@ -45,14 +50,22 @@
 
   <section class="block" id="limits">
     <h2>How this was made</h2>
-    <p><strong>The 100 were picked by a rule.</strong> We took <a href="https://www.the-numbers.com/box-office-records/domestic/all-movies/genres/romantic-comedy">The Numbers' romantic comedy chart</a> and divided each film's US and Canada gross by the <a href="https://www.davemanuel.com/movie-ticket-prices-by-year.php">average ticket price</a> the year it came out. That puts a 1959 film on the same footing as a 2009 one. Counts for older films are rough, because many came back to theaters for years.</p>
-    <p><strong>The chart decides what a romantic comedy is.</strong> It leaves out some films people would expect, such as Sex and the City and Silver Linings Playbook, and most films from before 1950, whose grosses were never properly recorded. Films made for streaming have no ticket sales, so none are here.</p>
-    <p><strong>The marks are our reading.</strong> An AI model marked all 100 with the same questions, from plot summaries and general knowledge, not from watching them. Nobody has checked the marks by hand yet, so treat a gap of a few films as no gap at all.</p>
+    <p><strong>The 100 were picked by a rule.</strong> We ranked films by tickets sold in the US and Canada, not dollars. That puts a 1959 film on the same footing as a 2009 one. Counts for older films are rough, because many came back to theaters for years.</p>
+    <div data-genre="romantic-comedies">
+      <p><strong>Where the list comes from.</strong> We took <a href="https://www.the-numbers.com/box-office-records/domestic/all-movies/genres/romantic-comedy">The Numbers' romantic comedy chart</a> and divided each film's gross by the <a href="https://www.davemanuel.com/movie-ticket-prices-by-year.php">average ticket price</a> the year it came out.</p>
+      <p><strong>The chart decides what a romantic comedy is.</strong> It leaves out some films people would expect, such as Sex and the City and Silver Linings Playbook, and most films from before 1950, whose grosses were never properly recorded. Films made for streaming have no ticket sales, so none are here.</p>
+    </div>
+    <div data-genre="family-and-animation" hidden>
+      <p><strong>Where the list comes from.</strong> The films are from The Numbers' charts of <a href="https://www.the-numbers.com/box-office-records/domestic/all-movies/creative-types/kids-fiction">children's fiction</a> and <a href="https://www.the-numbers.com/box-office-records/domestic/all-movies/cumulative/all-time-animated">animation</a>, plus two 2025 hits those were missing. Ticket counts are <a href="https://www.boxofficemojo.com/chart/top_lifetime_gross_adjusted/">Box Office Mojo's estimates</a> where it has one. For the rest we divided the gross by the <a href="https://www.davemanuel.com/movie-ticket-prices-by-year.php">average ticket price</a> that year. Fantasia, Sleeping Beauty and Song of the South use <a href="https://mrob.com/pub/film-video/topadj.html">an older list</a>, and we worked out The Aristocats from its three releases.</p>
+      <p><strong>The charts decide what counts as a family film.</strong> They leave out E.T., Home Alone and the Harry Potter films, which plenty of families would put here. Films made for streaming have no ticket sales, so none are here.</p>
+      <p><strong>Fifteen films are from before 1990 and fifteen from the 1990s,</strong> so one film moves those bars by about seven points.</p>
+    </div>
+    <p><strong>The marks are our reading.</strong> An AI model marked every film in a genre with the same questions, from plot summaries and general knowledge, not from watching them. Nobody has checked the marks by hand yet, so treat a gap of a few films as no gap at all.</p>
     <p><strong>Critics</strong> is the Rotten Tomatoes score. <strong>Opening crowd</strong> is CinemaScore, a poll of people leaving the theater on opening night, which mostly covers films since the 1980s. "What draws people in" is our reading too, except where a line says who came.</p>
   </section>
   <!-- bft-jar:start --><aside data-bookjar-strip="flush" aria-label="Ways to give"><a href="/bookjar/">Give a kid a book: chip in to the book jar</a> · <a href="https://www.paypal.me/blessedfigtree">Support the shop and this site on PayPal</a></aside><script src="/bookjar/strip.js" defer></script><!-- bft-jar:end --><!-- bft-family:start --><style>.bft-family{display:block;clear:both;margin:22px 0 0;padding:14px 0 0;border-top:1px solid color-mix(in srgb,currentColor 28%,transparent);color:inherit;font:inherit;text-align:left}.bft-family .bft-h{margin:0;font-weight:700}.bft-family ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:0 20px}.bft-family li{margin:0;padding:0}.bft-family li::before{content:none}.bft-family a{display:inline-flex;align-items:center;min-height:44px;color:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}.bft-family a[aria-current]{font-weight:700;text-decoration:none}.bft-family .bft-end{margin:4px 0 0}.bft-wrap{max-width:1100px;margin:0 auto;padding:6px 20px 34px;box-sizing:border-box}</style><div class="bft-wrap"><div class="bft-family" role="navigation" aria-label="All Blessed Fig Tree sites"><p class="bft-h">More from The Blessed Fig Tree</p><ul><li><a href="https://www.theblessedfigtree.com/#visit">Visit the bookstore</a></li><li><a href="https://stays.theblessedfigtree.com/">Stay upstairs</a></li><li><a href="https://www.theblessedfigtree.com/manga-guide/">Manga guide for parents</a></li><li><a href="https://www.theblessedfigtree.com/classics-guide/">Classics guide for families</a></li><li><a href="https://www.theblessedfigtree.com/school-guide/">School reading guide</a></li><li><a href="https://www.theblessedfigtree.com/christmas-guide/">Christmas books, stories and films</a></li><li><a href="https://www.theblessedfigtree.com/books/">The Book Guide, every guide in one list</a></li><li><a href="https://www.theblessedfigtree.com/book-guide/">Old book guide</a></li><li><a href="https://www.theblessedfigtree.com/foraging/">Foraging Langlade County</a></li><li><a href="https://www.theblessedfigtree.com/almanac/">Antigo Almanac</a></li><li><a href="https://www.theblessedfigtree.com/unwritten/">Play The Unwritten</a></li><li><a href="https://www.theblessedfigtree.com/goose.html">Meet Goose Goose</a></li><li><a href="https://the-blessed-fig-tree-llc-shop.fourthwall.com" target="_blank" rel="noopener">Shirts, stickers and puzzles</a></li><li><a href="https://www.theblessedfigtree.com/bookjar/">Give a kid a book (the book jar)</a></li><li><a href="https://www.paypal.me/blessedfigtree" target="_blank" rel="noopener">Support the shop on PayPal</a></li></ul><p class="bft-end">Everything on these sites is free. Support helps pay for all of it. Come see us at 800 5th Ave, Antigo, Wisconsin. <a href="https://www.theblessedfigtree.com/#visit">Hours and directions</a></p></div></div><!-- bft-family:end -->
 </div>
 <footer><div class="wrap">Everything here is free. Come see us at 800 5th Ave, Antigo, Wisconsin · <a href="/#visit">Hours and directions</a></div></footer>
-<script src="../movies.js"></script>
+<script src="movies.js"></script>
 </body>
 </html>
