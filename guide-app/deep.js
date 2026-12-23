@@ -859,11 +859,13 @@
     const { P, keep, left, pool } = results();
     const used = PARTS.filter(([k]) => P.has[k] && P.w[k] > 0).map(([, l]) => l);
     const n = A.n || 20;
+    const least = A.order === 'least';
+    const ranked = least ? [...keep].sort((a, b) => a.score - b.score) : keep;
     return `<h1>Your matches</h1>
   <p class="lede">${keep.length} of ${pool.length} graded ${WORD.items} ranked against your whole profile${left.length ? `, and ${left.length} left out for going over your limits` : ''}. ${used.length ? `Based on: ${used.join(', ')}.` : 'Answer a few questions to rank them.'}</p>
   <details class="panel"><summary>Your answers, in short</summary>${profileCards(P)}<p class="note">Change any part from the bar at the top.</p></details>
-  <section class="stack" style="gap:10px"><div class="list">${
-    keep
+  <section class="stack" style="gap:10px">${keep.length ? `<div class="controls"><div class="ctl-main"><label for="dqorder">Sort by<select id="dqorder"><option value="best">Best match first</option><option value="least" ${least ? 'selected' : ''}>Least match first</option></select></label></div></div>` : ''}<div class="list">${
+    ranked
       .slice(0, n)
       .map(x =>
         row(
@@ -987,6 +989,13 @@
       const y = scrollY;
       render();
       scrollTo(0, y);
+    });
+    document.getElementById('dqorder')?.addEventListener('change', e => {
+      A.order = e.target.value;
+      A.n = 20;
+      keep();
+      render();
+      document.getElementById('dqorder')?.focus();
     });
     on('dqvals', () => {
       Object.keys(A.a).forEach(x => {
