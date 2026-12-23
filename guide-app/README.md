@@ -12,6 +12,7 @@ different about that guide and loads the app. There is no build step: edit a fil
 | `explained.js` | The glossary (`#explained`)                                                                                      |
 | `numbers.js`   | By the numbers (`#numbers`) and the worst-first sort                                                             |
 | `story.js`     | What happens in it, Where minds change, Actions over words and Talk about it on a title page (on when `GUIDE.storyBlocks` is set) |
+| `order.js`     | Order this book: the box on a title page that writes the reader's email or text to the shop (no payment is taken) |
 | `family.css`   | The family look the two book guides share (linked by `classics-guide/` and `school-guide/` only)                 |
 
 ## How a guide page works

@@ -1903,6 +1903,8 @@ function viewSeries(s) {
   }
   h += topicBox(s);
   h += previewBlock(s);
+  const order = window.orderBlock ? orderBlock(s) : '';
+  h += order;
   if (e) {
     const top = [...(e.content || [])].sort((a, b) => (b.score || 0) - (a.score || 0))[0];
     h += `<p class="eyebrow" style="margin-top:8px">Go deeper</p><div class="stack" style="gap:10px">`;
@@ -2037,7 +2039,10 @@ function viewSeries(s) {
   );
   return (
     h +
-    `<p class="note storeline">Want this ${WORD.item}? Ask for it at The Blessed Fig Tree, 800 5th Ave, Antigo. If it isn't on the shelf, we can special-order it; special orders are paid up front. Call or text <a href="tel:+17156280468">715-628-0468</a> or email <a href="mailto:owner@theblessedfigtree.com">owner@theblessedfigtree.com</a>.</p></div></div>`
+    (order
+      ? ''
+      : `<p class="note storeline">Want this ${WORD.item}? Ask for it at The Blessed Fig Tree, 800 5th Ave, Antigo. If it isn't on the shelf, we can special-order it; special orders are paid up front. Call or text <a href="tel:+17156280468">715-628-0468</a> or email <a href="mailto:owner@theblessedfigtree.com">owner@theblessedfigtree.com</a>.</p>`) +
+    '</div></div>'
   );
 }
 
