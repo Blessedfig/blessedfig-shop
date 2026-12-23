@@ -29,10 +29,31 @@
     const n = +g;
     return g === '5' ? r[0] <= 5 : r[0] <= n && n <= r[1];
   };
+  // The youngest readers a whole book is written for, from the first grade that teaches it: Walden has little mature
+  // content but is not for a seven-year-old (see writtenFor in guide-app/app.js). Poems and speeches suit any age.
+  const gradeBand = first => (first >= 8 ? '13+' : first >= 5 ? '10+' : '7+');
+  window.writtenFor = s => (s && s.grades && s.kind === 'book' ? gradeBand(s.grades[0]) : null);
+  const readerBand = s => {
+    const a = ageBand(s),
+      w = window.writtenFor(s);
+    return a && w && BANDS.indexOf(w) > BANDS.indexOf(a) ? w : a;
+  };
+  // When our content age is older than the students who usually get the book, say so and say what raises it.
+  function olderNote(s) {
+    const band = ageBand(s);
+    if (!band || !s.grades) return '';
+    const oldest = s.grades[0] + 6; // students turn this age during the first grade that teaches it
+    if (BAND_AGE[band] <= oldest) return '';
+    const caps = BAND_CAPS[BANDS[BANDS.indexOf(band) - 1]];
+    const why = s.entry.content
+      .filter(c => c.category in caps && counted(c) > caps[c.category])
+      .map(c => `${c.category.toLowerCase()} (${c.score} out of 10)`);
+    return `<p class="oldernote"><b>Our content age is older than the usual grade.</b> We suggest ages ${esc(band)}, and students often first meet it at ${oldest - 1} or ${oldest}.${why.length ? ` What raises it: ${esc(why.join(', '))}.` : ''} That doesn't mean your child shouldn't read it; it means you may want to read it with them, or ask the teacher how it's handled.</p>`;
+  }
   const gradeWords = r => (!r ? '' : r[0] === r[1] ? 'Grade ' + r[0] : 'Grades ' + r[0] + '–' + r[1]);
 
   function fcard(s) {
-    const b = ageBand(s),
+    const b = readerBand(s),
       f = state.profile && s.entry ? fitFor(s.entry, state.profile) : null;
     return `<a class="fbook" href="${link(s)}"><span class="cv"><span class="cloth c${s.id % 5}" aria-hidden="true">${esc(s.title)}</span>${coverImg(s, 'cover', 'medium', true)}${f ? gradeTile(f.g, f.prov, 'sm') : ''}</span>
       <span><h3>${esc(s.title)}</h3><p class="by">${esc(s.native || '')}${s.year ? ', ' + esc(s.yearLabel || s.year) : ''}</p>
@@ -105,9 +126,11 @@
       let body = _vs(s);
       if (window.authorBlock) {
         const ab = window.authorBlock(s),
-          i = body.indexOf('<section class="fnbox"');
+          i = body.indexOf('<section class="verdict');
         body = ab ? (i >= 0 ? body.slice(0, i) + ab + body.slice(i) : body + ab) : body;
       }
+      if (s.entry)
+        body = body.replace('<section class="agebox"', () => olderNote(s) + '<section class="agebox"');
       if (s.grades)
         body =
           `<p class="gradeline">Usually taught in ${esc(gradeWords(s.grades).toLowerCase())}${s.kind === 'short' ? ' · ' + esc(KIND(s).toLowerCase()) : ''}. Schools decide for themselves.</p>` +

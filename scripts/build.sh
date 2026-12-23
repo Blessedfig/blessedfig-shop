@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Rebuild the guides' generated files from their sources. Run from anywhere:
-#   scripts/build.sh classics | school | catalog | manga | reorder | all
+#   scripts/build.sh classics | school | christmas | catalog | manga | topics | reorder | all
 # Each step is safe to re-run. Check the result with tools/check/ before you push.
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -12,13 +12,20 @@ school() {
     --pick scripts/school/classics_grades.json --grades scripts/school/notes_grades.json
   sizes school-guide
 }
-christmas() { python3 scripts/classics_build.py --out christmas-guide --dirs scripts/christmas/entries --pick scripts/christmas/pick.json --offline && sizes christmas-guide; }
-catalog() { python3 scripts/catalog_build.py; }
-manga() { python3 scripts/manga_lens_fixes.py && python3 scripts/manga_shown.py && python3 scripts/manga_slim.py && sizes manga-guide; }
+christmas() {
+  python3 scripts/classics_build.py --out christmas-guide --dirs scripts/christmas/entries \
+    --pick scripts/christmas/pick.json --pictures scripts/christmas/pictures.json \
+    --intent scripts/christmas/intent.json --offline
+  python3 scripts/guide_slim.py christmas-guide
+  sizes christmas-guide
+}
+catalog() { python3 scripts/catalog_build.py && python3 scripts/map_build.py && python3 scripts/ideas_build.py; }
+manga() { python3 scripts/manga_lens_fixes.py && python3 scripts/manga_shown.py && python3 scripts/guide_slim.py manga-guide && sizes manga-guide; }
+topics() { python3 scripts/topics_build.py; } # what is in each title: every guide
 reorder() { python3 scripts/manga_reorder/build.py && python3 scripts/manga_reorder/csvs.py; }
 
 case "${1:-}" in
-  classics | school | christmas | catalog | manga | reorder) "$1" ;;
-  all) classics && school && christmas && catalog && manga ;;
+  classics | school | christmas | catalog | manga | topics | reorder) "$1" ;;
+  all) classics && school && christmas && catalog && manga && topics ;;
   *) sed -n '2,4p' "$0"; exit 1 ;;
 esac

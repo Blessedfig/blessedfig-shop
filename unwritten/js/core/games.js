@@ -101,7 +101,7 @@ function dogDraw(M) {
     for (let i = 0; i < 8; i++) F('#9ad0f0', d - 30 + i * 8, ty - 50 + ((M.fx * 3 + i * 7) % 24), 2, 5);
   if (M.done) {
     txt('ALL CLEAN!', cx, y + 40, '#a8f0a8', 'center');
-    txt('PAID ' + money(M.pay) + ' · A: DONE', cx, y + 56, '#fff', 'center', SMALL);
+    txt('PAID ' + money(M.pay) + ' · ' + btnName('a') + ': DONE', cx, y + 56, '#fff', 'center', SMALL);
     return;
   }
   const want = M.seq[M.i];
@@ -109,7 +109,7 @@ function dogDraw(M) {
   F('#3a3a6a', cx - 60, y + 56, 120, 5);
   F('#ffd860', cx - 60, y + 56, Math.max(0, 120 - M.t * 1.2), 5);
   txt(
-    'DOG ' + (M.i + 1) + ' OF ' + M.seq.length + ' STEPS · MISSES ' + M.miss + ' · B: STOP',
+    'DOG ' + (M.i + 1) + ' OF ' + M.seq.length + ' STEPS · MISSES ' + M.miss + ' · ' + btnName('b') + ': STOP',
     cx,
     y + h - 16,
     '#c8d0f0',
@@ -225,8 +225,8 @@ function flowerDraw(M) {
   }
   txt(
     M.win
-      ? 'ALL MATCHED IN ' + M.moves + ' TRIES! +' + money(M.pay || 0) + ' · A: DONE'
-      : 'ARROWS: MOVE · A: FLIP · B: STOP',
+      ? 'ALL MATCHED IN ' + M.moves + ' TRIES! +' + money(M.pay || 0) + ' · ' + btnName('a') + ': DONE'
+      : 'ARROWS: MOVE · ' + btnName('a') + ': FLIP · ' + btnName('b') + ': STOP',
     x + w / 2,
     y + h - 14,
     M.win ? '#a8f0a8' : '#c8d0f0',

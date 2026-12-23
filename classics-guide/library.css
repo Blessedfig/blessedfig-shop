@@ -615,3 +615,16 @@ header.mast details.menu[open] > summary {
   color: #2b1a12 !important;
   background: var(--gilt-on-dark) !important;
 }
+
+/* Dark mode: the accent turns pale, so a filled button or chip keeps the oxblood under its cream text */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .fam-more,
+  :root:not([data-theme='light']) .brand small,
+  :root:not([data-theme='light']) .agecard[aria-pressed='true'] .ac-body {
+    background: #7a2222 !important;
+    color: #fbf6ea !important;
+  }
+  :root:not([data-theme='light']) .tag.hope {
+    color: #b9d3c2 !important;
+  }
+}

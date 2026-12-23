@@ -11,6 +11,7 @@ different about that guide and loads the app. There is no build step: edit a fil
 | `deep.js`      | The family match quiz (`#deep`)                                                                                  |
 | `explained.js` | The glossary (`#explained`)                                                                                      |
 | `numbers.js`   | By the numbers (`#numbers`) and the worst-first sort                                                             |
+| `story.js`     | What happens in it, Where minds change, Actions over words and Talk about it on a title page (on when `GUIDE.storyBlocks` is set) |
 | `family.css`   | The family look the two book guides share (linked by `classics-guide/` and `school-guide/` only)                 |
 
 ## How a guide page works
@@ -23,7 +24,7 @@ A guide's `index.html` holds only what is its own:
    "Find them on the shelf" note;
 3. the shared footer list, kept by `scripts/sitefamily.py` (manga and classics; the School guide's is kept by hand);
 4. a `<script>` that sets `window.GUIDE` (below), then, in this order, `../guide-app/app.js`, `deep.js`,
-   `explained.js`, `numbers.js`, and the guide's own scripts.
+   `explained.js`, `numbers.js`, `story.js` (optional), and the guide's own scripts.
 
 All of these are classic scripts, so they share one set of globals. A guide's own script can read `D` (the
 catalog), `state` (the reader's choices), call `render()`, `link()`, `esc()`, `coverImg()`, `gradeTile()`,
@@ -32,8 +33,21 @@ catalog), `state` (the reader's choices), call `render()`, `link()`, `esc()`, `c
 `window.viewAbout` (`#about`), `window.viewHistory` (wired through `viewStart` in `classics-guide/history.js`).
 
 Data stays in each guide's folder and is fetched relative to the page: `data.json`, `realign.json` (and their
-`.slim.json` first-load copies), `reasons.json`, `outlook.json`, `technopuritan.json`, `previews.json`, and for
-the manga guide `entries/*.md`. The scripts in `scripts/` build them.
+`.slim.json` first-load copies), `reasons.json`, `outlook.json`, `technopuritan.json`, `previews.json`,
+`topics.json` (What's in it, below), and for the manga guide `entries/*.md`. The scripts in `scripts/` build them.
+
+## What's in it
+
+A title's page lists the topics it touches (adoption, having children, divorce, losing a parent, LGBTQ, racism,
+drinking and drugs, war, and faith by religion), and All titles can filter by them (`#see-in` opens the filters).
+Every topic is written and shown the same way, with no warning color for any of them, and none changes a grade or an
+age. Two things are kept apart: how much of the story it takes up (a moment, a thread, the heart of it) and whether
+the story speaks for it, speaks against it, or takes no clear side.
+
+Write the notes in `scripts/topics/books.json` (classics and school) or `christmas.json`, by entry slug, then run
+`scripts/build.sh topics`. The rules for a note are at the top of `scripts/topics_build.py`. Say what happens, and
+name what a character is only where the work or its maker does. A guide with no `topics.json` (manga, for now) shows
+none of this.
 
 ## `window.GUIDE`
 
@@ -45,9 +59,10 @@ the manga guide `entries/*.md`. The scripts in `scripts/` build them.
 | `words`               | The words for one title and its kind, used all through the app: `item` / `items` / `Item` / `Items` (`series`, or `book` / `books`), and `kind` / `kinds` (`manga`; `classic` / `classics`; `school book` / `school books`). |
 | `text`                | The longer phrases that differ, one key each (next table).                                                                                                                                                                   |
 | `loadingSizes`        | Byte sizes of each catalog file the page waits for, for the loading bar. Written by `scripts/loading_sizes.py` (run by `scripts/build.sh`).                                                                                  |
-| `entryFiles`          | `true` when each entry has its own write-up file in `series/<id>.json` plus `frames.json` (the manga guide; made by `scripts/manga_slim.py`). Opening an entry then downloads only that file, not the whole catalog.         |
+| `entryFiles`          | `true` when each entry has its own write-up file in `series/<id>.json` plus `frames.json` (the manga and Christmas guides; made by `scripts/guide_slim.py`). Opening an entry then downloads only that file, not the whole catalog.         |
 | `startHero`           | HTML for the picture beside the start page headline (`''` for none).                                                                                                                                                         |
 | `publishersInSubline` | `true` to list publishers under each title (manga).                                                                                                                                                                          |
+| `storyBlocks`         | `true` to show the story blocks from `story.js` on title pages. They read `turns`, `actions` and `ask`, from `scripts/classics/turns.json`. |
 | `findLabelClass`      | Class for the search box label on the start page (`eyebrow`, or `fam-ask` in the book guides).                                                                                                                               |
 | `previewSources`      | `{src: v => [link text, line under it]}` for each kind of link in `previews.json` (VIZ, MANGA Plus…; Gutenberg, Standard Ebooks, ask the shop).                                                                              |
 | `facts(s)`            | Returns the `[label, value]` rows of a title's facts table; empty values are dropped.                                                                                                                                        |

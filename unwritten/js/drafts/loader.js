@@ -43,6 +43,8 @@ const DRAFTS = {
   'r18-story-b': 'Round 18 winner, Stories within: the do-over, the light on the sled hill (Story Weaver Light)',
   'r19-world-a': 'Round 19 winner, World of Antigo: the living town, who is out, where and when, as lived (World Builder Inner)',
   'r19-story-a': 'Round 19 winner, Stories within: the secret shelf at the library, THE FEW (Story Weaver Shadow)',
+  'r21-world-a': 'Round 21 winner, World of Antigo: a December weeknight on the 1000 block of Third Avenue (World Builder Outer)',
+  'r21-story-b': 'Round 21 winner, Stories within: SAME AGAIN, the bestseller at the post office (Story Weaver Shadow)',
 };
 const DRAFT_ON = (function () {
   const id = new URLSearchParams(location.search).get('draft');
@@ -56,7 +58,8 @@ const DRAFT_ON = (function () {
 // to the save, and never writes the game's save. The title-screen testers' doors they carry are hidden by public.js,
 // except when that same draft is opened by its own flag. Remove an id here to take it out of the public game again.
 // Christian, Dec 21, 2026 ("yes" to proposals 134-139): the living town (r19-world-a) and the secret shelf (r19-story-a).
-const DRAFTS_PUBLIC = ['r12-world-inner', 'r16-story-shadow', 'r19-world-a', 'r19-story-a'];
+// Christian, Dec 22, 2026 ("yes to all" on round 21): the weeknight on Third Avenue (r21-world-a).
+const DRAFTS_PUBLIC = ['r12-world-inner', 'r16-story-shadow', 'r19-world-a', 'r19-story-a', 'r21-world-a'];
 (function () {
   DRAFTS_PUBLIC.forEach(function (id) {
     if (id !== DRAFT_ON && Object.prototype.hasOwnProperty.call(DRAFTS, id)) document.write('<script src="js/drafts/' + id + '.js"><\/script>');

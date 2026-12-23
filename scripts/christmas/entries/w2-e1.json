@@ -107,7 +107,7 @@
   "axes": [
    5,
    5,
-   6,
+   4,
    5
   ],
   "found": [
@@ -357,7 +357,7 @@
   "axes": [
    5,
    5,
-   7,
+   3,
    6
   ],
   "found": [
@@ -627,7 +627,7 @@
   "axes": [
    5,
    5,
-   6,
+   4,
    6
   ],
   "found": [
@@ -904,7 +904,7 @@
   "axes": [
    5,
    5,
-   6,
+   4,
    8
   ],
   "found": [
@@ -1185,8 +1185,8 @@
   ],
   "axes": [
    5,
-   7,
-   8,
+   3,
+   2,
    7
   ],
   "found": [
@@ -1344,6 +1344,30 @@
     "Discuss",
     "Retells Abraham, David and the prophets.",
     "A Christian devotional reading the Hebrew Bible as prophecy fulfilled in Jesus; many Reform families will pass."
+   ],
+   "Secular humanist": [
+    "D",
+    "Discuss",
+    "An introduction to the Bible's narrative arc as literature and culture.",
+    "It teaches the Bible as literal truth, with daily prayers. Secular humanism builds its ethics without the supernatural, so the message conflicts with it even where the art is loved."
+   ],
+   "Atheist": [
+    "D",
+    "Discuss",
+    "An introduction to the Bible's narrative arc as literature and culture.",
+    "It teaches the Bible as literal truth, with daily prayers, a belief atheists do not hold."
+   ],
+   "Agnostic": [
+    "C",
+    "Discuss",
+    "An introduction to the Bible's narrative arc as literature and culture.",
+    "It teaches the Bible as literal truth, with daily prayers, stated as certain; agnostics hold that such claims are not known."
+   ],
+   "Nothing in particular": [
+    "C",
+    "Discuss",
+    "An introduction to the Bible's narrative arc as literature and culture.",
+    "It teaches the Bible as literal truth, with daily prayers; a family with no religion may share it as tradition rather than belief."
    ]
   },
   "talk": {
@@ -1467,8 +1491,8 @@
   ],
   "axes": [
    5,
-   6,
-   8,
+   4,
+   2,
    6
   ],
   "found": [
@@ -1630,6 +1654,30 @@
     "Discuss",
     "A gentle story of a Jewish mother and baby in Bethlehem.",
     "A Christian story proclaiming Jesus as Savior; families decide how to share it."
+   ],
+   "Secular humanist": [
+    "C",
+    "Discuss",
+    "Cultural literacy about the story behind Christmas.",
+    "It tells the birth of the Son of God as fact. Secular humanism builds its ethics without the supernatural, so the message conflicts with it even where the art is loved."
+   ],
+   "Atheist": [
+    "C",
+    "Discuss",
+    "Cultural literacy about the story behind Christmas.",
+    "It tells the birth of the Son of God as fact, a belief atheists do not hold."
+   ],
+   "Agnostic": [
+    "B",
+    "Discuss",
+    "Cultural literacy about the story behind Christmas.",
+    "It tells the birth of the Son of God as fact, stated as certain; agnostics hold that such claims are not known."
+   ],
+   "Nothing in particular": [
+    "B",
+    "Discuss",
+    "Cultural literacy about the story behind Christmas.",
+    "It tells the birth of the Son of God as fact; a family with no religion may share it as tradition rather than belief."
    ]
   },
   "talk": {
@@ -1753,8 +1801,8 @@
   ],
   "axes": [
    5,
-   6,
-   6,
+   4,
+   4,
    6
   ],
   "found": [
@@ -2312,8 +2360,8 @@
   ],
   "axes": [
    5,
-   6,
-   6,
+   4,
+   4,
    7
   ],
   "found": [
@@ -2883,7 +2931,7 @@
   ],
   "axes": [
    5,
-   6,
+   4,
    5,
    7
   ],

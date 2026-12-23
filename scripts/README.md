@@ -6,8 +6,10 @@ committed. Every script is safe to re-run. `build.sh` runs the common ones by na
 ```sh
 scripts/build.sh classics   # classics-guide/*.json from scripts/classics/entries
 scripts/build.sh school     # school-guide/*.json from the classics entries it covers
-scripts/build.sh catalog    # books/ (the Book Guide) from every guide's data
+scripts/build.sh christmas  # christmas-guide/*.json from scripts/christmas/entries, with pictures from pictures.json
+scripts/build.sh catalog    # books/ (the Book Guide, its map and Explore by ideology) from every guide's data
 scripts/build.sh manga      # lens corrections into manga-guide/realign.json, then the small first-load copies
+scripts/build.sh topics     # each guide's topics.json (What's in it) from scripts/topics
 scripts/build.sh reorder    # the manga reorder list by tradition (CSV files for the ordering sheet)
 scripts/build.sh all        # classics, school, catalog and manga, in that order
 ```
@@ -22,9 +24,12 @@ a change there reaches every guide with no build step (see [guide-app/README.md]
 | `classics_build.py` | The Classics guide's data, outlook, reasons and grades, from the hand-written entries in `classics/` |
 | `authors_merge.py` | `authors.js`, the author notes the Classics and School guides each serve (written into both) |
 | `catalog_build.py` | `books/`, one catalog across every guide |
+| `map_build.py` | `books/map/map.json`, where every reviewed title sits by worldview, for the scatter plots |
+| `ideas_build.py` | `books/ideas/ideas.json`, every reviewed title under each tradition and philosophy, for Explore by ideology |
+| `topics_build.py` | `topics.json` in the classics, school and Christmas guides, the "What's in it" notes from `topics/` |
 | `technopuritan.py` | An estimated Techno-Puritan grade for every graded series |
 | `manga_lens_fixes.py` | Per-series lens corrections from `manga/lens_fixes.json`, run after the realign merge |
-| `manga_slim.py` | Small first-load copies of the manga catalog |
+| `guide_slim.py` | Small first-load copies of the manga and Christmas catalogs, and one write-up file per title |
 | `manga_cast.py`, `manga_creators.py` | The "Who's who" cast lists, and the creator's own words shown beside the grades |
 | `manga_reorder/` | The reorder list by tradition, for ordering stock from direct suppliers |
 | `top500_merge.py` | A ranked selection list of school-age books for future guides |
@@ -34,6 +39,7 @@ a change there reaches every guide with no build step (see [guide-app/README.md]
 | Script | Makes |
 | --- | --- |
 | `sitefamily.py` | The shared "More from The Blessed Fig Tree" list and tap-target fixes on every page (the School guide's list is kept by hand in its `index.html`) |
+| `bookjar_strip.py` | The ways to give, book jar and shop support (`bookjar/strip.js`), near the bottom of every page; run it after adding or rebuilding a page |
 | `almanac_ux.py`, `forage_ux.py`, `goose_ux.py` | Each page held to the *Laws of UX* rules the site uses |
 | `almanac_maps.py` | The Almanac's GIS maps |
 | `town_aisles.py` | Parking aisles for the game's town map, from OpenStreetMap |

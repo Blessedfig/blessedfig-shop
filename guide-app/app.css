@@ -2290,6 +2290,16 @@ details.morefilters[open] > summary::before {
   border: 1px dashed var(--rule);
   border-radius: 14px;
 }
+.agebox a {
+  color: inherit;
+}
+.agebox .topics {
+  display: grid;
+  gap: var(--s3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
 .agebox .chips {
   margin: 0;
   align-items: center;
@@ -2397,9 +2407,14 @@ label.chip:has(input) {
     position: relative;
     top: 0;
   }
+  /* the menu hangs from the header, not from the button, which can wrap to the left edge */
+  details.menu {
+    position: static;
+  }
   .menu-list {
-    right: 0;
+    right: 12px;
     left: auto;
+    top: 100%;
     max-width: calc(100vw - 24px);
   }
   .mast .wrap {

@@ -14,6 +14,8 @@ PAGES = [
     '/classics-guide/',
     '/school-guide/',
     '/books/',
+    '/books/map/',
+    '/books/ideas/',
     '/book-guide/',
     '/foraging/',
     '/almanac/',
