@@ -130,7 +130,33 @@ def apply_realign(data, folder):
                     c['shown'], c['purpose'] = shown[k][c['category']][:2]
         if k in adult:
             s['adult'], s['adult_reason'] = True, adult[k]
+    for s in data['series']:
+        apply_lens_changes(s, a)
     return data
+
+
+def apply_lens_changes(s, a):
+    """Philosophies and traditions added, dropped or corrected for one title since its write-up."""
+    e = s.get('entry')
+    if not e:
+        return
+    keys = (str(s.get('id')), f'e-{e.get("slug")}')
+
+    def changes(table):
+        return next((table[k] for k in keys if k in table), {})
+
+    change, fix = changes(a['series']), changes(a.get('lens_fixes') or {})
+    dropped = set(change.get('lenses_drop') or [])
+    lenses = [x for x in e.get('lenses') or [] if x['lens'] not in dropped]
+    have = {x['lens'] for x in lenses}
+    lenses += [x for x in change.get('lenses_add') or [] if x['lens'] not in have]
+    dropped = set(fix.get('lenses_drop') or [])
+    fixes = {x['lens']: x for x in fix.get('lenses_fix') or []}
+    e['lenses'] = [{**x, **fixes.get(x['lens'], {})} for x in lenses if x['lens'] not in dropped]
+    have = {x['frame'] for x in e.get('frames') or []}
+    e['frames'] = (e.get('frames') or []) + [
+        x for x in change.get('frames_add') or [] if x['frame'] not in have
+    ]
 
 
 def authors(s):

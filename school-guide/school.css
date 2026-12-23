@@ -175,3 +175,19 @@ header.mast nav.tabs .menu-list a[aria-current='page'] {
   background: var(--ink) !important;
   color: #fff !important;
 }
+/* Shown on a book's page when our content age is older than the grade that usually teaches it */
+.oldernote {
+  margin: 0;
+  padding: 12px 14px;
+  border-left: 3px solid var(--lamp);
+  background: var(--warm-soft);
+  color: var(--ink);
+}
+/* The Explore menu sits on the dark composition-book header, like the links beside it */
+header.mast .menu > summary {
+  color: #fff !important;
+}
+header.mast .menu > summary:hover,
+header.mast .menu[open] > summary {
+  background: var(--cloth) !important;
+}

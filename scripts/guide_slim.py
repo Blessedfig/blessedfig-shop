@@ -1,22 +1,33 @@
 #!/usr/bin/env python3
-"""Small first-load copies of the manga guide catalog, plus one write-up file per series.
+"""Small first-load copies of a guide's catalog, plus one write-up file per title.
+
+    python3 scripts/guide_slim.py manga-guide | christmas-guide
 
 data.slim.json and realign.slim.json:
 
-The page draws its first screen from these; the full files load only for the quiz, method and e- pages. Only long write-up text is left out; every field that grades, sorts or labels
-a series is kept, and the page's own merging code runs on the slim copies unchanged.
-series/<id>.json: the long write-up text the slim copies leave out, for one series, plus that series' graded
-reasons. Opening a series downloads only its own file (a few KB) instead of the whole catalog.
-frames.json: every tradition's grading guide, shared by all series and the method pages.
+The page draws its first screen from these; the full files load only for the quiz, method and e- pages. Only long
+write-up text is left out; every field that grades, sorts or labels a title is kept, and the page's own merging code
+runs on the slim copies unchanged.
+series/<id>.json: the long write-up text the slim copies leave out, for one title, plus that title's graded
+reasons. Opening a title downloads only its own file (a few KB) instead of the whole catalog.
+frames.json: every tradition's grading guide, shared by all titles and the method pages.
 
-Re-run whenever data.json, realign.json or reasons.json changes (`scripts/build.sh manga` runs it)."""
+The guide's page must set GUIDE.entryFiles. Re-run whenever data.json, realign.json or reasons.json changes
+(`scripts/build.sh manga` and `scripts/build.sh christmas` run it)."""
 
 import json
 import os
+import sys
 
-D = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'manga-guide')
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+GUIDE = sys.argv[1] if len(sys.argv) > 1 else 'manga-guide'
+D = os.path.join(ROOT, GUIDE)
 FRAME_KEEP = {'frame', 'grade', 'weight', 'est'}
 ENTRY_DROP = {'folkways', 'premise', 'to_verify', 'sources', 'winners_losers', 'foundations'}
+# Guides that also leave out text only a title's own page shows: whole fields of the title, the notes on its content
+# scores, and all of how the message is delivered but its style (which the "push" meter reads).
+TRIM = {'christmas-guide': {'series': ('turns', 'intent', 'picture'), 'content': ('note', 'why_shown'), 'delivery': ('style',)}}
+CUT = TRIM.get(GUIDE)
 
 
 def slim_entry(e):
@@ -27,6 +38,10 @@ def slim_entry(e):
         e['frames'] = [
             {k: v for k, v in f.items() if k in FRAME_KEEP} if isinstance(f, dict) else f for f in e['frames']
         ]
+    if CUT and isinstance(e.get('content'), list):
+        e['content'] = [{k: v for k, v in c.items() if k not in CUT['content']} for c in e['content']]
+    if CUT and isinstance(e.get('delivery'), dict):
+        e['delivery'] = {k: v for k, v in e['delivery'].items() if k in CUT['delivery']}
     return e
 
 
@@ -56,7 +71,10 @@ def write_entry_files():
         e = entries.get(k) or s.get('entry')
         if not k or not isinstance(e, dict):
             continue
-        more = {f: e[f] for f in ENTRY_DROP if f in e}
+        more = {f: e[f] for f in sorted(ENTRY_DROP) if f in e}
+        if CUT:  # the page puts these whole fields back in place of the trimmed ones
+            more.update({f: e[f] for f in ('content', 'delivery') if f in e})
+        own = {f: s[f] for f in CUT['series'] if s.get(f) is not None} if CUT else {}
         fr = {}
         for f in e.get('frames') or []:
             x = {key: v for key, v in f.items() if key not in FRAME_KEEP}
@@ -66,7 +84,13 @@ def write_entry_files():
         why = (a.get('shown_why') or {}).get(k)
         write(
             os.path.join(out, k + '.json'),
-            {'more': more, 'frames': fr, 'reason': reason, **({'why': why} if why else {})},
+            {
+                'more': more,
+                'frames': fr,
+                'reason': reason,
+                **({'why': why} if why else {}),
+                **({'series': own} if own else {}),
+            },
         )
         keep.add(k + '.json')
     for name in os.listdir(out):
@@ -81,6 +105,8 @@ def main():
     for s in d['series']:
         if s.get('entry'):
             s['entry'] = slim_entry(s['entry'])
+        for k in CUT['series'] if CUT else ():
+            s.pop(k, None)
     a = json.load(open(os.path.join(D, 'realign.json')))
     a['entries'] = {k: slim_entry(v) for k, v in (a.get('entries') or {}).items()}
     # Only entry and method pages read these: from series/<id>.json, or after the full file arrives.

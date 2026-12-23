@@ -132,7 +132,7 @@ function pmSkills(id) {
     return {
       t: sk.name,
       right: c ? c + ' CL' : '',
-      desc: sk.desc + (sk.seq ? '  ' + sk.seq.map(d => B_ARROW[d]).join(' ') : ''),
+      desc: (sk.desc || '').replace(/\bPress A\b/g, 'Press ' + btnName('a')) + (sk.seq ? '  ' + sk.seq.map(d => B_ARROW[d]).join(' ') : ''),
       ok: !!sk.field,
       f: () => {
         if (!sk.field) return pmMsg(sk.name + ': ' + sk.desc);

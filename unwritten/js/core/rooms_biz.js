@@ -129,7 +129,7 @@ function bzClassify(b) {
   return hash(b.id, 7) % 2 ? { k: 'shop', v: '' } : { k: 'b_office', v: '' };
 }
 for (const b of BLD) {
-  if (roomEligible(b)) continue;
+  if (roomEligible(b) || (b.style && b.style.canopyOnly)) continue; // round 21 (GIS): never a shop under a pump canopy
   const c = bzClassify(b);
   if (c) {
     BZ.set(b.id, c);

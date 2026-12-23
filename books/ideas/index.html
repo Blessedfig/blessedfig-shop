@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Explore by ideology · The Blessed Fig Tree</title>
+<meta name="description" content="Pick a faith, a tradition or a philosophy and see every manga, classic, school book and Christmas story we've reviewed under it, sorted the way you like.">
+<link rel="canonical" href="https://www.theblessedfigtree.com/books/ideas/">
+<link rel="icon" href="../../og.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Karla:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="../map/map.css">
+<link rel="stylesheet" href="ideas.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top"><a class="mark" href="/">The Blessed Fig Tree</a><nav aria-label="Site"><a href="../">The Book Guide</a><a href="../map/">The maps</a><a href="/#visit">Visit the shop</a></nav></header>
+
+  <section class="intro">
+    <h1 id="heading" tabindex="-1">Explore by ideology</h1>
+    <p id="about">Pick a faith, a tradition or a philosophy to see every title we've reviewed under it, from all our guides at once.</p>
+    <p id="related" hidden></p>
+  </section>
+
+  <form class="filters" id="filters" aria-label="Choose what to see">
+    <label for="of">Ideology<select id="of"><option value="">Pick one</option></select></label>
+    <label for="sort" class="picked-only">Sort by<select id="sort"></select></label>
+    <label for="show" class="picked-only"><span id="show-label">Show</span><select id="show"></select></label>
+    <label for="in" class="picked-only">Guide<select id="in"></select></label>
+    <label for="age" class="picked-only">Suggested for<select id="age">
+      <option value="">All ages</option><option value="7+">Ages 7 and up</option><option value="10+">Ages 10 and up</option>
+      <option value="13+">Ages 13 and up</option><option value="16+">Ages 16 and up</option></select></label>
+    <label for="find" class="picked-only">Title or author<input id="find" type="search" autocomplete="off"></label>
+  </form>
+
+  <p class="status" id="status" aria-live="polite">Loading the titles…</p>
+  <ol class="titles" id="titles"></ol>
+  <button type="button" id="more" hidden>Show more</button>
+  <div id="directory"></div>
+
+  <section class="block" id="limits">
+    <h2>What the grades and labels mean</h2>
+    <p><strong>Traditions get a grade.</strong> It says how well a title fits a family of that tradition, from S (fits best) to F (fits least). Christian overall is the average of our grades for 15 Christian traditions, without Jehovah's Witness.</p>
+    <p><strong>Philosophies get a side.</strong> A story can uphold an idea, explore it without settling, or argue against it. The number says how large the idea looms in the story, out of 10.</p>
+    <p><strong>These are our readings.</strong> They were written with an AI model from summaries and reviews, not from the full works, and no church or group has endorsed them. Manga was graded separately and in a different way, so small gaps between manga and the other guides don't mean much.</p>
+  </section>
+  <!-- bft-jar:start --><aside data-bookjar-strip="flush" aria-label="Ways to give"><a href="/bookjar/">Give a kid a book: chip in to the book jar</a> · <a href="https://www.paypal.me/blessedfigtree">Support the shop and this site on PayPal</a></aside><script src="/bookjar/strip.js" defer></script><!-- bft-jar:end --><!-- bft-family:start --><style>.bft-family{display:block;clear:both;margin:22px 0 0;padding:14px 0 0;border-top:1px solid color-mix(in srgb,currentColor 28%,transparent);color:inherit;font:inherit;text-align:left}.bft-family .bft-h{margin:0;font-weight:700}.bft-family ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:0 20px}.bft-family li{margin:0;padding:0}.bft-family li::before{content:none}.bft-family a{display:inline-flex;align-items:center;min-height:44px;color:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}.bft-family a[aria-current]{font-weight:700;text-decoration:none}.bft-family .bft-end{margin:4px 0 0}.bft-wrap{max-width:1100px;margin:0 auto;padding:6px 20px 34px;box-sizing:border-box}</style><div class="bft-wrap"><div class="bft-family" role="navigation" aria-label="All Blessed Fig Tree sites"><p class="bft-h">More from The Blessed Fig Tree</p><ul><li><a href="https://www.theblessedfigtree.com/#visit">Visit the bookstore</a></li><li><a href="https://stays.theblessedfigtree.com/">Stay upstairs</a></li><li><a href="https://www.theblessedfigtree.com/manga-guide/">Manga guide for parents</a></li><li><a href="https://www.theblessedfigtree.com/classics-guide/">Classics guide for families</a></li><li><a href="https://www.theblessedfigtree.com/school-guide/">School reading guide</a></li><li><a href="https://www.theblessedfigtree.com/christmas-guide/">Christmas books, stories and films</a></li><li><a href="https://www.theblessedfigtree.com/books/">The Book Guide, every guide in one list</a></li><li><a href="https://www.theblessedfigtree.com/book-guide/">Old book guide</a></li><li><a href="https://www.theblessedfigtree.com/foraging/">Foraging Langlade County</a></li><li><a href="https://www.theblessedfigtree.com/almanac/">Antigo Almanac</a></li><li><a href="https://www.theblessedfigtree.com/unwritten/">Play The Unwritten</a></li><li><a href="https://www.theblessedfigtree.com/goose.html">Meet Goose Goose</a></li><li><a href="https://the-blessed-fig-tree-llc-shop.fourthwall.com" target="_blank" rel="noopener">Shirts, stickers and puzzles</a></li><li><a href="https://www.theblessedfigtree.com/bookjar/">Give a kid a book (the book jar)</a></li><li><a href="https://www.paypal.me/blessedfigtree" target="_blank" rel="noopener">Support the shop on PayPal</a></li></ul><p class="bft-end">Everything on these sites is free. Support helps pay for all of it. Come see us at 800 5th Ave, Antigo, Wisconsin. <a href="https://www.theblessedfigtree.com/#visit">Hours and directions</a></p></div></div><!-- bft-family:end -->
+</div>
+<footer><div class="wrap">Everything here is free. Come see us at 800 5th Ave, Antigo, Wisconsin · <a href="/#visit">Hours and directions</a></div></footer>
+<script src="ideas.js"></script>
+</body>
+</html>
