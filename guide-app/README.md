@@ -33,8 +33,21 @@ catalog), `state` (the reader's choices), call `render()`, `link()`, `esc()`, `c
 `window.viewAbout` (`#about`), `window.viewHistory` (wired through `viewStart` in `classics-guide/history.js`).
 
 Data stays in each guide's folder and is fetched relative to the page: `data.json`, `realign.json` (and their
-`.slim.json` first-load copies), `reasons.json`, `outlook.json`, `technopuritan.json`, `previews.json`, and for
-the manga guide `entries/*.md`. The scripts in `scripts/` build them.
+`.slim.json` first-load copies), `reasons.json`, `outlook.json`, `technopuritan.json`, `previews.json`,
+`topics.json` (What's in it, below), and for the manga guide `entries/*.md`. The scripts in `scripts/` build them.
+
+## What's in it
+
+A title's page lists the topics it touches (adoption, having children, divorce, losing a parent, LGBTQ, racism,
+drinking and drugs, war, and faith by religion), and All titles can filter by them (`#see-in` opens the filters).
+Every topic is written and shown the same way, with no warning color for any of them, and none changes a grade or an
+age. Two things are kept apart: how much of the story it takes up (a moment, a thread, the heart of it) and whether
+the story speaks for it, speaks against it, or takes no clear side.
+
+Write the notes in `scripts/topics/books.json` (classics and school) or `christmas.json`, by entry slug, then run
+`scripts/build.sh topics`. The rules for a note are at the top of `scripts/topics_build.py`. Say what happens, and
+name what a character is only where the work or its maker does. A guide with no `topics.json` (manga, for now) shows
+none of this.
 
 ## `window.GUIDE`
 
