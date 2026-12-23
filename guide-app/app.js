@@ -2088,7 +2088,7 @@ function viewMethod() {
           .map(([n]) => n)
           .join(
             '; '
-          )}. Every topic is treated the same way, and two things are kept apart. <strong>How much</strong> is a moment, a thread that runs through the story, or the heart of it. <strong>Which side</strong> is whether the story, by what happens and what it rewards, speaks for it, speaks against it, or takes no clear side. The note says what happens, and it names what a character is only where the story or its maker does. None of this changes a grade or an age. ${TOPIC_LIMITS}</p>`
+          )}. Every topic is treated the same way, and two things are kept apart. <strong>How much</strong> is a moment, a thread that runs through the story, or the heart of it. <strong>Which side</strong> is whether the story, by what happens and what it rewards, speaks for it, speaks against it, or takes no clear side. The note says what happens, and it names what a character is only where the story or its maker does. Where a topic opens to <strong>Why we say so, and the other side</strong>, it gives the scene and the sources our reading rests on, and the fair case against that reading. We are adding this title by title. None of this changes a grade or an age. ${TOPIC_LIMITS}</p>`
       : ''
   }
   <h2>The S to F grade</h2><p>Each analyzed ${WORD.item} is read from inside each tradition using that tradition's own teaching, such as the Catechism for Catholics, the Baptist Faith and Message for many Baptists, or the Five Precepts for Buddhists.</p>
