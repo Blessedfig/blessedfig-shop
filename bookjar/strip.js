@@ -6,6 +6,10 @@
   var host = document.querySelector('[data-bookjar-strip]');
   if (!host || !host.attachShadow || host.shadowRoot) return;
 
+  // The stays site loads this file from the shop's site, so links go back to where the file came from.
+  var HOME = new URL(document.currentScript.src).origin;
+  var AWAY = HOME !== location.origin;
+
   // The same Shopify checkout links the book jar page uses.
   var CART = 'https://shop.blessedfigtree.com/cart/';
   var GIFTS = [
@@ -70,20 +74,28 @@
     jar +
     '<div><h2>Give a kid a book</h2>' +
     '<p id="line">The book jar buys a book for any kid who can\u2019t afford one today. They pick it, no questions asked.</p>' +
-    '<p class="more"><a href="/bookjar/">See the jar and how it works</a></p>' +
+    '<p class="more"><a href="' +
+    HOME +
+    '/bookjar/">See the jar and how it works</a></p>' +
     '<p class="fine">We\u2019re a small business, not a charity, so gifts aren\u2019t tax-deductible.</p></div>' +
     '<div class="give">' +
     buttons +
-    '<a class="any" href="/bookjar/#any">Any amount</a></div></div>' +
-    '<div class="shop"><div><h2>Keep the shop and this site going</h2>' +
-    '<p>Everything on this site is free. Your support helps pay for it and for running the store.</p>' +
+    '<a class="any" href="' +
+    HOME +
+    '/bookjar/#any">Any amount</a></div></div>' +
+    '<div class="shop"><div><h2>Keep the shop and ' +
+    (AWAY ? 'our sites' : 'this site') +
+    ' going</h2>' +
+    (AWAY
+      ? '<p>Your support helps pay for our free guides and websites, and for running the bookstore.</p>'
+      : '<p>Everything on this site is free. Your support helps pay for it and for running the store.</p>') +
     '<p class="fine">This is separate from the book jar, and isn\u2019t tax-deductible either.</p></div>' +
     '<a class="pay" href="' +
     PAYPAL +
     '" target="_blank" rel="noopener">Support us on PayPal</a></div>';
 
   // The running total, from the same file the book jar page reads. Without it, the strip still works.
-  fetch('/bookjar/jar.json', { cache: 'no-cache' })
+  fetch(HOME + '/bookjar/jar.json', { cache: 'no-cache' })
     .then(function (r) {
       return r.json();
     })
