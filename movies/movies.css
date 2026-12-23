@@ -1,0 +1,168 @@
+/* The top 100 movie pages. The colors, type and form controls come from ../books/map/map.css. */
+.eras {
+  background: var(--wood-dark);
+  color: #f4e6c2;
+  border-radius: 4px;
+  padding: 24px;
+}
+.eras h2 {
+  font-size: 1.6rem;
+}
+.eras > p {
+  margin: 6px 0 18px;
+}
+#eras {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 22px;
+}
+.measure h3 {
+  font: 700 1rem/1.3 var(--body);
+  margin: 0 0 10px;
+  min-height: 2.6em;
+}
+.measure dl {
+  margin: 0;
+}
+.measure dt {
+  font-size: 0.88rem;
+}
+.measure dd {
+  margin: 2px 0 9px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.track {
+  flex: 1;
+  height: 12px;
+  background: #5b3d22;
+  border-radius: 0 4px 4px 0;
+}
+.track i {
+  display: block;
+  height: 100%;
+  background: #f0b9a0;
+  border-radius: 0 4px 4px 0;
+}
+.measure output {
+  min-width: 2.7em;
+  text-align: right;
+}
+
+.findings {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px 32px;
+  padding: 32px 0 0;
+}
+.findings h2 {
+  font-size: 1.2rem;
+}
+.findings p {
+  margin: 8px 0 0;
+}
+
+.filters {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  margin-top: 14px;
+}
+.films {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+.films:empty {
+  display: none;
+}
+.films li {
+  display: grid;
+  grid-template-columns: 60px minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: 4px 24px;
+  padding: 18px 16px;
+  border-bottom: 1px solid var(--grid);
+}
+.films li:last-child {
+  border-bottom: 0;
+}
+.rank {
+  font: 400 1.9rem/1.1 var(--display);
+  color: var(--dot);
+}
+.films h3 {
+  font: 400 1.3rem/1.2 var(--display);
+  margin: 0;
+}
+.films h3 span {
+  font: 400 1rem var(--body);
+  color: var(--muted);
+}
+.films p {
+  margin: 6px 0 0;
+}
+.facts {
+  margin: 0;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 3px 12px;
+  align-content: start;
+  font-size: 0.95rem;
+}
+.facts dt {
+  color: var(--muted);
+}
+.facts dd {
+  margin: 0;
+}
+
+@media (max-width: 900px) {
+  #eras,
+  .findings {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .filters label:last-child {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 700px) {
+  .films li {
+    grid-template-columns: 44px minmax(0, 1fr);
+    gap: 10px 8px;
+    padding: 16px 12px;
+  }
+  .rank {
+    font-size: 1.4rem;
+  }
+  .facts {
+    grid-column: 2;
+  }
+}
+@media (max-width: 560px) {
+  #eras,
+  .findings {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .eras {
+    padding: 20px 16px;
+  }
+  .measure h3 {
+    min-height: 0;
+  }
+  .measure dl {
+    display: grid;
+    grid-template-columns: 7.2em minmax(0, 1fr);
+    gap: 6px;
+    align-items: center;
+  }
+  .measure dd {
+    margin: 0;
+  }
+}

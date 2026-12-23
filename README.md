@@ -17,6 +17,7 @@ in `scripts/` and committed as data files.
 | `classics-guide/` | The Classics Worldview Guide, the shared app for classic books |
 | `school-guide/` | The School Reading Guide, the shared app for books schools assign |
 | `books/` | The Book Guide: one catalog across all the guides |
+| `movies/` | Top 100 movies by type: how they did, and what each story rewards. Romantic comedies first |
 | `book-guide/` | The Old Book Guide: materials, dating, and buying used manga and older books |
 | `foraging/` | The Langlade County foraging map and field guide |
 | `almanac/` | The Antigo Almanac: the county in facts and maps |

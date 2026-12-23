@@ -22,7 +22,7 @@ SKIP = ('bookjar/', 'unwritten/index.html', 'unwritten/arcade/', 'unwritten/cine
 ABOVE = {'goose.html': '<nav class="shopnav"', '404.html': '</main>'}
 # Pages where the strip lands inside a column that already has side margins.
 FLUSH = ('index.html', 'home-preview.html', '404.html', 'chili/index.html', 'almanac/index.html')
-FLUSH += ('books/map/index.html', 'books/ideas/index.html')
+FLUSH += ('books/map/index.html', 'books/ideas/index.html', 'movies/romantic-comedies/index.html')
 
 
 def tag(name):
