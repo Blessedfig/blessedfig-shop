@@ -156,17 +156,21 @@ header.mast nav.tabs a[aria-current='page'] {
   margin: 6px 0 0 calc(4.8rem + 12px);
   font-size: 0.92rem;
 }
-.beside dl {
-  margin: 18px 0 0;
-}
-.beside dl > div {
-  display: grid;
-  grid-template-columns: 13rem 1fr;
-  gap: 8px 24px;
-  padding: 16px 0;
+.beside details {
   border-top: 1px solid var(--rule);
 }
-.beside dt button,
+.beside summary {
+  padding: 13px 0;
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--accent);
+  cursor: pointer;
+}
+.beside summary small {
+  font-weight: 400;
+  color: var(--muted);
+}
+.beside details > button,
 .inline {
   min-height: 0;
   padding: 0;
@@ -179,11 +183,11 @@ header.mast nav.tabs a[aria-current='page'] {
   border: 0;
   cursor: pointer;
 }
-.beside dt button {
-  font-weight: 700;
-  font-size: 1.05rem;
+.beside details > button {
+  min-height: 44px;
+  margin-bottom: 10px;
 }
-.beside dd {
+.tellings {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
   gap: 14px 20px;
@@ -403,10 +407,7 @@ select:focus-visible {
   .stories {
     gap: 42px;
   }
-  .beside dl > div {
-    grid-template-columns: 1fr;
-  }
-  .beside dd {
+  .tellings {
     grid-template-columns: 1fr 1fr;
   }
   .telling a,

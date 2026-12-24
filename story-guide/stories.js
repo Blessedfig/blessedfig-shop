@@ -9,6 +9,17 @@
     muslim: 'Muslim',
     hindu: 'Hindu',
   };
+  // Books whose readers are one part of a faith, and writings that people honor or simply tell.
+  const HELD = {
+    hadith: 'Trusted by Sunni Muslim readers',
+    mormon: 'Holy to Latter-day Saint readers',
+    pearl: 'Holy to Latter-day Saint readers',
+    apocrypha: 'In Catholic and Orthodox Bibles',
+    folktales: 'Told for fun and to teach',
+    greek: 'From ancient Greece',
+    chinese: 'From ancient China',
+    fasting: 'Told by Hindu families on fasting days',
+  };
   // The kinds of story that turn up in more than one tradition, in the order the start page lists them.
   const KINDS = {
     creation: ['How the world began', 'Creation'],
@@ -24,7 +35,7 @@
     war: ['War and killing', 'War'],
     judgment: ['Wrongs and judgment', 'Judgment'],
     underworld: ['Facing death', 'Facing death'],
-    animals: ['Kindness to animals', 'Animals'],
+    animals: ['Animals and people', 'Animals'],
     parable: ['Stories told to teach', 'Parable'],
     teaching: ['A teaching', 'Teaching'],
     origins: ['Why things are so', 'Origins'],
@@ -33,15 +44,54 @@
     'world-end': ['The end of the world', 'World’s end'],
   };
   const VEDAS = ['Rig Veda', 'Atharva Veda', 'Katha Upanishad', 'Kena Upanishad'];
-  const OTHERS = new Set(['Quran', 'Mahabharata', 'The Book of Mormon', 'Ramcharitmanas', ...VEDAS]);
+  const APOCRYPHA = ['Tobit', 'Judith', 'Daniel (Greek additions)', '1 Maccabees', '2 Maccabees'];
+  const HADITH = ['Sahih al-Bukhari', 'Sahih Muslim'];
+  const GREEK = ['The Iliad', "Plato's Republic"];
+  const CHINESE = [
+    'Zhuangzi',
+    'Mencius',
+    'Analects',
+    'Book of Odes',
+    'Songs of Chu',
+    'Book of Rites',
+    'Peach Blossom Spring',
+  ];
+  const ONE_BOOK = {
+    quran: 'Quran',
+    ramayana: 'Ramcharitmanas',
+    mahabharata: 'Mahabharata',
+    mormon: 'The Book of Mormon',
+    pearl: 'Pearl of Great Price',
+    folktales: 'Folktales',
+    fasting: 'Hindu fasting tales',
+  };
+  const OTHERS = new Set([
+    ...Object.values(ONE_BOOK),
+    ...VEDAS,
+    ...APOCRYPHA,
+    ...HADITH,
+    ...GREEK,
+    ...CHINESE,
+  ]);
+  const only = key => s => s.book === ONE_BOOK[key];
+  // Every book or collection, in the order the page lists them. TALES are stories nobody holds holy, or loose
+  // collections, so they get no whole-book age.
   const SCRIPTURES = [
     ['bible', 'The Bible', s => !OTHERS.has(s.book)],
-    ['quran', 'The Quran', s => s.book === 'Quran'],
+    ['apocrypha', 'Tobit, Judith and Maccabees', s => APOCRYPHA.includes(s.book)],
+    ['quran', 'The Quran', only('quran')],
+    ['hadith', 'The hadith', s => HADITH.includes(s.book)],
     ['vedas', 'The Vedas and Upanishads', s => VEDAS.includes(s.book)],
-    ['ramayana', 'The Ramayana', s => s.book === 'Ramcharitmanas'],
-    ['mahabharata', 'The Mahabharata', s => s.book === 'Mahabharata'],
-    ['mormon', 'The Book of Mormon', s => s.book === 'The Book of Mormon'],
+    ['ramayana', 'The Ramayana', only('ramayana')],
+    ['mahabharata', 'The Mahabharata', only('mahabharata')],
+    ['mormon', 'The Book of Mormon', only('mormon')],
+    ['pearl', 'The Pearl of Great Price', only('pearl')],
+    ['fasting', 'Hindu fasting tales', only('fasting')],
+    ['chinese', 'Chinese classics', s => CHINESE.includes(s.book)],
+    ['greek', 'The Iliad and Plato', s => GREEK.includes(s.book)],
+    ['folktales', 'Folktales and fables', only('folktales')],
   ];
+  const TALES = new Set(['fasting', 'chinese', 'greek', 'folktales']);
   const scriptureOf = s => SCRIPTURES.find(([, , has]) => has(s));
   const AGE_LIMITS = [
     ['', 'Any age'],
@@ -61,7 +111,8 @@
   const scoreOf = (s, category) => (s.entry.content.find(c => c.category === category) || {}).score || 0;
   const bandIndex = s => BANDS.indexOf(ageBand(s));
   const ages = band => `Ages ${band.replace('+', '')} and up`;
-  const heldBy = s => s.traditions.map(t => FAITHS_NAMED[t]).join(' and ');
+  const heldBy = s =>
+    HELD[scriptureOf(s)[0]] || `Holy to ${s.traditions.map(t => FAITHS_NAMED[t]).join(' and ')} readers`;
   const pick = (id, label, pairs, on) =>
     `<label for="${id}">${label}<select id="${id}" data-story-pick="${id}">${pairs
       .map(([v, t]) => `<option value="${esc(v)}"${on === v ? ' selected' : ''}>${esc(t)}</option>`)
@@ -88,43 +139,57 @@
   function wholeBooks(all) {
     return `<section class="whole"><h2>Taken whole</h2>
       <p>A whole book is rated for its strongest story, though most of its stories are milder. We don’t give a whole-book age until we have read at least ${ENOUGH} of its stories. We picked these stories and haven’t read every book through, so don’t use the ages to rank the books.</p>
-      <ul>${SCRIPTURES.map(([key, name, has]) => {
-        const own = all.filter(has);
-        if (!own.length) return '';
-        const strength = s =>
-          bandIndex(s) * 100 + scoreOf(s, 'Violence') + scoreOf(s, 'Sexuality and romance');
-        const strongest = [...own].sort((a, b) => strength(b) - strength(a))[0];
-        const mild = own.filter(s => bandIndex(s) === 0).length;
-        const rated = own.length >= ENOUGH;
-        return `<li><button type="button" data-story-book="${key}"><span class="tale-age ${rated ? `a${bandIndex(strongest)}` : 'unset'}">${rated ? ageBand(strongest) : 'Not yet'}</span>
+      <ul>${SCRIPTURES.filter(([key]) => !TALES.has(key))
+        .map(([key, name, has]) => {
+          const own = all.filter(has);
+          if (!own.length) return '';
+          const strength = s =>
+            bandIndex(s) * 100 + scoreOf(s, 'Violence') + scoreOf(s, 'Sexuality and romance');
+          const strongest = [...own].sort((a, b) => strength(b) - strength(a))[0];
+          const mild = own.filter(s => bandIndex(s) === 0).length;
+          const rated = own.length >= ENOUGH;
+          return `<li><button type="button" data-story-book="${key}"><span class="tale-age ${rated ? `a${bandIndex(strongest)}` : 'unset'}">${rated ? ageBand(strongest) : 'Not yet'}</span>
           <span><b>${name}</b><span>${own.length} stories so far. ${mild ? `${mild} suit ages 7 and up.` : 'None suits the youngest readers.'}</span></span></button>
           ${rated ? `<p>Because of <a href="${link(strongest)}">${esc(strongest.title)}</a></p>` : ''}</li>`;
-      }).join('')}</ul></section>`;
+        })
+        .join('')}</ul>
+      <h3>Folktales, classics and old poems</h3>
+      <ul>${SCRIPTURES.filter(([key]) => TALES.has(key))
+        .map(([key, name, has]) => {
+          const own = all.filter(has);
+          const mild = own.filter(s => bandIndex(s) === 0).length;
+          return own.length
+            ? `<li><button type="button" data-story-book="${key}"><span><b>${name}</b><span>${own.length} stories so far. ${mild} suit ages 7 and up.</span></span></button></li>`
+            : '';
+        })
+        .join('')}</ul></section>`;
   }
 
-  // The same kind of story, side by side, wherever at least two scriptures tell one.
+  // The same kind of story, side by side, wherever at least two books tell one.
   function sideBySide(all) {
     const rows = Object.entries(KINDS)
       .map(([key, [name]]) => [key, name, all.filter(s => s.kinds.includes(key))])
       .filter(([, , list]) => new Set(list.map(s => scriptureOf(s)[0])).size > 1);
     return `<section class="beside"><h2>One story, many tellings</h2>
       <p>Different peoples told the same kinds of story. Put them next to each other and see what changes.</p>
-      <dl>${rows
+      ${rows
         .map(
-          ([key, name, list]) =>
-            `<div><dt><button type="button" data-story-kind="${key}">${name}</button></dt><dd>${SCRIPTURES.map(
+          ([key, name, list], i) =>
+            `<details${i ? '' : ' open'}><summary>${name} <small>${list.length} stories</small></summary><div class="tellings">${SCRIPTURES.map(
               ([, book, has]) => {
                 const own = list.filter(has);
                 return own.length
                   ? `<span class="telling"><small>${book}</small>${own
-                      .slice(0, 3)
+                      .slice(0, 2)
                       .map(s => `<a href="${link(s)}">${esc(s.title)}</a>`)
                       .join('')}</span>`
                   : '';
               }
-            ).join('')}</dd></div>`
+            ).join(
+              ''
+            )}</div><button type="button" data-story-kind="${key}">List all ${list.length}</button></details>`
         )
-        .join('')}</dl></section>`;
+        .join('')}</section>`;
   }
 
   window.viewStart = function () {
@@ -140,18 +205,21 @@
         (!f.faith || s.traditions.includes(f.faith)) &&
         bandIndex(s) <= limit
     );
-    if (sort === 'young') list.sort((a, b) => bandIndex(a) - bandIndex(b));
-    else if (sort !== 'book') list.sort((a, b) => scoreOf(b, sort) - scoreOf(a, sort));
+    if (sort === 'book') {
+      const place = new Map(list.map(s => [s, SCRIPTURES.indexOf(scriptureOf(s))]));
+      list.sort((a, b) => place.get(a) - place.get(b));
+    } else if (sort === 'young') list.sort((a, b) => bandIndex(a) - bandIndex(b));
+    else list.sort((a, b) => scoreOf(b, sort) - scoreOf(a, sort));
     const kinds = Object.entries(KINDS).filter(([k]) => all.some(s => s.kinds.includes(k)));
     return `<div class="stories">
       <section class="opening"><h1>What would the Bible be rated?</h1>
-        <p>We put the stories in the world’s holy books on the same scale we use for novels and films: what each one teaches, how much violence, fear and sex is on the page, and what age it suits. No faith gets a letter grade here.</p>
+        <p>We put the stories in the world’s holy books, old myths and folktales on the same scale we use for novels and films: what each one teaches, how much violence, fear and sex is on the page, and what age it suits. No faith gets a letter grade here.</p>
         ${findBox()}</section>
       ${wholeBooks(all)}
       ${sideBySide(all)}
       <section class="shelf-all" id="every-story"><h2>Every story</h2>
         <div class="picks">
-          ${pick('book', 'Holy book', [['', 'Every book'], ...SCRIPTURES.map(([k, n]) => [k, n])], f.book || '')}
+          ${pick('book', 'Book', [['', 'Every book'], ...SCRIPTURES.map(([k, n]) => [k, n])], f.book || '')}
           ${pick('kind', 'Kind of story', [['', 'Every kind'], ...kinds.map(([k, [n]]) => [k, n])], f.kind || '')}
           ${pick('age', 'Suits a reader', AGE_LIMITS, f.age || '')}
           ${pick('sort', 'Show', SORTED, sort)}</div>
@@ -164,7 +232,7 @@
         }</ul>
         ${!f.whole && list.length > FIRST ? `<button type="button" class="more-tales" data-story-whole>Show all ${list.length} stories</button>` : ''}</section>
       <section class="coming"><h2>Still to come</h2>
-        <p>The Apocrypha, Valmiki’s older Ramayana, Buddhist, Jain and Sikh stories, Greek, Norse and Egyptian myths, creation stories from the Americas, Africa and the Pacific, and folktales like Beauty and the Beast. <a href="#about">How we choose</a></p></section></div>`;
+        <p>Beauty and the Beast, Cinderella and more folktales, Valmiki’s older Ramayana, Buddhist, Jain and Sikh stories, more Greek myths, Norse and Egyptian myths, and creation stories from the Americas, Africa and the Pacific. <a href="#about">How we choose</a></p></section></div>`;
   };
   window.viewBrowse = window.viewIdeas = window.viewPopular = window.viewValues = window.viewStart;
 
@@ -228,7 +296,7 @@
     const [key, name] = scriptureOf(s);
     return `<article class="story-page"><a class="back" href="#start">← Every story</a>
       <h1>${esc(s.title)}</h1>
-      <p class="where"><button type="button" class="inline" data-story-book="${key}">${name}</button> · ${esc(s.passage)} · Holy to ${esc(heldBy(s))} readers · ${esc(s.yearLabel)}</p>
+      <p class="where"><button type="button" class="inline" data-story-book="${key}">${name}</button> · ${esc(s.passage)} · ${esc(heldBy(s))} · ${esc(s.yearLabel)}</p>
       <section class="glance" aria-label="At a glance"><p class="big-age a${bandIndex(s)}">${ages(ageBand(s))}</p>
         <p>${glanceWarning(s)}</p><p><b>What it teaches:</b> ${esc(e.life_message)}</p></section>
       <section class="fnbox"><p class="eyebrow">Who comes out ahead</p><p>${esc(e.winners_losers)}</p></section>
