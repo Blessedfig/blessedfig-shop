@@ -45,7 +45,8 @@ const DRAFTS = {
   'r19-story-a': 'Round 19 winner, Stories within: the secret shelf at the library, THE FEW (Story Weaver Shadow)',
   'r21-world-a': 'Round 21 winner, World of Antigo: a December weeknight on the 1000 block of Third Avenue (World Builder Outer)',
   'r21-story-b': 'Round 21 winner, Stories within: SAME AGAIN, the bestseller at the post office (Story Weaver Shadow)',
-  'r23-world-b': 'Round 23 draft r23-world-b',
+  'r23-world-b': 'Round 23 winner, World of Antigo: the townsfolk mix in Christmas week, who is really out (World Builder Inner)',
+  'r23-story-a': 'Round 23 winner, Stories within: LAST SEEN, wishing someone well from a distance at Remington Lake on Christmas Eve (Story Weaver Shadow)',
 };
 const DRAFT_ON = (function () {
   const id = new URLSearchParams(location.search).get('draft');
