@@ -1917,6 +1917,7 @@ function glance(s) {
   const e = s.entry;
   if (!e) return '';
   return `<section class="glance" aria-label="At a glance">
+      ${ageNote(s)}
       ${pubOlder(s) ? `<p><b>${esc(s.pubrating.publisher)} rates it for older readers.</b> Go with the older age.</p>` : ''}
       <p>${glanceWarning(s)}${(e.understated || []).length ? ' Intensity may be understated.' : ''} <a href="#" data-jump=".agebox">More on content</a></p>
       ${e.life_message ? `<p><b>What it teaches:</b> ${esc(e.life_message)}</p>` : ''}</section>`;
