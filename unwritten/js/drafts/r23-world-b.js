@@ -19,7 +19,11 @@
 //   4. CHRISTMAS EVE (Thursday Dec 24, 2026): shops close early (3 pm, a norm, unverified), so the morning is busier
 //      and the afternoon empties; people who walk to work come home at three; families walk to church together for a
 //      4 pm, 7 pm or 10 pm service (norms, unverified) and walk home in the dark; some families arrive home from away
-//      in the afternoon with a bag; neighbours bring plates. CHRISTMAS DAY: shops shut, a morning service, visits.
+//      by car (it pulls up at the curb and stays) with a bag; neighbours bring plates. CHRISTMAS DAY: shops shut, a
+//      morning service, visits, the walk round the block after dinner.
+//   5. LIGHTS ON THE EAVES of about one house in three, dusk to bedtime, December to Twelfth Night.
+//  Fixed after judging (r23-world-b.md, "Fixed after judging"): the arrivals' cars and the eave lights are folded in
+//  from the other World draft (r23-world-a's curbOf, drawCar and drawEaves).
 //  No save data and no localStorage. Without the flag this file is never requested.
 //  ALL NEW TEXT IS A STAND-IN for Christian to rewrite, marked (Stand-in.) below and listed in r23-world-b.md.
 //  Households are invented; no house is anyone's, and no address is shown.
@@ -49,7 +53,8 @@ const DRAFT_R23_WORLD_B = (() => {
     morningWalkWinter: 0.5,
     browseRetWinter: [0.5, 0.88, 1],
     lunchRetWinter: 0.45,
-    // kids: home by the end of dusk in winter (civil twilight ends about 4:55 pm in late December at 45 N); teens 5:30
+    // kids: home by the end of dusk in winter (civil twilight ends about 4:55 pm in late December at 45 N: UNVERIFIED,
+    // an almanac figure from memory, not looked up this round; check before merging); teens 5:30
     darkKid: 16.95,
     darkTeen: 17.5,
     kidOff: [0.15, 0.55, 0.85, 1], // kids' and teens' outings on a day with no school (was 0.35, 0.8, 1)
@@ -99,9 +104,13 @@ const DRAFT_R23_WORLD_B = (() => {
     churchWalk: 110, // households within this walk of a church may walk to it
     churchEve: 0.42, // odds a household walks to a Christmas Eve service
     eveServices: [16, 19, 22], // a norm; each church's own page decides
-    arriveOdds: 0.1, // a house where someone arrives home from away (Dec 23 afternoon to evening, Dec 24 to 3 pm)
+    arriveOdds: 0.1, // a house where someone arrives home from away by car (Dec 23 2 to 7:30 pm, Dec 24 10 am to 5 pm)
     churchDay: 0.3, // Christmas morning service (9 or 10:30), households within a walk
     visitDay: 0.22, // Christmas Day: a household walks to another house in the afternoon
+    walkDay: 0.4, // Christmas Day: of the households not visiting, the walk round the block after dinner (2 to 4 pm)
+    walkDayKid: 0.5, // ...and the odds each kid of the house comes too
+    walkDayMin: [15, 30],
+    sledDay: 0.2, // Christmas Day: the hill (half the usual day off: the family is home, the presents are new)
   });
 
   // ------------------------------------------------------------------ the calendar
@@ -345,18 +354,19 @@ const DRAFT_R23_WORLD_B = (() => {
         big = M.filter(n => !kidish(role(n))),
         free = big.filter(n => !atWork(n));
       const slowest = L => L.reduce((a, b) => (b.rpace > a.rpace ? b : a), L[0]);
-      // arriving home from away (houses only): Dec 23 from 2 pm, Dec 24 until 3 pm. One grown-up, and a kid with them
+      // arriving home from away (houses only), by car: Dec 23 from 2 pm, Dec 24 from 10 am to 5 pm. One grown-up, and a kid with them
       const [m, d] = md();
       let arrive = null;
       if (!h.apt && m === 12 && (d === 23 || d === 24) && big.length && r() < K.arriveOdds) {
         const who = big.find(n => role(n) !== 'retiree') || null;
         if (who) {
-          const t = (d === 23 ? 14 + r() * 5.5 : 10 + r() * 4.5) * H;
+          const t = (d === 23 ? 14 + r() * 5.5 : 10 + r() * 7) * H; // the Eve: 10 am to 5 pm
           const kid = kids.length && r() < 0.6 ? kids[0] : null;
           const group = kid ? [who, kid] : [who];
           const lead = slowest(group);
           const O = arrival(lead, A, t, h);
           if (O) {
+            DAY.cars.push(O.car);
             add(lead, O);
             DAY.from.set(lead, O.end);
             group
@@ -387,15 +397,18 @@ const DRAFT_R23_WORLD_B = (() => {
       }
       // Christmas Day: a morning service for some, and an afternoon walk to another house for others
       if (xday) {
-        const c = nearestChurch(A);
-        if (c && r() < K.churchDay) {
+        const c = nearestChurch(A),
+          church = !!c && r() < K.churchDay;
+        if (church) {
           const at = r() < 0.5 ? 9 : 10.5,
             lead = slowest(M),
             walk = dist(A, RT.door(c)) * 1.3 * lead.rpace;
           const O = mk(lead, A, (at - 0.2) * H - walk, [c], [H + r() * 300], 'day');
           add(lead, O);
           M.filter(n => n !== lead).forEach((n, i) => add(n, follow(n, lead, O, i + 1, 'day')));
-        } else if (r() < K.visitDay) {
+        }
+        let visiting = false;
+        if (!church && r() < K.visitDay) {
           const L = housesNear(A, 8, 60, h.home);
           if (L.length) {
             const b = L[Math.floor(r() * L.length)],
@@ -405,7 +418,26 @@ const DRAFT_R23_WORLD_B = (() => {
               const O = mk(lead, A, (13 + r() * 2) * H, [b], [(1.5 + r() * 1.5) * H], 'visit');
               add(lead, O);
               group.filter(n => n !== lead).forEach((n, i) => add(n, follow(n, lead, O, i + 1, 'visit')));
+              visiting = true;
             }
+          }
+        }
+        // the walk after Christmas dinner (dinner in the early afternoon, a norm): the grown-ups, and some of the kids,
+        // round the block and home before dark, along the sidewalk past two other houses, 15 to 30 minutes with stops
+        // (a word with a neighbour out front, a look at somebody's new sled), as r19-world-a's morning walk
+        if (!visiting && r() < K.walkDay) {
+          const L = housesNear(A, 15, 45, h.home),
+            pts = [];
+          for (let k = 0; k < 2 && L.length; k++) {
+            const cb = curbOf(RT.door(L[Math.floor(r() * L.length)]));
+            if (cb && !pts.some(p => p[0] === cb.walkFrom[0] && p[1] === cb.walkFrom[1])) pts.push(cb.walkFrom);
+          }
+          const group = big.filter(n => !atWork(n)).concat(kids.filter(() => r() < K.walkDayKid));
+          if (pts.length && group.some(n => !kidish(role(n)))) {
+            const lead = slowest(group);
+            const O = loopWalk(lead, A, pts, (14 + r() * 1.5) * H, K.walkDayMin[0] + r() * (K.walkDayMin[1] - K.walkDayMin[0]));
+            add(lead, O);
+            group.filter(n => n !== lead).forEach((n, i) => add(n, follow(n, lead, O, i + 1, 'walk')));
           }
         }
       }
@@ -427,24 +459,74 @@ const DRAFT_R23_WORLD_B = (() => {
     }
     return DAY;
   }
-  // arriving home: from the curb (the edge of the street nearest the door) up to the door, with a bag; then home
-  function arrival(n, A, t0, h) {
-    let C = null;
-    for (let r = 2; r <= 9 && !C; r++)
-      for (let dy = -r; dy <= r && !C; dy++)
-        for (let dx = -r; dx <= r && !C; dx++) {
-          if (Math.abs(dx) + Math.abs(dy) !== r) continue;
-          const x = A[0] + dx,
-            y = A[1] + dy,
-            c = RT.cost(x, y);
-          if (c !== 1 && c !== 3) continue;
-          if ([[1, 0], [-1, 0], [0, 1], [0, -1]].some(([a, b]) => RT.cost(x + a, y + b) === 4)) C = [x, y];
+  // arriving home: a car pulls up at the curb in front of the house, they get out and walk up to the door with a bag;
+  // the car stays at the curb (daytime and evening parking is legal; Antigo's winter ban is 2:30 to 7 am) until it is
+  // moved round to the garage late in the evening. The curb and the car are folded in from the other World draft
+  // (r23-world-a's curbOf and drawCar, drawn with the game's own car images).
+  function curbOf(d) {
+    if (!d || typeof ROADS === 'undefined') return null;
+    let best = null;
+    for (const [dx, dy] of [[0, 1], [0, -1], [1, 0], [-1, 0]]) {
+      for (let k = 1; k <= 9; k++) {
+        const x = d[0] + dx * k,
+          y = d[1] + dy * k,
+          c = RT.cost(x, y);
+        if (c === 0) break;
+        if (c === 4) {
+          if (!best || k < best.k) best = { k, x, y, dx, dy, side: [x - dx, y - dy] };
+          break;
         }
-    if (!C) return null;
+      }
+    }
+    if (!best || best.k < 2 || RT.cost(best.side[0], best.side[1]) === 4) return null;
+    // the road's centre line near that cell, in metres
+    const px = (best.x + 0.5) * 4,
+      py = (best.y + 0.5) * 4;
+    let bl = null;
+    for (const r of ROADS) {
+      if (r.major) continue;
+      for (let i = 1; i < r.P.length; i++) {
+        const [ax, ay] = r.P[i - 1],
+          [bx, by] = r.P[i],
+          vx = bx - ax,
+          vy = by - ay,
+          L2 = vx * vx + vy * vy || 1,
+          t = Math.max(0, Math.min(1, ((px - ax) * vx + (py - ay) * vy) / L2)),
+          qx = ax + vx * t,
+          qy = ay + vy * t,
+          dd = Math.hypot(qx - px, qy - py);
+        if (dd < 14 && (!bl || dd < bl.dd)) bl = { dd, qx, qy, ux: vx / Math.sqrt(L2), uy: vy / Math.sqrt(L2), w: r.w };
+      }
+    }
+    if (!bl) return null;
+    // parked on the house's side, heading so the curb is on its right, tight to the curb
+    const hx = (d[0] + 0.5) * 4 - bl.qx,
+      hy = (d[1] + 0.5) * 4 - bl.qy;
+    let ux = bl.ux,
+      uy = bl.uy;
+    if (-uy * hx + ux * hy < 0) {
+      ux = -ux;
+      uy = -uy;
+    }
+    const off = Math.max(2.2, bl.w / 2 - 1.1); // a car is 1.9 m wide: about 15 cm off the curb
+    const cx = bl.qx - uy * off,
+      cy = bl.qy + ux * off;
+    // a little along the curb, so the car is beside the walk, not across the driveway
+    return { x: cx + ux * 3, y: cy + uy * 3, h: Math.atan2(uy, ux), ux, uy, walkFrom: best.side };
+  }
+  const CAR_IN = 9, // seconds driving in, slowing
+    CAR_OUT = 4; // seconds after the car stops before the first door opens
+  function arrival(n, A, t0, h) {
+    const cb = curbOf(A);
+    if (!cb) return null;
+    const r = rng(hash(h.id, RT.day * 97 + 5));
+    const C = cb.walkFrom;
     const dur = dist(C, A) * 1.3 * n.rpace + 6;
     const O = mkOne(n, t0, dur, A, () => path(C, A), 'arrive');
     O.mine = 1;
     O.curb = C;
+    // the car: in at t0 - CAR_OUT, and round to the garage between 11:30 pm and midnight
+    O.car = { x: cb.x, y: cb.y, h: cb.h, ux: cb.ux, uy: cb.uy, ci: Math.floor(r() * 9), at: t0 - CAR_OUT, away: (23.5 + r() * 0.4) * H, curb: C, door: A };
     return O;
   }
 
@@ -523,9 +605,9 @@ const DRAFT_R23_WORLD_B = (() => {
         // after school, the hour before dark; a day off, the daytime
         const lo = school ? 15.6 : sun ? 12.5 : 10,
           hi = darkFor(rl),
-          half = sun ? 0.5 : 1;
+          half = sun || xday ? 0.5 : 1; // Sunday and Christmas Day: half the yard and the friend's house
         // the hill (winter days off, within a walk)
-        if (!school && winter() && !sun && r() < K.sledOff) {
+        if (!school && winter() && !sun && r() < (xday ? K.sledDay : K.sledOff)) {
           const t0 = (12.5 + r() * 2.5) * H;
           want.push(sled(n, A, t0, r));
         }
@@ -610,6 +692,40 @@ const DRAFT_R23_WORLD_B = (() => {
     for (const o of want) addIf(o);
     out.sort((a, c) => a.T[0] - c.T[0]);
     return out;
+  }
+  // a walk round the block: out past each point (sidewalk cells) and home, stopping now and then on the sidewalk
+  function loopWalk(n, A, pts, t0, mins) {
+    const stops = [A].concat(pts, [A]);
+    let cells = 0;
+    for (let i = 1; i < stops.length; i++) cells += dist(stops[i - 1], stops[i]);
+    const dur = Math.max(mins * 60, cells * 1.4 * n.rpace + 10);
+    const seed = n.seed;
+    const O = mkOne(n, t0, dur, A, () => {
+      let P = [A];
+      for (let i = 1; i < stops.length; i++) {
+        const q = path(stops[i - 1], stops[i]);
+        if (!q || q.length < 2) return [];
+        P = P.concat(q.slice(1));
+      }
+      const extra = Math.floor(dur / n.rpace) - (P.length - 1);
+      if (extra <= 0) return P;
+      const rr = rng(hash(seed, RT.day * 13 + 25)),
+        at = [];
+      for (let k = 0; k < 5; k++) {
+        const i = 3 + Math.floor(rr() * Math.max(1, P.length - 6));
+        if (i < P.length - 1 && RT.cost(P[i][0], P[i][1]) === 1) at.push(i);
+      }
+      if (!at.length) at.push(Math.floor(P.length / 2));
+      const per = Math.floor(extra / at.length),
+        L = [];
+      for (let i = 0; i < P.length; i++) {
+        L.push(P[i]);
+        for (const j of at) if (j === i) for (let k = 0; k < per; k++) L.push(P[i].slice());
+      }
+      return L;
+    }, 'walk');
+    O.mine = 1;
+    return O;
   }
   // the yard: out of the door, a while in front of the house, and in again
   function yard(n, A, t0, mins, r, rad) {
@@ -898,7 +1014,7 @@ const DRAFT_R23_WORLD_B = (() => {
     }
     if (!o) return next(p);
     // a dog walker's dog stays home for church, the library, a plate, supper, the shops, arriving home
-    if (p.n.fl === 3 && !/^(front|yard)$/.test(o.r23)) {
+    if (p.n.fl === 3 && !/^(front|yard|walk)$/.test(o.r23)) {
       tfLook(p.n); // the look is kept as it was
       p.n.fl = 9;
       try {
@@ -954,6 +1070,167 @@ const DRAFT_R23_WORLD_B = (() => {
     }
     return r;
   }
+
+  // ------------------------------------------------------------------ the arrivals' cars, and lights on the eaves
+  // Both folded in from the other World draft (r23-world-a: drawCar and drawEaves), drawn the same way.
+  // A car where it is at second s: easing in to the curb over CAR_IN seconds, parked, then away along the street.
+  function carAt(c, s) {
+    const a = c.at;
+    if (s < a - CAR_IN || s > c.away + 20) return null;
+    let x = c.x,
+      y = c.y;
+    if (s < a) {
+      const u = (a - s) / CAR_IN,
+        e = u * u;
+      x -= c.ux * 24 * e;
+      y -= c.uy * 24 * e;
+    } else if (s > c.away) {
+      const u = (s - c.away) / 20,
+        e = u * u;
+      x += c.ux * 72 * e;
+      y += c.uy * 72 * e;
+    }
+    return { x, y, h: c.h, ci: c.ci };
+  }
+  function drawCar(c) {
+    const im = carImg(c.ci);
+    const X = (c.x / 4 - camX) * T,
+      Y = (c.y / 4 - camY) * T;
+    if (X < -60 || X > SW + 60 || Y < -60 || Y > SH + 60) return;
+    ctx.save();
+    ctx.translate(Math.round(X), Math.round(Y));
+    ctx.rotate(c.h);
+    ctx.fillStyle = 'rgba(0,0,0,.25)';
+    ctx.fillRect(-im.width / 2 + 2, -im.height / 2 + 2, im.width, im.height);
+    ctx.drawImage(im, -im.width / 2, -im.height / 2);
+    ctx.restore();
+  }
+  if (typeof drawStreets === 'function' && typeof carImg === 'function')
+    extend('drawStreets', function (next) {
+      next();
+      if (!installed || typeof mode === 'undefined' || mode !== 'walk' || !DAY || DAY.day !== RT.day) return;
+      try {
+        const s = RT.sec;
+        for (const c of DAY.cars) {
+          const p = carAt(c, s);
+          if (p) drawCar(p);
+        }
+      } catch (e) {
+        note(e);
+      }
+    });
+  // strings of lights on the eaves: about one house in three, December to Twelfth Night (Jan 6), dusk to bedtime
+  // (11 pm; 1 am on Christmas Eve). Hung over the house's lower windows. 1994 rules: a 1 px ink wire, 2 px bulbs in
+  // flat colours, a soft glow only once it is properly dark.
+  function eavesOn(b) {
+    return hash(hash(b.id, 2312), 7151) % 3 === 0;
+  }
+  let BG = null;
+  function nearHouses(x, y, fn) {
+    if (!BG) {
+      BG = new Map();
+      for (const b of BLD) {
+        if (b.type !== 'house' || b.gone || b.pxMin === undefined) continue;
+        for (let gy = Math.floor(b.pyMin / 16); gy <= Math.floor(b.pyMax / 16); gy++)
+          for (let gx = Math.floor(b.pxMin / 16); gx <= Math.floor(b.pxMax / 16); gx++) {
+            const k = gy * 1000 + gx;
+            (BG.get(k) || BG.set(k, []).get(k)).push(b);
+          }
+      }
+    }
+    const L = BG.get(Math.floor(y / 16) * 1000 + Math.floor(x / 16));
+    if (L) for (const b of L) fn(b);
+  }
+  function drawEaves(lit) {
+    const [m, d] = md(),
+      h = RT.sec / H;
+    if (!(m === 12 || (m === 1 && d <= 6))) return;
+    if (m === 12 && d === 24 ? h >= 1 && h < 16 : h >= 23 || h < 16) return;
+    const sc = ctx.canvas.width / SW;
+    const byB = new Map();
+    for (const q of lit) {
+      const X = q[0] / sc + camX * T,
+        Y = q[1] / sc + camY * T;
+      const cx = X / T,
+        cy = Y / T;
+      let b = null;
+      nearHouses(cx, cy, k => {
+        if (!b && cx >= k.pxMin && cx <= k.pxMax && cy >= k.pyMin - 2 && cy <= k.pyMax + 0.2) b = k;
+      });
+      if (b && eavesOn(b)) (byB.get(b) || byB.set(b, []).get(b)).push(Y);
+    }
+    if (!byB.size) return;
+    const a = Math.min(1, (SKY.d - 0.15) / 0.4);
+    ctx.save();
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.scale(sc, sc);
+    const COLS = ['#ff4a3a', '#3aff6a', '#4a8aff', '#ffc040', '#ff70d0'];
+    for (const [b, Ys] of byB) {
+      const base = b.pyMax * T,
+        low = Ys.filter(Y => base - Y < 34);
+      if (!low.length) continue;
+      const top = Math.min(...low) - 5;
+      const xa = Math.round((b.pxMin - camX) * T) + 3,
+        xb = Math.round((b.pxMax - camX) * T) - 3,
+        y = Math.round(top - camY * T);
+      if (xb - xa < 12) continue;
+      const set = hash(b.id, 2313) % 3; // all colours, all warm white, or red and green
+      ctx.globalCompositeOperation = 'source-over';
+      ctx.globalAlpha = 1;
+      ctx.fillStyle = INK;
+      for (let x = xa; x <= xb; x++) ctx.fillRect(x, y + ((x - xa) % 8 < 4 ? 0 : 1), 1, 1);
+      ctx.globalCompositeOperation = 'lighter';
+      let i = 0;
+      for (let x = xa + 2; x <= xb - 1; x += 4, i++) {
+        ctx.globalAlpha = a;
+        ctx.fillStyle = set === 1 ? '#ffe0a0' : set === 2 ? (i % 2 ? '#ff4a3a' : '#3aff6a') : COLS[i % COLS.length];
+        ctx.fillRect(x, y + 1, 2, 2);
+        ctx.globalAlpha = a * 0.35;
+        ctx.fillRect(x - 1, y, 4, 4);
+      }
+    }
+    ctx.restore();
+  }
+  if (typeof drawNight === 'function')
+    extend('drawNight', function (next) {
+      let lit = null;
+      try {
+        if (installed && typeof mode !== 'undefined' && mode === 'walk' && typeof SKY !== 'undefined' && SKY.d > 0.15) lit = SKY.lit.slice();
+      } catch (e) {
+        note(e);
+      }
+      next();
+      if (!lit) return;
+      try {
+        drawEaves(lit);
+        carLights();
+      } catch (e) {
+        note(e);
+      }
+    });
+  // headlights on an arriving car while it moves, after dark (as the game's own traffic has them)
+  function carLights() {
+    if (!DAY || DAY.day !== RT.day || typeof glowImg !== 'function') return;
+    const s = RT.sec,
+      sc = ctx.canvas.width / SW;
+    ctx.save();
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.scale(sc, sc);
+    ctx.globalCompositeOperation = 'lighter';
+    ctx.globalAlpha = Math.min(1, (SKY.d - 0.15) / 0.4);
+    for (const c of DAY.cars) {
+      if (!(s >= c.at - CAR_IN && s < c.at) && !(s > c.away && s < c.away + 20)) continue;
+      const p = carAt(c, s),
+        X = (p.x / 4 - camX) * T,
+        Y = (p.y / 4 - camY) * T;
+      if (X < -60 || X > SW + 60 || Y < -60 || Y > SH + 60) continue;
+      ctx.drawImage(glowImg(30, 'rgba(255,240,200,A)'), X + c.ux * 34 - 30, Y + c.uy * 34 - 30);
+      ctx.drawImage(glowImg(6, 'rgba(255,40,30,A)'), X - c.ux * 19 - 6, Y - c.uy * 19 - 6);
+    }
+    ctx.restore();
+  }
+  D.cars = () => (DAY ? DAY.cars.slice() : []);
+  D.eavesOn = eavesOn;
 
   // ------------------------------------------------------------------ what they say: one line of their own day
   // Each keeps the game's own first line (hello, and where you are) and puts one line after it, as r19-world-a does.
@@ -1035,7 +1312,9 @@ const DRAFT_R23_WORLD_B = (() => {
         return out ? null : 'We closed at three. Everybody who forgot something came in at five to.'; // (Stand-in.)
       case 'arrive':
         if (kidish(rl)) return 'We\'re here! I saw the window from the car. Grandma put the candles in.'; // (Stand-in.)
-        return 'Four hours up 45 after work. The porch light was on in the middle of the afternoon.'; // (Stand-in.)
+        return t < 16.3
+          ? 'Four hours up 45 after work. The porch light was on in the middle of the afternoon.' // (Stand-in.)
+          : 'Four hours up 45. You could see the lights on the eaves from the corner. That\'s how you know you\'re home.'; // (Stand-in.)
       case 'eve':
         if (out) {
           if (kid) return 'We have to sit still the whole time. Then we can open one present. Just one.'; // (Stand-in.)
@@ -1049,6 +1328,10 @@ const DRAFT_R23_WORLD_B = (() => {
       case 'day':
         if (kid) return out ? 'I got a sled. I can\'t use it till after church.' : 'Now I can use my sled.'; // (Stand-in.)
         return out ? 'Christmas morning service. Half the coats in there are new.' : null; // (Stand-in.)
+      case 'walk':
+        if (kid) return out ? 'We have to go around the block. Everybody has to. Even Grandpa.' : 'My cheeks are frozen. Now I can have pie.'; // (Stand-in.)
+        if (teen) return 'They make us walk after dinner. I don\'t mind. Don\'t tell them.'; // (Stand-in.)
+        return out ? 'Dinner at one, and by three somebody says let\'s walk it off. Nobody wants to. Everybody goes.' : 'Once around and the house smells like the turkey all over again when you come in.'; // (Stand-in.)
       case 'visit':
         if (kid) return out ? 'We\'re going to my cousins\'. They got the same sled as me.' : null; // (Stand-in.)
         return out ? 'The dishes are already done. We do them before we go so we can stay longer.' : null; // (Stand-in.)
@@ -1066,7 +1349,7 @@ const DRAFT_R23_WORLD_B = (() => {
     PEND = m;
     try {
       const a = m ? tfLook(n).age : '';
-      PENDN = a === 'kid' ? 'Kid' : a === 'teen' ? 'Teen' : 'Neighbor';
+      PENDN = a === 'kid' ? 'Kid' : a === 'teen' ? 'Teen' : stateOf(n) && stateOf(n).r23 === 'arrive' ? 'Home from Away' : 'Neighbor';
     } catch (e) {
       PENDN = null;
     }
