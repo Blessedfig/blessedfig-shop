@@ -312,6 +312,8 @@ function applyRealign(d, a) {
       if (!s.warning) s.warning = AD[k].replace(/ \(see entry\)$/, '') + '.';
     }
     if (OL[k]) s._ol = OL[k];
+    if (a.ages && a.ages[k]) s.age_checked = a.ages[k]; // [band, why]: never shown younger (scripts/manga_ages.py)
+    if (a.age_unset && a.age_unset[k]) s.age_unset = a.age_unset[k]; // why no age can be given yet
   });
   d.series.forEach(s => {
     const e = s.entry,
@@ -911,7 +913,9 @@ const bandOf = sc =>
 function ageBand(s) {
   if (!s.entry) return null;
   if (isAdult(s)) return '18+';
-  const content = s.entry.content || [],
+  if (s.age_unset) return null;
+  // Some older reviews name the category "Sexuality and romance (incl. fan service, ...)".
+  const content = (s.entry.content || []).map(c => ({ ...c, category: c.category.split(' (')[0] })),
     sc = {};
   content.forEach(c => (sc[c.category] = counted(c)));
   let i = BANDS.indexOf(bandOf(sc));
@@ -932,7 +936,10 @@ function ageBand(s) {
   const b = BANDS[i],
     f = s.band_floor && s.band_floor.band; // minimum from strong reader tags (gore, psychosexual, horror...)
   s._floorUp = !!(f && BANDS.indexOf(f) > i);
-  return s._floorUp ? f : b;
+  const age = s._floorUp ? f : b,
+    k = s.age_checked && s.age_checked[0];
+  s._checkedUp = !!(k && BANDS.indexOf(k) > BANDS.indexOf(age));
+  return s._checkedUp ? k : age;
 }
 const floorRaised = s => !!(ageBand(s) && s._floorUp);
 const AGES = [
@@ -943,9 +950,19 @@ const AGES = [
   ['16 or 17', '16+'],
   ['18 or older', '18+'],
 ];
+// Too little is known to give an age (scripts/manga_ages.py): the page says so and the younger filters leave it out.
+const ageUnset = s => !!(s.entry && s.age_unset && !isAdult(s));
+const ageNote = s =>
+  ageUnset(s)
+    ? `<p><strong>We can't give this one an age yet.</strong> ${esc(s.age_unset)} Please look into it before handing it to a younger reader.</p>`
+    : ageBand(s) && s._checkedUp
+      ? `<p><strong>Raised to ${esc(ageBand(s))} after a second look.</strong> ${esc(s.age_checked[1])}</p>`
+      : '';
 const bandChip = s => {
   const b = ageBand(s);
+  if (ageUnset(s)) return `<span class="chip" style="font-weight:700" title="${esc(s.age_unset)}">Age not established</span>`;
   if (!b) return '';
+  if (s._checkedUp) return `<span class="chip" style="font-weight:700" title="${esc('Raised after a second look at this review. ' + s.age_checked[1])}">Ages ${b}</span>`;
   const w = writtenFor(s);
   if (w && BANDS.indexOf(w) > BANDS.indexOf(b))
     return `<span class="chip" style="font-weight:700" title="The youngest readers this book is written for. Its content alone would suit ages ${esc(b)}.">Ages ${w}</span><span class="chip" title="Suggested from the mature content scores, not a publisher rating">Content alone: ${b}</span>`;
@@ -956,6 +973,7 @@ const BAND_AGE = { '7+': 7, '10+': 10, '13+': 13, '16+': 16, '18+': 18 };
 // (window.writtenFor in classics-guide/family.js and school-guide/school.js): Pride and Prejudice has little mature content but is not a read-aloud.
 const writtenFor = s => (typeof window.writtenFor === 'function' && window.writtenFor(s)) || null;
 const suitsBand = (s, band) =>
+  (!ageUnset(s) || band === '18+') &&
   BANDS.indexOf(ageBand(s)) <= BANDS.indexOf(band) &&
   (!s.pubrating || s.pubrating.min_age <= BAND_AGE[band]) &&
   (!writtenFor(s) || BANDS.indexOf(writtenFor(s)) <= BANDS.indexOf(band));
@@ -1026,7 +1044,7 @@ function startList() {
 function card(s, fit) {
   const b = ageBand(s),
     older = pubOlder(s);
-  const sub = [GRADE_TEXT[fit.g][0], (s.genres || []).slice(0, 2).join(', '), b && `Ages ${b}`]
+  const sub = [GRADE_TEXT[fit.g][0], (s.genres || []).slice(0, 2).join(', '), b ? `Ages ${b}` : ageUnset(s) && 'Age not established']
     .filter(Boolean)
     .map(esc)
     .join(' · ');
@@ -1899,6 +1917,7 @@ function glance(s) {
   const e = s.entry;
   if (!e) return '';
   return `<section class="glance" aria-label="At a glance">
+      ${ageNote(s)}
       ${pubOlder(s) ? `<p><b>${esc(s.pubrating.publisher)} rates it for older readers.</b> Go with the older age.</p>` : ''}
       <p>${glanceWarning(s)}${(e.understated || []).length ? ' Intensity may be understated.' : ''} <a href="#" data-jump=".agebox">More on content</a></p>
       ${e.life_message ? `<p><b>What it teaches:</b> ${esc(e.life_message)}</p>` : ''}</section>`;
@@ -1953,7 +1972,7 @@ function viewSeries(s) {
       <p>${fit ? `<b>${GRADE_TEXT[fit.g][0]}.</b> ${esc(GRADE_TEXT[fit.g][1])}.${fit.range ? ` Christian traditions range ${fit.range}.` : ''}${fit.prov ? ' Provisional grade.' : ''}` : p ? 'This tradition has not been graded for this ' + WORD.item + ' yet.' : 'You do not need to pick a tradition. Everything above describes this ' + WORD.item + ' the same way for every reader. Pick one only if you want a grade from your family\u2019s point of view, or <a href="#" data-open="How every tradition grades it">see how all ' + e.frames.length + ' traditions grade it</a>.'}</p></div>
       ${fit ? `<div class="why vwhy"><span><b>What fits your tradition:</b> ${esc(fit.f.aligns)}</span><span><b>What may concern:</b> ${esc(fit.f.concerns)}</span></div>` : ''}</section>
       <section class="agebox" aria-label="Age and content"><p class="chips"><span class="eyebrow" style="align-self:center;margin-right:4px">Age and content</span>${bandChip(s)}${pubChip(s)}${mcChip(s)}${confChip(s)}</p>
-      ${contentNotes(e)}<p>${pubLine(s)}</p></section>`;
+      ${ageNote(s)}${contentNotes(e)}<p>${pubLine(s)}</p></section>`;
   }
   h += topicBox(s);
   h += previewBlock(s);
