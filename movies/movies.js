@@ -3,7 +3,7 @@
   'use strict';
   const $ = id => document.getElementById(id);
 
-  const GENRES = ['romantic-comedies', 'family-and-animation'];
+  const GENRES = ['romantic-comedies', 'family-and-animation', 'comedy'];
   const SORTS = [
     ['Most tickets sold', (a, b) => a.rank - b.rank],
     ['Critics liked it most', (a, b) => (b.critics ?? -1) - (a.critics ?? -1)],
@@ -69,7 +69,7 @@
     const money = n => (n >= 100 ? Math.round(n) : Number(n.toFixed(1)));
     const rows = [
       ['Tickets', `${film.tickets} million`],
-      ['US and Canada', `$${money(film.gross)} million`],
+      ['US and Canada', film.gross && `$${money(film.gross)} million`],
       ['Worldwide', film.world && `$${money(film.world)} million`],
       ['Critics', film.critics !== undefined && `${film.critics}%`],
       ['Opening crowd', film.cinemascore && film.cinemascore.replace('-', ' minus').replace('+', ' plus')],

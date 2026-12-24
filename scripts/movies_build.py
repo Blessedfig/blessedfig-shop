@@ -35,7 +35,7 @@ def tickets(row):
 
 def ranked(source):
     marks = {f['title']: f for f in source['films']}
-    chart = sorted(source['chart'], key=tickets, reverse=True)[:TOP]
+    chart = sorted(source['chart'], key=lambda row: (-tickets(row), -(row[2] or 0)))[:TOP]
     missing = [row[0] for row in chart if row[0] not in marks]
     if missing:
         raise SystemExit(f'{source["slug"]}: no marks for {missing}')
@@ -51,7 +51,7 @@ def ranked(source):
                 'rank': rank,
                 **film,
                 'year': year,
-                'gross': gross,
+                **({'gross': gross} if gross else {}),
                 'tickets': round(tickets(row), 1),
                 **({'world': rest[0]} if rest and rest[0] else {}),
             }
