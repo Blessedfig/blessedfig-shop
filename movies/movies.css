@@ -137,7 +137,7 @@
 .facts {
   margin: 0;
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-columns: fit-content(52%) minmax(0, 1fr);
   gap: 3px 12px;
   align-content: start;
   font-size: 0.95rem;
