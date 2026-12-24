@@ -77,6 +77,17 @@ When a category mixes these, record the one that fits its strongest moments.
 4. **Floors still hold**: a title flagged adult (sexual content involving minors, explicit sex, or a pornographic
    rating) is 18+, and the floor from strong reader tags (gore, psychosexual horror and the like) still applies.
 
+5. **The age readers see** is the oldest of three:
+   - the content age from steps 1 to 4;
+   - **who it is made for**: the youngest band that is the title's real audience and can follow it, whatever its
+     content (`scripts/ages/written_for.json`). Walden has nothing mature in it and is not a read-aloud. A gentle
+     family film is 7+ even when its leads are grown-ups. Poems, speeches and songs for everyone have no line there.
+     When two readers disagree, use the younger band;
+   - **the publisher's minimum age**, as one of our bands (PG-13 and TV-14 are 13+, 15+ is 16+, R and TV-MA are 16+).
+
+   Badges, filters and the Book Guide all use this age (`shownAge()` in `guide-app/app.js`, `shown_age()` in
+   `scripts/catalog_build.py`; keep the two the same). Missing evidence never lowers it.
+
 Titles reviewed before Dec 10, 2026 have no `shown` or `purpose` yet. For them the old rule applies, which is the same
 as treating every category as `dwelt` with no purpose step.
 

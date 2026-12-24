@@ -607,7 +607,7 @@
         }
       });
       if (P.band) {
-        if (BANDS.indexOf(ageBand(s)) > BANDS.indexOf(P.band) && !P.hide) pen += 10;
+        if (BANDS.indexOf(shownAge(s)) > BANDS.indexOf(P.band) && !P.hide) pen += 10;
         if (s.pubrating && s.pubrating.min_age > BAND_AGE[P.band]) {
           if (P.pubHide) out = out || `${s.pubrating.publisher} rates it ${s.pubrating.rating}`;
           else {

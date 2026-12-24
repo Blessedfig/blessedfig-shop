@@ -52,6 +52,9 @@ if _opt('--out'):
 CG.mkdir(exist_ok=True)
 CACHE = ROOT / 'scripts' / 'classics' / 'olcache.json'
 OFFLINE = '--offline' in sys.argv
+# The youngest readers each title is made for, apart from how mature its content is: {slug: band}. A title with no line
+# (poems, speeches) goes by its content alone. The rule is section 4 of scripts/codebook/age-rule.md.
+WRITTEN_FOR = json.loads((ROOT / 'scripts' / 'ages' / 'written_for.json').read_text(encoding='utf-8'))
 # Pictures for titles Open Library has no cover for (films, carols...): {slug: {url, credit, page}}. Deleting a line
 # takes that picture off the site at the next build.
 PICTURES = json.loads((ROOT / _opt('--pictures')).read_text(encoding='utf-8')) if _opt('--pictures') else {}
@@ -391,6 +394,7 @@ def main():
                 'ol': ol.get('key'),
                 'wiki': next((s for s in e.get('sources', []) if 'wikipedia.org' in s), None),
                 'grades': GRADES.get(e['slug']),
+                'written_for': WRITTEN_FOR.get(e['slug']),
                 **({'picture': [picture['credit'], picture['page']]} if picture else {}),
                 'kind': e.get('kind') or e['_kind'],
             }

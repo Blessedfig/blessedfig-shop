@@ -105,6 +105,21 @@ def age_band(s):
     return BANDS[i]
 
 
+# A publisher's minimum age, as one of our bands: its 15+ is our 16+, a PG-13 or TV-14 is our 13+.
+PUB_BANDS = [(17.5, '18+'), (15, '16+'), (11, '13+'), (9, '10+'), (0, '7+')]
+
+
+def shown_age(s):
+    """The age readers see: the oldest of the content age, who the title is made for, and the publisher's minimum
+    age. The same as shownAge() in guide-app/app.js."""
+    b = age_band(s)
+    if not b:
+        return b
+    pub = s.get('pubrating')
+    pub_band = next(p for age, p in PUB_BANDS if pub['min_age'] >= age) if pub else None
+    return max((x for x in (b, s.get('written_for'), pub_band) if x), key=BANDS.index)
+
+
 def apply_realign(data, folder):
     """The same corrections the guide page applies on load (applyRealign in guide-app/app.js): dropped titles,
     replacement write-ups and adult flags. Without them this list would disagree with the guide on ages."""
@@ -191,7 +206,7 @@ def main():
                     'title': s.get('title') or '',
                     'author': authors(s),
                     'year': str(s.get('yearLabel') or s.get('year') or ''),
-                    'band': age_band(s),
+                    'band': shown_age(s),
                     'teaches': (e.get('life_message') or '')[:220],
                     'reviewed': 'yes' if e else 'no',
                     'cover': s.get('cover') or '',
