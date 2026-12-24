@@ -756,8 +756,9 @@ function roomWindow(Fm, x, y) {
   const X = x * 24,
     Y = y * 24;
   qp('#2a2226', X, Y, 24, 24);
-  qp('#9ab8d0', X + 2, Y + 3, 20, 14);
-  qp('rgba(255,255,255,.35)', X + 4, Y + 4, 3, 12);
+  const night = typeof SKY !== 'undefined' && SKY.d > 0.5; // night glass (round 23)
+  qp(night ? '#1e2a44' : '#9ab8d0', X + 2, Y + 3, 20, 14);
+  qp(night ? 'rgba(255,255,255,.12)' : 'rgba(255,255,255,.35)', X + 4, Y + 4, 3, 12);
   qp('#3a3036', X, Y + 18, 24, 6);
 }
 const ROOM_SPINE = ['#c84a3a', '#3a6ab8', '#e8c048', '#4a9a5a', '#d8d0c0', '#7a3a7a', '#e08a3a', '#2a8a8a'];
