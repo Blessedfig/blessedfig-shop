@@ -1,0 +1,12 @@
+# Holy Books and Old Stories: working notes
+
+Christian asked for this guide on Dec 24, 2026: the holy books of different cultures and the old cultural tales, one story at a time, on the same scale as the other guides.
+
+- `entries/*.json` holds the reviews, in the format in `scripts/classics/README.md` without `G`, `F` or `talk`: **this guide gives no letter grades**. Ids run from 970001.
+- Fields of its own: `book` (which holy book or cycle), `passage`, `traditions` (who holds it holy), `kinds` (the kind of story, a key of `KINDS` in `story-guide/stories.js`), `form` (`scripture`), `readings` (`{who, text}`, how different people read it) and `year_label`.
+- `evidence/*.json` says why each for or against tag is there. Every quote from the King James Bible, the Book of Mormon and Ganguli's Mahabharata was checked word for word by a script. The Quran translation used for checking is under copyright, so Quran notes give the verse and no quote.
+- The `readings` were written from general knowledge and have no sources yet. The page says so. Add sources before launch.
+- Scores follow `scripts/codebook/age-rule.md`. A story that only shows women being mistreated "explores" feminism; tag it "Critiqued" only when the story itself argues against it.
+- A whole book gets an age only once 25 of its stories are reviewed (`ENOUGH` in `stories.js`), so books with few reviews aren't compared.
+- Topics are in `scripts/topics/story.json`. Build: `scripts/build.sh story`, then `scripts/build.sh topics`.
+- Before it goes live: take `noindex` out of `story-guide/index.html`, then add the guide to `SITES` and `jobs` in `scripts/sitefamily.py`, `books/index.html`, the home page and `sitemap.xml`. The shared book search, map and ideas pages expect letter grades, so check them before adding it there.
