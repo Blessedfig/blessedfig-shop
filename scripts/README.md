@@ -30,6 +30,7 @@ a change there reaches every guide with no build step (see [guide-app/README.md]
 | `technopuritan.py` | An estimated Techno-Puritan grade for every graded series |
 | `manga_evidence.py` | The evidence for each manga's philosophy tags, from `manga/evidence/`: lists what is missing and checks what is written |
 | `manga_lens_fixes.py` | Per-series lens corrections from `manga/lens_fixes.json` and the evidence, run after the realign merge |
+| `manga_ages.py` | Ages raised, or marked not established, after a second look, from `manga/ages.json` |
 | `guide_slim.py` | Small first-load copies of the manga and Christmas catalogs, and one write-up file per title |
 | `manga_cast.py`, `manga_creators.py` | The "Who's who" cast lists, and the creator's own words shown beside the grades |
 | `manga_reorder/` | The reorder list by tradition, for ordering stock from direct suppliers |

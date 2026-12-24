@@ -85,8 +85,11 @@ def age_band(s):
         return ''
     if is_adult(s):
         return '18+'
-    content = e.get('content') or []
-    sc = {c.get('category'): counted(c) for c in content}
+    if s.get('age_unset'):
+        return ''
+    # some older reviews name the category "Sexuality and romance (incl. fan service, ...)"
+    content = [{**c, 'category': (c.get('category') or '').split(' (')[0]} for c in e.get('content') or []]
+    sc = {c['category']: counted(c) for c in content}
     i = BANDS.index(
         next(b for b in BANDS if b == '18+' or all(sc.get(k, 0) <= v for k, v in BAND_CAPS[b].items()))
     )
@@ -99,10 +102,8 @@ def age_band(s):
             for c in over
         ):
             i -= 1
-    floor = (s.get('band_floor') or {}).get('band')
-    if floor and BANDS.index(floor) > i:
-        return floor
-    return BANDS[i]
+    floors = [(s.get('band_floor') or {}).get('band'), (s.get('age_checked') or [None])[0]]
+    return max([BANDS[i], *filter(None, floors)], key=BANDS.index)
 
 
 # A publisher's minimum age, as one of our bands: its 15+ is our 16+, a PG-13 or TV-14 is our 13+.
@@ -148,6 +149,7 @@ def apply_realign(data, folder):
                     c['shown'], c['purpose'] = shown[k][c['category']][:2]
         if k in adult:
             s['adult'], s['adult_reason'] = True, adult[k]
+        s['age_checked'], s['age_unset'] = (a.get('ages') or {}).get(k), (a.get('age_unset') or {}).get(k)
     for s in data['series']:
         apply_lens_changes(s, a)
     return data

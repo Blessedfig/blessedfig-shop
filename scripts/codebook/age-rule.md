@@ -94,6 +94,12 @@ When a category mixes these, record the one that fits its strongest moments.
 Titles reviewed before Dec 10, 2026 have no `shown` or `purpose` yet. For them the old rule applies, which is the same
 as treating every category as `dwelt` with no purpose step.
 
+5. **A second look** (manga, Christian approved Dec 24, 2026): `scripts/manga/ages.json` lists titles whose own notes
+   describe content for older readers than the scores gave, with the age and the reason. It works as a floor.
+6. **Age not established**: when the notes only hint at stronger content (a database label nobody describes), don't
+   score it low and don't guess. List the title under `not_established` in the same file. Its page says "Age not
+   established", and it stays out of every filter below 18+ until someone looks it up.
+
 ## 5. Evidence
 
 Each `shown` and `purpose` gets a one-line reason naming the strongest scene, so a reader can check it. If unsure,
