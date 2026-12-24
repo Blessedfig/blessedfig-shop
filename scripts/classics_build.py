@@ -229,7 +229,13 @@ def shelf_fields(row):
         return {}
     young = row['ages'][0]
     band = '13+' if young >= 13 else '10+' if young >= 10 else '7+'
-    return {'written_for': band, 'ages': row['ages'], 'form': row['form'], 'series': row.get('series')}
+    return {
+        'written_for': band,
+        'ages': row['ages'],
+        'sold': row.get('sold', False),
+        'form': row['form'],
+        'series': row.get('series'),
+    }
 
 
 def main():
@@ -416,6 +422,8 @@ def main():
                 'wiki': next((s for s in e.get('sources', []) if 'wikipedia.org' in s), None),
                 'grades': GRADES.get(e['slug']),
                 **shelf_fields(SHELF.get(e['slug'])),
+                # what the sources leave out, when that keeps us from giving an age
+                **({'age_unset': e['age_unset']} if e.get('age_unset') else {}),
                 **({'picture': [picture['credit'], picture['page']]} if picture else {}),
                 'kind': e.get('kind') or e['_kind'],
             }

@@ -4,7 +4,8 @@
     python3 scripts/topics_build.py        # `scripts/build.sh topics` runs it
 
 The notes are written by hand in scripts/topics/: books.json (classics and school) and christmas.json by entry slug,
-and manga-*.json, any number of files, by title id. Each guide reads only the files GUIDES gives it.
+chapter.json (the Chapter Book Guide's own reviews) the same way, and manga-*.json, any number of files, by title id.
+Each guide reads only the files GUIDES gives it.
 Each title has a list of topics, and every topic is written the same way:
 
     topic    one key of TOPICS
@@ -35,7 +36,7 @@ GUIDES = {
     'classics-guide': ('books',),
     'school-guide': ('books',),
     'christmas-guide': ('books', 'christmas'),
-    'chapter-guide': ('books', 'christmas'),
+    'chapter-guide': ('books', 'christmas', 'chapter'),
     'manga-guide': ('manga-*',),
 }
 

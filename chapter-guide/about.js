@@ -8,11 +8,13 @@
       '<h1 style="display:block">About this guide</h1>' +
       '<p class="lede">This guide shows parents what the books kids read on their own from about 7 to 12 teach, and what is on the page, in the same neutral words for every family.</p>' +
       '<h2 id="about-method">How we chose the books</h2>' +
-      '<p>The first books here are ones we had already reviewed for our Classics, School Reading and Christmas guides and that kids this age usually read. Their reviews are the same ones. Newer favorites come next, chosen from lists of popular school-age books, award winners and what families ask for. A book isn’t kept out, or let in, because of its point of view.</p>' +
+      '<p>The first books here are ones we had already reviewed for our Classics, School Reading and Christmas guides and that kids this age usually read. Their reviews are the same ones. Newer favorites, such as <i>Dog Man</i> and <i>The Wild Robot</i>, are being added, chosen from lists of popular school-age books, award winners and what families ask for. A book isn’t kept out, or let in, because of its point of view.</p>' +
       '<h2>What the ages mean</h2>' +
       '<ul class="ab-list">' +
       '<li><b>The age on the badge</b> is the older of two things: what is on the page, scored from 0 to 10 in eight kinds of content, and who usually reads the book.</li>' +
-      '<li><b>“Usually read at”</b> is our own estimate of the usual readers. We haven’t checked it against the publisher’s age yet.</li>' +
+      '<li><b>“Sold for”</b> is the publisher’s own range, or a bookseller’s where the publisher’s page wouldn’t open.</li>' +
+      '<li><b>“Usually read at”</b> is our own estimate of the usual readers, for books we haven’t looked up yet.</li>' +
+      '<li><b>“Age not established”</b> means the reviews we read say nothing about one or more kinds of content, such as drinking or grief. The page names what is missing. Those books stay out of the age lists until someone has read them.</li>' +
       '<li><b>When our age is the older one,</b> the page says so and names what raises it. <i>Charlotte’s Web</i> is an example: many kids meet it at 8, and we suggest 10 because of the grief in it.</li>' +
       '</ul>' +
       '<p>A review covers one book, not the whole series. Later books in a series are often written for older readers.</p>' +

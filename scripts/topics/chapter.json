@@ -1,0 +1,313 @@
+{
+ "amulet-the-stonekeeper": [
+  {
+   "topic": "parent",
+   "amount": 3,
+   "note": "The father dies in a car crash at the start, and the children spend the book trying to save their mother."
+  }
+ ],
+ "are-you-there-god-its-me-margaret": [
+  {
+   "topic": "faith",
+   "amount": 3,
+   "note": "Margaret visits Jewish and Christian services, prays privately, and has joined no religion by the end. Relatives on both sides say she belongs to theirs.",
+   "faiths": [
+    "christian",
+    "jewish"
+   ]
+  }
+ ],
+ "because-of-winn-dixie": [
+  {
+   "topic": "parent",
+   "amount": 3,
+   "note": "Opal's mother left when she was three. Opal misses her and comes to feel less empty."
+  },
+  {
+   "topic": "drink",
+   "amount": 2,
+   "note": "Opal's mother drank and sometimes couldn't stop. Gloria is a recovering alcoholic."
+  },
+  {
+   "topic": "faith",
+   "amount": 1,
+   "faiths": [],
+   "note": "Opal's father is a preacher, and the friends sing one of his songs at the end."
+  },
+  {
+   "topic": "war",
+   "amount": 1,
+   "note": "Miss Franny tells a family story from the Civil War that includes deaths."
+  }
+ ],
+ "coraline": [
+  {
+   "topic": "parent",
+   "amount": 2,
+   "note": "Coraline's parents are always working, then are taken; she rescues them."
+  }
+ ],
+ "harry-potter-and-the-sorcerers-stone": [
+  {
+   "topic": "parent",
+   "amount": 3,
+   "note": "Harry's parents were killed by Voldemort, and he sees them in a magic mirror."
+  },
+  {
+   "topic": "adoption",
+   "amount": 2,
+   "note": "Harry, an orphan, is raised by relatives who mistreat him."
+  },
+  {
+   "topic": "drink",
+   "amount": 1,
+   "note": "Hagrid drinks to excess more than once."
+  }
+ ],
+ "i-survived-the-sinking-of-the-titanic-1912": [
+  {
+   "topic": "parent",
+   "amount": 2,
+   "note": "George's mother died before the story, and he and his father talk for the first time since then at the end."
+  }
+ ],
+ "james-and-the-giant-peach": [
+  {
+   "topic": "parent",
+   "amount": 2,
+   "note": "James's parents are eaten by a rhinoceros when he is four."
+  },
+  {
+   "topic": "adoption",
+   "amount": 2,
+   "note": "An orphan is raised by relatives who mistreat him, and finds a home among friends."
+  },
+  {
+   "topic": "racism",
+   "amount": 1,
+   "note": "Grasshopper has a line about being eaten by a Mexican, which a Florida parent objected to as racist in 1992."
+  },
+  {
+   "topic": "drink",
+   "amount": 1,
+   "note": "Whiskey is mentioned."
+  }
+ ],
+ "keeper-of-the-lost-cities": [
+  {
+   "topic": "adoption",
+   "amount": 3,
+   "side": "for",
+   "note": "Sophie learns she isn't related to the family who raised her, an adoption is withdrawn, and she is adopted in the end by the couple she chooses."
+  },
+  {
+   "topic": "parent",
+   "amount": 2,
+   "note": "Sophie has to leave the parents who raised her, and their memories of her are erased."
+  }
+ ],
+ "kristys-great-idea": [
+  {
+   "topic": "divorce",
+   "amount": 3,
+   "note": "Kristy's parents are divorced, her father hasn't been in touch for over a year, and she comes to accept her mother's engagement to Watson."
+  },
+  {
+   "topic": "drink",
+   "amount": 1,
+   "note": "Kristy's mother and Watson drink with a meal."
+  }
+ ],
+ "new-kid": [
+  {
+   "topic": "racism",
+   "amount": 3,
+   "side": "against",
+   "note": "Black students and staff are mixed up with one another, a slur is implied, and students of color face unfair assumptions."
+  }
+ ],
+ "sarah-plain-and-tall": [
+  {
+   "topic": "parent",
+   "amount": 3,
+   "note": "Anna and Caleb's mother died the day after Caleb was born, and the family longs for someone new"
+  }
+ ],
+ "shiloh": [
+  {
+   "topic": "drink",
+   "amount": 1,
+   "note": "Judd drinks beer. In the next book his drinking returns."
+  }
+ ],
+ "stone-fox": [
+  {
+   "topic": "racism",
+   "amount": 1,
+   "note": "Stone Fox, who is Native American, resents the taking of tribal land and doesn't speak to white people."
+  }
+ ],
+ "the-bad-beginning": [
+  {
+   "topic": "parent",
+   "amount": 3,
+   "note": "The three children learn at the start that their parents have died in a fire"
+  },
+  {
+   "topic": "adoption",
+   "amount": 2,
+   "note": "A relative takes the orphans in for their money, and a kind neighbor who offers to adopt them is refused"
+  },
+  {
+   "topic": "drink",
+   "amount": 1,
+   "note": "Count Olaf drinks a lot of wine, by one review; another lists no drinking"
+  }
+ ],
+ "the-bfg": [
+  {
+   "topic": "adoption",
+   "amount": 2,
+   "note": "Sophie starts in an orphanage and ends with a home in Windsor Great Park."
+  },
+  {
+   "topic": "drink",
+   "amount": 1,
+   "note": "Three drunk men climb the fence around the giants' pit and are eaten."
+  }
+ ],
+ "the-boxcar-children": [
+  {
+   "topic": "parent",
+   "amount": 1,
+   "note": "The four children are orphans when the story begins"
+  },
+  {
+   "topic": "adoption",
+   "amount": 2,
+   "side": "for",
+   "note": "A doctor takes the orphans in, and they choose to live with a grandfather they had never met"
+  }
+ ],
+ "the-dragonet-prophecy": [
+  {
+   "topic": "war",
+   "amount": 3,
+   "note": "Seven tribes fight over a throne, and many dragons die."
+  },
+  {
+   "topic": "parent",
+   "amount": 2,
+   "note": "Clay finds the mother who sold Clay's egg and shows no interest."
+  }
+ ],
+ "the-miraculous-journey-of-edward-tulane": [
+  {
+   "topic": "parent",
+   "amount": 2,
+   "note": "Bryce and Sarah Ruth's father drinks and hits, and Lawrence and Nellie grieve for a son."
+  },
+  {
+   "topic": "drink",
+   "amount": 2,
+   "side": "against",
+   "note": "A father is shown drunk, and he hits his son."
+  }
+ ],
+ "the-mouse-and-the-motorcycle": [
+  {
+   "topic": "parent",
+   "amount": 1,
+   "note": "Ralph's father died of aspirin poisoning before the story starts."
+  }
+ ],
+ "the-mysterious-benedict-society": [
+  {
+   "topic": "adoption",
+   "amount": 3,
+   "side": "for",
+   "note": "Reynie is adopted by his tutor and Constance by Mr. Benedict."
+  },
+  {
+   "topic": "parent",
+   "amount": 2,
+   "note": "Kate finds her lost father, and Sticky, who thought his parents didn't want him, rejoins them."
+  }
+ ],
+ "the-one-and-only-ivan": [
+  {
+   "topic": "parent",
+   "amount": 2,
+   "note": "Ivan's and Ruby's animal families are killed when the two are captured."
+  },
+  {
+   "topic": "drink",
+   "amount": 1,
+   "note": "Mack turned to drinking after a partner left and money ran short."
+  }
+ ],
+ "the-secret-of-the-old-clock": [
+  {
+   "topic": "racism",
+   "amount": 1,
+   "note": "The 1930 text had racial and ethnic stereotypes, removed in the 1959 rewrite."
+  },
+  {
+   "topic": "drink",
+   "amount": 1,
+   "note": "1930 text: a caretaker has been drunk, and the thieves drink illegal wine and beer."
+  }
+ ],
+ "the-tale-of-despereaux": [
+  {
+   "topic": "parent",
+   "amount": 3,
+   "note": "Mig's mother dies and her father sells her. Despereaux's father gives him up to die. Both fathers are met again by the end."
+  }
+ ],
+ "the-war-that-saved-my-life": [
+  {
+   "topic": "war",
+   "amount": 3,
+   "note": "Evacuation, a bombed airstrip, wounded soldiers from Dunkirk and the bombing of London"
+  },
+  {
+   "topic": "adoption",
+   "amount": 3,
+   "side": "for",
+   "note": "A reluctant guardian takes in two evacuated children and comes to care for them; no legal decision is reported"
+  },
+  {
+   "topic": "lgbtq",
+   "amount": 1,
+   "note": "Two reviews see discreet hints that Susan and her late friend Becky were a couple; the book never states it"
+  }
+ ],
+ "the-wild-robot": [
+  {
+   "topic": "adoption",
+   "amount": 3,
+   "side": "for",
+   "note": "Roz raises an orphaned gosling, who is angry and confused for a time about being adopted"
+  },
+  {
+   "topic": "parent",
+   "amount": 2,
+   "note": "Brightbill's goose family is killed by accident before he hatches, and Roz later has to leave him"
+  }
+ ],
+ "warriors-into-the-wild": [
+  {
+   "topic": "war",
+   "amount": 3,
+   "note": "Clans of wild cats fight over territory, and several named cats die"
+  }
+ ],
+ "where-the-sidewalk-ends": [
+  {
+   "topic": "racism",
+   "amount": 1,
+   "note": "An essay writer says the poem \"No Difference\" treats color blindness as the answer, and questions that."
+  }
+ ]
+}
