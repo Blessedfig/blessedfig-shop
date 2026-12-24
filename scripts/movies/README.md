@@ -142,7 +142,7 @@ The hero is the character the story follows. For Fantasia that is Mickey in The 
 | Field     | Question                               | Values                                                 |
 | --------- | -------------------------------------- | ------------------------------------------------------ |
 | `hero`    | Whom do we follow?                     | `law`: police, a spy or a soldier. `crook`, `ordinary` |
-| `pays`    | Does the crime pay?                    | `pays`, `punished`, `mixed`                            |
+| `crime`   | Does the crime pay?                    | `pays`, `punished`, `mixed`                            |
 | `villain` | What becomes of the villain?           | `killed`, `arrested or exposed`, `gets away`, `other`  |
 | `rules`   | Does the hero break the law or orders? | `yes`, `no`                                            |
 | `corrupt` | Is someone in charge crooked?          | `yes`, `no`                                            |
