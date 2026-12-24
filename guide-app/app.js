@@ -1759,8 +1759,8 @@ function whyBody(s) {
   const ev = [...(e.content || [])]
     .filter(c => (c.score || 0) >= 1)
     .sort((a, b) => (b.score || 0) - (a.score || 0));
-  const srcs = e.quick ? e.sources || [] : deep ? deep.sources : [];
-  const open = deep ? deep.checklist.filter(c => !c.done) : (e.to_verify || []).map(t => ({ text: t }));
+  const srcs = e.quick ? e.sources || [] : (deep && deep.sources) || [];
+  const open = deep && deep.checklist ? deep.checklist.filter(c => !c.done) : (e.to_verify || []).map(t => ({ text: t }));
   const opts = ['Christian (any)', ...GROUPS.flatMap(x => x[1]).filter(x => x !== 'Christian (any)')];
   return `<label class="eyebrow" for="whyfor">Show the reasoning for</label><select id="whyfor">${opts.map(o => `<option ${o === p ? 'selected' : ''}>${esc(o)}</option>`).join('')}</select>
   ${names.length > 1 ? `<p class="note">"Any Christian church" shows the middle grade of ${names.length} traditions. ${mid ? `The middle one here is ${esc(mid)}, opened first.` : ''} Tap any tradition to see its steps.</p>` : ''}
