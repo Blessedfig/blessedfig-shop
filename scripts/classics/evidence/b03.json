@@ -161,7 +161,13 @@
    "src": [
     "https://gutenberg.pglaf.org/cache/epub/76/pg76.txt"
    ],
-   "change": null
+   "change": null,
+   "other": {
+    "text": "Critic Ray B. Browne says Huck does not stay his own person. In the last chapters his protests against Tom’s plans get weaker, and “finally he capitulates completely.” Huck also never trusts his own heart as good. He decides that he is naturally bad and only does what makes him feel better.",
+    "src": [
+     "https://encyclopedia.com/arts/educational-magazines/adventures-huckleberry-finn"
+    ]
+   }
   },
   {
    "lens": "Traditionalism",
@@ -175,7 +181,13 @@
    "src": [
     "https://gutenberg.pglaf.org/cache/epub/76/pg76.txt"
    ],
-   "change": null
+   "change": null,
+   "other": {
+    "text": "Huck’s quarrel with society may be more about comfort than belief. Ray B. Browne says he rebels because its ways “make him uncomfortable and ill at ease.” He even gets used to the Widow Douglas’s ways. One study guide says that she stands for “all that is good and decent to him.”",
+    "src": [
+     "https://encyclopedia.com/arts/educational-magazines/adventures-huckleberry-finn"
+    ]
+   }
   },
   {
    "lens": "Secular humanism",
@@ -195,9 +207,47 @@
     "strength": 5,
     "note": "Twain framed it as 'a sound heart and a deformed conscience' in collision, and Huck still reasons in terms of prayer and hell; the book attacks a slaveholding, hypocritical religion rather than arguing for a secular worldview, so calling it secular humanism is a reader's interpretation."
    }
+  },
+  {
+   "lens": "Might makes right",
+   "stance": "Critiqued",
+   "strength": 4,
+   "why": "Huck’s father beats him whenever he can catch him, and the king and the duke sell Jim as if they owned him. The story sides with the two who run, and the feuding families’ brutal code makes Huck sick.",
+   "basis": "plot",
+   "where": "Pap’s beatings (chs. 1 to 7), the Grangerford feud, and the sale of Jim (chs. 19 to 33)",
+   "src": [
+    "https://encyclopedia.com/arts/educational-magazines/adventures-huckleberry-finn"
+   ],
+   "change": null,
+   "other": {
+    "text": "The strong are not always shown up. Colonel Sherburn shoots Boggs in front of his daughter, then faces down the crowd that comes to lynch him, and it breaks up. One study guide also notes that Huck never condemns slavery in general. He sides with Jim, but he does not question the whole system.",
+    "src": [
+     "https://encyclopedia.com/arts/educational-magazines/adventures-huckleberry-finn"
+    ]
+   }
   }
  ],
  "_gaps": [
   "Gutenberg main site was down for maintenance; texts fetched from the gutenberg.pglaf.org mirror (same files)"
+ ],
+ "moby-dick": [
+  {
+   "lens": "Might makes right",
+   "stance": "Critiqued",
+   "strength": 4,
+   "why": "Ahab rules his crew with speeches, threats and tricks, and binds them to his revenge by an oath. Starbuck could stop him but puts the gun back. The ship is wrecked, and only Ishmael lives.",
+   "basis": "plot",
+   "where": "The crew’s oath to hunt the whale, Starbuck’s night with the gun outside Ahab’s cabin, and the final chase",
+   "src": [
+    "https://city-journal.org/article/ahabs-democratic-despotism"
+   ],
+   "change": null,
+   "other": {
+    "text": "Ahab is grand as well as terrible. Will Morrisey, who calls him a tyrant and reads the book as a warning, still says, “Though despotic, Ahab has a perverse sort of nobility.” A reader can come away more stirred by his defiance than put off by his rule.",
+    "src": [
+     "https://city-journal.org/article/ahabs-democratic-despotism"
+    ]
+   }
+  }
  ]
 }
