@@ -624,16 +624,16 @@
     "Sexuality and romance",
     0,
     "Neutral",
-    "None, according to Common Sense Media.",
+    "None, according to Common Sense Media and Plugged In.",
     null,
     null,
     null
    ],
    [
     "Language",
-    0,
+    2,
     "Neutral",
-    "None, according to Common Sense Media.",
+    "One boy calls Otis a slur for people with intellectual disabilities, according to Plugged In. Common Sense Media lists no strong language.",
     null,
     null,
     null
@@ -658,12 +658,12 @@
    ],
    [
     "Imitable behavior",
-    0,
+    2,
     "Neutral",
-    "Not known: our sources don't mention it.",
-    null,
-    null,
-    null
+    "Opal says a stray dog is hers, which isn't true, to keep him from the pound, and takes the unknown dog home.",
+    "dwelt",
+    "thrill",
+    "The false claim in the store, which works and wins her the dog. Sources don't say how fully it is shown, so nothing is taken off the score."
    ],
    [
     "Commercial",
@@ -770,15 +770,14 @@
    "Nobody at the shop has read the book itself against this review yet.",
    "How much the book says about faith and prayer.",
    "Which edition a given copy is.",
-   "How strongly the drowning and the quarrel over the mother are told.",
-   "Whether anything risky is copied by children, so the age can be settled."
+   "How strongly the drowning and the quarrel over the mother are told."
   ],
   "G": {
    "CH": [
     "S",
     "Minor",
     "Welcoming lonely people, and not judging them by their past.",
-    "Prayer and belief get little mention in our sources."
+    "A slur is used, and a neighbor is called a witch."
    ],
    "PR": [
     "S",
@@ -888,9 +887,10 @@
    "https://en.wikipedia.org/wiki/Because_of_Winn-Dixie",
    "https://www.katedicamillo.com/novels/bowd/",
    "https://www.shmoop.com/study-guides/because-of-winn-dixie/chapter-26-summary.html",
-   "https://www.gradesaver.com/because-of-winn-dixie/study-guide/summary-chapters-21-26"
-  ],
-  "age_unset": "Our sources don’t cover one kind of content: risky things a child might copy."
+   "https://www.gradesaver.com/because-of-winn-dixie/study-guide/summary-chapters-21-26",
+   "https://www.pluggedin.com/book-reviews/because-of-winn-dixie/",
+   "https://www.shmoop.com/study-guides/because-of-winn-dixie/chapter-1-summary.html"
+  ]
  },
  {
   "slug": "new-kid",
@@ -924,7 +924,7 @@
     "Fear and intensity",
     3,
     "Shown with consequences",
-    "Kirkus finds some moments strongly uncomfortable to read. In one unsettling scene Jordan is assumed to be prone to violence.",
+    "Kirkus finds some moments strongly uncomfortable to read. In one unsettling scene Jordan is assumed to be prone to violence. Plugged In says Jordan's neighborhood friends deal with kids bringing guns to school.",
     "dwelt",
     "consequences",
     "The scenes of unfair suspicion, counted as drawn."
@@ -933,7 +933,7 @@
     "Sexuality and romance",
     0,
     "Neutral",
-    "Not known: our sources don't mention it.",
+    "None, according to Plugged In.",
     null,
     null,
     null
@@ -942,7 +942,7 @@
     "Language",
     3,
     "Shown with consequences",
-    "Andy implies a racial slur about Drew without saying it in full, and white classmates imitate African American speech. No source mentions swearing either way.",
+    "Andy implies a racial slur about Drew without saying it in full, and white classmates imitate African American speech. Plugged In and Common Sense Media report no profanity.",
     null,
     null,
     null
@@ -1088,9 +1088,10 @@
   "verify": [
    "Nobody at the shop has read the book itself against this review yet.",
    "The publisher's own page (blocked), so its age range is second-hand.",
-   "Four content categories no source covers, so the age is not established.",
+   "Three content categories no source covers, so the age is not established.",
    "How the implied slur is worded and drawn.",
-   "Whether Drew plans to come back."
+   "Whether Drew plans to come back.",
+   "How the guns at school are mentioned; only Plugged In reports it, in one line."
   ],
   "G": {
    "CH": [
@@ -1207,9 +1208,11 @@
    "https://en.wikipedia.org/wiki/New_Kid",
    "https://www.gradesaver.com/new-kid/study-guide/summary-chapters-11-end",
    "https://mitpressbookstore.mit.edu/book/9780062691194",
-   "https://mcnallyjackson.com/book/9780062691194"
+   "https://mcnallyjackson.com/book/9780062691194",
+   "https://www.pluggedin.com/book-reviews/new-kid/",
+   "https://www.commonsensemedia.org/book-reviews/new-kid-book-1"
   ],
-  "age_unset": "Our sources don’t cover these kinds of content: romance; drinking, smoking or drugs; risky things a child might copy."
+  "age_unset": "Our sources don’t cover these kinds of content: drinking, smoking or drugs; risky things a child might copy."
  },
  {
   "slug": "the-bad-guys",
@@ -1966,12 +1969,12 @@
    ],
    [
     "Sexuality and romance",
-    0,
+    1,
     "Neutral",
-    "Not known: our sources don't mention it.",
-    null,
-    null,
-    null
+    "Despereaux, a mouse, falls in love with Princess Pea, a human. Our sources describe nothing physical.",
+    "dwelt",
+    "neutral",
+    "His love for the princess, which sets the story going. Sources don't say how fully it is shown, so nothing is taken off the score."
    ],
    [
     "Language",
@@ -2125,8 +2128,7 @@
    "https://www.commonsensemedia.org/book-reviews/the-tale-of-despereaux-being-the-story-of-a-mouse-a-princess-some-soup-and-a-spool-of",
    "https://www.supersummary.com/the-tale-of-despereaux/part-3-chapters-24-33-summary",
    "https://supersummary.com/the-tale-of-despereaux/part-4-chapters-34-52-summary"
-  ],
-  "age_unset": "Our sources don’t cover one kind of content: romance."
+  ]
  },
  {
   "slug": "coraline",
@@ -3458,7 +3460,7 @@
     "Sexuality and romance",
     0,
     "Neutral",
-    "Not known: our sources don't mention it.",
+    "None, according to BookLooky's content ratings.",
     null,
     null,
     ""
@@ -3476,7 +3478,7 @@
     "Substances",
     1,
     "Shown with consequences",
-    "Aspirin only: it killed Ralph's father, and it helps Keith. No source mentions drinking or smoking either way.",
+    "Aspirin only: it killed Ralph's father, and it helps Keith. BookLooky's content ratings list no substance use.",
     "brief",
     "consequences",
     "The father's death comes up when Ralph offers to go."
@@ -3614,8 +3616,8 @@
    "https://www.supersummary.com/the-mouse-and-the-motorcycle/chapters-11-13-summary",
    "https://supersummary.com/the-mouse-and-the-motorcycle/chapters-8-10-summary",
    "https://www.commonsensemedia.org/book-reviews/ralph-s-mouse-series",
-   "https://www.ebsco.com/research-starters/literature-and-writing/mouse-and-motorcycle-beverly-cleary"
-  ],
-  "age_unset": "Our sources don’t cover one kind of content: romance."
+   "https://www.ebsco.com/research-starters/literature-and-writing/mouse-and-motorcycle-beverly-cleary",
+   "https://booklooky.com/book/xGHjcNHdCasC"
+  ]
  }
 ]
