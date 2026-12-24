@@ -18,8 +18,10 @@
 //  3. DUSK. From about four, every church door glows warm on the snow, and the shop windows on Fifth stay lit till ten.
 //     A faint, far church bell rings once at dusk, if the game's sound is on (three slow strikes).
 //  4. THE WARM COUNTERWEIGHT (by an act, not a speech):
-//     - At 628 Clermont, after the four o'clock lets out (4:57-6:45 pm), someone at the open door: coffee downstairs. Go in a while (a
-//       still of the church basement), sit, and be let go: "Go on home now. Merry Christmas."
+//     - At each of the three churches by the corner alike, after the four o'clock lets out (4:57-6:45 pm), someone at the open
+//       door: coffee downstairs. Go in a while (a still of a church basement), sit, and be let go: "Go on home now. Merry
+//       Christmas." No church is set above the others: the same greeter, the same lines, the same still, at each one's own door.
+//       Every invitation in this draft opens on "no" (the cursor starts on "Not tonight" / "Not now").
 //     - In the Fig Tree from four on, Christian (the existing shopkeeper character; every word a marked stand-in, nothing of
 //       his real life) is closing up, and there's a chair by the register. Sit a minute; he lets you go.
 //  5. THE LONELY FIGURES, a small beat each, without rewriting their stories (both read only through their drafts' own
@@ -233,6 +235,7 @@ const DRAFT_R24_EVE_TOWN = (() => {
       ['Someone carrying a wrapped box', 'Wrapped it in the store so I can’t change my mind.'],
       ['An older person, not hurrying', 'I like it now, with everybody rushing. I’m done. I just walk.'],
       ['Someone with a shopping bag', 'They’re closing at three. I’ve got till three.'],
+      ['Someone hurrying along', 'I just have to pick one thing up. One thing.'],
     ],
     shopKid: [
       ['A kid holding a parent’s sleeve', 'We’re getting Grandpa socks. He always says he wants socks.'],
@@ -327,7 +330,7 @@ const DRAFT_R24_EVE_TOWN = (() => {
     const kind = u(4) < 0.4 ? 'pass' : u(4) < 0.7 ? 'in' : 'out';
     const age = u(5) < 0.22 ? 'elder' : 'adult';
     const carry = kind === 'in' ? (u(6) < 0.4 ? 'bag' : null) : u(6) < 0.45 ? 'bag' : u(6) < 0.72 ? 'box' : null;
-    const pace = 1.15 + u(7) * 0.35;
+    const pace = age === 'elder' ? 1.5 + u(7) * 0.25 : 1.15 + u(7) * 0.35; // an older person doesn't hurry
     let L;
     const end = east ? X1 : X0;
     if (kind === 'pass' || !doors.length) {
@@ -356,10 +359,33 @@ const DRAFT_R24_EVE_TOWN = (() => {
       f.talk = talk;
       f.why = 'shop';
       out.push(f);
+      return f;
     };
-    mk(age, 31000 + k * 17, { t0: s, L, pace, carry: () => carry }, LINES.shop[k % LINES.shop.length]);
-    // now and then a kid along with them, a step behind
-    if (age === 'adult' && u(11) < 0.18) mk('kid', 52000 + k * 29, { t0: s + pace, L: L.slice(), pace, carry: () => null }, LINES.shopKid[k % LINES.shopKid.length]);
+    // the line goes by who it is and what they carry (an older person never hurries; a box is a box; a bag is a bag)
+    const SH = LINES.shop,
+      talk = age === 'elder' ? SH[3] : carry === 'box' ? SH[2] : carry === 'bag' ? SH[[0, 1, 4][k % 3]] : SH[5];
+    const lead = mk(age, 31000 + k * 17, { t0: s, L, pace, carry: () => carry }, talk);
+    // now and then a kid along with them, always one cell behind (never on the parent's cell, even at a window stop)
+    if (age === 'adult' && u(11) < 0.18) {
+      const KL = [];
+      let j0 = -1;
+      for (let i = 0; i < L.length; i++) {
+        let b = null;
+        for (let j = i - 1; j >= 0; j--)
+          if (L[j][0] !== L[i][0] || L[j][1] !== L[i][1]) {
+            b = L[j];
+            break;
+          }
+        if (!b) continue; // the parent hasn't moved yet: the kid isn't out yet
+        if (j0 < 0) j0 = i;
+        KL.push(b.slice());
+      }
+      KL.push(L[L.length - 1].slice()); // and last into the door (or off the end of the street) after the parent
+      if (j0 >= 0 && KL.length >= 2) {
+        const kid = mk('kid', 52000 + k * 29, { t0: s + j0 * pace, L: KL, pace, carry: () => null }, LINES.shopKid[k % LINES.shopKid.length]);
+        kid.g = lead.g = { delay: 0 }; // held together: a talk to either holds both
+      }
+    }
     return out;
   }
   function shoppersNow(s) {
@@ -423,10 +449,12 @@ const DRAFT_R24_EVE_TOWN = (() => {
         const t0 = kind === 'home' ? arrive : arrive - P.length * 1.05;
         if (kind === 'home') P = rep(P[0], 2).concat(P);
         const set = kind === 'home' ? LINES.home : kind === 'late' ? LINES.goLate : LINES.go4;
+        const g = { delay: 0 }; // a family is held together
         fam.forEach((age, j) => {
           const f = add(age, 81000 + k0 * 1000 + i * 37 + j * 5, { t0: t0 + j * 1.05, L: P, pace: 1.05, carry: () => null }, set[age]);
           f.why = kind;
           f.church = ck;
+          f.g = g;
         });
       }
     };
@@ -437,24 +465,33 @@ const DRAFT_R24_EVE_TOWN = (() => {
     trip(20, 22.15, 22.45, 'late', 200);
     trip(14, 23.45, 23.7, 'home', 300);
   }
-  // 4. after the four o'clock, at 628 Clermont: the woman at the open door, and two people talking outside
+  // 4. after the four o'clock, at each of the three churches by the corner alike (none set above another): someone at the
+  //    open door, and two people talking on the walk below. The same lines and the same still at each one's own door.
   const HALL = { open: [16.95, 18.75], chat: [16.95, 17.6] };
-  let GREETER = null;
+  const GREETERS = {};
   function hall(add) {
-    const c = churches().c628;
-    if (!c) return;
-    const d = c.door; // the cell outside the door (east face, on Clermont's west walk)
-    const at = [d[0], d[1] - 1];
-    const L = rep(at, Math.round((HALL.open[1] - HALL.open[0]) * H));
-    GREETER = add('elder', 91001, { t0: HALL.open[0] * H, L, pace: 1, faceAt: () => 'down', carry: () => null }, null);
-    GREETER.why = 'greeter';
-    GREETER.name = 'Someone at the church door';
-    const chat = (x, y, dir, base, ln, age) => {
-      const f = add(age, base, { t0: HALL.chat[0] * H, L: rep([x, y], Math.round((HALL.chat[1] - HALL.chat[0]) * H)), pace: 1, faceAt: () => dir, carry: () => null }, ln);
-      f.why = 'chat';
-    };
-    chat(d[0], d[1] + 2, 'left', 92011, LINES.chat[0], 'adult');
-    chat(d[0] - 1, d[1] + 2, 'right', 92213, LINES.chat[1], 'elder');
+    const C = churches();
+    ['c628', 'amb', 'cc'].forEach((k, i) => {
+      const c = C[k];
+      if (!c) return;
+      const d = c.door; // the cell outside the door (all three face east, onto the walk)
+      const at = [d[0], d[1] - 1];
+      if (typeof solidM === 'function' && solidM(at[0], at[1])) return;
+      const L = rep(at, Math.round((HALL.open[1] - HALL.open[0]) * H));
+      const g = add('elder', 91001 + i * 211, { t0: HALL.open[0] * H, L, pace: 1, faceAt: () => 'down', carry: () => null }, null);
+      g.why = 'greeter';
+      g.church = k;
+      g.name = 'Someone at the church door';
+      GREETERS[k] = g;
+      const chat = (x, y, dir, base, ln, age) => {
+        if (typeof solidM === 'function' && solidM(x, y)) return;
+        const f = add(age, base, { t0: HALL.chat[0] * H, L: rep([x, y], Math.round((HALL.chat[1] - HALL.chat[0]) * H)), pace: 1, faceAt: () => dir, carry: () => null }, ln);
+        f.why = 'chat';
+        f.church = k;
+      };
+      chat(d[0], d[1] + 2, 'left', 92011 + i * 307, LINES.chat[0], 'adult');
+      chat(d[0] - 1, d[1] + 2, 'right', 92213 + i * 307, LINES.chat[1], 'elder');
+    });
   }
   // 5. half past seven in Kingsbury Park: a neighbour brings the man with the pencil a covered plate, and goes
   const PL = { at: [784, 964], plate: [784, 965], arrive: 19.5, stay: 600 };
@@ -482,9 +519,21 @@ const DRAFT_R24_EVE_TOWN = (() => {
     }
   }
   const plateDown = () => eve() && hr() >= PL.arrive && manOut();
+  // the plate is solid while it's down (you step round it, not onto it)
+  extend('solidM', function (next, x, y) {
+    try {
+      if (x === PL.plate[0] && y === PL.plate[1] && live() && plateDown()) return true;
+    } catch (e) {
+      note(e);
+    }
+    return next(x, y);
+  });
 
   // ------------------------------------------------------------------ who is out now
   let lastNow = 0;
+  let WAIT = new Map(),
+    WAIT2 = new Map();
+  WAIT.t = 0;
   function now() {
     const out = [];
     if (!live()) return out;
@@ -503,6 +552,12 @@ const DRAFT_R24_EVE_TOWN = (() => {
     } catch (e) {
       note(e);
     }
+    if (t - WAIT.t > 8) {
+      // the cells where someone stood waiting, as of the last frame
+      WAIT = WAIT2;
+      WAIT.t = t;
+      WAIT2 = new Map();
+    }
     for (const f of SL.length ? L.concat(SL) : L) {
       const p = f.plan;
       if (!p) continue;
@@ -511,8 +566,31 @@ const DRAFT_R24_EVE_TOWN = (() => {
         continue;
       }
       if (f.why === 'plate' && !manOut()) continue;
-      // a talk holds them where they stand
-      if (f.talking || (typeof DLG !== 'undefined' && DLG && G && f._seen && Math.abs(G.x - f.x) + Math.abs(G.y - f.y) <= 1)) f.delay += dt / p.pace;
+      const g = f.g || (f.g = { delay: 0 });
+      f.delay = g.delay;
+      // a talk holds them where they stand (and the rest of their family with them)
+      let hold = f.talking || (typeof DLG !== 'undefined' && DLG && G && f._seen && Math.abs(G.x - f.x) + Math.abs(G.y - f.y) <= 1);
+      // and nobody walks into the player's cell, or appears on it: they wait till you step aside (and whoever comes up
+      // behind someone waiting waits too, a cell back, rather than walking into them)
+      if (!hold && G && !G.inside) {
+        const k = (s - p.t0) / p.pace - f.delay;
+        if (k > -1 && k < p.L.length - 1) {
+          const i = Math.floor(k),
+            a = k < 0 ? null : p.L[i],
+            b = p.L[k < 0 ? 0 : i + 1];
+          const moving = !a || a[0] !== b[0] || a[1] !== b[1];
+          if (moving && (k < 0 || k - i <= 0.5)) {
+            const w = WAIT.get(b[0] + ',' + b[1]);
+            if ((b[0] === G.x && b[1] === G.y) || (w && w !== g)) hold = true;
+          }
+        }
+      }
+      if (hold && f._seen) WAIT2.set(f.x + ',' + f.y, g);
+      if (hold && g.t !== t) {
+        g.t = t; // once a frame for the whole family
+        g.delay += dt / p.pace;
+        f.delay = g.delay;
+      }
       const q = place(f, s);
       f._seen = !!q;
       if (!q) continue;
@@ -789,8 +867,8 @@ const DRAFT_R24_EVE_TOWN = (() => {
       ],
       () =>
         ask(SI('The open door.'), [
+          { t: SI('Not tonight'), f: () => sa([[who, 'All right. Merry Christmas, then.']], back) }, // the default is the way you came
           { t: SI('Go in a while'), f: () => sitHall(n, back) },
-          { t: SI('Not tonight'), f: () => sa([[who, 'All right. Merry Christmas, then.']], back) },
         ])
     );
   }
@@ -960,6 +1038,15 @@ const DRAFT_R24_EVE_TOWN = (() => {
   if (typeof figLook === 'function')
     extend('figLook', function (next, x, y) {
       try {
+        const here = typeof figChristianHere === 'function' && figChristianHere() && G.inside && FIG_FLOORS[G.inside.f] && !FIG_FLOORS[G.inside.f].look;
+        // the first talk after "Go on home": only goodbye (not the welcome and the party), then his normal counter talk
+        if (eve() && D.sat.figBye && here) {
+          const t = figTile(x, y);
+          if (t === 'X' || ((t === 'c' || t === 'k') && y === 18)) {
+            D.sat.figBye = 0;
+            return sa([['Christian', 'Merry Christmas.']]);
+          }
+        }
         if (eve() && hr() >= 16 && !D.sat.fig && typeof figChristianHere === 'function' && figChristianHere() && G.inside && FIG_FLOORS[G.inside.f] && !FIG_FLOORS[G.inside.f].look) {
           const t = figTile(x, y);
           if (t === 'X' || ((t === 'c' || t === 'k') && y === 18)) {
@@ -971,6 +1058,7 @@ const DRAFT_R24_EVE_TOWN = (() => {
               ],
               () =>
                 ask(SI('A chair by the register.'), [
+                  { t: SI('Not now'), f: () => sa([['Christian', 'Merry Christmas.']]) }, // the default is no
                   {
                     t: SI('Sit a while'),
                     f: () =>
@@ -978,9 +1066,8 @@ const DRAFT_R24_EVE_TOWN = (() => {
                         'The window lights are on a timer. Outside, Fifth goes blue, then dark.',
                         'He counts the drawer and doesn’t say much. It’s a good kind of not much.',
                         ['Christian', 'Okay. Go on home. Merry Christmas.'],
-                      ]),
+                      ], () => (D.sat.figBye = 1)),
                   },
-                  { t: SI('Not now'), f: () => sa([['Christian', 'Merry Christmas.']]) },
                 ])
             );
           }
@@ -999,13 +1086,16 @@ const DRAFT_R24_EVE_TOWN = (() => {
     pencil: 'A plate under foil sits on the snow by his boots. Some of it is gone.',
     shelf1: 'His phone lights up in his coat pocket. He reads it, and for once he doesn’t put it straight back.',
     shelf2: 'My mom. She’s parked out front. She says the car’s warm.',
+    shelf3: 'He’s pulling his coat on, his phone still lit in his hand.',
   };
   extend('say', function (next, L, then) {
     try {
       if (eve() && Array.isArray(L) && L.length && Array.isArray(L[0])) {
         const who = L[0][0];
-        if (who === 'A man with a pencil' && plateDown() && hr() >= PL.arrive + 0.03) L = L.concat([['', SI(BEAT.pencil)]]);
-        else if (who === 'A young man at the grey shelf' && !D.sat.shelf) {
+        // right after his first line (never between r16's page and its choice)
+        if (who === 'A man with a pencil' && plateDown() && hr() >= PL.arrive + 0.03) L = [L[0], ['', SI(BEAT.pencil)]].concat(L.slice(1));
+        else if (who === 'A young man at the grey shelf') {
+          if (D.sat.shelf) return next([['', SI(BEAT.shelf3)]]); // the beat stays: he's going (no old lines, no choice after)
           D.sat.shelf = 1;
           L = L.concat([['', SI(BEAT.shelf1)], [who, SI(BEAT.shelf2)]]);
         }
@@ -1023,7 +1113,17 @@ const DRAFT_R24_EVE_TOWN = (() => {
   D.churches = () => Object.entries(churches()).filter(([k]) => k !== 'done').map(([k, c]) => [k, c.b.name || c.b.addr, c.door]);
   D.HALL = HALL;
   D.PL = PL;
-  D.greeter = () => GREETER && [GREETER.x, GREETER.y, GREETER._seen];
+  D.greeter = k => {
+    const g = GREETERS[k || 'c628'];
+    return g && [g.x, g.y, g._seen];
+  };
+  D.shop = () =>
+    live()
+      ? shoppersNow(sec())
+          .filter(f => f._seen)
+          .map(f => ({ id: f.id, age: f.age, look: (() => { try { return tfLook(f).age; } catch (e) { return '?'; } })(), carry: f.plan.carry(f.plan.i), who: f.talk && f.talk[0], x: f.x, y: f.y, grp: f.g && f.g.delay != null ? f.id.replace(/(adult|kid|elder)$/, '') : '' }))
+      : [];
+  D.greeters = () => Object.entries(GREETERS).map(([k, g]) => [k, g.x, g.y, g._seen]);
   D.bringer = () => BRINGER && [BRINGER.x, BRINGER.y, BRINGER._seen];
   return D;
 })();
