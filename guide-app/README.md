@@ -44,10 +44,11 @@ Every topic is written and shown the same way, with no warning color for any of 
 age. Two things are kept apart: how much of the story it takes up (a moment, a thread, the heart of it) and whether
 the story speaks for it, speaks against it, or takes no clear side.
 
-Write the notes in `scripts/topics/books.json` (classics and school) or `christmas.json`, by entry slug, then run
+Write the notes in `scripts/topics/books.json` (classics and school) or `christmas.json`, by entry slug, or in
+`manga-*.json`, by title id, then run
 `scripts/build.sh topics`. The rules for a note are at the top of `scripts/topics_build.py`. Say what happens, and
-name what a character is only where the work or its maker does. A guide with no `topics.json` (manga, for now) shows
-none of this.
+name what a character is only where the work or its maker does. A guide with no `topics.json` shows none of
+this.
 
 ## `window.GUIDE`
 

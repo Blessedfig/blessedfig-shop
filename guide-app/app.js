@@ -1603,6 +1603,11 @@ function mergeOne(s, x) {
     if (v) for (const k in v) if (!(k in f)) f[k] = v[k];
   });
   if (x.why) addShown(e, null, x.why);
+  // The evidence for its philosophy tags (scripts/manga_evidence.py)
+  for (const [n, v] of Object.entries(x.tags || {})) {
+    const tag = (e.lenses || []).find(l => l.lens === (LENS_RENAME[n] || n));
+    if (tag) Object.assign(tag, v);
+  }
   if (x.reason && e.slug) ONE_R[e.slug] = renameReasons({ entries: { [e.slug]: x.reason } }).entries[e.slug];
 }
 function loadOne(id) {
@@ -1781,10 +1786,10 @@ function previewBlock(s) {
     <p class="note">${TEXT.previewNote}</p></section>`;
 }
 const BASIS = {
-  plot: ['Shown in the story', 'What happens in the book shows it.'],
-  argued: ['Argued in the book', 'The narrator, or a character the book sides with, makes the case.'],
+  plot: ['Shown in the story', 'What happens in the story shows it.'],
+  argued: ['Argued in the story', 'The narrator, or a character the story sides with, makes the case.'],
   author: ['The author said so', 'The author stated it outside the story.'],
-  reading: ['A common reading', 'Critics and teachers read it this way; the book itself leaves it open.'],
+  reading: ['A common reading', 'Critics and teachers read it this way; the story itself leaves it open.'],
 };
 const srcName = u => {
   try {
@@ -1793,6 +1798,22 @@ const srcName = u => {
     return 'source';
   }
 };
+// Links named by their site, numbered when a site comes up twice
+const srcLinks = urls => {
+  const seen = {};
+  return urls
+    .map(u => {
+      const n = srcName(u);
+      seen[n] = (seen[n] || 0) + 1;
+      return `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(n)}${seen[n] > 1 ? ` (${seen[n]})` : ''}</a>`;
+    })
+    .join(', ');
+};
+// The fair case against a tag, where one is written
+const otherSide = v =>
+  v.other
+    ? `<p><b>The other side:</b> ${esc(v.other.text)}</p><p class="whysrc">Sources: ${srcLinks(v.other.src)}</p>`
+    : '';
 function evBlock(e) {
   const xs = (e.lenses || [])
     .filter(l => l.ev && l.ev.why)
@@ -1805,23 +1826,14 @@ function evBlock(e) {
         k = dirOf(l.stance);
       return `<li><div class="whyhead"><span class="tagk k-${k}">${k === 'for' ? 'For' : k === 'against' ? 'Against' : 'Explores'}: ${esc(PLAIN[l.lens] || l.lens)}</span>${b[0] ? `<span class="basis" title="${esc(b[1])}">${esc(b[0])}</span>` : ''}</div>
     <p>${esc(v.why)}</p>${v.quote ? `<blockquote>“${esc(v.quote)}”${v.quote_where ? ` <cite>${esc(v.quote_where)}</cite>` : ''}</blockquote>` : ''}
-    <p class="whysrc">Where: ${esc(v.where || '')}${
+    <p class="whysrc">${v.where ? `Where: ${esc(v.where)}. ` : ''}${
       (v.src || []).length
-        ? `. Sources: ${(() => {
-            const seen = {};
-            return v.src
-              .map(u => {
-                const n = srcName(u);
-                seen[n] = (seen[n] || 0) + 1;
-                return `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(n)}${seen[n] > 1 ? ' (' + seen[n] + ')' : ''}</a>`;
-              })
-              .join(', ');
-          })()}`
+        ? `Sources: ${srcLinks(v.src)}`
         : ''
-    }${l.changed ? `. Corrected after checking (was ${esc(l.was)}): ${esc(l.changed)}` : ''}</p></li>`;
+    }${l.changed ? `. Corrected after checking (was ${esc(l.was)}): ${esc(l.changed)}` : ''}</p>${otherSide(v)}</li>`;
     })
     .join('')}</ul>
-    <p class="whysrc">Quotes come from public-domain texts and are checked word for word. For books still in copyright we point to the chapter instead.</p></details>`;
+    <p class="whysrc">${esc(GUIDE.evidenceNote || 'Quotes come from public-domain texts and are checked word for word. For books still in copyright we point to the chapter instead.')}</p></details>`;
 }
 const lensArg = l => {
   const v = l.ev,
@@ -1832,7 +1844,7 @@ const lensArg = l => {
   }
   if (k === 'Explored')
     return `<div class="lensarg quiet"><p>Raised in the story without a clear verdict either way.</p></div>`;
-  return `<div class="lensarg quiet"><p>A smaller thread (strength under 5); its argument hasn't been checked against the text yet.</p></div>`;
+  return `<div class="lensarg quiet"><p>${(l.strength || 0) < 5 ? 'A smaller thread (strength under 5); its' : 'Its'} argument hasn't been checked against a source yet.</p></div>`;
 };
 // The two or three things a parent most needs to know, shown next to the age rather than inside "What is on the page".
 function contentNotes(e) {
@@ -2538,7 +2550,7 @@ function LOADCAT() {
     .then(renameData)
     .then(d =>
       TOPICLOAD.then(c => {
-        d.series.forEach(s => (s.topics = c[String(s.id)]));
+        d.series.forEach(s => (s.topics = c[s.id ? String(s.id) : `e-${s.entry && s.entry.slug}`]));
         return d;
       })
     )
