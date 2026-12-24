@@ -2283,6 +2283,45 @@ details.morefilters[open] > summary::before {
   gap: var(--s2) var(--s5);
   line-height: 1.5;
 }
+/* The first screen of a title's page: the age beside the cover, then the main warning and what it teaches */
+.glance {
+  display: grid;
+  gap: var(--s2);
+  padding: var(--s3) var(--s4);
+  background: var(--panel);
+  border: 2px solid var(--accent);
+  border-radius: 14px;
+  line-height: 1.45;
+}
+.glance p,
+.glance-age {
+  margin: 0;
+}
+.glance a {
+  color: inherit;
+}
+.glance .warn {
+  color: var(--gF);
+}
+.glance-age .chip {
+  font-size: 0.95rem;
+}
+.glance-age .chip:first-child {
+  font-size: 1.15rem;
+}
+@media (max-width: 640px) {
+  .shead {
+    align-items: flex-start;
+  }
+  .glance {
+    padding: var(--s2) var(--s3);
+    font-size: 0.95rem;
+    line-height: 1.4;
+  }
+  main:has(.glance) {
+    padding-top: var(--s2);
+  }
+}
 .agebox {
   display: flex;
   flex-direction: column;
