@@ -10,11 +10,11 @@
 //  /* STAND-IN */ comments and are all listed in r23-story-a.md. LAST SEEN and THE WINDOW are working titles.
 //
 //  1. THE PLACE (real, public). The walkway out to Remington Lake (the game's own walkway, placed from the 2025 aerial),
-//     on Christmas Eve only, from early afternoon into the evening. Nothing in the town changes on any other day.
+//     on Christmas Eve only, from about half past three until a quarter to six (dusk into the first dark). Nothing in the town changes on any other day.
 //  2. THE WRONGNESS. Past the end of the walkway, standing up on the ice, a pane of blue light the size of a door: a phone
 //     screen grown big, a blurred warm picture on it, LAST SEEN under it, three dots that never become anything. An old man
-//     in a blaze-orange cap stands at the end of the walkway with its light on his face. It came up through the ice at
-//     noon. It has his old fishing partner's page on it.
+//     in a blaze-orange cap stands at the end of the walkway with its light on his face. It came up through the ice that
+//     afternoon; he saw it from his kitchen window across the road. It has his old fishing partner's page on it.
 //  3. THE UNDO: three true things, each beside a true decoy that feeds it:
 //       JUST SEE IF HE'S ALL RIGHT: the extra plate a Polish grandpa sets every Christmas Eve for whoever isn't there
 //         (decoy: "his page is public anyway");
@@ -131,7 +131,11 @@ const DRAFT_R23A = (() => {
   const dusk = () => hr() >= 16.1 && hr() < 17;
   // the moon on Christmas Eve 2026 is a day past full (computed from the mean month; see the .md) and comes up over the
   // trees east of the road a little after five
-  const moonUp = () => hr() >= 17.25 || hr() < 7;
+  // Evening only, on purpose. Before dawn on the 24th the same moon IS up (a day-old full moon sets about an hour after
+  // sunrise, roughly 8:30), but it is low in the WEST, over the far shore behind the pane, not east over the road where
+  // this scene draws it and sends you to look. So the morning half of the old rule (`|| hr() < 7`) put the moon on the
+  // wrong side of the sky; it is dropped, and morning hours read as plain dark or plain day. Computed, unverified.
+  const moonUp = () => hr() >= 17.25;
   const SNOWY = () => (typeof tfsSeason === 'function' ? tfsSeason() === 'winter' : true);
 
   // ================================================================== THE OFFERS (what the pane holds out; STAND-IN)
@@ -169,7 +173,7 @@ const DRAFT_R23A = (() => {
         ok: null, // filled in at the moment (the moon, or the sky before it), see skyWords()
       },
       decoy: { key: 'far', opt: 'It’s a long way south', bad: ['It’s true. Two days of driving.', '“So look,” says the pane. “It’s quicker.”'] },
-      where: 'You haven’t turned round. The man at the end of the walkway has been looking the wrong way all afternoon.',
+      where: 'You haven’t turned round. The man at the end of the walkway has been looking the wrong way since he came out.',
     },
   };
   const HELD_IDS = ['ok', 'need', 'never'];
@@ -272,7 +276,7 @@ const DRAFT_R23A = (() => {
     const t = P[id].t,
       s = S(),
       h = hr();
-    if (t === 'him') return !s.solved && h >= 13.5 && h < 18.5; // out after lunch till well after the first star
+    if (t === 'him') return !s.solved && h >= 15.5 && h < 17.75; // out at half past three with a thermos and hand warmers; in by a quarter to six, for the neighbour's supper
     if (t === 'star') return h >= 15.5 && h < 17.5; // sent out before supper; in when they see it
     if (t === 'dog') return h >= 14.5 && h < 17;
     if (t === 'gtr') return h >= 15.75 && h < 18.25;
@@ -305,10 +309,10 @@ const DRAFT_R23A = (() => {
   // him, at the end of the walkway
   /* STAND-IN */
   const FM = [
-    ['Evening.', 'He doesn’t look round. The blue light from the ice is on his face.', 'Don’t mind that. Came up through the ice about noon. Says when he was last seen.'],
+    ['Evening.', 'He doesn’t look round. There’s a thermos at his boots and a hand warmer in each mitten, and the blue light from the ice is on his face.', 'Don’t mind that. Came up through the ice this afternoon. I saw it from my kitchen window. Says when he was last seen.'],
     ['We fished this lake through the ice, him and me. Twenty-six winters. Same shanty, same thermos.', 'He moved south, eleven years back, down by his kids. It’s a long way south.', 'We didn’t part friendly.'],
     ['Same house. Same number. I never changed it. If he wants me, that door’s open. I don’t go pushing on his.', 'He needed me once, you know. Couldn’t back a trailer onto the ice to save his life.'],
-    ['There’s an old Greek, a slave, who said there are things within our power, and things beyond it.', 'Him being all right is beyond it. Meaning it is the part I’ve got.', 'Moon’ll be up behind you, if you want to look. I’ve been looking the wrong way all afternoon.'],
+    ['There’s an old Greek, a slave, who said there are things within our power, and things beyond it.', 'Him being all right is beyond it. Meaning it is the part I’ve got.', 'Moon’ll be up behind you, if you want to look. I’ve been looking the wrong way since I came out.'],
   ];
   function fmTalk() {
     const s = S(),
@@ -586,7 +590,7 @@ const DRAFT_R23A = (() => {
   function streetWords(how) {
     const L =
       how === 'won'
-        ? [NAME + '. ' + (moonUp() ? 'The moon over the trees, and the ice gone blue under it.' : dark() || dusk() ? 'The ice going blue in the last of the light.' : 'Snow on the ice, and the walkway, and nobody out at the end of it.'), 'Across the road, every window is lit its own colour. You can go home too.']
+        ? [NAME + '. ' + (moonUp() ? 'The moon over the trees, and the ice gone blue under it.' : dusk() || hr() >= 17 ? 'The ice going blue in the last of the light.' : dark() ? 'The ice dark before morning, and stars over the walkway.' : 'Snow on the ice, and the walkway, and nobody out at the end of it.'), dark() || dusk() ? 'Across the road, every window is lit its own colour. You can go home too.' : 'Across the road, chimney smoke goes straight up from every house. You can go home too.']
         : how === 'lost'
           ? ['You’re standing on the walkway where you were. Somebody has pushed a thermos lid of cocoa into your mittens. It’s still warm. Nothing is lost.', 'He’s still at the end of the walkway. It can wait.']
           : ['You step back along the walkway. The pane doesn’t follow. It doesn’t have to.', 'Out on the lake the ice booms once, long and low, and settles.'];
@@ -643,7 +647,7 @@ const DRAFT_R23A = (() => {
     },
     wish: {
       pic: 'You don’t look at it. You say, out loud, “Hope it’s a good tree.” You mean it.',
-      seen: '“Good. He’s up and about.” You leave it there.',
+      seen: 'Four minutes ago, his thumb was on a phone. That’s all it says. It says nothing about how a man is, or his knees. You hope they’re good, and leave it there.',
       dots: 'You don’t wait for the dots. “Merry Christmas, whoever’s typing.”',
     },
     look: {
@@ -1751,6 +1755,10 @@ const DRAFT_R23A = (() => {
         F(K, x - 11, y - 24, 6, 5);
         F(BLU[2], x - 10, y - 23, 4, 3);
       }
+      // his thermos, standing in the snow at his boots (it's cold out there, and he knows it)
+      F(K, x + 6, y - 10, 5, 10);
+      F('#3a6a4a', x + 7, y - 8, 3, 7);
+      F('#a0a8b0', x + 7, y - 9, 3, 1);
     }
     if (id === 'dw') {
       // the dog, nose to the snow

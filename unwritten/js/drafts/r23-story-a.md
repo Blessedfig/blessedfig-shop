@@ -10,21 +10,22 @@ The one who is aware is invented: an old man of about seventy in a canvas chore 
 - **MAP > PLACES > Remington Lake, on Christmas Eve.** Under the flag on Dec 24 the ride lands out on the walkway (485, 754), facing west. **The first frame holds the subject:** the old man at the end of the walkway, the pane of blue light standing on the ice past him, and the people on the shore are all in view at 1280 and at 390 (screenshots `01-land-*`). Without the flag, or on any other day, the ride lands where the game puts it (492, 768) and the lake is the game's own.
   - Talk to him from the walkway, one step behind him (483, 754, facing left). From his second talk on, he offers "Look at it with him", which opens the pane.
   - The pane can also be faced from the shore on either side of the walkway's end (483, 753 or 483, 755, facing left).
-  - **Your own looking:** stand anywhere on the walkway, face east (right, toward the road), and press A. He hints at it on the fourth talk: "Moon'll be up behind you, if you want to look. I've been looking the wrong way all afternoon."
+  - **Your own looking:** stand anywhere on the walkway, face east (right, toward the road), and press A. He hints at it on the fourth talk: "Moon'll be up behind you, if you want to look. I've been looking the wrong way since I came out."
 - **Only on Christmas Eve, and nothing says so.** The scene is simply there on Dec 24 and absent on every other day. There's no countdown, no "come back", and no line anywhere names the date it waits for. The one pointer is a man carrying a pie on Fifth Avenue by the Fig Tree (746, 955), on Christmas Eve only, 9 am to 5 pm: "Out by Remington Lake there's an old fellow stands at the end of the walkway every Christmas Eve…"
 - **Previews:** `&date=2026-12-24` sets the day and `&hour=` the hour, for this flag only (`&hour` also sets the sky roughly: day, dusk from 4:06, dark from 5).
-  - `&date=2026-12-24&hour=16.25`: everyone is out (the old man, the grandpa and his grandson, the woman with the dog, the young man with the guitar case). This is the best one.
+  - `&date=2026-12-24&hour=16.25` (the preview hour to use): everyone is out (the old man, the grandpa and his grandson, the woman with the dog, the young man with the guitar case). This is the best one.
   - `&date=2026-12-24&hour=17.3`: dark, the moon is up, and the boy is still looking for his star. The dog walker has gone home.
-  - `&date=2026-12-24&hour=13.75`: early afternoon. Only him and the pane.
+  - `&date=2026-12-24&hour=15.6`: just after he comes out, still full daylight. Him, the pane, the grandpa and the boy, and the woman with the dog; the young man isn't there yet.
+  - `&date=2026-12-24&hour=17.8` or `&hour=9`: he has gone in (or isn't out yet), so there is no pane and nobody at the end of the walkway. The ride still lands on the walkway. At 9 the pie man is on Fifth.
   - `&date=2026-12-25`: Christmas Day. Nothing is there.
 - **Testers:** under the flag the title screen gets **LAST SEEN** (any day), with Back (first), Alone at level 1, Two at level 1, and My own party (only with a save). Nothing is saved, everything is put back, and it always returns to the title.
 - **Without the flag** nothing changes. `r23-story-a.js` is never requested, `window.DRAFT_R23_STORY_A` is undefined, the title shows NEW GAME and ALMANAC, and the Remington Lake ride lands at (492, 768).
 
 ## What it is
-**The wrongness, seen at a glance.** Past the end of the walkway, standing up on the ice, is a pane of blue light as tall as a door: a phone screen grown big. On it there's a blurred warm picture (somebody's kitchen, somebody's tree), LAST SEEN under it, and three little dots that keep going and never become anything. It hums the way a phone hums on a table. It came up through the ice about noon, and it has his old fishing partner's page on it. Its light is on the old man's face.
+**The wrongness, seen at a glance.** Past the end of the walkway, standing up on the ice, is a pane of blue light as tall as a door: a phone screen grown big. On it there's a blurred warm picture (somebody's kitchen, somebody's tree), LAST SEEN under it, and three little dots that keep going and never become anything. It hums the way a phone hums on a table. It came up through the ice that afternoon (he saw it from his kitchen window across the road), and it has his old fishing partner's page on it. Its light is on the old man's face.
 
 **Him: about seventy, one of the aware.** He stands at the end of the walkway, where the planks run out over the ice. He talks without looking round:
-1. "Evening… Don't mind that. Came up through the ice about noon. Says when he was last seen."
+1. "Evening." (He has a thermos at his boots, drawn in the snow, and a hand warmer in each mitten.) "Don't mind that. Came up through the ice this afternoon. I saw it from my kitchen window. Says when he was last seen."
 2. "We fished this lake through the ice, him and me. Twenty-six winters. Same shanty, same thermos. He moved south, eleven years back, down by his kids. It's a long way south. We didn't part friendly."
 3. "Same house. Same number. I never changed it. If he wants me, that door's open. I don't go pushing on his." / "He needed me once, you know. Couldn't back a trailer onto the ice to save his life."
 4. "There's an old Greek, a slave, who said there are things within our power, and things beyond it. Him being all right is beyond it. Meaning it is the part I've got."
@@ -46,7 +47,7 @@ What they really parted over is only said in the last movement of the fight, by 
 
 | Who (age) | Cell | Hours (Dec 24) | Shown by |
 |---|---|---|---|
-| The old man in the orange cap (about 70) | the end of the walkway (482, 754) | 1:30 to 6:30 pm, until it's answered | stands with the pane's light on his face; turns round only at the end |
+| The old man in the orange cap (about 70) | the end of the walkway (482, 754) | 3:30 to 5:45 pm, until it's answered (out at dusk with a thermos and hand warmers, in for the neighbour's supper) | stands with the pane's light on his face; turns round only at the end |
 | A grandpa on star duty (elder) | the shore below the walkway (486, 755) | 3:30 to 5:30 | supper waits for the first star; one more plate for whoever isn't there; the wafer and a wish for the empty chair |
 | His grandson, looking up (about 9) | beside him (484, 755) | the same | won't stop looking; "Last year my cousin saw it first. She's in Milwaukee this year. So I'm going to see it for both of us." |
 | A woman walking her dog (adult) | the shore (488, 756) | 2:30 to 5 | one picture of the lake for her brother in Germany, one of his sky back, every Christmas Eve for twenty years, then the phone goes in her coat; her niece's "may you be well" |
@@ -65,7 +66,7 @@ What they really parted over is only said in the last movement of the fight, by 
 LEAVE is first in every menu and always works ("You step back along the walkway. The pane doesn't follow. It doesn't have to."). The other rows are shuffled every turn: WISH HIM WELL, LOOK UP, OWN IT, REFRESH and STRIKE. The cursor always opens on LOOK UP. That's right for the lake, wrong for an offer, and in the last movement only a way of looking away from him, so its place gives nothing away. Mashing A keeps looking up, which loses.
 
 - **Movement 1. RULE: "AN OFFER TO LOOK HIM UP: WISH HIM WELL. SOMETHING REAL AT THE LAKE: LOOK UP. Refreshing only feeds it."** Each turn the pane holds out one thing:
-  - **An offer** takes WISH HIM WELL: you don't look, you mean it. There are three ordinary ones ("He posted one an hour ago. You could see his tree." → "Hope it's a good tree."; LAST SEEN 4 MIN AGO → "Good. He's up and about."; the dots → "Merry Christmas, whoever's typing.") and the three held ones. For the held ones the truth counts in full and the fable at half. A truth you never found gets a kind turn instead: the line says where to find it, nothing hurts and nothing grows.
+  - **An offer** takes WISH HIM WELL: you don't look, you mean it. There are three ordinary ones ("He posted one an hour ago. You could see his tree." → "Hope it's a good tree."; LAST SEEN 4 MIN AGO → "Four minutes ago, his thumb was on a phone. That's all it says. It says nothing about how a man is, or his knees. You hope they're good, and leave it there." (folded in from the other Stories draft, r23-story-b's "Active 2 minutes ago… That says nothing about how a person is"); the dots → "Merry Christmas, whoever's typing.") and the three held ones. For the held ones the truth counts in full and the fable at half. A truth you never found gets a kind turn instead: the line says where to find it, nothing hurts and nothing grows.
   - **Something real at the lake** takes LOOK UP: the ice booming, long and low; the dog shaking off the snow; the boy looking for his star; chimney smoke going straight up.
   - LOOK UP at an offer is "right at the pane. It is the brightest thing here." WISH HIM WELL at the lake misses it. REFRESH and STRIKE always feed it ("Being angry at it is still looking at it.").
 - **Movement 2. RULE: "It has only him left. WHAT HE HOPES: WISH HIM WELL. WHAT HE'S ASHAMED TO WANT: OWN IT. Striking it only drives it under."** This is the part of him he's ashamed of, faced honestly and kept, never destroyed. He needs to say two hopes and two shames, in any order:
@@ -82,7 +83,7 @@ LEAVE is first in every menu and always works ("You step back along the walkway.
 - If you looked behind you: "Behind you both, the moon has cleared the trees" (or, before moonrise, "the deep blue that comes right before stars").
 - If the boy is still out: "On the shore the boy yells, 'THERE! THERE'S ONE!' and his grandpa says, 'Then it's supper.'"
 - Then: "He walks back along the walkway, past you, and stops. 'I'm due across the road. My neighbour's ninety. She sets an extra plate, the Polish way. Says it's for whoever.' / 'Took me eleven years to work out the whoever was me.' / The end of the walkway is only the end of the walkway. The ice is only ice, going blue."
-- Outside: "Remington Lake… Across the road, every window is lit its own colour. You can go home too."
+- Outside: "Remington Lake… Across the road, every window is lit its own colour. You can go home too." (By day, only seen at a preview hour from the testers' door: "Across the road, chimney smoke goes straight up from every house." Before dawn: "The ice dark before morning, and stars over the walkway.")
 
 Nothing in him is destroyed. The wish to be missed, and the old pride of always picking the spot, are said, owned and carried. The love that is left is the ordering kind: he wants his friend's good, he leaves the door open, and he doesn't push on it. He is himself the "whoever" at someone else's table. Daimon keeps you; the game lets you go. After the solve the end of the walkway is empty, the grandpa says "Wesołych Świąt", and the boy says "I SAW IT. I saw it for her too."
 
@@ -129,12 +130,16 @@ Nothing in him is destroyed. The wish to be missed, and the old pride of always 
 - **The sky on Christmas Eve 2026** (computed, to verify):
   - Sunset in Antigo (45.14 N, 89.15 W) is about 4:20 pm CST.
   - Full moon, from the mean month (29.53 days) counted from the full moon of Jan 3, 2026, falls about Dec 23 to 24. So on the evening of Dec 24 the moon is about a day past full and rises north of east a little after sunset, about 5:15 pm. The draft uses 5:15 (17.25).
+  - **The morning, checked against the same computation.** A moon about a day past full sets roughly an hour after sunrise (sunrise is about 7:40 am, so it sets about 8:30), and before dawn it is low in the **west**, over the far shore behind the pane. The scene only ever draws the moon east over the road, where it rises. The old rule (`moonUp = hr() >= 17.25 || hr() < 7`) therefore put the moon on the wrong side of the sky before 7 am. The morning half is dropped (`moonUp = hr() >= 17.25`), so morning hours read as plain dark (before about 7:30) or plain day. Nobody is out at the lake in the morning anyway; it only showed in a testers' fight backdrop or the ending's last line at a preview hour.
 
-**Unverified (placed, not surveyed):**
-- Whether people ice-fish on Remington Lake, and whether the walkway stays out in winter.
-- The houses and road east of the walkway as drawn in the east backdrop, and the far shore's spruce.
-- Every person, and their hours.
-- The moonrise time and the sunset (computed, not looked up).
+## Unverified, check before shipping
+There was no web access in round 23 either. Each of these must be checked before the draft ships:
+- **Ice fishing on Remington Lake:** whether people fish it through the ice at all (it is a small impoundment in town), and whether a shanty would be out there. The whole old man rests on it.
+- **The walkway in winter:** whether the Remington Lake walkway stays in, and is walkable and open, in late December (js/data/parkbits.js places it by eye from the 2025 aerial).
+- **Sunset about 4:20 pm CST and moonrise about 5:15 pm on Dec 24, 2026** in Antigo, and the morning moonset about 8:30 (computed from the mean month and a rough solar formula, not looked up). The date of the December 2026 full moon itself.
+- **The Wigilia details:** supper waits for the first star, children sent to watch for it; one extra plate for the absent or the unexpected guest; the opłatek wafer broken with each person and a wish said (r23-story-a.js, the grandpa's lines and the "plate" truth). And "Wesołych Świąt" spelled and used right.
+- **Silent Night:** first sung on Christmas Eve 1818 at St. Nicholas, Oberndorf, Austria, Mohr's words and Gruber's tune, two voices and guitar (the young man's second line).
+- Also placed, not surveyed: the houses and road east of the walkway as drawn in the east backdrop, the far shore's spruce, every person and their hours.
 
 ## Questions for Christian
 - A screen as the foe. The draft balances it with the woman who trades one picture a year, and with the young man's honest "Felt weird after, like I'd gone through his mail." Is that even enough, or does it still read as "phones bad"?
@@ -142,8 +147,24 @@ Nothing in him is destroyed. The wish to be missed, and the old pride of always 
 - Wigilia carries both the grandpa's truth and the old man's ending (the neighbour's plate "for whoever"). Is one Polish household enough, or should the second be another tradition's way of keeping a place?
 - Christmas Eve only. The day gates it, with no pointer to the day except the pie man on Fifth that same day. Should it be Christmas week instead?
 
+## Fixed after judging
+Round 23 judging (r23-story-a won Stories, 60 to 59). The judges' must-fixes, done on branch r23-sa:
+1. **The cold (judges' must-fix 1).** The old man was out on the ice from 1:30 to 6:30 pm. He now comes out at **3:30 and goes in at 5:45** (`here()`, `h >= 15.5 && h < 17.75`), dusk into the first dark, which is a believable hour for a man of seventy with a thermos. He has something real for the cold: a **thermos at his boots** (drawn, 5x10 px, beside him in the snow) and **a hand warmer in each mitten** (his first talk). The pane came up "this afternoon; I saw it from my kitchen window" (he lives across the road, by the neighbour with the extra plate) instead of "about noon", and "looking the wrong way all afternoon" is now "since I came out", in both places. The preview hours above are updated: **16.25** is the one to use (everyone out), 15.6 is just after he comes out, 17.3 is dark with the moon up, 13.75 is dropped.
+2. **The status line (judges' must-fix 2).** "Good. He's up and about." read LAST SEEN as proof he was fine, which the rest of the draft argues against. It is now: "Four minutes ago, his thumb was on a phone. That's all it says. It says nothing about how a man is, or his knees. You hope they're good, and leave it there." **Folded in from the other Stories draft, r23-story-b** ("Active 2 minutes ago… That says nothing about how a person is", r23-story-b.js:823), reworded for this man; "his knees" sets up his own wish at the end ("I hope your knees are good").
+3. **The moon's morning half (judges' must-fix 4).** See Sources: the morning moon is in the west, not where the scene draws it, so the `|| hr() < 7` half is dropped. At hour 9 nothing odd shows: no pane, nobody on the walkway, day sky; a testers' fight at 9 has a day backdrop and no moon.
+4. **Facts to verify (judges' must-fix 3)** are gathered in "Unverified, check before shipping" above.
+5. **For Christian (judges' must-fix 5):** the two questions stand in "Questions for Christian": is a screen as the foe balanced enough, and Christmas Eve only or all of Christmas week.
+
+**Re-tested after the fixes** (1280x800 and 390x844 touch, timezone America/Chicago, `&date=2026-12-24&hour=16.25` unless noted). **0 page errors and 0 console errors** in every run, and `DRAFT_R23_STORY_A.err` empty:
+- **Without the flag:** `r23-story-a.js` not requested, the API undefined, the title NEW GAME / ALMANAC, the ride lands at (492, 768). A save made there (484, 754, facing left) CONTINUEs under the flag on Christmas Eve to the same cell and facing, with the save unchanged.
+- **THE STORY by real key presses** (the testers' door, Alone at level 1, a played save on the device), at hour 16.25 and at hour 9, at both sizes: reading wins every time (9 to 14 right answers, 0 wrong); mashing A loses, gently (the cocoa in your mittens); LEAVE is gentle ("The pane doesn't follow. It doesn't have to."). The save is byte-identical after each, and `G` is null back at the title.
+- **In the walk:** LEAVE and a loss leave the player on the same cell and facing, with the save byte-identical. A full playthrough by real keys (talks, looking east, all three truths, Stay, the fight won, the ending, Look closer) at both sizes: the player is not moved and the party is the same.
+- **By the hour** (both sizes): 9 am and 3 am, nobody out and no pane, though the ride still lands on the walkway; 3:36 pm (15.6), him, the pane, the grandpa and the boy, and the woman with the dog; 5:18 pm (17.3), him, the grandpa and the boy, and the young man, with the moon up; 5:48 pm (17.8), only the young man.
+- **EXPLORE TOWN:** `start()` is false, Stay is never offered, the rule played in words reaches the ending, and `BT` stays null. **Christmas Day:** nothing there.
+- Screenshots: /tmp/r23/sa-final/ (`01-land-*` arrival, `05-ending-*` ending, and the rest).
+
 ## Testing
-All at 1280x800 and 390x844 (isMobile and hasTouch at 390), timezone America/Chicago, `&date=2026-12-24&hour=16.6` unless noted. There were **0 page errors and 0 console errors** in every run, flagged and unflagged, and `DRAFT_R23_STORY_A.err` was empty.
+All at 1280x800 and 390x844 (isMobile and hasTouch at 390), timezone America/Chicago, `&date=2026-12-24&hour=16.6` unless noted (the round-23 creator's runs; the re-test after judging is under "Fixed after judging"). There were **0 page errors and 0 console errors** in every run, flagged and unflagged, and `DRAFT_R23_STORY_A.err` was empty.
 - **Without the flag:** `r23-story-a.js` is not requested, the API is undefined, the title is NEW GAME and ALMANAC, and the Remington Lake ride lands at (492, 768).
 - **A save made without the flag** (on the walkway, 484, 754, facing left) CONTINUEs under the flag on Christmas Eve to the same cell, facing the same way, and the save on the device is unchanged. The title then reads CONTINUE, NEW GAME, LAST SEEN, ALMANAC.
 - **The player is never moved.** In THE STORY, LEAVE and a loss by mashing A each return to the walk on the same cell, facing the same way, with the save on the device byte-identical. A full win is the same (the player stands where they stood when Stay was chosen), with the party the same as before.
@@ -194,7 +215,7 @@ All at 1280x800 and 390x844 (isMobile and hasTouch at 390), timezone America/Chi
 - It’s a long way south
 - It’s true. Two days of driving.
 - “So look,” says the pane. “It’s quicker.”
-- You haven’t turned round. The man at the end of the walkway has been looking the wrong way all afternoon.
+- You haven’t turned round. The man at the end of the walkway has been looking the wrong way since he came out.
 - You tell it what you saw when you turned round on the walkway: the moon over the trees, nearly full. Wherever he is tonight, it’s over him too. Nobody has to check that.
 - The little dot goes out.
 - You tell it what you saw when you turned round on the walkway: the same sky going blue over the houses. Wherever he is tonight, it’s over him too. Nobody has to check that.
@@ -229,8 +250,8 @@ All at 1280x800 and 390x844 (isMobile and hasTouch at 390), timezone America/Chi
 - He flexes his fingers inside his gloves. “So. No pressure.”
 - I looked up my old guitar teacher last week. Didn’t message him. Just looked. Felt weird after, like I’d gone through his mail.
 - Hands are warm. Head’s getting there.
-- He doesn’t look round. The blue light from the ice is on his face.
-- Don’t mind that. Came up through the ice about noon. Says when he was last seen.
+- He doesn’t look round. There’s a thermos at his boots and a hand warmer in each mitten, and the blue light from the ice is on his face.
+- Don’t mind that. Came up through the ice this afternoon. I saw it from my kitchen window. Says when he was last seen.
 - We fished this lake through the ice, him and me. Twenty-six winters. Same shanty, same thermos.
 - He moved south, eleven years back, down by his kids. It’s a long way south.
 - We didn’t part friendly.
@@ -238,7 +259,7 @@ All at 1280x800 and 390x844 (isMobile and hasTouch at 390), timezone America/Chi
 - He needed me once, you know. Couldn’t back a trailer onto the ice to save his life.
 - There’s an old Greek, a slave, who said there are things within our power, and things beyond it.
 - Him being all right is beyond it. Meaning it is the part I’ve got.
-- Moon’ll be up behind you, if you want to look. I’ve been looking the wrong way all afternoon.
+- Moon’ll be up behind you, if you want to look. I’ve been looking the wrong way since I came out.
 - He doesn’t answer. The pane isn’t showing pictures any more. It only shows his own face, lit blue, looking back at him.
 - The light on the ice.
 - Look at it with him
@@ -277,6 +298,8 @@ All at 1280x800 and 390x844 (isMobile and hasTouch at 390), timezone America/Chi
 - The ice going blue in the last of the light.
 - Snow on the ice, and the walkway, and nobody out at the end of it.
 - Across the road, every window is lit its own colour. You can go home too.
+- The ice dark before morning, and stars over the walkway.
+- Across the road, chimney smoke goes straight up from every house. You can go home too.
 - You’re standing on the walkway where you were. Somebody has pushed a thermos lid of cocoa into your mittens. It’s still warm. Nothing is lost.
 - He’s still at the end of the walkway. It can wait.
 - You step back along the walkway. The pane doesn’t follow. It doesn’t have to.
@@ -300,7 +323,7 @@ All at 1280x800 and 390x844 (isMobile and hasTouch at 390), timezone America/Chi
 - Hide that! Nobody wants to see that part!
 - Beat it down! You’re better than that!
 - You don’t look at it. You say, out loud, “Hope it’s a good tree.” You mean it.
-- “Good. He’s up and about.” You leave it there.
+- Four minutes ago, his thumb was on a phone. That’s all it says. It says nothing about how a man is, or his knees. You hope they’re good, and leave it there.
 - You don’t wait for the dots. “Merry Christmas, whoever’s typing.”
 - You listen to the whole of it. Out on the lake the ice booms, long and low, and settles.
 - You watch the dog shake the snow off, nose to tail. It is the best thing that has happened all day, for the dog.
