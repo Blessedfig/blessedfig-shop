@@ -1,47 +1,49 @@
 [
  {
-  "slug": "draupadi-and-the-dice-game",
-  "id": 970038,
-  "title": "Draupadi and the Dice Game",
+  "slug": "shakuntala-and-the-king",
+  "id": 970143,
+  "title": "Shakuntala and the King",
   "author": "Mahabharata",
   "year": 200,
   "year_label": "Written down over centuries, about 400 BC to AD 400",
   "lang": "Sanskrit",
+  "form": "scripture",
+  "genres": [],
   "book": "Mahabharata",
-  "passage": "Mahabharata, Sabha Parva",
+  "passage": "Mahabharata, Adi Parva 69-74",
   "traditions": [
    "hindu"
   ],
   "kinds": [
-   "judgment"
+   "love",
+   "birth",
+   "test"
   ],
-  "form": "scripture",
-  "genres": [],
-  "premise": "King Yudhishthira is drawn into a dice game that his cousins have rigged. He loses his wealth, his brothers, himself, and then his wife Draupadi. She is dragged by the hair into the hall and asks the elders whether a man who has already lost himself could still stake her. None of them gives a clear answer. When they try to strip her, her cloth never runs out. Her husband Bhima swears bloody revenge.",
-  "life": "When good people stay silent, the wrong belongs to them too.",
-  "hope": "N",
-  "outlook": "b",
-  "overall": 6,
+  "premise": "On a hunt, King Dushmanta meets Shakuntala, who was left in the forest as a newborn, guarded by birds and raised by the holy man Kanwa. She agrees to marry the king in private, with no ceremony, once he promises that her son will be his heir. He goes home and never sends for her. When she brings the boy to court years later, the king remembers everything but says he has never met her and calls her a wicked woman. She answers him with a long speech on truth and turns to go, and a voice from the sky says the boy is his. He takes them both in, and says he held back only so his people would not doubt the child.",
+  "life": "Keep your word, and tell the truth even when no one else saw what you did.",
+  "hope": "G",
+  "outlook": "h",
+  "overall": 2,
   "lenses": [
    [
     "Dharmic (Hindu/Buddhist)",
-    8,
+    7,
     "Affirmed"
    ],
    [
-    "Feminism",
+    "Classical virtue ethics",
     6,
     "Affirmed"
    ],
    [
-    "Might makes right",
-    7,
-    "Critiqued"
+    "Feminism",
+    5,
+    "Explored"
    ],
    [
-    "Hedonism",
-    5,
-    "Critiqued"
+    "Traditionalism",
+    4,
+    "Explored"
    ]
   ],
   "axes": [
@@ -53,41 +55,217 @@
   "found": [
    7,
    7,
-   8,
+   7,
    7,
    5,
-   5
+   4
   ],
-  "winners": "The cheats win the game, and it leads to the war that destroys them.",
+  "winners": "Shakuntala wins her place by speaking up in open court, and her son Bharata becomes king of the whole earth. The king pays no price for his lie.",
   "ask": [
-   "Who in that hall had the power to stop it?",
-   "Draupadi's question never gets an answer. What would you say?"
+   "The king says he had a good reason to deny her. Do you believe him?",
+   "Why does it take a voice from the sky before the court accepts what Shakuntala said?"
   ],
-  "actions": "The man known for being just is the one who gambles his family away.",
+  "actions": "There is no lost ring and no spell of forgetting here, as there is in the famous play. The king remembers and lies. At the end he says that he forgives her hard words. The story doesn't say whether she forgives him.",
   "content": [
    [
     "Violence",
     4,
+    "Celebrated",
+    "The king and his men kill thousands of animals on a hunt, and wounded elephants trample some of the men.",
+    "plain",
+    "thrill"
+   ],
+   [
+    "Fear and intensity",
+    2,
     "Critiqued",
-    "Draupadi is dragged by her hair; Bhima swears to drink her attacker's blood.",
+    "A newborn is left alone in a forest of lions and tigers; later a mother and child are turned away in public.",
     "plain",
     "condemned"
    ],
    [
-    "Fear and intensity",
-    5,
+    "Sexuality and romance",
+    4,
+    "Neutral",
+    "A nymph lets the wind take her clothes to tempt a sage, and they have a child. The king presses Shakuntala to marry on the spot, and they sleep together; nothing is described.",
+    "plain",
+    "neutral"
+   ],
+   [
+    "Language",
+    2,
     "Critiqued",
-    "A woman is humiliated while a full court watches.",
-    "dwelt",
+    "The king calls Shakuntala lewd, low and wicked, and says that women usually lie."
+   ],
+   [
+    "Substances",
+    0,
+    "Neutral",
+    "None."
+   ],
+   [
+    "Mental health and self-harm",
+    1,
+    "Critiqued",
+    "Shakuntala stands stunned with grief when he denies her.",
+    "brief",
     "condemned"
    ],
    [
-    "Sexuality and romance",
+    "Imitable behavior",
+    2,
+    "Neutral",
+    "A man lies about a secret marriage and pays no price for it.",
+    "plain",
+    "neutral"
+   ],
+   [
+    "Commercial",
+    0,
+    "Neutral",
+    "None."
+   ]
+  ],
+  "delivery": [
+   "Explicit",
+   6,
+   "Fair",
+   "The king gets to speak his doubts and later his reasons, but Shakuntala's speeches are longer and stronger.",
+   [
+    [
+     "Shakuntala",
+     "truth to power",
+     "Hero",
+     "Sympathetic"
+    ],
+    [
+     "Dushmanta",
+     "fear of what people will say",
+     "Supporting",
+     "Mixed"
+    ],
+    [
+     "Kanwa",
+     "a father by choice",
+     "Supporting",
+     "Sympathetic"
+    ]
+   ]
+  ],
+  "turns": [
+   {
+    "who": "King Dushmanta",
+    "from": "denies his wife and son in front of the court",
+    "to": "takes them in and names the boy his heir",
+    "trigger": "a voice from the sky",
+    "pace": "sudden",
+    "by": "supernatural",
+    "lasts": "shown"
+   }
+  ],
+  "readings": [
+   {
+    "who": "Many Hindus",
+    "text": "Bharata, the boy in this story, gave his name to the family of the Mahabharata and, in many tellings, to India itself."
+   },
+   {
+    "who": "Readers of Kalidasa",
+    "text": "His later play adds a curse and a lost ring, so the king truly forgets. Many know the story only that way."
+   },
+   {
+    "who": "Modern readers",
+    "text": "Some praise a woman who sets her own terms and argues with a king. Others notice that her word alone was not enough."
+   }
+  ],
+  "sources": [
+   "https://www.sacred-texts.com/hin/maha/index.htm"
+  ]
+ },
+ {
+  "slug": "ganga-and-her-sons",
+  "id": 970136,
+  "title": "Ganga and Her Sons",
+  "author": "Mahabharata",
+  "year": 200,
+  "year_label": "Written down over centuries, about 400 BC to AD 400",
+  "lang": "Sanskrit",
+  "form": "scripture",
+  "genres": [],
+  "book": "Mahabharata",
+  "passage": "Mahabharata, Adi Parva 96-100",
+  "traditions": [
+   "hindu"
+  ],
+  "kinds": [
+   "birth",
+   "sacrifice"
+  ],
+  "premise": "Eight gods called the Vasus are cursed to be born as humans, and they beg the river goddess Ganga to be their mother and drown them at birth so the curse ends fast. She takes a woman's form and marries King Santanu on one condition: he must never question what she does. She throws seven newborn sons into the river, and he says nothing for fear she will leave. When she lifts the eighth, he begs her to stop and calls her a murderer. She explains, spares the child, and leaves with him, returning him years later as a grown warrior. That son later gives up the throne and vows never to marry, so that his father can wed a fisherman's daughter, and the gods name him Bhishma, the terrible.",
+  "life": "A promise, once made, must be kept, even when it costs more than anyone guessed.",
+  "hope": "G",
+  "outlook": "m",
+  "overall": 4,
+  "lenses": [
+   [
+    "Dharmic (Hindu/Buddhist)",
+    8,
+    "Affirmed"
+   ],
+   [
+    "Duty ethics (deontology)",
+    7,
+    "Affirmed"
+   ],
+   [
+    "Traditionalism",
     6,
-    "Critiqued",
-    "Men try to strip her in public and make crude gestures; a miracle keeps her covered.",
-    "dwelt",
-    "condemned"
+    "Affirmed"
+   ]
+  ],
+  "axes": [
+   5,
+   2,
+   2,
+   7
+  ],
+  "found": [
+   4,
+   8,
+   4,
+   8,
+   7,
+   2
+  ],
+  "winners": "Santanu gets his new wife and the seven gods get their freedom. Bhishma pays for the marriage with his crown and any family of his own, and his father gives him the power to choose when he dies.",
+  "ask": [
+   "Santanu stayed silent seven times. When should he have spoken?",
+   "Was it fair for Bhishma to give up so much for his father's wish?"
+  ],
+  "actions": "Picture books often go straight to Bhishma's noble vow. Here the father lets seven babies die before he breaks his promise to stay silent.",
+  "content": [
+   [
+    "Violence",
+    6,
+    "Neutral",
+    "A mother drowns her seven newborn sons, one after another, told in two plain sentences.",
+    "plain",
+    "neutral"
+   ],
+   [
+    "Fear and intensity",
+    4,
+    "Shown with consequences",
+    "A father watches each baby sink and says nothing until the eighth.",
+    "plain",
+    "consequences"
+   ],
+   [
+    "Sexuality and romance",
+    4,
+    "Neutral",
+    "The wind lifts Ganga's clothes and a king stares; she sits on another king's lap and asks him to marry her; Santanu's desire for Ganga and later for the fisherman's daughter is described.",
+    "plain",
+    "neutral"
    ],
    [
     "Language",
@@ -103,17 +281,17 @@
    ],
    [
     "Mental health and self-harm",
-    0,
+    2,
     "Neutral",
-    "None."
+    "Santanu grows pale and thin with longing for a woman he can't marry.",
+    "plain",
+    "neutral"
    ],
    [
     "Imitable behavior",
-    4,
-    "Critiqued",
-    "A gambler can't stop and stakes his own family.",
-    "dwelt",
-    "condemned"
+    0,
+    "Neutral",
+    "None."
    ],
    [
     "Commercial",
@@ -126,47 +304,228 @@
    "Woven in",
    5,
    "Fair",
-   "Elders, husbands and enemies all speak, and Draupadi speaks best.",
+   "Santanu calls her a murderer of her sons, and she answers him with the whole history of the curse.",
    [
     [
-     "Draupadi",
-     "justice",
-     "Hero",
-     "Sympathetic"
-    ],
-    [
-     "Duryodhana",
-     "envy",
-     "Villain",
-     "Unsympathetic"
-    ],
-    [
-     "Yudhishthira",
-     "duty and weakness",
+     "Ganga",
+     "a promise to the gods",
      "Supporting",
      "Mixed"
+    ],
+    [
+     "Santanu",
+     "love and desire",
+     "Supporting",
+     "Mixed"
+    ],
+    [
+     "Bhishma",
+     "duty to his father",
+     "Hero",
+     "Sympathetic"
     ]
    ]
   ],
   "turns": [
    {
-    "who": "The blind king Dhritarashtra",
-    "from": "lets it all happen",
-    "to": "gives Draupadi her husbands' freedom",
-    "trigger": "bad omens and her words",
-    "pace": "sudden",
-    "by": "fear or loss",
-    "lasts": "reverts"
+    "who": "King Santanu",
+    "from": "keeps silent while his sons are drowned",
+    "to": "speaks up and stops her, though it costs him his wife",
+    "trigger": "the eighth baby about to be thrown in",
+    "pace": "gradual",
+    "by": "own choice",
+    "lasts": "implied"
    }
   ],
   "readings": [
    {
     "who": "Many Hindus",
-    "text": "Krishna protects someone who calls on him. (In this version Dharma, the god of right, covers her unseen.)"
+    "text": "The drownings are a mercy that frees gods from a curse. Ganga is honored as a goddess and mother, and Bhishma as a model of keeping one's word."
+   },
+   {
+    "who": "Readers inside and outside the tradition",
+    "text": "Some ask whether Bhishma's vow was wise, since it leaves the family without its best heir and helps lead to the war."
+   },
+   {
+    "who": "The text itself",
+    "text": "It gives the cause of the curse in two ways: the gods passed a holy man at his prayers without seeing him, or they stole his cow."
+   }
+  ],
+  "sources": [
+   "https://www.sacred-texts.com/hin/maha/index.htm"
+  ]
+ },
+ {
+  "slug": "kunti-and-the-birth-of-karna",
+  "id": 970138,
+  "title": "Kunti and the Birth of Karna",
+  "author": "Mahabharata",
+  "year": 200,
+  "year_label": "Written down over centuries, about 400 BC to AD 400",
+  "lang": "Sanskrit",
+  "form": "scripture",
+  "genres": [],
+  "book": "Mahabharata",
+  "passage": "Mahabharata, Adi Parva 111, 138-139; Vana Parva 298-308; Udyoga Parva 145-146",
+  "traditions": [
+   "hindu"
+  ],
+  "kinds": [
+   "birth",
+   "sacrifice"
+  ],
+  "premise": "The girl Kunti serves a hard-tempered holy man so well that he teaches her a spell to call any god. She tries it out of curiosity, and when the sun god Surya comes she begs him to go back, but he threatens to curse her, her father and the holy man unless she gives herself to him, and she gives in. She hides the pregnancy, and one night, weeping, she sets her newborn son on the river in a basket. A childless charioteer and his wife find him and raise him as Karna, who grows into a great archer, is mocked for his low birth, and joins the enemies of the brothers he doesn't know he has. The god Indra comes in disguise and begs for the living armor he was born with, and Karna sees through him but gives it up for a spear that can kill only one enemy. On the eve of war Kunti at last tells him she is his mother; he won't change sides, but he promises to kill none of her sons except Arjuna.",
+  "life": "A secret kept out of fear can be paid for by the child.",
+  "hope": "N",
+  "outlook": "b",
+  "overall": 6,
+  "lenses": [
+   [
+    "Dharmic (Hindu/Buddhist)",
+    6,
+    "Explored"
+   ],
+   [
+    "Duty ethics (deontology)",
+    6,
+    "Affirmed"
+   ],
+   [
+    "Traditionalism",
+    6,
+    "Explored"
+   ],
+   [
+    "Feminism",
+    5,
+    "Explored"
+   ]
+  ],
+  "axes": [
+   5,
+   3,
+   3,
+   5
+  ],
+  "found": [
+   7,
+   7,
+   6,
+   6,
+   6,
+   3
+  ],
+  "winners": "Indra gets the armor by begging in disguise, for the sake of his own son Arjuna. Karna keeps his vow and his fame, and loses what kept him from being killed.",
+  "ask": [
+   "What choices did Kunti really have?",
+   "Karna knew it was a trick and gave his armor anyway. Was that brave or foolish?"
+  ],
+  "actions": "Kunti is often shown as a girl who made a careless mistake. In the longer telling she says no again and again, and gives in for fear of a curse on her father and the holy man.",
+  "content": [
+   [
+    "Violence",
+    5,
+    "Shown with consequences",
+    "Karna cuts the armor and earrings off his own body and hands them over dripping, with a smile.",
+    "plain",
+    "consequences"
+   ],
+   [
+    "Fear and intensity",
+    5,
+    "Shown with consequences",
+    "A god threatens a girl's family; she puts her baby on the river at dead of night.",
+    "plain",
+    "consequences"
+   ],
+   [
+    "Sexuality and romance",
+    7,
+    "Shown with consequences",
+    "A god pressures a girl with threats until she agrees, and she loses her senses when he comes to her. Nothing explicit is told, and one telling says her body was left untouched.",
+    "plain",
+    "consequences"
+   ],
+   [
+    "Language",
+    1,
+    "Neutral",
+    "Bhima calls Karna the worst of mortals and compares him to a dog."
+   ],
+   [
+    "Substances",
+    0,
+    "Neutral",
+    "None."
+   ],
+   [
+    "Mental health and self-harm",
+    4,
+    "Neutral",
+    "Karna wounds himself on purpose to keep his word.",
+    "plain",
+    "neutral"
+   ],
+   [
+    "Imitable behavior",
+    3,
+    "Shown with consequences",
+    "A girl tries out a dangerous power in secret; a man injures himself to be true to a vow.",
+    "plain",
+    "consequences"
+   ],
+   [
+    "Commercial",
+    0,
+    "Neutral",
+    "None."
+   ]
+  ],
+  "delivery": [
+   "Woven in",
+   4,
+   "Fair",
+   "Kunti, Surya, Karna and Duryodhana all argue their side, and Karna tells his mother plainly how she wronged him.",
+   [
+    [
+     "Kunti",
+     "fear of disgrace",
+     "Supporting",
+     "Sympathetic"
+    ],
+    [
+     "Karna",
+     "keeping his word",
+     "Hero",
+     "Sympathetic"
+    ],
+    [
+     "Surya",
+     "divine will",
+     "Supporting",
+     "Mixed"
+    ],
+    [
+     "Indra",
+     "favoring his own son",
+     "Supporting",
+     "Mixed"
+    ]
+   ]
+  ],
+  "turns": [],
+  "readings": [
+   {
+    "who": "Many Hindus",
+    "text": "Karna is loved as the great example of giving, who gave up his own armor to a god in disguise. Many also see fate and past acts at work in his birth."
    },
    {
     "who": "Modern Indian writers",
-    "text": "Retell it from Draupadi's side, as a story about women's dignity."
+    "text": "Often retell the story from Karna's side, as a man shut out because of the family he was raised in, or from Kunti's, as a frightened girl left to manage alone."
+   },
+   {
+    "who": "The text itself",
+    "text": "It tells the meeting twice. In the short version Surya talks her round and she throws the baby in the water. In the long one he threatens a curse, and she lays him in a padded basket with a prayer."
    }
   ],
   "sources": [
@@ -332,91 +691,803 @@
   ]
  },
  {
-  "slug": "bhagavad-gita",
-  "id": 970040,
-  "title": "The Bhagavad Gita",
+  "slug": "house-of-lac",
+  "id": 970139,
+  "title": "The House of Lac",
   "author": "Mahabharata",
   "year": 200,
   "year_label": "Written down over centuries, about 400 BC to AD 400",
   "lang": "Sanskrit",
+  "form": "scripture",
+  "genres": [],
   "book": "Mahabharata",
-  "passage": "Mahabharata, Bhishma Parva 25-42",
+  "passage": "Mahabharata, Adi Parva 143-152",
   "traditions": [
    "hindu"
   ],
   "kinds": [
-   "war",
-   "teaching"
+   "test",
+   "journey"
   ],
-  "form": "scripture",
-  "genres": [],
-  "premise": "Two armies face each other. The archer Arjuna sees his cousins, teachers and friends on the other side and puts down his bow. His charioteer Krishna tells him that the soul can't be killed, that he must do his duty without clinging to the result, and that there are paths to God through work, knowledge and devotion. Krishna shows himself as God in a form that terrifies Arjuna, who then stands up to fight.",
-  "life": "Do what is yours to do, as well as you can, and let go of the reward.",
-  "hope": "G",
-  "outlook": "h",
-  "overall": 4,
+  "premise": "Prince Duryodhana is jealous because the people want his cousin Yudhishthira as king. He gets his blind father, the king, to send Yudhishthira, his four brothers and their mother Kunti to another town, where his agent Purochana has built them a fine house of lac (a resin that burns fast), oil and straw. Their uncle Vidura warns them in a language the others around them can't follow and sends a miner, who digs a tunnel under the floor. For a year they act as if they suspect nothing. Then, after a feast, the brothers set the house on fire themselves and slip away through the tunnel. Purochana burns, and so do a wandering woman of the Nishada people and her five sons, who had come for food, got drunk and fallen asleep there, and the town takes the bodies for the missing family.",
+  "life": "Stay calm, watch closely and leave yourself a way out. Your escape can still cost someone else.",
+  "hope": "F",
+  "outlook": "m",
+  "overall": 5,
   "lenses": [
    [
-    "Dharmic (Hindu/Buddhist)",
-    10,
-    "Affirmed"
-   ],
-   [
-    "Stoicism",
-    5,
-    "Affirmed"
-   ],
-   [
-    "Classical virtue ethics",
-    5,
-    "Affirmed"
-   ],
-   [
-    "Hedonism",
+    "Might makes right",
     6,
     "Critiqued"
    ],
    [
+    "Pragmatism",
+    6,
+    "Affirmed"
+   ],
+   [
+    "Dharmic (Hindu/Buddhist)",
+    4,
+    "Explored"
+   ]
+  ],
+  "axes": [
+   5,
+   4,
+   4,
+   6
+  ],
+  "found": [
+   6,
+   7,
+   6,
+   4,
+   4,
+   5
+  ],
+  "winners": "The brothers and Kunti get away by patience, pretending and a tunnel. The six strangers asleep in the house die in the fire.",
+  "ask": [
+   "The brothers knew the danger. Did they owe anything to the guests in the house?",
+   "Why didn't they tell the town the truth?"
+  ],
+  "actions": "Picture books often leave out who dies. The heroes light the fire, not the villain, and the text calls the woman who burns innocent. It doesn't say whether the brothers knew she and her sons were still inside.",
+  "content": [
+   [
+    "Violence",
+    6,
+    "Celebrated",
+    "The brothers burn the house with Purochana inside and get away; a woman and her five sons burn to death too. No one in the story blames the brothers.",
+    "plain",
+    "thrill"
+   ],
+   [
+    "Fear and intensity",
+    5,
+    "Shown with consequences",
+    "A family lives for a year in a house built to kill them, then flees through a dark forest.",
+    "plain",
+    "consequences"
+   ],
+   [
+    "Sexuality and romance",
+    0,
+    "Neutral",
+    "None."
+   ],
+   [
+    "Language",
+    0,
+    "Neutral",
+    "None."
+   ],
+   [
+    "Substances",
+    4,
+    "Shown with consequences",
+    "A mother and her sons get so drunk at a feast that they pass out, and that is why they die.",
+    "plain",
+    "consequences"
+   ],
+   [
+    "Mental health and self-harm",
+    0,
+    "Neutral",
+    "None."
+   ],
+   [
+    "Imitable behavior",
+    3,
+    "Shown with consequences",
+    "The heroes set fires and hide what they have done.",
+    "plain",
+    "consequences"
+   ],
+   [
+    "Commercial",
+    0,
+    "Neutral",
+    "None."
+   ]
+  ],
+  "delivery": [
+   "Woven in",
+   3,
+   "Mixed",
+   "Duryodhana and his father talk over sending the brothers away, and the father admits it is a sin. The dead woman and her sons get no words at all.",
+   [
+    [
+     "Yudhishthira",
+     "patience and caution",
+     "Hero",
+     "Sympathetic"
+    ],
+    [
+     "Vidura",
+     "loyal good sense",
+     "Supporting",
+     "Sympathetic"
+    ],
+    [
+     "Duryodhana",
+     "envy",
+     "Villain",
+     "Unsympathetic"
+    ],
+    [
+     "King Dhritarashtra",
+     "love for his son above right",
+     "Supporting",
+     "Mixed"
+    ]
+   ]
+  ],
+  "turns": [],
+  "readings": [
+   {
+    "who": "Many Hindus",
+    "text": "The story shows good counsel protecting the just. Vidura is admired for speaking up for what is right inside a corrupt court."
+   },
+   {
+    "who": "Some readers who defend the brothers",
+    "text": "The woman came to the feast as though led by fate, as the text puts it, and the brothers were trying to save their mother and themselves from murder."
+   },
+   {
+    "who": "Some modern Indian writers and critics",
+    "text": "Ask about the woman and her sons. Some have retold the story so that Kunti must answer for them."
+   }
+  ],
+  "sources": [
+   "https://www.sacred-texts.com/hin/maha/index.htm"
+  ]
+ },
+ {
+  "slug": "draupadis-wedding",
+  "id": 970140,
+  "title": "Draupadi's Wedding",
+  "author": "Mahabharata",
+  "year": 200,
+  "year_label": "Written down over centuries, about 400 BC to AD 400",
+  "lang": "Sanskrit",
+  "form": "scripture",
+  "genres": [],
+  "book": "Mahabharata",
+  "passage": "Mahabharata, Adi Parva 171, 186-200",
+  "traditions": [
+   "hindu"
+  ],
+  "kinds": [
+   "love",
+   "contest"
+  ],
+  "premise": "King Drupada will give his daughter Draupadi to the man who can string a giant bow and hit a target through a hole in a machine. Kings fail one after another, and Karna bends the bow, but Draupadi says she won't marry a charioteer's son. Arjuna, disguised as a poor holy man, hits the mark, and he and his brother Bhima beat back the angry kings. At home their mother Kunti, without looking, tells her sons to share what they have brought. The eldest, Yudhishthira, who sees that all five brothers want her, says she will be wife to them all. Her father calls it a sin until the sage Vyasa shows him that a god decreed it in an earlier life, and she marries the five on five days in a row.",
+  "life": "Brothers who share what matters most stay one family, and what looks wrong may be fate.",
+  "hope": "F",
+  "outlook": "h",
+  "overall": 3,
+  "lenses": [
+   [
+    "Dharmic (Hindu/Buddhist)",
+    8,
+    "Affirmed"
+   ],
+   [
     "Traditionalism",
+    6,
+    "Explored"
+   ],
+   [
+    "Communitarianism",
     5,
     "Affirmed"
+   ],
+   [
+    "Feminism",
+    4,
+    "Explored"
    ]
   ],
   "axes": [
    5,
    3,
-   3,
-   6
+   4,
+   8
   ],
   "found": [
    4,
-   6,
-   4,
-   9,
    8,
+   4,
+   8,
+   7,
    3
   ],
-  "winners": "Arjuna finds peace of mind. The battle he then fights kills nearly everyone he loves.",
+  "winners": "The five brothers come out of hiding with a wife, a strong ally and great wealth, because Arjuna made the shot and would not marry her by himself.",
   "ask": [
-   "Have you ever had to do something right that felt terrible?",
-   "What would it be like to work hard and not care about the reward?"
+   "No one in the story asks Draupadi what she thinks of having five husbands. What would you ask her?",
+   "Should Kunti's words have counted, when she didn't know what she was talking about?"
   ],
+  "actions": "Kunti's slip is usually given as the whole reason. In the text Yudhishthira also sees that all the brothers want her and fears they will quarrel.",
   "content": [
    [
     "Violence",
     4,
+    "Celebrated",
+    "Arjuna shoots Karna and Bhima throws a king to the ground; the kings talk of throwing the bride into the fire.",
+    "plain",
+    "thrill"
+   ],
+   [
+    "Fear and intensity",
+    2,
+    "Celebrated",
+    "A crowd of armed kings rushes at the bride's father.",
+    "plain",
+    "thrill"
+   ],
+   [
+    "Sexuality and romance",
+    5,
     "Neutral",
-    "Killing in war is argued about at length; no battle is shown.",
+    "All five brothers are filled with desire for one woman and marry her in turn; the text doesn't say whether she agreed to all five. It says she became a virgin again each day. Her father also gives the brothers a hundred young serving women.",
     "plain",
     "neutral"
    ],
    [
+    "Language",
+    0,
+    "Neutral",
+    "None."
+   ],
+   [
+    "Substances",
+    0,
+    "Neutral",
+    "None."
+   ],
+   [
+    "Mental health and self-harm",
+    0,
+    "Neutral",
+    "None."
+   ],
+   [
+    "Imitable behavior",
+    0,
+    "Neutral",
+    "None."
+   ],
+   [
+    "Commercial",
+    0,
+    "Neutral",
+    "None."
+   ]
+  ],
+  "delivery": [
+   "Woven in",
+   6,
+   "Fair",
+   "Draupadi's father and brother argue that the marriage is a sin, and Vyasa answers them at length.",
+   [
+    [
+     "Draupadi",
+     "grace and pride",
+     "Hero",
+     "Sympathetic"
+    ],
+    [
+     "Arjuna",
+     "skill and respect for elders",
+     "Hero",
+     "Sympathetic"
+    ],
+    [
+     "Yudhishthira",
+     "keeping the brothers together",
+     "Supporting",
+     "Sympathetic"
+    ],
+    [
+     "King Drupada",
+     "custom",
+     "Supporting",
+     "Sympathetic"
+    ]
+   ]
+  ],
+  "turns": [
+   {
+    "who": "King Drupada",
+    "from": "says one woman with many husbands is a sin",
+    "to": "gives his daughter to all five brothers",
+    "trigger": "Vyasa lets him see the brothers in their heavenly form",
+    "pace": "sudden",
+    "by": "supernatural",
+    "lasts": "shown"
+   }
+  ],
+  "readings": [
+   {
+    "who": "Many Hindus",
+    "text": "A marriage fixed by the gods for a special purpose, and not a rule for others. Draupadi is honored for her strength and faithfulness."
+   },
+   {
+    "who": "Scholars",
+    "text": "Marriage of one woman to brothers has been a real custom in parts of the Himalayas and South India. The epic itself seems to feel the need to explain it."
+   },
+   {
+    "who": "Critics and modern writers",
+    "text": "Point out that she is spoken of as something won and shared. Many retellings give her the say she doesn't get here."
+   },
+   {
+    "who": "On Karna",
+    "text": "Some manuscripts leave out the line in which Draupadi refuses him."
+   }
+  ],
+  "sources": [
+   "https://www.sacred-texts.com/hin/maha/index.htm"
+  ]
+ },
+ {
+  "slug": "draupadi-and-the-dice-game",
+  "id": 970038,
+  "title": "Draupadi and the Dice Game",
+  "author": "Mahabharata",
+  "year": 200,
+  "year_label": "Written down over centuries, about 400 BC to AD 400",
+  "lang": "Sanskrit",
+  "book": "Mahabharata",
+  "passage": "Mahabharata, Sabha Parva",
+  "traditions": [
+   "hindu"
+  ],
+  "kinds": [
+   "judgment"
+  ],
+  "form": "scripture",
+  "genres": [],
+  "premise": "King Yudhishthira is drawn into a dice game that his cousins have rigged. He loses his wealth, his brothers, himself, and then his wife Draupadi. She is dragged by the hair into the hall and asks the elders whether a man who has already lost himself could still stake her. None of them gives a clear answer. When they try to strip her, her cloth never runs out. Her husband Bhima swears bloody revenge. The old king frees them, but a second game sends them all into exile for thirteen years.",
+  "life": "When good people stay silent, the wrong belongs to them too.",
+  "hope": "N",
+  "outlook": "b",
+  "overall": 6,
+  "lenses": [
+   [
+    "Dharmic (Hindu/Buddhist)",
+    8,
+    "Affirmed"
+   ],
+   [
+    "Feminism",
+    6,
+    "Affirmed"
+   ],
+   [
+    "Might makes right",
+    7,
+    "Critiqued"
+   ],
+   [
+    "Hedonism",
+    5,
+    "Explored"
+   ]
+  ],
+  "axes": [
+   5,
+   5,
+   4,
+   6
+  ],
+  "found": [
+   7,
+   7,
+   8,
+   7,
+   5,
+   5
+  ],
+  "winners": "The cheats win the game, and it leads to the war that destroys them.",
+  "ask": [
+   "Who in that hall had the power to stop it?",
+   "Draupadi's question never gets an answer. What would you say?"
+  ],
+  "actions": "The man known for being just is the one who gambles his family away.",
+  "content": [
+   [
+    "Violence",
+    5,
+    "Critiqued",
+    "Draupadi is dragged by her hair; Bhima swears to drink her attacker's blood.",
+    "plain",
+    "condemned"
+   ],
+   [
     "Fear and intensity",
     5,
-    "Neutral",
-    "Krishna's cosmic form swallows armies in its flaming mouths.",
+    "Critiqued",
+    "A woman is humiliated while a full court watches.",
     "dwelt",
+    "condemned"
+   ],
+   [
+    "Sexuality and romance",
+    6,
+    "Critiqued",
+    "Men drag her in half dressed during her period, try to strip her in public and make crude gestures; a miracle keeps her covered.",
+    "dwelt",
+    "condemned"
+   ],
+   [
+    "Language",
+    3,
+    "Critiqued",
+    "She is called \"slave\" again and again and mocked in front of the court."
+   ],
+   [
+    "Substances",
+    0,
+    "Neutral",
+    "None."
+   ],
+   [
+    "Mental health and self-harm",
+    3,
+    "Critiqued",
+    "She weeps and pleads in front of the whole court.",
+    "plain",
+    "condemned"
+   ],
+   [
+    "Imitable behavior",
+    4,
+    "Critiqued",
+    "A gambler can't stop and stakes his own family.",
+    "dwelt",
+    "condemned"
+   ],
+   [
+    "Commercial",
+    0,
+    "Neutral",
+    "None."
+   ]
+  ],
+  "delivery": [
+   "Woven in",
+   5,
+   "Fair",
+   "Elders, husbands and enemies all speak, and Draupadi speaks best.",
+   [
+    [
+     "Draupadi",
+     "justice",
+     "Hero",
+     "Sympathetic"
+    ],
+    [
+     "Duryodhana",
+     "envy",
+     "Villain",
+     "Unsympathetic"
+    ],
+    [
+     "Yudhishthira",
+     "duty and weakness",
+     "Supporting",
+     "Mixed"
+    ]
+   ]
+  ],
+  "turns": [
+   {
+    "who": "The blind king Dhritarashtra",
+    "from": "lets it all happen",
+    "to": "gives Draupadi her husbands' freedom",
+    "trigger": "bad omens and her words",
+    "pace": "sudden",
+    "by": "fear or loss",
+    "lasts": "reverts"
+   }
+  ],
+  "readings": [
+   {
+    "who": "Many Hindus",
+    "text": "Krishna protects someone who calls on him. (In this version Dharma, the god of right, covers her unseen.)"
+   },
+   {
+    "who": "Modern Indian writers",
+    "text": "Retell it from Draupadi's side, as a story about women's dignity."
+   }
+  ],
+  "sources": [
+   "https://www.sacred-texts.com/hin/maha/index.htm"
+  ]
+ },
+ {
+  "slug": "nala-and-damayanti",
+  "id": 970141,
+  "title": "Nala and Damayanti",
+  "author": "Mahabharata",
+  "year": 200,
+  "year_label": "Written down over centuries, about 400 BC to AD 400",
+  "lang": "Sanskrit",
+  "form": "scripture",
+  "genres": [],
+  "book": "Mahabharata",
+  "passage": "Mahabharata, Vana Parva 53-79",
+  "traditions": [
+   "hindu"
+  ],
+  "kinds": [
+   "love",
+   "journey"
+  ],
+  "premise": "King Nala and Princess Damayanti fall in love through the words of a golden swan, and she chooses him over four gods. Kali, a jealous spirit, takes hold of Nala, who gambles away his kingdom to his brother and wanders into the forest with his wife. Driven by Kali, he cuts her only garment in half and leaves her there asleep. She survives a giant snake, a hunter who tries to force himself on her, and a night when wild elephants trample the travelers she has joined, and at last gets home to her father. She finds Nala working in disguise as a charioteer and tricks him into coming by announcing a second wedding. Freed from Kali and now skilled at dice, he is reunited with her, wins back his kingdom in one throw, and forgives his brother.",
+  "life": "Love that keeps faith, and keeps thinking, can find its way back from ruin.",
+  "hope": "L",
+  "outlook": "h",
+  "overall": 4,
+  "lenses": [
+   [
+    "Dharmic (Hindu/Buddhist)",
+    6,
+    "Affirmed"
+   ],
+   [
+    "Classical virtue ethics",
+    6,
+    "Affirmed"
+   ],
+   [
+    "Hedonism",
+    4,
+    "Explored"
+   ],
+   [
+    "Feminism",
+    4,
+    "Explored"
+   ]
+  ],
+  "axes": [
+   5,
+   5,
+   3,
+   6
+  ],
+  "found": [
+   7,
+   9,
+   5,
+   6,
+   4,
+   4
+  ],
+  "winners": "Damayanti wins, by courage and a clever plan. Nala gets everything back and spares the brother who ruined him.",
+  "ask": [
+   "Nala says it was Kali who left her, not him. Do you accept that?",
+   "Would you have believed the clues that the ugly charioteer was Nala?"
+  ],
+  "actions": "The story warns against dice, and then dice save the day. Nala refused in silence when Damayanti was asked for as a stake the first time, but he offers her as one himself in the last game.",
+  "content": [
+   [
+    "Violence",
+    4,
+    "Shown with consequences",
+    "Elephants crush many sleeping travelers; a hunter falls dead when Damayanti curses him.",
+    "plain",
+    "consequences"
+   ],
+   [
+    "Fear and intensity",
+    5,
+    "Shown with consequences",
+    "A woman wakes up alone in a wild forest and is seized by a giant snake.",
+    "dwelt",
+    "consequences"
+   ],
+   [
+    "Sexuality and romance",
+    5,
+    "Critiqued",
+    "A hunter tries to force himself on Damayanti and fails; Nala's brother asks for her as a stake and says he has long wanted her.",
+    "plain",
+    "condemned"
+   ],
+   [
+    "Language",
+    0,
+    "Neutral",
+    "None."
+   ],
+   [
+    "Substances",
+    0,
+    "Neutral",
+    "None."
+   ],
+   [
+    "Mental health and self-harm",
+    4,
+    "Neutral",
+    "Damayanti says several times that she will die or end her life if she can't have Nala, and once names ways to do it.",
+    "plain",
     "neutral"
+   ],
+   [
+    "Imitable behavior",
+    5,
+    "Shown with consequences",
+    "A man can't stop gambling, even with his friends and wife begging him.",
+    "dwelt",
+    "consequences"
+   ],
+   [
+    "Commercial",
+    0,
+    "Neutral",
+    "None."
+   ]
+  ],
+  "delivery": [
+   "Woven in",
+   5,
+   "Fair",
+   "Kali and the greedy brother both get to speak, and both are let off in the end.",
+   [
+    [
+     "Damayanti",
+     "faithful love with wit",
+     "Hero",
+     "Sympathetic"
+    ],
+    [
+     "Nala",
+     "honor lost and regained",
+     "Hero",
+     "Mixed"
+    ],
+    [
+     "Kali",
+     "jealousy",
+     "Villain",
+     "Unsympathetic"
+    ],
+    [
+     "Pushkara",
+     "greed",
+     "Villain",
+     "Unsympathetic"
+    ]
+   ]
+  ],
+  "turns": [
+   {
+    "who": "Pushkara",
+    "from": "gloats and hopes to win his brother's wife",
+    "to": "blesses Nala and goes home in peace",
+    "trigger": "Nala spares his life and gives him back his share",
+    "pace": "sudden",
+    "by": "another person",
+    "lasts": "shown"
+   }
+  ],
+  "readings": [
+   {
+    "who": "Many Hindus",
+    "text": "A story of comfort. The sage tells it to Yudhishthira, who has also lost a kingdom at dice, and promises that hearing it drives away the evil of Kali."
+   },
+   {
+    "who": "Many readers in India and abroad",
+    "text": "One of the best-loved love stories in the epic, often read by itself. Damayanti is praised for her good sense as much as her loyalty."
+   },
+   {
+    "who": "Modern critics",
+    "text": "Note that she is asked to forgive being left, while he questions her faithfulness."
+   },
+   {
+    "who": "A note on the name",
+    "text": "The Kali here is a male spirit of strife and bad times, not the goddess Kali."
+   }
+  ],
+  "sources": [
+   "https://www.sacred-texts.com/hin/maha/index.htm"
+  ]
+ },
+ {
+  "slug": "king-and-the-pigeon",
+  "id": 970043,
+  "title": "The King and the Pigeon",
+  "author": "Mahabharata",
+  "year": 200,
+  "year_label": "Written down over centuries, about 400 BC to AD 400",
+  "lang": "Sanskrit",
+  "book": "Mahabharata",
+  "passage": "Mahabharata, Vana Parva 130-131",
+  "traditions": [
+   "hindu"
+  ],
+  "kinds": [
+   "test",
+   "animals"
+  ],
+  "form": "scripture",
+  "genres": [],
+  "premise": "A frightened pigeon flies to a king for safety, chased by a hawk. The hawk argues that pigeons are its food and that its family will starve. The king won't hand the bird over, so the hawk asks for the pigeon's weight in the king's own flesh. He cuts piece after piece, but the pigeon always weighs more, until he climbs on the scale himself. The birds turn out to be gods testing him.",
+  "life": "Protecting the helpless can cost you, and it is worth it.",
+  "hope": "P",
+  "outlook": "h",
+  "overall": 4,
+  "lenses": [
+   [
+    "Dharmic (Hindu/Buddhist)",
+    8,
+    "Affirmed"
+   ],
+   [
+    "Utilitarianism",
+    5,
+    "Critiqued"
+   ],
+   [
+    "Environmentalism",
+    3,
+    "Explored"
+   ]
+  ],
+  "axes": [
+   4,
+   4,
+   4,
+   6
+  ],
+  "found": [
+   10,
+   4,
+   7,
+   7,
+   4,
+   3
+  ],
+  "winners": "The king is honored forever for giving himself.",
+  "ask": [
+   "Is the hawk wrong to want its dinner?",
+   "What is a promise of safety worth?"
+  ],
+  "content": [
+   [
+    "Violence",
+    5,
+    "Shown with consequences",
+    "The king cuts off his own flesh again and again; no detail is given.",
+    "plain",
+    "consequences"
+   ],
+   [
+    "Fear and intensity",
+    0,
+    "Neutral",
+    "None."
    ],
    [
     "Sexuality and romance",
@@ -438,17 +1509,19 @@
    ],
    [
     "Mental health and self-harm",
-    3,
-    "Shown with consequences",
-    "Arjuna shakes, weeps and says he would rather die than fight.",
+    4,
+    "Neutral",
+    "He harms himself for another's sake.",
     "plain",
-    "consequences"
+    "neutral"
    ],
    [
     "Imitable behavior",
-    0,
+    2,
     "Neutral",
-    "None."
+    "Self-injury as a noble act.",
+    "plain",
+    "neutral"
    ],
    [
     "Commercial",
@@ -459,47 +1532,33 @@
   ],
   "delivery": [
    "Explicit",
-   8,
+   5,
    "Fair",
-   "It is almost all teaching. Arjuna's objections are strong, and he keeps asking.",
+   "The hawk's argument is as good as the king's.",
    [
     [
-     "Krishna",
-     "God as teacher",
+     "The king",
+     "protection of the weak",
      "Hero",
      "Sympathetic"
     ],
     [
-     "Arjuna",
-     "conscience in doubt",
-     "Hero",
+     "The hawk",
+     "nature's law",
+     "Supporting",
      "Sympathetic"
     ]
    ]
   ],
-  "turns": [
-   {
-    "who": "Arjuna",
-    "from": "refuses to fight his family",
-    "to": "picks up his bow",
-    "trigger": "Krishna's teaching and the vision of God",
-    "pace": "gradual",
-    "by": "God or faith",
-    "lasts": "shown"
-   }
-  ],
+  "turns": [],
   "readings": [
    {
-    "who": "Many Hindus",
-    "text": "The heart of their scripture, and a guide for daily life."
+    "who": "Hindus",
+    "text": "This telling names the king Usinara; others name his son Shibi."
    },
    {
-    "who": "Gandhi",
-    "text": "The battlefield stands for the struggle inside each person, so the book teaches nonviolence."
-   },
-   {
-    "who": "Other readers",
-    "text": "It says plainly that a warrior must fight a just war, and some have used it that way."
+    "who": "Buddhists",
+    "text": "A very similar tale is told of the Buddha in an earlier life."
    }
   ],
   "sources": [
@@ -723,17 +1782,19 @@
    ],
    [
     "Fear and intensity",
-    2,
-    "Neutral",
+    4,
+    "Shown with consequences",
     "A husband collapses, and Death comes with a noose.",
     "plain",
-    "neutral"
+    "consequences"
    ],
    [
     "Sexuality and romance",
-    0,
+    2,
     "Neutral",
-    "None."
+    "Savitri asks Death for a hundred sons with her husband.",
+    "brief",
+    "neutral"
    ],
    [
     "Language",
@@ -749,10 +1810,10 @@
    ],
    [
     "Mental health and self-harm",
-    1,
+    4,
     "Neutral",
-    "Savitri says that without him she is as good as dead.",
-    "brief",
+    "Savitri fasts for three days, and says that without her husband she can't make up her mind to live.",
+    "plain",
     "neutral"
    ],
    [
@@ -814,29 +1875,562 @@
   ]
  },
  {
-  "slug": "king-and-the-pigeon",
-  "id": 970043,
-  "title": "The King and the Pigeon",
+  "slug": "lake-of-questions",
+  "id": 970142,
+  "title": "The Lake of Questions",
   "author": "Mahabharata",
   "year": 200,
   "year_label": "Written down over centuries, about 400 BC to AD 400",
   "lang": "Sanskrit",
+  "form": "scripture",
+  "genres": [],
   "book": "Mahabharata",
-  "passage": "Mahabharata, Vana Parva 130-131",
+  "passage": "Mahabharata, Vana Parva 309-312",
   "traditions": [
    "hindu"
   ],
   "kinds": [
    "test",
-   "animals"
+   "teaching"
+  ],
+  "premise": "Five brothers in exile chase a deer that has run off with a holy man's fire sticks, and they grow desperate with thirst. One by one, four of them go to a lake. A voice tells each to answer its questions before drinking, each drinks anyway, and each falls dead. The eldest, Yudhishthira, finds them, weeps, and agrees to answer a huge Yaksha, a nature spirit, who asks him dozens of riddles about life and duty. Pleased, the Yaksha offers to bring back one brother, and Yudhishthira picks his half brother Nakula over the great fighters Bhima and Arjuna, so that each of his father's two wives will have a living son. All four are brought back, and the spirit turns out to be Dharma, the god of right and Yudhishthira's own father.",
+  "life": "Be patient, be humble, and be fair even when favoring your own would be easier.",
+  "hope": "G",
+  "outlook": "h",
+  "overall": 2,
+  "lenses": [
+   [
+    "Dharmic (Hindu/Buddhist)",
+    9,
+    "Affirmed"
+   ],
+   [
+    "Classical virtue ethics",
+    7,
+    "Affirmed"
+   ],
+   [
+    "Utilitarianism",
+    4,
+    "Critiqued"
+   ],
+   [
+    "Pacifism / nonviolence",
+    4,
+    "Explored"
+   ]
+  ],
+  "axes": [
+   5,
+   4,
+   3,
+   6
+  ],
+  "found": [
+   7,
+   6,
+   9,
+   7,
+   6,
+   3
+  ],
+  "winners": "Yudhishthira gets all four brothers back because he stops to listen and then asks for the fair thing, not the useful one.",
+  "ask": [
+   "Which of the riddles would you answer differently?",
+   "He needed Arjuna and Bhima to win back his kingdom. Was picking Nakula wise?"
+  ],
+  "actions": "The answers get the most attention, but the brothers aren't all saved by cleverness. They live because of whom he chose.",
+  "content": [
+   [
+    "Violence",
+    3,
+    "Shown with consequences",
+    "Four brothers drop dead at the water's edge, with no wound, and are later brought back to life.",
+    "plain",
+    "consequences"
+   ],
+   [
+    "Fear and intensity",
+    5,
+    "Shown with consequences",
+    "A man finds all his brothers lying dead, and a giant speaks from a tree.",
+    "plain",
+    "consequences"
+   ],
+   [
+    "Sexuality and romance",
+    0,
+    "Neutral",
+    "None."
+   ],
+   [
+    "Language",
+    0,
+    "Neutral",
+    "None."
+   ],
+   [
+    "Substances",
+    0,
+    "Neutral",
+    "None."
+   ],
+   [
+    "Mental health and self-harm",
+    2,
+    "Shown with consequences",
+    "Yudhishthira weeps over his brothers and wonders that his heart does not break.",
+    "plain",
+    "consequences"
+   ],
+   [
+    "Imitable behavior",
+    0,
+    "Neutral",
+    "None."
+   ],
+   [
+    "Commercial",
+    0,
+    "Neutral",
+    "None."
+   ]
+  ],
+  "delivery": [
+   "Explicit",
+   7,
+   "Fair",
+   "The Yaksha argues for choosing the stronger brothers, and Yudhishthira gives his reasons.",
+   [
+    [
+     "Yudhishthira",
+     "fairness",
+     "Hero",
+     "Sympathetic"
+    ],
+    [
+     "The Yaksha",
+     "a test of character",
+     "Supporting",
+     "Sympathetic"
+    ]
+   ]
+  ],
+  "turns": [],
+  "readings": [
+   {
+    "who": "Many Hindus",
+    "text": "A treasured set of teachings, often studied and recited by itself. Its best-known answer says that the strangest thing is how people see others die every day and still think they themselves will not."
+   },
+   {
+    "who": "Readers concerned with caste",
+    "text": "Yudhishthira says that behavior, not birth, makes someone a Brahmin, a line many quote against caste pride. The same answer uses Sudra, the lowest class, as a put-down."
+   },
+   {
+    "who": "Readers of the whole epic",
+    "text": "Dharma tests him again at the end of his life, that time in the form of a dog."
+   }
+  ],
+  "sources": [
+   "https://www.sacred-texts.com/hin/maha/index.htm"
+  ]
+ },
+ {
+  "slug": "ambas-revenge",
+  "id": 970137,
+  "title": "Amba's Revenge",
+  "author": "Mahabharata",
+  "year": 200,
+  "year_label": "Written down over centuries, about 400 BC to AD 400",
+  "lang": "Sanskrit",
+  "form": "scripture",
+  "genres": [],
+  "book": "Mahabharata",
+  "passage": "Mahabharata, Udyoga Parva 174-195; Bhishma Parva 118-120",
+  "traditions": [
+   "hindu"
+  ],
+  "kinds": [
+   "judgment",
+   "war"
+  ],
+  "premise": "Bhishma storms the ceremony where three princesses are to choose husbands and carries them off by force as brides for his brother. The eldest, Amba, says she has already chosen King Salwa, so Bhishma lets her go, but Salwa won't take a woman another man has seized. She blames Bhishma, and the warrior sage Rama, son of Jamadagni, fights him for twenty-three days on her behalf and can't win. After years of fasting she is promised by the god Shiva that she will kill Bhishma in another life as a man, and she burns herself to death on a pyre. She is reborn as King Drupada's daughter Shikhandi, is raised and married off as a son, and becomes a man by trading sexes with a forest spirit. In the great war Bhishma won't strike someone who was once a woman, so Arjuna shoots from behind Shikhandi until Bhishma falls, pierced all over with arrows.",
+  "life": "A wrong that no one will put right doesn't go away. It comes back.",
+  "hope": "N",
+  "outlook": "b",
+  "overall": 7,
+  "lenses": [
+   [
+    "Dharmic (Hindu/Buddhist)",
+    7,
+    "Affirmed"
+   ],
+   [
+    "Feminism",
+    7,
+    "Explored"
+   ],
+   [
+    "Might makes right",
+    6,
+    "Critiqued"
+   ],
+   [
+    "Duty ethics (deontology)",
+    5,
+    "Explored"
+   ]
+  ],
+  "axes": [
+   5,
+   3,
+   4,
+   5
+  ],
+  "found": [
+   5,
+   6,
+   8,
+   6,
+   5,
+   5
+  ],
+  "winners": "Amba gets the revenge she burned herself for, but only in another life. Bhishma falls, but he keeps his vow and still chooses the hour of his own death.",
+  "ask": [
+   "Who wronged Amba most: Bhishma, Salwa, or the people who told her to go home?",
+   "Bhishma let her go when she asked. Why wasn't that enough?"
+  ],
+  "actions": "Amba gets her wish only in part. Shikhandi's own arrows hardly hurt Bhishma; it is Arjuna who brings him down, using Shikhandi as cover.",
+  "content": [
+   [
+    "Violence",
+    8,
+    "Celebrated",
+    "A long duel leaves both fighters covered in blood; in the war thousands die, and Bhishma is shot until there isn't two fingers' width of skin without an arrow.",
+    "dwelt",
+    "thrill"
+   ],
+   [
+    "Fear and intensity",
+    6,
+    "Shown with consequences",
+    "A woman is passed from man to man and refused; she burns herself in front of the holy men.",
+    "plain",
+    "consequences"
+   ],
+   [
+    "Sexuality and romance",
+    5,
+    "Shown with consequences",
+    "Three princesses are seized by force to be brides, and two are married to Bhishma's brother; the text doesn't say whether those two agreed. Women are sent to check whether Shikhandi is a man.",
+    "plain",
+    "consequences"
+   ],
+   [
+    "Language",
+    2,
+    "Neutral",
+    "Insults such as \"wretch\"."
+   ],
+   [
+    "Substances",
+    0,
+    "Neutral",
+    "None."
+   ],
+   [
+    "Mental health and self-harm",
+    8,
+    "Shown with consequences",
+    "Amba starves herself for years and then walks into a fire; Shikhandi later goes to the forest meaning to die.",
+    "plain",
+    "consequences"
+   ],
+   [
+    "Imitable behavior",
+    4,
+    "Shown with consequences",
+    "Extreme fasting and self-burning are the way she wins her promise.",
+    "plain",
+    "consequences"
+   ],
+   [
+    "Commercial",
+    0,
+    "Neutral",
+    "None."
+   ]
+  ],
+  "delivery": [
+   "Woven in",
+   4,
+   "Mixed",
+   "Bhishma tells most of the story himself, yet he repeats Amba's charges against him at length.",
+   [
+    [
+     "Amba",
+     "justice through revenge",
+     "Hero",
+     "Sympathetic"
+    ],
+    [
+     "Bhishma",
+     "a vow and a warrior's duty",
+     "Supporting",
+     "Mixed"
+    ],
+    [
+     "King Salwa",
+     "pride",
+     "Supporting",
+     "Unsympathetic"
+    ],
+    [
+     "Shikhandi",
+     "protecting the family",
+     "Supporting",
+     "Sympathetic"
+    ]
+   ]
+  ],
+  "turns": [
+   {
+    "who": "Amba",
+    "from": "wants only to marry Salwa",
+    "to": "lives only to bring Bhishma down",
+    "trigger": "Salwa's refusal",
+    "pace": "sudden",
+    "by": "fear or loss",
+    "lasts": "shown"
+   },
+   {
+    "who": "Rama, son of Jamadagni",
+    "from": "has sworn never to leave a fight",
+    "to": "puts down his weapons and gives up the duel",
+    "trigger": "the spirits of his forefathers standing in his way",
+    "pace": "forced",
+    "by": "supernatural",
+    "lasts": "shown"
+   }
+  ],
+  "readings": [
+   {
+    "who": "Many Hindus",
+    "text": "Fate and past acts work themselves out across lives. Bhishma is still honored as a great and truthful man who falls because he keeps his word."
+   },
+   {
+    "who": "Many modern Indian readers and writers",
+    "text": "Amba is a woman wronged by powerful men who makes a great hero answer for it."
+   },
+   {
+    "who": "Readers interested in gender",
+    "text": "Shikhandi is often discussed as an early story of someone who changes sex. The text says he was born a girl, lived as a son and became a man."
+   }
+  ],
+  "sources": [
+   "https://www.sacred-texts.com/hin/maha/index.htm"
+  ]
+ },
+ {
+  "slug": "bhagavad-gita",
+  "id": 970040,
+  "title": "The Bhagavad Gita",
+  "author": "Mahabharata",
+  "year": 200,
+  "year_label": "Written down over centuries, about 400 BC to AD 400",
+  "lang": "Sanskrit",
+  "book": "Mahabharata",
+  "passage": "Mahabharata, Bhishma Parva 25-42",
+  "traditions": [
+   "hindu"
+  ],
+  "kinds": [
+   "war",
+   "teaching"
   ],
   "form": "scripture",
   "genres": [],
-  "premise": "A frightened pigeon flies to a king for safety, chased by a hawk. The hawk argues that pigeons are its food and that its family will starve. The king won't hand the bird over, so the hawk asks for the pigeon's weight in the king's own flesh. He cuts piece after piece, but the pigeon always weighs more, until he climbs on the scale himself. The birds turn out to be gods testing him.",
-  "life": "Protecting the helpless can cost you, and it is worth it.",
-  "hope": "P",
+  "premise": "Two armies face each other. The archer Arjuna sees his cousins, teachers and friends on the other side and puts down his bow. His charioteer Krishna tells him that the soul can't be killed, that he must do his duty without clinging to the result, and that there are paths to God through work, knowledge and devotion. Krishna shows himself as God in a form that terrifies Arjuna, who then stands up to fight.",
+  "life": "Do what is yours to do, as well as you can, and let go of the reward.",
+  "hope": "G",
   "outlook": "h",
   "overall": 4,
+  "lenses": [
+   [
+    "Dharmic (Hindu/Buddhist)",
+    10,
+    "Affirmed"
+   ],
+   [
+    "Stoicism",
+    5,
+    "Affirmed"
+   ],
+   [
+    "Classical virtue ethics",
+    5,
+    "Affirmed"
+   ],
+   [
+    "Hedonism",
+    6,
+    "Critiqued"
+   ],
+   [
+    "Traditionalism",
+    5,
+    "Affirmed"
+   ]
+  ],
+  "axes": [
+   5,
+   3,
+   3,
+   6
+  ],
+  "found": [
+   4,
+   6,
+   4,
+   9,
+   8,
+   3
+  ],
+  "winners": "Arjuna finds peace of mind. The battle he then fights kills nearly everyone he loves.",
+  "ask": [
+   "Have you ever had to do something right that felt terrible?",
+   "What would it be like to work hard and not care about the reward?"
+  ],
+  "content": [
+   [
+    "Violence",
+    5,
+    "Celebrated",
+    "Killing in war is argued about at length; no battle is shown.",
+    "plain",
+    "thrill"
+   ],
+   [
+    "Fear and intensity",
+    6,
+    "Neutral",
+    "Krishna's cosmic form swallows armies in its flaming mouths.",
+    "dwelt",
+    "neutral"
+   ],
+   [
+    "Sexuality and romance",
+    0,
+    "Neutral",
+    "None."
+   ],
+   [
+    "Language",
+    0,
+    "Neutral",
+    "None."
+   ],
+   [
+    "Substances",
+    0,
+    "Neutral",
+    "None."
+   ],
+   [
+    "Mental health and self-harm",
+    3,
+    "Shown with consequences",
+    "Arjuna shakes, weeps and says he would rather die than fight.",
+    "plain",
+    "consequences"
+   ],
+   [
+    "Imitable behavior",
+    0,
+    "Neutral",
+    "None."
+   ],
+   [
+    "Commercial",
+    0,
+    "Neutral",
+    "None."
+   ]
+  ],
+  "delivery": [
+   "Explicit",
+   8,
+   "Fair",
+   "It is almost all teaching. Arjuna's objections are strong, and he keeps asking.",
+   [
+    [
+     "Krishna",
+     "God as teacher",
+     "Hero",
+     "Sympathetic"
+    ],
+    [
+     "Arjuna",
+     "conscience in doubt",
+     "Hero",
+     "Sympathetic"
+    ]
+   ]
+  ],
+  "turns": [
+   {
+    "who": "Arjuna",
+    "from": "refuses to fight his family",
+    "to": "picks up his bow",
+    "trigger": "Krishna's teaching and the vision of God",
+    "pace": "gradual",
+    "by": "God or faith",
+    "lasts": "shown"
+   }
+  ],
+  "readings": [
+   {
+    "who": "Many Hindus",
+    "text": "The heart of their scripture, and a guide for daily life."
+   },
+   {
+    "who": "Gandhi",
+    "text": "The battlefield stands for the struggle inside each person, so the book teaches nonviolence."
+   },
+   {
+    "who": "Other readers",
+    "text": "It says plainly that a warrior must fight a just war, and some have used it that way."
+   }
+  ],
+  "sources": [
+   "https://www.sacred-texts.com/hin/maha/index.htm"
+  ],
+  "actions": "Krishna also sorts duties by the four social classes and says that serving is the natural duty of the lowest one."
+ },
+ {
+  "slug": "bhishma-on-the-bed-of-arrows",
+  "id": 970144,
+  "title": "Bhishma on the Bed of Arrows",
+  "author": "Mahabharata",
+  "year": 200,
+  "year_label": "Written down over centuries, about 400 BC to AD 400",
+  "lang": "Sanskrit",
+  "form": "scripture",
+  "genres": [],
+  "book": "Mahabharata",
+  "passage": "Mahabharata, Bhishma Parva 108-109, 116-124; Anusasana Parva 168",
+  "traditions": [
+   "hindu"
+  ],
+  "kinds": [
+   "war",
+   "hero"
+  ],
+  "premise": "Bhishma, the old grandfather of both armies, leads one side and kills thousands every day. The Pandava brothers, whom he raised, come to his tent and ask him how he can be killed. He tells them: he will not fight Shikhandi, who was born a woman and became a man, so Arjuna should shoot from behind him. On the tenth day they do it, and Bhishma falls with so many arrows in him that his body never touches the ground. He can choose the hour of his death, so he lies on the arrows, takes a pillow of arrows and a drink of water from Arjuna, and begs his side's king, Duryodhana, to let the war end with him. Duryodhana won't, and Bhishma dies much later, when he chooses to let go.",
+  "life": "Meet pain and death calmly, and use your last strength to ask for peace.",
+  "hope": "G",
+  "outlook": "m",
+  "overall": 6,
   "lenses": [
    [
     "Dharmic (Hindu/Buddhist)",
@@ -844,49 +2438,57 @@
     "Affirmed"
    ],
    [
-    "Utilitarianism",
-    5,
-    "Critiqued"
+    "Stoicism",
+    7,
+    "Affirmed"
    ],
    [
-    "Environmentalism",
-    3,
-    "Affirmed"
+    "Duty ethics (deontology)",
+    6,
+    "Explored"
+   ],
+   [
+    "Pacifism / nonviolence",
+    4,
+    "Explored"
    ]
   ],
   "axes": [
-   4,
-   4,
-   4,
-   6
+   5,
+   3,
+   2,
+   7
   ],
   "found": [
-   10,
-   4,
+   5,
+   8,
+   5,
+   8,
    7,
-   7,
-   4,
    3
   ],
-  "winners": "The king is honored forever for giving himself.",
+  "winners": "The Pandavas win the day by using the way Bhishma gave them. He wins honor from both armies, but no one takes his advice to make peace.",
   "ask": [
-   "Is the hawk wrong to want its dinner?",
-   "What is a promise of safety worth?"
+   "Bhishma fights for one side and tells the other how to beat him. Was that loyal, or not?",
+   "Arjuna used to climb into Bhishma's lap as a child. What would you have done in his place?"
   ],
+  "actions": "The hero is brought down by a trick that he suggests himself. Arjuna is ashamed of it, and Krishna tells him it is his duty.",
   "content": [
    [
     "Violence",
-    5,
-    "Shown with consequences",
-    "The king cuts off his own flesh again and again; no detail is given.",
-    "plain",
-    "consequences"
+    7,
+    "Celebrated",
+    "He is shot until there is not two fingers' width of him without an arrow. The same day he kills more than ten thousand men, and the story calls his feats glorious.",
+    "dwelt",
+    "thrill"
    ],
    [
     "Fear and intensity",
-    0,
-    "Neutral",
-    "None."
+    4,
+    "Shown with consequences",
+    "A dying man lies burning with pain on the points of the arrows while thousands come to look.",
+    "plain",
+    "consequences"
    ],
    [
     "Sexuality and romance",
@@ -910,17 +2512,15 @@
     "Mental health and self-harm",
     4,
     "Neutral",
-    "He harms himself for another's sake.",
+    "He decides that it is time to die, sends the surgeons away, and later lets go of life by his own will.",
     "plain",
     "neutral"
    ],
    [
     "Imitable behavior",
-    2,
+    0,
     "Neutral",
-    "Self-injury as a noble act.",
-    "plain",
-    "neutral"
+    "None."
    ],
    [
     "Commercial",
@@ -930,34 +2530,988 @@
    ]
   ],
   "delivery": [
-   "Explicit",
+   "Woven in",
    5,
    "Fair",
-   "The hawk's argument is as good as the king's.",
+   "Both armies grieve for him. Arjuna's horror at the plan is heard before Krishna answers it.",
    [
     [
-     "The king",
-     "protection of the weak",
+     "Bhishma",
+     "duty and calm",
      "Hero",
      "Sympathetic"
     ],
     [
-     "The hawk",
-     "nature's law",
-     "Supporting",
+     "Arjuna",
+     "love against duty",
+     "Hero",
      "Sympathetic"
+    ],
+    [
+     "Duryodhana",
+     "pride",
+     "Villain",
+     "Unsympathetic"
+    ],
+    [
+     "Karna",
+     "loyalty to a friend",
+     "Supporting",
+     "Mixed"
+    ]
+   ]
+  ],
+  "turns": [
+   {
+    "who": "Bhishma",
+    "from": "kills thousands of the Pandava side every day",
+    "to": "asks to be struck down",
+    "trigger": "he is tired of killing, and the Pandavas ask him how",
+    "pace": "gradual",
+    "by": "own choice",
+    "lasts": "shown"
+   },
+   {
+    "who": "Arjuna",
+    "from": "says he will never fight his grandfather",
+    "to": "shoots him down",
+    "trigger": "Krishna tells him it is a warrior's duty",
+    "pace": "sudden",
+    "by": "another person",
+    "lasts": "shown"
+   }
+  ],
+  "readings": [
+   {
+    "who": "Many Hindus",
+    "text": "A model of keeping vows and facing death. A day in winter is still kept in his memory."
+   },
+   {
+    "who": "Tradition",
+    "text": "From this bed he teaches Yudhishthira about good rule and right living, in two long books of the poem."
+   },
+   {
+    "who": "Critics",
+    "text": "He knew that Duryodhana was wrong and fought for him all the same. Readers have long asked whether his loyalty was a virtue or a failing."
+   },
+   {
+    "who": "Some modern readers",
+    "text": "See in Shikhandi an early story of someone who changes from woman to man."
+   }
+  ],
+  "sources": [
+   "https://www.sacred-texts.com/hin/maha/index.htm"
+  ]
+ },
+ {
+  "slug": "death-of-abhimanyu",
+  "id": 970145,
+  "title": "The Death of Abhimanyu",
+  "author": "Mahabharata",
+  "year": 200,
+  "year_label": "Written down over centuries, about 400 BC to AD 400",
+  "lang": "Sanskrit",
+  "form": "scripture",
+  "genres": [],
+  "book": "Mahabharata",
+  "passage": "Mahabharata, Drona Parva 31, 33-49, 72-73, 145",
+  "traditions": [
+   "hindu"
+  ],
+  "kinds": [
+   "war",
+   "hero"
+  ],
+  "premise": "While Arjuna is drawn away, the enemy forms a great circle of troops that almost no one can break. Arjuna's son Abhimanyu, still a boy, knows how to get in but not how to get out. His uncles promise to follow, and he goes. A warrior named Jayadratha blocks them behind him, and Abhimanyu fights alone, killing thousands. Six great warriors together break his bow, chariot, sword and shield, and another young prince kills him with a mace blow to the head as he tries to rise. Arjuna swears to kill Jayadratha by the next sunset or burn himself, and he does it, after Krishna makes the sun seem to set.",
+  "life": "Courage is honored, but the adults who sent a boy into danger have to answer for it.",
+  "hope": "N",
+  "outlook": "b",
+  "overall": 7,
+  "lenses": [
+   [
+    "Dharmic (Hindu/Buddhist)",
+    7,
+    "Affirmed"
+   ],
+   [
+    "Might makes right",
+    6,
+    "Critiqued"
+   ],
+   [
+    "Duty ethics (deontology)",
+    5,
+    "Explored"
+   ]
+  ],
+  "axes": [
+   5,
+   3,
+   3,
+   7
+  ],
+  "found": [
+   6,
+   8,
+   7,
+   5,
+   5,
+   2
+  ],
+  "winners": "The six win the day by ganging up on one boy, and voices in the sky call it wrong. Abhimanyu wins fame, and his father gets revenge.",
+  "ask": [
+   "Who is most to blame for Abhimanyu's death?",
+   "He knew he might not get out. Was it brave to go, or should he have said no?"
+  ],
+  "actions": "His own uncle asked him to go, and says afterward that the fault is his. The boy also kills many people, among them other young princes. Arjuna's arrow drops Jayadratha's cut-off head into the lap of his old father, who is praying, and the father dies too.",
+  "content": [
+   [
+    "Violence",
+    9,
+    "Celebrated",
+    "Heads and arms are cut off by the thousand, horses lie with their insides out, and a boy is killed by a mace blow to the head. The killing that he does is cheered as splendid.",
+    "dwelt",
+    "thrill"
+   ],
+   [
+    "Fear and intensity",
+    8,
+    "Critiqued",
+    "One boy is surrounded with no way out. At dusk, demons and jackals eat the dead beside a river of blood.",
+    "dwelt",
+    "condemned"
+   ],
+   [
+    "Sexuality and romance",
+    0,
+    "Neutral",
+    "None."
+   ],
+   [
+    "Language",
+    0,
+    "Neutral",
+    "None."
+   ],
+   [
+    "Substances",
+    0,
+    "Neutral",
+    "None."
+   ],
+   [
+    "Mental health and self-harm",
+    5,
+    "Shown with consequences",
+    "His father falls to the ground in grief, and vows to walk into a fire if he fails to take revenge.",
+    "plain",
+    "consequences"
+   ],
+   [
+    "Imitable behavior",
+    3,
+    "Critiqued",
+    "A boy accepts a deadly task to please his elders.",
+    "plain",
+    "condemned"
+   ],
+   [
+    "Commercial",
+    0,
+    "Neutral",
+    "None."
+   ]
+  ],
+  "delivery": [
+   "Woven in",
+   4,
+   "Fair",
+   "The enemy commander Drona admires him openly, and even the enemy king's father grieves for the boy.",
+   [
+    [
+     "Abhimanyu",
+     "courage",
+     "Hero",
+     "Sympathetic"
+    ],
+    [
+     "Yudhishthira",
+     "winning, then guilt",
+     "Supporting",
+     "Mixed"
+    ],
+    [
+     "Drona",
+     "loyalty over fairness",
+     "Supporting",
+     "Mixed"
+    ],
+    [
+     "Jayadratha",
+     "an old grudge",
+     "Villain",
+     "Unsympathetic"
     ]
    ]
   ],
   "turns": [],
   "readings": [
    {
-    "who": "Hindus",
-    "text": "This telling names the king Usinara; others name his son Shibi."
+    "who": "Many Hindus",
+    "text": "One of the best loved young heroes, who faced hopeless odds without turning back."
    },
    {
-    "who": "Buddhists",
-    "text": "A very similar tale is told of the Buddha in an earlier life."
+    "who": "Popular tellings",
+    "text": "Say that he heard the secret of the circle before he was born, and that his mother fell asleep before the end. In these sections he only says that his father taught him the way in."
+   },
+   {
+    "who": "Critics",
+    "text": "A turning point where the rules of fair fighting break down, and both sides answer one wrong with another."
+   }
+  ],
+  "sources": [
+   "https://www.sacred-texts.com/hin/maha/index.htm"
+  ]
+ },
+ {
+  "slug": "death-of-karna",
+  "id": 970146,
+  "title": "The Death of Karna",
+  "author": "Mahabharata",
+  "year": 200,
+  "year_label": "Written down over centuries, about 400 BC to AD 400",
+  "lang": "Sanskrit",
+  "form": "scripture",
+  "genres": [],
+  "book": "Mahabharata",
+  "passage": "Mahabharata, Karna Parva 42, 89-91; Stri Parva 27",
+  "traditions": [
+   "hindu"
+  ],
+  "kinds": [
+   "war",
+   "brothers"
+  ],
+  "premise": "Karna and Arjuna, the two best archers of the war, meet at last. Karna is loyal to the friend who gave him everything, and he fights under two curses, one for killing a holy man's calf by accident and one for lying to his teacher about who he was. At the worst moment the earth swallows his chariot wheel, and he climbs down and asks Arjuna to wait, as fair fighters should. Krishna answers with a list of the wrongs Karna took part in, and tells Arjuna to strike. Karna fights on, goes back to his wheel, and Arjuna cuts off his head there. After the war Queen Kunti tells her sons that Karna was their eldest brother, whom she had kept secret.",
+  "life": "What you do comes back to you, and a secret kept too long can cost a life.",
+  "hope": "N",
+  "outlook": "b",
+  "overall": 6,
+  "lenses": [
+   [
+    "Dharmic (Hindu/Buddhist)",
+    8,
+    "Affirmed"
+   ],
+   [
+    "Duty ethics (deontology)",
+    6,
+    "Explored"
+   ],
+   [
+    "Pragmatism",
+    5,
+    "Explored"
+   ]
+  ],
+  "axes": [
+   5,
+   4,
+   4,
+   5
+  ],
+  "found": [
+   5,
+   8,
+   8,
+   6,
+   4,
+   3
+  ],
+  "winners": "Arjuna wins, by striking an enemy who has asked for a pause. When he learns who Karna was, the family grieves instead of celebrating.",
+  "ask": [
+   "Karna broke the rules before. Does that make it fair to break them against him?",
+   "What might have changed if Kunti had told the truth sooner?"
+  ],
+  "actions": "The god on the heroes' side is the one who tells Arjuna not to wait. Earlier in the fight Arjuna had held back, and Krishna urged him on then too.",
+  "content": [
+   [
+    "Violence",
+    7,
+    "Celebrated",
+    "Both men are shot through and bathed in blood, and Karna's head is cut off while his wheel is still stuck. The winning side cheers and dances.",
+    "dwelt",
+    "thrill"
+   ],
+   [
+    "Fear and intensity",
+    5,
+    "Shown with consequences",
+    "The earth grips the wheel as his death comes near, and a snake turns itself into an arrow.",
+    "plain",
+    "consequences"
+   ],
+   [
+    "Sexuality and romance",
+    2,
+    "Critiqued",
+    "Krishna recalls how Draupadi was dragged half dressed into a hall of men while Karna laughed.",
+    "brief",
+    "condemned"
+   ],
+   [
+    "Language",
+    0,
+    "Neutral",
+    "None."
+   ],
+   [
+    "Substances",
+    0,
+    "Neutral",
+    "None."
+   ],
+   [
+    "Mental health and self-harm",
+    3,
+    "Shown with consequences",
+    "Karna weeps with rage and despairs of goodness. His brothers are crushed by the news.",
+    "plain",
+    "consequences"
+   ],
+   [
+    "Imitable behavior",
+    1,
+    "Shown with consequences",
+    "Krishna argues that an enemy in trouble should not be spared.",
+    "plain",
+    "consequences"
+   ],
+   [
+    "Commercial",
+    0,
+    "Neutral",
+    "None."
+   ]
+  ],
+  "delivery": [
+   "Woven in",
+   6,
+   "Fair",
+   "Karna makes his plea for fair play in full. Krishna answers it, and Karna hangs his head.",
+   [
+    [
+     "Karna",
+     "loyalty to a friend",
+     "Supporting",
+     "Mixed"
+    ],
+    [
+     "Arjuna",
+     "duty",
+     "Hero",
+     "Mixed"
+    ],
+    [
+     "Krishna",
+     "past wrongs must be paid",
+     "Hero",
+     "Sympathetic"
+    ],
+    [
+     "Kunti",
+     "a secret kept too long",
+     "Supporting",
+     "Mixed"
+    ]
+   ]
+  ],
+  "turns": [
+   {
+    "who": "Arjuna",
+    "from": "holds back when Karna is helpless",
+    "to": "kills him while his wheel is stuck",
+    "trigger": "Krishna's words about what Karna did",
+    "pace": "sudden",
+    "by": "another person",
+    "lasts": "shown"
+   },
+   {
+    "who": "Kunti",
+    "from": "hides that Karna is her son",
+    "to": "tells her other sons and asks them to honor him",
+    "trigger": "grief at the funeral rites",
+    "pace": "sudden",
+    "by": "fear or loss",
+    "lasts": "shown"
+   }
+  ],
+  "readings": [
+   {
+    "who": "Many Hindus",
+    "text": "Karna earned his end by helping to shame Draupadi and by standing with the wrong side, though he was generous and brave."
+   },
+   {
+    "who": "Karna's admirers",
+    "text": "A great man shut out because people thought he was a charioteer's son. Many novels and plays make him the tragic hero."
+   },
+   {
+    "who": "Scholars",
+    "text": "The poem lets both sides be partly wrong. Even some of its own characters call this killing unfair."
+   }
+  ],
+  "sources": [
+   "https://www.sacred-texts.com/hin/maha/index.htm"
+  ]
+ },
+ {
+  "slug": "the-night-raid",
+  "id": 970147,
+  "title": "The Night Raid",
+  "author": "Mahabharata",
+  "year": 200,
+  "year_label": "Written down over centuries, about 400 BC to AD 400",
+  "lang": "Sanskrit",
+  "form": "scripture",
+  "genres": [],
+  "book": "Mahabharata",
+  "passage": "Mahabharata, Sauptika Parva 1-16, 18",
+  "traditions": [
+   "hindu"
+  ],
+  "kinds": [
+   "war",
+   "judgment"
+  ],
+  "premise": "The great war is all but over, and Ashvatthama, on the losing side, wants revenge for his father, who was killed after laying down his weapons. He sees an owl kill sleeping crows and decides to do the same. His uncle tells him it is a sin, but he offers himself to the god Shiva, who enters his body and gives him a sword. He pulls the prince who killed his father from his bed, kicks him to death and cuts down thousands, among them all five sons of Draupadi, while his two companions kill those who run and set the camp on fire. When the Pandavas corner him, he fires a terrible weapon that he can't call back, and turns it on the unborn children of their family. Krishna promises to bring one of the babies back to life, and curses Ashvatthama to wander alone and sick for three thousand years.",
+  "life": "Revenge on the helpless wins nothing, and the winners of a war can lose everything too.",
+  "hope": "N",
+  "outlook": "b",
+  "overall": 9,
+  "lenses": [
+   [
+    "Dharmic (Hindu/Buddhist)",
+    7,
+    "Affirmed"
+   ],
+   [
+    "Might makes right",
+    7,
+    "Critiqued"
+   ],
+   [
+    "Duty ethics (deontology)",
+    4,
+    "Explored"
+   ]
+  ],
+  "axes": [
+   5,
+   3,
+   3,
+   5
+  ],
+  "found": [
+   7,
+   7,
+   7,
+   7,
+   4,
+   1
+  ],
+  "winners": "No one. Seven are left alive on one side and three on the other. Draupadi gives up her demand for the killer's death and accepts the jewel from his head.",
+  "ask": [
+   "Ashvatthama says the other side cheated first. Does that change anything?",
+   "Why might Draupadi settle for the jewel?"
+  ],
+  "actions": "A god takes part. Shiva had been guarding the camp and then helps the killer, and Krishna says later that it was done through Shiva's power. The dying king Duryodhana praises the raiders and dies glad.",
+  "content": [
+   [
+    "Violence",
+    9,
+    "Critiqued",
+    "Sleeping people are stamped to death, cut in half and burned, and those who beg with joined hands are killed at the gate. Demons drink the blood.",
+    "dwelt",
+    "condemned"
+   ],
+   [
+    "Fear and intensity",
+    8,
+    "Critiqued",
+    "People wake in the dark to screaming and fire and kill their own friends. The figure of Death leads the dead away on a rope.",
+    "dwelt",
+    "condemned"
+   ],
+   [
+    "Sexuality and romance",
+    0,
+    "Neutral",
+    "None."
+   ],
+   [
+    "Language",
+    0,
+    "Neutral",
+    "None."
+   ],
+   [
+    "Substances",
+    0,
+    "Neutral",
+    "None."
+   ],
+   [
+    "Mental health and self-harm",
+    5,
+    "Shown with consequences",
+    "Ashvatthama offers himself to a fire as a sacrifice. Draupadi says she will fast to death unless he pays.",
+    "plain",
+    "consequences"
+   ],
+   [
+    "Imitable behavior",
+    2,
+    "Critiqued",
+    "He copies the owl and calls it a lesson.",
+    "plain",
+    "condemned"
+   ],
+   [
+    "Commercial",
+    0,
+    "Neutral",
+    "None."
+   ]
+  ],
+  "delivery": [
+   "Woven in",
+   5,
+   "Fair",
+   "Ashvatthama lists every foul killing done by the other side, and his uncle answers him with care before the raid.",
+   [
+    [
+     "Ashvatthama",
+     "revenge",
+     "Villain",
+     "Unsympathetic"
+    ],
+    [
+     "Kripa",
+     "conscience, then loyalty",
+     "Supporting",
+     "Mixed"
+    ],
+    [
+     "Draupadi",
+     "justice, then restraint",
+     "Hero",
+     "Sympathetic"
+    ],
+    [
+     "Krishna",
+     "protecting the family line",
+     "Hero",
+     "Sympathetic"
+    ]
+   ]
+  ],
+  "turns": [
+   {
+    "who": "Kripa",
+    "from": "says that killing sleepers is a sin that leads to hell",
+    "to": "guards the gate and kills those who run",
+    "trigger": "his nephew goes ahead without him",
+    "pace": "sudden",
+    "by": "another person",
+    "lasts": "shown"
+   },
+   {
+    "who": "Draupadi",
+    "from": "will fast to death unless the killer dies",
+    "to": "accepts his jewel and gives up her fast",
+    "trigger": "respect for his father, who was their teacher",
+    "pace": "sudden",
+    "by": "own choice",
+    "lasts": "shown"
+   }
+  ],
+  "readings": [
+   {
+    "who": "Many Hindus",
+    "text": "The worst crime of the war. In popular belief Ashvatthama is still wandering the earth, unable to die."
+   },
+   {
+    "who": "Devotees of Shiva",
+    "text": "The god gives power to those who offer him everything, and these deaths had already been fixed by time."
+   },
+   {
+    "who": "Scholars",
+    "text": "The poem places its most terrible scene after the victory, so that winning feels like losing. Yudhishthira says as much himself."
+   }
+  ],
+  "sources": [
+   "https://www.sacred-texts.com/hin/maha/index.htm"
+  ]
+ },
+ {
+  "slug": "gandharis-curse",
+  "id": 970148,
+  "title": "Gandhari's Curse",
+  "author": "Mahabharata",
+  "year": 200,
+  "year_label": "Written down over centuries, about 400 BC to AD 400",
+  "lang": "Sanskrit",
+  "form": "scripture",
+  "genres": [],
+  "book": "Mahabharata",
+  "passage": "Mahabharata, Stri Parva 14-26",
+  "traditions": [
+   "hindu"
+  ],
+  "kinds": [
+   "war",
+   "judgment"
+  ],
+  "premise": "Queen Gandhari has lost all hundred of her sons in the war. She wants to curse the winners, but a sage calms her, and she comforts them instead. Then she looks over the battlefield, where widows drive vultures from the bodies and try to match heads to the right men. She turns to Krishna and says that he had the power to stop the war and did nothing. She curses him: in thirty-six years he will bring death on his own people and die in the wild. Krishna smiles and says he was bringing that about already, then tells her the killing was her fault for praising a wicked son.",
+  "life": "War ends in the grief of families, and even the powerful can be asked why they let it happen.",
+  "hope": "N",
+  "outlook": "b",
+  "overall": 7,
+  "lenses": [
+   [
+    "Dharmic (Hindu/Buddhist)",
+    7,
+    "Affirmed"
+   ],
+   [
+    "Pacifism / nonviolence",
+    6,
+    "Explored"
+   ],
+   [
+    "Feminism",
+    3,
+    "Explored"
+   ]
+  ],
+  "axes": [
+   5,
+   5,
+   4,
+   6
+  ],
+  "found": [
+   8,
+   7,
+   8,
+   5,
+   4,
+   2
+  ],
+  "winners": "No one. Gandhari's curse will come true, but it gives her nothing back.",
+  "ask": [
+   "Was Gandhari fair to blame Krishna?",
+   "She comforts the men who killed her sons. How do you think she managed it?"
+  ],
+  "actions": "Krishna is not hurt or sorry. He accepts the curse, then tells the grieving mother that a princess like her bears sons to be killed.",
+  "content": [
+   [
+    "Violence",
+    7,
+    "Critiqued",
+    "Bodies lie in pieces and animals eat them. In this translation the count of the dead is over 1.6 billion.",
+    "dwelt",
+    "condemned"
+   ],
+   [
+    "Fear and intensity",
+    7,
+    "Critiqued",
+    "Wives and mothers search among heads and limbs for the ones they love.",
+    "dwelt",
+    "condemned"
+   ],
+   [
+    "Sexuality and romance",
+    2,
+    "Neutral",
+    "Widows remember their husbands' touch, once in frank words. Gandhari recalls a man who tried to carry off Draupadi.",
+    "brief",
+    "neutral"
+   ],
+   [
+    "Language",
+    0,
+    "Neutral",
+    "None."
+   ],
+   [
+    "Substances",
+    1,
+    "Neutral",
+    "A young widow is remembered tipsy on honeyed wine.",
+    "brief",
+    "neutral"
+   ],
+   [
+    "Mental health and self-harm",
+    6,
+    "Shown with consequences",
+    "Women faint, strike their own heads and wish to die, and some die of grief.",
+    "dwelt",
+    "consequences"
+   ],
+   [
+    "Imitable behavior",
+    0,
+    "Neutral",
+    "None."
+   ],
+   [
+    "Commercial",
+    0,
+    "Neutral",
+    "None."
+   ]
+  ],
+  "delivery": [
+   "Woven in",
+   5,
+   "Fair",
+   "Bhima, Yudhishthira and Krishna each answer her, and she admits that her sons and she herself share the blame.",
+   [
+    [
+     "Gandhari",
+     "grief and justice",
+     "Hero",
+     "Sympathetic"
+    ],
+    [
+     "Krishna",
+     "fate",
+     "Supporting",
+     "Mixed"
+    ],
+    [
+     "Yudhishthira",
+     "guilt",
+     "Supporting",
+     "Sympathetic"
+    ],
+    [
+     "Bhima",
+     "ends over means",
+     "Supporting",
+     "Mixed"
+    ]
+   ]
+  ],
+  "turns": [
+   {
+    "who": "Gandhari",
+    "from": "wants to curse the men who killed her sons",
+    "to": "comforts them like a mother",
+    "trigger": "the sage Vyasa's words, and Yudhishthira's offer to take the curse",
+    "pace": "gradual",
+    "by": "another person",
+    "lasts": "shown"
+   }
+  ],
+  "readings": [
+   {
+    "who": "Many Hindus",
+    "text": "Krishna took the curse willingly, since he already meant to end his own people's time on earth."
+   },
+   {
+    "who": "Scholars",
+    "text": "One of the great laments of old poetry, where women who had no say in the war describe what it did."
+   },
+   {
+    "who": "Critics",
+    "text": "Her question stands: if Krishna could have stopped it, why didn't he? The poem gives answers, but it lets her ask."
+   }
+  ],
+  "sources": [
+   "https://www.sacred-texts.com/hin/maha/index.htm"
+  ]
+ },
+ {
+  "slug": "end-of-krishnas-people",
+  "id": 970149,
+  "title": "The End of Krishna's People",
+  "author": "Mahabharata",
+  "year": 200,
+  "year_label": "Written down over centuries, about 400 BC to AD 400",
+  "lang": "Sanskrit",
+  "form": "scripture",
+  "genres": [],
+  "book": "Mahabharata",
+  "passage": "Mahabharata, Mausala Parva 1-8",
+  "traditions": [
+   "hindu"
+  ],
+  "kinds": [
+   "judgment"
+  ],
+  "premise": "Thirty-six years after the great war, some young men of Krishna's people dress his son Samba as a pregnant woman to fool three holy men. The holy men curse them: Samba will give birth to an iron bolt that will destroy them all. At a seaside feast they get drunk, argue about the old war and start killing each other, and the grass they grab turns into iron. Krishna sees his son fall and kills many of them himself. His brother leaves the world, and a hunter takes Krishna for a deer and shoots him in the heel; he comforts the man and rises to heaven. The sea covers his city, and robbers carry off many of the women while Arjuna finds that his strength is gone.",
+  "life": "Pride and drink can ruin a whole people, and no strength lasts forever.",
+  "hope": "G",
+  "outlook": "b",
+  "overall": 7,
+  "lenses": [
+   [
+    "Dharmic (Hindu/Buddhist)",
+    9,
+    "Affirmed"
+   ],
+   [
+    "Hedonism",
+    5,
+    "Critiqued"
+   ],
+   [
+    "Traditionalism",
+    4,
+    "Affirmed"
+   ]
+  ],
+  "axes": [
+   5,
+   3,
+   3,
+   6
+  ],
+  "found": [
+   4,
+   5,
+   4,
+   8,
+   6,
+   2
+  ],
+  "winners": "Krishna goes home to heaven, honored by the gods. His people are gone, and the hero Arjuna can't save the women in his care.",
+  "ask": [
+   "Krishna could have stopped the curse. Why do you think he let it happen?",
+   "How does it feel to see a hero like Arjuna lose his strength?"
+  ],
+  "actions": "God in human form lets his own family die, joins in the killing, and is then shot by mistake. Nine widows burn themselves on funeral fires.",
+  "content": [
+   [
+    "Violence",
+    7,
+    "Shown with consequences",
+    "A drunken feast ends with fathers and sons killing each other; 500,000 warriors die.",
+    "plain",
+    "consequences"
+   ],
+   [
+    "Fear and intensity",
+    5,
+    "Shown with consequences",
+    "Death walks from house to house, rats chew the hair of sleepers, and everyone dreams of doom.",
+    "plain",
+    "consequences"
+   ],
+   [
+    "Sexuality and romance",
+    5,
+    "Shown with consequences",
+    "Robbers drag many women away, and other women go with them by choice. The text doesn't say what happened to those who were taken. Krishna's 16,000 wives are mentioned.",
+    "brief",
+    "consequences"
+   ],
+   [
+    "Language",
+    0,
+    "Neutral",
+    "None."
+   ],
+   [
+    "Substances",
+    5,
+    "Shown with consequences",
+    "The whole camp gets drunk, and the drinking turns an insult into a massacre. Making wine had been banned on pain of death.",
+    "plain",
+    "consequences"
+   ],
+   [
+    "Mental health and self-harm",
+    6,
+    "Neutral",
+    "Krishna's father stops eating and lets himself die. Four of the father's widows and five of Krishna's burn themselves on funeral fires, and the text says that the four reached heaven with their husband.",
+    "plain",
+    "neutral"
+   ],
+   [
+    "Imitable behavior",
+    3,
+    "Shown with consequences",
+    "Young men play a mean trick on holy men and bring ruin on everyone.",
+    "plain",
+    "consequences"
+   ],
+   [
+    "Commercial",
+    0,
+    "Neutral",
+    "None."
+   ]
+  ],
+  "delivery": [
+   "Woven in",
+   6,
+   "Mixed",
+   "Krishna's father asks why he did nothing. The sage's answer is that it was fated, and no one argues.",
+   [
+    [
+     "Krishna",
+     "accepting fate",
+     "Hero",
+     "Sympathetic"
+    ],
+    [
+     "Samba",
+     "mockery",
+     "Supporting",
+     "Unsympathetic"
+    ],
+    [
+     "Satyaki",
+     "an old grudge",
+     "Supporting",
+     "Mixed"
+    ],
+    [
+     "Arjuna",
+     "strength that fades",
+     "Hero",
+     "Sympathetic"
+    ]
+   ]
+  ],
+  "turns": [
+   {
+    "who": "Arjuna",
+    "from": "fights to protect the people in his care",
+    "to": "stops fighting and accepts that his time is over",
+    "trigger": "his bow, arrows and strength all fail him",
+    "pace": "sudden",
+    "by": "fear or loss",
+    "lasts": "shown"
+   }
+  ],
+  "readings": [
+   {
+    "who": "Many Hindus",
+    "text": "Krishna, who is Vishnu on earth, had finished his work and chose the time and way of his leaving. Many hold that his death began the present dark age."
+   },
+   {
+    "who": "Vaishnava teachers",
+    "text": "God's body does not die as ours do. They read the arrow and the death as a show put on for the world."
+   },
+   {
+    "who": "Other readers",
+    "text": "A sad and honest ending, where the curse of a grieving mother reaches even the winners."
    }
   ],
   "sources": [
@@ -973,7 +3527,7 @@
   "year_label": "Written down over centuries, about 400 BC to AD 400",
   "lang": "Sanskrit",
   "book": "Mahabharata",
-  "passage": "Mahabharata, Mahaprasthanika Parva 3",
+  "passage": "Mahabharata, Mahaprasthanika Parva 1-3",
   "traditions": [
    "hindu"
   ],
