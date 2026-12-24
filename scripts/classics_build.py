@@ -89,6 +89,8 @@ GROUPS = {
     'SE': ['Secular humanist', 'Atheist', 'Agnostic', 'Nothing in particular'],
 }
 SOLO = ["Bahá'í", 'Wiccan / Pagan', 'Scientologist', 'Satanist', 'Conservative / traditional']
+# what a for/against tag shows readers: why it is there, and the fair case on the other side ({text, src})
+EV_FIELDS = ('why', 'basis', 'where', 'quote', 'quote_where', 'src', 'other')
 CATS = [
     'Violence',
     'Fear and intensity',
@@ -237,7 +239,11 @@ def main():
     ids = [e['id'] for e in entries]
     assert len(ids) == len(set(ids)), 'duplicate ids'
     EVID = {}
-    for ef in sorted((ROOT / 'scripts' / 'classics' / 'evidence').glob('*.json')):
+    # The Christmas guide's own notes are read last, so they win over a note on a book it shares with the Classics.
+    evidence_files = sorted((ROOT / 'scripts' / 'classics' / 'evidence').glob('*.json'))
+    if CG.name == 'christmas-guide':
+        evidence_files += sorted((ROOT / 'scripts' / 'christmas' / 'evidence').glob('*.json'))
+    for ef in evidence_files:
         for slug, rows in json.load(open(ef)).items():
             if slug.startswith('_'):
                 continue
@@ -279,11 +285,7 @@ def main():
                         'stance': ch.get('stance', r.get('stance', 'Critiqued')),
                         'label': r['lens'],
                         'added': ch.get('note', 'Added after checking the evidence.'),
-                        'ev': {
-                            k: r[k]
-                            for k in ('why', 'basis', 'where', 'quote', 'quote_where', 'src')
-                            if r.get(k)
-                        },
+                        'ev': {k: r[k] for k in EV_FIELDS if r.get(k)},
                     }
                 )
         for L in lenses:  # evidence pass: why each for/against tag is there (scripts/classics/evidence/)
@@ -295,7 +297,7 @@ def main():
                 L['was'] = f'{L["stance"]} {L["strength"]}'
                 L['stance'], L['strength'] = ch.get('stance', L['stance']), ch.get('strength', L['strength'])
                 L['changed'] = ch.get('note', '')
-            L['ev'] = {k: x[k] for k in ('why', 'basis', 'where', 'quote', 'quote_where', 'src') if x.get(k)}
+            L['ev'] = {k: x[k] for k in EV_FIELDS if x.get(k)}
         dom = ', '.join(
             l['lens']
             for l in sorted(
