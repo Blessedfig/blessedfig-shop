@@ -1801,7 +1801,7 @@ const srcName = u => {
 // Links named by their site, numbered when a site comes up twice
 const srcLinks = urls => {
   const seen = {};
-  return urls
+  return [...new Set(urls)]
     .map(u => {
       const n = srcName(u);
       seen[n] = (seen[n] || 0) + 1;
