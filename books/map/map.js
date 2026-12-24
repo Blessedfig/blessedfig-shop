@@ -37,7 +37,7 @@
   }
 
   const letter = score => GRADES[Math.round(score)];
-  const byline = t => [t.author, 'Ages ' + t.band].filter(Boolean).join(' · ');
+  const byline = t => [t.author, t.band ? 'Ages ' + t.band : 'Age not established'].filter(Boolean).join(' · ');
 
   // A title's score for the chosen tradition, 0 (F) to 5 (S), or null if it has no grade.
   function score(t) {
@@ -55,7 +55,7 @@
     titles.forEach(t => {
       t.y = score(t);
       t.x = t[leaning];
-      t.on = t.y !== null && BANDS.indexOf(t.band) <= top;
+      t.on = t.y !== null && BANDS.indexOf(t.band || '18+') <= top;
       t.lit = philosophy === '' || t.upholds.includes(+philosophy);
       t.dx = t.x + 0.4 * nudge(t.id, 7);
       t.dy = t.y + (whole ? 0.36 : 0.14) * nudge(t.id, 99);
