@@ -12,7 +12,7 @@
       <h2>How we choose</h2>
       <p>We start with the stories people know best, and we also include the hard ones that children’s versions leave out. Some Native stories are meant to be told only by certain people or only in winter, so we won’t add any without checking that its own nation has shared it.</p>
       <h2>Who writes them, and our limits</h2>
-      <p>The reviews are written with an AI model (Claude). The stories here so far were checked against the text itself: the King James Bible, an English translation of the Quran, Ganguli’s translation of the Mahabharata, and the Book of Mormon. Other translations differ. The notes on how people read each story still need sources, and no member of any faith has reviewed them yet.</p>
+      <p>The reviews are written with an AI model (Claude). The stories were checked against the text itself: the King James Bible, an English translation of the Quran, Ganguli’s translation of the Mahabharata, and the Book of Mormon. The Vedas and Upanishads were read in Sanskrit, and the Ramayana in Tulsidas’s Awadhi poem, the Ramcharitmanas. Two readings of each story were scored apart, and a third settled the ones that disagreed. Other translations differ. The notes on how people read each story still need sources, and no member of any faith has reviewed them yet.</p>
       <p>If we get a story wrong, tell us at the shop or through <a href="../#visit">our home page</a>. We’ll fix it.</p></div>`;
   };
   if (location.hash === '#about') {

@@ -32,9 +32,13 @@
     sacrifice: ['Giving a life', 'Sacrifice'],
     'world-end': ['The end of the world', 'World’s end'],
   };
+  const VEDAS = ['Rig Veda', 'Atharva Veda', 'Katha Upanishad', 'Kena Upanishad'];
+  const OTHERS = new Set(['Quran', 'Mahabharata', 'The Book of Mormon', 'Ramcharitmanas', ...VEDAS]);
   const SCRIPTURES = [
-    ['bible', 'The Bible', s => !['Quran', 'Mahabharata', 'The Book of Mormon'].includes(s.book)],
+    ['bible', 'The Bible', s => !OTHERS.has(s.book)],
     ['quran', 'The Quran', s => s.book === 'Quran'],
+    ['vedas', 'The Vedas and Upanishads', s => VEDAS.includes(s.book)],
+    ['ramayana', 'The Ramayana', s => s.book === 'Ramcharitmanas'],
     ['mahabharata', 'The Mahabharata', s => s.book === 'Mahabharata'],
     ['mormon', 'The Book of Mormon', s => s.book === 'The Book of Mormon'],
   ];
@@ -78,11 +82,12 @@
   }
 
   // One line for each whole book. It is at least as old as the oldest story rated in it, but a handful of stories says
-  // little about a whole scripture, and would make the books look comparable when they aren't yet.
+  // little about a whole scripture.
   const ENOUGH = 25;
+  const FIRST = 30; // stories listed before "Show all"
   function wholeBooks(all) {
     return `<section class="whole"><h2>Taken whole</h2>
-      <p>A whole book is rated for its strongest story, though most of its stories are milder. We don’t give a whole-book age until we have read at least ${ENOUGH} of its stories, so the books can’t be compared yet.</p>
+      <p>A whole book is rated for its strongest story, though most of its stories are milder. We don’t give a whole-book age until we have read at least ${ENOUGH} of its stories. We picked these stories and haven’t read every book through, so don’t use the ages to rank the books.</p>
       <ul>${SCRIPTURES.map(([key, name, has]) => {
         const own = all.filter(has);
         if (!own.length) return '';
@@ -151,9 +156,15 @@
           ${pick('age', 'Suits a reader', AGE_LIMITS, f.age || '')}
           ${pick('sort', 'Show', SORTED, sort)}</div>
         <p class="count" aria-live="polite">${list.length} of ${all.length} stories</p>
-        <ul class="tales">${list.map(s => storyRow(s, sort)).join('') || '<li class="none">No story fits all of these. Try a wider age or another kind.</li>'}</ul></section>
+        <ul class="tales">${
+          list
+            .slice(0, f.whole ? list.length : FIRST)
+            .map(s => storyRow(s, sort))
+            .join('') || '<li class="none">No story fits all of these. Try a wider age or another kind.</li>'
+        }</ul>
+        ${!f.whole && list.length > FIRST ? `<button type="button" class="more-tales" data-story-whole>Show all ${list.length} stories</button>` : ''}</section>
       <section class="coming"><h2>Still to come</h2>
-        <p>The rest of the Bible, the Vedas and the Ramayana, Buddhist birth tales, Greek, Norse and Egyptian myths, creation stories from the Americas, Africa and the Pacific, and folktales like Beauty and the Beast. <a href="#about">How we choose</a></p></section></div>`;
+        <p>The Apocrypha, Valmiki’s older Ramayana, Buddhist, Jain and Sikh stories, Greek, Norse and Egyptian myths, creation stories from the Americas, Africa and the Pacific, and folktales like Beauty and the Beast. <a href="#about">How we choose</a></p></section></div>`;
   };
   window.viewBrowse = window.viewIdeas = window.viewPopular = window.viewValues = window.viewStart;
 
@@ -166,14 +177,19 @@
   document.addEventListener('change', e => {
     const id = e.target.dataset && e.target.dataset.storyPick;
     if (!id) return;
-    choose({ [id]: e.target.value });
+    choose({ [id]: e.target.value, whole: '' });
     document.getElementById(id).focus({ preventScroll: true });
   });
   document.addEventListener('click', e => {
+    if (e.target.closest('[data-story-whole]')) {
+      choose({ whole: '1' });
+      document.querySelectorAll('.tales .tale')[FIRST].focus({ preventScroll: true });
+      return;
+    }
     const b = e.target.closest('[data-story-book],[data-story-kind]');
     if (!b) return;
     const { storyBook = '', storyKind = '' } = b.dataset;
-    choose({ book: storyBook, kind: storyKind, age: '' }, true);
+    choose({ book: storyBook, kind: storyKind, age: '', whole: '' }, true);
   });
 
   function ideas(e) {

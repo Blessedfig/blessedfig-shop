@@ -446,3 +446,19 @@ select:focus-visible {
     grid-column: 1 / -1;
   }
 }
+
+.more-tales {
+  min-height: 44px;
+  margin-top: 18px;
+  padding: 10px 20px;
+  border: 2px solid var(--ink);
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.more-tales:hover {
+  background: var(--ink);
+  color: var(--paper, #fff);
+}
