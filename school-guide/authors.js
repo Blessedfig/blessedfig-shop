@@ -1,8 +1,9 @@
 /* The Classics and School Reading guides: the author behind each book, their background and purpose.
    AUTHORS: who they were (life, faith, circumstances). WHY: why this book, in the author's own words where they left any,
    and what in their life or world it answered. Where no statement was found, the note says so. WHY_SOURCES: the pages each
-   note was checked against, as [label, url]; add one with every new note. Quotes stay under 15 words. The AUTHORS lives were
-   written with Claude from general knowledge; each links to the author's Wikipedia page. */
+   note was checked against, as [label, url]; add one with every new note. Quotes stay under 15 words. LIFE_SOURCES: the pages each
+   author's life was checked against, by author name, as [label, url]; add one with every new author. Leave out what no
+   page supports. */
 window.AUTHORS = {
   'S. E. Hinton': ['1948–', 'Susan Eloise Hinton grew up in Tulsa, Oklahoma, and wrote The Outsiders in high school, from what she saw between the greasers and Socs at her own school. Her publisher used her initials so readers would not guess a girl wrote it.', 'S._E._Hinton'],
   'John Knowles': ['1926–2001', 'A West Virginia boy who went to Phillips Exeter Academy in the war years, the model for Devon, and later served briefly in the Army Air Forces.', 'John_Knowles'],
@@ -218,6 +219,8 @@ window.AUTHORS = {
   "Alfred, Lord Tennyson": ["1809–1892", "The son of a troubled Anglican rector in Lincolnshire, he studied at Cambridge, where the sudden death of his close friend Arthur Hallam in 1833 led to his long elegy In Memoriam, a poem of doubt and faith. He became Poet Laureate in 1850 and was made a baron in 1884.", "Alfred,_Lord_Tennyson"],
   "Thomas Jefferson": ["1743–1826", "A Virginia planter and lawyer raised in the Church of England, he leaned toward deism, cut his own version of the Gospels without the miracles, and wrote Virginia's Statute for Religious Freedom. He enslaved more than six hundred people over his lifetime while calling slavery a moral evil. He served as third president and died on July 4, 1826, fifty years to the day after the Declaration.", "Thomas_Jefferson"],
   "Sojourner Truth": ["c. 1797–1883", "Born Isabella Baumfree into slavery in Ulster County, New York, she spoke Dutch as a child and never learned to read. She walked to freedom with her infant daughter in 1826, went to court to win back a son who had been sold illegally to Alabama, and after a powerful Christian conversion took the name Sojourner Truth in 1843 to travel and preach. She spoke for abolition and women's rights, helped recruit Black soldiers in the Civil War and met President Lincoln.", "Sojourner_Truth"]
+};
+window.LIFE_SOURCES = {
 };
 window.WHY = {
   "the-outsiders": "Hinton began it at fifteen. \"Nobody was writing about what was going on in my high school,\" she said; the teen books of the day were about going to the prom. She also said she liked to write, needed something to read, and \"was angry about the 'socs' and the greasers.\"",
@@ -814,9 +817,11 @@ window.WHY_SOURCES = {
     const sources = (window.WHY_SOURCES[e.slug] || []).map(([label, url]) => `<a href="${esc(url)}" rel="noopener" target="_blank">${esc(label)}</a>`);
     if (!a && !why) return '';
     const name = s.native || (s.creators || [])[0]?.name || '';
+    const lifePages = window.LIFE_SOURCES[s.native] || window.LIFE_SOURCES[(s.creators || [])[0]?.name] || [];
+    const lifeSources = lifePages.map(([label, url]) => `<a href="${esc(url)}" rel="noopener" target="_blank">${esc(label)}</a>`);
     return `<section class="authorbox"><span class="eyebrow">About the author</span>
-      ${a ? `<h3>${esc(name)} <span class="yrs">${esc(a[0])}</span></h3><p>${esc(a[1])}</p>` : ''}
+      ${a ? `<h3>${esc(name)} <span class="yrs">${esc(a[0])}</span></h3><p>${esc(a[1])}</p>${lifeSources.length ? `<p class="note">Source${lifeSources.length > 1 ? 's' : ''}: ${lifeSources.join(', ')}</p>` : ''}` : ''}
       ${why ? `<h4>Why this book</h4><p>${esc(why)}</p>${sources.length ? `<p class="note">Source${sources.length > 1 ? 's' : ''}: ${sources.join(', ')}</p>` : ''}` : ''}
-      ${a ? `<p class="note"><a href="https://en.wikipedia.org/wiki/${a[2]}" rel="noopener" target="_blank">More about ${esc(name)} on Wikipedia</a></p>` : ''}</section>`;
+      ${a && !lifePages.some(([, url]) => url === `https://en.wikipedia.org/wiki/${a[2]}`) ? `<p class="note"><a href="https://en.wikipedia.org/wiki/${a[2]}" rel="noopener" target="_blank">More about ${esc(name)} on Wikipedia</a></p>` : ''}</section>`;
   };
 })();
