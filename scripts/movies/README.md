@@ -174,3 +174,18 @@ The hero is the character the story follows. For Fantasia that is Mickey in The 
 `crowd` who came, only where a source says. Leave a field out when no source was found.
 
 The words in `findings` are filled in from the marks by `scripts/movies_build.py`, so the numbers can't go stale.
+
+## The second reading
+
+On December 24, 2026 all ten genres were marked again by AI readers who saw the questions but not the first answers. The
+two readings agreed on 6,387 of 7,700 marks (83%). Every difference was settled from a plot summary, and the agreed marks
+and the `about`, `rewards` and `pays` sentences were checked against it too. Four films had no summary that would open:
+Think Like a Man, Welcome Stranger, The Life and Times of Grizzly Adams and Fantasia. No person has checked the marks.
+
+- Agreement by genre: horror 88%, drama and thriller and crime 87%, romance and westerns and war 85%, family and animation
+  81%, romantic comedies and action and adventure 80%, comedy 79%, science fiction and fantasy 77%.
+- The weakest questions (Krippendorff's alpha under 0.5, where 1 is full agreement and 0 is chance): horror `sin`; comedy
+  `snob`; science fiction `gives`, `blame` and `amends`; romantic comedies `amends`; thriller `rules`. Lean on these least.
+- A finding that says something changed over time should show the same direction in both readings and still be there
+  after the differences are settled. Findings that failed this were taken out or reworded.
+- The action question `law` has no answer for a hero who is proved wrong, so it can't show that rule breakers always win.
