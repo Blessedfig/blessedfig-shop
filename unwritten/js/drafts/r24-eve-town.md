@@ -51,7 +51,7 @@ Outside each of the three churches after the service (the same at each):
 Closed shops: "The door is locked. A card hangs inside the glass, turned to the street. The lights in the window are still on."
 
 The Fig Tree (Christian's own words are his to write; kept to a minimum):
-- Christian: "Closing up a little early. It's Christmas Eve." / "There's a chair by the register, if you want to sit a minute." Prompt "A chair by the register." Options "Not now" (first, the default; Christian: "Merry Christmas.") / "Sit a while".
+- Christian: "Christmas Eve. Quiet in here tonight." / "There's a chair by the register, if you want to sit a minute." Prompt "A chair by the register." Options "Not now" (first, the default; Christian: "Merry Christmas.") / "Sit a while".
 - "The window lights are on a timer. Outside, Fifth goes blue, then dark." / "He counts the drawer and doesn't say much. It's a good kind of not much." / Christian: "Okay. Go on home. Merry Christmas."
 - The next talk after that: Christian: "Merry Christmas."
 
@@ -78,12 +78,12 @@ The grey shelf:
 - **The church at 628 Clermont has no `name` in the game's data, but it is identified there**: its owner field reads "Faith United Church Of Christ", and the game's own look card prints it when you face its door ("Church · 628 Clermont St / Owned by Faith United Church Of Christ"). (Corrected after the playtest; the earlier note said it had no name.) St. Ambrose Episcopal (502 Clermont) and Christ Central (630 Superior) are named there. Addresses as in the game's data, unchecked against the real ones.
 - **Closing hours**: every shop on the stretch closes between 3:00 and 3:23 pm. Real Christmas Eve hours (banks, the lunch counter, salons, the craft shed) are unchecked; some may close earlier or not open.
 - **The library on Christmas Eve**: r19-story-a uses its normal Thursday hours (9 to 8); it is likely closed or short that day.
-- **The Fig Tree's own Christmas Eve hours** (left open in the game; the closing-up scene starts at 4).
+- **The Fig Tree's closing time on Christmas Eve.** Christian confirmed on Dec 24 that it's open on the Eve and closed on Christmas Day; the hour it closes on the Eve is not known, so the chair scene runs from 4 pm on and nobody locks up.
 - Sunset and the dusk glow come from the game's sky; the bell window (4:12 to 4:42) is invented.
 
 ## Questions for Christian
 
-1. Is the Fig Tree open on Christmas Eve, and until when? Should its door get the closed card too?
+1. ~~Is the Fig Tree open on Christmas Eve?~~ Answered Dec 24: open on Christmas Eve, closed on Christmas Day. On Dec 25 (with this draft) the Fig Tree's door shows the card and is locked: "The door is locked. A card hangs inside the glass. Closed today. Merry Christmas." (stand-in). A save made inside still continues inside. Open: what time it closes on the Eve; and whether shutting the game's home base for one day is right, or Christian should be inside anyway.
 2. Do you want the shopkeeper in this at all? His lines are three short ones and an action ("counts the drawer"); rewrite or cut.
 3. The basement coffee is now at all three churches by the corner alike (one greeter each, the same lines). Keep it that way, or cut it?
 4. Service times for the three churches (or let the families just walk at dusk without a time).
@@ -129,3 +129,7 @@ The grey shelf:
 - Scenes, by real key presses (the test places the player, then presses Z/Enter and the arrows): shopper talk at 11 (both sizes); a shopkeeper locking up at 3:01; 37 of 37 closed doors locked at 3:30 by walking into them; a kid on the way to church at 3:51; the bell at 4:30; the greeter, the basement still and "Go on home now. Merry Christmas." at 5:06 (both sizes); the Fig Tree chair at 4:30 (both sizes); the neighbour arriving at 7:29, the plate looked at and the man's added line at 7:45; the shelf beat at 3 pm (both sizes).
 - **Saves**: a save made without the flag continues to the same cell (757,957) with the flag, at both sizes. The `unwritten2_save` string is byte-identical before and after the basement, the Fig Tree chair and the shelf beat.
 - Screenshots: `/tmp/r24/build/{fifth-morning,shop-closed,walk-to-church,church-dusk,hall-coffee,fig-chair,plate,shelf}-{1280,390}.png`.
+
+## Changed after Christian's answer (Dec 24)
+- The Fig Tree stays open all Christmas Eve, so the shopkeeper no longer says he's closing early: "Christmas Eve. Quiet in here tonight." (stand-in).
+- On Christmas Day only, the Fig Tree's door shows the closed card and is locked. Nothing else in this draft shows on the 25th. Without the draft, the public game still keeps the Fig Tree open every day: the game has no store hours.

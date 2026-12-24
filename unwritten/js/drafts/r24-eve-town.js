@@ -2,7 +2,7 @@
 // =====================================================================
 //  DRAFT r24-eve-town · "Christmas Eve in town" (game bots, round 24, Dec 24, 2026). Hidden: loads only with
 //  ?draft=r24-eve-town. Everything here happens on December 24 only (the real clock, or &date=2026-12-24 with &hour=),
-//  and nothing at all on any other day. No countdown, nothing announced, nothing that asks you back: found, not explained.
+//  and nothing on any other day except one thing on Christmas Day: the Fig Tree is shut (its door's card, locked). No countdown, nothing announced, nothing that asks you back: found, not explained.
 //
 //  1. FIFTH AVENUE ON THE EVE (the 700 and 800 blocks). A busier late morning: last-minute shoppers on both sidewalks,
 //     bags and wrapped boxes, a parent and a kid, people stopping at a window, going in a door, coming out of one.
@@ -71,6 +71,12 @@ const DRAFT_R24_EVE_TOWN = (() => {
     return c.mo === 12 && c.dd === 24;
   };
   const hr = () => clock().hr;
+  // Christmas Day: the Fig Tree is shut (Christian, Dec 24: open on Christmas Eve, "but not day"). Only its door changes.
+  const xmas = () => {
+    const c = clock();
+    return c.mo === 12 && c.dd === 25;
+  };
+  D.xmas = xmas;
   const sec = () => clock().hr * H + ((Date.now() - CK.t) / 1000); // smooth between clock reads
   const outdoors = () => mode === 'walk' && typeof G !== 'undefined' && G && !G.inside;
   // the corner and what's round it: Fifth from 700 to 822, Clermont and Superior from Third-ish to Fourth-ish
@@ -606,6 +612,16 @@ const DRAFT_R24_EVE_TOWN = (() => {
     const v = next();
     ARCH.list.length = 0;
     ARCH.on = 0;
+    if (xmas() && outdoors() && near()) {
+      // Christmas Day: the card in the Fig Tree's own door glass, and nothing else from this draft
+      try {
+        const fb = BLD[TOWN.fig];
+        if (fb) return v.concat([{ k: 'r24c', b: fb, x: fb.door[0] + 0.5, y: fb.pyMax + 0.002 }]).sort((a, b) => a.y - b.y);
+      } catch (e) {
+        note(e);
+      }
+      return v;
+    }
     if (!live()) return v;
     ARCH.on = glowOn() && typeof SKY !== 'undefined' && SKY.d > 0.15 ? 1 : 0;
     const add = [];
@@ -1023,6 +1039,9 @@ const DRAFT_R24_EVE_TOWN = (() => {
   // the closed doors: locked, with the card in the glass
   extend('enterRoom', function (next, b) {
     try {
+      // Christmas Day: the Fig Tree is closed (a save made inside still continues inside; only the door is shut)
+      if (xmas() && b && typeof TOWN !== 'undefined' && b === BLD[TOWN.fig])
+        return sa(['The door is locked. A card hangs inside the glass. Closed today. Merry Christmas.']);
       if (eve() && b && onFifth(b)) {
         const o = shops().find(q => q.b === b);
         if (o && hr() >= o.at) return sa(['The door is locked. A card hangs inside the glass, turned to the street. The lights in the window are still on.']);
@@ -1053,7 +1072,7 @@ const DRAFT_R24_EVE_TOWN = (() => {
             D.sat.fig = 1;
             return sa(
               [
-                ['Christian', 'Closing up a little early. It’s Christmas Eve.'],
+                ['Christian', 'Christmas Eve. Quiet in here tonight.'],
                 ['Christian', 'There’s a chair by the register, if you want to sit a minute.'],
               ],
               () =>
