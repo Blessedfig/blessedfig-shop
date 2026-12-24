@@ -1,0 +1,168 @@
+/* Chapter Book Guide look: the children's room of a town library. Buff card stock, a barn-red masthead and pine green;
+   Zilla Slab for headings, Figtree for reading. The one bold thing: the age picker is a row of checkout cards standing
+   in their pockets. Loaded after family.css; index.html links it. */
+:root {
+  --paper: #fbf5e6;
+  --panel: #fffdf7;
+  --ink: #2b2622;
+  --muted: #665b50;
+  --rule: #e2d3b4;
+  --line: #e2d3b4;
+  --tone: #f4ead2;
+  --accent: #8c2f25;
+  --accent-soft: #f6e3d6;
+  --fig: #8c2f25;
+  --gold: #e0a72e;
+  --lamp: #e0a72e;
+  --cloth: #2f5d4a;
+  --sage: #2f5d4a;
+  --sage-soft: #dfeee4;
+}
+html,
+body {
+  background: var(--paper) !important;
+}
+h1,
+h2,
+h3,
+.brand {
+  font-family: 'Zilla Slab', Georgia, serif !important;
+  font-weight: 700 !important;
+  color: var(--ink);
+}
+header.mast {
+  background: var(--accent) !important;
+  border-bottom: 0;
+}
+header.mast,
+header.mast a,
+header.mast .brand,
+header.mast .menu > summary {
+  color: #fff !important;
+}
+header.mast::before {
+  background: var(--lamp) !important;
+}
+header.mast .menu > summary:hover,
+header.mast .menu[open] > summary {
+  background: #6f231b !important;
+}
+header.mast nav.tabs .menu-list a {
+  color: var(--ink) !important;
+  background: transparent !important;
+  font-weight: 600;
+}
+header.mast nav.tabs .menu-list a:hover,
+header.mast nav.tabs .menu-list a:focus-visible {
+  background: var(--accent-soft) !important;
+}
+header.mast nav.tabs .menu-list a[aria-current='page'] {
+  background: var(--accent) !important;
+  color: #fff !important;
+}
+/* Age picker: each card stands in its pocket, and the chosen one is pulled up */
+.pockets {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+.pocket {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  min-height: 96px;
+  padding: 14px 14px 34px;
+  text-align: left;
+  font-family: 'Figtree', system-ui, sans-serif;
+  font-size: 0.92rem;
+  color: var(--ink);
+  background: var(--panel);
+  border: 2px solid #c9b58c;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.pocket b {
+  font:
+    700 1.25rem/1.15 'Zilla Slab',
+    Georgia,
+    serif;
+}
+.pocket::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 24px;
+  background: #e6d3a7;
+  border-top: 2px solid #c9b58c;
+  border-radius: 0 0 4px 4px;
+}
+.pocket:hover {
+  border-color: var(--accent);
+}
+.pocket[aria-pressed='true'] {
+  color: #fff;
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.pocket[aria-pressed='true']::after {
+  height: 12px;
+}
+.kinds {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+.kind {
+  min-height: 44px;
+  padding: 8px 14px;
+  font:
+    600 0.95rem 'Figtree',
+    system-ui,
+    sans-serif;
+  color: var(--ink);
+  background: var(--panel);
+  border: 1px solid #c9b58c;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.kind[aria-pressed='true'] {
+  color: #fff;
+  background: var(--cloth);
+  border-color: var(--cloth);
+}
+.inline {
+  padding: 0;
+  font: inherit;
+  color: var(--accent);
+  text-decoration: underline;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.fam-promise div {
+  background: var(--tone);
+}
+/* On a book's page: who usually reads it, and why our age may be older */
+.usual,
+.oldernote {
+  margin: 0;
+  line-height: 1.45;
+}
+.oldernote {
+  padding: 12px 14px;
+  background: var(--warm-soft);
+  border-left: 3px solid var(--lamp);
+}
+@media (max-width: 640px) {
+  .pockets {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .pocket {
+    min-height: 88px;
+    padding: 12px 12px 30px;
+  }
+}
