@@ -26,9 +26,10 @@ a change there reaches every guide with no build step (see [guide-app/README.md]
 | `catalog_build.py` | `books/`, one catalog across every guide |
 | `map_build.py` | `books/map/map.json`, where every reviewed title sits by worldview, for the scatter plots |
 | `ideas_build.py` | `books/ideas/ideas.json`, every reviewed title under each tradition and philosophy, for Explore by ideology |
-| `topics_build.py` | `topics.json` in the classics, school and Christmas guides, the "What's in it" notes from `topics/` |
+| `topics_build.py` | `topics.json` in every guide, the "What's in it" notes from `topics/` |
 | `technopuritan.py` | An estimated Techno-Puritan grade for every graded series |
-| `manga_lens_fixes.py` | Per-series lens corrections from `manga/lens_fixes.json`, run after the realign merge |
+| `manga_evidence.py` | The evidence for each manga's philosophy tags, from `manga/evidence/`: lists what is missing and checks what is written |
+| `manga_lens_fixes.py` | Per-series lens corrections from `manga/lens_fixes.json` and the evidence, run after the realign merge |
 | `guide_slim.py` | Small first-load copies of the manga and Christmas catalogs, and one write-up file per title |
 | `manga_cast.py`, `manga_creators.py` | The "Who's who" cast lists, and the creator's own words shown beside the grades |
 | `manga_reorder/` | The reorder list by tradition, for ordering stock from direct suppliers |
