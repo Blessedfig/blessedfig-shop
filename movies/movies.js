@@ -3,7 +3,14 @@
   'use strict';
   const $ = id => document.getElementById(id);
 
-  const GENRES = ['romantic-comedies', 'family-and-animation', 'comedy', 'drama', 'romance'];
+  const GENRES = [
+    'romantic-comedies',
+    'family-and-animation',
+    'comedy',
+    'drama',
+    'romance',
+    'action-and-adventure',
+  ];
   const SORTS = [
     ['Most tickets sold', (a, b) => a.rank - b.rank],
     ['Critics liked it most', (a, b) => (b.critics ?? -1) - (a.critics ?? -1)],
