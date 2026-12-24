@@ -8,7 +8,9 @@ than Common Sense Media.
 
 ## 1. Score: how much is on the page (unchanged)
 
-Sexual violence scores 7 or 8 when it is not shown explicitly, and 9 or 10 when it is.
+Sexual violence that happens to someone in the story scores 7 or 8 when it is not shown explicitly, and 9 or 10 when it
+is. When it is only attempted, told as backstory or implied, that minimum doesn't apply: score it by the table below,
+and name it in the note (Christian, Dec 24, 2026).
 
 Each category gets 0 to 10 for how much of it there is and how intense the strongest moments are. The score does not
 change with the story's message, so the warnings never disappear.
