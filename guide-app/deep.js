@@ -607,6 +607,10 @@
         }
       });
       if (P.band) {
+        if (ageUnset(s) && P.band !== '18+') {
+          if (P.hide) out = out || 'no age established yet';
+          else pen += 10;
+        }
         if (BANDS.indexOf(ageBand(s)) > BANDS.indexOf(P.band) && !P.hide) pen += 10;
         if (s.pubrating && s.pubrating.min_age > BAND_AGE[P.band]) {
           if (P.pubHide) out = out || `${s.pubrating.publisher} rates it ${s.pubrating.rating}`;
