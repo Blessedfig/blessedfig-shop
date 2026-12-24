@@ -20,7 +20,7 @@ christmas() {
   sizes christmas-guide
 }
 catalog() { python3 scripts/catalog_build.py && python3 scripts/map_build.py && python3 scripts/ideas_build.py; }
-manga() { python3 scripts/manga_lens_fixes.py && python3 scripts/manga_shown.py && python3 scripts/guide_slim.py manga-guide && sizes manga-guide; }
+manga() { python3 scripts/manga_evidence.py check && python3 scripts/manga_lens_fixes.py && python3 scripts/manga_shown.py && python3 scripts/guide_slim.py manga-guide && sizes manga-guide; }
 topics() { python3 scripts/topics_build.py; } # what is in each title: every guide
 reorder() { python3 scripts/manga_reorder/build.py && python3 scripts/manga_reorder/csvs.py; }
 
