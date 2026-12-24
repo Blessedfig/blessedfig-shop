@@ -84,6 +84,7 @@ When a category mixes these, record the one that fits its strongest moments.
      family film is 7+ even when its leads are grown-ups. Poems, speeches and songs for everyone have no line there.
      When two readers disagree, use the younger band;
    - **the publisher's minimum age**, as one of our bands (PG-13 and TV-14 are 13+, 15+ is 16+, R and TV-MA are 16+).
+     Manga does not use this part yet; it would raise about 300 series, and Christian has not decided.
 
    Badges, filters and the Book Guide all use this age (`shownAge()` in `guide-app/app.js`, `shown_age()` in
    `scripts/catalog_build.py`; keep the two the same). Missing evidence never lowers it.

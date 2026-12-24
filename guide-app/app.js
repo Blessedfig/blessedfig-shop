@@ -938,11 +938,12 @@ const AGES = [
   ['18 or older', '18+'],
 ];
 // The age readers see: the oldest of three. The content age (ageBand), who the title is written for (a gentle book
-// for adults is not a read-aloud; scripts/ages/written_for.json) and the publisher's own minimum age. The same rule
+// for adults is not a read-aloud; scripts/ages/written_for.json) and, where the guide sets publisherMinimum, the
+// publisher's own minimum age (manga waits on Christian: it would raise about 300 series). The same rule
 // is shown_age() in scripts/catalog_build.py, so the Book Guide lists the age a title's own page shows.
 const writtenFor = s => s.written_for || null;
 const PUB_BANDS = [[17.5, '18+'], [15, '16+'], [11, '13+'], [9, '10+'], [0, '7+']]; // a publisher's 15+ is our 16+
-const pubBand = s => (s.pubrating ? PUB_BANDS.find(([age]) => s.pubrating.min_age >= age)[1] : null);
+const pubBand = s => (GUIDE.publisherMinimum && s.pubrating ? PUB_BANDS.find(([age]) => s.pubrating.min_age >= age)[1] : null);
 function shownAge(s) {
   const b = ageBand(s);
   return b && [b, writtenFor(s), pubBand(s)].reduce((a, x) => (x && BANDS.indexOf(x) > BANDS.indexOf(a) ? x : a));
@@ -977,7 +978,7 @@ const pubChip = s => {
 const pubLine = s => {
   const r = s.pubrating;
   if (!r) return '<span class="note">' + TEXT.noPubRating + '</span>';
-  return `<span class="note">Publisher rating: <a href="${esc(r.url)}" rel="noopener">${esc(r.publisher)} ${esc(r.rating)}</a>.${pubOlder(s) ? ' <strong>The publisher rates it for older readers than our band suggests.</strong> We show the older age.' : ''}</span>`;
+  return `<span class="note">Publisher rating: <a href="${esc(r.url)}" rel="noopener">${esc(r.publisher)} ${esc(r.rating)}</a>.${pubOlder(s) ? ' <strong>The publisher rates it for older readers than our band suggests.</strong>' + (GUIDE.publisherMinimum ? ' We show the older age.' : ' Go with the older age until we check.') : ''}</span>`;
 };
 const BAND_LEGEND = `<p>Each graded ${WORD.item} gets a <strong>suggested age band</strong>: 7+, 10+, 13+, 16+ or 18+. It comes from the mature content scores. A ${WORD.item} fits a band only if <em>every</em> category is at or under that band's limit:</p>
   <div class="scroll"><table><thead><tr><th>Category</th>${BANDS.slice(0, 4)
@@ -994,8 +995,8 @@ const BAND_LEGEND = `<p>Each graded ${WORD.item} gets a <strong>suggested age ba
   <p><strong>Drinking:</strong> adults having a drink without getting drunk (a toast, wine at dinner, a pipe) is part of everyday life, so it scores 1 or 2 and fits 7+. It is still listed in the review. Drunkenness at length, a child drinking or smoking, drugs and drunk driving score higher.</p>
   ${TEXT.bandFloor}
   <p>Anything above the 16+ limits, and any title marked adult, is 18+. This is our suggestion, not the publisher's rating, and it does not judge the message: a 13+ ${WORD.item} can still grade D for your tradition. When a ${WORD.item} is flagged "may be understated", treat the band as a minimum.</p>
-  <p>Where we have it, the <strong>publisher's own rating</strong> is shown beside our band (for example VIZ "T+ (Older Teen)" or Seven Seas "Teen 13+"). It is read from the publisher's site for VIZ Media, Yen Press and Seven Seas. Kodansha and smaller publishers are not covered yet. When the publisher rates a ${WORD.item} for older readers than our band, the chip is shown in red and the age we show is the publisher's.</p>
-  <p>The age also takes in <strong>who a ${WORD.item} is made for</strong>. A gentle novel for adults may have nothing mature in it and still not suit a seven-year-old. We show the oldest of the three: the content age, the readers it is made for, and the publisher's age.</p>`;
+  <p>Where we have it, the <strong>publisher's own rating</strong> is shown beside our band (for example VIZ "T+ (Older Teen)" or Seven Seas "Teen 13+"). It is read from the publisher's site for VIZ Media, Yen Press and Seven Seas. Kodansha and smaller publishers are not covered yet. When the publisher rates a ${WORD.item} for older readers than our band, the chip is shown in red and ${GUIDE.publisherMinimum ? "the age we show is the publisher's." : 'we suggest going with the older age. The guided results on the opening page leave such ' + WORD.items + ' out of the younger age groups.'}</p>
+  ${GUIDE.publisherMinimum ? `<p>The age also takes in <strong>who a ${WORD.item} is made for</strong>. A gentle novel for adults may have nothing mature in it and still not suit a seven-year-old. We show the oldest of the three: the content age, the readers it is made for, and the publisher's age.</p>` : ''}`;
 // ---- Simple start: one question at a time, then a short list. Detail opens on tap. ----
 const TRAD_GROUPS = [
   ['Christian', 'Christian', 'Any church or denomination'],

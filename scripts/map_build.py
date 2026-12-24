@@ -112,7 +112,7 @@ def main():
                     str(s['id']),
                     s['title'],
                     authors(s),
-                    shown_age(s),
+                    shown_age(s, key),
                     round(cultural),
                     round(community),
                     ''.join(grades.get(t) or '-' for t in traditions),

@@ -109,13 +109,16 @@ def age_band(s):
 PUB_BANDS = [(17.5, '18+'), (15, '16+'), (11, '13+'), (9, '10+'), (0, '7+')]
 
 
-def shown_age(s):
+PUB_MINIMUM = {'classics', 'school', 'christmas'}  # guides with publisherMinimum in their index.html
+
+
+def shown_age(s, guide):
     """The age readers see: the oldest of the content age, who the title is made for, and the publisher's minimum
     age. The same as shownAge() in guide-app/app.js."""
     b = age_band(s)
     if not b:
         return b
-    pub = s.get('pubrating')
+    pub = s.get('pubrating') if guide in PUB_MINIMUM else None
     pub_band = next(p for age, p in PUB_BANDS if pub['min_age'] >= age) if pub else None
     return max((x for x in (b, s.get('written_for'), pub_band) if x), key=BANDS.index)
 
@@ -206,7 +209,7 @@ def main():
                     'title': s.get('title') or '',
                     'author': authors(s),
                     'year': str(s.get('yearLabel') or s.get('year') or ''),
-                    'band': shown_age(s),
+                    'band': shown_age(s, key),
                     'teaches': (e.get('life_message') or '')[:220],
                     'reviewed': 'yes' if e else 'no',
                     'cover': s.get('cover') or '',
