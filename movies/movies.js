@@ -11,6 +11,9 @@
     'romance',
     'action-and-adventure',
     'science-fiction-and-fantasy',
+    'horror',
+    'thriller-and-crime',
+    'westerns-and-war',
   ];
   const SORTS = [
     ['Most tickets sold', (a, b) => a.rank - b.rank],
