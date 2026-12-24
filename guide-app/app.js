@@ -17,6 +17,12 @@ document.addEventListener('click', function (e) {
     d.scrollIntoView({ block: 'start' });
   }
 });
+document.addEventListener('click', e => {
+  const a = e.target.closest('[data-jump]');
+  if (!a) return;
+  e.preventDefault();
+  document.querySelector(a.dataset.jump)?.scrollIntoView({ block: 'start' });
+});
 window.mnorm = function (t) {
   return String(t || '')
     .toLowerCase()
@@ -1846,21 +1852,56 @@ const lensArg = l => {
     return `<div class="lensarg quiet"><p>Raised in the story without a clear verdict either way.</p></div>`;
   return `<div class="lensarg quiet"><p>${(l.strength || 0) < 5 ? 'A smaller thread (strength under 5); its' : 'Its'} argument hasn't been checked against a source yet.</p></div>`;
 };
+// Re-reviewed entries (realign.json) carry scores without a written note, so the score alone decides what is listed.
+const topContent = e =>
+  [...(e.content || [])]
+    .filter(c => (c.score || 0) >= 3 && !(c.note && /^none\.?$/i.test(c.note)))
+    .sort((a, b) => (b.score || 0) - (a.score || 0));
+const contentSay = c =>
+  c.note || [c.frequency, c.framing].filter(Boolean).join('; ').replace(/^./, m => m.toUpperCase());
+const contentLine = c =>
+  `<b>${esc(c.category)} ${esc(+c.score)}/10${contentSay(c) ? ':' : ''}</b> ${esc(contentSay(c))}`;
 // The two or three things a parent most needs to know, shown next to the age rather than inside "What is on the page".
 function contentNotes(e) {
-  // Re-reviewed entries (realign.json) carry scores without a written note, so the score alone decides what is listed;
-  // the reassuring line only shows when nothing scores 3 or more and the overall score is low too.
-  const top = [...(e.content || [])]
-    .filter(c => (c.score || 0) >= 3 && !(c.note && /^none\.?$/i.test(c.note)))
-    .sort((a, b) => (b.score || 0) - (a.score || 0))
-    .slice(0, 3);
+  // The reassuring line only shows when nothing scores 3 or more and the overall score is low too.
+  const top = topContent(e).slice(0, 3);
   if (!top.length)
     return (+e.overall || 0) < 3
       ? '<p class="cnotes-none">Little mature content on the page.</p>'
       : '<p class="note" style="margin:0"><a href="#" data-open="What is on the page">Every content score</a></p>';
-  const say = c => c.note || [c.frequency, c.framing].filter(Boolean).join('; ').replace(/^./, m => m.toUpperCase());
-  return `<ul class="cnotes">${top.map(c => `<li><b>${esc(c.category)} ${esc(+c.score)}/10${say(c) ? ':' : ''}</b> ${esc(say(c))}</li>`).join('')}</ul>
+  return `<ul class="cnotes">${top.map(c => `<li>${contentLine(c)}</li>`).join('')}</ul>
     <p class="note" style="margin:0"><a href="#" data-open="What is on the page">Every content score</a></p>`;
+}
+// The first thing on a title's page: the age and any publisher rating beside the cover, then the main content warning
+// and one sentence on what the title teaches. The full versions of all three stay further down the page.
+const glanceAge = s => (s.entry ? `<p class="chips glance-age">${bandChip(s)}${pubChip(s)}</p>` : '');
+const GLANCE_NOTE = 120;
+// A long note stops at the last full point that fits; the whole of it is under "Age and content".
+function shortNote(text) {
+  if (text.length <= GLANCE_NOTE) return text;
+  const start = text.slice(0, GLANCE_NOTE),
+    points = [...start.matchAll(/[.;](?=\s)/g)].map(m => m.index).filter(i => i > 50),
+    end = points.length ? points.at(-1) : start.lastIndexOf(' ');
+  return start.slice(0, end).replace(/[\s,;:.(]+$/, '') + '…';
+}
+function glanceWarning(s) {
+  const e = s.entry;
+  if (s.warning) return `<b class="warn">Content warning:</b> ${esc(s.warning)}`;
+  const [top, ...rest] = topContent(e);
+  if (!top)
+    return (+e.overall || 0) < 3 ? 'Little mature content on the page.' : `Mature content ${esc(e.overall)}/10.`;
+  const also = rest.filter(c => c.score >= 6).slice(0, 2);
+  return `<b>${esc(top.category)} ${esc(+top.score)}/10${contentSay(top) ? ':' : ''}</b> ${esc(shortNote(contentSay(top)))}${
+    also.length ? ` <b>Also:</b> ${also.map(c => `${esc(c.category.toLowerCase())} ${esc(+c.score)}/10`).join(', ')}.` : ''
+  }`;
+}
+function glance(s) {
+  const e = s.entry;
+  if (!e) return '';
+  return `<section class="glance" aria-label="At a glance">
+      ${pubOlder(s) ? `<p><b>${esc(s.pubrating.publisher)} rates it for older readers.</b> Go with the older age.</p>` : ''}
+      <p>${glanceWarning(s)}${(e.understated || []).length ? ' Intensity may be understated.' : ''} <a href="#" data-jump=".agebox">More on content</a></p>
+      ${e.life_message ? `<p><b>What it teaches:</b> ${esc(e.life_message)}</p>` : ''}</section>`;
 }
 function viewSeries(s) {
   const e = s.entry,
@@ -1874,7 +1915,8 @@ function viewSeries(s) {
             return f ? gradeTile(f.g, f.prov, 'lg') : '';
           })()}</span><p class="covercap">${TEXT.coverCredit}</p></div>`
         : ''
-    }<div class="stack" style="gap:6px;min-width:0"><h1>${esc(s.title)}</h1><div class="sub" style="color:var(--muted)">${subline(s)}</div></div></div>`;
+    }<div class="stack" style="gap:6px;min-width:0"><h1>${esc(s.title)}</h1><div class="sub" style="color:var(--muted)">${subline(s)}</div>${glanceAge(s)}</div></div>`;
+  h += glance(s);
   if (e) {
     const m = mainFn(e),
       d = e.delivery || {},
