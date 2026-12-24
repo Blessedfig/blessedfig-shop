@@ -134,7 +134,7 @@ header.mast nav.tabs a[aria-current='page'] {
   cursor: pointer;
 }
 .whole button:hover b,
-.tale:hover b {
+.tale:hover .tale-body b {
   color: var(--accent);
   text-decoration: underline;
 }
