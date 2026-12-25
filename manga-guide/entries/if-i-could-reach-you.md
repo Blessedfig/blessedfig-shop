@@ -137,12 +137,11 @@ No one wins cleanly; the people who finally speak honestly (Uta, Kaoru) are the 
 
 ## Worldview lenses
 
-Dominant lenses: Expressive individualism (being true to one's feelings), Progressivism (same-sex love treated with sympathy), Traditionalism (marriage and family duty, explored).
+Dominant lenses: Expressive individualism (being true to one's feelings), Traditionalism (marriage and family duty, explored).
 
 | Lens | Strength (0 to 10) | Stance | Closeness (S to F) | Evidence |
 |---|---|---|---|---|
 | Expressive individualism | 5 | Affirmed | B | Coming to terms with her sexuality (Kodansha blurb); admitting her feelings are real (vol. 2); Kaoru finally voicing what she hid (vol. 7). |
-| Progressivism | 3 | Affirmed | B | Two same-sex couples or loves shown with sympathy; Konatsu's frank view of sex; no character condemns Uta in sources opened. |
 | Traditionalism | 3 | Explored | C | Marriage and family duty are what Uta protects; the story examines a marriage that keeps up appearances (vols. 3, 6). |
 | Existentialism | 2 | Explored | C | Choosing how to live with feelings one did not choose; my own framing. |
 | Confucian ethics | 2 | Explored | C | Obligation to an older brother and to family harmony shapes Uta's silence. |

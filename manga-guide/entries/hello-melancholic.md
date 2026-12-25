@@ -136,13 +136,12 @@ People who reach out and stay loyal win: Minato regains music and friends, Hibik
 
 ## Worldview lenses
 
-Dominant lenses: Expressive individualism, Communitarianism (found family of the band), Progressivism (affirmed same-sex romance).
+Dominant lenses: Expressive individualism, Communitarianism (found family of the band).
 
 | Lens | Strength (0 to 10) | Stance | Closeness (S to F) | Evidence |
 |---|---|---|---|---|
 | Expressive individualism | 6 | Affirmed | A | Minato learns to stop hiding and play her own way; Hibiki insists on music on her own terms (ANN); the concert as self-expression (Okazu, vol. 2). |
 | Communitarianism | 4 | Affirmed | B | The band as a found family that heals; the group supports Minato at the concert (Okazu, vol. 2). |
-| Progressivism | 4 | Affirmed | B | Two same-sex couples shown warmly with no social obstacle (Drunken Anime Blog); on SLJ's LGBTQIA+ list. |
 | Secular humanism | 3 | Affirmed | B | Art and friendship as the path to healing; no religious frame. |
 | Pragmatism | 2 | Explored | C | Practice, skill and working around school rules (ANN). |
 | Existentialism | 1 | Explored | C | Minato chooses to risk being seen again. |

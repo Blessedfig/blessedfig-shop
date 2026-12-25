@@ -135,12 +135,11 @@ Nakamura keeps his friendship and grows a little braver; Hirose's girlfriend lea
 
 ## Worldview lenses
 
-Dominant lenses: Expressive individualism, Progressivism.
+Dominant lenses: Expressive individualism.
 
 | Lens | Strength (0 to 10) | Stance | Closeness (S to F) | Evidence |
 |---|---|---|---|---|
 | Expressive individualism | 4 | Affirmed | B | Nakamura's feelings are valid and his own; Hirose explores what he wants (M.J. Lyons). |
-| Progressivism | 3 | Affirmed | B | A gay teen romance treated as ordinary; same-sex affection among classmates without stigma (ch. 4). |
 | Classical virtue ethics | 2 | Affirmed | B | Loyalty and patience when Hirose is hurt. |
 | Postmodernism | 2 | Explored | C | Parody and meta jokes about BL tropes (AniList Meta, Satire). My own framing. |
 | Communitarianism | 2 | Affirmed | B | A friendly class and teachers as a background community. |

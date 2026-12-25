@@ -132,12 +132,11 @@ Both young men win: the relationship deepens and the old hurt is faced; no one i
 
 ## Worldview lenses
 
-Dominant lenses: Expressive individualism (choosing one's own love), Progressivism (an ordinary, affirmed gay couple), Liberalism (consent).
+Dominant lenses: Expressive individualism (choosing one's own love), Liberalism (consent).
 
 | Lens | Strength (0 to 10) | Stance | Closeness (S to F) | Evidence |
 |---|---|---|---|---|
 | Expressive individualism | 4 | Affirmed | B | Two young men shape their own relationship and futures (study abroad, jobs). |
-| Progressivism | 4 | Affirmed | B | A gay couple's life shown as ordinary and good; recommended for LGBT+ library sections (Anime UK News). |
 | Liberalism (rights and consent) | 3 | Affirmed | B | A reader praises how much the story stresses consent (Reado); Chiharu asks Wataru to initiate the kiss (Goodreads blog). |
 | Secular humanism | 2 | Affirmed | B | Meaning from love, work and friendship; no religion. |
 | Communitarianism | 1 | Explored | C | Friends and coworkers around the couple. |

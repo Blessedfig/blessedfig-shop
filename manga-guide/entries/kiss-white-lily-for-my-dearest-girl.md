@@ -139,12 +139,11 @@ Almost everyone wins: the couples end together, and the one who loses most is th
 
 ## Worldview lenses
 
-Dominant lenses: Expressive individualism, Progressivism, Classical virtue ethics.
+Dominant lenses: Expressive individualism, Classical virtue ethics.
 
 | Lens | Strength (0 to 10) | Stance | Closeness (S to F) | Evidence |
 |---|---|---|---|---|
 | Expressive individualism | 5 | Affirmed | B | Each girl finds and owns her feelings; Ayaka rejects her mother's script for her life (v9) and chooses Yurine (v10). |
-| Progressivism | 3 | Affirmed | B | Same-sex love is the unremarked norm of the school; many forms of love (a trio, a possibly asexual senior) treated without judgment. Not argued politically. My own framing. |
 | Classical virtue ethics | 3 | Explored | B | Diligence versus talent; pride and envy giving way to humility and honesty (v1-v10). |
 | Communitarianism | 2 | Explored | C | The garden club handing on the rose garden (v3); dorm and club life as a small community. |
 | Existentialism | 1 | Explored | C | Ayaka choosing who she is apart from rank. My own framing. |

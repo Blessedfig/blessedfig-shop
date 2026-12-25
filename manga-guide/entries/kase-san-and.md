@@ -136,12 +136,11 @@ No one loses: the couple grows stronger, Yamada gains confidence, and the obstac
 
 ## Worldview lenses
 
-Dominant lenses: Expressive individualism, Progressivism.
+Dominant lenses: Expressive individualism.
 
 | Lens | Strength (0 to 10) | Stance | Closeness (S to F) | Evidence |
 |---|---|---|---|---|
 | Expressive individualism | 4 | Affirmed | B | Yamada learns to say what she wants and chooses Tokyo against her mother's plan (vol. 4; ANN, Okazu). |
-| Progressivism | 4 | Affirmed | B | A same-sex teen romance presented as normal and happy, with little social resistance. |
 | Classical virtue ethics | 3 | Affirmed | B | Patience, honesty, perseverance and courage grow in Yamada (vols. 1-4). |
 | Communitarianism | 2 | Affirmed | B | Friends (Mikawa) and committee life support the couple. |
 | Environmentalism | 1 | Affirmed | B | Love of gardening and the greenery committee; horticulture as a vocation. |
