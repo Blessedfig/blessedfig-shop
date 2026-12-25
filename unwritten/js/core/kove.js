@@ -90,7 +90,12 @@ ROOM_WALK.add('kv_mat');
 ROOM_HOOK['The Kove'] = {
   kind: 'kove',
   title: 'THE KOVE',
-  line: 'The Kove. Fresh coffee, the bakery case, and sun through the big front windows.',
+  // after dark the sun clause drops (round 23: the line said "sun" at 9 pm)
+  get line() {
+    return typeof SKY !== 'undefined' && SKY.d > 0.5
+      ? 'The Kove. Fresh coffee and the bakery case.'
+      : 'The Kove. Fresh coffee, the bakery case, and sun through the big front windows.';
+  },
   layout: (F, c) => {
     const R = F.R,
       { fx0, fx1, fy0, fy1 } = c,

@@ -1334,6 +1334,8 @@ function loseTip() {
       { t: 'No, keep it as it is' },
     ]
   );
+  // rest on "keep it" so a mashed A after a loss changes nothing (round 23 council)
+  DLG.sel = 1;
 }
 // ---------- the mode ----------
 MODES.battle = {
