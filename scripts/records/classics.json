@@ -1,0 +1,5470 @@
+{
+ "commits": {
+  "fb63c230d9": {
+   "date": "2026-12-01",
+   "committed_by": "Claude Opus 5.5",
+   "subject": "Classics Worldview Guide: what each classic teaches, graded for 36 traditions",
+   "age_rule": null
+  },
+  "d67df94c20": {
+   "date": "2026-12-01",
+   "committed_by": "Claude Opus 5.5",
+   "subject": "Classics guide: 16 more books (36 in all)",
+   "age_rule": null
+  },
+  "35731a1b10": {
+   "date": "2026-12-01",
+   "committed_by": "Claude Opus 5.5",
+   "subject": "Classics guide: 8 more (44 in all)",
+   "age_rule": null
+  },
+  "bbf036ffd8": {
+   "date": "2026-12-01",
+   "committed_by": "Claude Opus 5.5",
+   "subject": "Classics guide: 8 children's classics (Anne, Secret Garden, Peter Pan, Oz, Black Beauty, Heidi, Jungle Book, Wind in the Willows)",
+   "age_rule": null
+  },
+  "34b23d9b08": {
+   "date": "2026-12-01",
+   "committed_by": "Claude Opus 5.5",
+   "subject": "Classics guide: 8 read-aloud and childhood classics (Pooh, Peter Rabbit, Velveteen Rabbit, Pinocchio, A Little Princess, Charlotte's Web, Little House, Red Fern)",
+   "age_rule": null
+  },
+  "e61d9e794c": {
+   "date": "2026-12-03",
+   "committed_by": "Claude Opus 5.5",
+   "subject": "Classics guide: 8 middle-grade and YA classics (Wrinkle in Time, Terabithia, Hatchet, Blue Dolphins, Tuck Everlasting, The Giver, Number the Stars, Charlie and the Chocolate Factory) with authors",
+   "age_rule": null
+  },
+  "4abc872f19": {
+   "date": "2026-12-03",
+   "committed_by": "Claude Opus 5.5",
+   "subject": "Classics guide: 8 young adult classics (Outsiders, Separate Peace, Watership Down, Anne Frank, Night, Red Badge of Courage, Old Yeller, Johnny Tremain) with authors",
+   "age_rule": null
+  },
+  "2817633def": {
+   "date": "2026-12-03",
+   "committed_by": "Claude Opus 5.5",
+   "subject": "Classics guide: 128 more classics (204 in all): modern American and world, ancient and medieval, Shakespeare and drama, 19th century, adventure and early modern, plays and children's classics, with author notes; selection scoring script",
+   "age_rule": null
+  },
+  "7fa486592d": {
+   "date": "2026-12-22",
+   "committed_by": "Claude Opus 5.6",
+   "subject": "Guides: turn round the leaning scores written backwards in 31 entry batches",
+   "age_rule": "94e409b996"
+  },
+  "c46de68cb7": {
+   "date": "2026-12-22",
+   "committed_by": "Claude Opus 5.6",
+   "subject": "Lower 19 secular humanist grades in the classics guide",
+   "age_rule": "94e409b996"
+  },
+  "7e29da86ef": {
+   "date": "2026-12-24",
+   "committed_by": "Claude Opus 5.6",
+   "subject": "Change the 21 philosophy tags the sources don't support",
+   "age_rule": "94e409b996"
+  },
+  "d258f565ca": {
+   "date": "2026-12-24",
+   "committed_by": "Claude Opus 5.6",
+   "subject": "Guides: one age rule for every guide, and corrected ages for classics, school and Christmas",
+   "age_rule": "d258f565ca"
+  },
+  "9629b04bdf": {
+   "date": "2026-12-24",
+   "committed_by": "Claude Opus 5.6",
+   "subject": "Ages: sexual violence counts in full only when it happens in the story",
+   "age_rule": "9629b04bdf"
+  },
+  "46bcbbab24": {
+   "date": "2026-12-25",
+   "committed_by": "Claude Opus 5.6",
+   "subject": "Classics, school and Christmas: 275 places where a page disagreed with itself",
+   "age_rule": "e1a884537c"
+  },
+  "6ddd3799b4": {
+   "date": "2026-12-25",
+   "committed_by": "Claude Opus 5.6",
+   "subject": "Classics, school and Christmas: the rest of the checked fixes",
+   "age_rule": "e1a884537c"
+  },
+  "8aa718d5b3": {
+   "date": "2026-12-25",
+   "committed_by": "Claude Opus 5.6",
+   "subject": "Classics, school and Christmas: separate reasons for eight traditions, 130 letters",
+   "age_rule": "c638802c3d"
+  }
+ },
+ "titles": {
+  "900001": {
+   "slug": "pride-and-prejudice",
+   "title": "Pride and Prejudice",
+   "kind": "book",
+   "made": "fb63c230d9",
+   "ratings_changed": [
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL66554W",
+    "gutenberg": 1342,
+    "standard_ebooks": "jane-austen/pride-and-prejudice",
+    "wikipedia": "https://en.wikipedia.org/wiki/Pride_and_Prejudice",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900002": {
+   "slug": "frankenstein",
+   "title": "Frankenstein; or, The Modern Prometheus",
+   "kind": "book",
+   "made": "fb63c230d9",
+   "ratings_changed": [
+    {
+     "commit": "46bcbbab24",
+     "what": [
+      "content scores"
+     ]
+    },
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL450063W",
+    "gutenberg": null,
+    "standard_ebooks": null,
+    "wikipedia": null,
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900003": {
+   "slug": "jane-eyre",
+   "title": "Jane Eyre",
+   "kind": "book",
+   "made": "fb63c230d9",
+   "ratings_changed": [
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL1095427W",
+    "gutenberg": null,
+    "standard_ebooks": "charlotte-bronte/jane-eyre",
+    "wikipedia": "https://en.wikipedia.org/wiki/Jane_Eyre",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900004": {
+   "slug": "wuthering-heights",
+   "title": "Wuthering Heights",
+   "kind": "book",
+   "made": "fb63c230d9",
+   "ratings_changed": [
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL21177W",
+    "gutenberg": 768,
+    "standard_ebooks": "emily-bronte/wuthering-heights",
+    "wikipedia": "https://en.wikipedia.org/wiki/Wuthering_Heights",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900005": {
+   "slug": "great-expectations",
+   "title": "Great Expectations",
+   "kind": "book",
+   "made": "fb63c230d9",
+   "ratings_changed": [
+    {
+     "commit": "46bcbbab24",
+     "what": [
+      "content scores"
+     ]
+    },
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL8721462W",
+    "gutenberg": 1400,
+    "standard_ebooks": "charles-dickens/great-expectations",
+    "wikipedia": "https://en.wikipedia.org/wiki/Great_Expectations",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900006": {
+   "slug": "a-tale-of-two-cities",
+   "title": "A Tale of Two Cities",
+   "kind": "book",
+   "made": "fb63c230d9",
+   "ratings_changed": [
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL8193465W",
+    "gutenberg": 98,
+    "standard_ebooks": "charles-dickens/a-tale-of-two-cities",
+    "wikipedia": "https://en.wikipedia.org/wiki/A_Tale_of_Two_Cities",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900007": {
+   "slug": "a-christmas-carol",
+   "title": "A Christmas Carol",
+   "kind": "book",
+   "made": "fb63c230d9",
+   "ratings_changed": [
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL32466W",
+    "gutenberg": 46,
+    "standard_ebooks": "charles-dickens/a-christmas-carol",
+    "wikipedia": "https://en.wikipedia.org/wiki/A_Christmas_Carol",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900008": {
+   "slug": "moby-dick",
+   "title": "Moby-Dick; or, The Whale",
+   "kind": "book",
+   "made": "fb63c230d9",
+   "ratings_changed": [
+    {
+     "commit": "c46de68cb7",
+     "what": [
+      "grades"
+     ]
+    },
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL102749W",
+    "gutenberg": 2701,
+    "standard_ebooks": "herman-melville/moby-dick",
+    "wikipedia": null,
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900009": {
+   "slug": "the-scarlet-letter",
+   "title": "The Scarlet Letter",
+   "kind": "book",
+   "made": "fb63c230d9",
+   "ratings_changed": [
+    {
+     "commit": "c46de68cb7",
+     "what": [
+      "grades"
+     ]
+    },
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL455305W",
+    "gutenberg": 25344,
+    "standard_ebooks": null,
+    "wikipedia": "https://en.wikipedia.org/wiki/The_Scarlet_Letter",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900010": {
+   "slug": "adventures-of-huckleberry-finn",
+   "title": "Adventures of Huckleberry Finn",
+   "kind": "book",
+   "made": "fb63c230d9",
+   "ratings_changed": [
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL53908W",
+    "gutenberg": 76,
+    "standard_ebooks": "mark-twain/the-adventures-of-huckleberry-finn",
+    "wikipedia": "https://en.wikipedia.org/wiki/Adventures_of_Huckleberry_Finn",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900011": {
+   "slug": "little-women",
+   "title": "Little Women",
+   "kind": "book",
+   "made": "fb63c230d9",
+   "ratings_changed": [
+    {
+     "commit": "d258f565ca",
+     "what": [
+      "content scores"
+     ]
+    },
+    {
+     "commit": "46bcbbab24",
+     "what": [
+      "content scores"
+     ]
+    },
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL29983W",
+    "gutenberg": null,
+    "standard_ebooks": "louisa-may-alcott/little-women",
+    "wikipedia": "https://en.wikipedia.org/wiki/Little_Women",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900012": {
+   "slug": "crime-and-punishment",
+   "title": "Crime and Punishment",
+   "kind": "book",
+   "made": "fb63c230d9",
+   "ratings_changed": [
+    {
+     "commit": "46bcbbab24",
+     "what": [
+      "content scores"
+     ]
+    },
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL166894W",
+    "gutenberg": 2554,
+    "standard_ebooks": "fyodor-dostoevsky/crime-and-punishment/constance-garnett",
+    "wikipedia": "https://en.wikipedia.org/wiki/Crime_and_Punishment",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900013": {
+   "slug": "the-count-of-monte-cristo",
+   "title": "The Count of Monte Cristo",
+   "kind": "book",
+   "made": "fb63c230d9",
+   "ratings_changed": [
+    {
+     "commit": "c46de68cb7",
+     "what": [
+      "grades"
+     ]
+    },
+    {
+     "commit": "d258f565ca",
+     "what": [
+      "content scores"
+     ]
+    },
+    {
+     "commit": "46bcbbab24",
+     "what": [
+      "content scores"
+     ]
+    },
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL36287W",
+    "gutenberg": null,
+    "standard_ebooks": null,
+    "wikipedia": "https://en.wikipedia.org/wiki/The_Count_of_Monte_Cristo",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900014": {
+   "slug": "les-miserables",
+   "title": "Les Misérables",
+   "kind": "book",
+   "made": "fb63c230d9",
+   "ratings_changed": [
+    {
+     "commit": "c46de68cb7",
+     "what": [
+      "grades"
+     ]
+    },
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL1063588W",
+    "gutenberg": 135,
+    "standard_ebooks": "victor-hugo/les-miserables/isabel-f-hapgood",
+    "wikipedia": "https://en.wikipedia.org/wiki/Les_Mis%C3%A9rables",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900015": {
+   "slug": "dracula",
+   "title": "Dracula",
+   "kind": "book",
+   "made": "fb63c230d9",
+   "ratings_changed": [
+    {
+     "commit": "d258f565ca",
+     "what": [
+      "content scores"
+     ]
+    },
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL85892W",
+    "gutenberg": 345,
+    "standard_ebooks": "bram-stoker/dracula",
+    "wikipedia": "https://en.wikipedia.org/wiki/Dracula",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900016": {
+   "slug": "the-picture-of-dorian-gray",
+   "title": "The Picture of Dorian Gray",
+   "kind": "book",
+   "made": "fb63c230d9",
+   "ratings_changed": [
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL8193416W",
+    "gutenberg": 174,
+    "standard_ebooks": "oscar-wilde/the-picture-of-dorian-gray",
+    "wikipedia": "https://en.wikipedia.org/wiki/The_Picture_of_Dorian_Gray",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900017": {
+   "slug": "the-odyssey",
+   "title": "The Odyssey",
+   "kind": "book",
+   "made": "fb63c230d9",
+   "ratings_changed": [
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL61982W",
+    "gutenberg": null,
+    "standard_ebooks": null,
+    "wikipedia": "https://en.wikipedia.org/wiki/Odyssey",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900018": {
+   "slug": "don-quixote",
+   "title": "Don Quixote",
+   "kind": "book",
+   "made": "fb63c230d9",
+   "ratings_changed": [
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL503666W",
+    "gutenberg": null,
+    "standard_ebooks": null,
+    "wikipedia": "https://en.wikipedia.org/wiki/Don_Quixote",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900019": {
+   "slug": "the-great-gatsby",
+   "title": "The Great Gatsby",
+   "kind": "book",
+   "made": "fb63c230d9",
+   "ratings_changed": [
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL468431W",
+    "gutenberg": 64317,
+    "standard_ebooks": "f-scott-fitzgerald/the-great-gatsby",
+    "wikipedia": "https://en.wikipedia.org/wiki/The_Great_Gatsby",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900020": {
+   "slug": "treasure-island",
+   "title": "Treasure Island",
+   "kind": "book",
+   "made": "fb63c230d9",
+   "ratings_changed": [
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL24034W",
+    "gutenberg": 120,
+    "standard_ebooks": "robert-louis-stevenson/treasure-island",
+    "wikipedia": "https://en.wikipedia.org/wiki/Treasure_Island",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900021": {
+   "slug": "romeo-and-juliet",
+   "title": "Romeo and Juliet",
+   "kind": "book",
+   "made": "d67df94c20",
+   "ratings_changed": [
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL362427W",
+    "gutenberg": 1513,
+    "standard_ebooks": null,
+    "wikipedia": "https://en.wikipedia.org/wiki/Romeo_and_Juliet",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900022": {
+   "slug": "hamlet",
+   "title": "Hamlet",
+   "kind": "book",
+   "made": "d67df94c20",
+   "ratings_changed": [
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL9170454W",
+    "gutenberg": 1524,
+    "standard_ebooks": "william-shakespeare/hamlet",
+    "wikipedia": "https://en.wikipedia.org/wiki/Hamlet",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900023": {
+   "slug": "macbeth",
+   "title": "Macbeth",
+   "kind": "book",
+   "made": "d67df94c20",
+   "ratings_changed": [
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL258902W",
+    "gutenberg": 1533,
+    "standard_ebooks": "william-shakespeare/macbeth",
+    "wikipedia": "https://en.wikipedia.org/wiki/Macbeth",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900024": {
+   "slug": "the-pilgrims-progress",
+   "title": "The Pilgrim's Progress",
+   "kind": "book",
+   "made": "d67df94c20",
+   "ratings_changed": [
+    {
+     "commit": "d258f565ca",
+     "what": [
+      "content scores"
+     ]
+    },
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL107195W",
+    "gutenberg": null,
+    "standard_ebooks": null,
+    "wikipedia": "https://en.wikipedia.org/wiki/The_Pilgrim%27s_Progress",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900025": {
+   "slug": "robinson-crusoe",
+   "title": "Robinson Crusoe",
+   "kind": "book",
+   "made": "d67df94c20",
+   "ratings_changed": [
+    {
+     "commit": "c46de68cb7",
+     "what": [
+      "grades"
+     ]
+    },
+    {
+     "commit": "46bcbbab24",
+     "what": [
+      "grades"
+     ]
+    },
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL45089W",
+    "gutenberg": null,
+    "standard_ebooks": "daniel-defoe/the-life-and-adventures-of-robinson-crusoe",
+    "wikipedia": "https://en.wikipedia.org/wiki/Robinson_Crusoe",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900026": {
+   "slug": "gullivers-travels",
+   "title": "Gulliver's Travels",
+   "kind": "book",
+   "made": "d67df94c20",
+   "ratings_changed": [
+    {
+     "commit": "46bcbbab24",
+     "what": [
+      "content scores",
+      "grades"
+     ]
+    },
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL20600W",
+    "gutenberg": 829,
+    "standard_ebooks": "jonathan-swift/gullivers-travels",
+    "wikipedia": "https://en.wikipedia.org/wiki/Gulliver%27s_Travels",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900027": {
+   "slug": "anna-karenina",
+   "title": "Anna Karenina",
+   "kind": "book",
+   "made": "d67df94c20",
+   "ratings_changed": [
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL267096W",
+    "gutenberg": null,
+    "standard_ebooks": "leo-tolstoy/anna-karenina/constance-garnett",
+    "wikipedia": "https://en.wikipedia.org/wiki/Anna_Karenina",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900028": {
+   "slug": "the-brothers-karamazov",
+   "title": "The Brothers Karamazov",
+   "kind": "book",
+   "made": "d67df94c20",
+   "ratings_changed": [
+    {
+     "commit": "d258f565ca",
+     "what": [
+      "content scores"
+     ]
+    },
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL10432709W",
+    "gutenberg": 28054,
+    "standard_ebooks": null,
+    "wikipedia": "https://en.wikipedia.org/wiki/The_Brothers_Karamazov",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900029": {
+   "slug": "heart-of-darkness",
+   "title": "Heart of Darkness",
+   "kind": "book",
+   "made": "d67df94c20",
+   "ratings_changed": [
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL38663W",
+    "gutenberg": 219,
+    "standard_ebooks": null,
+    "wikipedia": "https://en.wikipedia.org/wiki/Heart_of_Darkness",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900030": {
+   "slug": "animal-farm",
+   "title": "Animal Farm",
+   "kind": "book",
+   "made": "d67df94c20",
+   "ratings_changed": [
+    {
+     "commit": "d258f565ca",
+     "what": [
+      "content scores"
+     ]
+    },
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL1168007W",
+    "gutenberg": null,
+    "standard_ebooks": null,
+    "wikipedia": "https://en.wikipedia.org/wiki/Animal_Farm",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900031": {
+   "slug": "nineteen-eighty-four",
+   "title": "Nineteen Eighty-Four",
+   "kind": "book",
+   "made": "d67df94c20",
+   "ratings_changed": [
+    {
+     "commit": "d258f565ca",
+     "what": [
+      "content scores"
+     ]
+    },
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL1168083W",
+    "gutenberg": null,
+    "standard_ebooks": null,
+    "wikipedia": "https://en.wikipedia.org/wiki/Nineteen_Eighty-Four",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900032": {
+   "slug": "to-kill-a-mockingbird",
+   "title": "To Kill a Mockingbird",
+   "kind": "book",
+   "made": "d67df94c20",
+   "ratings_changed": [
+    {
+     "commit": "d258f565ca",
+     "what": [
+      "content scores"
+     ]
+    },
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL3140822W",
+    "gutenberg": null,
+    "standard_ebooks": null,
+    "wikipedia": "https://en.wikipedia.org/wiki/To_Kill_a_Mockingbird",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900033": {
+   "slug": "the-lion-the-witch-and-the-wardrobe",
+   "title": "The Lion, the Witch and the Wardrobe",
+   "kind": "book",
+   "made": "d67df94c20",
+   "ratings_changed": [
+    {
+     "commit": "c46de68cb7",
+     "what": [
+      "grades"
+     ]
+    },
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL71037W",
+    "gutenberg": null,
+    "standard_ebooks": null,
+    "wikipedia": "https://en.wikipedia.org/wiki/The_Lion,_the_Witch_and_the_Wardrobe",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900034": {
+   "slug": "the-hobbit",
+   "title": "The Hobbit",
+   "kind": "book",
+   "made": "d67df94c20",
+   "ratings_changed": [
+    {
+     "commit": "c46de68cb7",
+     "what": [
+      "grades"
+     ]
+    },
+    {
+     "commit": "d258f565ca",
+     "what": [
+      "content scores"
+     ]
+    },
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL27482W",
+    "gutenberg": null,
+    "standard_ebooks": null,
+    "wikipedia": "https://en.wikipedia.org/wiki/The_Hobbit",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900035": {
+   "slug": "lord-of-the-flies",
+   "title": "Lord of the Flies",
+   "kind": "book",
+   "made": "d67df94c20",
+   "ratings_changed": [
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL455327W",
+    "gutenberg": null,
+    "standard_ebooks": null,
+    "wikipedia": "https://en.wikipedia.org/wiki/Lord_of_the_Flies",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900036": {
+   "slug": "of-mice-and-men",
+   "title": "Of Mice and Men",
+   "kind": "book",
+   "made": "d67df94c20",
+   "ratings_changed": [
+    {
+     "commit": "46bcbbab24",
+     "what": [
+      "outlook"
+     ]
+    },
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL23204W",
+    "gutenberg": null,
+    "standard_ebooks": null,
+    "wikipedia": "https://en.wikipedia.org/wiki/Of_Mice_and_Men",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900037": {
+   "slug": "the-adventures-of-tom-sawyer",
+   "title": "The Adventures of Tom Sawyer",
+   "kind": "book",
+   "made": "35731a1b10",
+   "ratings_changed": [
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL53919W",
+    "gutenberg": 74,
+    "standard_ebooks": "mark-twain/the-adventures-of-tom-sawyer",
+    "wikipedia": "https://en.wikipedia.org/wiki/The_Adventures_of_Tom_Sawyer",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900038": {
+   "slug": "alices-adventures-in-wonderland",
+   "title": "Alice's Adventures in Wonderland",
+   "kind": "book",
+   "made": "35731a1b10",
+   "ratings_changed": [
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL138052W",
+    "gutenberg": 11,
+    "standard_ebooks": "lewis-carroll/alices-adventures-in-wonderland/john-tenniel",
+    "wikipedia": "https://en.wikipedia.org/wiki/Alice%27s_Adventures_in_Wonderland",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900039": {
+   "slug": "the-call-of-the-wild",
+   "title": "The Call of the Wild",
+   "kind": "book",
+   "made": "35731a1b10",
+   "ratings_changed": [
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL14942956W",
+    "gutenberg": 215,
+    "standard_ebooks": null,
+    "wikipedia": "https://en.wikipedia.org/wiki/The_Call_of_the_Wild",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900040": {
+   "slug": "strange-case-of-dr-jekyll-and-mr-hyde",
+   "title": "Strange Case of Dr Jekyll and Mr Hyde",
+   "kind": "book",
+   "made": "35731a1b10",
+   "ratings_changed": [
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL24156W",
+    "gutenberg": null,
+    "standard_ebooks": null,
+    "wikipedia": "https://en.wikipedia.org/wiki/Strange_Case_of_Dr_Jekyll_and_Mr_Hyde",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900041": {
+   "slug": "fahrenheit-451",
+   "title": "Fahrenheit 451",
+   "kind": "book",
+   "made": "35731a1b10",
+   "ratings_changed": [
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL103123W",
+    "gutenberg": null,
+    "standard_ebooks": null,
+    "wikipedia": "https://en.wikipedia.org/wiki/Fahrenheit_451",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900042": {
+   "slug": "the-catcher-in-the-rye",
+   "title": "The Catcher in the Rye",
+   "kind": "book",
+   "made": "35731a1b10",
+   "ratings_changed": [
+    {
+     "commit": "46bcbbab24",
+     "what": [
+      "grades"
+     ]
+    },
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL3335245W",
+    "gutenberg": null,
+    "standard_ebooks": null,
+    "wikipedia": "https://en.wikipedia.org/wiki/The_Catcher_in_the_Rye",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900043": {
+   "slug": "the-old-man-and-the-sea",
+   "title": "The Old Man and the Sea",
+   "kind": "book",
+   "made": "35731a1b10",
+   "ratings_changed": [
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL63073W",
+    "gutenberg": null,
+    "standard_ebooks": null,
+    "wikipedia": "https://en.wikipedia.org/wiki/The_Old_Man_and_the_Sea",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900044": {
+   "slug": "the-crucible",
+   "title": "The Crucible",
+   "kind": "book",
+   "made": "35731a1b10",
+   "ratings_changed": [
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL66347W",
+    "gutenberg": null,
+    "standard_ebooks": null,
+    "wikipedia": "https://en.wikipedia.org/wiki/The_Crucible",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900045": {
+   "slug": "anne-of-green-gables",
+   "title": "Anne of Green Gables",
+   "kind": "book",
+   "made": "bbf036ffd8",
+   "ratings_changed": [
+    {
+     "commit": "d258f565ca",
+     "what": [
+      "content scores"
+     ]
+    },
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL77746W",
+    "gutenberg": 45,
+    "standard_ebooks": "l-m-montgomery/anne-of-green-gables",
+    "wikipedia": "https://en.wikipedia.org/wiki/Anne_of_Green_Gables",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900046": {
+   "slug": "the-secret-garden",
+   "title": "The Secret Garden",
+   "kind": "book",
+   "made": "bbf036ffd8",
+   "ratings_changed": [
+    {
+     "commit": "c46de68cb7",
+     "what": [
+      "grades"
+     ]
+    },
+    {
+     "commit": "46bcbbab24",
+     "what": [
+      "grades"
+     ]
+    },
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL69612W",
+    "gutenberg": 113,
+    "standard_ebooks": "frances-hodgson-burnett/the-secret-garden",
+    "wikipedia": "https://en.wikipedia.org/wiki/The_Secret_Garden",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900047": {
+   "slug": "peter-pan",
+   "title": "Peter Pan",
+   "kind": "book",
+   "made": "bbf036ffd8",
+   "ratings_changed": [
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL462007W",
+    "gutenberg": null,
+    "standard_ebooks": "j-m-barrie/peter-and-wendy",
+    "wikipedia": null,
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900048": {
+   "slug": "the-wonderful-wizard-of-oz",
+   "title": "The Wonderful Wizard of Oz",
+   "kind": "book",
+   "made": "bbf036ffd8",
+   "ratings_changed": [
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL18417W",
+    "gutenberg": null,
+    "standard_ebooks": "l-frank-baum/the-wonderful-wizard-of-oz",
+    "wikipedia": "https://en.wikipedia.org/wiki/The_Wonderful_Wizard_of_Oz",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900049": {
+   "slug": "black-beauty",
+   "title": "Black Beauty",
+   "kind": "book",
+   "made": "bbf036ffd8",
+   "ratings_changed": [
+    {
+     "commit": "7fa486592d",
+     "what": [
+      "leanings"
+     ]
+    },
+    {
+     "commit": "d258f565ca",
+     "what": [
+      "content scores"
+     ]
+    },
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL15854658W",
+    "gutenberg": null,
+    "standard_ebooks": null,
+    "wikipedia": "https://en.wikipedia.org/wiki/Black_Beauty",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900050": {
+   "slug": "heidi",
+   "title": "Heidi",
+   "kind": "book",
+   "made": "bbf036ffd8",
+   "ratings_changed": [
+    {
+     "commit": "7fa486592d",
+     "what": [
+      "leanings"
+     ]
+    },
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL1455042W",
+    "gutenberg": null,
+    "standard_ebooks": null,
+    "wikipedia": "https://en.wikipedia.org/wiki/Heidi",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900051": {
+   "slug": "the-jungle-book",
+   "title": "The Jungle Book",
+   "kind": "book",
+   "made": "bbf036ffd8",
+   "ratings_changed": [
+    {
+     "commit": "7fa486592d",
+     "what": [
+      "leanings"
+     ]
+    },
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL19870W",
+    "gutenberg": null,
+    "standard_ebooks": "rudyard-kipling/the-jungle-book",
+    "wikipedia": "https://en.wikipedia.org/wiki/The_Jungle_Book",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900052": {
+   "slug": "the-wind-in-the-willows",
+   "title": "The Wind in the Willows",
+   "kind": "book",
+   "made": "bbf036ffd8",
+   "ratings_changed": [
+    {
+     "commit": "7fa486592d",
+     "what": [
+      "leanings"
+     ]
+    },
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL28570037W",
+    "gutenberg": null,
+    "standard_ebooks": "kenneth-grahame/the-wind-in-the-willows",
+    "wikipedia": "https://en.wikipedia.org/wiki/The_Wind_in_the_Willows",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900053": {
+   "slug": "winnie-the-pooh",
+   "title": "Winnie-the-Pooh",
+   "kind": "book",
+   "made": "34b23d9b08",
+   "ratings_changed": [
+    {
+     "commit": "c46de68cb7",
+     "what": [
+      "grades"
+     ]
+    },
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL476641W",
+    "gutenberg": 67098,
+    "standard_ebooks": "a-a-milne/winnie-the-pooh",
+    "wikipedia": "https://en.wikipedia.org/wiki/Winnie-the-Pooh_(book)",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900054": {
+   "slug": "the-tale-of-peter-rabbit",
+   "title": "The Tale of Peter Rabbit",
+   "kind": "book",
+   "made": "34b23d9b08",
+   "ratings_changed": [
+    {
+     "commit": "7fa486592d",
+     "what": [
+      "leanings"
+     ]
+    },
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL26460746W",
+    "gutenberg": null,
+    "standard_ebooks": null,
+    "wikipedia": "https://en.wikipedia.org/wiki/The_Tale_of_Peter_Rabbit",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900055": {
+   "slug": "the-velveteen-rabbit",
+   "title": "The Velveteen Rabbit",
+   "kind": "book",
+   "made": "34b23d9b08",
+   "ratings_changed": [
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": null,
+    "gutenberg": null,
+    "standard_ebooks": null,
+    "wikipedia": "https://en.wikipedia.org/wiki/The_Velveteen_Rabbit",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900056": {
+   "slug": "the-adventures-of-pinocchio",
+   "title": "The Adventures of Pinocchio",
+   "kind": "book",
+   "made": "34b23d9b08",
+   "ratings_changed": [
+    {
+     "commit": "7fa486592d",
+     "what": [
+      "leanings"
+     ]
+    },
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL1527356W",
+    "gutenberg": 500,
+    "standard_ebooks": null,
+    "wikipedia": "https://en.wikipedia.org/wiki/The_Adventures_of_Pinocchio",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900057": {
+   "slug": "a-little-princess",
+   "title": "A Little Princess",
+   "kind": "book",
+   "made": "34b23d9b08",
+   "ratings_changed": [
+    {
+     "commit": "7fa486592d",
+     "what": [
+      "leanings"
+     ]
+    },
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL69630W",
+    "gutenberg": null,
+    "standard_ebooks": "frances-hodgson-burnett/a-little-princess",
+    "wikipedia": "https://en.wikipedia.org/wiki/A_Little_Princess",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900058": {
+   "slug": "charlottes-web",
+   "title": "Charlotte's Web",
+   "kind": "book",
+   "made": "34b23d9b08",
+   "ratings_changed": [
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL483391W",
+    "gutenberg": null,
+    "standard_ebooks": null,
+    "wikipedia": "https://en.wikipedia.org/wiki/Charlotte's_Web",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900059": {
+   "slug": "little-house-in-the-big-woods",
+   "title": "Little House in the Big Woods",
+   "kind": "book",
+   "made": "34b23d9b08",
+   "ratings_changed": [
+    {
+     "commit": "7fa486592d",
+     "what": [
+      "leanings"
+     ]
+    },
+    {
+     "commit": "46bcbbab24",
+     "what": [
+      "content scores"
+     ]
+    },
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL1719746W",
+    "gutenberg": null,
+    "standard_ebooks": null,
+    "wikipedia": "https://en.wikipedia.org/wiki/Little_House_in_the_Big_Woods",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900060": {
+   "slug": "where-the-red-fern-grows",
+   "title": "Where the Red Fern Grows",
+   "kind": "book",
+   "made": "34b23d9b08",
+   "ratings_changed": [
+    {
+     "commit": "7fa486592d",
+     "what": [
+      "leanings"
+     ]
+    },
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL465360W",
+    "gutenberg": null,
+    "standard_ebooks": null,
+    "wikipedia": "https://en.wikipedia.org/wiki/Where_the_Red_Fern_Grows",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900061": {
+   "slug": "a-wrinkle-in-time",
+   "title": "A Wrinkle in Time",
+   "kind": "book",
+   "made": "e61d9e794c",
+   "ratings_changed": [
+    {
+     "commit": "46bcbbab24",
+     "what": [
+      "outlook"
+     ]
+    },
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL41495W",
+    "gutenberg": null,
+    "standard_ebooks": null,
+    "wikipedia": "https://en.wikipedia.org/wiki/A_Wrinkle_in_Time",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900062": {
+   "slug": "bridge-to-terabithia",
+   "title": "Bridge to Terabithia",
+   "kind": "book",
+   "made": "e61d9e794c",
+   "ratings_changed": [
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL27079W",
+    "gutenberg": null,
+    "standard_ebooks": null,
+    "wikipedia": "https://en.wikipedia.org/wiki/Bridge_to_Terabithia_(novel)",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900063": {
+   "slug": "hatchet",
+   "title": "Hatchet",
+   "kind": "book",
+   "made": "e61d9e794c",
+   "ratings_changed": [
+    {
+     "commit": "d258f565ca",
+     "what": [
+      "content scores"
+     ]
+    },
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL8125760W",
+    "gutenberg": null,
+    "standard_ebooks": null,
+    "wikipedia": "https://en.wikipedia.org/wiki/Hatchet_(novel)",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900064": {
+   "slug": "island-of-the-blue-dolphins",
+   "title": "Island of the Blue Dolphins",
+   "kind": "book",
+   "made": "e61d9e794c",
+   "ratings_changed": [
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL28588846W",
+    "gutenberg": null,
+    "standard_ebooks": null,
+    "wikipedia": "https://en.wikipedia.org/wiki/Island_of_the_Blue_Dolphins",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900065": {
+   "slug": "tuck-everlasting",
+   "title": "Tuck Everlasting",
+   "kind": "book",
+   "made": "e61d9e794c",
+   "ratings_changed": [
+    {
+     "commit": "c46de68cb7",
+     "what": [
+      "grades"
+     ]
+    },
+    {
+     "commit": "46bcbbab24",
+     "what": [
+      "grades"
+     ]
+    },
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL2775698W",
+    "gutenberg": null,
+    "standard_ebooks": null,
+    "wikipedia": "https://en.wikipedia.org/wiki/Tuck_Everlasting",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900066": {
+   "slug": "the-giver",
+   "title": "The Giver",
+   "kind": "book",
+   "made": "e61d9e794c",
+   "ratings_changed": [
+    {
+     "commit": "7fa486592d",
+     "what": [
+      "leanings"
+     ]
+    },
+    {
+     "commit": "46bcbbab24",
+     "what": [
+      "content scores",
+      "grades"
+     ]
+    },
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL1846076W",
+    "gutenberg": null,
+    "standard_ebooks": null,
+    "wikipedia": "https://en.wikipedia.org/wiki/The_Giver",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900067": {
+   "slug": "number-the-stars",
+   "title": "Number the Stars",
+   "kind": "book",
+   "made": "e61d9e794c",
+   "ratings_changed": [
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL1846074W",
+    "gutenberg": null,
+    "standard_ebooks": null,
+    "wikipedia": "https://en.wikipedia.org/wiki/Number_the_Stars",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900068": {
+   "slug": "charlie-and-the-chocolate-factory",
+   "title": "Charlie and the Chocolate Factory",
+   "kind": "book",
+   "made": "e61d9e794c",
+   "ratings_changed": [
+    {
+     "commit": "7fa486592d",
+     "what": [
+      "leanings"
+     ]
+    },
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL45790W",
+    "gutenberg": null,
+    "standard_ebooks": null,
+    "wikipedia": "https://en.wikipedia.org/wiki/Charlie_and_the_Chocolate_Factory",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900069": {
+   "slug": "the-outsiders",
+   "title": "The Outsiders",
+   "kind": "book",
+   "made": "4abc872f19",
+   "ratings_changed": [
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL2718328W",
+    "gutenberg": null,
+    "standard_ebooks": null,
+    "wikipedia": "https://en.wikipedia.org/wiki/The_Outsiders_(novel)",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900070": {
+   "slug": "a-separate-peace",
+   "title": "A Separate Peace",
+   "kind": "book",
+   "made": "4abc872f19",
+   "ratings_changed": [
+    {
+     "commit": "d258f565ca",
+     "what": [
+      "content scores"
+     ]
+    },
+    {
+     "commit": "46bcbbab24",
+     "what": [
+      "grades"
+     ]
+    },
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL267913W",
+    "gutenberg": null,
+    "standard_ebooks": null,
+    "wikipedia": "https://en.wikipedia.org/wiki/A_Separate_Peace",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900071": {
+   "slug": "watership-down",
+   "title": "Watership Down",
+   "kind": "book",
+   "made": "4abc872f19",
+   "ratings_changed": [
+    {
+     "commit": "7fa486592d",
+     "what": [
+      "leanings"
+     ]
+    },
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL2096536W",
+    "gutenberg": null,
+    "standard_ebooks": null,
+    "wikipedia": "https://en.wikipedia.org/wiki/Watership_Down",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900072": {
+   "slug": "the-diary-of-a-young-girl",
+   "title": "The Diary of a Young Girl",
+   "kind": "book",
+   "made": "4abc872f19",
+   "ratings_changed": [
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL27294413W",
+    "gutenberg": null,
+    "standard_ebooks": null,
+    "wikipedia": "https://en.wikipedia.org/wiki/The_Diary_of_a_Young_Girl",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900073": {
+   "slug": "night",
+   "title": "Night",
+   "kind": "book",
+   "made": "4abc872f19",
+   "ratings_changed": [
+    {
+     "commit": "c46de68cb7",
+     "what": [
+      "grades"
+     ]
+    },
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL24288714W",
+    "gutenberg": null,
+    "standard_ebooks": null,
+    "wikipedia": "https://en.wikipedia.org/wiki/Night_(book)",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900074": {
+   "slug": "the-red-badge-of-courage",
+   "title": "The Red Badge of Courage",
+   "kind": "book",
+   "made": "4abc872f19",
+   "ratings_changed": [
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL20844W",
+    "gutenberg": null,
+    "standard_ebooks": null,
+    "wikipedia": "https://en.wikipedia.org/wiki/The_Red_Badge_of_Courage",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900075": {
+   "slug": "old-yeller",
+   "title": "Old Yeller",
+   "kind": "book",
+   "made": "4abc872f19",
+   "ratings_changed": [
+    {
+     "commit": "7fa486592d",
+     "what": [
+      "leanings"
+     ]
+    },
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL6324150W",
+    "gutenberg": null,
+    "standard_ebooks": null,
+    "wikipedia": "https://en.wikipedia.org/wiki/Old_Yeller_(novel)",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900076": {
+   "slug": "johnny-tremain",
+   "title": "Johnny Tremain",
+   "kind": "book",
+   "made": "4abc872f19",
+   "ratings_changed": [
+    {
+     "commit": "7fa486592d",
+     "what": [
+      "leanings"
+     ]
+    },
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL2291764W",
+    "gutenberg": null,
+    "standard_ebooks": null,
+    "wikipedia": "https://en.wikipedia.org/wiki/Johnny_Tremain",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900077": {
+   "slug": "brave-new-world",
+   "title": "Brave New World",
+   "kind": "book",
+   "made": "2817633def",
+   "ratings_changed": [
+    {
+     "commit": "d258f565ca",
+     "what": [
+      "content scores"
+     ]
+    },
+    {
+     "commit": "46bcbbab24",
+     "what": [
+      "content scores"
+     ]
+    },
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL64365W",
+    "gutenberg": null,
+    "standard_ebooks": null,
+    "wikipedia": "https://en.wikipedia.org/wiki/Brave_New_World",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900078": {
+   "slug": "the-grapes-of-wrath",
+   "title": "The Grapes of Wrath",
+   "kind": "book",
+   "made": "2817633def",
+   "ratings_changed": [
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL23205W",
+    "gutenberg": null,
+    "standard_ebooks": null,
+    "wikipedia": "https://en.wikipedia.org/wiki/The_Grapes_of_Wrath",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900079": {
+   "slug": "their-eyes-were-watching-god",
+   "title": "Their Eyes Were Watching God",
+   "kind": "book",
+   "made": "2817633def",
+   "ratings_changed": [
+    {
+     "commit": "46bcbbab24",
+     "what": [
+      "grades"
+     ]
+    },
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL27778127W",
+    "gutenberg": null,
+    "standard_ebooks": null,
+    "wikipedia": "https://en.wikipedia.org/wiki/Their_Eyes_Were_Watching_God",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900080": {
+   "slug": "things-fall-apart",
+   "title": "Things Fall Apart",
+   "kind": "book",
+   "made": "2817633def",
+   "ratings_changed": [
+    {
+     "commit": "46bcbbab24",
+     "what": [
+      "content scores"
+     ]
+    },
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL891786W",
+    "gutenberg": null,
+    "standard_ebooks": null,
+    "wikipedia": "https://en.wikipedia.org/wiki/Things_Fall_Apart",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900081": {
+   "slug": "a-raisin-in-the-sun",
+   "title": "A Raisin in the Sun",
+   "kind": "book",
+   "made": "2817633def",
+   "ratings_changed": [
+    {
+     "commit": "c46de68cb7",
+     "what": [
+      "grades"
+     ]
+    },
+    {
+     "commit": "6ddd3799b4",
+     "what": [
+      "grades"
+     ]
+    },
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL2916090W",
+    "gutenberg": null,
+    "standard_ebooks": null,
+    "wikipedia": "https://en.wikipedia.org/wiki/A_Raisin_in_the_Sun",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900082": {
+   "slug": "death-of-a-salesman",
+   "title": "Death of a Salesman",
+   "kind": "book",
+   "made": "2817633def",
+   "ratings_changed": [
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL66346W",
+    "gutenberg": null,
+    "standard_ebooks": null,
+    "wikipedia": "https://en.wikipedia.org/wiki/Death_of_a_Salesman",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900083": {
+   "slug": "our-town",
+   "title": "Our Town",
+   "kind": "book",
+   "made": "2817633def",
+   "ratings_changed": [
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL482841W",
+    "gutenberg": null,
+    "standard_ebooks": null,
+    "wikipedia": "https://en.wikipedia.org/wiki/Our_Town",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900084": {
+   "slug": "the-glass-menagerie",
+   "title": "The Glass Menagerie",
+   "kind": "book",
+   "made": "2817633def",
+   "ratings_changed": [
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL30293W",
+    "gutenberg": null,
+    "standard_ebooks": null,
+    "wikipedia": "https://en.wikipedia.org/wiki/The_Glass_Menagerie",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900085": {
+   "slug": "a-farewell-to-arms",
+   "title": "A Farewell to Arms",
+   "kind": "book",
+   "made": "2817633def",
+   "ratings_changed": [
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL63072W",
+    "gutenberg": null,
+    "standard_ebooks": null,
+    "wikipedia": "https://en.wikipedia.org/wiki/A_Farewell_to_Arms",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900086": {
+   "slug": "the-sun-also-rises",
+   "title": "The Sun Also Rises",
+   "kind": "book",
+   "made": "2817633def",
+   "ratings_changed": [
+    {
+     "commit": "c46de68cb7",
+     "what": [
+      "grades"
+     ]
+    },
+    {
+     "commit": "d258f565ca",
+     "what": [
+      "content scores"
+     ]
+    },
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL62979W",
+    "gutenberg": null,
+    "standard_ebooks": null,
+    "wikipedia": "https://en.wikipedia.org/wiki/The_Sun_Also_Rises",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900087": {
+   "slug": "slaughterhouse-five",
+   "title": "Slaughterhouse-Five",
+   "kind": "book",
+   "made": "2817633def",
+   "ratings_changed": [
+    {
+     "commit": "d258f565ca",
+     "what": [
+      "content scores"
+     ]
+    },
+    {
+     "commit": "6ddd3799b4",
+     "what": [
+      "grades"
+     ]
+    },
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL98459W",
+    "gutenberg": null,
+    "standard_ebooks": null,
+    "wikipedia": "https://en.wikipedia.org/wiki/Slaughterhouse-Five",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900088": {
+   "slug": "catch-22",
+   "title": "Catch-22",
+   "kind": "book",
+   "made": "2817633def",
+   "ratings_changed": [
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL276798W",
+    "gutenberg": null,
+    "standard_ebooks": null,
+    "wikipedia": "https://en.wikipedia.org/wiki/Catch-22",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900089": {
+   "slug": "invisible-man",
+   "title": "Invisible Man",
+   "kind": "book",
+   "made": "2817633def",
+   "ratings_changed": [
+    {
+     "commit": "d258f565ca",
+     "what": [
+      "content scores"
+     ]
+    },
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL495470W",
+    "gutenberg": null,
+    "standard_ebooks": null,
+    "wikipedia": "https://en.wikipedia.org/wiki/Invisible_Man",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900090": {
+   "slug": "east-of-eden",
+   "title": "East of Eden",
+   "kind": "book",
+   "made": "2817633def",
+   "ratings_changed": [
+    {
+     "commit": "7e29da86ef",
+     "what": [
+      "philosophies"
+     ]
+    },
+    {
+     "commit": "d258f565ca",
+     "what": [
+      "content scores"
+     ]
+    },
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL23166W",
+    "gutenberg": null,
+    "standard_ebooks": null,
+    "wikipedia": "https://en.wikipedia.org/wiki/East_of_Eden_(novel)",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900091": {
+   "slug": "the-pearl",
+   "title": "The Pearl",
+   "kind": "book",
+   "made": "2817633def",
+   "ratings_changed": [
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL7966118W",
+    "gutenberg": null,
+    "standard_ebooks": null,
+    "wikipedia": "https://en.wikipedia.org/wiki/The_Pearl_(novel)",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900092": {
+   "slug": "cry-the-beloved-country",
+   "title": "Cry, the Beloved Country",
+   "kind": "book",
+   "made": "2817633def",
+   "ratings_changed": [
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL2384132W",
+    "gutenberg": null,
+    "standard_ebooks": null,
+    "wikipedia": "https://en.wikipedia.org/wiki/Cry,_the_Beloved_Country",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900093": {
+   "slug": "the-iliad",
+   "title": "The Iliad",
+   "kind": "book",
+   "made": "2817633def",
+   "ratings_changed": [
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL36997893W",
+    "gutenberg": null,
+    "standard_ebooks": null,
+    "wikipedia": "https://en.wikipedia.org/wiki/Iliad",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900094": {
+   "slug": "the-aeneid",
+   "title": "The Aeneid",
+   "kind": "book",
+   "made": "2817633def",
+   "ratings_changed": [
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": null,
+    "gutenberg": null,
+    "standard_ebooks": null,
+    "wikipedia": "https://en.wikipedia.org/wiki/Aeneid",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900095": {
+   "slug": "beowulf",
+   "title": "Beowulf",
+   "kind": "book",
+   "made": "2817633def",
+   "ratings_changed": [
+    {
+     "commit": "d258f565ca",
+     "what": [
+      "content scores"
+     ]
+    },
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL254325W",
+    "gutenberg": null,
+    "standard_ebooks": null,
+    "wikipedia": "https://en.wikipedia.org/wiki/Beowulf",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900096": {
+   "slug": "oedipus-rex",
+   "title": "Oedipus Rex",
+   "kind": "book",
+   "made": "2817633def",
+   "ratings_changed": [
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL43861W",
+    "gutenberg": null,
+    "standard_ebooks": null,
+    "wikipedia": "https://en.wikipedia.org/wiki/Oedipus_Rex",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900097": {
+   "slug": "antigone",
+   "title": "Antigone",
+   "kind": "book",
+   "made": "2817633def",
+   "ratings_changed": [
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL15902218W",
+    "gutenberg": null,
+    "standard_ebooks": null,
+    "wikipedia": "https://en.wikipedia.org/wiki/Antigone_(Sophocles_play)",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900098": {
+   "slug": "inferno",
+   "title": "Inferno",
+   "kind": "book",
+   "made": "2817633def",
+   "ratings_changed": [
+    {
+     "commit": "d258f565ca",
+     "what": [
+      "content scores"
+     ]
+    },
+    {
+     "commit": "6ddd3799b4",
+     "what": [
+      "grades"
+     ]
+    },
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL93227W",
+    "gutenberg": null,
+    "standard_ebooks": null,
+    "wikipedia": "https://en.wikipedia.org/wiki/Inferno_(Dante)",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900099": {
+   "slug": "the-canterbury-tales",
+   "title": "The Canterbury Tales",
+   "kind": "book",
+   "made": "2817633def",
+   "ratings_changed": [
+    {
+     "commit": "6ddd3799b4",
+     "what": [
+      "content scores"
+     ]
+    },
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL531767W",
+    "gutenberg": null,
+    "standard_ebooks": null,
+    "wikipedia": "https://en.wikipedia.org/wiki/The_Canterbury_Tales",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900100": {
+   "slug": "sir-gawain-and-the-green-knight",
+   "title": "Sir Gawain and the Green Knight",
+   "kind": "book",
+   "made": "2817633def",
+   "ratings_changed": [
+    {
+     "commit": "d258f565ca",
+     "what": [
+      "content scores"
+     ]
+    },
+    {
+     "commit": "6ddd3799b4",
+     "what": [
+      "grades"
+     ]
+    },
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL32480525W",
+    "gutenberg": null,
+    "standard_ebooks": null,
+    "wikipedia": "https://en.wikipedia.org/wiki/Sir_Gawain_and_the_Green_Knight",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900101": {
+   "slug": "paradise-lost",
+   "title": "Paradise Lost",
+   "kind": "book",
+   "made": "2817633def",
+   "ratings_changed": [
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL810991W",
+    "gutenberg": null,
+    "standard_ebooks": null,
+    "wikipedia": "https://en.wikipedia.org/wiki/Paradise_Lost",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900102": {
+   "slug": "le-morte-darthur",
+   "title": "Le Morte d'Arthur",
+   "kind": "book",
+   "made": "2817633def",
+   "ratings_changed": [
+    {
+     "commit": "6ddd3799b4",
+     "what": [
+      "content scores"
+     ]
+    },
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL15450151W",
+    "gutenberg": null,
+    "standard_ebooks": "thomas-malory/le-morte-darthur",
+    "wikipedia": "https://en.wikipedia.org/wiki/Le_Morte_d%27Arthur",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900103": {
+   "slug": "doctor-faustus",
+   "title": "Doctor Faustus",
+   "kind": "book",
+   "made": "2817633def",
+   "ratings_changed": [
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL45757W",
+    "gutenberg": null,
+    "standard_ebooks": null,
+    "wikipedia": "https://en.wikipedia.org/wiki/Doctor_Faustus_(play)",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900104": {
+   "slug": "faust-part-one",
+   "title": "Faust, Part One",
+   "kind": "book",
+   "made": "2817633def",
+   "ratings_changed": [
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": null,
+    "gutenberg": null,
+    "standard_ebooks": null,
+    "wikipedia": null,
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900105": {
+   "slug": "candide",
+   "title": "Candide",
+   "kind": "book",
+   "made": "2817633def",
+   "ratings_changed": [
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL100672W",
+    "gutenberg": 19942,
+    "standard_ebooks": "voltaire/candide/the-modern-library",
+    "wikipedia": "https://en.wikipedia.org/wiki/Candide",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900106": {
+   "slug": "tartuffe",
+   "title": "Tartuffe",
+   "kind": "book",
+   "made": "2817633def",
+   "ratings_changed": [
+    {
+     "commit": "46bcbbab24",
+     "what": [
+      "grades"
+     ]
+    },
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL15144788W",
+    "gutenberg": null,
+    "standard_ebooks": null,
+    "wikipedia": "https://en.wikipedia.org/wiki/Tartuffe",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900107": {
+   "slug": "the-song-of-roland",
+   "title": "The Song of Roland",
+   "kind": "book",
+   "made": "2817633def",
+   "ratings_changed": [
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL264744W",
+    "gutenberg": null,
+    "standard_ebooks": null,
+    "wikipedia": "https://en.wikipedia.org/wiki/The_Song_of_Roland",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900108": {
+   "slug": "the-tale-of-genji",
+   "title": "The Tale of Genji",
+   "kind": "book",
+   "made": "2817633def",
+   "ratings_changed": [
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL2564006W",
+    "gutenberg": null,
+    "standard_ebooks": null,
+    "wikipedia": "https://en.wikipedia.org/wiki/The_Tale_of_Genji",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900109": {
+   "slug": "a-midsummer-nights-dream",
+   "title": "A Midsummer Night's Dream",
+   "kind": "book",
+   "made": "2817633def",
+   "ratings_changed": [
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL259010W",
+    "gutenberg": null,
+    "standard_ebooks": "william-shakespeare/a-midsummer-nights-dream",
+    "wikipedia": "https://en.wikipedia.org/wiki/A_Midsummer_Night%27s_Dream",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900110": {
+   "slug": "julius-caesar",
+   "title": "Julius Caesar",
+   "kind": "book",
+   "made": "2817633def",
+   "ratings_changed": [
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL362702W",
+    "gutenberg": 1522,
+    "standard_ebooks": null,
+    "wikipedia": "https://en.wikipedia.org/wiki/Julius_Caesar_(play)",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900111": {
+   "slug": "othello",
+   "title": "Othello",
+   "kind": "book",
+   "made": "2817633def",
+   "ratings_changed": [
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL258850W",
+    "gutenberg": 1531,
+    "standard_ebooks": "william-shakespeare/othello",
+    "wikipedia": "https://en.wikipedia.org/wiki/Othello",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900112": {
+   "slug": "king-lear",
+   "title": "King Lear",
+   "kind": "book",
+   "made": "2817633def",
+   "ratings_changed": [
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL259026W",
+    "gutenberg": 1532,
+    "standard_ebooks": null,
+    "wikipedia": "https://en.wikipedia.org/wiki/King_Lear",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900113": {
+   "slug": "the-tempest",
+   "title": "The Tempest",
+   "kind": "book",
+   "made": "2817633def",
+   "ratings_changed": [
+    {
+     "commit": "c46de68cb7",
+     "what": [
+      "grades"
+     ]
+    },
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL362699W",
+    "gutenberg": 1540,
+    "standard_ebooks": "william-shakespeare/the-tempest",
+    "wikipedia": "https://en.wikipedia.org/wiki/The_Tempest",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900114": {
+   "slug": "the-merchant-of-venice",
+   "title": "The Merchant of Venice",
+   "kind": "book",
+   "made": "2817633def",
+   "ratings_changed": [
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL258758W",
+    "gutenberg": 1515,
+    "standard_ebooks": "william-shakespeare/the-merchant-of-venice",
+    "wikipedia": "https://en.wikipedia.org/wiki/The_Merchant_of_Venice",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900115": {
+   "slug": "twelfth-night",
+   "title": "Twelfth Night",
+   "kind": "book",
+   "made": "2817633def",
+   "ratings_changed": [
+    {
+     "commit": "d258f565ca",
+     "what": [
+      "content scores"
+     ]
+    },
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": null,
+    "gutenberg": null,
+    "standard_ebooks": null,
+    "wikipedia": "https://en.wikipedia.org/wiki/Twelfth_Night",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900116": {
+   "slug": "much-ado-about-nothing",
+   "title": "Much Ado About Nothing",
+   "kind": "book",
+   "made": "2817633def",
+   "ratings_changed": [
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": null,
+    "gutenberg": null,
+    "standard_ebooks": null,
+    "wikipedia": "https://en.wikipedia.org/wiki/Much_Ado_About_Nothing",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900117": {
+   "slug": "sense-and-sensibility",
+   "title": "Sense and Sensibility",
+   "kind": "book",
+   "made": "2817633def",
+   "ratings_changed": [
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL66562W",
+    "gutenberg": 161,
+    "standard_ebooks": "jane-austen/sense-and-sensibility",
+    "wikipedia": "https://en.wikipedia.org/wiki/Sense_and_Sensibility",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900118": {
+   "slug": "emma",
+   "title": "Emma",
+   "kind": "book",
+   "made": "2817633def",
+   "ratings_changed": [
+    {
+     "commit": "c46de68cb7",
+     "what": [
+      "grades"
+     ]
+    },
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL66513W",
+    "gutenberg": 158,
+    "standard_ebooks": "jane-austen/emma",
+    "wikipedia": "https://en.wikipedia.org/wiki/Emma_(novel)",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900119": {
+   "slug": "persuasion",
+   "title": "Persuasion",
+   "kind": "book",
+   "made": "2817633def",
+   "ratings_changed": [
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL66544W",
+    "gutenberg": 105,
+    "standard_ebooks": "jane-austen/persuasion",
+    "wikipedia": "https://en.wikipedia.org/wiki/Persuasion_(novel)",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900120": {
+   "slug": "a-dolls-house",
+   "title": "A Doll's House",
+   "kind": "book",
+   "made": "2817633def",
+   "ratings_changed": [
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL16249343W",
+    "gutenberg": null,
+    "standard_ebooks": "henrik-ibsen/a-dolls-house/r-farquharson-sharp",
+    "wikipedia": "https://en.wikipedia.org/wiki/A_Doll%27s_House",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900121": {
+   "slug": "the-importance-of-being-earnest",
+   "title": "The Importance of Being Earnest",
+   "kind": "book",
+   "made": "2817633def",
+   "ratings_changed": [
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL27776452W",
+    "gutenberg": null,
+    "standard_ebooks": "oscar-wilde/the-importance-of-being-earnest",
+    "wikipedia": "https://en.wikipedia.org/wiki/The_Importance_of_Being_Earnest",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900122": {
+   "slug": "pygmalion",
+   "title": "Pygmalion",
+   "kind": "book",
+   "made": "2817633def",
+   "ratings_changed": [
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL1066524W",
+    "gutenberg": 3825,
+    "standard_ebooks": "george-bernard-shaw/pygmalion",
+    "wikipedia": "https://en.wikipedia.org/wiki/Pygmalion_(play)",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900123": {
+   "slug": "cyrano-de-bergerac",
+   "title": "Cyrano de Bergerac",
+   "kind": "book",
+   "made": "2817633def",
+   "ratings_changed": [
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL551668W",
+    "gutenberg": 1254,
+    "standard_ebooks": null,
+    "wikipedia": "https://en.wikipedia.org/wiki/Cyrano_de_Bergerac_(play)",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900124": {
+   "slug": "the-cherry-orchard",
+   "title": "The Cherry Orchard",
+   "kind": "book",
+   "made": "2817633def",
+   "ratings_changed": [
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": null,
+    "gutenberg": null,
+    "standard_ebooks": null,
+    "wikipedia": "https://en.wikipedia.org/wiki/The_Cherry_Orchard",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900125": {
+   "slug": "oliver-twist",
+   "title": "Oliver Twist",
+   "kind": "book",
+   "made": "2817633def",
+   "ratings_changed": [
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL8193478W",
+    "gutenberg": 730,
+    "standard_ebooks": null,
+    "wikipedia": "https://en.wikipedia.org/wiki/Oliver_Twist",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900126": {
+   "slug": "david-copperfield",
+   "title": "David Copperfield",
+   "kind": "book",
+   "made": "2817633def",
+   "ratings_changed": [
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL8662242W",
+    "gutenberg": 766,
+    "standard_ebooks": "charles-dickens/david-copperfield",
+    "wikipedia": "https://en.wikipedia.org/wiki/David_Copperfield",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900127": {
+   "slug": "uncle-toms-cabin",
+   "title": "Uncle Tom's Cabin",
+   "kind": "book",
+   "made": "2817633def",
+   "ratings_changed": [
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL152161W",
+    "gutenberg": 203,
+    "standard_ebooks": "harriet-beecher-stowe/uncle-toms-cabin",
+    "wikipedia": "https://en.wikipedia.org/wiki/Uncle_Tom%27s_Cabin",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900128": {
+   "slug": "narrative-of-the-life-of-frederick-douglass",
+   "title": "Narrative of the Life of Frederick Douglass, an American Slave",
+   "kind": "book",
+   "made": "2817633def",
+   "ratings_changed": [
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL69178W",
+    "gutenberg": 23,
+    "standard_ebooks": null,
+    "wikipedia": "https://en.wikipedia.org/wiki/Narrative_of_the_Life_of_Frederick_Douglass,_an_American_Slave",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900129": {
+   "slug": "walden",
+   "title": "Walden",
+   "kind": "book",
+   "made": "2817633def",
+   "ratings_changed": [
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL55649W",
+    "gutenberg": null,
+    "standard_ebooks": "henry-david-thoreau/walden",
+    "wikipedia": "https://en.wikipedia.org/wiki/Walden",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900130": {
+   "slug": "middlemarch",
+   "title": "Middlemarch",
+   "kind": "book",
+   "made": "2817633def",
+   "ratings_changed": [
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL20867W",
+    "gutenberg": null,
+    "standard_ebooks": "george-eliot/middlemarch",
+    "wikipedia": "https://en.wikipedia.org/wiki/Middlemarch",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900131": {
+   "slug": "madame-bovary",
+   "title": "Madame Bovary",
+   "kind": "book",
+   "made": "2817633def",
+   "ratings_changed": [
+    {
+     "commit": "d258f565ca",
+     "what": [
+      "content scores"
+     ]
+    },
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL893707W",
+    "gutenberg": 2413,
+    "standard_ebooks": null,
+    "wikipedia": "https://en.wikipedia.org/wiki/Madame_Bovary",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900132": {
+   "slug": "silas-marner",
+   "title": "Silas Marner",
+   "kind": "book",
+   "made": "2817633def",
+   "ratings_changed": [
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL20874W",
+    "gutenberg": null,
+    "standard_ebooks": "george-eliot/silas-marner",
+    "wikipedia": "https://en.wikipedia.org/wiki/Silas_Marner",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900133": {
+   "slug": "war-and-peace",
+   "title": "War and Peace",
+   "kind": "book",
+   "made": "2817633def",
+   "ratings_changed": [
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL267171W",
+    "gutenberg": null,
+    "standard_ebooks": null,
+    "wikipedia": "https://en.wikipedia.org/wiki/War_and_Peace",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900134": {
+   "slug": "the-hunchback-of-notre-dame",
+   "title": "The Hunchback of Notre-Dame",
+   "kind": "book",
+   "made": "2817633def",
+   "ratings_changed": [
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL15202030W",
+    "gutenberg": null,
+    "standard_ebooks": null,
+    "wikipedia": "https://en.wikipedia.org/wiki/The_Hunchback_of_Notre-Dame",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900135": {
+   "slug": "the-three-musketeers",
+   "title": "The Three Musketeers",
+   "kind": "book",
+   "made": "2817633def",
+   "ratings_changed": [
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": null,
+    "gutenberg": null,
+    "standard_ebooks": null,
+    "wikipedia": "https://en.wikipedia.org/wiki/The_Three_Musketeers",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900136": {
+   "slug": "ivanhoe",
+   "title": "Ivanhoe",
+   "kind": "book",
+   "made": "2817633def",
+   "ratings_changed": [
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL863808W",
+    "gutenberg": null,
+    "standard_ebooks": "walter-scott/ivanhoe",
+    "wikipedia": "https://en.wikipedia.org/wiki/Ivanhoe",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900137": {
+   "slug": "the-last-of-the-mohicans",
+   "title": "The Last of the Mohicans",
+   "kind": "book",
+   "made": "2817633def",
+   "ratings_changed": [
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL77958W",
+    "gutenberg": null,
+    "standard_ebooks": "james-fenimore-cooper/the-last-of-the-mohicans",
+    "wikipedia": "https://en.wikipedia.org/wiki/The_Last_of_the_Mohicans",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900138": {
+   "slug": "fathers-and-sons",
+   "title": "Fathers and Sons",
+   "kind": "book",
+   "made": "2817633def",
+   "ratings_changed": [
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL24519774W",
+    "gutenberg": null,
+    "standard_ebooks": null,
+    "wikipedia": "https://en.wikipedia.org/wiki/Fathers_and_Sons_(novel)",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900139": {
+   "slug": "the-idiot",
+   "title": "The Idiot",
+   "kind": "book",
+   "made": "2817633def",
+   "ratings_changed": [
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": null,
+    "gutenberg": null,
+    "standard_ebooks": null,
+    "wikipedia": "https://en.wikipedia.org/wiki/The_Idiot",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900140": {
+   "slug": "tess-of-the-durbervilles",
+   "title": "Tess of the d'Urbervilles",
+   "kind": "book",
+   "made": "2817633def",
+   "ratings_changed": [
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL44927W",
+    "gutenberg": 110,
+    "standard_ebooks": "thomas-hardy/tess-of-the-durbervilles",
+    "wikipedia": "https://en.wikipedia.org/wiki/Tess_of_the_d%27Urbervilles",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900141": {
+   "slug": "the-time-machine",
+   "title": "The Time Machine",
+   "kind": "book",
+   "made": "2817633def",
+   "ratings_changed": [
+    {
+     "commit": "6ddd3799b4",
+     "what": [
+      "grades"
+     ]
+    },
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL52267W",
+    "gutenberg": null,
+    "standard_ebooks": "h-g-wells/the-time-machine",
+    "wikipedia": "https://en.wikipedia.org/wiki/The_Time_Machine",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900142": {
+   "slug": "the-war-of-the-worlds",
+   "title": "The War of the Worlds",
+   "kind": "book",
+   "made": "2817633def",
+   "ratings_changed": [
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL52114W",
+    "gutenberg": null,
+    "standard_ebooks": null,
+    "wikipedia": "https://en.wikipedia.org/wiki/The_War_of_the_Worlds",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900143": {
+   "slug": "twenty-thousand-leagues-under-the-seas",
+   "title": "Twenty Thousand Leagues Under the Seas",
+   "kind": "book",
+   "made": "2817633def",
+   "ratings_changed": [
+    {
+     "commit": "6ddd3799b4",
+     "what": [
+      "grades"
+     ]
+    },
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL1099280W",
+    "gutenberg": null,
+    "standard_ebooks": null,
+    "wikipedia": "https://en.wikipedia.org/wiki/Twenty_Thousand_Leagues_Under_the_Seas",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900144": {
+   "slug": "around-the-world-in-eighty-days",
+   "title": "Around the World in Eighty Days",
+   "kind": "book",
+   "made": "2817633def",
+   "ratings_changed": [
+    {
+     "commit": "d258f565ca",
+     "what": [
+      "content scores"
+     ]
+    },
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": null,
+    "gutenberg": null,
+    "standard_ebooks": null,
+    "wikipedia": "https://en.wikipedia.org/wiki/Around_the_World_in_Eighty_Days",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900145": {
+   "slug": "journey-to-the-center-of-the-earth",
+   "title": "Journey to the Center of the Earth",
+   "kind": "book",
+   "made": "2817633def",
+   "ratings_changed": [
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL18437639W",
+    "gutenberg": null,
+    "standard_ebooks": null,
+    "wikipedia": "https://en.wikipedia.org/wiki/Journey_to_the_Center_of_the_Earth",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900146": {
+   "slug": "kidnapped",
+   "title": "Kidnapped",
+   "kind": "book",
+   "made": "2817633def",
+   "ratings_changed": [
+    {
+     "commit": "7fa486592d",
+     "what": [
+      "leanings"
+     ]
+    },
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL24166W",
+    "gutenberg": null,
+    "standard_ebooks": "robert-louis-stevenson/kidnapped",
+    "wikipedia": "https://en.wikipedia.org/wiki/Kidnapped_(novel)",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900147": {
+   "slug": "the-hound-of-the-baskervilles",
+   "title": "The Hound of the Baskervilles",
+   "kind": "book",
+   "made": "2817633def",
+   "ratings_changed": [
+    {
+     "commit": "d258f565ca",
+     "what": [
+      "content scores"
+     ]
+    },
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL262454W",
+    "gutenberg": 2852,
+    "standard_ebooks": "arthur-conan-doyle/the-hound-of-the-baskervilles",
+    "wikipedia": "https://en.wikipedia.org/wiki/The_Hound_of_the_Baskervilles",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900148": {
+   "slug": "the-prince-and-the-pauper",
+   "title": "The Prince and the Pauper",
+   "kind": "book",
+   "made": "2817633def",
+   "ratings_changed": [
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL53994W",
+    "gutenberg": 1837,
+    "standard_ebooks": "mark-twain/the-prince-and-the-pauper",
+    "wikipedia": "https://en.wikipedia.org/wiki/The_Prince_and_the_Pauper",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900149": {
+   "slug": "the-metamorphosis",
+   "title": "The Metamorphosis",
+   "kind": "book",
+   "made": "2817633def",
+   "ratings_changed": [
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": null,
+    "gutenberg": null,
+    "standard_ebooks": null,
+    "wikipedia": "https://en.wikipedia.org/wiki/The_Metamorphosis",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900150": {
+   "slug": "siddhartha",
+   "title": "Siddhartha",
+   "kind": "book",
+   "made": "2817633def",
+   "ratings_changed": [
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL872932W",
+    "gutenberg": null,
+    "standard_ebooks": null,
+    "wikipedia": "https://en.wikipedia.org/wiki/Siddhartha_(novel)",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900151": {
+   "slug": "the-awakening",
+   "title": "The Awakening",
+   "kind": "book",
+   "made": "2817633def",
+   "ratings_changed": [
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL65430W",
+    "gutenberg": null,
+    "standard_ebooks": "kate-chopin/the-awakening",
+    "wikipedia": "https://en.wikipedia.org/wiki/The_Awakening_(Chopin_novel)",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900152": {
+   "slug": "ethan-frome",
+   "title": "Ethan Frome",
+   "kind": "book",
+   "made": "2817633def",
+   "ratings_changed": [
+    {
+     "commit": "6ddd3799b4",
+     "what": [
+      "grades"
+     ]
+    },
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL98501W",
+    "gutenberg": 4517,
+    "standard_ebooks": "edith-wharton/ethan-frome",
+    "wikipedia": "https://en.wikipedia.org/wiki/Ethan_Frome",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900153": {
+   "slug": "the-jungle",
+   "title": "The Jungle",
+   "kind": "book",
+   "made": "2817633def",
+   "ratings_changed": [
+    {
+     "commit": "9629b04bdf",
+     "what": [
+      "content scores"
+     ]
+    },
+    {
+     "commit": "46bcbbab24",
+     "what": [
+      "content scores"
+     ]
+    },
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL114967W",
+    "gutenberg": 140,
+    "standard_ebooks": "upton-sinclair/the-jungle",
+    "wikipedia": "https://en.wikipedia.org/wiki/The_Jungle",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900154": {
+   "slug": "the-stranger",
+   "title": "The Stranger",
+   "kind": "book",
+   "made": "2817633def",
+   "ratings_changed": [
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL1230613W",
+    "gutenberg": null,
+    "standard_ebooks": null,
+    "wikipedia": "https://en.wikipedia.org/wiki/The_Stranger_(Camus_novel)",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900155": {
+   "slug": "all-quiet-on-the-western-front",
+   "title": "All Quiet on the Western Front",
+   "kind": "book",
+   "made": "2817633def",
+   "ratings_changed": [
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": null,
+    "gutenberg": null,
+    "standard_ebooks": null,
+    "wikipedia": "https://en.wikipedia.org/wiki/All_Quiet_on_the_Western_Front",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900156": {
+   "slug": "the-age-of-innocence",
+   "title": "The Age of Innocence",
+   "kind": "book",
+   "made": "2817633def",
+   "ratings_changed": [
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL98491W",
+    "gutenberg": 541,
+    "standard_ebooks": null,
+    "wikipedia": "https://en.wikipedia.org/wiki/The_Age_of_Innocence",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900157": {
+   "slug": "the-house-of-the-seven-gables",
+   "title": "The House of the Seven Gables",
+   "kind": "book",
+   "made": "2817633def",
+   "ratings_changed": [
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": null,
+    "gutenberg": null,
+    "standard_ebooks": null,
+    "wikipedia": "https://en.wikipedia.org/wiki/The_House_of_the_Seven_Gables",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900158": {
+   "slug": "the-legend-of-sleepy-hollow",
+   "title": "The Legend of Sleepy Hollow",
+   "kind": "book",
+   "made": "2817633def",
+   "ratings_changed": [
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL63985W",
+    "gutenberg": null,
+    "standard_ebooks": null,
+    "wikipedia": "https://en.wikipedia.org/wiki/The_Legend_of_Sleepy_Hollow",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900159": {
+   "slug": "the-turn-of-the-screw",
+   "title": "The Turn of the Screw",
+   "kind": "book",
+   "made": "2817633def",
+   "ratings_changed": [
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL276386W",
+    "gutenberg": 209,
+    "standard_ebooks": null,
+    "wikipedia": "https://en.wikipedia.org/wiki/The_Turn_of_the_Screw",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900160": {
+   "slug": "the-portrait-of-a-lady",
+   "title": "The Portrait of a Lady",
+   "kind": "book",
+   "made": "2817633def",
+   "ratings_changed": [
+    {
+     "commit": "46bcbbab24",
+     "what": [
+      "outlook"
+     ]
+    },
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL276365W",
+    "gutenberg": null,
+    "standard_ebooks": "henry-james/the-portrait-of-a-lady",
+    "wikipedia": "https://en.wikipedia.org/wiki/The_Portrait_of_a_Lady",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900161": {
+   "slug": "my-antonia",
+   "title": "My Ántonia",
+   "kind": "book",
+   "made": "2817633def",
+   "ratings_changed": [
+    {
+     "commit": "46bcbbab24",
+     "what": [
+      "grades"
+     ]
+    },
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL12791W",
+    "gutenberg": null,
+    "standard_ebooks": null,
+    "wikipedia": "https://en.wikipedia.org/wiki/My_%C3%81ntonia",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900162": {
+   "slug": "o-pioneers",
+   "title": "O Pioneers!",
+   "kind": "book",
+   "made": "2817633def",
+   "ratings_changed": [
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL12795W",
+    "gutenberg": null,
+    "standard_ebooks": null,
+    "wikipedia": "https://en.wikipedia.org/wiki/O_Pioneers!",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900163": {
+   "slug": "death-comes-for-the-archbishop",
+   "title": "Death Comes for the Archbishop",
+   "kind": "book",
+   "made": "2817633def",
+   "ratings_changed": [
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL12832W",
+    "gutenberg": null,
+    "standard_ebooks": "willa-cather/death-comes-for-the-archbishop",
+    "wikipedia": "https://en.wikipedia.org/wiki/Death_Comes_for_the_Archbishop",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900164": {
+   "slug": "the-virginian",
+   "title": "The Virginian",
+   "kind": "book",
+   "made": "2817633def",
+   "ratings_changed": [
+    {
+     "commit": "c46de68cb7",
+     "what": [
+      "grades"
+     ]
+    },
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL106175W",
+    "gutenberg": null,
+    "standard_ebooks": null,
+    "wikipedia": "https://en.wikipedia.org/wiki/The_Virginian_(novel)",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900165": {
+   "slug": "gone-with-the-wind",
+   "title": "Gone with the Wind",
+   "kind": "book",
+   "made": "2817633def",
+   "ratings_changed": [
+    {
+     "commit": "9629b04bdf",
+     "what": [
+      "content scores"
+     ]
+    },
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL267933W",
+    "gutenberg": null,
+    "standard_ebooks": null,
+    "wikipedia": "https://en.wikipedia.org/wiki/Gone_with_the_Wind_(novel)",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900166": {
+   "slug": "a-tree-grows-in-brooklyn",
+   "title": "A Tree Grows in Brooklyn",
+   "kind": "book",
+   "made": "2817633def",
+   "ratings_changed": [
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL78359W",
+    "gutenberg": null,
+    "standard_ebooks": null,
+    "wikipedia": "https://en.wikipedia.org/wiki/A_Tree_Grows_in_Brooklyn_(novel)",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900167": {
+   "slug": "the-good-earth",
+   "title": "The Good Earth",
+   "kind": "book",
+   "made": "2817633def",
+   "ratings_changed": [
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL1140109W",
+    "gutenberg": null,
+    "standard_ebooks": null,
+    "wikipedia": "https://en.wikipedia.org/wiki/The_Good_Earth",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900168": {
+   "slug": "the-chosen",
+   "title": "The Chosen",
+   "kind": "book",
+   "made": "2817633def",
+   "ratings_changed": [
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL1812090W",
+    "gutenberg": null,
+    "standard_ebooks": null,
+    "wikipedia": "https://en.wikipedia.org/wiki/The_Chosen_(Potok_novel)",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900169": {
+   "slug": "beloved",
+   "title": "Beloved",
+   "kind": "book",
+   "made": "2817633def",
+   "ratings_changed": [
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL50548W",
+    "gutenberg": null,
+    "standard_ebooks": null,
+    "wikipedia": "https://en.wikipedia.org/wiki/Beloved_(novel)",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900170": {
+   "slug": "the-color-purple",
+   "title": "The Color Purple",
+   "kind": "book",
+   "made": "2817633def",
+   "ratings_changed": [
+    {
+     "commit": "d258f565ca",
+     "what": [
+      "content scores"
+     ]
+    },
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL273644W",
+    "gutenberg": null,
+    "standard_ebooks": null,
+    "wikipedia": "https://en.wikipedia.org/wiki/The_Color_Purple",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900171": {
+   "slug": "the-things-they-carried",
+   "title": "The Things They Carried",
+   "kind": "book",
+   "made": "2817633def",
+   "ratings_changed": [
+    {
+     "commit": "d258f565ca",
+     "what": [
+      "content scores"
+     ]
+    },
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": null,
+    "gutenberg": null,
+    "standard_ebooks": null,
+    "wikipedia": "https://en.wikipedia.org/wiki/The_Things_They_Carried",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900172": {
+   "slug": "the-joy-luck-club",
+   "title": "The Joy Luck Club",
+   "kind": "book",
+   "made": "2817633def",
+   "ratings_changed": [
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL1843720W",
+    "gutenberg": null,
+    "standard_ebooks": null,
+    "wikipedia": "https://en.wikipedia.org/wiki/The_Joy_Luck_Club_(novel)",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900173": {
+   "slug": "mrs-dalloway",
+   "title": "Mrs Dalloway",
+   "kind": "book",
+   "made": "2817633def",
+   "ratings_changed": [
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL39349W",
+    "gutenberg": null,
+    "standard_ebooks": "virginia-woolf/mrs-dalloway",
+    "wikipedia": "https://en.wikipedia.org/wiki/Mrs_Dalloway",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900174": {
+   "slug": "a-passage-to-india",
+   "title": "A Passage to India",
+   "kind": "book",
+   "made": "2817633def",
+   "ratings_changed": [
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL88809W",
+    "gutenberg": null,
+    "standard_ebooks": null,
+    "wikipedia": "https://en.wikipedia.org/wiki/A_Passage_to_India",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900175": {
+   "slug": "howards-end",
+   "title": "Howards End",
+   "kind": "book",
+   "made": "2817633def",
+   "ratings_changed": [
+    {
+     "commit": "d258f565ca",
+     "what": [
+      "content scores"
+     ]
+    },
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL88881W",
+    "gutenberg": null,
+    "standard_ebooks": "e-m-forster/howards-end",
+    "wikipedia": "https://en.wikipedia.org/wiki/Howards_End",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900176": {
+   "slug": "lord-jim",
+   "title": "Lord Jim",
+   "kind": "book",
+   "made": "2817633def",
+   "ratings_changed": [
+    {
+     "commit": "46bcbbab24",
+     "what": [
+      "content scores"
+     ]
+    },
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL38684W",
+    "gutenberg": null,
+    "standard_ebooks": "joseph-conrad/lord-jim",
+    "wikipedia": "https://en.wikipedia.org/wiki/Lord_Jim",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900177": {
+   "slug": "brideshead-revisited",
+   "title": "Brideshead Revisited",
+   "kind": "book",
+   "made": "2817633def",
+   "ratings_changed": [
+    {
+     "commit": "c46de68cb7",
+     "what": [
+      "grades"
+     ]
+    },
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL5721394W",
+    "gutenberg": null,
+    "standard_ebooks": null,
+    "wikipedia": "https://en.wikipedia.org/wiki/Brideshead_Revisited",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900178": {
+   "slug": "the-lord-of-the-rings",
+   "title": "The Lord of the Rings",
+   "kind": "book",
+   "made": "2817633def",
+   "ratings_changed": [
+    {
+     "commit": "d258f565ca",
+     "what": [
+      "content scores"
+     ]
+    },
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL27448W",
+    "gutenberg": null,
+    "standard_ebooks": null,
+    "wikipedia": "https://en.wikipedia.org/wiki/The_Lord_of_the_Rings",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900179": {
+   "slug": "the-screwtape-letters",
+   "title": "The Screwtape Letters",
+   "kind": "book",
+   "made": "2817633def",
+   "ratings_changed": [
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL71072W",
+    "gutenberg": null,
+    "standard_ebooks": null,
+    "wikipedia": "https://en.wikipedia.org/wiki/The_Screwtape_Letters",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900180": {
+   "slug": "rebecca",
+   "title": "Rebecca",
+   "kind": "book",
+   "made": "2817633def",
+   "ratings_changed": [
+    {
+     "commit": "d258f565ca",
+     "what": [
+      "content scores"
+     ]
+    },
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL36633W",
+    "gutenberg": null,
+    "standard_ebooks": null,
+    "wikipedia": "https://en.wikipedia.org/wiki/Rebecca_(novel)",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900181": {
+   "slug": "the-little-prince",
+   "title": "The Little Prince",
+   "kind": "book",
+   "made": "2817633def",
+   "ratings_changed": [
+    {
+     "commit": "d258f565ca",
+     "what": [
+      "content scores"
+     ]
+    },
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL10263W",
+    "gutenberg": null,
+    "standard_ebooks": null,
+    "wikipedia": "https://en.wikipedia.org/wiki/The_Little_Prince",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900182": {
+   "slug": "one-hundred-years-of-solitude",
+   "title": "One Hundred Years of Solitude",
+   "kind": "book",
+   "made": "2817633def",
+   "ratings_changed": [
+    {
+     "commit": "46bcbbab24",
+     "what": [
+      "content scores",
+      "grades"
+     ]
+    },
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": null,
+    "gutenberg": null,
+    "standard_ebooks": null,
+    "wikipedia": "https://en.wikipedia.org/wiki/One_Hundred_Years_of_Solitude",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900183": {
+   "slug": "the-plague",
+   "title": "The Plague",
+   "kind": "book",
+   "made": "2817633def",
+   "ratings_changed": [
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": null,
+    "gutenberg": null,
+    "standard_ebooks": null,
+    "wikipedia": "https://en.wikipedia.org/wiki/The_Plague_(novel)",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900184": {
+   "slug": "one-day-in-the-life-of-ivan-denisovich",
+   "title": "One Day in the Life of Ivan Denisovich",
+   "kind": "book",
+   "made": "2817633def",
+   "ratings_changed": [
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": null,
+    "gutenberg": null,
+    "standard_ebooks": null,
+    "wikipedia": "https://en.wikipedia.org/wiki/One_Day_in_the_Life_of_Ivan_Denisovich",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900185": {
+   "slug": "doctor-zhivago",
+   "title": "Doctor Zhivago",
+   "kind": "book",
+   "made": "2817633def",
+   "ratings_changed": [
+    {
+     "commit": "d258f565ca",
+     "what": [
+      "content scores"
+     ]
+    },
+    {
+     "commit": "46bcbbab24",
+     "what": [
+      "content scores"
+     ]
+    },
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": null,
+    "gutenberg": null,
+    "standard_ebooks": null,
+    "wikipedia": "https://en.wikipedia.org/wiki/Doctor_Zhivago_(novel)",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900186": {
+   "slug": "the-master-and-margarita",
+   "title": "The Master and Margarita",
+   "kind": "book",
+   "made": "2817633def",
+   "ratings_changed": [
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": null,
+    "gutenberg": null,
+    "standard_ebooks": null,
+    "wikipedia": "https://en.wikipedia.org/wiki/The_Master_and_Margarita",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900187": {
+   "slug": "journey-to-the-west",
+   "title": "Journey to the West",
+   "kind": "book",
+   "made": "2817633def",
+   "ratings_changed": [
+    {
+     "commit": "d258f565ca",
+     "what": [
+      "content scores"
+     ]
+    },
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": null,
+    "gutenberg": null,
+    "standard_ebooks": null,
+    "wikipedia": "https://en.wikipedia.org/wiki/Journey_to_the_West",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900188": {
+   "slug": "the-leopard",
+   "title": "The Leopard",
+   "kind": "book",
+   "made": "2817633def",
+   "ratings_changed": [
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL34559365W",
+    "gutenberg": null,
+    "standard_ebooks": null,
+    "wikipedia": "https://en.wikipedia.org/wiki/The_Leopard",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900189": {
+   "slug": "hedda-gabler",
+   "title": "Hedda Gabler",
+   "kind": "book",
+   "made": "2817633def",
+   "ratings_changed": [
+    {
+     "commit": "46bcbbab24",
+     "what": [
+      "content scores",
+      "grades"
+     ]
+    },
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL25129727W",
+    "gutenberg": null,
+    "standard_ebooks": null,
+    "wikipedia": "https://en.wikipedia.org/wiki/Hedda_Gabler",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900190": {
+   "slug": "a-streetcar-named-desire",
+   "title": "A Streetcar Named Desire",
+   "kind": "book",
+   "made": "2817633def",
+   "ratings_changed": [
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL30294W",
+    "gutenberg": null,
+    "standard_ebooks": null,
+    "wikipedia": "https://en.wikipedia.org/wiki/A_Streetcar_Named_Desire",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900191": {
+   "slug": "waiting-for-godot",
+   "title": "Waiting for Godot",
+   "kind": "book",
+   "made": "2817633def",
+   "ratings_changed": [
+    {
+     "commit": "c46de68cb7",
+     "what": [
+      "grades"
+     ]
+    },
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL15164672W",
+    "gutenberg": null,
+    "standard_ebooks": null,
+    "wikipedia": "https://en.wikipedia.org/wiki/Waiting_for_Godot",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900192": {
+   "slug": "long-days-journey-into-night",
+   "title": "Long Day's Journey into Night",
+   "kind": "book",
+   "made": "2817633def",
+   "ratings_changed": [
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL8026199W",
+    "gutenberg": null,
+    "standard_ebooks": null,
+    "wikipedia": "https://en.wikipedia.org/wiki/Long_Day%27s_Journey_into_Night",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900193": {
+   "slug": "inherit-the-wind",
+   "title": "Inherit the Wind",
+   "kind": "book",
+   "made": "2817633def",
+   "ratings_changed": [
+    {
+     "commit": "7fa486592d",
+     "what": [
+      "leanings"
+     ]
+    },
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL19931048W",
+    "gutenberg": null,
+    "standard_ebooks": null,
+    "wikipedia": "https://en.wikipedia.org/wiki/Inherit_the_Wind_(play)",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900194": {
+   "slug": "twelve-angry-men",
+   "title": "Twelve Angry Men",
+   "kind": "book",
+   "made": "2817633def",
+   "ratings_changed": [
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL141943W",
+    "gutenberg": null,
+    "standard_ebooks": null,
+    "wikipedia": "https://en.wikipedia.org/wiki/Twelve_Angry_Men",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900195": {
+   "slug": "the-miracle-worker",
+   "title": "The Miracle Worker",
+   "kind": "book",
+   "made": "2817633def",
+   "ratings_changed": [
+    {
+     "commit": "7e29da86ef",
+     "what": [
+      "philosophies"
+     ]
+    },
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL261558W",
+    "gutenberg": null,
+    "standard_ebooks": null,
+    "wikipedia": "https://en.wikipedia.org/wiki/The_Miracle_Worker",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900196": {
+   "slug": "fences",
+   "title": "Fences",
+   "kind": "book",
+   "made": "2817633def",
+   "ratings_changed": [
+    {
+     "commit": "46bcbbab24",
+     "what": [
+      "grades"
+     ]
+    },
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL2983763W",
+    "gutenberg": null,
+    "standard_ebooks": null,
+    "wikipedia": "https://en.wikipedia.org/wiki/Fences_(play)",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900197": {
+   "slug": "roll-of-thunder-hear-my-cry",
+   "title": "Roll of Thunder, Hear My Cry",
+   "kind": "book",
+   "made": "2817633def",
+   "ratings_changed": [
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL40867W",
+    "gutenberg": null,
+    "standard_ebooks": null,
+    "wikipedia": "https://en.wikipedia.org/wiki/Roll_of_Thunder,_Hear_My_Cry",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900198": {
+   "slug": "the-phantom-tollbooth",
+   "title": "The Phantom Tollbooth",
+   "kind": "book",
+   "made": "2817633def",
+   "ratings_changed": [
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL1636262W",
+    "gutenberg": null,
+    "standard_ebooks": null,
+    "wikipedia": "https://en.wikipedia.org/wiki/The_Phantom_Tollbooth",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900199": {
+   "slug": "from-the-mixed-up-files-of-mrs-basil-e-frankweiler",
+   "title": "From the Mixed-Up Files of Mrs. Basil E. Frankweiler",
+   "kind": "book",
+   "made": "2817633def",
+   "ratings_changed": [
+    {
+     "commit": "7e29da86ef",
+     "what": [
+      "philosophies"
+     ]
+    },
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL22837439W",
+    "gutenberg": null,
+    "standard_ebooks": null,
+    "wikipedia": "https://en.wikipedia.org/wiki/From_the_Mixed-Up_Files_of_Mrs._Basil_E._Frankweiler",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900200": {
+   "slug": "the-witch-of-blackbird-pond",
+   "title": "The Witch of Blackbird Pond",
+   "kind": "book",
+   "made": "2817633def",
+   "ratings_changed": [
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL4783032W",
+    "gutenberg": null,
+    "standard_ebooks": null,
+    "wikipedia": "https://en.wikipedia.org/wiki/The_Witch_of_Blackbird_Pond",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900201": {
+   "slug": "sounder",
+   "title": "Sounder",
+   "kind": "book",
+   "made": "2817633def",
+   "ratings_changed": [
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL270979W",
+    "gutenberg": null,
+    "standard_ebooks": null,
+    "wikipedia": "https://en.wikipedia.org/wiki/Sounder_(novel)",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900202": {
+   "slug": "the-westing-game",
+   "title": "The Westing Game",
+   "kind": "book",
+   "made": "2817633def",
+   "ratings_changed": [
+    {
+     "commit": "46bcbbab24",
+     "what": [
+      "grades"
+     ]
+    },
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL4103857W",
+    "gutenberg": null,
+    "standard_ebooks": null,
+    "wikipedia": "https://en.wikipedia.org/wiki/The_Westing_Game",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900203": {
+   "slug": "holes",
+   "title": "Holes",
+   "kind": "book",
+   "made": "2817633def",
+   "ratings_changed": [
+    {
+     "commit": "46bcbbab24",
+     "what": [
+      "content scores"
+     ]
+    },
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL116250W",
+    "gutenberg": null,
+    "standard_ebooks": null,
+    "wikipedia": "https://en.wikipedia.org/wiki/Holes_(novel)",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  },
+  "900204": {
+   "slug": "matilda",
+   "title": "Matilda",
+   "kind": "book",
+   "made": "2817633def",
+   "ratings_changed": [
+    {
+     "commit": "c46de68cb7",
+     "what": [
+      "grades"
+     ]
+    },
+    {
+     "commit": "d258f565ca",
+     "what": [
+      "content scores"
+     ]
+    },
+    {
+     "commit": "8aa718d5b3",
+     "what": [
+      "grades"
+     ]
+    }
+   ],
+   "ids": {
+    "open_library": "OL45846W",
+    "gutenberg": null,
+    "standard_ebooks": null,
+    "wikipedia": "https://en.wikipedia.org/wiki/Matilda_(novel)",
+    "isbn": [],
+    "imdb": null,
+    "isrc": null
+   }
+  }
+ }
+}
