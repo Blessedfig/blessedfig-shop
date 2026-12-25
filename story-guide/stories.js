@@ -8,6 +8,7 @@
     christian: 'Christian',
     muslim: 'Muslim',
     hindu: 'Hindu',
+    sikh: 'Sikh',
   };
   // Books whose readers are one part of a faith, and writings that people honor or simply tell.
   const HELD = {
@@ -15,9 +16,13 @@
     mormon: 'Holy to Latter-day Saint readers',
     pearl: 'Holy to Latter-day Saint readers',
     apocrypha: 'In Catholic and Orthodox Bibles',
+    mishnah: 'Honored by Jewish readers',
+    gurdas: 'Honored by Sikh readers',
+    dasam: 'Honored by Sikh readers',
+    poems: 'By Christian poets, not scripture',
     folktales: 'Told for fun and to teach',
     greek: 'From ancient Greece',
-    chinese: 'From ancient China',
+    chinese: 'From old China',
     fasting: 'Told by Hindu families on fasting days',
   };
   // The kinds of story that turn up in more than one tradition, in the order the start page lists them.
@@ -44,9 +49,19 @@
     'world-end': ['The end of the world', 'World’s end'],
   };
   const VEDAS = ['Rig Veda', 'Atharva Veda', 'Katha Upanishad', 'Kena Upanishad'];
-  const APOCRYPHA = ['Tobit', 'Judith', 'Daniel (Greek additions)', '1 Maccabees', '2 Maccabees'];
+  const APOCRYPHA = [
+    'Tobit',
+    'Judith',
+    'Daniel (Greek additions)',
+    'Wisdom',
+    'Sirach',
+    'Baruch',
+    '1 Maccabees',
+    '2 Maccabees',
+  ];
   const HADITH = ['Sahih al-Bukhari', 'Sahih Muslim'];
   const GREEK = ['The Iliad', "Plato's Republic"];
+  const POEMS = ['The Divine Comedy', 'Paradise Lost'];
   const CHINESE = [
     'Zhuangzi',
     'Mencius',
@@ -55,6 +70,14 @@
     'Songs of Chu',
     'Book of Rites',
     'Peach Blossom Spring',
+    'Zuo Tradition',
+    'Discourses of the States',
+    'Gongyang Commentary',
+    'Strategies of the Warring States',
+    'Records of the Grand Historian',
+    'Bai Juyi',
+    'Liu Zongyuan',
+    'Wang Shizhen',
   ];
   const ONE_BOOK = {
     quran: 'Quran',
@@ -62,6 +85,10 @@
     mahabharata: 'Mahabharata',
     mormon: 'The Book of Mormon',
     pearl: 'Pearl of Great Price',
+    mishnah: 'Mishnah',
+    granth: 'Guru Granth Sahib',
+    gurdas: 'Varan of Bhai Gurdas',
+    dasam: 'Dasam Granth',
     folktales: 'Folktales',
     fasting: 'Hindu fasting tales',
   };
@@ -72,13 +99,15 @@
     ...HADITH,
     ...GREEK,
     ...CHINESE,
+    ...POEMS,
   ]);
   const only = key => s => s.book === ONE_BOOK[key];
   // Every book or collection, in the order the page lists them. TALES are stories nobody holds holy, or loose
   // collections, so they get no whole-book age.
   const SCRIPTURES = [
     ['bible', 'The Bible', s => !OTHERS.has(s.book)],
-    ['apocrypha', 'Tobit, Judith and Maccabees', s => APOCRYPHA.includes(s.book)],
+    ['apocrypha', 'Tobit, Judith, Maccabees and others', s => APOCRYPHA.includes(s.book)],
+    ['mishnah', 'The Mishnah', only('mishnah')],
     ['quran', 'The Quran', only('quran')],
     ['hadith', 'The hadith', s => HADITH.includes(s.book)],
     ['vedas', 'The Vedas and Upanishads', s => VEDAS.includes(s.book)],
@@ -86,12 +115,16 @@
     ['mahabharata', 'The Mahabharata', only('mahabharata')],
     ['mormon', 'The Book of Mormon', only('mormon')],
     ['pearl', 'The Pearl of Great Price', only('pearl')],
+    ['granth', 'The Guru Granth Sahib', only('granth')],
+    ['gurdas', 'Ballads of Bhai Gurdas', only('gurdas')],
+    ['dasam', 'The Dasam Granth', only('dasam')],
     ['fasting', 'Hindu fasting tales', only('fasting')],
     ['chinese', 'Chinese classics', s => CHINESE.includes(s.book)],
     ['greek', 'The Iliad and Plato', s => GREEK.includes(s.book)],
+    ['poems', 'Dante and Milton', s => POEMS.includes(s.book)],
     ['folktales', 'Folktales and fables', only('folktales')],
   ];
-  const TALES = new Set(['fasting', 'chinese', 'greek', 'folktales']);
+  const TALES = new Set(['fasting', 'chinese', 'greek', 'poems', 'folktales']);
   const scriptureOf = s => SCRIPTURES.find(([, , has]) => has(s));
   const AGE_LIMITS = [
     ['', 'Any age'],
@@ -232,7 +265,7 @@
         }</ul>
         ${!f.whole && list.length > FIRST ? `<button type="button" class="more-tales" data-story-whole>Show all ${list.length} stories</button>` : ''}</section>
       <section class="coming"><h2>Still to come</h2>
-        <p>Beauty and the Beast, Cinderella and more folktales, Valmiki’s older Ramayana, Buddhist, Jain and Sikh stories, more Greek myths, Norse and Egyptian myths, and creation stories from the Americas, Africa and the Pacific. <a href="#about">How we choose</a></p></section></div>`;
+        <p>Beauty and the Beast, Cinderella and more folktales, Valmiki’s older Ramayana, Buddhist and Jain stories, more Greek myths, Norse and Egyptian myths, and creation stories from the Americas, Africa and the Pacific. <a href="#about">How we choose</a></p></section></div>`;
   };
   window.viewBrowse = window.viewIdeas = window.viewPopular = window.viewValues = window.viewStart;
 
