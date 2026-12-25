@@ -905,6 +905,8 @@ const shownLine = c =>
         .join('; ')
         .replace(/^./, m => m.toUpperCase())}${c.why_shown ? ': ' + esc(c.why_shown) : ''}</div>`
     : '';
+// One label for what the story does with it: the purpose, where the review records one, else the older framing.
+const framed = c => (c.score && PURPOSE_WORDS[c.purpose] ? PURPOSE_WORDS[c.purpose].replace(/^./, m => m.toUpperCase()) : c.framing);
 const PURPOSEFUL = { condemned: 1, consequences: 1 },
   PURPOSE_FLOOR = '13+'; // the purpose step lowers teen bands only; for young children, what is there counts
 const counted = c => Math.max(0, (c.score || 0) - (SHOWN_LESS[c.shown] || 0));
@@ -1772,8 +1774,8 @@ function whyBody(s) {
   const ev = [...(e.content || [])]
     .filter(c => (c.score || 0) >= 1)
     .sort((a, b) => (b.score || 0) - (a.score || 0));
-  const srcs = e.quick ? e.sources || [] : deep ? deep.sources : [];
-  const open = deep ? deep.checklist.filter(c => !c.done) : (e.to_verify || []).map(t => ({ text: t }));
+  const srcs = e.quick ? e.sources || [] : (deep && deep.sources) || [];
+  const open = deep && deep.checklist ? deep.checklist.filter(c => !c.done) : (e.to_verify || []).map(t => ({ text: t }));
   const opts = ['Christian (any)', ...GROUPS.flatMap(x => x[1]).filter(x => x !== 'Christian (any)')];
   return `<label class="eyebrow" for="whyfor">Show the reasoning for</label><select id="whyfor">${opts.map(o => `<option ${o === p ? 'selected' : ''}>${esc(o)}</option>`).join('')}</select>
   ${names.length > 1 ? `<p class="note">"Any Christian church" shows the middle grade of ${names.length} traditions. ${mid ? `The middle one here is ${esc(mid)}, opened first.` : ''} Tap any tradition to see its steps.</p>` : ''}
@@ -1977,7 +1979,7 @@ function viewSeries(s) {
       ${s.hope ? `<div class="olrow" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:.9rem;color:var(--muted)">${outlookChip(s)}<span>${esc(HOPE[s.hope][1])}${s.hopeEst ? ' Estimated from the analysis; not yet checked by hand.' : ''}</span></div>` : ''}</section>`;
   }
   if (s.warning)
-    h += `<section class="note" role="note" style="border:2px solid var(--gF);border-radius:10px;padding:10px 14px;margin:10px 0"><span class="eyebrow" style="color:var(--gF)">Content warning</span><p style="margin:4px 0 0">${esc(s.warning)}</p><p class="note" style="margin:4px 0 0;font-size:.85rem">Based on published summaries and reviews; not yet checked against the printed book.</p></section>`;
+    h += `<section class="note" role="note" style="border:2px solid var(--gF);border-radius:10px;padding:10px 14px;margin:10px 0"><span class="eyebrow" style="color:var(--gF)">Content warning</span><p style="margin:4px 0 0">${esc(s.warning)}</p><p class="note" style="margin:4px 0 0;font-size:.85rem">Based on published summaries and reviews; not yet checked against the ${WORD.item} itself.</p></section>`;
   if (e) {
     const fit = fitFor(e, p);
     h += `<section class="verdict${p ? '' : ' nop'}">${fit ? gradeTile(fit.g, fit.prov, 'lg') : p ? gradeTile(null, false, 'lg') : ''}<div class="stack" style="gap:6px;min-width:0">
@@ -2011,6 +2013,8 @@ function viewSeries(s) {
       const d = e.delivery,
         ST = {
           Subtle: 'readers have to infer the message',
+          Moderate: 'the message is plain but not pressed',
+          Preachy: 'the message is spelled out more than once',
           'Woven in': 'the message is carried by plot and character choices',
           Explicit: 'characters state the message outright at key moments',
           'Heavy-handed': 'repeated speeches or narration tell the reader what to think',
@@ -2020,6 +2024,8 @@ function viewSeries(s) {
           Mixed: 'gives opposing views a mixed hearing',
           Strawman: 'voices opposing views mainly through hateful or foolish characters',
           'None shown': 'does not set up an opposing worldview',
+          None: 'does not set up an opposing worldview',
+          Some: 'gives opposing views some hearing',
         };
       h += sect(
         'How the message is delivered',
@@ -2035,7 +2041,7 @@ function viewSeries(s) {
       'What is on the page',
       `${esc(e.overall)} / 10${top && top.score ? `, highest: ${esc(top.category.toLowerCase())}` : ''}`,
       `<p class="note">How much of each kind of mature content the ${WORD.item} shows, from 0 (none) to 10 (extreme). It measures how much is on the page, not whether the story approves of it.</p>
-      <div class="scroll"><table><tbody>${e.content.map(c => `<tr><td>${esc(c.category)}<div class="note" style="font-size:.84rem">${esc(c.framing)}</div></td><td class="num">${meter(c.score)}</td></tr>`).join('')}</tbody></table></div>
+      <div class="scroll"><table><tbody>${e.content.map(c => `<tr><td>${esc(c.category)}<div class="note" style="font-size:.84rem">${esc(framed(c))}</div></td><td class="num">${meter(c.score)}</td></tr>`).join('')}</tbody></table></div>
       <p class="note">${e.quick ? 'Quick read built from Wikipedia and database tags.' : 'Built from summaries, databases and reviews.'} No pages have been read yet, so scores may change. Confidence: <strong>${esc(e.confidence)}</strong>.${(e.understated || []).length ? ` <strong>Intensity may be understated:</strong> ${e.understated.map(esc).join('; ')}. Treat these scores as a minimum.` : ''}</p>`
     );
     const gs = e.frames
