@@ -135,12 +135,11 @@ Kindness wins: Nagisa's lost exam leads to love, Mashiro grows healthier and bra
 
 ## Worldview lenses
 
-Dominant lenses: Expressive individualism, Progressivism (same-sex love as normal), Classical virtue ethics (kindness over resentment).
+Dominant lenses: Expressive individualism, Classical virtue ethics (kindness over resentment).
 
 | Lens | Strength (0 to 10) | Stance | Closeness (S to F) | Evidence |
 |---|---|---|---|---|
 | Expressive individualism | 4 | Affirmed | B | Honest feelings and finding who you love; Nagisa remakes her look and her life (Wikipedia; ch. 10 "With Honesty"). |
-| Progressivism | 4 | Affirmed | B | Same-sex romance shown as normal and good across a school of couples (Okazu; AniList). |
 | Classical virtue ethics | 3 | Affirmed | B | Kindness, patience and overcoming resentment as habits learned (Comic Natalie; Okazu). |
 | Communitarianism | 2 | Affirmed | C | Friends and the student council help the couple (Okazu: friends help Nagisa practice hugging). |
 | Existentialism | 2 | Explored | C | Rebuilding a self after a failure that wrecked the plan (Okazu). |
