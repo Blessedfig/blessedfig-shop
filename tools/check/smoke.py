@@ -13,6 +13,7 @@ PAGES = [
     '/manga-guide/',
     '/classics-guide/',
     '/school-guide/',
+    '/story-guide/',
     '/books/',
     '/books/map/',
     '/books/ideas/',

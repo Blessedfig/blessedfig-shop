@@ -1,0 +1,469 @@
+/* Holy Books and Old Stories: lapis ink and ochre on pale stone, like a decorated manuscript with the gold left out.
+   Gloock for headings, Gentium (made to set the world's scripts) for reading. The one bold thing is the age numeral,
+   set large like an initial at the head of each story. Loaded after family.css. */
+:root {
+  --f-body: 'Gentium Book Plus', Georgia, serif;
+  --f-display: 'Gloock', Georgia, serif;
+  --paper: #eef0ee;
+  --panel: #fbfcfa;
+  --ink: #1b2233;
+  --muted: #55607a;
+  --rule: #c8cfd4;
+  --line: #c8cfd4;
+  --tone: #e1e6e8;
+  --accent: #1f4287;
+  --accent-soft: #dce5f3;
+  --fig: #1f4287;
+  --gold: #b9770e;
+  --lamp: #d99a2b;
+  --a0: #2c6e63;
+  --a1: #1f4287;
+  --a2: #8a5a00;
+  --a3: #a03423;
+}
+html,
+body {
+  background: var(--paper) !important;
+  color: var(--ink);
+  font-family: 'Gentium Book Plus', Georgia, serif !important;
+  font-size: 18px;
+}
+h1,
+h2,
+.brand {
+  font-family: 'Gloock', Georgia, serif !important;
+  font-weight: 400 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+  text-shadow: none !important;
+  color: var(--ink);
+}
+h1 {
+  font-size: clamp(2.1rem, 6vw, 3.6rem) !important;
+  line-height: 1.08 !important;
+  text-wrap: balance;
+}
+h2 {
+  font-size: clamp(1.45rem, 3vw, 2rem) !important;
+  line-height: 1.2 !important;
+}
+header.mast {
+  background: var(--accent) !important;
+  border-bottom: 4px solid var(--lamp);
+}
+header.mast::before {
+  display: none;
+}
+header.mast,
+header.mast a,
+header.mast .brand {
+  color: #fff !important;
+}
+header.mast nav.tabs a[aria-current='page'] {
+  background: transparent !important;
+  text-decoration: underline;
+  text-underline-offset: 6px;
+  text-decoration-thickness: 2px;
+}
+.stories {
+  display: grid;
+  gap: 56px;
+}
+.stories > section > p,
+.story-page p,
+.about p {
+  max-width: 66ch;
+}
+.opening {
+  padding-top: 20px;
+}
+.opening > p {
+  margin: 16px 0 22px;
+  font-size: 1.15rem;
+}
+/* The age, set like an initial */
+.tale-age {
+  display: inline-block;
+  min-width: 3.1rem;
+  font:
+    400 1.6rem/1 'Gloock',
+    Georgia,
+    serif;
+  color: var(--a0);
+}
+.a1 {
+  color: var(--a1);
+}
+.a2 {
+  color: var(--a2);
+}
+.a3,
+.a4 {
+  color: var(--a3);
+}
+.whole ul,
+.tales,
+.stands,
+.kin ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.whole ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 0 32px;
+  margin-top: 14px;
+}
+.whole li {
+  padding: 14px 0;
+  border-top: 2px solid var(--ink);
+}
+.whole button {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  width: 100%;
+  min-height: 44px;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.whole button:hover b,
+.tale:hover .tale-body b {
+  color: var(--accent);
+  text-decoration: underline;
+}
+.whole button .tale-age {
+  font-size: 2.6rem;
+  min-width: 4.8rem;
+}
+.tale-age.unset {
+  font-size: 1.25rem !important;
+  line-height: 1.3;
+  color: var(--muted);
+}
+.whole button span span {
+  display: block;
+  font-size: 0.92rem;
+  color: var(--muted);
+}
+.whole li p {
+  margin: 6px 0 0 calc(4.8rem + 12px);
+  font-size: 0.92rem;
+}
+.beside details {
+  border-top: 1px solid var(--rule);
+}
+.beside summary {
+  padding: 13px 0;
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--accent);
+  cursor: pointer;
+}
+.beside summary small {
+  font-weight: 400;
+  color: var(--muted);
+}
+.beside details > button,
+.inline {
+  min-height: 0;
+  padding: 0;
+  font: inherit;
+  color: var(--accent);
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.beside details > button {
+  min-height: 44px;
+  margin-bottom: 10px;
+}
+.tellings {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 14px 20px;
+  margin: 0;
+}
+.telling a {
+  display: block;
+  padding: 3px 0;
+  color: var(--ink);
+}
+.telling small {
+  display: block;
+  color: var(--muted);
+}
+.picks {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 12px;
+  margin: 14px 0 8px;
+}
+.picks label {
+  font-size: 0.92rem;
+  color: var(--muted);
+}
+.picks select {
+  display: block;
+  width: 100%;
+  min-height: 46px;
+  margin-top: 4px;
+  padding: 0 10px;
+  font: inherit;
+  font-size: 1rem;
+  color: var(--ink);
+  background: var(--panel);
+  border: 1px solid var(--muted);
+  border-radius: 4px;
+}
+.tale {
+  display: grid;
+  grid-template-columns: 3.6rem 1fr 11rem;
+  gap: 4px 16px;
+  align-items: baseline;
+  padding: 14px 0;
+  color: inherit;
+  text-decoration: none;
+  border-top: 1px solid var(--rule);
+}
+.tale-body b {
+  font-size: 1.15rem;
+}
+.tale-ref {
+  margin-left: 10px;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+.tale-msg {
+  display: block;
+  max-width: 60ch;
+}
+.tale-top,
+.tale-score {
+  font-size: 0.92rem;
+  color: var(--muted);
+  text-align: right;
+}
+.tale-score b {
+  font:
+    400 1.6rem/1 'Gloock',
+    Georgia,
+    serif;
+  color: var(--ink);
+}
+/* A story's page */
+.story-page,
+.stories {
+  grid-template-columns: minmax(0, 1fr);
+}
+.story-page {
+  display: grid;
+  gap: 26px;
+  max-width: 760px;
+}
+.story-page p,
+.story-page dl {
+  margin: 0;
+}
+.story-page .where {
+  margin-top: -14px;
+  color: var(--muted);
+}
+.story-page .glance,
+.story-page .fnbox,
+.story-page .verdict,
+.story-page .agebox {
+  display: grid;
+  gap: 10px;
+  padding: 0 !important;
+  background: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+.story-page .glance {
+  padding: 18px 0 !important;
+  border-top: 2px solid var(--ink) !important;
+  border-bottom: 2px solid var(--ink) !important;
+}
+.big-age {
+  font:
+    400 2.1rem/1.1 'Gloock',
+    Georgia,
+    serif;
+  color: var(--a0);
+}
+.big-age.a1 {
+  color: var(--a1);
+}
+.big-age.a2 {
+  color: var(--a2);
+}
+.big-age.a3,
+.big-age.a4 {
+  color: var(--a3);
+}
+.story-page .eyebrow {
+  font:
+    400 1.35rem/1.2 'Gloock',
+    Georgia,
+    serif !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+  color: var(--ink) !important;
+}
+.stands li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 120px;
+  gap: 12px;
+  align-items: center;
+  padding: 5px 0;
+}
+.stands .bar {
+  grid-column: 2;
+  grid-row: 1;
+  height: 8px;
+  background: var(--tone);
+}
+.stands .bar i {
+  display: block;
+  height: 100%;
+  background: var(--a0);
+}
+.stands .k-against .bar i {
+  background: var(--a3);
+}
+.stands .k-explores .bar i {
+  background: var(--muted);
+}
+.story-page .verdict {
+  grid-template-columns: minmax(0, 1fr);
+}
+.story-page .glance {
+  border-radius: 0;
+}
+.story-page .back {
+  justify-self: start;
+  text-align: left;
+}
+.story-page h2 {
+  font-size: 1.35rem !important;
+}
+.story-page .onpage h2 {
+  margin-bottom: 8px;
+}
+.readings dl {
+  display: grid;
+  gap: 12px;
+}
+.readings dt {
+  font-weight: 700;
+}
+.readings dd {
+  margin: 0;
+}
+.kin h3 {
+  margin: 12px 0 2px;
+  font-size: 1rem;
+}
+.kin li {
+  padding: 4px 0;
+}
+.kin li span {
+  color: var(--muted);
+}
+.measure {
+  width: 100%;
+  border-collapse: collapse;
+}
+.measure th,
+.measure td {
+  padding: 9px 12px 9px 0;
+  text-align: left;
+  vertical-align: top;
+  border-top: 1px solid var(--rule);
+}
+.measure th {
+  font-weight: 700;
+}
+.measure small {
+  color: var(--muted);
+}
+a:focus-visible,
+button:focus-visible,
+select:focus-visible {
+  outline: 3px solid var(--lamp);
+  outline-offset: 2px;
+}
+@media (max-width: 640px) {
+  .stories {
+    gap: 42px;
+  }
+  .tellings {
+    grid-template-columns: 1fr 1fr;
+  }
+  .telling a,
+  .kin li a {
+    padding: 8px 0;
+  }
+  .kin li a {
+    display: inline-block;
+  }
+  .tale {
+    grid-template-columns: 3.2rem 1fr;
+  }
+  .tale-top,
+  .tale-score {
+    grid-column: 2;
+    text-align: left;
+  }
+  .tale-ref {
+    display: block;
+    margin: 0;
+  }
+  .measure tr {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    padding: 8px 0;
+    border-top: 1px solid var(--rule);
+  }
+  .measure th,
+  .measure td {
+    padding: 2px 0;
+    border: 0;
+  }
+  .measure .intensity {
+    white-space: nowrap;
+  }
+  .measure td:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+.more-tales {
+  min-height: 44px;
+  margin-top: 18px;
+  padding: 10px 20px;
+  border: 2px solid var(--ink);
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.more-tales:hover {
+  background: var(--ink);
+  color: var(--paper, #fff);
+}
+.readings .checked {
+  display: block;
+  margin-top: 0.25rem;
+}

@@ -7,6 +7,7 @@ committed. Every script is safe to re-run. `build.sh` runs the common ones by na
 scripts/build.sh classics   # classics-guide/*.json from scripts/classics/entries
 scripts/build.sh school     # school-guide/*.json from the classics entries it covers
 scripts/build.sh christmas  # christmas-guide/*.json from scripts/christmas/entries, with pictures from pictures.json
+scripts/build.sh story      # story-guide/*.json: holy books and old stories, from scripts/story/ (no letter grades)
 scripts/build.sh catalog    # books/ (the Book Guide, its map and Explore by ideology) from every guide's data
 scripts/build.sh manga      # lens corrections and plain-word warnings into the manga guide, then the small first-load copies
 scripts/build.sh topics     # each guide's topics.json (What's in it) from scripts/topics
