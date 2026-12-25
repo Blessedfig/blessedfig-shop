@@ -552,7 +552,7 @@ extend('lookAt', function (next, x, y) {
     return say([
       [
         '',
-        "The dirt oval at the fairgrounds. OpenStreetMap doesn't have it; it's traced from the 2025 aerial photo.",
+        'The dirt oval at the fairgrounds.', // the source note moved out of the player's view (round 25)
       ],
     ]);
   if (s.k === 'helipad') return say([['', "The hospital's helipad, for medical flights."]]);

@@ -282,7 +282,7 @@ function millLost() {
       '',
       '...and you come to on the cool stone of the Fig Tree basement. The doorways you opened are still open.',
     ],
-  ]);
+  ], typeof loseTip === 'function' ? loseTip : null); // a Mill loss offers GENTLE once, like a shelf loss (round 25)
 }
 function millFight(i) {
   const c = millCh(),

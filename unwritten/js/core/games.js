@@ -109,7 +109,7 @@ function dogDraw(M) {
   F('#3a3a6a', cx - 60, y + 56, 120, 5);
   F('#ffd860', cx - 60, y + 56, Math.max(0, 120 - M.t * 1.2), 5);
   txt(
-    'DOG ' + (M.i + 1) + ' OF ' + M.seq.length + ' STEPS · MISSES ' + M.miss + ' · ' + btnName('b') + ': STOP',
+    'STEP ' + (M.i + 1) + ' OF ' + M.seq.length + ' · MISSES ' + M.miss + ' · ' + btnName('b') + ': STOP',
     cx,
     y + h - 16,
     '#c8d0f0',
