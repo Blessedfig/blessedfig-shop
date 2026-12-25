@@ -1,4 +1,21 @@
 {
+ "all-of-a-kind-family": [
+  {
+   "topic": "faith",
+   "amount": 3,
+   "side": "for",
+   "note": "Jewish holidays, Sabbath and customs shape the family's year and are shown with warmth.",
+   "faiths": [
+    "jewish"
+   ]
+  },
+  {
+   "topic": "children",
+   "amount": 2,
+   "side": "for",
+   "note": "A large family is happy, and a new baby is welcomed."
+  }
+ ],
  "amulet-the-stonekeeper": [
   {
    "topic": "parent",
@@ -15,6 +32,18 @@
     "christian",
     "jewish"
    ]
+  }
+ ],
+ "artemis-fowl": [
+  {
+   "topic": "parent",
+   "amount": 2,
+   "note": "A missing father and a mentally ill mother; a son who gives up gold to have her well."
+  },
+  {
+   "topic": "drink",
+   "amount": 2,
+   "note": "A fairy is addicted to alcohol, and Artemis uses it to bribe her, then has her cured. He later drinks champagne at twelve."
   }
  ],
  "because-of-winn-dixie": [
@@ -40,11 +69,77 @@
    "note": "Miss Franny tells a family story from the Civil War that includes deaths."
   }
  ],
+ "caddie-woodlawn": [
+  {
+   "topic": "racism",
+   "amount": 2,
+   "note": "Caddie risks herself to protect Native people, and Father says all are equal. Yet the book uses insulting words, and at least one critic faults its picture of Native people."
+  },
+  {
+   "topic": "parent",
+   "amount": 2,
+   "side": "for",
+   "note": "A close family with a wise father; another father rejects his own family out of shame."
+  },
+  {
+   "topic": "war",
+   "amount": 1,
+   "note": "The Civil War is in the background. Father paid another man to serve in his place."
+  },
+  {
+   "topic": "faith",
+   "amount": 1,
+   "side": "for",
+   "faiths": [
+    "christian"
+   ],
+   "note": "A traveling preacher stays with the family and leads prayers; they thank God when the war ends."
+  }
+ ],
  "coraline": [
   {
    "topic": "parent",
    "amount": 2,
    "note": "Coraline's parents are always working, then are taken; she rescues them."
+  }
+ ],
+ "fish-in-a-tree": [
+  {
+   "topic": "parent",
+   "amount": 1,
+   "note": "Ally's father is away on military deployment."
+  }
+ ],
+ "flat-stanley": [
+  {
+   "topic": "racism",
+   "amount": 1,
+   "side": "against",
+   "note": "His mother says it is wrong to dislike people for their shapes; by one account she also names race and religion."
+  }
+ ],
+ "front-desk": [
+  {
+   "topic": "racism",
+   "amount": 3,
+   "side": "against",
+   "note": "Hank is suspected because he is Black, and Mr. Yao says so openly. Mia is insulted for being Chinese."
+  }
+ ],
+ "ghosts": [
+  {
+   "topic": "children",
+   "amount": 1,
+   "note": "A sister is a main source of both joy and worry; one child's illness shapes the whole family."
+  },
+  {
+   "topic": "faith",
+   "amount": 1,
+   "note": "Day of the Dead customs and an old mission are part of the story; the dead visit the living.",
+   "faiths": [
+    "christian",
+    "other"
+   ]
   }
  ],
  "harry-potter-and-the-sorcerers-stone": [
@@ -64,11 +159,38 @@
    "note": "Hagrid drinks to excess more than once."
   }
  ],
+ "how-to-train-your-dragon": [
+  {
+   "topic": "parent",
+   "amount": 2,
+   "note": "A father torn between loving his son and enforcing the tribe's law; he comes to be proud of him."
+  }
+ ],
  "i-survived-the-sinking-of-the-titanic-1912": [
   {
    "topic": "parent",
    "amount": 2,
    "note": "George's mother died before the story, and he and his father talk for the first time since then at the end."
+  }
+ ],
+ "impossible-creatures": [
+  {
+   "topic": "parent",
+   "amount": 2,
+   "note": "Mal's aunt is murdered. Christopher's father learns to listen to him."
+  },
+  {
+   "topic": "faith",
+   "amount": 1,
+   "note": "A soul born again and again is part of the made-up world; no real religion is taught.",
+   "faiths": [
+    "other"
+   ]
+  },
+  {
+   "topic": "drink",
+   "amount": 2,
+   "note": "Nighthand is often drunk or hungover, then sobers up. Some scenes are in bars."
   }
  ],
  "james-and-the-giant-peach": [
@@ -118,12 +240,90 @@
    "note": "Kristy's mother and Watson drink with a meal."
   }
  ],
+ "maniac-magee": [
+  {
+   "topic": "racism",
+   "amount": 3,
+   "side": "against",
+   "note": "The town's color line drives the plot. Prejudice is shown on both sides of it and shown as harmful."
+  },
+  {
+   "topic": "parent",
+   "amount": 3,
+   "note": "Maniac is an orphan looking for a family; the McNab boys are neglected by their father."
+  },
+  {
+   "topic": "adoption",
+   "amount": 2,
+   "side": "for",
+   "note": "The Beales take Maniac in, and he ends in their home. No legal adoption is shown."
+  },
+  {
+   "topic": "drink",
+   "amount": 1,
+   "note": "A drunk trolley driver causes the crash that kills Maniac's parents. The McNab father is usually drunk, and children in his house drink beer and smoke."
+  }
+ ],
+ "misty-of-chincoteague": [
+  {
+   "topic": "parent",
+   "amount": 1,
+   "note": "The children live with their grandparents; their parents are in China."
+  }
+ ],
+ "mrs-frisby-and-the-rats-of-nimh": [
+  {
+   "topic": "parent",
+   "amount": 2,
+   "note": "The father is dead before the story starts, killed by the farm cat."
+  }
+ ],
  "new-kid": [
   {
    "topic": "racism",
    "amount": 3,
    "side": "against",
    "note": "Black students and staff are mixed up with one another, a slur is implied, and students of color face unfair assumptions."
+  }
+ ],
+ "pippi-longstocking": [
+  {
+   "topic": "parent",
+   "amount": 2,
+   "note": "One parent dead, the other missing at sea; she lives happily without either."
+  },
+  {
+   "topic": "racism",
+   "amount": 2,
+   "note": "A tall tale mocks a Chinese man, and her father is called 'Cannibal King' in older editions. Critics have called the trilogy colonialist and racist; the author said she meant to show the stereotypes were wrong."
+  }
+ ],
+ "redwall": [
+  {
+   "topic": "war",
+   "amount": 3,
+   "side": "for",
+   "note": "Fighting to defend one's home is presented as right and heroic, though friends are lost."
+  },
+  {
+   "topic": "faith",
+   "amount": 1,
+   "note": "An abbey with an abbot, but God is never mentioned. Cluny speaks of hell and Satan, and a fox uses charms and spells.",
+   "faiths": [
+    "other"
+   ]
+  },
+  {
+   "topic": "drink",
+   "amount": 1,
+   "note": "Animals enjoy abbey ale, and one is described as tipsy."
+  }
+ ],
+ "restart": [
+  {
+   "topic": "war",
+   "amount": 1,
+   "note": "Mr. Solway's Korean War service and medal."
   }
  ],
  "sarah-plain-and-tall": [
@@ -189,6 +389,28 @@
    "note": "A doctor takes the orphans in, and they choose to live with a grandfather they had never met"
   }
  ],
+ "the-city-of-ember": [
+  {
+   "topic": "parent",
+   "amount": 2,
+   "note": "Lina's parents are dead, and her grandmother dies. Doon has a loving, supportive father."
+  },
+  {
+   "topic": "faith",
+   "amount": 1,
+   "note": "The Believers, an invented group, wait for the Builders to come back. Lina rejects waiting. Critics disagree on whether the book is a religious allegory.",
+   "faiths": [
+    "other"
+   ]
+  }
+ ],
+ "the-crossover": [
+  {
+   "topic": "parent",
+   "amount": 3,
+   "note": "The father's illness and death are the heart of the ending."
+  }
+ ],
  "the-dragonet-prophecy": [
   {
    "topic": "war",
@@ -199,6 +421,62 @@
    "topic": "parent",
    "amount": 2,
    "note": "Clay finds the mother who sold Clay's egg and shows no interest."
+  }
+ ],
+ "the-girl-who-drank-the-moon": [
+  {
+   "topic": "adoption",
+   "amount": 3,
+   "side": "for",
+   "note": "Babies left in the forest are lovingly raised by other families; Luna loves both the grandmother who raised her and her birth mother."
+  },
+  {
+   "topic": "parent",
+   "amount": 3,
+   "note": "A mother is separated from her baby and jailed for resisting; they find each other again."
+  }
+ ],
+ "the-green-ember": [
+  {
+   "topic": "war",
+   "amount": 3,
+   "side": "for",
+   "note": "Rabbits resist their enemies; fighting for the rightful king is honored."
+  },
+  {
+   "topic": "parent",
+   "amount": 2,
+   "note": "The children are separated from their parents, who may still be alive."
+  }
+ ],
+ "the-invention-of-hugo-cabret": [
+  {
+   "topic": "parent",
+   "amount": 3,
+   "note": "Hugo's father dies and his uncle neglects him."
+  },
+  {
+   "topic": "adoption",
+   "amount": 2,
+   "side": "for",
+   "note": "Isabelle is Georges's goddaughter, and he and his wife take Hugo in at the end."
+  },
+  {
+   "topic": "drink",
+   "amount": 1,
+   "note": "Hugo's uncle gets drunk, and he leaves Hugo alone."
+  }
+ ],
+ "the-last-kids-on-earth": [
+  {
+   "topic": "adoption",
+   "amount": 2,
+   "note": "Jack is a foster child whose foster family abandoned him; he finds his place among friends."
+  },
+  {
+   "topic": "parent",
+   "amount": 1,
+   "note": "June was separated from her parents, who left on a military bus."
   }
  ],
  "the-miraculous-journey-of-edward-tulane": [
@@ -244,6 +522,31 @@
    "topic": "drink",
    "amount": 1,
    "note": "Mack turned to drinking after a partner left and money ran short."
+  }
+ ],
+ "the-penderwicks": [
+  {
+   "topic": "parent",
+   "amount": 2,
+   "note": "The girls' mother has died."
+  },
+  {
+   "topic": "divorce",
+   "amount": 1,
+   "note": "Jeffrey's father left, and his mother plans to marry her boyfriend."
+  }
+ ],
+ "the-ruins-of-gorlan": [
+  {
+   "topic": "parent",
+   "amount": 2,
+   "note": "Will is an orphan who learns that his father once saved Halt's life."
+  },
+  {
+   "topic": "war",
+   "amount": 2,
+   "side": "for",
+   "note": "A war is coming; service to the kingdom is honored."
   }
  ],
  "the-secret-of-the-old-clock": [
@@ -294,6 +597,13 @@
    "topic": "parent",
    "amount": 2,
    "note": "Brightbill's goose family is killed by accident before he hatches, and Roz later has to leave him"
+  }
+ ],
+ "the-witches": [
+  {
+   "topic": "parent",
+   "amount": 2,
+   "note": "Both parents die at the start; a grandmother raises him."
   }
  ],
  "warriors-into-the-wild": [
