@@ -152,7 +152,7 @@
 
       // Maturity vs grade
       const bands = BANDS.map(b => {
-        const g = graded.filter(x => ageBand(x.s) === b).map(x => PTS[x.f.g]);
+        const g = graded.filter(x => shownAge(x.s) === b).map(x => PTS[x.f.g]);
         return { b, n: g.length, a: avg(g) };
       }).filter(x => x.n);
       if (bands.length)

@@ -29,15 +29,6 @@
     const n = +g;
     return g === '5' ? r[0] <= 5 : r[0] <= n && n <= r[1];
   };
-  // The youngest readers a whole book is written for, from the first grade that teaches it: Walden has little mature
-  // content but is not for a seven-year-old (see writtenFor in guide-app/app.js). Poems and speeches suit any age.
-  const gradeBand = first => (first >= 8 ? '13+' : first >= 5 ? '10+' : '7+');
-  window.writtenFor = s => (s && s.grades && s.kind === 'book' ? gradeBand(s.grades[0]) : null);
-  const readerBand = s => {
-    const a = ageBand(s),
-      w = window.writtenFor(s);
-    return a && w && BANDS.indexOf(w) > BANDS.indexOf(a) ? w : a;
-  };
   // When our content age is older than the students who usually get the book, say so and say what raises it.
   function olderNote(s) {
     const band = ageBand(s);
@@ -53,7 +44,7 @@
   const gradeWords = r => (!r ? '' : r[0] === r[1] ? 'Grade ' + r[0] : 'Grades ' + r[0] + '–' + r[1]);
 
   function fcard(s) {
-    const b = readerBand(s),
+    const b = shownAge(s),
       f = state.profile && s.entry ? fitFor(s.entry, state.profile) : null;
     return `<a class="fbook" href="${link(s)}"><span class="cv"><span class="cloth c${s.id % 5}" aria-hidden="true">${esc(s.title)}</span>${coverImg(s, 'cover', 'medium', true)}${f ? gradeTile(f.g, f.prov, 'sm') : ''}</span>
       <span><h3>${esc(s.title)}</h3><p class="by">${esc(s.native || '')}${s.year ? ', ' + esc(s.yearLabel || s.year) : ''}</p>
