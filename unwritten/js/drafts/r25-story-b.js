@@ -59,13 +59,18 @@ const DRAFT_R25B = (() => {
 
   // ================================================================== GEOMETRY (walking cells, 4 m each)
   // Robin's Roost Park is the game's own little triangle between Superior Street (x 791-794) and Fourth Avenue as it
-  // bends south-east. The PLACES ride lands at 798, 923 facing down, and that is left alone. Everything here stands on
-  // open snow the game already has; no cell changes whether it can be walked (the hut and the sign only block a step).
+  // bends south-east. The public PLACES ride lands at 798, 923 facing down. Fixed after judging (r25): under the flag,
+  // on the days and hours the hut stands, the ride instead lands on the snow in front of his counter, at 799, 925,
+  // facing up, so the first A talks to him (LAND, and the rideTo extension below). Without the flag, or with no hut,
+  // the game's own landing is untouched. Everything here stands on open snow the game already has; no cell changes
+  // whether it can be walked (the hut and the sign only block a step).
   const HUT = [799, 923, 800, 924]; // x0, y0, x1, y1 (inclusive): the hut's four cells; its front faces south
   const COUNTER = [799, 924]; // he stands at the counter's left window
   const CUPS = [800, 924]; // the counter's right end: the sleeve of cups and the trash can beside it
   const SIGN = [797, 924]; // the chalkboard sign on the snow by the sidewalk, facing south
   const inHut = (x, y) => x >= HUT[0] && x <= HUT[2] && y >= HUT[1] && y <= HUT[3];
+  const LAND = { x: 799, y: 925, dir: 'up' }; // in front of the counter's left window, facing him
+  const LAND2 = { x: 798, y: 924, dir: 'right' }; // if that cell is ever taken: beside the counter, facing him
   const HAND = { place: "Robin's Roost Park, at Superior Street and Fourth Avenue, Antigo", x: 798, y: 923, dir: 'down' };
   const near = (x, y) => x >= 780 && x <= 816 && y >= 908 && y <= 940;
   const PARK = [786, 915, 810, 931]; // the town's wanderers give the little park room while the scene is on
@@ -220,7 +225,7 @@ const DRAFT_R25B = (() => {
       ],
       third: [
         'My first year, I changed my window for every face that walked by. A frown was a verdict. A glance was a promise.',
-        'The sisters who taught me had an old Rule, fifteen hundred years old. It had a word for monks who wandered from house to house, staying wherever suited them that week. They didn’t mean it kindly.',
+        'I read an old Rule once, for monks, fifteen hundred years old. It had a word for monks who wandered from house to house, staying wherever suited them that week. It didn’t mean it kindly.',
       ],
       fourth: [
         'There’s an almanac at the bookstore on Fifth. They let you read it at the counter. A page on when shops sell, month by month, from the Census.',
@@ -327,11 +332,15 @@ const DRAFT_R25B = (() => {
     if (t === 'him') return h >= 10 && h < 15.75; // the hut stands from ten until a quarter to four (after the solve he's there with his thermos)
     // nobody stands still in the cold for long: each is out for as long as their errand takes
     if (t === 'rs') return (h >= 10 && h < 12.5) || (h >= 13.5 && h < 15.5); // keeping the walk in front of her building; in for lunch
-    if (t === 'gp') return h >= 10.75 && h < 12.25; // a morning of errands, and the cocoa they came back for
+    // fixed after judging (r25): nobody stands an hour and a half on one sidewalk in December. The grandpa and the girl
+    // pass twice: on the way to their errands (10:55 to 11:10), and back for the cocoa (11:40 to 11:55).
+    if (t === 'gp') return (h >= 10.9167 && h < 11.1667) || (h >= 11.6667 && h < 11.9167);
     if (t === 'sm') return h >= 10.5 && h < 11.75; // waiting on a part
     if (t === 'tn') return h >= 11 && h < 11.75; // waiting on a ride that's late
     if (t === 'fm') return w >= 1 && w <= 5 && h >= 10 && h < 11.5; // weekday mornings, on his way to the pantry
-    if (t === 'mc') return w >= 1 && w <= 6 && (eve() ? h >= 10.25 && h < 11 : h >= 11 && h < 11.75); // passing on the route; no mail on Sundays
+    // fixed after judging (r25): the carrier passes on the route, ten minutes on this block, not three quarters of an hour
+    // (10:55 to 11:05; on the Eve 10:25 to 10:35). No mail on Sundays.
+    if (t === 'mc') return w >= 1 && w <= 6 && (eve() ? h >= 10.4167 && h < 10.5834 : h >= 10.9167 && h < 11.0834);
     return false;
   }
   const hutOn = () => here('yo') && !S().solved;
@@ -1080,7 +1089,8 @@ const DRAFT_R25B = (() => {
         '“Both,” he says. “I love making it, and I’m scared it’s all I’ve got. Okay. Both.”',
         'The sign goes still. The chalk on it runs together into grey, like chalk in the rain.',
         'He comes round the counter, wipes the board clean with his sleeve, and writes on it, slowly, in his own hand: HOT COCOA.',
-        'Nothing else. He looks at it a long time, and doesn’t change it.',
+        'He looks at it a long time, and doesn’t change it.',
+        'Then, down in the bottom corner, small, he chalks one snowflake. “Whatever I’m in love with that week goes on the corner,” he says. “The cocoa stays.”',
         'The hut around him goes thin, like a picture of a hut, and then it’s only the park: the pine, the snow, and him, with his own big thermos in his arms and a sleeve of paper cups under one elbow.',
         'Across Superior, the woman who keeps the walk leans her shovel by her door, looks both ways and crosses. She holds out a dollar. “One cocoa.”',
         'He pours it. She tastes it. “Salt,” she says. “Good.”',
@@ -1638,6 +1648,7 @@ const DRAFT_R25B = (() => {
       const at = re => E.findIndex(l => re.test(l));
       const still = at(/goes still/),
         wrote = at(/HOT COCOA/),
+        corner = at(/goes on the corner/),
         thin = at(/goes thin/),
         cross = at(/looks both ways/),
         goes = at(/goes back across/);
@@ -1650,6 +1661,17 @@ const DRAFT_R25B = (() => {
           R(px + 16, py + 12, 80, 112, BRD[1]);
           for (let k = 0; k < 30; k++) R(px + 24 + k * 2, py + 44 + Math.round(Math.sin(k * 0.8) * 2) * 2, 2, 2, CHK[2]);
           for (let k = 0; k < 18; k++) R(px + 30 + k * 2, py + 60 + Math.round(Math.sin(k * 1.1 + 1) * 2) * 2, 2, 2, CHK[2]);
+          if (corner >= 0 && i >= corner) {
+            // this week's picture, small, in the bottom corner (folded in from the other Stories draft): one snowflake
+            const cx = px + 82,
+              cy = py + 108;
+            R(cx - 5, cy - 1, 11, 2, CHK[1]);
+            R(cx - 1, cy - 5, 2, 11, CHK[1]);
+            for (let k = -3; k <= 3; k++) {
+              R(cx + k - 1, cy + k - 1, 2, 2, CHK[1]);
+              R(cx + k - 1, cy - k - 1, 2, 2, CHK[1]);
+            }
+          }
         }
       }
       blit(i >= thin || i === 99 ? ART.manStill : ART.man, mx, my);
@@ -2010,6 +2032,24 @@ const DRAFT_R25B = (() => {
     }
     return next(dir);
   });
+  // the PLACES ride, under the flag on hut days (fixed after judging): land facing him, so the first A talks to him
+  if (typeof rideTo === 'function')
+    extend('rideTo', function (next, p) {
+      const r = next(p);
+      try {
+        if (p && p.name === NAME && typeof G !== 'undefined' && G && !G.inside && dec() && hutOn()) {
+          const L = [LAND, LAND2].find(c => !solidM(c.x, c.y) && !blocked(c.x, c.y));
+          if (L) {
+            G.x = L.x;
+            G.y = L.y;
+            G.dir = L.dir;
+          }
+        }
+      } catch (e) {
+        note(e);
+      }
+      return r;
+    });
   if (typeof tfOut === 'function')
     extend('tfOut', function (next, n) {
       if (dec() && n && n.x >= PARK[0] && n.x <= PARK[2] && n.y >= PARK[1] && n.y <= PARK[3]) return false;

@@ -9,14 +9,14 @@ Nothing in it comes from the store or anyone in Christian's life. The theme doc 
 **Every line of story, NPC, voice and battle text is a stand-in for Christian to rewrite.** Dialog lines carry "(Stand-in.)", which the game strips in view. Battle lines sit under `/* STAND-IN */` comments in `r25-story-b.js`. TODAY ONLY and THE MENU THAT CHANGES are working titles. Daimon is never named, and nobody is named.
 
 ## How to reach it
-- **MAP > PLACES > Robin's Roost Park**, on any December day from the 1st to the 24th, between 10 am and a quarter to four. The ride lands where the game always puts it (798, 923, facing down); the draft doesn't move it. **The first frame holds the subject at both sizes:** the hut with its striped awning, the chalkboard sign changing on the snow, the young man at the counter, and the people round it (screenshots `01-land-*`).
+- **MAP > PLACES > Robin's Roost Park**, on any December day from the 1st to the 24th, between 10 am and a quarter to four. While the hut is out, the ride lands on the snow in front of his counter (799, 925, facing up), so **the first A talks to him** (fixed after judging; if that cell were ever taken, 798, 924 facing right, beside the counter). With no hut (before 10, after a quarter to four, on Christmas Day, or after the solve), the ride lands where the game always puts it (798, 923, facing down). **The first frame holds the subject at both sizes:** the hut with its striped awning, the chalkboard sign changing on the snow, the young man at the counter, and the people round it (screenshots `01-land-*`).
   - **The sign:** stand below it (797, 925, facing up) and press A. From the young man's second talk on, he offers "Read it with him", which does the same.
-  - **The young man:** at the counter's left window. Stand at 799, 925, facing up.
+  - **The young man:** at the counter's left window. The ride sets you at 799, 925, facing up: press A.
   - **The cups:** at the counter's right end. Stand at 800, 925, facing up, and press A. This is your own looking: you count them yourself.
   - **The almanac page:** read WHEN BOOKSTORES SELL in the almanac (from the Fig Tree counter's "Read the Almanac", or from the title). The woman across Superior tells you where to read it, on her fourth talk. The almanac keeps no record of pages read, so while the flag is on, the draft notices the page being open, in its own key. Read from the title with no game loaded, it counts for that sitting only.
 - **A cue from Fifth:** under the flag, on the same days and hours, a man with a paper cup stands outside the Fig Tree (752, 956): "Got this from a kid in a little hut up at the park where Fourth bends into Superior. Best cocoa I've had in years. / Went back for another one and the sign said SUNSCREEN. In December."
 - **Previews:** `&date=YYYY-MM-DD` sets the day and `&hour=` the hour, for this flag only (`&hour` also sets the sky roughly).
-  - `&date=2026-12-23&hour=11` (the one to use, a Wednesday): everyone is out. The young man, the woman across the street, the grandpa and his granddaughter, the farmer with the sack, the man in the snowmobile jacket, the teenager, the mail carrier.
+  - `&date=2026-12-23&hour=11` (the one to use, a Wednesday): everyone is out. The young man, the woman across the street, the grandpa and his granddaughter (passing on their way to errands, 10:55 to 11:10), the farmer with the sack, the man in the snowmobile jacket, the teenager, the mail carrier (passing on his route, 10:55 to 11:05). `&hour=11.75` finds the grandpa and the girl back for the cocoa.
   - `&date=2026-12-20&hour=11`: a Sunday. No mail carrier and no farmer (he goes to the pantry on weekdays).
   - `&date=2026-12-24&hour=10.5`: Christmas Eve morning; the mail carrier comes by earlier.
   - `&date=2026-12-23&hour=14`: afternoon. Only the young man at the hut and the woman keeping her walk; everyone else has finished their errands. Nobody stands still in the cold for longer than their errand takes.
@@ -47,17 +47,17 @@ Nothing in it comes from the store or anyone in Christian's life. The theme doc 
 |---|---|---|---|
 | The young man in a new apron (about 24) | the counter (799, 924) | 10 am to 3:45 pm | looks up at the sign to see what he's selling; after the solve, stands with his thermos: "Thirteen yesterday. I wrote every one down." |
 | A woman keeping her walk (about 70) | across Superior, on the walk in front of her building (790, 923) | 10 to 12:30, and 1:30 to 3:30 (in for lunch) | keeps the walk clear with a shovel ("Thirty-one years I kept a shop, and you never stop keeping a walk."); watches from across the street ("Up close you only see your own face in the glass"); counted eleven cocoas from there; points you to the cups and to the almanac, and says to read it yourself; leans her shovel by her door and crosses at the end |
-| A grandpa with shopping bags (elder) | the sidewalk (795, 924) | 10:45 to 12:15 | waits with his granddaughter for the cocoa to come back; his confirmation verse |
-| His granddaughter (about 8) | beside him (796, 925) | 10:45 to 12:15 | "I want cocoa. I always want cocoa." / "Who wants a SUN? It's December." |
+| A grandpa with shopping bags (elder) | the sidewalk (795, 924) | passing twice: 10:55 to 11:10 on the way to errands, and 11:40 to 11:55 back for the cocoa | stops with his granddaughter for the cocoa to come back; his confirmation verse |
+| His granddaughter (about 8) | beside him (796, 925) | with him: 10:55 to 11:10, and 11:40 to 11:55 | "I want cocoa. I always want cocoa." / "Who wants a SUN? It's December." |
 | A farmer with a sack on his shoulder (60s) | the Superior sidewalk (795, 926) | weekdays, 10 to 11:30 | fifty pounds of potatoes for the food pantry, most weeks all winter; shifts the sack to the other shoulder without putting it down |
 | A man in a snowmobile jacket (adult) | by the pine (802, 924) | 10:30 to 11:45 | waiting on a drive belt for his sled; trails open when the county says; the clubs groom them on their own time |
 | A teenager waiting for a ride (about 16) | the corner (797, 922) | 11 to 11:45 | filmed the board changing; his third talk is the pull, honestly: "I changed my whole page three times this month… Nobody noticed any of them. I think I was waiting for somebody to notice." |
-| A mail carrier (adult) | the Superior sidewalk (795, 922) | Monday to Saturday, 11 to 11:45 (10:15 to 11 on Christmas Eve) | nineteen years on one route; "Appointed. Not whatever I feel like that day." |
+| A mail carrier (adult) | the Superior sidewalk (795, 922) | Monday to Saturday, passing on the route, 10:55 to 11:05 (10:25 to 10:35 on Christmas Eve) | nineteen years on one route; "Appointed. Not whatever I feel like that day." |
 
 **The lenses, each in its own words, none of them the villain's:**
-- **Lutheran:** the grandpa's confirmation verse, Ecclesiastes 3:1 (King James): "To every thing there is a season, and a time to every purpose under the heaven." "It isn't saying change everything every minute. It's saying there's a right time. Cocoa in December. Lilacs in May."
-- **Catholic, monastic:** the old shopkeeper, taught by sisters. The Rule of St. Benedict (6th century) has a word for monks who wander from house to house, staying wherever suits them that week (the gyrovagues, ch. 1). "They didn't mean it kindly." The word itself isn't said in the game.
-- **Classical (Greek):** the mail carrier's line carved over the big post office in New York, from Herodotus on the Persian king's couriers: "The swift completion of their appointed rounds."
+- **Lutheran:** the grandpa's confirmation verse (the custom is unverified, see below), Ecclesiastes 3:1 (King James): "To every thing there is a season, and a time to every purpose under the heaven." "It isn't saying change everything every minute. It's saying there's a right time. Cocoa in December. Lilacs in May."
+- **Catholic, monastic:** the old shopkeeper, who read an old Rule for monks once. The Rule of St. Benedict (6th century; unverified, see below) has a word for monks who wander from house to house, staying wherever suits them that week (the gyrovagues, ch. 1). "They didn't mean it kindly." The word itself isn't said in the game.
+- **Classical (Greek):** the mail carrier's line carved over the big post office in New York, from Herodotus on the Persian king's couriers (unverified, see below): "The swift completion of their appointed rounds."
 - **The land and the farm:** the farmer. Antigo silt loam, the state soil since 1983; his great-grandfather broke the ground, and his people came from Bohemia.
 - **Secular and modern:** the snowmobile man (the county's trails and the clubs that keep them) and the teenager (his page, changed three times, unnoticed).
 - **The child's version of the theme:** the girl who always wants cocoa.
@@ -80,11 +80,12 @@ LEAVE is first in every menu and always works ("You step back onto the sidewalk.
 - **EXPLORE TOWN never fights.** "Stay" isn't offered. Once all three pulls are answered, the sign's last look offers "Stay a while", which plays the same rule out in words (a mood, a customer, then his loves and fears). A wrong choice is a kind miss ("It waits."), and you choose again. `start()` returns false.
 
 ## Integrated: the lesson, shown by an act
-"He laughs, once, a little shaky. / 'Both,' he says. 'I love making it, and I'm scared it's all I've got. Okay. Both.' / The sign goes still. The chalk on it runs together into grey, like chalk in the rain. / He comes round the counter, wipes the board clean with his sleeve, and writes on it, slowly, in his own hand: HOT COCOA. / Nothing else. He looks at it a long time, and doesn't change it. / The hut around him goes thin, like a picture of a hut, and then it's only the park: the pine, the snow, and him, with his own big thermos in his arms and a sleeve of paper cups under one elbow. / Across Superior, the woman who keeps the walk leans her shovel by her door, looks both ways and crosses. She holds out a dollar. 'One cocoa.' / He pours it. She tastes it. 'Salt,' she says. 'Good.' / She takes a stub of pencil and a little notebook out of her coat, tears out a page, and writes the date at the top. Under it: COCOA, and eleven little marks. Then a twelfth, for hers. / She folds his fingers round the pencil. 'Every day,' she says. 'Write down what sold. Read it before you change a thing.' / Then she goes back across Superior with her cup, and doesn't look back to see if he does it."
+"He laughs, once, a little shaky. / 'Both,' he says. 'I love making it, and I'm scared it's all I've got. Okay. Both.' / The sign goes still. The chalk on it runs together into grey, like chalk in the rain. / He comes round the counter, wipes the board clean with his sleeve, and writes on it, slowly, in his own hand: HOT COCOA. / He looks at it a long time, and doesn't change it. / Then, down in the bottom corner, small, he chalks one snowflake. 'Whatever I'm in love with that week goes on the corner,' he says. 'The cocoa stays.' / The hut around him goes thin, like a picture of a hut, and then it's only the park: the pine, the snow, and him, with his own big thermos in his arms and a sleeve of paper cups under one elbow. / Across Superior, the woman who keeps the walk leans her shovel by her door, looks both ways and crosses. She holds out a dollar. 'One cocoa.' / He pours it. She tastes it. 'Salt,' she says. 'Good.' / She takes a stub of pencil and a little notebook out of her coat, tears out a page, and writes the date at the top. Under it: COCOA, and eleven little marks. Then a twelfth, for hers. / She folds his fingers round the pencil. 'Every day,' she says. 'Write down what sold. Read it before you change a thing.' / Then she goes back across Superior with her cup, and doesn't look back to see if he does it."
 
 - If the girl is still out: "The girl is already there, holding up two fingers. He pours two, and makes two marks." Otherwise a stranger asks "Is that cocoa?" and he makes one mark.
 - Then: "The little park is only the little park. The sign is a square of cardboard under his arm, and it says what it said."
-- The picture follows the lines: the sign goes grey, is wiped back to its own green with one steady line of chalk, the hut goes, she crosses, the page with its tally marks passes from her hand to his, and the pencil stub is in his hand.
+- **The corner** (folded in from the other Stories draft this round, r25-story-a's "whatever I'm in love with that week goes on the corner"): his love of the new is kept inside the order, not only named. The cocoa stays in front; one small "this week" picture goes on the corner. In the picture it is a chalk snowflake, drawn in code, with no words.
+- The picture follows the lines: the sign goes grey, is wiped back to its own green with one steady line of chalk, then the small snowflake appears in its bottom corner, the hut goes, she crosses, the page with its tally marks passes from her hand to his, and the pencil stub is in his hand.
 
 **The lesson** is one small true thing, and it's the almanac's own: "A shop's own records, kept month by month, will say more than any average here" (WHAT THE YEAR SAYS) and "The plainest measure is a shop's own count" (SHOP-LOCAL DAYS). She doesn't explain it. She buys one, writes it down, hands over the pencil, and leaves.
 
@@ -95,7 +96,7 @@ Nothing in him is destroyed. The fear of being "just the cocoa guy" and of a no 
 - **The Kefka figure (unnumbered):** after the solve, "Look closer" in the little park shows a square of cardboard under the pine with chalk on it: SOMETHING NEW TOMORROW. Under it, in pencil, in a tall slanting hand: "Fine. Keep your cocoa. Somebody always wants a change." (`daimon.note`, `daimon.onRead(f)`, `series: 'unnumbered'`). It follows rounds 18, 19, 21 and 23.
 
 ## Rules kept
-- **The save.** The draft never writes the game's save. It blocks `saveGame` while a fight or the testers' door runs, puts party, bag and levels back, and puts the player back on the exact cell, facing the same way. The PLACES ride is left exactly as the game has it. Its own state is in localStorage `unwritten-draft-r25-story-b`, tied to `G.started`.
+- **The save.** The draft never writes the game's save. It blocks `saveGame` while a fight or the testers' door runs, puts party, bag and levels back, and puts the player back on the exact cell, facing the same way. The PLACES ride is the game's own except under the flag while the hut is out, when it lands two cells over, in front of the counter (the game's own autosave after a ride then keeps that cell, as after any ride). Its own state is in localStorage `unwritten-draft-r25-story-b`, tied to `G.started`.
 - **The place.** No tile or cell changes. The hut and the sign stand on open snow in the park and only stop a step into their cells while they're there. The people stand on open snow and sidewalk. The town's wanderers give the little park room only on December days.
 - **No real business.** The hut is a drift thing with no name and no sign but the chalkboard. Nothing is sold by a real shop, no address is used, and no business is named. The bookstore on Fifth is mentioned once as the place to read the almanac.
 - **No hooks.** There are no counts on screen, streaks, totals, ranks or real-clock countdowns. The tally marks are his, on paper, in the story. Only the people keep hours.
@@ -106,7 +107,7 @@ Nothing in him is destroyed. The fear of being "just the cocoa guy" and of a no 
   - One backdrop: the brick backs of the buildings behind the park, the pine, the hut on the snow, the sidewalk.
   - The ending's page with its tally marks, and the pencil stub.
   - The people are the game's own winter sheets, coats recoloured in code. The bags, the shovel, the sack, the satchel, the box, the phone and the cue man's paper cup are drawn here. There are no image files.
-- **The family rule, checked figure by figure:** no mother anywhere, no sister, no stepfather, no couple. The child is with her grandpa. The shopkeeper is no one's mother or wife; nothing is said of her family, faith journey or interests beyond being taught by sisters as a girl, and her shop has no trade or place. Nothing romantic is anywhere near the kid.
+- **The family rule, checked figure by figure:** no mother anywhere, no sister, no stepfather, no couple. The child is with her grandpa. The shopkeeper is no one's mother or wife; nothing is said of her family, faith journey or interests (she read an old Rule once, that's all), and her shop has no trade or place. Nothing romantic is anywhere near the kid.
 - **Not a real person.** A young man with a thermos of cocoa and a retired shopkeeper are common anywhere. Neither has a name, a trade beyond that, or a detail a local could connect.
 - **Not Christian's store.** The heart doc gives theme 3 as a theme only. No bookstore, café-in-a-bookstore or couple starting a shop appears; the one who follows whims is a young man selling cocoa from a hut that a drift put up.
 - **Checked against earlier drafts:** no earlier draft uses Robin's Roost Park, a hut, a chalkboard sign, cocoa as the thing that sold, a tally page, Ecclesiastes 3, Herodotus's couriers or Aesop's miller. Kingsbury Park on Fifth is the public r16 draft's (THE PAGE OF BLANKS), so this draft stays off it.
@@ -129,23 +130,40 @@ Nothing in him is destroyed. The fear of being "just the cocoa guy" and of a no 
 ## Unverified, check before shipping
 There was no web access in round 25. Each of these must be checked:
 - **Robin's Roost Park itself:** what it is like in December (the game draws a triangle of snow, a bare tree and a pine). Whether anyone stands around in it in winter, and whether a stand of any kind there would be plausible to locals. The scene treats the hut as a drift thing, but people standing in the park all morning should still ring true.
-- **The mail carrier's hours and walking route** downtown, and whether carriers walk Superior on foot.
-- **A food pantry in Antigo taking farmers' potato donations,** in the way the farmer describes (no pantry is named and no hours are given).
-- **The Rule of St. Benedict's gyrovagues,** the New York post office inscription and its date, and the Lutheran confirmation-verse custom (all general knowledge above).
+- **The mail carrier's route (UNVERIFIED):** his hours and walking route downtown, and whether carriers walk Superior on foot at all.
+- **A pantry taking potatoes (UNVERIFIED):** whether a food pantry in Antigo takes farmers' potato donations in the way the farmer describes (no pantry is named and no hours are given).
+- **The Herodotus/Farley inscription (UNVERIFIED, r25-story-b.js, the carrier's second talk):** the wording, that it is carved on the James Farley Post Office in New York, the 1914 date, Kendall as translator, and Herodotus 8.98 as the source.
+- **The gyrovagues (UNVERIFIED, the woman's third talk):** that the Rule of St. Benedict, ch. 1, names monks who wander from house to house this way, and the Rule's "fifteen hundred years".
+- **The confirmation-verse custom (UNVERIFIED, the grandpa's second talk):** that a Lutheran pastor gives each confirmand a verse, and that this was done in 1962.
 - **Sunset about 4:20 pm in late December** in Antigo (used only to set the preview sky).
 - **The snowmobile trails' opening** in 2026-27 is unknown; the man speaks only of last winter (Jan 1, from the almanac).
+
+## Fixed after judging (round 25 judges, Stories must-fix)
+1. **The landing.** Under the flag, on the days and hours the hut is out, the PLACES ride now lands in front of the counter (799, 925, facing up), as the other Stories draft's landing does, so the first A talks to the young man. Fallback 798, 924 facing right. Without the flag, and whenever the hut isn't out, the game's own landing (798, 923, facing down) is untouched (the `rideTo` extension in r25-story-b.js checks `dec()` and `hutOn()` and only exists when the flag loads the draft).
+2. **The cold.** The grandpa and his granddaughter no longer stand ninety minutes on one sidewalk: they pass twice, 15 minutes each (10:55 to 11:10 on the way to errands, 11:40 to 11:55 back for the cocoa). The mail carrier passes in ten minutes (10:55 to 11:05; 10:25 to 10:35 on the Eve), not 45. All three are still out at the preview hour (Dec 23 at 11).
+3. **Privacy.** "The sisters who taught me had an old Rule…" is gone (a privacy question from claude/heart-themes-from-the-store.md: too close to a protected faith-journey detail). She now says plainly: "I read an old Rule once, for monks, fifteen hundred years old… It didn't mean it kindly." Nothing is said of who taught her.
+4. **Unverified, marked.** The Herodotus/Farley inscription, the gyrovagues, the confirmation-verse custom, a pantry taking potatoes, and the carrier's route are each marked UNVERIFIED in the list above.
+5. **The corner, folded in from the other Stories draft** (r25-story-a; credited in Credits below): in the ending, under HOT COCOA he chalks one small snowflake in the bottom corner of the board, and says one stand-in line: "Whatever I'm in love with that week goes on the corner. The cocoa stays." The picture has no words.
+6. **Kept for Christian:** the question about the cue man by the Fig Tree door (question 4 below).
 
 ## Questions for Christian
 1. **The lesson.** Is "Write down what sold. Read it before you change a thing" the lesson you want a shopkeeper to give? It's the almanac's own, and the act (buy one, write it down, hand over the pencil, leave) carries it. If you'd rather a different one (for example "change one thing at a time"), the act can stay and the line can change.
 2. **The place.** Robin's Roost Park is a public spot a block from the Fig Tree, with no business in it. Is a little drift hut there believable to you, or would you rather it stood somewhere else downtown (Kingsbury Park is taken by the public page-of-blanks draft)?
 3. **The voices.** Ecclesiastes for the Lutheran grandpa, the Benedictine Rule for the old shopkeeper, Herodotus for the mail carrier: keep, swap or cut any?
-4. **The cue outside the Fig Tree.** A man with a paper cup stands by your door on December days under the flag. Fine there?
+4. **The cue outside the Fig Tree.** A man with a paper cup stands by your door (752, 956) on December days, 10:15 to 3:45, under the flag only. Fine there, or would you rather he stood somewhere else on Fifth, or not at all?
 
 ## Testing
+**After judging (round 25 finish), port 8826, Node Playwright, timezone America/Chicago, scripts in /tmp/r25/sb2/:**
+- No page or console errors at 1280x800 and 390x844 (touch), with the flag at the preview hour (Dec 23 at 11) and at 16, on Dec 25, and without the flag.
+- With the flag at the preview hour, the PLACES ride lands at 799, 925 facing up, and the first real Z press after the ride's dialog opens the young man's first talk, at both sizes. Without the flag, at 16 (no hut) and on Dec 25, it lands at the game's own 798, 923 facing down, and nobody from the draft is there.
+- THE STORY by real keys through the testers' door (Alone, level 1): reading wins (11 right at 1280, 10 at 390, no wrong) and the ending plays with the corner line and its snowflake; mashing A loses gently at both sizes; LEAVE is gentle. The save is byte-identical after LEAVE, loss and win, and G is null back at the title.
+- A save made without the flag (798, 923) continues under the flag to the same cell, facing the same way.
+- Hours: everyone at Dec 23 11; the grandpa and the girl back at 11:45; only the young man at 12:30; the carrier on the Eve at 10:30; nobody on Dec 25.
+
 Local server, Playwright (Chromium), 1280x800 and 390x844 (hasTouch, isMobile), deviceScaleFactor 1. Scripts in /tmp/r25/sb/scripts/. See the round report for the results run on the committed code.
 
 ## Credits
-The structure (held pulls with a true thing and a true decoy, a lesser fiction at half strength, a two-movement fight with a read rule, the testers' door, the save guard) follows the round 21 and 23 winners (r21-story-b, r23-story-a), as the brief asks.
+**The corner** in the ending is folded in from the other Stories draft this round (r25-story-a, THE MENU THAT CHANGES), as the judges asked. The structure (held pulls with a true thing and a true decoy, a lesser fiction at half strength, a two-movement fight with a read rule, the testers' door, the save guard) follows the round 21 and 23 winners (r21-story-b, r23-story-a), as the brief asks.
 
 ## All stand-in lines (extracted from r25-story-b.js)
 Every line below is a stand-in for Christian to rewrite. Names shown on screen (A young man in a new apron, and so on) are stand-ins too.
@@ -196,7 +214,7 @@ Every line below is a stand-in for Christian to rewrite. Names shown on screen (
 - He sold eleven cocoas before ten o’clock. I counted from here. Then a man said “Cocoa again?” and that board went and changed itself.
 - Don’t ask him what sold. He’ll tell you what it felt like. Count his cups.
 - My first year, I changed my window for every face that walked by. A frown was a verdict. A glance was a promise.
-- The sisters who taught me had an old Rule, fifteen hundred years old. It had a word for monks who wandered from house to house, staying wherever suited them that week. They didn’t mean it kindly.
+- I read an old Rule once, for monks, fifteen hundred years old. It had a word for monks who wandered from house to house, staying wherever suited them that week. It didn’t mean it kindly.
 - There’s an almanac at the bookstore on Fifth. They let you read it at the counter. A page on when shops sell, month by month, from the Census.
 - Go read it yourself. Don’t take my word for it, and don’t take that board’s.
 - I’m only keeping the walk. It isn’t my shop.
@@ -349,7 +367,8 @@ Every line below is a stand-in for Christian to rewrite. Names shown on screen (
 - “Both,” he says. “I love making it, and I’m scared it’s all I’ve got. Okay. Both.”
 - The sign goes still. The chalk on it runs together into grey, like chalk in the rain.
 - He comes round the counter, wipes the board clean with his sleeve, and writes on it, slowly, in his own hand: HOT COCOA.
-- Nothing else. He looks at it a long time, and doesn’t change it.
+- He looks at it a long time, and doesn’t change it.
+- Then, down in the bottom corner, small, he chalks one snowflake. “Whatever I’m in love with that week goes on the corner,” he says. “The cocoa stays.”
 - The hut around him goes thin, like a picture of a hut, and then it’s only the park: the pine, the snow, and him, with his own big thermos in his arms and a sleeve of paper cups under one elbow.
 - Across Superior, the woman who keeps the walk leans her shovel by her door, looks both ways and crosses. She holds out a dollar. “One cocoa.”
 - He pours it. She tastes it. “Salt,” she says. “Good.”
