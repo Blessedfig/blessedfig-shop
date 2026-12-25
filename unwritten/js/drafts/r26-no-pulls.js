@@ -27,6 +27,7 @@ const DRAFT_R26_NO_PULLS = (() => {
     interest: true, // fix 1b
     consign: true, // fix 2
     figTalk: true, // fix 3
+    waits: true, // fix 4: no appointment in the potato plot's and the cabin's lines
     beat: 5000, // the heartbeat, ms
     gapMin: 20000, // a pause in the heartbeat longer than this (sleep, a frozen tab) counts as time away
     consignMs: 10 * 60000, // fix 2: a consigned thing sells after 10 minutes of play (placeholder)
@@ -335,5 +336,25 @@ const DRAFT_R26_NO_PULLS = (() => {
     D.beenInFig = beenInFig;
   }
   D.on = 1;
+  // ================================================================== FIX 4: NO APPOINTMENTS IN THE WAITING LINES
+  // Christian, Dec 25 ("ok" to the coordinator's recommendation): the potato plot and the cabin keep their real waits
+  // (nothing is lost by waiting), but their lines stop naming a day to come back. The mortgage's week and a half is
+  // a real-world fact and costs nothing to wait out, so it stays as it is.
+  try {
+    extend('say', function (next, lines, then) {
+      if (K.waits && Array.isArray(lines))
+        lines = lines.map(l => {
+          if (!Array.isArray(l) || typeof l[1] !== 'string') return l;
+          if (/^You dug here this week\. Give the plants time\. Next dig: /.test(l[1]))
+            return [l[0], 'You dug here this week. Give the plants time. (Stand-in.)'];
+          if (l[1] === 'You were just up there. The cabin will keep until tomorrow.')
+            return [l[0], 'You were just up there. The cabin will keep. (Stand-in.)'];
+          return l;
+        });
+      return next(lines, then);
+    });
+  } catch (e) {
+    note(e);
+  }
   return D;
 })();

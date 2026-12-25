@@ -152,3 +152,9 @@ you were a kid." and the loan goes through (tested on the phone: $25 over 4 week
 4. "We sell it for you and you get 70% when it sells. Placeholder rates."
 5. "Consigned. It'll sell in its own time."
 6. "Nothing has sold yet." / "N still on the rack." (unchanged words, marked because the rule behind them changed)
+
+## Christian's answers (Dec 25) and the picks made from them
+Christian said "ok" to the three questions without picking answers, so the coordinator's recommendations were used. Each is easy to change.
+1. **The kid in the trenchcoat can still take a loan.** Kept as is: it is Christian's own Nov 14 joke (`passesAsAdult` in banks.js).
+2. **Loan "week":** the bank's numbers stay as they are, counted only while the game is open. In practice a payment rarely comes due, so a loan never punishes time away. To make loans matter, shorten `LOAN.dueEvery` later.
+3. **Real-day waits:** the potato plot and the cabin keep their waits, since nothing is lost by waiting, but their lines no longer name a day to come back (fix 4, switch `K.waits`). "...Next dig: <date>." becomes "You dug here this week. Give the plants time." and "The cabin will keep until tomorrow." becomes "The cabin will keep." Both are stand-ins. The mortgage's "week and a half" is a real fact that costs nothing to wait out, so it stays.
