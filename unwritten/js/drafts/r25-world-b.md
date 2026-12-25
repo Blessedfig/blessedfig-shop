@@ -28,7 +28,8 @@ This draft gives the parks, the schools, the lake and the hospital an honest Dec
 - a red sled (r23-world-b's `drawSled`, folded in);
 - a skater's blades;
 - a nurse's lunch bag;
-- a snowman (three balls, stones, a carrot, a red scarf, stick arms).
+- a snowman (three balls, stones, a carrot, a red scarf, stick arms);
+- North Elementary's windows on a break night, all one breathing gold (the drift door, folded in from the other World draft of round 25, r25-world-a).
 
 People are the game's own townsfolk sheets.
 
@@ -40,9 +41,9 @@ Start a NEW GAME or CONTINUE with the flag, then ride (M, M, PLACES) or walk. Ev
 
 | Try | URL tail | Ride to |
 |---|---|---|
-| **The rink, under the lights on a break day.** In the snow the ride lands at the rink's east bank, facing it. Skaters go round counter-clockwise; teens stay into the evening. | `&date=2026-12-23&hour=16.6` | Peaceful Valley Park |
+| **The rink, under the lights on a break day.** The ride lands where the public game lands it (855,1014, on the Field Street walk); the rink is a short walk west and a little south, about ten cells, and is not in view from the landing. A at the landing tells you what's down the path. Skaters go round counter-clockwise; teens stay into the evening. | `&date=2026-12-23&hour=16.6` | Peaceful Valley Park |
 | **The sled hill after lunch on a Saturday.** The ride lands at the foot of the hill, facing up it. Kids climb and ride down; a kid the game already puts on the hill has a sled beside them. | `&date=2026-12-19&hour=13.6` | Railway Activity Park |
-| **Ice fishing on a Saturday.** A man on a bucket and a dad with his kid are out by their holes and tip-ups. The flags pop up now and then. Press A at the shore. | `&date=2026-12-19&hour=13.5` | Antigo Lake |
+| **Ice fishing on a Saturday.** In the morning an older man on a bucket and a dad are out by their holes and tip-ups; after lunch (from 12:45) the dad's kid comes out to the third hole and the older man has gone in. The flags pop up now and then. Press A at the shore. | `&date=2026-12-19&hour=11.5` / `&hour=13.5` | Antigo Lake |
 | ...the holes left after they've gone in (skinned over grey) | `&date=2026-12-19&hour=16.2` | Antigo Lake |
 | **The hospital's shift change.** The day shift walks out to the lot after seven and stands a minute by the door first. | `&date=2026-12-19&hour=19.1` | Aspirus Langlade Hospital |
 | ...and the morning one: the day shift in, with lunch bags | `&date=2026-12-16&hour=6.75` | Aspirus Langlade Hospital |
@@ -50,6 +51,7 @@ Start a NEW GAME or CONTINUE with the flag, then ride (M, M, PLACES) or walk. Ev
 | **A dog's loop at the same minute every day** (this one round Lake Park) | `&date=2026-12-16&hour=7.4` | Lake Park |
 | **Schools locked at night on Christmas Eve.** Walk to the door and press A. | `&date=2026-12-24&hour=21` | West Elementary School (any K-12 school) |
 | ...locked on a Saturday, and locked for the break | `&date=2026-12-19&hour=11` / `&date=2026-12-23&hour=11` | any school |
+| **The drift door: North Elementary on a break night.** Every window is lit the same gold, breathing slowly, all at once, with nobody inside. Walk up into the door: "Leave it" comes first; "Read the paper" shows the posted break dates and the windows go dark one classroom at a time. Not on a school night, not on Christmas Eve or Christmas Day. | `&date=2026-12-23&hour=19` | North Elementary School |
 | **A look at each empty ride point:** press A facing open ground where the ride sets you down | any hour | Remington Lake, City Park West, City Park East, Northern Natural Area, Antigo Lake, Lake Park, Hudson Park, Third Ward Park, Seventh Avenue Park, Peaceful Valley Park, Railway Activity Park |
 
 Console helpers:
@@ -60,6 +62,7 @@ Console helpers:
 - `.hosp()`: the hospital's door cell and lot.
 - `.lookLines(name)`: a place's look as it would read now.
 - `.K`: every knob below.
+- `.door.drift()`: whether North Elementary's drift is lit now.
 
 ## 1. Who is really there, and when
 
@@ -129,7 +132,7 @@ Each look has three lines: what the place is, what it's like **right now** (from
 - **Remington Lake:** "Snow lies flat on the ice, and on the walkway out to it." / the hour / "The DNR doesn't measure anybody's ice. Ask at a bait shop, it says, and no ice is ever 100% safe." After dark: "don't go out on ice at night."
 - **Antigo Lake** (facing the ice, this now comes before the water's own line in the snow season): "Before it was a city lake it was Kellogg's Pond, after the mill the Kelloggs bought in 1883." / who's on the ice now, or the old holes / "People fish it through the ice: northern pike, perch, crappies. In the 1950s and 60s there was a big rink out here, with a warming house, lights and music."
 - **Lake Park:** "on the shore of Antigo Lake." / now / "Youth hockey in Antigo got its start on an old outdoor rink here at Lake Park, the county's news said in 2015." (Or the snowman, when one is up.)
-- **Peaceful Valley Park:** "The city floods the rinks here in winter, and they're free, any age." / the skaters, or the lights on with nobody under them / "The warming house is on Field Street, heated, lit for evening skating. Over Christmas break there's always a pick-up game."
+- **Peaceful Valley Park:** "The city floods the rinks here in winter, and they're free, any age." / the skaters, or the lights on with nobody under them (counted at the rink; from the ride's landing it begins "Down the path to the west, ...") / "The warming house is on Field Street, heated, lit for evening skating. Over Christmas break there's always a pick-up game."
 - **Railway Activity Park:** "The sled hill off First Avenue. It's lit from dusk to 8:30 when it's open." / now / "The railings up the side went in in 2018, after a crew picked the rocks off the hill and dug the post holes. The skate park's ramps are under snow till spring."
 - **Northern Natural Area:** "Snow in the grass, and the woods standing at the back of it, bare." / now / "About three-quarters of Langlade County is forest: 419,690 acres of it, the county's development people count."
 - **Seventh Avenue Park:** "beside West Elementary." / at the bell: "Half of West is coming across here, and half of that is lying down in it." / the way home for half the school, or the swings still on a day off.
@@ -155,6 +158,8 @@ Measured with `/tmp/r25/wb/scripts/census2.js` against this checkout (port 8814)
 - one sample per slot.
 
 One sample is noisy, so read the rows, not single cells.
+
+**Note after judging:** these counts were taken when the Peaceful Valley ride still landed at the rink's bank. The ride now keeps its public landing (855,1014), where the rink is out of view, so the Peaceful Valley column overstates what that landing shows now. It was not re-run.
 
 **Public game (no flag):**
 
@@ -267,9 +272,17 @@ The locked doors and the looks are listed in sections 2 and 3.
 - whether the schools are locked now (`schoolLocked()`);
 - who is on the ice (`onIce()`);
 - a park's snowman (`snowman(name)`);
-- whether it's shift change (`shiftChange()`).
+- whether it's shift change (`shiftChange()`);
+- whether North Elementary's drift is lit (`drift()`).
 
-The locked school at night, the snowman turned to face a window, and the one nurse standing by the door at 7:05 are each a still place a story could stand in. Nothing here runs a drift or a fight.
+The locked school at night, the snowman turned to face a window, and the one nurse standing by the door at 7:05 are each a still place a story could stand in.
+
+**One small drift door** (folded in from the other World draft of round 25, r25-world-a's `driftOn`/`setDoor`, about r25-world-a.js:1637-1650). On a break night (Dec 23 to Jan 1 by r19-world-a's calendar, weekdays only, 4:30 to 10 pm, after dark), but never on Christmas Eve or Christmas Day, every window of North Elementary is lit the same gold and breathes slowly, all at once. No real building does that, and nobody is inside. Walk up into the door:
+- "North Elementary. Locked. Every window is lit, the same gold all the way down the hall, and nobody is inside." / "There's a paper taped to the glass."
+- **Leave it** comes first, so mashing A leaves it lit.
+- **Read the paper**: "WINTER BREAK. NO SCHOOL DEC 23 TO JAN 1. OFFICE CLOSED." / "The windows go dark, one classroom at a time, down the hall. Just the night light by the office." The posted dates, the plain outer fact, put it out for the rest of that night. After that the door gives the ordinary locked-for-the-break lines.
+
+Nothing is saved: a new page load lights it again. It is drawn in code over the game's own window rectangles (`SKY.lit`), only within 60 cells of the school. It runs no fight; what a story does at the door is Christian's.
 
 ## 7. Sources (all from the docs and the repo; no web this round)
 
@@ -299,7 +312,7 @@ The locked school at night, the snowman turned to face a window, and the one nur
 
 ## 8. Unverified (norms, guesses, or placed by eye)
 
-- **Shift change at 7 and 7**, and nights for 45% of the hospital people off by day (a norm, not an Antigo fact). Which lot the staff use. Lunch bags.
+- **Shift change at 7 am and 7 pm**, and nights for 45% of the hospital people off by day (a norm, not an Antigo fact). Which lot the staff use. Lunch bags.
 - **School building hours** (7:15 to 4:30) and the **winter break** (Dec 23 to Jan 1, r19-world-a's norm). Whether school playgrounds are open on days off.
 - **First light and dark** (7:45 am, 4:20 to 4:35 pm), carried from r19-world-a and r23-world-b and not looked up this round (no web).
 - **The rink's place and shape** in Peaceful Valley (the round 4 World draft placed it on open lawn; the real layout of the rinks is unverified), its **lights' hours** (drawn lit from dusk to 9 pm, a stand-in for the posted hours), and whether the rinks are flooded and open this season.
@@ -311,11 +324,30 @@ The locked school at night, the snowman turned to face a window, and the one nur
 - **The 2018 railings**: the Daily Journal's details ("buckets", "by hand") are left out because only the rival draft of round 18 read them. The county article is cited for rocks, post holes and railings.
 - **The snowman, the paper snowflake, the mitten, the mop bucket, the swings' seat**: invented details, plausible and harmless, all stand-ins.
 - **"Fat tires"** in December: an invented cyclist.
+- **The big rink on Antigo Lake in the 1950s and 60s** (warming house, lights, music): carried from the round 11 World draft's sources; I did not read the article this round.
+- **The posted break dates** on North Elementary's door (Dec 23 to Jan 1) are r19-world-a's norm, not the district's calendar.
+- **The rinks repeat an unapproved earlier draft's placement.** Peaceful Valley's rink here sits where r4-world-north (the round 4 World draft) put it. That placement was never approved and still waits on Christian; this draft does not make it any more settled. If he places the rinks elsewhere, `K.rink` is the one knob to move.
 - **Who goes where:** the kids' odds (10 to 45%), the walks (90, 150 and 170 cells) and the dogs' minutes are tuning choices, set to the game's one-in-ten scale.
+
+## Fixed after judging
+
+From the round 25 judges' notes (`/tmp/r25/judges.md`, World section):
+1. **The ice look no longer names someone who isn't there.** The sentence is built from who is on the ice now (`onIce()`): the older man on a bucket is named only between his own hours; a dad and his kid alone read "a dad and his kid by their holes, tip-ups set." Checked on Dec 23 at 13:00 (dad and kid), Dec 23 at 11:00 and Dec 19 at 11:30 (the older man and the dad: "two people by their holes"), and a school-day morning with nobody out.
+2. **Park stayers open with their own line only.** In the snow season, a park's own person (a stayer, in their park) no longer opens with the public role hello ("Wanna know something? You're on 2nd Avenue.") before the December line; the December line replaces it, under a plain label of its own: Kid, Teen, Cyclist or Neighbor (as r23-world-b did). A teen on Third Ward Park on Dec 23 now says only "Teen: No school till next year. That's a joke. It's like a week and a half."
+3. **Peaceful Valley's ride is left alone.** The ride lands where the public game lands it (855,1014), because r25-story-a also redirects that ride and only one draft may. The rink stays where it was; from the landing it is out of view (about ten cells west and a little south), so the look there now says "Down the path to the west, ..." and counts the skaters at the rink itself, so it is true from either place. At the rink, the look reads as before. The Railway Activity Park redirect (the foot of the sled hill) stays.
+4. **Unverified facts carried to the proposal** (section 8): the 7 am and 7 pm shift change and the lot; the rink's place, its lights' hours and this season's flooding; the Lake Park youth hockey line; the 1950s and 60s rink on Antigo Lake; first light and dark; school building hours; the posted break dates. Section 8 also notes, for Christian, that the rinks repeat r4-world-north's unapproved placement.
+5. **A small drift door**, folded in from the other World draft of round 25 (r25-world-a): North Elementary's break-night gold, "Leave it" first, the posted dates put it out (section 6).
 
 ## Tests
 
-Run with Node Playwright against this checkout on port 8814. Scripts: `/tmp/r25/wb/scripts/final.js`, `save2.js`, `census2.js`.
+**After judging** (Node Playwright, port 8825; scripts in `/tmp/r25/wb2/`: `world.js`, `extra.js`, `pv.js`, `save.js`; screenshots in `/tmp/r25/wb2/shots/`):
+- **Errors:** 0 page errors and 0 console errors at 1280×800 and 390×844 (hasTouch, isMobile) with the flag on Dec 16 at 15.6 and 19.1, Dec 23 at 13 and 19, and Christmas Eve at 21 (every ride point, schools and the hospital, with a real Z look and arrow-key door walks), and without the flag at the same five moments. `DRAFT_R25_WORLD_B.err` stayed empty.
+- **Without the flag:** `DRAFT_R25_WORLD_B` is undefined; Peaceful Valley lands at 855,1014 and North Elementary opens as before.
+- **With the flag:** Peaceful Valley also lands at 855,1014.
+- **Saves:** a save made without the flag at 855,1014, 842,1022, 863,775 and 1053,929 CONTINUEs with the flag to the same cell at both sizes; the save is unchanged apart from the game's own `seenCtl` once.
+- **The drift door** (Dec 23 at 19, both sizes): lit on arrival; mashing A at the door goes line, question, closed, and the drift stays lit; choosing "Read the paper" shows the dates and puts it out, and the door then gives the ordinary break lines. No drift on Dec 16 at 19.1 or on Christmas Eve at 21.
+
+**Before judging.** Run with Node Playwright against this checkout on port 8814. Scripts: `/tmp/r25/wb/scripts/final.js`, `save2.js`, `census2.js`.
 - **Errors:** 0 page errors and 0 console errors at 1280×800 and at 390×844 (hasTouch, isMobile), with and without the flag, over five moments: the rink, the ice, the hospital, a locked school and the hill. Each was reached by a real M, M, PLACES, Z ride and a Z look.
 - **Without the flag:** the file is not requested (`DRAFT_R25_WORLD_B` is undefined). Rides land where they always did (Peaceful Valley 855,1014; Railway Activity Park 684,838). Antigo Lake gives the water's own line, and schools open as before.
 - **Saves:** a save made without the flag at 855,1014, 842,1022 (on the rink's cells) and 1053,929 (the hospital door) continues to the same cell with the flag, at both sizes. The only save key that changes on CONTINUE is the game's own `seenCtl`, and it changes the same way with or without the flag.
@@ -324,6 +356,7 @@ Run with Node Playwright against this checkout on port 8814. Scripts: `/tmp/r25/
 ## 9. Not built
 
 - No new art files, and no art from ChatGPT (no browser this round).
+- The rival's tip-up flags that spring up and its red shack (the judges' second fold-in choice) were not folded in.
 - No walking on the ice for the player. The anglers can't be talked to; A from the shore tells you who's there.
 - Hudson Park has no sourced fact (none in the docs), only its "right now" line and the snowman.
 - The census script's measure B (whole-town person-minutes) was not re-run for this draft.

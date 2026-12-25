@@ -22,6 +22,8 @@
 //   6. SCHOOLS LOCKED after hours, on weekends and on the winter break. The door says so, and what you see through it.
 //   7. A SOURCED LOOK at each ride point outside downtown that had none (A, facing nothing in particular): what the
 //      place is, what's there in December, and what it's like right now.
+//   8. ONE SMALL DRIFT DOOR (folded in from the other World draft of round 25, r25-world-a): on a break night North
+//      Elementary's windows all breathe the same gold; "Leave it" comes first, and reading the posted dates puts it out.
 //  Built on the live routines (js/core/tfroutine.js, RT) and the public living town (r19-world-a) without editing
 //  either; each townie's day is r19-world-a's, with this draft's outings added only where the day is free, and handed to
 //  RT through the same cache it already reads (n._pl), as r23-world-b did. The sled and its drawing are folded in from
@@ -1299,11 +1301,19 @@ const DRAFT_R25_WORLD_B = (() => {
       note(e);
     }
     PEND = m;
-    PENDR = !!(m && n && n.rw); // a walker's line replaces the spot's (they're not from round here); a stayer's follows it
+    let stayer = false;
+    try {
+      stayer = !!(m && n && !n.rw && !n.tw && !stateOf(n)); // a park's own person, in the snow, in their park (stayerLine)
+    } catch (e) {
+      note(e);
+    }
+    // a walker's line replaces the spot's (they're not from round here); so does a stayer's in the snow season: the
+    // public role hello ("You're on 2nd Avenue") doesn't fit a kid on the sled hill (judges, rounds 23 and 25)
+    PENDR = !!(m && n && (n.rw || stayer));
     try {
       const o = n && stateOf(n),
         a = m ? tfLook(n).age : '';
-      PENDN = o && /^(day|night)/.test(o.r25) ? 'Nurse' : a === 'kid' ? 'Kid' : a === 'teen' ? 'Teen' : o && o.r25 === 'dog' ? 'Dog Walker' : null;
+      PENDN = o && /^(day|night)/.test(o.r25) ? 'Nurse' : a === 'kid' ? 'Kid' : a === 'teen' ? 'Teen' : o && o.r25 === 'dog' ? 'Dog Walker' : stayer ? (n.fl === 9 ? 'Cyclist' : 'Neighbor') : null;
     } catch (e) {
       PENDN = null;
     }
@@ -1373,12 +1383,100 @@ const DRAFT_R25_WORLD_B = (() => {
     if (!go || typeof go !== 'function' || !installed) return go;
     try {
       const b = schoolAt(x, y);
-      if (b && !schoolOpen()) return () => say(lockedLines(b));
+      if (b && !schoolOpen()) return driftAt(b) ? () => driftDoor() : () => say(lockedLines(b));
     } catch (e) {
       note(e);
     }
     return go;
   });
+
+  // ------------------------------------------------------------------ a drift at North Elementary (Daimon's small door)
+  // Folded in from the other World draft of round 25 (r25-world-a's driftOn/setDoor): on a break night, not Christmas Eve
+  // or Christmas Day, every window of North Elementary is lit the same gold and breathes slowly, all at once (no real
+  // building does that), with nobody inside. At the door "Leave it" comes first; reading the paper taped to the glass
+  // (the posted break dates) puts it out, one classroom at a time, for the rest of that night. Nothing is saved.
+  const NORTH_AT = [861, 768];
+  let outDay = -1,
+    outAt = 0;
+  const isNorth = b => !!(b && /^North Elementary/i.test(b.name || ''));
+  function driftOn() {
+    const h = hr();
+    return installed && outDay !== RT.day && snowy() && breakDay() && !isEve() && !isDay() && h >= 16.5 && h < 22 && (h >= K.sunDown || h < K.sunUp);
+  }
+  const driftAt = b => isNorth(b) && driftOn();
+  function driftDoor() {
+    say([['', 'North Elementary. Locked. Every window is lit, the same gold all the way down the hall, and nobody is inside.']], () => // (Stand-in.)
+      ask("There's a paper taped to the glass.", [ // (Stand-in.)
+        { t: 'Leave it', f: () => {} },
+        {
+          t: 'Read the paper',
+          f: () => {
+            outDay = RT.day;
+            outAt = typeof frame === 'number' ? frame : 0;
+            say([
+              ['', 'WINTER BREAK. NO SCHOOL DEC 23 TO JAN 1. OFFICE CLOSED.'], // (Stand-in: the district's own calendar decides the dates.)
+              ['', 'The windows go dark, one classroom at a time, down the hall. Just the night light by the office.'], // (Stand-in.)
+            ]);
+          },
+        },
+      ])
+    );
+  }
+  let NBLD = null;
+  const northBlds = () => NBLD || (NBLD = (typeof BLD !== 'undefined' ? BLD : []).filter(isNorth));
+  function northOfRect(X, Y) {
+    for (const b of northBlds()) if (X >= b.pxMin * T - 2 && X <= b.pxMax * T + 2 && Y >= b.pyMin * T - 140 && Y <= b.pyMax * T + 4) return b;
+    return null;
+  }
+  if (typeof drawNight === 'function')
+    extend('drawNight', function (next) {
+      let mine = [],
+        sc = 1;
+      const gold = driftOn(),
+        out = outDay === RT.day;
+      try {
+        if ((gold || out) && mode === 'walk' && typeof SKY !== 'undefined' && SKY.d > 0.15 && G && dist([G.x, G.y], NORTH_AT) < 60) {
+          sc = ctx.canvas.width / SW;
+          const rest = [];
+          for (const r of SKY.lit) {
+            const X = r[0] / sc + camX * T + r[2] / sc / 2,
+              Y = r[1] / sc + camY * T + r[3] / sc / 2;
+            const b = northOfRect(X, Y);
+            if (b) mine.push([r, b, X]);
+            else rest.push(r);
+          }
+          SKY.lit.length = 0;
+          SKY.lit.push(...rest);
+        }
+      } catch (e) {
+        note(e);
+        mine = [];
+      }
+      const d = typeof SKY !== 'undefined' ? SKY.d : 0;
+      next();
+      try {
+        if (!mine.length) return;
+        mine.sort((p, q) => p[2] - q[2]);
+        const since = typeof frame === 'number' ? frame - outAt : 999;
+        ctx.save();
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        ctx.scale(sc, sc);
+        ctx.globalCompositeOperation = 'lighter';
+        ctx.globalAlpha = Math.min(1, (d - 0.15) / 0.4);
+        const breathe = 'rgba(255,206,96,' + (0.72 + 0.26 * (0.5 + 0.5 * Math.sin((typeof frame === 'number' ? frame : 0) / 50))).toFixed(2) + ')';
+        mine.forEach(([r], i) => {
+          const night = i === 0; // the night light by the office
+          const lit = gold || (out && since < 24 * (mine.length - i)); // put out one classroom at a time, far end last
+          if (!lit && !night) return;
+          ctx.fillStyle = lit ? breathe : 'rgba(150,170,200,.35)';
+          ctx.fillRect(r[0] / sc, r[1] / sc, r[2] / sc, r[3] / sc);
+          if (lit) ctx.drawImage(glowImg(22, 'rgba(255,206,96,A)'), r[0] / sc + r[2] / sc / 2 - 22, r[1] / sc + r[3] / sc - 6);
+        });
+        ctx.restore();
+      } catch (e) {
+        note(e);
+      }
+    });
 
   // ------------------------------------------------------------------ a look at each ride point (A, facing nothing else)
   // name -> where the ride sets you down (mapplus.js rideTo, measured), how near counts, and the lines
@@ -1437,10 +1535,13 @@ const DRAFT_R25_WORLD_B = (() => {
       case 'Antigo Lake': {
         const on = onIce();
         const today = iceToday().filter(p => h >= p.a);
+        // built from who is out there now: the older man is named only while he's on the ice (judges, round 25)
+        const kidOut = on.some(p => p.who === 'kid'),
+          oldOut = on.some(p => p.who === 'old');
         const ice = dark
           ? 'Nobody on the ice after dark. Out where the holes were, the snow\'s already drifting into them.' // (Stand-in.)
           : on.length >= 2
-            ? 'Out on the ice: ' + (on.some(p => p.who === 'kid') ? 'a dad and his kid by their holes, and an older man on a bucket, tip-ups set, the orange flags down.' : 'two people by their holes, tip-ups set, the orange flags down. Waiting is most of it.') // (Stand-in.)
+            ? 'Out on the ice: ' + (kidOut ? (oldOut ? 'a dad and his kid by their holes, and an older man on a bucket, tip-ups set, the orange flags down.' : 'a dad and his kid by their holes, tip-ups set.') : 'two people by their holes, tip-ups set, the orange flags down. Waiting is most of it.') // (Stand-in.)
             : on.length === 1
               ? 'One man out on the ice by his holes, on a bucket, a tip-up beside him. He hasn\'t moved since you got here.' // (Stand-in.)
               : today.length
@@ -1455,10 +1556,16 @@ const DRAFT_R25_WORLD_B = (() => {
       case 'Lake Park':
         return [['', 'Lake Park, on the shore of Antigo Lake.'], ['', now()], man || ['', 'Youth hockey in Antigo got its start on an old outdoor rink here at Lake Park, the county\'s news said in 2015.']]; // (Stand-in.)
       case 'Peaceful Valley Park': {
-        const sk = who.filter(n => n.rw && n.rt && n.rt.r25 === 'rink').length;
+        // from the ride's landing (the public cell) the rink is a short walk west, out of view; at the rink it's right here.
+        // The skaters are counted at the rink itself, so the line is true from either place.
+        const rc = [Math.round((K.rink.x0 + K.rink.x1) / 2), Math.round((K.rink.y0 + K.rink.y1) / 2)],
+          sk = peopleNear(rc, 6).filter(n => n.rw && n.rt && n.rt.r25 === 'rink').length;
+        const away = typeof G !== 'undefined' && G && dist([G.x, G.y], rc) > 8,
+          there = away ? 'Down the path to the west, the' : 'The', // (Stand-in.)
+          there2 = away ? 'Down the path to the west, skaters' : 'Skaters'; // (Stand-in.)
         return [
           ['', 'Peaceful Valley. The city floods the rinks here in winter, and they\'re free, any age.'], // (Stand-in.)
-          ['', dark ? (h < 21 ? (sk ? 'The rink lights are on. ' + (sk > 1 ? 'A few skaters going round, the same way round, nobody saying so.' : 'One skater going round under them, slow, like the rink is theirs.') : 'The rink lights are on, and nobody under them. Somebody will come.') : 'Lights off. The ice is a grey sheet in the dark.') : sk ? 'Skaters going round, the same way round, nobody saying so.' : now()], // (Stand-in.)
+          ['', dark ? (h < 21 ? (sk ? there + ' rink lights are on. ' + (sk > 1 ? 'A few skaters going round, the same way round, nobody saying so.' : 'One skater going round under them, slow, like the rink is theirs.') : there + ' rink lights are on, and nobody under them. Somebody will come.') : there + ' rink lights are off. The ice is a grey sheet in the dark.') : sk ? there2 + ' going round, the same way round, nobody saying so.' : now()], // (Stand-in.)
           ['', 'The warming house is on Field Street, heated, lit for evening skating. Over Christmas break there\'s always a pick-up game.'], // (Stand-in.)
         ];
       }
@@ -1534,16 +1641,17 @@ const DRAFT_R25_WORLD_B = (() => {
     return r;
   });
 
-  // ------------------------------------------------------------------ two rides that land beside what's there in winter
-  // Peaceful Valley's ride set you on the Field Street walk, the rink out of view; the Railway Activity Park ride on the
-  // lawn below the hill, the hill out of view. In the snow season, under the flag, they land beside the rink (facing it)
-  // and at the foot of the sled hill (facing up it). Nothing is saved but where you stand, as with any ride.
+  // ------------------------------------------------------------------ one ride that lands beside what's there in winter
+  // The Railway Activity Park ride set you on the lawn below the hill, the hill out of view. In the snow season, under the
+  // flag, it lands at the foot of the sled hill (facing up it). Nothing is saved but where you stand, as with any ride.
+  // Peaceful Valley's ride keeps its public landing (855,1014): another draft redirects it, and only one may.
   if (typeof rideTo === 'function')
     extend('rideTo', function (next, p) {
       const r = next(p);
       try {
         if (!installed || !snowy() || !p || typeof G === 'undefined' || !G) return r;
-        const to = p.name === 'Peaceful Valley Park' ? [[K.rink.x1 + 1, Math.round((K.rink.y0 + K.rink.y1) / 2)], 'left'] : p.name === 'Railway Activity Park' ? [[K.hillFoot[0] - 2, K.hillFoot[1] + 4], 'up'] : null;
+        // Peaceful Valley's ride is left as the public game has it (a story draft lands there too; judges, round 25)
+        const to = p.name === 'Railway Activity Park' ? [[K.hillFoot[0] - 2, K.hillFoot[1] + 4], 'up'] : null;
         if (to) {
           const [[x, y], dir] = to;
           if (!solidM(x, y)) {
@@ -1562,6 +1670,7 @@ const DRAFT_R25_WORLD_B = (() => {
   // ------------------------------------------------------------------ a door for the Stories side (Daimon is the hinge)
   // The places a story can use, and what each holds right now; nothing here runs a drift or a fight.
   D.door = {
+    drift: () => driftOn(), // North Elementary lit gold on a break night (folded in from r25-world-a)
     places: () => Object.keys(LOOKS),
     schoolLocked: () => !schoolOpen(),
     onIce,
