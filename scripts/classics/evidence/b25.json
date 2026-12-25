@@ -13,7 +13,13 @@
     "https://gutenberg.pglaf.org/3/35/35-0.txt",
     "https://www.gutenberg.org/ebooks/35"
    ],
-   "change": null
+   "change": null,
+   "other": {
+    "text": "The Eloi are not only a warning. Weena is loving and loyal, and she gives the Traveller two flowers, which stand for hope at the end. Her tenderness is among the best things he finds in the future, so a gentle life of play is not shown as worthless.",
+    "src": [
+     "https://www.encyclopedia.com/arts/educational-magazines/time-machine"
+    ]
+   }
   }
  ],
  "the-war-of-the-worlds": [
@@ -34,6 +40,12 @@
     "stance": "Affirmed",
     "strength": 5,
     "note": "The explanation is evolutionary, but the same sentence credits 'God, in his wisdom' and the narrator prays sincerely, so a strong naturalist worldview is overstated."
+   },
+   "other": {
+    "text": "The last chapter does not sound purely natural. The narrator says that “in the larger design of the universe” the invasion may have done people some good. A design hints at purpose, and nature alone has none.",
+    "src": [
+     "https://standardebooks.org/ebooks/h-g-wells/the-war-of-the-worlds/text/chapter-2-10"
+    ]
    }
   },
   {
@@ -49,7 +61,34 @@
     "https://gutenberg.pglaf.org/3/36/36-0.txt",
     "https://www.gutenberg.org/ebooks/36"
    ],
-   "change": null
+   "change": null,
+   "other": {
+    "text": "Scholar S. D. Pitman finds the old ranking of peoples still at work in the book. The narrator more than once compares people to animals of lower intelligence, and Pitman says a “social evolutionist viewpoint manifests itself.” So the book may share some of the thinking it questions.",
+    "src": [
+     "https://journals.uvic.ca/index.php/albatross/article/view/18175/8478"
+    ]
+   }
+  },
+  {
+   "lens": "Collectivism/authoritarianism",
+   "stance": "Critiqued",
+   "strength": 4,
+   "why": "An artilleryman plans a new underground society where everyone who joins must obey orders and the weak “have to die.” The narrator is won over for a while, then feels like a traitor to humankind and leaves this “undisciplined dreamer.”",
+   "basis": "plot",
+   "where": "Book II, ch. VII (The Man on Putney Hill)",
+   "quote": "Those who stop obey orders.",
+   "quote_where": "Book II, ch. VII (the artilleryman)",
+   "src": [
+    "https://standardebooks.org/ebooks/h-g-wells/the-war-of-the-worlds/text/chapter-2-7"
+   ],
+   "change": null,
+   "other": {
+    "text": "The narrator does not argue against the plan. At first the narrator “could find nothing to bring against this man's reasoning,” and leaves because the man is lazy and undisciplined. The last chapter even praises the idea of “the commonweal of mankind,” which puts the whole before the parts.",
+    "src": [
+     "https://standardebooks.org/ebooks/h-g-wells/the-war-of-the-worlds/text/chapter-2-7",
+     "https://standardebooks.org/ebooks/h-g-wells/the-war-of-the-worlds/text/chapter-2-10"
+    ]
+   }
   }
  ],
  "around-the-world-in-eighty-days": [
@@ -66,7 +105,13 @@
     "https://gutenberg.pglaf.org/1/0/103/103-0.txt",
     "https://www.gutenberg.org/ebooks/103"
    ],
-   "change": null
+   "change": null,
+   "other": {
+    "text": "Good character isn't the whole of why Fogg wins. He is saved by a day he gained without noticing, and readers have long complained that so exact a man should have planned for it. He also bribes one ship's crew to arrive early.",
+    "src": [
+     "https://en.wikipedia.org/wiki/Around_the_World_in_Eighty_Days"
+    ]
+   }
   },
   {
    "lens": "Duty ethics (deontology)",
@@ -81,7 +126,13 @@
     "https://gutenberg.pglaf.org/1/0/103/103-0.txt",
     "https://www.gutenberg.org/ebooks/103"
    ],
-   "change": null
+   "change": null,
+   "other": {
+    "text": "Fogg keeps his word to the men he bet with, but he is less strict about other people's rights. On the Henrietta, which is bound for Bordeaux, he stages a mutiny to make the ship go to Liverpool. That looks more like the end excusing the means.",
+    "src": [
+     "https://en.wikipedia.org/wiki/Around_the_World_in_Eighty_Days"
+    ]
+   }
   }
  ],
  "kidnapped": [
@@ -98,7 +149,13 @@
     "https://gutenberg.pglaf.org/4/2/421/421-0.txt",
     "https://www.gutenberg.org/ebooks/421"
    ],
-   "change": null
+   "change": null,
+   "other": {
+    "text": "David’s own conduct is not so clear-cut. Course Hero points out that he opposes murder and yet kills some of the ship’s crew. It says that doing what is right is “a choice that each man must make for himself,” so the book may leave honor open more than teach one good character.",
+    "src": [
+     "https://www.coursehero.com/lit/Kidnapped/themes/"
+    ]
+   }
   },
   {
    "lens": "Christian",
@@ -113,7 +170,33 @@
     "https://gutenberg.pglaf.org/4/2/421/421-0.txt",
     "https://www.gutenberg.org/ebooks/421"
    ],
-   "change": null
+   "change": null,
+   "other": {
+    "text": "The book’s most loved character lives by another code. Critic Leslie Fiedler described Alan as “a rebel, a deserter, perhaps a murderer” and “without a shred of Christian morality.” David stays his friend anyway, so loyalty may matter more to the story than faith does.",
+    "src": [
+     "https://en.wikipedia.org/wiki/Kidnapped_(novel)"
+    ]
+   }
+  },
+  {
+   "lens": "Might makes right",
+   "stance": "Critiqued",
+   "strength": 3,
+   "why": "Stronger people prey on weaker ones, and the book sides against them. Ebenezer pays to have David carried off, and Mr. Shuan beats the cabin boy Ransome to death. The crew’s attack on Alan fails, and David wins back his due by pressing his uncle to settle.",
+   "basis": "plot",
+   "where": "Aboard the brig Covenant, and the final settlement with Ebenezer",
+   "src": [
+    "https://www.ebsco.com/research-starters/literature-and-writing/kidnapped-robert-louis-stevenson",
+    "https://en.wikipedia.org/wiki/Kidnapped_(novel)"
+   ],
+   "change": null,
+   "other": {
+    "text": "We found no critic who says the book favors rule by the strong. But strength is what saves David and Alan on the ship. They hold off the whole crew and kill several men, and Alan’s skill in the fight is a large part of what makes him so exciting to read about.",
+    "src": [
+     "https://www.ebsco.com/research-starters/literature-and-writing/kidnapped-robert-louis-stevenson",
+     "https://en.wikipedia.org/wiki/Kidnapped_(novel)"
+    ]
+   }
   }
  ],
  "the-prince-and-the-pauper": [
@@ -147,7 +230,13 @@
     "https://gutenberg.pglaf.org/1/8/3/1837/1837-0.txt",
     "https://www.gutenberg.org/ebooks/1837"
    ],
-   "change": null
+   "change": null,
+   "other": {
+    "text": "The happy ending comes from a good king and not from the people having a say. Edward gets his crown back, Miles is made an earl with a family right to sit in the king’s presence, and Tom lives as the “King’s Ward.” The ranks stay in place, with a kinder boy at the top.",
+    "src": [
+     "https://en.wikipedia.org/wiki/The_Prince_and_the_Pauper"
+    ]
+   }
   },
   {
    "lens": "Might makes right",
@@ -162,7 +251,149 @@
     "https://gutenberg.pglaf.org/1/8/3/1837/1837-0.txt",
     "https://www.gutenberg.org/ebooks/1837"
    ],
-   "change": null
+   "change": null,
+   "other": {
+    "text": "We found no critic who disputes this. Still, wrongs are put right only when Edward has royal power again. His word makes Miles an earl and Tom the King’s Ward. A reader could say the book minds cruel power, yet still counts on one powerful person to fix things.",
+    "src": [
+     "https://en.wikipedia.org/wiki/The_Prince_and_the_Pauper"
+    ]
+   }
+  },
+  {
+   "lens": "Classical virtue ethics",
+   "stance": "Affirmed",
+   "strength": 4,
+   "why": "Tom denies knowing his own mother during the royal procession and feels guilty at once. At the coronation he tells everyone that Edward is the true king. Edward learns compassion by suffering beside the poor, and he rules with mercy.",
+   "basis": "plot",
+   "where": "The procession to Westminster Abbey, the coronation, and the Conclusion on Edward’s reign",
+   "src": [
+    "https://supersummary.com/the-prince-and-the-pauper/summary",
+    "https://www.litcharts.com/lit/the-prince-and-the-pauper/themes/justice"
+   ],
+   "change": null,
+   "other": {
+    "text": "The book may be saying that life shapes people more than effort does. LitCharts notes Twain’s belief that home life and social status form character more than birth. Edward becomes merciful because he is thrown in among the poor, not because he set out to be a better boy.",
+    "src": [
+     "https://www.litcharts.com/lit/the-prince-and-the-pauper/themes",
+     "https://www.litcharts.com/lit/the-prince-and-the-pauper/themes/justice"
+    ]
+   }
+  }
+ ],
+ "the-hound-of-the-baskervilles": [
+  {
+   "lens": "Secular humanism",
+   "stance": "Affirmed",
+   "strength": 4,
+   "why": "Holmes brushes off the legend of the hound as a fairy tale and looks for a human cause. He finds one: a savage dog painted with phosphorus by a man after an inheritance. Careful reasoning, not fear, solves the case.",
+   "basis": "plot",
+   "where": "Holmes’s first response to the legend, and the unmasking of Stapleton at the end",
+   "src": [
+    "https://en.wikipedia.org/wiki/The_Hound_of_the_Baskervilles"
+   ],
+   "change": null,
+   "other": {
+    "text": "Trusting evidence in a murder case is not the same as saying life has no need of God. Holmes rules out a ghostly dog, and that is all the solution settles. The book can be enjoyed as a detective story that favors clear thinking without taking any side on faith.",
+    "src": [
+     "https://en.wikipedia.org/wiki/The_Hound_of_the_Baskervilles"
+    ]
+   }
+  },
+  {
+   "lens": "Pagan/occult",
+   "stance": "Critiqued",
+   "strength": 4,
+   "why": "The family curse turns out to be a trick. The glowing hound is a real dog painted with phosphorus to look diabolical, and the man behind it uses the old legend to frighten and kill.",
+   "basis": "plot",
+   "where": "The killing of the hound on the foggy moor, and Holmes’s explanation afterward",
+   "src": [
+    "https://en.wikipedia.org/wiki/The_Hound_of_the_Baskervilles"
+   ],
+   "change": null,
+   "other": {
+    "text": "The spooky mood may outlast the solution. Critic Janice M. Allan says the story begins and ends in London to “delimit the uncanny world associated with the Gothic landscape of the moors,” and that this works only partly. The legend is explained, but the dread is much of the fun.",
+    "src": [
+     "https://en.wikipedia.org/wiki/The_Hound_of_the_Baskervilles"
+    ]
+   }
+  },
+  {
+   "lens": "Classical virtue ethics",
+   "stance": "Affirmed",
+   "strength": 4,
+   "why": "When the hound rushes at Sir Henry, Holmes runs after it and shoots it as it pounces. Beryl Stapleton, found tied up and beaten, asks first whether Sir Henry is safe, then offers to help catch her husband. Courage and care for others save the day.",
+   "basis": "plot",
+   "where": "Ch. 14 (the hound's attack and the rescue of Beryl)",
+   "src": [
+    "https://litcharts.com/lit/the-hound-of-the-baskervilles/chapter-14"
+   ],
+   "change": null,
+   "other": {
+    "text": "The heroes are not always models of good character. Holmes, Watson and Lestrade let Sir Henry walk past without telling him they are there, and the plan leaves him badly frightened. When the hound appears, Watson and Lestrade freeze. It may be Holmes's cool reasoning, more than goodness, that wins.",
+    "src": [
+     "https://litcharts.com/lit/the-hound-of-the-baskervilles/chapter-14"
+    ]
+   }
+  }
+ ],
+ "twenty-thousand-leagues-under-the-seas": [
+  {
+   "lens": "Might makes right",
+   "stance": "Critiqued",
+   "strength": 4,
+   "why": "Nemo has the stronger ship and rams a warship of the nation that conquered his homeland. The sinking is told as revenge, not as a win. Aronnax watches in horror and calls him an “archangel of hatred.”",
+   "basis": "plot",
+   "where": "Near the end of Part Two, when the Nautilus rams and sinks the warship",
+   "src": [
+    "https://en.wikipedia.org/wiki/Twenty_Thousand_Leagues_Under_the_Seas"
+   ],
+   "change": null,
+   "other": {
+    "text": "Nemo is on the side of the weak for most of the book. He “repeatedly champions the world’s persecuted and downtrodden,” and he lost his family to an imperialist power. So a reader can see the sinking as the oppressed striking back, and Nemo as a wronged hero.",
+    "src": [
+     "https://en.wikipedia.org/wiki/Twenty_Thousand_Leagues_Under_the_Seas"
+    ]
+   }
+  }
+ ],
+ "journey-to-the-center-of-the-earth": [
+  {
+   "lens": "Classical virtue ethics",
+   "stance": "Affirmed",
+   "strength": 4,
+   "why": "Axel is afraid of the journey, but he hides his fear and chooses to stay with his uncle. Fearless Hans finds water by breaking through a rock wall and later pulls the other two to safety. Courage and loyalty are what bring all three home alive.",
+   "basis": "plot",
+   "where": "Axel’s decision to stay with his uncle, Hans’s search for water, and the escape through the volcano",
+   "src": [
+    "https://www.ebsco.com/research-starters/literature-and-writing/journey-centre-earth-analysis-major-characters"
+   ],
+   "change": null,
+   "other": {
+    "text": "We found no critic who disputes this. But the professor is hardly a model of good character. One study guide calls him “determined, impatient, and irascible,” and another says he risks his companions’ safety for the sake of knowledge. He is rewarded anyway, so daring seems to count for more than wisdom or self-control.",
+    "src": [
+     "https://www.supersummary.com/journey-to-the-center-of-the-earth/major-character-analysis",
+     "https://www.ebsco.com/research-starters/literature-and-writing/journey-centre-earth-analysis-major-characters"
+    ]
+   }
+  },
+  {
+   "lens": "Stoicism",
+   "stance": "Affirmed",
+   "strength": 4,
+   "why": "Hans, the Icelandic guide, stays “calm, quiet, and unflappable in an emergency.” While the professor loses his temper and Axel hides his fear, Hans quietly finds the water they need and pulls them from danger. The calmest person on the trip is the one the others depend on.",
+   "basis": "plot",
+   "where": "Hans’s part all through the journey, above all when he finds water and at the escape through the volcano",
+   "src": [
+    "https://www.ebsco.com/research-starters/literature-and-writing/journey-centre-earth-analysis-major-characters",
+    "https://en.wikipedia.org/wiki/Journey_to_the_Center_of_the_Earth"
+   ],
+   "change": null,
+   "other": {
+    "text": "We found no critic who disputes this. But Hans is only the guide. The one who drives the whole adventure is Professor Lidenbrock, who is hot-tempered and stutters when he gets excited. Without his passion nobody would have gone at all, so the book enjoys strong feeling at least as much as calm.",
+    "src": [
+     "https://www.ebsco.com/research-starters/literature-and-writing/journey-centre-earth-analysis-major-characters"
+    ]
+   }
   }
  ]
 }
