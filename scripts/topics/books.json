@@ -24,9 +24,9 @@
       "faiths": [
         "christian"
       ],
-      "amount": 1,
+      "amount": 2,
       "side": "for",
-      "note": "Tiny Tim hopes people in church will remember who made lame beggars walk"
+      "note": "Fred speaks of Christmas's sacred name and origin, Tiny Tim hopes people in church will remember who made lame beggars walk, and Scrooge repents"
     }
   ],
   "a-dolls-house": [
@@ -38,7 +38,8 @@
     {
       "topic": "divorce",
       "amount": 3,
-      "note": "Nora leaves her husband and children to find out who she is"
+      "note": "Nora leaves her husband and children to find out who she is, and the play presents this as necessary for her",
+      "side": "for"
     }
   ],
   "a-farewell-to-arms": [
@@ -282,9 +283,9 @@
       "faiths": [
         "christian"
       ],
-      "amount": 1,
+      "amount": 2,
       "side": "for",
-      "note": "Carton holds to words from the burial service at the end"
+      "note": "Carton repeats Christ's words on resurrection the night before his death and again at the end"
     },
     {
       "topic": "parent",
@@ -299,8 +300,9 @@
     },
     {
       "topic": "drink",
-      "amount": 1,
-      "note": "Sydney Carton drinks because he thinks his life is wasted"
+      "amount": 2,
+      "note": "Sydney Carton drinks because he thinks his life is wasted",
+      "side": "against"
     }
   ],
   "a-tree-grows-in-brooklyn": [
@@ -343,7 +345,7 @@
       "faiths": [
         "christian"
       ],
-      "amount": 1,
+      "amount": 2,
       "side": "for",
       "note": "Bible verses and Jesus are named in the fight against the dark"
     }
@@ -377,6 +379,14 @@
           "https://www.en.utexas.edu/Classes/Bremen/e316k/316kprivate/scans/smiley.html"
         ]
       }
+    },
+    {
+      "topic": "faith",
+      "faiths": [
+        "christian"
+      ],
+      "amount": 2,
+      "note": "Huck believes he will go to hell for helping Jim, and respectable churchgoers who accept slavery are mocked"
     }
   ],
   "aint-i-a-woman": [
@@ -515,7 +525,8 @@
     {
       "topic": "divorce",
       "amount": 3,
-      "note": "Anna leaves her husband and son for another man, and a divorce is refused"
+      "note": "Anna leaves her husband and son for another man, and a divorce is refused",
+      "side": "against"
     },
     {
       "topic": "faith",
@@ -558,9 +569,9 @@
       "faiths": [
         "christian"
       ],
-      "amount": 1,
+      "amount": 2,
       "side": "for",
-      "note": "Anne learns to pray, in her own way"
+      "note": "Anne learns to pray in her own way, and church, Sunday school and the minister's wife are part of her life"
     },
     {
       "topic": "parent",
@@ -663,9 +674,9 @@
       "faiths": [
         "christian"
       ],
-      "amount": 1,
+      "amount": 2,
       "side": "for",
-      "note": "Kind owners speak of God's care for animals"
+      "note": "Jerry Barker refuses Sunday work and defends real religion, and John Manly says religion without kindness is a sham"
     },
     {
       "topic": "war",
@@ -721,7 +732,8 @@
     {
       "topic": "children",
       "amount": 2,
-      "note": "Babies are grown in bottles, and the word mother has become obscene; the story treats that as a loss"
+      "note": "Babies are grown in bottles, and the word mother has become obscene; the story treats that as a loss",
+      "side": "for"
     },
     {
       "topic": "faith",
@@ -760,7 +772,8 @@
     {
       "topic": "divorce",
       "amount": 2,
-      "note": "Marriages end in divorce, and faith stands in the way of another"
+      "note": "Charles and Julia plan to divorce their spouses and marry each other, but Julia gives him up for her faith",
+      "side": "against"
     },
     {
       "topic": "lgbtq",
@@ -891,7 +904,7 @@
       "topic": "racism",
       "amount": 3,
       "side": "against",
-      "note": "A teacher takes away two Indian girls' names",
+      "note": "A headmistress takes away two Indian girls' names, and a teacher says Indians cheat",
       "why": {
         "text": "The headmistress gives two Indian sisters “pretty English names.” At a test the Indian children must sit at the back, a desk apart, because the teacher says Indians cheat. The older sister walks out and takes the younger one home.",
         "src": [
@@ -951,6 +964,11 @@
       "amount": 1,
       "side": "against",
       "note": "Armies burn villages for no reason"
+    },
+    {
+      "topic": "racism",
+      "amount": 1,
+      "note": "The cruelty of slavery is condemned, but the Jewish characters are drawn with Voltaire's own prejudice"
     }
   ],
   "catch-22": [
@@ -985,7 +1003,7 @@
     {
       "topic": "faith",
       "faiths": [],
-      "amount": 1,
+      "amount": 2,
       "side": "for",
       "note": "Jonathan says nothing puzzles God"
     },
@@ -1089,8 +1107,8 @@
     },
     {
       "topic": "war",
-      "amount": 1,
-      "note": "The cadets are sent to the siege of Arras"
+      "amount": 2,
+      "note": "The cadets are sent to the siege of Arras, where they starve and Christian is killed in battle"
     }
   ],
   "dark-they-were-and-golden-eyed": [
@@ -1132,6 +1150,15 @@
       "amount": 1,
       "side": "against",
       "note": "Mr. Wickfield's drinking lets a clerk take over his business"
+    },
+    {
+      "topic": "faith",
+      "faiths": [
+        "christian"
+      ],
+      "amount": 1,
+      "side": "for",
+      "note": "The Murdstones' harsh religion is shown as cruelty, while Agnes points David toward heaven"
     }
   ],
   "dear-martin": [
@@ -1161,6 +1188,11 @@
           "https://popular.info/p/north-carolina-superintendent-abruptly"
         ]
       }
+    },
+    {
+      "topic": "drink",
+      "amount": 1,
+      "note": "Justyce is handcuffed while keeping his drunk ex-girlfriend from driving, and teens drink at parties"
     }
   ],
   "death-comes-for-the-archbishop": [
@@ -1262,8 +1294,9 @@
       "faiths": [
         "christian"
       ],
-      "amount": 1,
-      "note": "A priest is among the friends who burn his books and try to bring him home"
+      "amount": 2,
+      "note": "On his deathbed Don Quixote thanks God for his mercy, confesses and dies a Christian death; a priest is among the friends who burn his books and try to bring him home",
+      "side": "for"
     }
   ],
   "dracula": [
@@ -1361,9 +1394,9 @@
     },
     {
       "topic": "drink",
-      "amount": 1,
+      "amount": 2,
       "side": "against",
-      "note": "Montag's wife overdoses on sleeping pills"
+      "note": "Montag's wife overdoses on sleeping pills, and pills are everywhere in their world"
     }
   ],
   "fathers-and-sons": [
@@ -1435,6 +1468,11 @@
           "https://en.wikipedia.org/wiki/Fences_(play)"
         ]
       }
+    },
+    {
+      "topic": "drink",
+      "amount": 2,
+      "note": "Friday-night gin drinking is a ritual that returns scene after scene"
     }
   ],
   "fever-1793": [
@@ -1473,7 +1511,7 @@
     },
     {
       "topic": "parent",
-      "amount": 2,
+      "amount": 1,
       "note": "Victor's mother dies before he leaves for school"
     }
   ],
@@ -1505,12 +1543,6 @@
     }
   ],
   "ghost": [
-    {
-      "topic": "adoption",
-      "amount": 1,
-      "side": "for",
-      "note": "A coach becomes someone he can count on"
-    },
     {
       "topic": "drink",
       "amount": 2,
@@ -1667,7 +1699,7 @@
       "faiths": [
         "christian"
       ],
-      "amount": 2,
+      "amount": 3,
       "side": "for",
       "note": "Heidi learns to pray, and her grandfather goes back to church"
     }
@@ -1684,8 +1716,8 @@
     },
     {
       "topic": "war",
-      "amount": 1,
-      "note": "War work opens the first jobs"
+      "amount": 2,
+      "note": "War work opens the first jobs, and the women's math helps the war effort"
     },
     {
       "topic": "racism",
@@ -1955,8 +1987,9 @@
       "faiths": [
         "christian"
       ],
-      "amount": 2,
-      "note": "Jane weighs her faith and conscience against love; the harsh school head and the cold missionary are shown critically"
+      "amount": 3,
+      "note": "Jane keeps God's law over the man she loves, and Helen Burns dies in calm faith; the harsh school head and the cold missionary are shown critically",
+      "side": "for"
     }
   ],
   "johnny-tremain": [
@@ -2245,8 +2278,8 @@
       "faiths": [
         "christian"
       ],
-      "amount": 1,
-      "note": "Mary misses the faith of her convent days"
+      "amount": 2,
+      "note": "Mary longs for the faith of her convent days, while others in the family mock or abandon it"
     },
     {
       "topic": "drink",
@@ -2296,6 +2329,15 @@
       "topic": "war",
       "amount": 1,
       "note": "The play opens on a battle and ends with one"
+    },
+    {
+      "topic": "faith",
+      "faiths": [
+        "christian"
+      ],
+      "amount": 2,
+      "side": "for",
+      "note": "Macbeth foresees \"deep damnation\" for killing Duncan and cannot say \"Amen\" afterward"
     }
   ],
   "madame-bovary": [
@@ -2339,6 +2381,11 @@
           "https://www.shmoop.com/study-guides/matilda-dahl/ending.html"
         ]
       }
+    },
+    {
+      "topic": "parent",
+      "amount": 1,
+      "note": "Miss Honey's father is dead, and the book hints that Trunchbull killed him"
     }
   ],
   "middlemarch": [
@@ -2394,6 +2441,15 @@
       "amount": 2,
       "side": "against",
       "note": "A soldier back from the war is failed by his doctors"
+    },
+    {
+      "topic": "faith",
+      "faiths": [
+        "christian"
+      ],
+      "amount": 1,
+      "side": "against",
+      "note": "Clarissa has decided there are no gods, and the one devout character, Miss Kilman, is drawn harshly"
     }
   ],
   "much-ado-about-nothing": [
@@ -2541,7 +2597,7 @@
     },
     {
       "topic": "drink",
-      "amount": 1,
+      "amount": 2,
       "note": "Winston drinks cheap gin to dull his fear"
     }
   ],
@@ -2637,7 +2693,7 @@
     },
     {
       "topic": "racism",
-      "amount": 1,
+      "amount": 2,
       "side": "against",
       "note": "Crooks, the only Black man on the ranch, is made to live apart"
     }
@@ -2664,14 +2720,23 @@
     },
     {
       "topic": "drink",
-      "amount": 1,
+      "amount": 2,
       "side": "against",
       "note": "Bill Sikes drinks and turns violent"
     },
     {
       "topic": "racism",
-      "amount": 1,
+      "amount": 2,
       "note": "Fagin is drawn as a Jewish stereotype; Dickens later cut many of the references"
+    },
+    {
+      "topic": "faith",
+      "faiths": [
+        "christian"
+      ],
+      "amount": 2,
+      "side": "for",
+      "note": "Nancy is told it is never too late to repent, and dies praying for mercy"
     }
   ],
   "one-day-in-the-life-of-ivan-denisovich": [
@@ -2681,8 +2746,7 @@
         "christian"
       ],
       "amount": 1,
-      "side": "for",
-      "note": "Alyosha, a Baptist, finds freedom in prayer"
+      "note": "Alyoshka, a Baptist, finds freedom in prayer; Shukhov has his doubts"
     },
     {
       "topic": "war",
@@ -2701,6 +2765,14 @@
       "amount": 2,
       "side": "against",
       "note": "A colonel fights thirty-two uprisings and forgets why"
+    },
+    {
+      "topic": "faith",
+      "faiths": [
+        "christian"
+      ],
+      "amount": 2,
+      "note": "A priest levitates, and Catholic piety is often treated with irony, beside ghosts and omens"
     }
   ],
   "othello": [
@@ -2797,8 +2869,8 @@
     },
     {
       "topic": "drink",
-      "amount": 1,
-      "note": "As a student abroad she uses and sells drugs"
+      "amount": 2,
+      "note": "Secret drinking parties in Tehran; as a student abroad she uses and sells drugs and ends up on the street"
     }
   ],
   "persuasion": [
@@ -3062,8 +3134,9 @@
     {
       "topic": "faith",
       "faiths": [],
-      "amount": 1,
-      "note": "He finds God in everything"
+      "amount": 2,
+      "note": "He finds God in everything, himself included, but sets nothing, not even God, above the self",
+      "side": "for"
     },
     {
       "topic": "racism",
@@ -3155,7 +3228,8 @@
     {
       "topic": "racism",
       "amount": 1,
-      "note": "Joey's insults cost him a friendship with the Tangerine boys"
+      "note": "Joey's insults cost him a friendship with the Tangerine boys",
+      "side": "against"
     }
   ],
   "tartuffe": [
@@ -3385,6 +3459,11 @@
           "https://forward.com/articles/1286/the-angel-of-death-narrates-a-new-tale-for-young-r"
         ]
       }
+    },
+    {
+      "topic": "parent",
+      "amount": 2,
+      "note": "Liesel's mother leaves her with foster parents, who are later killed in the bombing"
     }
   ],
   "the-boy-in-the-striped-pajamas": [
@@ -3481,7 +3560,7 @@
   "the-catcher-in-the-rye": [
     {
       "topic": "drink",
-      "amount": 1,
+      "amount": 2,
       "note": "Holden drinks to get through lonely nights"
     }
   ],
@@ -3506,7 +3585,8 @@
         "jewish"
       ],
       "amount": 3,
-      "note": "Two Jewish boys, one Modern Orthodox and one Hasidic, become friends across a divide"
+      "note": "Two Jewish boys, one Modern Orthodox and one Hasidic, become friends across a divide",
+      "side": "for"
     },
     {
       "topic": "war",
@@ -3634,7 +3714,7 @@
       "faiths": [
         "jewish"
       ],
-      "amount": 1,
+      "amount": 2,
       "side": "for",
       "note": "Anne writes about God and finds comfort in nature"
     },
@@ -3748,7 +3828,7 @@
     {
       "topic": "children",
       "amount": 2,
-      "note": "Sons are prized above daughters, and a hungry mother ends a newborn girl's life"
+      "note": "Sons are prized above daughters, and a newborn girl is found dead in the famine, with hints that her mother killed her"
     },
     {
       "topic": "faith",
@@ -3766,7 +3846,6 @@
     {
       "topic": "drink",
       "amount": 1,
-      "side": "against",
       "note": "Opium is used to keep a greedy uncle quiet"
     }
   ],
@@ -3793,7 +3872,7 @@
     },
     {
       "topic": "drink",
-      "amount": 1,
+      "amount": 2,
       "note": "Illegal drink flows at Gatsby's parties, and Nick notices the waste"
     },
     {
@@ -3994,7 +4073,6 @@
         "christian"
       ],
       "amount": 2,
-      "side": "for",
       "note": "Her family sees her living on through faith"
     },
     {
@@ -4070,6 +4148,11 @@
       "topic": "war",
       "amount": 2,
       "note": "Suyuan had to leave her baby girls behind when fleeing an invasion"
+    },
+    {
+      "topic": "children",
+      "amount": 2,
+      "note": "One mother must leave her twin babies by the road, another has an abortion, and another loses a little boy"
     }
   ],
   "the-jungle": [
@@ -4091,6 +4174,16 @@
       "amount": 2,
       "side": "against",
       "note": "Jurgis drinks to bear his work"
+    },
+    {
+      "topic": "racism",
+      "amount": 1,
+      "note": "Black strikebreakers are drawn with crude racist stereotypes of the period"
+    },
+    {
+      "topic": "children",
+      "amount": 1,
+      "note": "Ona dies in childbirth, and the couple's little son later drowns"
     }
   ],
   "the-jungle-book": [
@@ -4166,8 +4259,8 @@
       "faiths": [
         "christian"
       ],
-      "amount": 1,
-      "note": "The day opens and closes with the family rosary"
+      "amount": 2,
+      "note": "The day opens and closes with the family rosary, and the family has a kindly Jesuit chaplain; at the end many of their chapel's relics prove to be fakes"
     },
     {
       "topic": "war",
@@ -4181,7 +4274,7 @@
       "faiths": [
         "other"
       ],
-      "amount": 1,
+      "amount": 3,
       "note": "The Greek gods are real in the story, which sets aside the question of God"
     },
     {
@@ -4189,6 +4282,11 @@
       "amount": 1,
       "side": "against",
       "note": "Percy's stepfather drinks, gambles and mistreats his mother"
+    },
+    {
+      "topic": "parent",
+      "amount": 2,
+      "note": "Percy's mother seems to be killed early on; he finds her in the Underworld, and she comes home at the end"
     }
   ],
   "the-lion-the-witch-and-the-wardrobe": [
@@ -4197,7 +4295,7 @@
       "faiths": [
         "christian"
       ],
-      "amount": 2,
+      "amount": 3,
       "side": "for",
       "note": "Lewis wrote Aslan's death and return to echo the story of Christ"
     },
@@ -4223,6 +4321,15 @@
       "topic": "war",
       "amount": 3,
       "note": "Free peoples go to war against a tyrant, and even the winners are scarred"
+    },
+    {
+      "topic": "faith",
+      "faiths": [
+        "christian"
+      ],
+      "amount": 2,
+      "side": "for",
+      "note": "No religion is named, but mercy shown to Gollum saves the quest, and Tolkien called the book religious and Catholic"
     }
   ],
   "the-master-and-margarita": [
@@ -4262,7 +4369,8 @@
     {
       "topic": "racism",
       "amount": 2,
-      "note": "The poem claims a history as old as the rivers"
+      "note": "The poem claims a long, dignified history for Black people",
+      "side": "against"
     }
   ],
   "the-odyssey": [
@@ -4540,6 +4648,12 @@
           "https://en.wikipedia.org/wiki/The_Song_of_Roland"
         ]
       }
+    },
+    {
+      "topic": "racism",
+      "amount": 2,
+      "side": "for",
+      "note": "Muslims are falsely shown as idol-worshippers to be converted or killed, and the poem celebrates it"
     }
   ],
   "the-stranger": [
@@ -4549,7 +4663,8 @@
         "christian"
       ],
       "amount": 1,
-      "note": "Meursault turns away the prison chaplain"
+      "note": "Meursault turns away the prison chaplain",
+      "side": "against"
     },
     {
       "topic": "parent",
@@ -4602,7 +4717,8 @@
         "buddhist"
       ],
       "amount": 2,
-      "note": "Buddhist ideas of longing and letting go run through it"
+      "note": "Buddhist ideas of longing and letting go run through it",
+      "side": "for"
     },
     {
       "topic": "parent",
@@ -4622,6 +4738,11 @@
       "topic": "parent",
       "amount": 1,
       "note": "Ferdinand mourns a father he thinks has drowned"
+    },
+    {
+      "topic": "drink",
+      "amount": 2,
+      "note": "Two servants are comically drunk and give Caliban wine; their plot fails"
     }
   ],
   "the-things-they-carried": [
@@ -4647,8 +4768,13 @@
     },
     {
       "topic": "drink",
-      "amount": 1,
+      "amount": 2,
       "note": "Men use drugs to get through it"
+    },
+    {
+      "topic": "racism",
+      "amount": 2,
+      "note": "The soldiers constantly use slurs for the Vietnamese"
     }
   ],
   "the-three-musketeers": [
@@ -4681,6 +4807,11 @@
       ],
       "amount": 1,
       "note": "The cowboy pokes fun at a preacher who only talks of sin"
+    },
+    {
+      "topic": "racism",
+      "amount": 1,
+      "note": "The book uses slurs of the time about Native Americans and others"
     }
   ],
   "the-war-of-the-worlds": [
@@ -4746,7 +4877,8 @@
     {
       "topic": "racism",
       "amount": 1,
-      "note": "Judge Ford remembers being scolded as a servant's child"
+      "note": "Judge Ford, a Black woman, remembers being scolded as a servant's child; the varied cast is treated as equals",
+      "side": "against"
     }
   ],
   "the-wind-in-the-willows": [
@@ -4802,7 +4934,8 @@
     {
       "topic": "racism",
       "amount": 2,
-      "note": "Janie lives in an all-Black town, and color prejudice among neighbors is shown as harmful"
+      "note": "Janie lives in an all-Black town, and color prejudice among neighbors is shown as harmful",
+      "side": "against"
     }
   ],
   "there-will-come-soft-rains-story": [
@@ -4854,7 +4987,8 @@
         "christian"
       ],
       "amount": 1,
-      "note": "The children visit Calpurnia's church, and church ladies show their blind spots"
+      "note": "Atticus teaches loving others as God asks, and Calpurnia's church helps Tom's wife, while some church ladies show their blind spots",
+      "side": "for"
     },
     {
       "topic": "parent",
@@ -4897,8 +5031,9 @@
       "faiths": [
         "other"
       ],
-      "amount": 1,
-      "note": "Native elders teach him their ways of healing"
+      "amount": 2,
+      "note": "Native elders teach him their ways of healing",
+      "side": "for"
     },
     {
       "topic": "drink",
@@ -4910,7 +5045,7 @@
   "treasure-island": [
     {
       "topic": "parent",
-      "amount": 2,
+      "amount": 1,
       "note": "Jim's father dies at the start"
     },
     {
@@ -4931,6 +5066,11 @@
       "topic": "parent",
       "amount": 1,
       "note": "Olivia is in mourning for her father and brother"
+    },
+    {
+      "topic": "drink",
+      "amount": 2,
+      "note": "Sir Toby's constant drunkenness is played for laughs, though his idleness is mocked too"
     }
   ],
   "twelve-angry-men": [
@@ -5029,6 +5169,11 @@
       "topic": "parent",
       "amount": 3,
       "note": "Sal travels to see her mother and comes to accept the truth about her"
+    },
+    {
+      "topic": "adoption",
+      "amount": 1,
+      "note": "Phoebe's mother is reunited with the grown son she gave up before her marriage"
     }
   ],
   "war-and-peace": [
@@ -5079,8 +5224,8 @@
       "faiths": [
         "other"
       ],
-      "amount": 1,
-      "note": "The rabbits tell stories of their god, Frith"
+      "amount": 2,
+      "note": "The rabbits tell stories of their god Frith and the hero El-ahrairah, and the Black Rabbit comes for the dying"
     },
     {
       "topic": "war",
@@ -5166,6 +5311,13 @@
       ],
       "amount": 3,
       "note": "A Puritan's trust in his church is broken in one night"
+    }
+  ],
+  "long-way-down": [
+    {
+      "topic": "parent",
+      "amount": 1,
+      "note": "Will's father, who died by a gun, comes back as one of the ghosts"
     }
   ]
 }

@@ -19,7 +19,7 @@
       "faiths": [
         "christian"
       ],
-      "amount": 2,
+      "amount": 3,
       "side": "for",
       "note": "Linus tells the Nativity story from Luke"
     }
@@ -68,6 +68,15 @@
       "amount": 1,
       "side": "for",
       "note": "Scrooge's wish for fewer poor people is thrown back at him"
+    },
+    {
+      "topic": "faith",
+      "faiths": [
+        "christian"
+      ],
+      "amount": 2,
+      "side": "for",
+      "note": "Repentance, charity and Tiny Tim's blessing run through it, though some productions drop the religious language"
     }
   ],
   "a-christmas-memory": [
@@ -168,12 +177,21 @@
       "topic": "adoption",
       "amount": 2,
       "side": "for",
-      "note": "Callum raises his stepdaughter"
+      "note": "The Summers family has taken in an orphan; sources differ on whether Effie is Callum's stepdaughter or his daughter"
     },
     {
       "topic": "parent",
       "amount": 2,
       "note": "The Summers sisters' father has died, and Effie has lost her mother"
+    },
+    {
+      "topic": "faith",
+      "faiths": [
+        "christian"
+      ],
+      "amount": 3,
+      "side": "for",
+      "note": "Sarah learns to trust God with her family's future, and Callum is recovering the faith he nearly lost after his wife's death"
     }
   ],
   "a-very-merry-christmas-prayer": [
@@ -344,7 +362,7 @@
       "faiths": [
         "christian"
       ],
-      "amount": 2,
+      "amount": 3,
       "side": "for",
       "note": "Prayer and mercy reach past death"
     }
@@ -352,9 +370,9 @@
   "black-christmas-2019": [
     {
       "topic": "drink",
-      "amount": 1,
+      "amount": 2,
       "side": "against",
-      "note": "A fraternity drugs women"
+      "note": "Brian drugged Riley's drink before raping her, and a second young woman seems to have been drugged"
     }
   ],
   "carry-on-2024": [
@@ -422,8 +440,8 @@
   "christmas-at-hogwarts": [
     {
       "topic": "adoption",
-      "amount": 1,
-      "note": "Harry, an orphan, has his first real Christmas"
+      "amount": 2,
+      "note": "Harry, an orphan raised by unloving relatives, is welcomed by friends and has his first real Christmas"
     }
   ],
   "christmas-day-in-the-morning": [
@@ -540,7 +558,7 @@
       ],
       "amount": 1,
       "side": "for",
-      "note": "It includes a few hymns"
+      "note": "It includes two sacred songs, Silent Night and Ave Maria"
     }
   ],
   "christmas-presents-unger": [
@@ -686,7 +704,7 @@
     {
       "topic": "divorce",
       "amount": 2,
-      "side": "for",
+      "side": "against",
       "note": "John and his wife are separated and find each other again"
     },
     {
@@ -745,6 +763,14 @@
       "topic": "parent",
       "amount": 2,
       "note": "Joy could not be with her mother when she died"
+    },
+    {
+      "topic": "faith",
+      "faiths": [
+        "christian"
+      ],
+      "amount": 1,
+      "note": "Joy becomes the Star of Bethlehem, and the story closes on the Nativity"
     }
   ],
   "doctor-who-the-church-on-ruby-road": [
@@ -902,6 +928,11 @@
       "topic": "parent",
       "amount": 1,
       "note": "Georgie's father has died"
+    },
+    {
+      "topic": "drink",
+      "amount": 1,
+      "note": "A closing song jokes that teenage Missy was served at a hotel bar and got sick"
     }
   ],
   "go-tell-it-on-the-mountain": [
@@ -1027,6 +1058,11 @@
       "topic": "parent",
       "amount": 1,
       "note": "Abby's parents have died"
+    },
+    {
+      "topic": "drink",
+      "amount": 2,
+      "note": "Characters drink often at bars, parties and a family gathering, and Harper and Abby get tipsy"
     }
   ],
   "happy-xmas-war-is-over": [
@@ -1092,7 +1128,7 @@
   "hercule-poirots-silent-night": [
     {
       "topic": "parent",
-      "amount": 1,
+      "amount": 2,
       "note": "A dying father is at the center of the house"
     }
   ],
@@ -1102,7 +1138,7 @@
       "faiths": [
         "christian"
       ],
-      "amount": 1,
+      "amount": 2,
       "side": "for",
       "note": "Children are told to say their prayers, and that all are God's children"
     }
@@ -1189,8 +1225,8 @@
   "irving-berlins-white-christmas-musical": [
     {
       "topic": "war",
-      "amount": 1,
-      "note": "Two soldiers put on a show for their old general"
+      "amount": 2,
+      "note": "Two former soldiers put on a show for their old general, and their old division comes back for him"
     }
   ],
   "it-happened-on-5th-avenue-1947": [
@@ -1456,12 +1492,13 @@
     {
       "topic": "lgbtq",
       "amount": 1,
-      "note": "Grace, the lead, is bisexual, which gets a joke and a scene",
-      "src": "https://www.autostraddle.com/?p=548192"
+      "note": "Grace, the lead, is bisexual, which gets a joke and a scene; the new doll line includes a Love Is Love Eve in rainbow clothes",
+      "src": "https://www.autostraddle.com/?p=548192",
+      "side": "for"
     },
     {
       "topic": "drink",
-      "amount": 1,
+      "amount": 2,
       "note": "Grace parties and drinks to avoid her life"
     }
   ],
@@ -1502,8 +1539,8 @@
     },
     {
       "topic": "drink",
-      "amount": 1,
-      "note": "An old rock star jokes about his drug years"
+      "amount": 2,
+      "note": "Adults drink often at a wedding and parties, and an old rock star mentions his years of heroin addiction"
     }
   ],
   "mary-2024": [
@@ -1617,8 +1654,8 @@
   "national-lampoons-christmas-vacation": [
     {
       "topic": "drink",
-      "amount": 1,
-      "note": "Clark drinks as things go wrong"
+      "amount": 2,
+      "note": "Adults get drunk several times, played for laughs"
     }
   ],
   "nativity-2009": [
@@ -1637,6 +1674,11 @@
       "topic": "parent",
       "amount": 2,
       "note": "Santa, the father of Noelle and Nick, has died"
+    },
+    {
+      "topic": "divorce",
+      "amount": 1,
+      "note": "Jake, who helps Noelle, is a divorced dad"
     }
   ],
   "o-come-all-ye-faithful": [
@@ -1718,15 +1760,22 @@
     {
       "topic": "drink",
       "amount": 2,
-      "note": "A party runs on drink and cocaine, for laughs"
+      "note": "A party runs on drink and cocaine, played as great fun with few lasting costs",
+      "side": "for"
     }
   ],
   "oh-what-fun-2025": [
     {
       "topic": "lgbtq",
+      "amount": 2,
+      "note": "Taylor, one of the grown children, brings a girlfriend home and plans to propose; the family accepts this without fuss, and a year later she is with someone new",
+      "src": "https://en.wikipedia.org/wiki/Oh._What._Fun.",
+      "side": "for"
+    },
+    {
+      "topic": "drink",
       "amount": 1,
-      "note": "Taylor, one of the grown children, brings a girlfriend home and plans to propose",
-      "src": "https://en.wikipedia.org/wiki/Oh._What._Fun."
+      "note": "A women's night of heavy drinking and marijuana is played for laughs, and a young man gets drunk at a bar and has to be helped home"
     }
   ],
   "olafs-frozen-adventure": [
@@ -1875,7 +1924,7 @@
   "scrooged": [
     {
       "topic": "drink",
-      "amount": 1,
+      "amount": 2,
       "note": "Frank drinks through his worst days"
     }
   ],
@@ -1895,7 +1944,7 @@
         ]
       },
       "other": {
-        "text": "Many people love it for its calm more than for its creed, and the tune can be cut loose from the faith. The Nazis rewrote the words to take Christ out. The well-known story about a broken organ is not true either.",
+        "text": "Many people love it for its calm more than for its creed, and the tune can be cut loose from the faith. The Nazis rewrote the words to take Christ out. The well-known story about a broken organ is unproven.",
         "src": [
           "https://www.history.com/articles/the-nazis-war-on-christmas",
           "https://www.christianitytoday.com/2008/12/top-eight-historically-incorrect-christmas-songs"
@@ -2138,7 +2187,7 @@
       "faiths": [
         "christian"
       ],
-      "amount": 2,
+      "amount": 3,
       "side": "for",
       "note": "An Amish community lives its faith"
     }
@@ -2259,7 +2308,7 @@
       "faiths": [
         "christian"
       ],
-      "amount": 2,
+      "amount": 3,
       "side": "for",
       "note": "Faith helps two people trust again"
     },
@@ -2267,6 +2316,11 @@
       "topic": "war",
       "amount": 2,
       "note": "A ring came home from D-Day, and Vanessa's husband died in service"
+    },
+    {
+      "topic": "parent",
+      "amount": 2,
+      "note": "Sadie misses her father, who died in military service, and comes to accept her mother's new love"
     }
   ],
   "the-christmas-spirit-macomber": [
@@ -2347,9 +2401,18 @@
     },
     {
       "topic": "drink",
-      "amount": 1,
+      "amount": 2,
       "side": "against",
-      "note": "A drunk driver kills the hero's wife and son"
+      "note": "A drunk driver kills the hero's wife and son, and Ronald's mother drinks, neglects him and dies of liver failure"
+    },
+    {
+      "topic": "faith",
+      "faiths": [
+        "christian"
+      ],
+      "amount": 2,
+      "side": "for",
+      "note": "A heavenly visitor tells Paul that God turns bad to good, and events bear him out"
     }
   ],
   "the-christmasaurus": [
@@ -2408,7 +2471,7 @@
     {
       "topic": "parent",
       "amount": 3,
-      "note": "The mother is ill with cancer, and the family knows this Christmas may be her last"
+      "note": "The mother is hiding that her cancer has returned, and a year later the family has its first Christmas without her"
     }
   ],
   "the-first-noel": [
@@ -2910,13 +2973,18 @@
       "topic": "adoption",
       "amount": 2,
       "side": "for",
-      "note": "A couple who lost their chance to be parents care for an orphan"
+      "note": "A couple who lost their chance to be parents adopt two orphans, Quinn and Will"
     },
     {
       "topic": "children",
       "amount": 1,
       "side": "for",
       "note": "They long for a child"
+    },
+    {
+      "topic": "parent",
+      "amount": 2,
+      "note": "Will has lost her Christmas spirit since her parents died, and the director takes away keepsakes of the girls' dead parents"
     }
   ],
   "the-shepherd-the-angel-and-walter": [
@@ -2972,6 +3040,12 @@
           "https://en.wikipedia.org/wiki/The_Story_of_Holly_and_Ivy"
         ]
       }
+    },
+    {
+      "topic": "children",
+      "amount": 2,
+      "side": "for",
+      "note": "A childless wife wishes for a child, and the couple adopt Ivy"
     }
   ],
   "the-story-of-the-other-wise-man": [
@@ -3077,7 +3151,6 @@
         "christian"
       ],
       "amount": 2,
-      "side": "for",
       "note": "The story leans on carols and an angel"
     }
   ],
@@ -3098,7 +3171,7 @@
       "faiths": [
         "christian"
       ],
-      "amount": 1,
+      "amount": 2,
       "side": "for",
       "note": "Hymns sit beside the popular songs"
     }
@@ -3126,8 +3199,13 @@
   "white-christmas-film": [
     {
       "topic": "war",
+      "amount": 2,
+      "note": "It opens under shelling in 1944, and two former soldiers later reunite their old division to honor their general"
+    },
+    {
+      "topic": "racism",
       "amount": 1,
-      "note": "Two soldiers put on a show for their old general"
+      "note": "One number celebrates the minstrel show, a stage form built on caricatures of Black Americans; no blackface is used"
     }
   ],
   "who-is-coming-to-our-house": [
@@ -3163,6 +3241,62 @@
       "amount": 2,
       "side": "for",
       "note": "Faith guides the family"
+    }
+  ],
+  "a-christmas-story": [
+    {
+      "topic": "racism",
+      "amount": 1,
+      "note": "A scene in a Chinese restaurant is built on mocking accents"
+    }
+  ],
+  "santa-bruce": [
+    {
+      "topic": "adoption",
+      "amount": 1,
+      "side": "for",
+      "note": "Bruce, a bear, is raising adopted geese, and they are part of the family he works to please"
+    }
+  ],
+  "the-office-a-benihana-christmas": [
+    {
+      "topic": "racism",
+      "amount": 1,
+      "note": "Michael cannot tell two Asian waitresses apart and marks one's arm, a joke aimed at him but later criticized as racist"
+    },
+    {
+      "topic": "drink",
+      "amount": 1,
+      "note": "Sake at the Benihana lunch and margaritas at the rival party"
+    }
+  ],
+  "snow-2004-film": [
+    {
+      "topic": "parent",
+      "amount": 2,
+      "note": "Sandy is grieving her parents and has closed herself off until Nick wins her trust"
+    }
+  ],
+  "lady-in-the-lake-1947": [
+    {
+      "topic": "divorce",
+      "amount": 2,
+      "note": "Kingsby wants his missing wife found so he can divorce her, and Adrienne hopes to marry him"
+    },
+    {
+      "topic": "drink",
+      "amount": 1,
+      "note": "Adults drink, and Marlowe is doused with liquor so he will look like a drunk driver"
+    }
+  ],
+  "cma-country-christmas": [
+    {
+      "topic": "faith",
+      "faiths": [
+        "christian"
+      ],
+      "amount": 1,
+      "note": "Carols and gospel songs about the birth of Jesus are sung alongside secular Christmas songs"
     }
   ]
 }
