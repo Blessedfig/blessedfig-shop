@@ -78,7 +78,7 @@
     },
     {
       "topic": "drink",
-      "amount": 1,
+      "amount": 2,
       "note": "Frederic drinks through the war, enough to make himself ill"
     }
   ],
@@ -220,7 +220,6 @@
         "christian"
       ],
       "amount": 1,
-      "side": "for",
       "note": "Mama's faith is tested by her daughter's doubts"
     },
     {
@@ -395,7 +394,7 @@
       "faiths": [
         "christian"
       ],
-      "amount": 2,
+      "amount": 3,
       "side": "for",
       "note": "She answers a preacher from the Bible"
     },
@@ -614,6 +613,11 @@
       "amount": 1,
       "side": "against",
       "note": "Passepartout is drugged with opium to delay him"
+    },
+    {
+      "topic": "racism",
+      "amount": 1,
+      "note": "Indian, Chinese and Native American people are described with the stereotypes of the time, and the book does not question them"
     }
   ],
   "beloved": [
@@ -658,7 +662,7 @@
       "faiths": [
         "christian"
       ],
-      "amount": 1,
+      "amount": 2,
       "side": "for",
       "note": "The poet credits God with the hero's victories"
     },
@@ -977,7 +981,7 @@
       "faiths": [
         "christian"
       ],
-      "amount": 1,
+      "amount": 2,
       "note": "A shy chaplain struggles with his faith"
     },
     {
@@ -1229,14 +1233,20 @@
     {
       "topic": "faith",
       "faiths": [],
-      "amount": 1,
+      "amount": 2,
       "side": "for",
-      "note": "Rights are said to come from the Creator"
+      "note": "Rights are said to come from the Creator, and the signers appeal to the Supreme Judge of the world and rely on divine Providence"
     },
     {
       "topic": "war",
       "amount": 1,
       "note": "The colonies list the king's acts of war"
+    },
+    {
+      "topic": "racism",
+      "amount": 1,
+      "side": "for",
+      "note": "One grievance calls Native Americans 'merciless Indian Savages' and does not question it"
     }
   ],
   "doctor-faustus": [
@@ -1246,7 +1256,8 @@
         "christian"
       ],
       "amount": 3,
-      "note": "A scholar sells his soul, and will not believe he can still be forgiven"
+      "note": "A scholar sells his soul, and will not believe he can still be forgiven",
+      "side": "for"
     }
   ],
   "doctor-zhivago": [
@@ -1327,13 +1338,12 @@
         "christian"
       ],
       "amount": 2,
-      "side": "for",
-      "note": "The story retells Cain and Abel and holds that people can choose good"
+      "note": "The story retells Cain and Abel, but Lee treats its lesson as a truth about people, not about God"
     },
     {
       "topic": "parent",
-      "amount": 1,
-      "note": "Adam's father dies and leaves a fortune no one can explain"
+      "amount": 2,
+      "note": "Adam's father dies, Cathy kills her parents, leaves her twin sons and later takes her own life, and the story ends at Adam's deathbed"
     },
     {
       "topic": "war",
@@ -1373,7 +1383,7 @@
     {
       "topic": "parent",
       "amount": 1,
-      "note": "Ethan nursed his mother until she died"
+      "note": "Ethan's mother died years ago; Zeena nursed her at the end"
     }
   ],
   "fahrenheit-451": [
@@ -1539,7 +1549,8 @@
     {
       "topic": "war",
       "amount": 3,
-      "note": "Lincoln honors the dead and asks the living to finish the work"
+      "note": "Lincoln honors the dead and asks the living to finish the work they died for",
+      "side": "for"
     }
   ],
   "ghost": [
@@ -1787,7 +1798,7 @@
       "faiths": [
         "christian"
       ],
-      "amount": 2,
+      "amount": 3,
       "side": "for",
       "note": "The speech is built on the Bible's words"
     },
@@ -2064,6 +2075,21 @@
       "topic": "war",
       "amount": 1,
       "note": "Scotland is still bitter after a failed rising"
+    },
+    {
+      "topic": "drink",
+      "amount": 1,
+      "side": "against",
+      "note": "A drunken officer kills the cabin boy, and Alan drinks and gambles away David's money"
+    },
+    {
+      "topic": "faith",
+      "faiths": [
+        "christian"
+      ],
+      "amount": 1,
+      "side": "for",
+      "note": "David is sent off with a Bible and a prayer, and makes peace with God when he is stranded"
     }
   ],
   "king-lear": [
@@ -2346,8 +2372,8 @@
       "faiths": [
         "christian"
       ],
-      "amount": 1,
-      "note": "The village priest cannot see Emma's trouble"
+      "amount": 2,
+      "note": "Emma is raised in a convent and turns devout for a time, but the village priest cannot see her trouble, and Homais rails against priests"
     },
     {
       "topic": "parent",
@@ -2501,7 +2527,8 @@
         "christian"
       ],
       "amount": 2,
-      "note": "He condemns slaveholders' religion and honors Christ's"
+      "note": "He condemns slaveholders' religion and honors Christ's",
+      "side": "for"
     },
     {
       "topic": "parent",
@@ -2514,7 +2541,7 @@
       "side": "against",
       "note": "Douglass tells of slavery from the inside and of his escape",
       "why": {
-        "text": "As a small child Douglass sees his Aunt Hester whipped. Later he is sent to Edward Covey, a man known for breaking slaves. After months of beatings he fights back for two hours, and is never beaten again.",
+        "text": "As a small child Douglass sees his Aunt Hester whipped. Later he is sent to Edward Covey, a man known for breaking slaves. After months of beatings he fights back for two hours, and Covey never beats him again.",
         "src": [
           "https://en.wikipedia.org/wiki/Narrative_of_the_Life_of_Frederick_Douglass,_an_American_Slave"
         ]
@@ -2674,7 +2701,7 @@
       "faiths": [
         "other"
       ],
-      "amount": 2,
+      "amount": 3,
       "side": "for",
       "note": "The gods' oracle proves true"
     },
@@ -2796,8 +2823,7 @@
         "christian"
       ],
       "amount": 1,
-      "side": "for",
-      "note": "A hymn runs through the play, and Emily sees what the living miss"
+      "note": "A hymn runs through the play, and the Stage Manager speaks of something eternal in every person, but Christ is not named"
     }
   ],
   "out-of-the-dust": [
@@ -3257,6 +3283,11 @@
       "amount": 1,
       "side": "against",
       "note": "Her father's drinking starts the family's ruin"
+    },
+    {
+      "topic": "children",
+      "amount": 2,
+      "note": "Tess bears a baby outside marriage, and he dies in infancy"
     }
   ],
   "the-absolutely-true-diary-of-a-part-time-indian": [
@@ -3547,13 +3578,19 @@
         "christian"
       ],
       "amount": 2,
-      "note": "Pilgrims ride to a shrine, and greedy churchmen are mocked while a poor parson is praised"
+      "note": "Pilgrims ride to a shrine, and greedy churchmen are mocked while a poor parson is praised",
+      "side": "for"
+    },
+    {
+      "topic": "racism",
+      "amount": 1,
+      "note": "One tale repeats a medieval lie that Jews murdered a Christian child"
     }
   ],
   "the-cask-of-amontillado": [
     {
       "topic": "drink",
-      "amount": 1,
+      "amount": 2,
       "note": "Montresor uses Fortunato's love of wine to trap him"
     }
   ],
@@ -3820,7 +3857,7 @@
     },
     {
       "topic": "drink",
-      "amount": 1,
+      "amount": 2,
       "note": "Tom drinks to escape"
     }
   ],
@@ -4003,7 +4040,7 @@
       "topic": "racism",
       "amount": 2,
       "side": "against",
-      "note": "The city treats the Romani as criminals"
+      "note": "The city treats the Romani as criminals, though the story also repeats the old rumor that they steal children"
     }
   ],
   "the-hunger-games": [
@@ -4041,7 +4078,7 @@
       "faiths": [
         "christian"
       ],
-      "amount": 2,
+      "amount": 3,
       "side": "for",
       "note": "Myshkin tries to live like Christ in a greedy society"
     },
@@ -4058,7 +4095,8 @@
         "other"
       ],
       "amount": 2,
-      "note": "The gods take sides in the war"
+      "note": "The gods are real powers who take sides in the war, and wronging a god's priest brings a plague that ends only with sacrifice",
+      "side": "for"
     },
     {
       "topic": "war",
@@ -4529,8 +4567,8 @@
       "faiths": [
         "christian"
       ],
-      "amount": 1,
-      "note": "A kind old priest teaches Tom to read"
+      "amount": 2,
+      "note": "A kind priest teaches Tom, a mad former monk tries to kill Edward, and two women are burned for their faith"
     },
     {
       "topic": "parent",
@@ -4690,12 +4728,12 @@
     },
     {
       "topic": "drink",
-      "amount": 2,
+      "amount": 3,
       "note": "The friends drink all day to avoid what the war did to them"
     },
     {
       "topic": "racism",
-      "amount": 1,
+      "amount": 2,
       "note": "Characters insult their Jewish friend, Cohn; readers argue over where the book stands"
     }
   ],
@@ -4790,6 +4828,11 @@
       "topic": "war",
       "amount": 1,
       "note": "The friends fight at the siege of La Rochelle"
+    },
+    {
+      "topic": "drink",
+      "amount": 2,
+      "note": "The friends drink heavily, played for laughs, and Athos drinks to forget"
     }
   ],
   "the-turn-of-the-screw": [
@@ -5250,8 +5293,9 @@
       "faiths": [
         "jewish"
       ],
-      "amount": 1,
-      "note": "He gives thanks with a blessing"
+      "amount": 2,
+      "note": "He gives thanks with a blessing and affirms his faith in God and His creation",
+      "side": "for"
     },
     {
       "topic": "war",
@@ -5318,6 +5362,29 @@
       "topic": "parent",
       "amount": 1,
       "note": "Will's father, who died by a gun, comes back as one of the ghosts"
+    }
+  ],
+  "death-of-a-salesman": [
+    {
+      "topic": "parent",
+      "amount": 1,
+      "note": "Biff and Happy's father takes his own life, and few come to the funeral"
+    }
+  ],
+  "annabel-lee": [
+    {
+      "topic": "faith",
+      "faiths": [],
+      "amount": 1,
+      "note": "The speaker blames envious angels for Annabel Lee's death"
+    }
+  ],
+  "the-raven": [
+    {
+      "topic": "faith",
+      "faiths": [],
+      "amount": 1,
+      "note": "The speaker asks if there is balm in Gilead and if he will hold Lenore again in paradise"
     }
   ]
 }

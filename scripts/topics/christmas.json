@@ -10,7 +10,7 @@
     {
       "topic": "parent",
       "amount": 3,
-      "note": "The children and Nikolas have lost their mothers"
+      "note": "The three children and Nikolas have lost their mothers, and Nikolas's father gives his life during the story"
     }
   ],
   "a-charlie-brown-christmas": [
@@ -60,6 +60,11 @@
       "amount": 1,
       "side": "for",
       "note": "Tiny Tim's words about church are kept"
+    },
+    {
+      "topic": "parent",
+      "amount": 1,
+      "note": "Scrooge's father blames him for his mother's death, and after his father dies he grows absorbed in money"
     }
   ],
   "a-christmas-carol-stage": [
@@ -120,6 +125,11 @@
       "topic": "parent",
       "amount": 3,
       "note": "Ralphie's father has died, and he must write about him"
+    },
+    {
+      "topic": "drink",
+      "amount": 2,
+      "note": "Much of the film is set in a friend's tavern, where men drink at length and a bar tab is wiped out by a stunt"
     }
   ],
   "a-lancaster-amish-christmas": [
@@ -134,15 +144,22 @@
     },
     {
       "topic": "parent",
-      "amount": 1,
-      "note": "Several children have lost a father"
+      "amount": 2,
+      "note": "In three of the four stories, children have lost a mother, a father or both"
+    },
+    {
+      "topic": "adoption",
+      "amount": 2,
+      "side": "for",
+      "note": "Lucy raises her orphaned baby sister, and Amos accepts them both"
     }
   ],
   "a-merry-little-ex-mas": [
     {
       "topic": "divorce",
       "amount": 3,
-      "note": "A long marriage is ending kindly, and the couple think again"
+      "note": "A long marriage is ending kindly, and the couple think again",
+      "side": "against"
     },
     {
       "topic": "lgbtq",
@@ -155,7 +172,8 @@
     {
       "topic": "lgbtq",
       "amount": 2,
-      "note": "Both leads are bisexual, and their romance is with each other"
+      "note": "Both leads are bisexual, their romance is with each other, and Bee has two supportive mothers",
+      "side": "for"
     }
   ],
   "a-redbird-christmas": [
@@ -240,6 +258,11 @@
       "amount": 2,
       "side": "for",
       "note": "Both leads pray over their choices"
+    },
+    {
+      "topic": "parent",
+      "amount": 2,
+      "note": "The twins are orphans, and Jeremy is grieving after a family tragedy"
     }
   ],
   "angels-we-have-heard-on-high": [
@@ -290,6 +313,11 @@
       "topic": "drink",
       "amount": 1,
       "note": "Miss Hannigan drinks, for laughs"
+    },
+    {
+      "topic": "parent",
+      "amount": 2,
+      "note": "Annie searches for her parents and learns they died in a fire when she was a baby"
     }
   ],
   "away-in-a-manger": [
@@ -395,9 +423,9 @@
       "faiths": [
         "christian"
       ],
-      "amount": 1,
+      "amount": 2,
       "side": "for",
-      "note": "Faith comes in quietly"
+      "note": "Finn goes from feeling punished by God to thanking him for a second chance"
     },
     {
       "topic": "parent",
@@ -420,6 +448,11 @@
       "topic": "parent",
       "amount": 1,
       "note": "Henri has lost his mother"
+    },
+    {
+      "topic": "drink",
+      "amount": 2,
+      "note": "Champagne is the family business, adults drink throughout, and one man's drinking problem is a running joke"
     }
   ],
   "christmas-as-usual": [
@@ -434,7 +467,13 @@
     {
       "topic": "racism",
       "amount": 2,
-      "note": "Her family gets much wrong about India, mostly for laughs"
+      "note": "Her family is cold to Jashan and gets much wrong about India, mostly for laughs, but welcomes him in the end",
+      "side": "against"
+    },
+    {
+      "topic": "drink",
+      "amount": 2,
+      "note": "Adults get drunk, a drunk woman driving into a snowbank is played as a joke, and Jashan is drunk when he fights Jørgen"
     }
   ],
   "christmas-at-hogwarts": [
@@ -803,9 +842,10 @@
   "doctor-who-the-snowmen": [
     {
       "topic": "lgbtq",
-      "amount": 2,
+      "amount": 1,
       "note": "Vastra and Jenny, who help the Doctor, are married to each other",
-      "src": "https://en.wikipedia.org/wiki/The_Snowmen"
+      "src": "https://en.wikipedia.org/wiki/The_Snowmen",
+      "side": "for"
     }
   ],
   "elf": [
@@ -1008,7 +1048,7 @@
   "gremlins": [
     {
       "topic": "parent",
-      "amount": 2,
+      "amount": 1,
       "note": "Kate tells how her father died one Christmas"
     },
     {
@@ -1198,6 +1238,11 @@
       "topic": "drink",
       "amount": 1,
       "note": "Several nights are spent drinking"
+    },
+    {
+      "topic": "divorce",
+      "amount": 2,
+      "note": "Johanne's parents separate, and Jeanette's husband throws her out for cheating"
     }
   ],
   "how-the-grinch-stole-christmas-2000-film": [
@@ -1233,7 +1278,7 @@
     {
       "topic": "divorce",
       "amount": 2,
-      "side": "for",
+      "side": "against",
       "note": "A rich couple have divorced and find each other again"
     },
     {
@@ -1267,6 +1312,11 @@
       "topic": "drink",
       "amount": 1,
       "note": "George drinks on his worst night, and Mr. Gower on his"
+    },
+    {
+      "topic": "racism",
+      "amount": 1,
+      "note": "Annie, the housekeeper, is written as a 1940s comic servant, with young Harry chasing her around the table for laughs"
     }
   ],
   "its-a-wonderful-life-a-live-radio-play": [
@@ -1350,11 +1400,6 @@
       "topic": "divorce",
       "amount": 1,
       "note": "Nick is divorced and misses his daughter"
-    },
-    {
-      "topic": "parent",
-      "amount": 2,
-      "note": "Sophia steals to pay for her mother's cancer care"
     }
   ],
   "joy-to-the-world": [
@@ -1421,7 +1466,7 @@
     },
     {
       "topic": "drink",
-      "amount": 1,
+      "amount": 2,
       "side": "against",
       "note": "Kate drinks too much after an illness"
     },
@@ -1592,8 +1637,8 @@
   "merry-christmas-alex-cross": [
     {
       "topic": "divorce",
-      "amount": 1,
-      "note": "The man lost his family in a divorce"
+      "amount": 2,
+      "note": "A divorced man holds his ex-wife, her new husband and their children hostage and puts them on mock trial"
     },
     {
       "topic": "faith",
@@ -1606,9 +1651,9 @@
     },
     {
       "topic": "drink",
-      "amount": 1,
+      "amount": 2,
       "side": "against",
-      "note": "An addicted father takes his family hostage"
+      "note": "A man high on crystal meth takes his ex-wife and her family hostage, and a church thief has been buying drugs"
     }
   ],
   "merry-christmas-strega-nona": [
@@ -1806,6 +1851,11 @@
           "https://www.christianbook.com/midnight-clear-christmas-novella-collection-softcover/9780764245725/pd/245725"
         ]
       }
+    },
+    {
+      "topic": "parent",
+      "amount": 1,
+      "note": "In one story a widowed father marries again so his two children will have a mother"
     }
   ],
   "our-little-secret": [
@@ -1908,7 +1958,7 @@
       "faiths": [
         "christian"
       ],
-      "amount": 1,
+      "amount": 2,
       "side": "for",
       "note": "Carols and Christian charity run through it"
     }
@@ -1967,6 +2017,14 @@
       "topic": "divorce",
       "amount": 2,
       "note": "Danny's parents have divorced, and his father lets him down"
+    },
+    {
+      "topic": "faith",
+      "faiths": [
+        "christian"
+      ],
+      "amount": 1,
+      "note": "Children put on a comic, rewritten Nativity play, which some Christian viewers said mocks the story"
     }
   ],
   "the-advent-storybook": [
@@ -2179,6 +2237,14 @@
       "topic": "parent",
       "amount": 2,
       "note": "Kate still misses her father and resents her mother's new partner"
+    },
+    {
+      "topic": "faith",
+      "faiths": [
+        "christian"
+      ],
+      "amount": 1,
+      "note": "Santa's village runs on the Star of Bethlehem, and Santa carries on the giving of Bishop Nicholas"
     }
   ],
   "the-christmas-house-lewis": [
@@ -2198,7 +2264,7 @@
       "faiths": [
         "christian"
       ],
-      "amount": 2,
+      "amount": 3,
       "side": "for",
       "note": "Carving a Nativity helps a man heal"
     },
@@ -2291,7 +2357,7 @@
   "the-christmas-pig": [
     {
       "topic": "divorce",
-      "amount": 3,
+      "amount": 2,
       "note": "Jack's parents have split up, and he has a new stepsister"
     }
   ],
@@ -2329,13 +2395,13 @@
       "faiths": [
         "christian"
       ],
-      "amount": 2,
+      "amount": 3,
       "side": "for",
       "note": "A pastor and a bartender trade jobs"
     },
     {
       "topic": "drink",
-      "amount": 1,
+      "amount": 2,
       "note": "Much of it happens in a bar"
     }
   ],
@@ -2521,8 +2587,7 @@
         "christian"
       ],
       "amount": 1,
-      "side": "for",
-      "note": "A Christian carol is sung"
+      "note": "Two Christian carols are heard, but the story never mentions Christ's birth"
     }
   ],
   "the-holiday-2006": [
@@ -2797,9 +2862,9 @@
       "faiths": [
         "christian"
       ],
-      "amount": 1,
+      "amount": 2,
       "side": "for",
-      "note": "Tiny Tim's words about church are kept"
+      "note": "Several songs speak of prayer and faith, and Tiny Tim's words about church are kept"
     }
   ],
   "the-nativity-luke-matthew": [
@@ -2906,6 +2971,11 @@
       "topic": "parent",
       "amount": 2,
       "note": "Jake clears out his mother's house after her death"
+    },
+    {
+      "topic": "children",
+      "amount": 2,
+      "note": "Noel is pregnant at 17, is put out by her parents, and gives up her baby out of love"
     }
   ],
   "the-nutcracker-and-the-four-realms": [
@@ -2923,11 +2993,6 @@
     }
   ],
   "the-princess-switch-switched-again": [
-    {
-      "topic": "divorce",
-      "amount": 1,
-      "note": "Two couples have parted and find each other again"
-    },
     {
       "topic": "lgbtq",
       "amount": 1,
@@ -2954,6 +3019,11 @@
       "amount": 2,
       "side": "for",
       "note": "Santa and Mrs. Claus are expecting their first child"
+    },
+    {
+      "topic": "divorce",
+      "amount": 1,
+      "note": "In the changed world Laura and Neil have divorced, and Charlie has grown resentful"
     }
   ],
   "the-santa-suit": [
@@ -2966,6 +3036,14 @@
       "topic": "war",
       "amount": 1,
       "note": "A note in the suit asks for a father to come home from war"
+    },
+    {
+      "topic": "faith",
+      "faiths": [
+        "jewish"
+      ],
+      "amount": 1,
+      "note": "The Rose family were Jewish, yet known for playing Santa and Mrs. Claus"
     }
   ],
   "the-search-for-santa-paws": [
@@ -3106,8 +3184,13 @@
     },
     {
       "topic": "war",
+      "amount": 1,
+      "note": "Two friends drove ambulances in London during the war"
+    },
+    {
+      "topic": "parent",
       "amount": 2,
-      "note": "Two friends came through the war as widows"
+      "note": "Audrey's husband has died, and the boys expect Santa to bring them fathers"
     }
   ],
   "the-year-of-the-perfect-christmas-tree": [
@@ -3185,8 +3268,7 @@
     {
       "topic": "drink",
       "amount": 2,
-      "side": "against",
-      "note": "Santa drinks because he has lost heart"
+      "note": "Santa drinks heavily because he has lost heart, and it is mostly played for laughs"
     }
   ],
   "white-christmas": [
@@ -3297,6 +3379,166 @@
       ],
       "amount": 1,
       "note": "Carols and gospel songs about the birth of Jesus are sung alongside secular Christmas songs"
+    }
+  ],
+  "spirited-2022": [
+    {
+      "topic": "parent",
+      "amount": 1,
+      "note": "Wren's mother has died of cancer, and her uncle Clint refused to raise her"
+    }
+  ],
+  "jingle-jangle-a-christmas-journey": [
+    {
+      "topic": "parent",
+      "amount": 2,
+      "note": "Jessica's mother dies suddenly, and her father's grief leaves him unable to care for her"
+    }
+  ],
+  "krampus-2015": [
+    {
+      "topic": "drink",
+      "amount": 1,
+      "note": "Aunt Dorothy drinks heavily and gives a child a sip of schnapps, played for laughs; a teen shows a bong"
+    }
+  ],
+  "its-a-very-merry-muppet-christmas-movie": [
+    {
+      "topic": "faith",
+      "faiths": [
+        "christian"
+      ],
+      "amount": 1,
+      "note": "An angel helps Kermit, and God is played as a comic character"
+    }
+  ],
+  "the-office-christmas-party": [
+    {
+      "topic": "drink",
+      "amount": 2,
+      "side": "for",
+      "note": "Michael's vodka rescues the party, and the drunkenness is played for laughs"
+    }
+  ],
+  "abbott-elementary-birthday": [
+    {
+      "topic": "lgbtq",
+      "amount": 1,
+      "note": "Jacob makes a winter-themed \"LGBTree\" decoration"
+    }
+  ],
+  "the-nutcracker-ballet": [
+    {
+      "topic": "racism",
+      "amount": 1,
+      "note": "Some productions keep stereotyped national dances; several companies have revised the Chinese Tea dance after criticism"
+    }
+  ],
+  "once-upon-a-christmas-carol": [
+    {
+      "topic": "faith",
+      "faiths": [
+        "christian"
+      ],
+      "amount": 2,
+      "side": "for",
+      "note": "Carol moves toward forgiving her mother, with faith in the background"
+    }
+  ],
+  "remember-the-night-1940": [
+    {
+      "topic": "racism",
+      "amount": 1,
+      "note": "Jack's Black valet, Rufus, is played as a dated racial caricature"
+    }
+  ],
+  "a-pinata-in-a-pine-tree": [
+    {
+      "topic": "children",
+      "amount": 1,
+      "side": "for",
+      "note": "The secret giver turns out to be the girl's new baby sister, the best gift of all"
+    }
+  ],
+  "all-the-colors-of-christmas": [
+    {
+      "topic": "faith",
+      "faiths": [
+        "christian"
+      ],
+      "amount": 1,
+      "side": "for",
+      "note": "The children act in a Nativity play, and one verse calls the newborn God in a baby's skin"
+    }
+  ],
+  "everyone-this-christmas-has-a-secret": [
+    {
+      "topic": "drink",
+      "amount": 2,
+      "note": "The first murder victim ran a rehab program for recovering addicts, and some of the suspects come from it"
+    }
+  ],
+  "the-twelve-dates-of-christmas": [
+    {
+      "topic": "parent",
+      "amount": 1,
+      "note": "Matt lost his mother and older sister in a car accident at 17"
+    },
+    {
+      "topic": "drink",
+      "amount": 2,
+      "note": "There is drinking on dates and in the pub"
+    }
+  ],
+  "holidate": [
+    {
+      "topic": "drink",
+      "amount": 2,
+      "side": "for",
+      "note": "Drinking drives nearly every holiday, and heavy drinking and pot are played as harmless fun"
+    }
+  ],
+  "twas-the-text-before-christmas": [
+    {
+      "topic": "divorce",
+      "amount": 1,
+      "note": "A sibling's marriage ends when the spouse leaves"
+    },
+    {
+      "topic": "faith",
+      "faiths": [
+        "christian"
+      ],
+      "amount": 1,
+      "side": "for",
+      "note": "The family says grace, and Nana quotes a Bible verse about welcoming strangers"
+    }
+  ],
+  "holiday-in-the-vineyards": [
+    {
+      "topic": "drink",
+      "amount": 2,
+      "side": "for",
+      "note": "Wine is celebrated throughout, and Carter's drunken night is played for laughs"
+    },
+    {
+      "topic": "parent",
+      "amount": 1,
+      "note": "Valentina is a widow with two sons, and the family's grief is touched on"
+    }
+  ],
+  "cozy-little-christmas": [
+    {
+      "topic": "drink",
+      "amount": 1,
+      "note": "The video plays a tipsy housewife and a giant martini glass of eggnog for laughs"
+    }
+  ],
+  "baby-its-cold-outside": [
+    {
+      "topic": "drink",
+      "amount": 1,
+      "note": "The host tops up the guest's drink and she asks what is in it; some hear a hint of drugging, others a period joke"
     }
   ]
 }
