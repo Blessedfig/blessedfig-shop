@@ -2260,6 +2260,7 @@ details.morefilters[open] > summary::before {
 }
 .shead h1 {
   font-size: clamp(1.9rem, 5vw, 2.7rem);
+  overflow-wrap: anywhere; /* one long word, such as ROBOTxLASERBEAM, stays on a phone screen */
 }
 .covercap {
   margin-top: 18px;
