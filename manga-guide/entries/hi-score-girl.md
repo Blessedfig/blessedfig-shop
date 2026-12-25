@@ -33,7 +33,7 @@ Hope source: L — love between two: the story's way through is Haruo and Akira'
 
 ## Content scores
 
-**Overall content level: 3 out of 10** (set by Violence and Commercial; nothing graphic). Content scores measure intensity only: higher = more of it, not better or worse.
+**Overall content level: 3 out of 10** (set by Violence and Imitable behavior, both 3; Commercial, at 5, is not counted in this level; nothing graphic). Content scores measure intensity only: higher = more of it, not better or worse.
 
 | Category | Intensity (0 to 10) | Frequency | Framing | Evidence (with chapter numbers where known) |
 |---|---|---|---|---|

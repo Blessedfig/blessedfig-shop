@@ -120,7 +120,7 @@ Those who meet others with open hearts (Sariphi, Leonhart, the outcasts he gathe
 - Style: Woven in
 - Preachiness: 3
 - Opposing views: Mixed
-- Evidence: The anti-prejudice message is spoken at arc climaxes and lived through Sariphi's acts; opponents like Anubis, Galois and Fenrir get backstories and change, while Set and Vivian are flat villains (Wikipedia; fan wiki). ANN's McNulty praised it for having no clear villain early on.
+- Evidence: The anti-prejudice message is spoken at arc climaxes and lived through Sariphi's acts; opponents like Anubis and Galois get backstories and change, Fenrir gets a backstory but does not change, and Set and Vivian are flat villains (Wikipedia; fan wiki). ANN's McNulty praised it for having no clear villain early on.
 - Note: A fairy-tale romance whose politics of prejudice grow more explicit in the last arcs.
 
 | Character | Ideology | Role | Treatment |

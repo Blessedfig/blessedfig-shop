@@ -147,7 +147,7 @@ Dominant lenses: Classical virtue ethics, Confucian ethics (mentorship and linea
 | Classical virtue ethics | 6 | Affirmed | A | Perseverance, humility, honesty and courage in competition are the whole arc; Isumi's honorable resignation (v11); Hikaru's recovery from grief (v16-17). My own framing. |
 | Confucian ethics | 5 | Affirmed | A | Master and disciple (Sai and Hikaru, Toya Meijin and Ogata), study groups, respect for elders and ranks; the Go world as an ordered community. |
 | Traditionalism | 5 | Affirmed | A | A centuries-old game and the Honinbo lineage made exciting for children; Hikaru plays to link the far past and the far future (v23; Wikipedia). |
-| Duty ethics (deontology) | 4 | Affirmed | A | Cheating is wrong whatever it gains: Sai abhors it, Mitani gives it up (ch. 17-21), Isumi resigns rather than benefit from a slip (v11), Akira refuses to play for money (TV Tropes). |
+| Duty ethics (deontology) | 4 | Affirmed | A | Cheating at Go is wrong whatever it gains: Sai abhors it, Mitani gives it up (ch. 17-21), Isumi resigns rather than benefit from a slip (v11), Akira refuses to play for money (TV Tropes). |
 | Buddhist ideas | 3 | Explored | B | A spirit lingers through attachment to one unfulfilled wish and passes on when its time ends (ch. 123-125); grief and impermanence. My own framing; the series names no doctrine. |
 | Patriotism / nationalism | 3 | Explored | B | The Hokuto Cup pits Japan, Korea and China (v20-23); Hikaru's anger at a supposed slight on Shusaku; the story then humanizes the Korean and Chinese players (Manga Bookshelf roundtable). |
 | Communitarianism | 3 | Affirmed | B | School Go club, insei class and study groups as communities that carry the game (v2-10). |

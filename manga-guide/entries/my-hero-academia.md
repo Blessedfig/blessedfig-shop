@@ -150,7 +150,7 @@ Dominant lenses: Classical virtue ethics, Communitarianism, Might makes right (c
 | Might makes right | 6 | Critiqued | F | All For One rules by stealing power and is destroyed; rank-chasing (Endeavor) is condemned; strength is for protecting. |
 | Secular humanism | 5 | Affirmed | B | Anyone can be a hero by effort; no god rescues anyone. |
 | Critical theory | 5 | Explored | C | The villains speak for those society failed; the Commission's killings exposed (ch. 314). Anime Feminist argues the anime ultimately sides with the system. |
-| Duty ethics (deontology) | 4 | Affirmed | B | Heroes refuse to kill or to use the Commission's ends-justify-the-means methods; Lady Nagant's story exposes them (ch. 314). |
+| Duty ethics (deontology) | 4 | Affirmed | B | Deku tries to save rather than kill, and the story rejects the Commission's ends-justify-the-means methods; Lady Nagant's story exposes them (ch. 314). |
 | Traditionalism | 4 | Affirmed | B | Power and wisdom passed down through eight holders; mentors honored. |
 | Confucian ethics | 4 | Affirmed | B | Teacher-student bonds (All Might and Deku, Aizawa and his class), family repair. |
 | Existentialism | 4 | Explored | C | Deku chooses who he will be without a Quirk; Shigaraki's identity was made by All For One (ch. 423). |

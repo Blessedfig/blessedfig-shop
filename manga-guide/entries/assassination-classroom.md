@@ -166,7 +166,7 @@ Dominant lenses: Classical virtue ethics, Secular humanism, Communitarianism, Co
 
 **Moral foundations profile (0 to 10):** care 9, loyalty 7, fairness 7, sanctity 3, authority 5, liberty 6.
 
-**Profile notes for parents:** The core message is about a teacher who believes in children others have written off, and about a killer who changes. The concerns families raise are the premise itself (children training to kill a teacher, even a consenting alien), comic sexual content involving an adult and students, and a sad, willing death at the end. Violence is mostly cartoonish; the darker scenes are in a few arcs (ch. 58-70, 100-109, 128-140, 170-177).
+**Profile notes for parents:** The core message is about a teacher who believes in children others have written off, and about a killer who changes. The concerns families raise are the premise itself (children training to kill a teacher, even one who consents), comic sexual content involving an adult and students, and a sad, willing death at the end. Violence is mostly cartoonish; the darker scenes are in a few arcs (ch. 58-70, 100-109, 128-140, 170-177).
 
 ## Folkways and cultural values
 

@@ -116,7 +116,7 @@ No one wins in a conventional sense; the people who stay honest and keep caring 
 ## Message delivery
 - Style: Woven in
 - Preachiness: 3
-- Opposing views: Engaged
+- Opposing views: Strawman
 - Evidence: SOLRAD describes the message as carried by art and layout (a bedroom echoing the trans flag colors, a mirror contrast, panel breakdowns during stage panic) and by both boys' gradual disclosures; the bullies voice opposing views and are shown as harmful.
 - Note: The theme of roles and real selves is built into the drama-club plot rather than stated by a narrator, per the reviews opened.
 

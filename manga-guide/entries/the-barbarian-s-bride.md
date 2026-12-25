@@ -193,7 +193,7 @@ Japanese source culture: The kukkoro captured-knight trope (a defeated woman kni
 
 **Characters as arguments.** Serafina argues for duty and honor, and slowly for happiness as well. Veor argues for strength joined to patience. Malcius argues for certainty in faith and is humbled when her scripture turns out to harm the land; she is given a second chance. Wysteresia argues that codes and churches are cages. The Western king argues for war out of grief and grudge and is shown as unhinged.
 
-**Symbols and motifs.** The crystal helmet and later the mithril bunny-ear helmet (identity remade). The engagement necklace that can only be put on with a vow (consent). Dust turned back to soil in the Great Cleansing. The dragon armor and its price. Food: meat in the East, famine in the West.
+**Symbols and motifs.** The crystal helmet and later the mithril bunny-ear helmet (identity remade). The engagement necklace, first put on Serafina while she is unconscious; Veor later feels guilty and says the vow with her consent. Dust turned back to soil in the Great Cleansing. The dragon armor and its price. Food: meat in the East, famine in the West.
 
 **Traditions it echoes.** The captive-bride romance, inverted; the Greek idea of barbaroi (the title's word); Western knightly romance; Japanese nature religion in the elements' will and purification rites. Faith readers will note that the story's critique lands on a church that looks Western and Christian.
 

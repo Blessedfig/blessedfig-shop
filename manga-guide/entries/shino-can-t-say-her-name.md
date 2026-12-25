@@ -158,7 +158,7 @@ Dominant lenses: Expressive individualism (finding one's voice), Communitarianis
 
 **Moral foundations profile (0 to 10):** care 8, loyalty 6, fairness 6, sanctity 2, authority 3, liberty 5.
 
-**Profile notes for parents:** Care leads: the story is about kindness to someone who is suffering, and cruelty in speech is its only wrong. Loyalty and fairness follow in Kayo's friendship and Kikuchi's apology. Sanctity and authority barely register: there is no religious or sexual content, and adults are neither villains nor rescuers. There is no publisher age rating; the content suits younger teens, while the anxiety scenes may be hard for a child who stutters or has social anxiety.
+**Profile notes for parents:** Care leads: the story is about kindness to someone who is suffering, and cruelty in speech is its only wrong. Loyalty and fairness follow in Kayo's friendship and Kikuchi's apology. Sanctity and authority barely register: there is no religious or sexual content, and adults are neither villains nor rescuers. There is no publisher age rating; the content suits readers of about 10 and up, while the anxiety scenes may be hard for a child who stutters or has social anxiety.
 
 ## Folkways and cultural values
 

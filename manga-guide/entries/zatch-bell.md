@@ -101,7 +101,7 @@ Each row describes how that tradition's own teaching on art and media would usua
 
 ## Winners, losers and sympathy
 
-Kindness wins the throne: Zatch and Kiyo, who fight to protect, outlast tyrants and destroyers, while villains who can change (Zeno, Koko) are given the chance.
+Kindness wins the throne: Zatch and Kiyo, who fight to protect, outlast tyrants and destroyers, while a villain who can change (Zeno) is given the chance.
 
 | Side | Worldview it carries | Outcome | How the story treats it |
 |---|---|---|---|
@@ -119,7 +119,7 @@ Kindness wins the throne: Zatch and Kiyo, who fight to protect, outlast tyrants 
 - Style: Explicit
 - Preachiness: 6
 - Opposing views: Mixed
-- Evidence: Thompson (ANN) says the early chapters hammer the self-esteem and friendship messages through shouting and repetition, easing later; the villains are rotten enough to cheer against, but Zeno and Koko are redeemed.
+- Evidence: Thompson (ANN) says the early chapters hammer the self-esteem and friendship messages through shouting and repetition, easing later; the villains are rotten enough to cheer against, but Zeno is redeemed and Koko is freed from mind control.
 - Note: The kind-king message is spoken aloud in battle and repeated, especially early, but carried by big emotional scenes rather than lectures.
 
 | Character | Ideology | Role | Treatment |

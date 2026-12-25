@@ -164,7 +164,7 @@ Dominant lenses: Expressive individualism, Existentialism, Hedonism (explored, t
 
 **Moral foundations profile (0 to 10):** care 7, loyalty 6, fairness 4, sanctity 2, authority 2, liberty 9.
 
-**Profile notes for parents:** The series runs on liberty and care: escape from school and home routines, and tenderness toward lonely people. Authority is low (parents are absent or failing) and sanctity is low (constant sexual teasing, beer and cigarettes, blood-drinking as intimacy). VIZ rates it T+; the main concern for parents is that the central romance is between an adult-aged vampire and a 14-year-old, framed as sweet and slowed by the story itself rather than shown as sexual.
+**Profile notes for parents:** The series runs on liberty and care: escape from school and home routines, and tenderness toward lonely people. Authority is low (parents are absent or failing) and sanctity is low (constant sexual teasing, beer and cigarettes, blood-drinking as intimacy). VIZ rates it T+; the main concern for parents is that the central romance is between an adult-aged vampire and a 14-year-old, framed as sweet and slowed by the story itself. No sex is described in the sources read, but the teasing and blood-drinking are given a sexual framing.
 
 ## Folkways and cultural values
 

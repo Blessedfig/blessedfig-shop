@@ -43,7 +43,7 @@ Hope source: F — the story's way through is friendship: three misfits who woul
 | Language | 4 | Frequent | Neutral | An android that knows only English curses and dirty slang; Kasumi repeatedly blurts a crude word for a penis in cooking class (ep. 10; TV Tropes). The anime's bleeps let some profanity through. Comikey's text not checked (to verify). |
 | Substances | 2 | Rare | Neutral | AniList spoiler tag Drugs, context not found (to verify). No drinking gags found in sources opened. |
 | Mental health and self-harm | 2 | Occasional | Neutral (played for laughs) | The teacher's despair at being unmarried (ep. 3; ANN found this mean-spirited); Kasumi's fear of men; in late chapters, one reviewer says Kasumi is excluded and mocked as the butt of the joke (MyAnimeList). |
-| Imitable behavior | 4 | Frequent | Neutral (pranks rarely punished) | Blackmailing a teacher into advising the club (ep. 3); stealing student-council papers (ep. 7); lying about speaking English; friends who bully each other (MyAnimeList: Olivia "a plain bully at times"); gross-out games such as smelling armpits (ep. 3); constant butt and toilet jokes (TV Tropes; AniList Scat spoiler tag). |
+| Imitable behavior | 4 | Frequent | Neutral (pranks usually backfire but are never judged) | Blackmailing a teacher into advising the club (ep. 3); stealing student-council papers (ep. 7); lying about speaking English; friends who bully each other (MyAnimeList: Olivia "a plain bully at times"); gross-out games such as smelling armpits (ep. 3); constant butt and toilet jokes (TV Tropes; AniList Scat spoiler tag). |
 | Commercial | 2 | Outside the book | Neutral | Anime and OVA bundled with a manga volume; pop-culture parodies (Harry Potter). |
 
 | Values theme | Presence | Portrayal |
@@ -67,7 +67,7 @@ Each row describes how that tradition's own teaching on art and media would usua
 | Non-denominational Evangelical | C | Discuss | Lighthearted friendship; loyalty after quarrels. | Crude and sexual humor; occult-club games. | Can comedy be clean and still funny? Which jokes here would pass? |
 | Pentecostal / Charismatic | C | Discuss | Little central beyond friendship. | Occult-themed games and voodoo shown as harmless fun. | Why do some families avoid even pretend occult games? (from general knowledge; to verify) |
 | Reformed / Presbyterian | C | Discuss | Common-grace delight in humor and play. | Fifth-commandment disrespect to teachers (WLC Q127-128); crude talk. | What does honoring teachers look like when they are silly? |
-| Lutheran | B | Discuss | Harmless play as a gift; no pretense of piety. | Blackmail and lying go unpunished. | Luther on the Eighth Commandment: what does Olivia's lie cost her? |
+| Lutheran | B | Discuss | Harmless play as a gift; no pretense of piety. | Blackmail and lying are played for laughs and never judged. | Luther on the Eighth Commandment: what does Olivia's lie cost her? |
 | Methodist / Wesleyan | C | Discuss | Fellowship of friends. | Vulgar humor; little that tends to holiness. | Wesley asked what a pastime does to the soul. What does this one do? |
 | Anglican / Episcopal | B | Discuss | Imaginative absurdism; affection for odd people. | Crude jokes; mean-spirited teasing of a teacher. | Kindness in comedy: who is laughed with and who is laughed at? |
 | Anabaptist (Mennonite, Amish, Brethren) | C | Discuss | Non-violent play; simple pastimes. | Worldly, crude entertainment; mockery. | Could the club's games be played without the jokes? (from general knowledge; to verify) |
@@ -87,7 +87,7 @@ Each row describes how that tradition's own teaching on art and media would usua
 | Shinto | B | Minor | Harmony restored after quarrels; seasonal school life. | Little. | Making up after a fight as a kind of purification. (from general knowledge; to verify) |
 | Wiccan / Pagan | B | Minor | Playful occult club; joy and mischief. | Pranks that harm (the teacher). | "Harm none" and practical jokes. (from general knowledge; to verify) |
 | Scientologist | B | Minor | Friendship; persistence. | Lying and blackmail (The Way to Happiness: be truthful). | Which precepts does the club break? (from general knowledge; to verify) |
-| Secular progressive | B | Discuss | Girls allowed to be gross, competitive and strange (Anime Feminist); a foreign-raised girl included. | Running gag about checking Tsugumi's gender; Anime Feminist flags a fat-body joke. | Would the Tsugumi jokes be funny if it were your secret? |
+| Secular progressive | B | Discuss | Girls allowed to be gross, competitive and strange (Anime Feminist); a girl with foreign parents included. | Running gag about checking Tsugumi's gender; Anime Feminist flags a fat-body joke. | Would the Tsugumi jokes be funny if it were your secret? |
 | Secular humanist | B | Minor | Absurd humor and friendship; no moralizing. | Mean streak toward the teacher. | What makes a joke punch up or punch down? |
 | Conservative / traditional | C | Discuss | Wholesome games at the core; friends who stick together. | Disrespect for teachers; vulgar humor; gender jokes. | What do the girls' pranks teach about respect? |
 | Unitarian Universalist | B | Minor | Play and friendship; acceptance of odd classmates. | Gender-guessing jokes. | Inherent worth of the person who is the butt of the joke. (from general knowledge; to verify) |
@@ -153,7 +153,7 @@ Dominant lenses: Absurdism, with Expressive individualism, Postmodernism (genre 
 | Political axis | Score (0 to 10) | Why |
 |---|---|---|
 | Economic (0 collective, 10 free market) | 5 | Not an economic story; Hanako's wealth is a gag. |
-| Social (0 authority, 10 liberty) | 7 | Rules (student council, teachers) are obstacles to fun; pranks rarely punished. |
+| Social (0 authority, 10 liberty) | 7 | Rules (student council, teachers) are obstacles to fun; pranks usually backfire but are never judged. |
 | Cultural (0 traditional, 10 progressive) | 6 | Gender jokes and LGBT characters appear; tone is irreverent rather than programmatic. |
 | Community (0 individual first, 10 community first) | 5 | The club matters, but each girl's self-interest drives the gags. |
 

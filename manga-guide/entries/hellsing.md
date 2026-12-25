@@ -101,7 +101,7 @@ Each row describes how that tradition's own teaching on art and media would usua
 
 ## Winners, losers and sympathy
 
-Those who keep their human will to the end are honored even in death (Integra, Seras, Pip, Anderson before he uses the relic), while those who chose to become monsters (the Major's vampires, Walter, Maxwell) are destroyed; Alucard, the monster who wished to be human, alone endures.
+Those who keep their human will to the end are honored, whether they live (Integra, Seras) or die (Pip, Anderson before he uses the relic), while those who chose to become monsters (the Major's vampires, Walter, Maxwell) are destroyed. Integra leads Hellsing for thirty years, and Alucard, the monster who wished to be human, returns to her (v10).
 
 | Side | Worldview it carries | Outcome | How the story treats it |
 |---|---|---|---|
