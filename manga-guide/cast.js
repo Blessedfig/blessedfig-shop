@@ -8,7 +8,7 @@
   const norm = s => String(s || '').normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9぀-ヿ一-鿿 ]+/g, ' ').replace(/\s+/g, ' ').trim();
   let CUR = null;
   const ROLE = {Hero: 'hero', Villain: 'villain', Foil: 'foil', Mentor: 'mentor', Other: 'other role'};
-  const TREAT = {Sympathetic: 'drawn sympathetically', Mixed: 'drawn with mixed sympathy', Fair: 'drawn fairly', Strawman: 'drawn as a strawman'};
+  const TREAT = {Sympathetic: 'drawn sympathetically', Mixed: 'drawn with mixed sympathy', Fair: 'drawn fairly', Strawman: 'shown as a one-sided villain'};
 
   // 1. Put a "Who's who" box on the series page in place of the old "Ideas given a face" table
   if (typeof viewSeries === 'function') {

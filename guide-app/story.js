@@ -1,6 +1,6 @@
 /* Story blocks for a title's page: "What happens in it", "Where minds change",
    "Actions over words" and "Talk about it".
-   turnsBlock(s) is shared by every guide that records turns. A guide that sets GUIDE.storyBlocks gets all four
+   storyBlock(text) and turnsBlock(s) are shared by every guide. A guide that sets GUIDE.storyBlocks gets all four
    blocks placed on its title pages. Load it after app.js and before the guide's own scripts. */
 (function () {
   'use strict';
@@ -52,8 +52,7 @@
     return text;
   }
 
-  function storyBlock(s) {
-    const text = s.entry.premise;
+  window.storyBlock = text => {
     if (!text) return '';
     const start = opening(text),
       rest = text.slice(start.length).trim();
@@ -62,7 +61,7 @@
         ? `<details><summary>Read the rest (gives away the ending)</summary><p>${esc(rest)}</p></details>`
         : ''
     }</section>`;
-  }
+  };
 
   // Section 6 of the codebook: only written where what people do, and what comes of it, differs from the message
   // or needs explaining beside it.
@@ -87,7 +86,7 @@
   window.viewSeries = function (s) {
     const body = base(s);
     if (!s.entry) return body;
-    const withStory = insertBefore(body, '<section class="fnbox"', storyBlock(s));
+    const withStory = insertBefore(body, '<section class="fnbox"', window.storyBlock(s.entry.premise));
     return insertBefore(
       withStory,
       '<section class="verdict',

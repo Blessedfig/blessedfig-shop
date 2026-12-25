@@ -112,6 +112,7 @@
         <div class="xart"><img src="img/goose-christmas.webp" width="192" height="128" alt="Goose Goose in a red Santa suit, unrolling a long Christmas list in the snow outside The Blessed Fig Tree, with a stack of wrapped books and a film reel"></div>
         <div class="xtitle"><p class="xpresents">The Blessed Fig Tree presents</p>
           <h1>Goose Goose's Christmas List</h1>
+          <div class="fam-find">${findBox()}</div>
           <p>${D.series.filter(s => s.entry).length} books, films, TV, songs, stage shows and more, checked twice. Each one is described the same way for every family: what it holds up as good, and what's on the page or screen.</p>
           <p class="xwho"><a href="../goose.html">Who is Goose Goose?</a></p></div><span class="snow" aria-hidden="true"></span></section>
       <section><p class="fam-ask" id="ask-kind">What are you looking for?</p>
@@ -124,17 +125,16 @@
           )
           .join('')}</div>
         <p class="fam-ask" id="ask-age">For whom?</p>
-        <div class="ages" role="group" aria-labelledby="ask-age">${AGES.map(([v, t]) => `<button type="button" class="agebtn" data-xage="${esc(v)}" aria-pressed="${a === v}">${esc(t)}</button>`).join('')}</div>
-        <p class="fam-ask" id="ask-values">Whose values should we grade by?</p>
-        <div class="ages" role="group" aria-labelledby="ask-values">${VALUES.map(([v, t]) => `<button type="button" class="agebtn" data-xvalues="${esc(v)}" aria-pressed="${p === v}">${esc(t)}</button>`).join('')}</div>
-        <label for="profile" class="xmore">Or choose from every faith and outlook${profileSelect('profile', p)}</label>
-        <p class="xnote">${p ? `Grading for <b>${esc(gradedFor(p))}</b>. S is an excellent fit and F conflicts with that tradition's own teaching.` : "Pick one and every title gets a grade from that tradition's own teaching."}</p></section>
-      <section class="fam-find">${findBox()}</section>
+        <div class="ages" role="group" aria-labelledby="ask-age">${AGES.map(([v, t]) => `<button type="button" class="agebtn" data-xage="${esc(v)}" aria-pressed="${a === v}">${esc(t)}</button>`).join('')}</div></section>
       <section class="fam-shelf"><h2>${esc((KINDS.find(x => x[0] === k) || KINDS[0])[1])}${a ? ', ' + esc((AGES.find(x => x[0] === a) || AGES[0])[1].toLowerCase()) : ''}</h2>
         <p>${pool.length} ${pool.length === 1 ? 'title' : 'titles'}, youngest suggested age first.${a ? ' Each age includes the titles suggested for younger children.' : ''}</p>
         <div class="fam-list">${pool.slice(0, n).map(fcard).join('')}</div>
         ${pool.length > n ? `<p style="margin-top:16px"><button type="button" class="fam-more" data-more="famN">Show ${Math.min(12, pool.length - n)} more</button></p>` : ''}</section>`;
-    h += `<section class="fam-promise">
+    h += `<details class="fam-trad" ${p ? 'open' : ''}><summary>${p ? 'Grading for ' + esc(gradedFor(p)) : 'Compare with your family\u2019s values (optional)'}</summary>
+      <p>${p ? 'S is an excellent fit and F conflicts with that tradition\u2019s own teaching.' : 'Pick one and every title gets a grade from that tradition\u2019s own teaching. Leave it blank and every title is simply described.'}</p>
+      <div class="ages" role="group" aria-label="Your family's values">${VALUES.map(([v, t]) => `<button type="button" class="agebtn" data-xvalues="${esc(v)}" aria-pressed="${p === v}">${esc(t)}</button>`).join('')}</div>
+      <label for="profile" class="xmore">Or choose from every faith and outlook${profileSelect('profile', p)}</label></details>
+    <section class="fam-promise">
       <div><h3>Every family keeps Christmas differently</h3><p>Some keep it as a holy day, some as a family holiday, some not at all. The guide describes each title the same way for all of them. <a href="#about">How faiths keep Christmas</a></p></div>
       <div><h3>The age is about content</h3><p>It comes from what's on the page or screen, not reading level. Films also show their official rating.</p></div>
       <div><h3>From a real bookstore</h3><p>Written by The Blessed Fig Tree in Antigo, Wisconsin. Come in and we'll find you a copy.</p></div>

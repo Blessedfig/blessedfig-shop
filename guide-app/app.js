@@ -13,7 +13,7 @@ document.addEventListener('click', function (e) {
     return t && t.textContent.indexOf(want) >= 0;
   })[0];
   if (d) {
-    d.open = true;
+    for (let x = d; x; x = x.parentElement.closest('details')) x.open = true; // and any drawer it sits in
     d.scrollIntoView({ block: 'start' });
   }
 });
@@ -447,14 +447,14 @@ const HOPE = {
   K: ['Knowledge and discovery', 'Hope comes from curiosity, learning, science or finding out the truth.'],
   J: ['Small everyday joys', 'Hope comes from ordinary life: food, work, quiet days and simple kindness.'],
   N: [
-    'Finds little hope',
+    'A sad or dark story',
     'A tragedy or a warning: the story shows what goes wrong and offers little way out.',
   ],
 };
 const HOPE_ORDER = ['G', 'R', 'F', 'L', 'E', 'S', 'P', 'K', 'J', 'N'];
 const hopeName = k =>
   k === 'N'
-    ? 'Finds little hope'
+    ? 'A sad or dark story'
     : 'Finds hope in ' + HOPE[k][0].charAt(0).toLowerCase() + HOPE[k][0].slice(1);
 const outlookChip = s =>
   s.hope && HOPE[s.hope]
@@ -596,6 +596,21 @@ function closeness(l) {
   if (k === 'Critiqued') return s >= 6 ? 'F' : 'D';
   return 'C';
 }
+// How sure we are of a review, said beside the age. "Low", "low to medium" and "medium-low" all count as a rough guess.
+// An 18+ age never carries the mark, so it can't read as a softer warning.
+const isRough = s => !!s.entry && /^low|^medium-low/i.test(s.entry.confidence || '');
+const roughAge = s => isRough(s) && !ageUnset(s) && !!shownAge(s) && shownAge(s) !== '18+';
+const roughChip = s => (roughAge(s) ? '<span class="chip rough">Rough guess</span>' : '');
+const ageWords = s => {
+  const b = shownAge(s);
+  return b ? `Ages ${b}${roughAge(s) ? ', rough guess' : ''}` : ageUnset(s) ? 'Age not established' : '';
+};
+const sureLine = s =>
+  roughAge(s)
+    ? '<b>A rough guess.</b> An AI wrote this review from summaries and isn\u2019t sure of it. Check it yourself before handing it to a younger reader.'
+    : isRough(s)
+      ? 'An AI wrote this review from summaries and isn\u2019t sure of the details.'
+      : `Written by AI from summaries. We haven\u2019t checked it against the ${WORD.item} itself.`;
 const confChip = s =>
   s.entry
     ? `<span class="chip sum" title="Built from summaries, databases and reviews. No pages read yet.">${esc(s.entry.label)} · ${esc(s.entry.confidence)} confidence</span>`
@@ -1060,9 +1075,8 @@ function startList() {
   return { pool, list };
 }
 function card(s, fit) {
-  const b = shownAge(s),
-    older = pubOlder(s);
-  const sub = [GRADE_TEXT[fit.g][0], (s.genres || []).slice(0, 2).join(', '), b ? `Ages ${b}` : ageUnset(s) && 'Age not established']
+  const older = pubOlder(s);
+  const sub = [GRADE_TEXT[fit.g][0], (s.genres || []).slice(0, 2).join(', '), ageWords(s)]
     .filter(Boolean)
     .map(esc)
     .join(' · ');
@@ -1072,27 +1086,23 @@ function card(s, fit) {
 }
 const findBox = () =>
   `<div class="find"><label for="find" class="${GUIDE.findLabelClass}">${TEXT.findLabel}</label><input id="find" type="search" autocomplete="off" placeholder="${TEXT.findPlaceholder}" value="${esc(state.find || '')}"><div id="findres" class="findres"></div></div>`;
+// What a search looks through: the title, then the original titles and everyone who made it
+const searchText = s => [s.title, [s.romaji, s.native, ...(s.creators || []).map(c => c.name)].join(' ')];
+const CLOSE_NOTE = '<p class="note">Nothing is spelled quite like that. These are the closest matches.</p>';
 function findResults(q) {
-  q = (q || '').trim().toLowerCase();
-  if (q.length < 2) return '';
-  const hits = ALL.filter(s => !isHidden(s) || state.adult)
-    .filter(s => {
-      const w = mnorm(q).split(' ').filter(Boolean),
-        t = mnorm([s.title, s.romaji, s.native].join(' '));
-      return (w.length && w.every(x => t.includes(x))) || (s.native || '').includes(q);
-    })
-    .sort((a, b) => (+b.popularity || 0) - (+a.popularity || 0))
-    .slice(0, 6);
+  if ((q || '').trim().length < 2) return '';
+  const { hits, close } = titleSearch(
+    ALL.filter(s => !isHidden(s) || state.adult),
+    q,
+    searchText
+  );
   if (!hits.length)
-    return (
-      '<p class="note">No match yet. Try another spelling, or <a href="#browse">browse all ' +
-      WORD.kinds +
-      '</a>.</p>'
-    );
-  return hits
+    return `<p class="note">We couldn\u2019t find that one. It may not be in the guide yet, or it may be spelled another way. <a href="#browse">Browse all ${WORD.kinds}</a>.</p>`;
+  return (close ? CLOSE_NOTE : '') + hits
+    .slice(0, 6)
     .map(s => {
       const f = s.entry && fitFor(s.entry, state.profile);
-      return `<a class="hit" href="${link(s)}">${coverImg(s, 'cover sm')}${f ? gradeTile(f.g, f.prov, 'sm') : state.profile ? gradeTile(null, false, 'sm') : ''}<span>${esc(s.title)}${s.year ? ` <span class="count">${esc(s.yearLabel || s.year)}</span>` : ''}${!state.profile && s.entry && mainFn(s.entry) ? (m => `<span class="hitmf"><b>${VERB[m.k].replace('Argues ', '')}</b> ${esc(PLAIN[m.lens] || m.lens)}</span>`)(mainFn(s.entry)) : ''}</span></a>`;
+      return `<a class="hit" href="${link(s)}">${coverImg(s, 'cover sm')}${f ? gradeTile(f.g, f.prov, 'sm') : state.profile ? gradeTile(null, false, 'sm') : ''}<span>${esc(s.title)}${s.year ? ` <span class="count">${esc(s.yearLabel || s.year)}</span>` : ''}${ageWords(s) ? `<span class="hitage">${ageWords(s)}</span>` : ''}${!state.profile && s.entry && mainFn(s.entry) ? (m => `<span class="hitmf"><b>${VERB[m.k].replace('Argues ', '')}</b> ${esc(PLAIN[m.lens] || m.lens)}</span>`)(mainFn(s.entry)) : ''}</span></a>`;
     })
     .join('');
 }
@@ -1156,7 +1166,7 @@ function shelf() {
 function tile(s) {
   const f = s.entry && fitFor(s.entry, state.profile),
     m = mainFn(s.entry);
-  return `<a class="tl" href="${link(s)}"><span class="bk">${coverImg(s, '', 'medium')}${f ? gradeTile(f.g, f.prov, 'sm') : ''}</span><span class="tt">${esc(s.title)}</span>${m ? `<span class="tm k-${m.k}"><b>${VERB[m.k].replace('Argues ', '')}</b> ${esc(PLAIN[m.lens] || m.lens)}</span><span class="tp"><span class="pb"><span style="width:${m.push * 10}%"></span></span>${pushLabel(m.push)} push</span>` : ''}</a>`;
+  return `<a class="tl" href="${link(s)}"><span class="bk">${coverImg(s, '', 'medium')}${f ? gradeTile(f.g, f.prov, 'sm') : ''}</span><span class="tt">${esc(s.title)}</span>${ageWords(s) ? `<span class="tage">${ageWords(s)}</span>` : ''}${m ? `<span class="tm k-${m.k}"><b>${VERB[m.k].replace('Argues ', '')}</b> ${esc(PLAIN[m.lens] || m.lens)}</span><span class="tp"><span class="pb"><span style="width:${m.push * 10}%"></span></span>${pushLabel(m.push)} push</span>` : ''}</a>`;
 }
 function startPool() {
   const band = pickedBand();
@@ -1180,11 +1190,11 @@ function viewStart() {
     pool = startPool();
   SHOWN = new Set();
   const ages = [['', 'Every age'], ...AGES.map(([a]) => [a, a])];
-  let h = `<div class="stack" style="gap:32px"><section class="hero slim"><div class="hero-grid"><div class="intro"><h1>${TEXT.headline}</h1>
-    <p class="lede">${TEXT.lede}</p><p class="whatis">Every ${WORD.item} is described the same way for everyone: what it holds up as good, what it pushes against, and what's on the page. Pick your family's tradition if you'd like a grade. <a href="#about">About this guide</a></p></div>
+  let h = `<div class="stack" style="gap:32px"><section class="hero slim"><h1>${TEXT.headline}</h1>
+    <div class="finder first">${findBox()}</div><div class="hero-grid"><div class="intro"><p class="lede">${TEXT.lede}</p><p class="whatis">Every ${WORD.item} is described the same way for everyone: what it holds up as good, what it pushes against, and what's on the page. Pick your family's tradition if you'd like a grade. <a href="#about">About this guide</a></p></div>
     ${GUIDE.startHero}</div>
-    <div class="finder">${findBox()}<div class="sel"><label for="profile" class="trad">Your tradition (optional)${profileSelect('profile', p)}</label>
-    <label for="agesel">Reader's age<select id="agesel">${ages.map(([v, l]) => `<option value="${esc(v)}" ${(state.age || '') === v ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select></label></div></div></section>`;
+    <div class="finder"><div class="sel"><label for="agesel">Reader's age<select id="agesel">${ages.map(([v, l]) => `<option value="${esc(v)}" ${(state.age || '') === v ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select></label>
+    <label for="profile" class="trad">Your tradition (optional)${profileSelect('profile', p)}</label></div></div></section>`;
   const byPop = [...pool].sort(pop);
   h += shelfRow(
     'Popular right now',
@@ -1263,19 +1273,12 @@ function viewBrowse() {
     if (state.pub && !pubs(s).includes(state.pub)) return false;
     if (!topicOk(s)) return false;
     if (suits && !(s.entry && suitsBand(s, suits[1]))) return false;
-    if (state.q) {
-      const q = state.q.toLowerCase();
-      if (
-        ![s.title, s.romaji, s.native, ...(s.creators || []).map(c => c.name)].some(x =>
-          (x || '').toLowerCase().includes(q)
-        )
-      )
-        return false;
-    }
     return true;
   });
+  const found = state.q.trim() ? titleSearch(list, state.q, searchText) : null;
+  if (found) list = found.hits;
   const p = state.profile;
-  list = sortSeries(list, state.sort, p);
+  if (!found?.close) list = sortSeries(list, state.sort, p); // the closest spelling stays first
   return `<div class="stack"><div class="stack" style="gap:8px"><h1>All ${WORD.kinds}</h1>
     <p class="lede">${TEXT.browseLede} Each analyzed ${WORD.item} opens with what it argues about life. Grades are shown for <strong>${esc(pName(p))}</strong>; change that on <a href="#start">${TEXT.findNav}</a>.</p></div>
     <div class="controls" role="search">
@@ -1301,7 +1304,7 @@ function viewBrowse() {
       )}</div>
     ${genreBar(D.series)}
     <p class="count">${list.length} of ${D.series.length} ${WORD.items} · ${D.series.filter(s => s.entry).length} analyzed so far${state.topic && hasTopics() ? `. ${TOPIC_LIMITS}` : ''}</p>
-    <div class="list">${
+    ${found?.close && list.length ? CLOSE_NOTE : ''}<div class="list">${
       list
         .map(s => {
           const fit = s.entry && fitFor(s.entry, p);
@@ -1910,7 +1913,7 @@ function contentNotes(e) {
 }
 // The first thing on a title's page: the age and any publisher rating beside the cover, then the main content warning
 // and one sentence on what the title teaches. The full versions of all three stay further down the page.
-const glanceAge = s => (s.entry ? `<p class="chips glance-age">${bandChip(s)}${pubChip(s)}</p>` : '');
+const glanceAge = s => (s.entry ? `<p class="chips glance-age">${bandChip(s)}${roughChip(s)}${pubChip(s)}</p>` : '');
 const GLANCE_NOTE = 120;
 // A long note stops at the last full point that fits; the whole of it is under "Age and content".
 function shortNote(text) {
@@ -1938,7 +1941,8 @@ function glance(s) {
       ${ageNote(s)}
       ${pubOlder(s) ? `<p><b>${esc(s.pubrating.publisher)} rates it for older readers.</b> ${GUIDE.publisherMinimum ? 'We show the older age.' : 'Go with the older age.'}</p>` : ''}
       <p>${glanceWarning(s)}${(e.understated || []).length ? ' Intensity may be understated.' : ''} <a href="#" data-jump=".agebox">More on content</a></p>
-      ${e.life_message ? `<p><b>What it teaches:</b> ${esc(e.life_message)}</p>` : ''}</section>`;
+      ${e.life_message ? `<p><b>What it teaches:</b> ${esc(e.life_message)}</p>` : ''}
+      <p class="sure">${sureLine(s)}</p></section>`;
 }
 function viewSeries(s) {
   const e = s.entry,
@@ -1957,19 +1961,25 @@ function viewSeries(s) {
   if (e) {
     const m = mainFn(e),
       d = e.delivery || {},
-      OVW = { Fair: 'a fair', Mixed: 'a mixed', Strawman: 'only a strawman', 'None shown': 'no' };
+      OVW = {
+        Fair: 'The story gives the other side a fair hearing.',
+        Mixed: 'The story gives the other side a mixed hearing.',
+        Strawman: 'The story shows the other side only at its worst.',
+        'None shown': 'The story doesn\u2019t show another side.',
+      },
+      drawn = t => (/^strawman/i.test(t) ? 'shown as a one-sided villain' : `drawn ${t.toLowerCase()}`);
     const others = (e.lenses || [])
       .filter(l => m && l.lens !== m.lens && dirOf(l.stance) !== 'explores')
       .sort((a, b) => (b.strength || 0) - (a.strength || 0))
       .slice(0, 3);
     const per = (d.personified || []).slice(0, 5);
     if (m || e.life_message)
-      h += `<section class="fnbox"><span class="eyebrow">Its main function as a vehicle for ideas</span>
-      ${m ? mfLine(s, 'lg') + pushBar(m) + `<p class="how">${d.style ? `How it pushes: <b>${esc(d.style)}</b>. ` : ''}${d.opposing_views && OVW[d.opposing_views] ? `Opposing views get ${OVW[d.opposing_views]} hearing.` : ''}</p>` : ''}
+      h += `<section class="fnbox"><span class="eyebrow">What it teaches</span>
+      ${m ? mfLine(s, 'lg') + pushBar(m) + `<p class="how">${d.style ? `How it pushes: <b>${esc(d.style)}</b>. ` : ''}${d.opposing_views && OVW[d.opposing_views] ? OVW[d.opposing_views] : ''}</p>` : ''}
       ${e.life_message ? `<p class="message">${esc(e.life_message)}</p>` : ''}
       ${
         others.length
-          ? `<div class="carry"><span class="eyebrow">Also carries</span>${others
+          ? `<div class="carry"><span class="eyebrow">Other ideas in it</span>${others
               .map(l => {
                 const k = dirOf(l.stance);
                 return `<span class="tagk k-${k}" title="${esc(l.label || l.lens)}">${k === 'for' ? 'For' : 'Against'}: ${esc(PLAIN[l.lens] || l.lens)}</span>`;
@@ -1978,7 +1988,7 @@ function viewSeries(s) {
           : ''
       }
       ${evBlock(e)}
-      ${per.length ? `<div class="scroll"><table><thead><tr><th>Who carries each idea</th><th>Idea</th><th>Role</th></tr></thead><tbody>${per.map(x => `<tr><td><b>${esc(x.character)}</b></td><td>${esc(x.ideology)}</td><td>${esc(x.role)}${x.treatment ? `, drawn ${esc(String(x.treatment).toLowerCase())}` : ''}</td></tr>`).join('')}</tbody></table></div>` : ''}
+      ${per.length ? `<div class="scroll"><table><thead><tr><th>Who carries each idea</th><th>Idea</th><th>Role</th></tr></thead><tbody>${per.map(x => `<tr><td><b>${esc(x.character)}</b></td><td>${esc(x.ideology)}</td><td>${esc(x.role)}${x.treatment ? `, ${esc(drawn(String(x.treatment)))}` : ''}</td></tr>`).join('')}</tbody></table></div>` : ''}
       ${s.hope ? `<div class="olrow" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:.9rem;color:var(--muted)">${outlookChip(s)}<span>${esc(HOPE[s.hope][1])}${s.hopeEst ? ' Estimated from the analysis; not yet checked by hand.' : ''}</span></div>` : ''}</section>`;
   }
   if (s.warning)

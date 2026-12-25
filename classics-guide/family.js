@@ -146,17 +146,6 @@
       }
       return body;
     };
-  // Book page: plain names for the jargon labels
-  const PLAIN_LABELS = [
-    ['Its main function as a vehicle for ideas', 'What it teaches'],
-    ['Also carries', 'Other ideas in it'],
-  ];
-  new MutationObserver(() => {
-    document.querySelectorAll('.fnbox .eyebrow, .carry .eyebrow').forEach(el => {
-      const m = PLAIN_LABELS.find(([a]) => el.textContent === a);
-      if (m) el.textContent = m[1];
-    });
-  }).observe(document.getElementById('app'), { childList: true, subtree: true });
   if (typeof D !== 'undefined' && D && (location.hash.slice(1) || 'start') === 'start') render();
 })();
 // #about-method opens the About page at "How we review, and our limits"

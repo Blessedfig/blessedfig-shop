@@ -1,0 +1,61 @@
+/* The short title page (compact.js), and the "rough guess" mark beside an age */
+.chip.rough {
+  border-style: dashed;
+  color: var(--ink);
+}
+.glance-age .chip.rough {
+  font-size: 0.95rem;
+}
+.glance .sure {
+  padding-top: var(--s2);
+  border-top: 1px solid var(--rule);
+  font-size: 0.92rem;
+}
+.tl .tage,
+.hit .hitage {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.hero .finder.first {
+  margin: var(--s3) 0 var(--s4);
+}
+
+/* Drawers inside a drawer sit flat, so the page doesn't nest boxes in boxes */
+.sect .sect {
+  box-shadow: none;
+}
+.sect > .stack > .verdict,
+.sect > .stack > .fnbox,
+.sect > .stack > .creatorbox,
+.sect > .stack > .castbox,
+.sect > .stack > .authorbox {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+/* A drawer with nothing in it yet (the maker's words arrive with the essay) stays out of the way */
+.sect:has(> .stack > .creatorbox[hidden]:only-child) {
+  display: none;
+}
+.buy {
+  display: grid;
+  gap: var(--s2);
+}
+.buy p {
+  margin: 0;
+}
+.bft-family summary {
+  min-height: 44px;
+  align-content: center;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* On a title's page the shop and the giving links are said once, under "Where to read or buy it" */
+body:has(#app .glance) .mshelf,
+body:has(#app .glance) [data-bookjar-strip] {
+  display: none;
+}

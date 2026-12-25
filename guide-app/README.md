@@ -12,6 +12,9 @@ different about that guide and loads the app. There is no build step: edit a fil
 | `explained.js` | The glossary (`#explained`)                                                                                      |
 | `numbers.js`   | By the numbers (`#numbers`) and the worst-first sort                                                             |
 | `story.js`     | What happens in it, Where minds change, Actions over words and Talk about it on a title page (on when `GUIDE.storyBlocks` is set) |
+| `search.js`    | Title search for every guide and the Book Guide: number titles, misspellings, best match first. Load it before `app.js` |
+| `compact.js`   | The short title page: regroups a finished title page into what a parent needs first and closed drawers. Load it last |
+| `compact.css`  | Styles for `compact.js` and the "rough guess" mark beside an age                                                 |
 | `family.css`   | The family look the two book guides share (linked by `classics-guide/` and `school-guide/` only)                 |
 
 ## How a guide page works
@@ -23,8 +26,8 @@ A guide's `index.html` holds only what is its own:
 2. the header and Explore menu words, the loading screen shown until the catalog arrives, and the
    "Find them on the shelf" note;
 3. the shared footer list, kept by `scripts/sitefamily.py` (manga and classics; the School guide's is kept by hand);
-4. a `<script>` that sets `window.GUIDE` (below), then, in this order, `../guide-app/app.js`, `deep.js`,
-   `explained.js`, `numbers.js`, `story.js` (optional), and the guide's own scripts.
+4. a `<script>` that sets `window.GUIDE` (below), then, in this order, `../guide-app/search.js`, `app.js`, `deep.js`,
+   `explained.js`, `numbers.js`, `story.js`, the guide's own scripts, and `compact.js`.
 
 All of these are classic scripts, so they share one set of globals. A guide's own script can read `D` (the
 catalog), `state` (the reader's choices), call `render()`, `link()`, `esc()`, `coverImg()`, `gradeTile()`,

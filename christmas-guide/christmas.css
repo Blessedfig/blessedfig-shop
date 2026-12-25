@@ -434,3 +434,20 @@ main.wrap {
 .fnbox.turns {
   border-left: 3px solid var(--berry);
 }
+
+/* The search box sits in the dark picture banner */
+.xmas .xtitle .fam-find {
+  margin: 0 0 14px;
+}
+.xmas .xtitle .fam-find .find label {
+  margin-top: 0;
+  color: var(--candle);
+}
+.xmas .xtitle .findres:not(:empty) {
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: #fff;
+}
+.xspecial .xtitle .findres :is(a, p) {
+  color: var(--ink);
+}
