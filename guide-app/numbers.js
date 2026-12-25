@@ -12,6 +12,8 @@
     `<span class="nb-bar ${cls}"><i style="width:${max ? Math.max(2, Math.round((100 * v) / max)) : 0}%"></i></span>`;
   const gcls = g => ({ S: 'good', A: 'good', B: 'mid', C: 'mid', D: 'bad', F: 'bad' })[g] || '';
   const traditions = () => GROUPS.flatMap(([, items]) => items);
+  // A short concern is shown whole, so that "We have not confirmed this" is never cut off; a long one by its first sentence.
+  const mainConcern = t => (String(t).length <= 320 ? String(t) : String(t).split(/(?<=\.)\s/)[0]);
   // Every tradition's own grade for one title (direct frames only, no averaging across a family of traditions)
   function frameGrades(e) {
     const out = {};
@@ -66,7 +68,7 @@
           .slice(0, n)
           .map(
             x =>
-              `<li>${gradeTile(x.f.g, x.f.prov)}<span>${link(x.s)}${by(x.s)}${x.f.f?.concerns && dir === 'worst' ? `<span class="nb-why">${esc(String(x.f.f.concerns).split(/(?<=\.)\s/)[0])}</span>` : ''}</span></li>`
+              `<li>${gradeTile(x.f.g, x.f.prov)}<span>${link(x.s)}${by(x.s)}${x.f.f?.concerns && dir === 'worst' ? `<span class="nb-why">${esc(mainConcern(x.f.f.concerns))}</span>` : ''}</span></li>`
           )
           .join('')}</ol></section>`);
     } else

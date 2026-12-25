@@ -8,7 +8,7 @@ scripts/build.sh classics   # classics-guide/*.json from scripts/classics/entrie
 scripts/build.sh school     # school-guide/*.json from the classics entries it covers
 scripts/build.sh christmas  # christmas-guide/*.json from scripts/christmas/entries, with pictures from pictures.json
 scripts/build.sh catalog    # books/ (the Book Guide, its map and Explore by ideology) from every guide's data
-scripts/build.sh manga      # lens corrections into manga-guide/realign.json, then the small first-load copies
+scripts/build.sh manga      # lens corrections and plain-word warnings into the manga guide, then the small first-load copies
 scripts/build.sh topics     # each guide's topics.json (What's in it) from scripts/topics
 scripts/build.sh reorder    # the manga reorder list by tradition (CSV files for the ordering sheet)
 scripts/build.sh all        # classics, school, catalog and manga, in that order
@@ -30,6 +30,7 @@ a change there reaches every guide with no build step (see [guide-app/README.md]
 | `technopuritan.py` | An estimated Techno-Puritan grade for every graded series |
 | `manga_evidence.py` | The evidence for each manga's philosophy tags, from `manga/evidence/`: lists what is missing and checks what is written |
 | `manga_lens_fixes.py` | Per-series lens corrections from `manga/lens_fixes.json` and the evidence, run after the realign merge |
+| `manga_plain_notes.py` | The reviews in plain words, from `manga/plain_notes.json` (warnings) and `manga/plain_text.json` (the rest), in place of the database shorthand |
 | `manga_ages.py` | Ages raised, or marked not established, after a second look, from `manga/ages.json` |
 | `guide_slim.py` | Small first-load copies of the manga and Christmas catalogs, and one write-up file per title |
 | `manga_cast.py`, `manga_creators.py` | The "Who's who" cast lists, and the creator's own words shown beside the grades |

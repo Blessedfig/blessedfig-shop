@@ -1678,11 +1678,11 @@ function loadOne(id) {
 const TOPIC_WORDS = [
   [
     'Same-sex relationships and gender identity',
-    /same-sex|\bgay\b|lesbian|boys' love|girls' love|\bBL\b|\byuri\b|transgender|gender identity|cross-?dress|LGBT|shounen ai|shoujo ai/i,
+    /same-sex|\bgay\b|lesbian|boys' love|girls' love|\bBL\b|\byuri\b|transgender|gender identity|cross-?dress|LGBT|shounen ai|shoujo ai|(between|among) (two )?(men|boys|males|women|girls)\b/i,
   ],
   [
     'Sexuality, nudity and modesty',
-    /sex|nud|fan ?service|modest|lust|chastit|purity|ecchi|suggestive|underwear|harem|kiss|romance|erotic/i,
+    /sex|nud|fan ?service|modest|lust|chastit|purity|ecchi|suggestive|underwear|harem|kiss|romance|erotic|titillat|revealing art|drawn to one lead/i,
   ],
   [
     'Violence, war and revenge',
