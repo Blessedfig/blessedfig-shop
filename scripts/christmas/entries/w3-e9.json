@@ -139,7 +139,7 @@
    "Moderate",
    3,
    "None",
-   "The message is said in song titles (\"Failure is Awesome\") and dialogue and acted out when the friends keep building; it says to make rather than buy, while the making happens inside a company that sells build-it boxes. No character's outlook clearly changes in the sources read, so turns is empty (not yet checked against a full viewing).",
+   "The message is said in song titles (\"Failure is Awesome\") and dialogue and acted out when the friends keep building; it says to make rather than buy, while the making happens inside a company that sells build-it boxes. No character's outlook clearly changes in the sources read (not yet checked against a full viewing).",
    [
     [
      "Elmo",
@@ -391,11 +391,6 @@
    ]
   ],
   "lenses": [
-   [
-    "Secular humanism",
-    4,
-    "Affirmed"
-   ],
    [
     "Communitarianism",
     4,
@@ -766,7 +761,7 @@
     "trigger": "A child at the cookie hut needs help with the snowman's buttons",
     "pace": "sudden",
     "by": "another person",
-    "lasts": "unclear"
+    "lasts": "implied"
    }
   ],
   "verify": [],
@@ -1010,7 +1005,7 @@
    "Moderate",
    2,
    "None",
-   "A preschool superhero story: the heroes act for the town and the tree is saved. Common Sense Media says the series' villains always make amends by the end of an episode, but whether and how the Glamsters do so here is not yet checked, so turns is empty.",
+   "A preschool superhero story: the heroes act for the town and the tree is saved. Common Sense Media says the series' villains always make amends by the end of an episode, but whether and how the Glamsters do so here is not yet checked.",
    [
     [
      "The SuperKitties",
@@ -1027,7 +1022,7 @@
    ]
   ],
   "winners": "The SuperKitties win by working together to save the stolen tree, and Kittydale keeps its Christmas; the Glamsters' theft fails (how they are treated afterwards is not yet checked).",
-  "turns": [],
+  "turns": null,
   "verify": [
    "Why the Glamsters take the tree and whether they make amends (Disney, ABC7 and Laughing Place say only that the Kitties save the stolen tree)",
    "Whether Santa or any religious element appears",
@@ -1275,7 +1270,7 @@
    "Subtle",
    1,
    "Some",
-   "A multi-camera sitcom: no one preaches, and by the end Calvin is back in Tina's good books after a misunderstanding over their anniversary tradition, Marty is working on a proposal with a ring in his pocket, and Gemma is finding the secret hard to keep; exactly how the misunderstandings resolve is not yet checked.",
+   "A multi-camera sitcom: no one preaches, and by the end Calvin is back in Tina's good books after a misunderstanding over their anniversary tradition, Marty is working on a proposal with a ring in his pocket, and Gemma is finding the secret hard to keep; exactly how Gemma's misunderstanding resolves is not yet checked.",
    [
     [
      "Calvin Butler",
@@ -1315,7 +1310,7 @@
     "who": "Tina Butler",
     "from": "upset with Calvin over their anniversary and his ex's visit",
     "to": "reconciled with him",
-    "trigger": "A misunderstanding over their anniversary tradition is cleared up by the end of the episode (exact trigger not yet checked)",
+    "trigger": "They dislike the new restaurant they try for their anniversary, end up with takeout from the old one, and Calvin says it holds decades of their memories",
     "pace": "sudden",
     "by": "another person",
     "lasts": "implied"
@@ -1331,7 +1326,7 @@
    }
   ],
   "verify": [
-   "How the ex's visit and the anniversary misunderstanding play out (sources say only that Calvin is back in Tina's good books)",
+   "How the ex's visit plays out",
    "What secret Dave tells Gemma",
    "Whether Marty and Courtney live together, and Marty's role as father of Courtney's baby Daphne (inferred from Wikipedia season 7 summaries)",
    "Exact language and any drinking in the episode",
@@ -1563,11 +1558,6 @@
    ],
    [
     "Traditionalism",
-    4,
-    "Affirmed"
-   ],
-   [
-    "Secular humanism",
     4,
     "Affirmed"
    ]
@@ -2048,7 +2038,7 @@
     "D",
     "Significant",
     "Kindness, service as a nurse and family unity.",
-    "Sex outside marriage and drinking are central."
+    "Sex outside marriage is central, and drinking also features."
    ],
    "Latter-day Saint": [
     "D",

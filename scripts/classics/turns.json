@@ -493,7 +493,7 @@
     "who": "Will",
     "from": "certain that the rules demand revenge",
     "to": "no longer sure",
-    "trigger": "seven floors of ghosts, each killed by the same rules",
+    "trigger": "six ghosts, one floor after another, each showing where the rules lead",
     "pace": "forced",
     "by": "supernatural",
     "lasts": "unclear"
@@ -640,11 +640,11 @@
    {
     "who": "Offred",
     "from": "surviving by keeping her head down",
-    "to": "taking risks for love and for information",
+    "to": "taking risks for love, though she stops spying once she is happy with Nick",
     "trigger": "her affair with Nick and her talks with Ofglen",
     "pace": "gradual",
     "by": "another person",
-    "lasts": "unclear"
+    "lasts": "shown"
    },
    {
     "who": "Moira",
@@ -854,7 +854,7 @@
    "Paul's parents hid the truth to spare him. Did it?",
    "Who really can't see in this book?"
   ],
-  "actions": "Paul keeps quiet for years about what he remembers and what he sees his brother do. His parents have hidden the truth too. Standing up for his friends costs him his school, and the book shows it as the first real win."
+  "actions": "Paul keeps quiet for a long time about what he sees his brother do, and only near the end remembers what was done to his eyes. His parents have hidden the truth too. Standing up for his friends costs him his school, and the book shows it as the first real win."
  },
  "out-of-the-dust": {
   "turns": [
@@ -906,7 +906,7 @@
     "who": "Jeannette",
     "from": "her father's believer and defender",
     "to": "planning to get away from him",
-    "trigger": "Rex taking the escape money, after years of broken promises",
+    "trigger": "years of hunger and broken promises, settled when Rex steals the escape money",
     "pace": "gradual",
     "by": "own choice",
     "lasts": "shown"
@@ -1060,7 +1060,7 @@
     "trigger": "hearing, or imagining, the old man's heart under the floor",
     "pace": "sudden",
     "by": "fear or loss",
-    "lasts": "shown"
+    "lasts": "unclear"
    }
   ],
   "ask": [
@@ -2213,7 +2213,7 @@
    }
   ],
   "ask": [
-   "Proctor could have lived by signing. Why doesn't he?",
+   "Proctor could have lived by letting his signed confession stand. Why doesn't he?",
    "Where have you seen people accuse others to protect themselves?"
   ],
   "actions": "John Proctor dies for his honest name, but the trouble grows from his affair with Abigail, which he hid. His wife, who never lies, tells one lie to protect him, and it ruins him. The court pardons those who lie and hangs those who will not."
@@ -3077,7 +3077,7 @@
     "trigger": "Iago's hints and the handkerchief",
     "pace": "gradual",
     "by": "another person",
-    "lasts": "shown"
+    "lasts": "reverts"
    },
    {
     "who": "Emilia",
@@ -4103,11 +4103,11 @@
    {
     "who": "Crusoe",
     "from": "planning to kill the visitors to his island",
-    "to": "leaving the judgment to God",
+    "to": "leaving the judgment to God, until he and Friday fight them to rescue a Spaniard",
     "trigger": "asking himself what right he has",
     "pace": "gradual",
     "by": "own choice",
-    "lasts": "shown"
+    "lasts": "reverts"
    }
   ],
   "ask": [
@@ -4704,15 +4704,6 @@
     "lasts": "shown"
    },
    {
-    "who": "Templeton the rat",
-    "from": "helping only when it pays",
-    "to": "helping again, still for a price",
-    "trigger": "Wilbur promising him first go at the trough",
-    "pace": "sudden",
-    "by": "another person",
-    "lasts": "shown"
-   },
-   {
     "who": "Fern",
     "from": "spending every day with the animals",
     "to": "thinking about Henry Fussy instead",
@@ -4871,7 +4862,7 @@
     "trigger": "Hector killing Patroclus",
     "pace": "sudden",
     "by": "fear or loss",
-    "lasts": "shown"
+    "lasts": "reverts"
    },
    {
     "who": "Achilles",
@@ -5910,7 +5901,7 @@
    "What did Fogg really win?",
    "Why does it take everyone so long to see what Fogg feels?"
   ],
-  "actions": "Fogg keeps his word, but he also takes over a ship by bribing its crew and locking up its captain. He risks the whole bet to save a stranger from death, and that is the act that wins him his happiness."
+  "actions": "Fogg keeps his word, but he also takes over a ship by bribing its crew and locking up its captain. He spends his spare hours saving a stranger from death, and that is the act that wins him his happiness. Later he risks the whole bet to rescue Passepartout."
  },
  "journey-to-the-center-of-the-earth": {
   "turns": [
@@ -6000,7 +5991,7 @@
     "trigger": "Kamala and the merchant's trade",
     "pace": "gradual",
     "by": "own choice",
-    "lasts": "shown"
+    "lasts": "reverts"
    },
    {
     "who": "Siddhartha",
@@ -6195,7 +6186,7 @@
     "trigger": "seeing figures that no one else admits to seeing",
     "pace": "gradual",
     "by": "supernatural",
-    "lasts": "unclear"
+    "lasts": "shown"
    }
   ],
   "ask": [
@@ -6473,7 +6464,7 @@
    {
     "who": "Dr. Aziz",
     "from": "eager to be friends with the English",
-    "to": "wanting nothing to do with them",
+    "to": "bitter toward them, though he rides out with Fielding again two years later",
     "trigger": "being accused and tried",
     "pace": "sudden",
     "by": "fear or loss",
@@ -6626,7 +6617,7 @@
     "trigger": "its power at the edge of the fire",
     "pace": "sudden",
     "by": "supernatural",
-    "lasts": "shown"
+    "lasts": "reverts"
    }
   ],
   "ask": [
@@ -6877,7 +6868,7 @@
    "Why does Hedda burn the manuscript?",
    "What would she have needed to be happy?"
   ],
-  "actions": "Hedda talks of beauty and courage, but what she does is burn a rival's book and hand him a pistol. She lives by what others will think, and dies rather than be in someone's power."
+  "actions": "Hedda talks of beauty and courage, but what she does is burn Løvborg's book and hand him a pistol. She lives by what others will think, and dies rather than be in someone's power."
  },
  "a-streetcar-named-desire": {
   "turns": [
