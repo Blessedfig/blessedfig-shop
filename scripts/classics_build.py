@@ -401,8 +401,9 @@ def main():
                 'actions': e.get('actions') or TURNS.get(e['slug'], {}).get('actions'),
                 'entry': entry,
                 'lang': e.get('lang'),
-                # for a poem or speech, Open Library counts the pages of the book it was printed in
-                'pages': e.get('pages') or (None if e['_kind'] == 'short' else ol.get('number_of_pages_median')),
+                # for a poem or speech, Open Library counts the pages of the book it was printed in;
+                # an entry's own `pages` wins, and null hides the count
+                'pages': e['pages'] if 'pages' in e else None if e['_kind'] == 'short' else ol.get('number_of_pages_median'),
                 'ol': ol.get('key'),
                 'wiki': next((s for s in e.get('sources', []) if 'wikipedia.org' in s), None),
                 'grades': GRADES.get(e['slug']),
