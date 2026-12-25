@@ -1,0 +1,654 @@
+{
+  "slug": "horror",
+  "name": "Horror",
+  "eras": [
+    [
+      "Before 1980",
+      0,
+      1979
+    ],
+    [
+      "1980s and 1990s",
+      1980,
+      1999
+    ],
+    [
+      "2000s",
+      2000,
+      2009
+    ],
+    [
+      "2010 on",
+      2010,
+      9999
+    ]
+  ],
+  "answers": {
+    "win": {
+      "beaten": "It is beaten",
+      "still out there": "It is still out there",
+      "wins": "It wins"
+    },
+    "cause": {
+      "supernatural": "A ghost, demon or magic",
+      "human": "A person",
+      "animal or alien": "An animal or something from space",
+      "science or greed": "Something people made or let loose"
+    },
+    "faith": {
+      "helps": "Faith or a blessing helps",
+      "fails": "It is tried and fails, or is part of the harm",
+      "no part": "No part"
+    },
+    "lives": {
+      "yes": "Yes",
+      "no": "No"
+    },
+    "sin": {
+      "yes": "Yes",
+      "no": "Not mostly"
+    },
+    "past": {
+      "yes": "Yes",
+      "no": "No"
+    }
+  },
+  "facts": [
+    [
+      "What the evil is",
+      "cause"
+    ],
+    [
+      "How it ends for the evil",
+      "win"
+    ],
+    [
+      "Main person lives",
+      "lives"
+    ],
+    [
+      "Faith",
+      "faith"
+    ],
+    [
+      "Killed for a wrong or a foolish act",
+      "sin"
+    ],
+    [
+      "An old wrong started it",
+      "past"
+    ]
+  ],
+  "measures": [
+    [
+      "The evil is beaten",
+      {
+        "win": [
+          "beaten"
+        ]
+      }
+    ],
+    [
+      "The evil wins",
+      {
+        "win": [
+          "wins"
+        ]
+      }
+    ],
+    [
+      "The main good person lives",
+      {
+        "lives": [
+          "yes"
+        ]
+      }
+    ],
+    [
+      "People die for a wrong or a foolish act",
+      {
+        "sin": [
+          "yes"
+        ]
+      }
+    ],
+    [
+      "An old wrong started it",
+      {
+        "past": [
+          "yes"
+        ]
+      }
+    ],
+    [
+      "Faith or a blessing helps",
+      {
+        "faith": [
+          "helps"
+        ]
+      }
+    ],
+    [
+      "Someone gives their life for others",
+      {
+        "gives": [
+          true
+        ]
+      }
+    ],
+    [
+      "A woman or girl beats it",
+      {
+        "woman": [
+          true
+        ]
+      }
+    ]
+  ],
+  "stories": [
+    [
+      "The evil is beaten",
+      {
+        "win": [
+          "beaten"
+        ]
+      }
+    ],
+    [
+      "The evil is still out there",
+      {
+        "win": [
+          "still out there"
+        ]
+      }
+    ],
+    [
+      "The evil wins",
+      {
+        "win": [
+          "wins"
+        ]
+      }
+    ],
+    [
+      "The evil is a person",
+      {
+        "cause": [
+          "human"
+        ]
+      }
+    ],
+    [
+      "Faith or a blessing helps",
+      {
+        "faith": [
+          "helps"
+        ]
+      }
+    ],
+    [
+      "Faith is tried and fails",
+      {
+        "faith": [
+          "fails"
+        ]
+      }
+    ],
+    [
+      "People die for a wrong or a foolish act",
+      {
+        "sin": [
+          "yes"
+        ]
+      }
+    ],
+    [
+      "An old wrong started it",
+      {
+        "past": [
+          "yes"
+        ]
+      }
+    ],
+    [
+      "Someone gives their life for others",
+      {
+        "gives": [
+          true
+        ]
+      }
+    ],
+    [
+      "A woman or girl beats it",
+      {
+        "woman": [
+          true
+        ]
+      }
+    ],
+    [
+      "The main good person dies",
+      {
+        "lives": [
+          "no"
+        ]
+      }
+    ]
+  ],
+  "numbers": {
+    "sin": {"sin": ["yes"]},
+    "past": {"past": ["yes"]},
+    "n_o": {
+      "years": [
+        0,
+        1999
+      ]
+    },
+    "n_n": {
+      "years": [
+        2000,
+        9999
+      ]
+    },
+    "beat": {
+      "win": [
+        "beaten"
+      ]
+    },
+    "out": {
+      "win": [
+        "still out there"
+      ]
+    },
+    "wins": {
+      "win": [
+        "wins"
+      ]
+    },
+    "beat_o": {
+      "win": [
+        "beaten"
+      ],
+      "years": [
+        0,
+        1999
+      ]
+    },
+    "beat_n": {
+      "win": [
+        "beaten"
+      ],
+      "years": [
+        2000,
+        9999
+      ]
+    },
+    "sin_o": {
+      "sin": [
+        "yes"
+      ],
+      "years": [
+        0,
+        1999
+      ]
+    },
+    "sin_n": {
+      "sin": [
+        "yes"
+      ],
+      "years": [
+        2000,
+        9999
+      ]
+    },
+    "past_o": {
+      "past": [
+        "yes"
+      ],
+      "years": [
+        0,
+        1999
+      ]
+    },
+    "past_n": {
+      "past": [
+        "yes"
+      ],
+      "years": [
+        2000,
+        9999
+      ]
+    },
+    "super": {
+      "cause": [
+        "supernatural"
+      ]
+    },
+    "human": {
+      "cause": [
+        "human"
+      ]
+    },
+    "animal": {
+      "cause": [
+        "animal or alien"
+      ]
+    },
+    "sci": {
+      "cause": [
+        "science or greed"
+      ]
+    },
+    "helps": {
+      "faith": [
+        "helps"
+      ]
+    },
+    "fails": {
+      "faith": [
+        "fails"
+      ]
+    },
+    "no": {
+      "faith": [
+        "no part"
+      ]
+    },
+    "fails_7": {
+      "faith": [
+        "fails"
+      ],
+      "years": [
+        0,
+        1979
+      ]
+    },
+    "helps_7": {
+      "faith": [
+        "helps"
+      ],
+      "years": [
+        0,
+        1979
+      ]
+    },
+    "fails_n": {
+      "faith": [
+        "fails"
+      ],
+      "years": [
+        2000,
+        9999
+      ]
+    },
+    "helps_n": {
+      "faith": [
+        "helps"
+      ],
+      "years": [
+        2000,
+        9999
+      ]
+    },
+    "woman": {
+      "woman": [
+        true
+      ]
+    },
+    "lives": {
+      "lives": [
+        "yes"
+      ]
+    },
+    "gives": {
+      "gives": [
+        true
+      ]
+    }
+  },
+  "findings": [
+    [
+      "Good wins less than it used to",
+      "The evil is beaten in {beat} films, still out there in {out}, and wins in {wins}. It was beaten in {beat_o} of {n_o} films before 2000 and in {beat_n} of {n_n} since."
+    ],
+    [
+      "Death is mostly not a punishment",
+      "The people who die had mostly done something wrong or foolish in only {sin} films: {sin_o} of {n_o} before 2000 and {sin_n} of {n_n} since. This is the horror question our two readings disagreed on most."
+    ],
+    [
+      "Old wrongs come back",
+      "In {past} films an old wrong started the trouble, such as a murder, a lie or a cruel parent. It was {past_o} of {n_o} before 2000 and {past_n} of {n_n} since, too close to call a change."
+    ],
+    [
+      "Where there is prayer, it mostly helps",
+      "Faith or a blessing helps in {helps} films, and fails or is part of the harm in {fails}. In the other {no} it plays no part."
+    ],
+    [
+      "Mostly ghosts and demons",
+      "The evil is a ghost, demon or magic in {super} films, and a person in {human}. In {animal} it is an animal or something from space, and in {sci} something people made or let loose."
+    ],
+    [
+      "Someone usually gets out",
+      "The main good person is alive at the end in {lives} films. A woman or girl is the one who beats the evil in {woman}, and someone gives their life for others in {gives}."
+    ]
+  ],
+  "chart": [
+    ["Jaws", 1975, 287.2, 497.9, 128.2],
+    ["The Exorcist", 1973, 231.0, 428.9, 110.6],
+    ["The Sixth Sense", 1999, 293.5, 672.8, 57.6],
+    ["House of Wax", 1953, null, null, 48.9],
+    ["Gremlins", 1984, 151.9, 164.0, 45.5],
+    ["Jaws 2", 1978, 102.9, 208.9, 42.7],
+    ["Psycho", 1960, null, null, 42.3],
+    ["It", 2017, 328.8, 704.1, 36.5],
+    ["The Amityville Horror", 1979, 86.4, null, 34.4],
+    ["Alien", 1979, 65.4, 188.0, 31.9],
+    ["The Silence of the Lambs", 1991, 130.7, 275.7, 31.1],
+    ["Hannibal", 2001, 165.1, 350.1, 29.2],
+    ["What Lies Beneath", 2000, 155.5, 288.7, 28.8],
+    ["The Omen", 1976, 60.9],
+    ["The Blair Witch Project", 1999, 140.5, 248.3, 27.7],
+    ["Rosemary's Baby", 1968, 33.4],
+    ["Poltergeist", 1982, 74.8, 121.8],
+    ["Interview with the Vampire", 1994, 105.3, 223.6, 25.1],
+    ["World War Z", 2013, 202.4, 540.0],
+    ["Sinners", 2025, 280.0, 370.3],
+    ["It: Chapter Two", 2019, 211.6, 473.1, 23.4],
+    ["Obsession", 2026, 263.5, 521.3],
+    ["Aliens", 1986, 85.2, null, 23.0],
+    ["Scream", 1996, 103.0, 173.0, 22.6],
+    ["The Ring", 2002, 129.1, 248.2, 22.2],
+    ["Scream 2", 1997, 101.4, 172.4, 21.9],
+    ["A Quiet Place", 2018, 188.0, 334.9, 20.1],
+    ["Halloween (1978)", 1978, 47.0],
+    ["Get Out", 2017, 175.8, 253.3, 19.9],
+    ["Bram Stoker's Dracula", 1992, 82.5, 215.9, 19.9],
+    ["Sleepy Hollow", 1999, 101.1, 207.1, 19.8],
+    ["Us", 2019, 175.1, 256.1, 19.4],
+    ["Van Helsing", 2004, 120.2, 300.2],
+    ["The Village", 2004, 114.2, 257.6, 18.4],
+    ["The Haunting", 1999, 91.2, 180.2, 18.0],
+    ["The Grudge", 2004, 110.4, 187.3, 17.8],
+    ["Halloween (2018)", 2018, 159.4, 259.9, 17.6],
+    ["The Conjuring", 2013, 137.4, 316.1, 17.5],
+    ["Backrooms", 2026, 197.5, 400.1],
+    ["The Others", 2001, 96.6, 207.8, 17.1],
+    ["The Texas Chain Saw Massacre", 1974, 30.9],
+    ["The Shining", 1980, 44.4],
+    ["Scream 3", 2000, 89.1, 161.8, 16.5],
+    ["The Witches of Eastwick", 1987, 63.8],
+    ["The Meg", 2018, 145.4, 530.3],
+    ["A Quiet Place: Part II", 2021, 160.2, 297.5],
+    ["Carrie", 1976, 33.8],
+    ["I Know What You Did Last Summer", 1997, 72.3, 125.3],
+    ["The Conjuring: Last Rites", 2025, 177.8, 499.3],
+    ["Split", 2017, 138.1, 278.8, 15.6],
+    ["Wolf", 1994, 65.0, 131.0],
+    ["Friday the 13th", 1980, 39.8],
+    ["Flatliners", 1990, 61.3],
+    ["Misery", 1990, 61.3],
+    ["Deep Blue Sea", 1999, 73.6, 165.0],
+    ["Pet Sematary", 1989, 57.5],
+    ["Jaws 3-D", 1983, 45.5, 88.0],
+    ["Anaconda", 1997, 65.6, 137.0],
+    ["Resident Evil", 2026, 161.0, 426.2],
+    ["Paranormal Activity", 2009, 107.9, 194.2, 14.2],
+    ["Species", 1995, 60.1, 113.4],
+    ["Exorcist II: The Heretic", 1977, 30.7],
+    ["Freddy vs. Jason", 2003, 82.6, 115.5, 13.7],
+    ["Saw II", 2005, 87.0, 152.9, 13.6],
+    ["Hollow Man", 2000, 73.2, 191.2],
+    ["The Birds", 1963, 11.4],
+    ["Weapons", 2025, 151.6, 270.1],
+    ["The Texas Chainsaw Massacre (2003)", 2003, 80.6, 108.0, 13.4],
+    ["The Nun", 2018, 117.5, 366.1, 13.3],
+    ["Paranormal Activity 3", 2011, 104.0, 207.0, 13.3],
+    ["The Devil's Advocate", 1997, 61.0, 153.0],
+    ["End of Days", 1999, 66.9, 212.0],
+    ["Arachnophobia", 1990, 53.2],
+    ["Five Nights at Freddy's", 2023, 137.3, 298.3],
+    ["Friday the 13th Part III", 1982, 36.7],
+    ["Saw III", 2006, 80.2, 163.9, 12.3],
+    ["A Quiet Place: Day One", 2024, 139.1, 261.9],
+    ["Final Destination: Bloodlines", 2025, 138.3, 317.9],
+    ["Glass", 2019, 111.0, 247.0],
+    ["A Nightmare on Elm Street 4", 1988, 49.4],
+    ["Constantine", 2005, 76.0, 230.9],
+    ["The Ring Two", 2005, 75.9, 161.9],
+    ["The Conjuring 2", 2016, 102.5, 321.4, 11.8],
+    ["Halloween H20", 1998, 55.0, 75.0],
+    ["The Exorcism of Emily Rose", 2005, 75.1, 144.5],
+    ["Nope", 2022, 123.3, 171.9],
+    ["A Nightmare on Elm Street 3", 1987, 44.8],
+    ["Annabelle: Creation", 2017, 102.1, 306.6, 11.4],
+    ["Damien: Omen II", 1978, 26.5],
+    ["Five Nights at Freddy's 2", 2025, 127.7, 239.6],
+    ["Cloverfield", 2008, 80.0, 172.4],
+    ["Poltergeist II: The Other Side", 1986, 41.0, 75.0],
+    ["Psycho II", 1983, 34.7],
+    ["An American Werewolf in London", 1981, 30.6],
+    ["The Fly", 1986, 40.5],
+    ["Scream 7", 2026, 121.9, 213.8],
+    ["Invasion of the Body Snatchers", 1978, 24.9],
+    ["Paranormal Activity 2", 2010, 84.8, 177.5, 10.6],
+    ["Don't Breathe", 2016, 89.2, 158.9, 10.5],
+    ["Insidious: Chapter 2", 2013, 83.6, 161.9, 10.5],
+    ["1408", 2007, 72.0, 131.3],
+    ["Annabelle", 2014, 84.3, 256.9, 10.2],
+    ["The Amityville Horror (2005)", 2005, 65.2, 109.2],
+    ["Magic", 1978, 23.8],
+    ["Smile", 2022, 105.9, 217.0],
+    ["Scream VI", 2023, 108.4, 169.3],
+    ["Gothika", 2003, 59.7, 141.6],
+    ["Final Destination", 2000, 53.3, 112.9],
+    ["Friday the 13th: The Final Chapter", 1984, 33.0],
+    ["Alien: Romulus", 2024, 105.3, 350.9],
+    ["Saw IV", 2007, 63.3, 135.8],
+    ["Halloween Kills", 2021, 92.0, 133.4],
+    ["M3GAN", 2023, 95.2, 181.8],
+    ["The Black Phone", 2022, 90.1, 161.4],
+    ["Nosferatu", 2024, 95.6, 182.1]
+  ],
+  "films": [
+    {"title": "Jaws", "about": "A police chief wants to close the beach after a shark attack, and the mayor won't have it.", "rewards": "Doing your job when it is unpopular.", "pays": "The mayor's greed costs lives. The shark hunter who lives for revenge is eaten.", "win": "beaten", "cause": "animal or alien", "lives": "yes", "sin": "no", "faith": "no part", "past": "no", "gives": false, "woman": false, "hooks": ["Animals", "Greed"], "critics": 97, "budget": 9.0, "oscars": "3", "source": "https://en.wikipedia.org/wiki/Jaws_(film)"},
+    {"title": "The Exorcist", "about": "A mother asks two priests to save her daughter from a demon.", "rewards": "Faith that comes back in time. A priest takes the demon into himself.", "pays": "Both priests die. The girl remembers nothing.", "win": "beaten", "cause": "supernatural", "lives": "no", "sin": "no", "faith": "helps", "past": "no", "gives": true, "woman": false, "hooks": ["Demons", "Faith"], "critics": 78, "budget": 12.0, "oscars": "2", "source": "https://en.wikipedia.org/wiki/The_Exorcist"},
+    {"title": "The Sixth Sense", "about": "A doctor tries to help a boy who sees dead people.", "rewards": "Listening to those you are afraid of.", "pays": "A mother who poisoned her child is found out. The doctor learns why nobody answers him.", "win": "beaten", "cause": "supernatural", "lives": "no", "sin": "no", "faith": "no part", "past": "yes", "gives": false, "woman": false, "hooks": ["Ghosts", "Twist"], "critics": 85, "cinemascore": "A-", "budget": 40.0, "source": "https://en.wikipedia.org/wiki/The_Sixth_Sense"},
+    {"title": "House of Wax", "about": "A sculptor burned in a fire opens a new museum with figures that look too real.", "rewards": "A young woman who trusts her own eyes.", "pays": "The sculptor falls into his own wax. The partner who burned him for the insurance is murdered.", "win": "beaten", "cause": "human", "lives": "yes", "sin": "no", "faith": "no part", "past": "yes", "gives": false, "woman": false, "hooks": ["Murder", "Museums"], "critics": 93, "budget": 1.0, "source": "https://en.wikipedia.org/wiki/House_of_Wax_(1953_film)"},
+    {"title": "Gremlins", "about": "Three simple rules about a boy's new pet get broken, and the town is overrun.", "rewards": "Taking care of what you are given.", "pays": "Several people die, the meanest woman in town among them. The pet is taken away.", "win": "beaten", "cause": "supernatural", "lives": "yes", "sin": "yes", "faith": "no part", "past": "no", "gives": false, "woman": false, "hooks": ["Monsters", "Christmas"], "critics": 87, "budget": 11.0, "source": "https://en.wikipedia.org/wiki/Gremlins"},
+    {"title": "Jaws 2", "about": "The police chief sees another shark, and nobody believes him again.", "rewards": "Going out alone when they have fired you.", "pays": "The shark bites a power cable. Teenagers who sail off against orders are hunted.", "win": "beaten", "cause": "animal or alien", "lives": "yes", "sin": "no", "faith": "no part", "past": "no", "gives": true, "woman": false, "hooks": ["Animals", "Sequel"], "critics": 56, "budget": 20.0, "source": "https://en.wikipedia.org/wiki/Jaws_2"},
+    {"title": "Psycho", "about": "A secretary steals money and stops at the wrong motel.", "rewards": "Nobody. She decides to give the money back just before she is killed.", "pays": "She is murdered in the shower. The killer is locked away inside his mother's voice.", "win": "beaten", "cause": "human", "lives": "no", "sin": "yes", "faith": "no part", "past": "yes", "gives": false, "woman": false, "hooks": ["Murder", "Twist"], "critics": 97, "budget": 0.8, "source": "https://en.wikipedia.org/wiki/Psycho_(1960_film)"},
+    {"title": "It", "about": "Seven bullied children fight a thing that feeds on fear.", "rewards": "Sticking together and not being afraid.", "pays": "The thing goes to sleep for 27 years. A violent father and a bully are dealt with on the way.", "win": "still out there", "cause": "supernatural", "lives": "yes", "sin": "no", "faith": "no part", "past": "no", "gives": false, "woman": false, "hooks": ["Clowns", "Growing up"], "critics": 85, "cinemascore": "B+", "budget": 35.0, "source": "https://en.wikipedia.org/wiki/It_(2017_film)"},
+    {"title": "The Amityville Horror", "about": "A family moves into a cheap house where a murder was done.", "rewards": "Leaving. They get out with nothing.", "pays": "A priest who tries to warn them is struck blind.", "win": "still out there", "cause": "supernatural", "lives": "yes", "sin": "no", "faith": "fails", "past": "yes", "gives": false, "woman": false, "hooks": ["Haunted house", "True claims"], "critics": 33, "budget": 4.7, "source": "https://en.wikipedia.org/wiki/The_Amityville_Horror_(1979_film)"},
+    {"title": "Alien", "about": "A tired crew answers a signal and brings something back on board.", "rewards": "Following the rule that no one else would.", "pays": "Nearly all of them. The company wanted the creature and thought the crew could be spared.", "win": "beaten", "cause": "animal or alien", "lives": "yes", "sin": "no", "faith": "no part", "past": "no", "gives": false, "woman": true, "hooks": ["Aliens", "Fear"], "critics": 93, "budget": 8.4, "oscars": "1", "source": "https://en.wikipedia.org/wiki/Alien_(film)"},
+    {"title": "The Silence of the Lambs", "about": "A student agent asks one killer to help her catch another.", "rewards": "Courage and good manners. She saves the girl.", "pays": "The killer she hunts is shot. The one she talked to walks free, and we half like him.", "win": "beaten", "cause": "human", "lives": "yes", "sin": "no", "faith": "no part", "past": "no", "gives": false, "woman": true, "hooks": ["Murder", "Police"], "critics": 95, "cinemascore": "A-", "budget": 19.0, "oscars": "5", "source": "https://en.wikipedia.org/wiki/The_Silence_of_the_Lambs_(film)"},
+    {"title": "Hannibal", "about": "A killer living in Italy is hunted by the agent who knows him and a man he maimed.", "rewards": "Her honesty, which costs her the job.", "pays": "A crooked policeman, a rich abuser and a bully die horribly. The killer gets away.", "win": "still out there", "cause": "human", "lives": "yes", "sin": "yes", "faith": "no part", "past": "yes", "gives": false, "woman": false, "hooks": ["Murder", "Revenge"], "critics": 39, "cinemascore": "C+", "budget": 87.0, "source": "https://en.wikipedia.org/wiki/Hannibal_(2001_film)"},
+    {"title": "What Lies Beneath", "about": "A wife thinks a dead girl is trying to tell her something.", "rewards": "Looking when you are told not to.", "pays": "Her husband killed the girl he slept with. The ghost holds him under.", "win": "beaten", "cause": "human", "lives": "yes", "sin": "yes", "faith": "no part", "past": "yes", "gives": false, "woman": true, "hooks": ["Ghosts", "Marriage"], "critics": 46, "cinemascore": "B+", "budget": 100.0, "source": "https://en.wikipedia.org/wiki/What_Lies_Beneath"},
+    {"title": "The Omen", "about": "An ambassador swaps his dead baby for another and doesn't tell his wife.", "rewards": "Nothing. He sees the truth too late.", "pays": "He is shot before he can act, and the child smiles at us.", "win": "wins", "cause": "supernatural", "lives": "no", "sin": "no", "faith": "fails", "past": "yes", "gives": false, "woman": false, "hooks": ["Devil", "Children"], "critics": 76, "budget": 2.8, "oscars": "1", "source": "https://en.wikipedia.org/wiki/The_Omen"},
+    {"title": "The Blair Witch Project", "about": "Three students go into the woods to film a legend.", "rewards": "Nothing. One of them says she is sorry to all their mothers.", "pays": "All three. We never see by what.", "win": "wins", "cause": "supernatural", "lives": "no", "sin": "yes", "faith": "no part", "past": "yes", "gives": false, "woman": false, "hooks": ["Found footage", "Witches"], "critics": 86, "cinemascore": "C+", "budget": 0.5, "source": "https://en.wikipedia.org/wiki/The_Blair_Witch_Project"},
+    {"title": "Rosemary's Baby", "about": "A pregnant wife begins to fear her kind neighbors.", "rewards": "Nothing. Nearly everybody she trusts is in on it.", "pays": "Her husband sold her for a part in a play. She rocks the cradle.", "win": "wins", "cause": "supernatural", "lives": "yes", "sin": "no", "faith": "no part", "past": "no", "gives": false, "woman": false, "hooks": ["Devil", "Betrayal"], "critics": 97, "budget": 3.2, "oscars": "1", "source": "https://en.wikipedia.org/wiki/Rosemary%27s_Baby_(film)"},
+    {"title": "Poltergeist", "about": "Ghosts take a little girl through her closet.", "rewards": "A mother who goes in after her.", "pays": "A builder moved the headstones and left the bodies. The family's house is swallowed up.", "win": "still out there", "cause": "supernatural", "lives": "yes", "sin": "no", "faith": "no part", "past": "yes", "gives": false, "woman": true, "hooks": ["Haunted house", "Family"], "critics": 90, "budget": 10.7, "source": "https://en.wikipedia.org/wiki/Poltergeist_(1982_film)"},
+    {"title": "Interview with the Vampire", "about": "A vampire tells a reporter how two hundred years of living forever has been.", "rewards": "A conscience, which only makes him unhappy.", "pays": "A child made a vampire can never grow up, and is burned. The one who made them comes back smiling.", "win": "still out there", "cause": "supernatural", "lives": "yes", "sin": "no", "faith": "no part", "past": "no", "gives": false, "woman": false, "hooks": ["Vampires", "Regret"], "critics": 67, "cinemascore": "B+", "budget": 60.0, "source": "https://en.wikipedia.org/wiki/Interview_with_the_Vampire_(film)"},
+    {"title": "World War Z", "about": "A former investigator crosses the world to find what stops the dead.", "rewards": "Risking himself on a guess. He takes the disease to test it.", "pays": "Whole cities. The leaders who ignored a warning.", "win": "still out there", "cause": "animal or alien", "lives": "yes", "sin": "no", "faith": "no part", "past": "no", "gives": false, "woman": false, "hooks": ["Zombies", "Disaster"], "critics": 67, "cinemascore": "B+", "budget": 190.0, "source": "https://en.wikipedia.org/wiki/World_War_Z_(film)"},
+    {"title": "Sinners", "about": "Two brothers open a music hall in Mississippi, and vampires ask to come in.", "rewards": "One night of freedom, and music. The singer keeps his guitar.", "pays": "Nearly everyone. The Klan leader who sold them the building is shot.", "win": "beaten", "cause": "supernatural", "lives": "no", "sin": "no", "faith": "helps", "past": "no", "gives": true, "woman": false, "hooks": ["Vampires", "Music"], "critics": 97, "cinemascore": "A", "crowd": "49% Black, 64% under 36", "budget": 90.0, "oscars": "4", "source": "https://en.wikipedia.org/wiki/Sinners_(2025_film)"},
+    {"title": "It: Chapter Two", "about": "The bullied children come back as adults to finish the thing off.", "rewards": "Facing what you are ashamed of, together.", "pays": "They shout it down to nothing. One friend kills himself early and another dies in the fight.", "win": "beaten", "cause": "supernatural", "lives": "yes", "sin": "no", "faith": "no part", "past": "no", "gives": true, "woman": false, "hooks": ["Clowns", "Friends"], "critics": 62, "cinemascore": "B+", "budget": 79.0, "source": "https://en.wikipedia.org/wiki/It_Chapter_Two"},
+    {"title": "Obsession", "about": "A shy clerk wishes that a girl would love him more than anyone.", "rewards": "Nothing. A love you force isn't love.", "pays": "He dies, and she wakes up among what he made her do.", "win": "beaten", "cause": "supernatural", "lives": "no", "sin": "no", "faith": "no part", "past": "no", "gives": false, "woman": false, "hooks": ["Wishes", "Desire"], "critics": 93, "cinemascore": "A-", "crowd": "75% aged 18 to 34", "budget": 0.7, "source": "https://en.wikipedia.org/wiki/Obsession_(2025_film)"},
+    {"title": "Aliens", "about": "A survivor goes back with soldiers to a colony that has gone silent.", "rewards": "A woman who won't leave a child behind.", "pays": "The company man who tried to use them is caught by what he wanted. The mother creature is thrown into space.", "win": "beaten", "cause": "animal or alien", "lives": "yes", "sin": "no", "faith": "no part", "past": "no", "gives": true, "woman": true, "hooks": ["Aliens", "Mothers"], "critics": 93, "cinemascore": "A", "budget": 18.5, "oscars": "2", "source": "https://en.wikipedia.org/wiki/Aliens_(film)"},
+    {"title": "Scream", "about": "A killer who knows all the rules of horror films calls teenagers on the phone.", "rewards": "A girl who breaks the rules and fights back.", "pays": "The two killers are boys she knew. One is getting even for his parents' split.", "win": "beaten", "cause": "human", "lives": "yes", "sin": "no", "faith": "no part", "past": "yes", "gives": false, "woman": true, "hooks": ["Slasher", "Jokes"], "critics": 78, "cinemascore": "B+", "budget": 14.0, "source": "https://en.wikipedia.org/wiki/Scream_(1996_film)"},
+    {"title": "The Ring", "about": "A reporter has seven days after watching a cursed tape.", "rewards": "Nothing noble. She lives by passing it on.", "pays": "She sets the dead girl free out of pity, and that was the mistake.", "win": "still out there", "cause": "supernatural", "lives": "yes", "sin": "no", "faith": "no part", "past": "yes", "gives": false, "woman": false, "hooks": ["Ghosts", "Curse"], "critics": 72, "cinemascore": "B-", "budget": 48.0, "source": "https://en.wikipedia.org/wiki/The_Ring_(2002_film)"},
+    {"title": "Scream 2", "about": "The killing starts again at college.", "rewards": "Learning who to trust.", "pays": "One killer wants fame and the other revenge for her son. Both are shot.", "win": "beaten", "cause": "human", "lives": "yes", "sin": "no", "faith": "no part", "past": "yes", "gives": false, "woman": true, "hooks": ["Slasher", "Sequel"], "critics": 83, "cinemascore": "B+", "budget": 24.0, "source": "https://en.wikipedia.org/wiki/Scream_2"},
+    {"title": "A Quiet Place", "about": "A family lives in silence because the monsters hunt by sound.", "rewards": "A father who gives his life so that his children know he loves them.", "pays": "A small boy dies over a toy. The girl's hearing aid turns out to be the weapon.", "win": "still out there", "cause": "animal or alien", "lives": "yes", "sin": "no", "faith": "no part", "past": "no", "gives": true, "woman": true, "hooks": ["Monsters", "Family"], "critics": 96, "cinemascore": "B+", "budget": 17.0, "source": "https://en.wikipedia.org/wiki/A_Quiet_Place_(film)"},
+    {"title": "Halloween (1978)", "about": "A killer comes home and follows a babysitter and her friends.", "rewards": "The careful girl who looks after the children.", "pays": "Her friends, who had slipped off with boys. The killer is shot and gone.", "win": "still out there", "cause": "human", "lives": "yes", "sin": "yes", "faith": "no part", "past": "no", "gives": false, "woman": false, "hooks": ["Slasher", "Halloween"], "critics": 97, "budget": 0.3, "source": "https://en.wikipedia.org/wiki/Halloween_(1978_film)"},
+    {"title": "Get Out", "about": "A Black man visits his white girlfriend's family, who are far too friendly.", "rewards": "Trusting your own unease, and a friend who comes looking.", "pays": "The family who steal bodies are killed.", "win": "beaten", "cause": "human", "lives": "yes", "sin": "yes", "faith": "no part", "past": "no", "gives": false, "woman": false, "hooks": ["Racism", "Twist"], "critics": 98, "cinemascore": "A-", "crowd": "38% Black, 35% white", "budget": 4.5, "oscars": "1", "source": "https://en.wikipedia.org/wiki/Get_Out"},
+    {"title": "Bram Stoker's Dracula", "about": "A count who cursed God crosses the sea for a woman who looks like his dead wife.", "rewards": "Love that ends his curse. She sets him free.", "pays": "Her friend, punished for flirting. He is forgiven at last.", "win": "beaten", "cause": "supernatural", "lives": "yes", "sin": "no", "faith": "helps", "past": "yes", "gives": false, "woman": true, "hooks": ["Vampires", "Romance"], "critics": 69, "cinemascore": "B-", "budget": 40.0, "oscars": "3", "source": "https://en.wikipedia.org/wiki/Bram_Stoker%27s_Dracula_(1992_film)"},
+    {"title": "Sleepy Hollow", "about": "A nervous policeman looks for a headless killer.", "rewards": "Reason, and admitting that some things are beyond it.", "pays": "The woman who raised the ghost to get an inheritance is carried off by him.", "win": "beaten", "cause": "supernatural", "lives": "yes", "sin": "no", "faith": "fails", "past": "yes", "gives": false, "woman": false, "hooks": ["Ghosts", "Mystery"], "critics": 71, "cinemascore": "B-", "budget": 70.0, "oscars": "1", "source": "https://en.wikipedia.org/wiki/Sleepy_Hollow_(film)"},
+    {"title": "Us", "about": "A family is attacked by people who look just like them.", "rewards": "A mother who fights. Then we learn which one she is.", "pays": "Rich friends die first. The ones left below had a reason.", "win": "still out there", "cause": "science or greed", "lives": "yes", "sin": "no", "faith": "no part", "past": "yes", "gives": false, "woman": true, "hooks": ["Doubles", "Class"], "critics": 93, "cinemascore": "B", "budget": 20.0, "source": "https://en.wikipedia.org/wiki/Us_(2019_film)"},
+    {"title": "Van Helsing", "about": "A monster hunter is sent to kill Dracula.", "rewards": "Sparing a monster who has done no wrong.", "pays": "Dracula is killed. The hunter kills the woman he loves while he isn't himself.", "win": "beaten", "cause": "supernatural", "lives": "yes", "sin": "no", "faith": "helps", "past": "yes", "gives": true, "woman": false, "hooks": ["Vampires", "Monsters"], "critics": 24, "cinemascore": "B", "budget": 160.0, "source": "https://en.wikipedia.org/wiki/Van_Helsing_(film)"},
+    {"title": "The Village", "about": "People in a lonely village keep a truce with the things in the woods.", "rewards": "Love. A blind girl walks out to get medicine.", "pays": "The elders lied to keep everyone innocent, and vote to go on lying.", "win": "beaten", "cause": "human", "lives": "yes", "sin": "no", "faith": "no part", "past": "yes", "gives": false, "woman": true, "hooks": ["Secrets", "Twist"], "critics": 43, "cinemascore": "C", "budget": 60.0, "source": "https://en.wikipedia.org/wiki/The_Village_(2004_film)"},
+    {"title": "The Haunting", "about": "Four people stay in a mansion for what they think is a sleep study.", "rewards": "A lonely woman who stands up for dead children.", "pays": "She dies beating the man who built the house. The professor lied to all of them.", "win": "beaten", "cause": "supernatural", "lives": "no", "sin": "no", "faith": "no part", "past": "yes", "gives": true, "woman": true, "hooks": ["Haunted house", "Ghosts"], "critics": 17, "cinemascore": "C+", "budget": 80.0, "source": "https://en.wikipedia.org/wiki/The_Haunting_(1999_film)"},
+    {"title": "The Grudge", "about": "An American student doing care work in Tokyo enters a house where a wife was murdered.", "rewards": "Nothing. Good or bad, whoever goes in is marked.", "pays": "Nearly everyone who crosses the door. She burns the house, and it doesn't help.", "win": "still out there", "cause": "supernatural", "lives": "yes", "sin": "no", "faith": "no part", "past": "yes", "gives": false, "woman": false, "hooks": ["Ghosts", "Curse"], "critics": 41, "budget": 10.0, "source": "https://en.wikipedia.org/wiki/The_Grudge"},
+    {"title": "Halloween (2018)", "about": "A grandmother has waited forty years for the killer to come back.", "rewards": "Being ready. Three generations trap him together.", "pays": "Two reporters and a doctor who wanted to understand him.", "win": "still out there", "cause": "human", "lives": "yes", "sin": "no", "faith": "no part", "past": "yes", "gives": false, "woman": true, "hooks": ["Slasher", "Family"], "critics": 79, "cinemascore": "B+", "budget": 10.0, "source": "https://en.wikipedia.org/wiki/Halloween_(2018_film)"},
+    {"title": "The Conjuring", "about": "A married couple who hunt demons help a family of seven.", "rewards": "Faith and a mother's love for her children.", "pays": "The witch is sent back.", "win": "beaten", "cause": "supernatural", "lives": "yes", "sin": "no", "faith": "helps", "past": "yes", "gives": false, "woman": true, "hooks": ["Demons", "True claims"], "critics": 86, "cinemascore": "A-", "budget": 20.0, "source": "https://en.wikipedia.org/wiki/The_Conjuring"},
+    {"title": "Backrooms", "about": "A failing shop owner falls into endless empty rooms, and his therapist goes after him.", "rewards": "Nothing. She goes in to help and doesn't come home.", "pays": "Both of them. The people who study the place won't let her go.", "win": "still out there", "cause": "supernatural", "lives": "yes", "sin": "no", "faith": "no part", "past": "no", "gives": false, "woman": false, "hooks": ["Lost", "Mystery"], "critics": 86, "cinemascore": "B-", "budget": 10.0, "source": "https://en.wikipedia.org/wiki/Backrooms_(film)"},
+    {"title": "The Others", "about": "A mother keeps her children in the dark in a house with odd servants.", "rewards": "Facing the truth, however terrible.", "pays": "She had killed them and herself. They find a way to stay together.", "win": "still out there", "cause": "supernatural", "lives": "no", "sin": "no", "faith": "fails", "past": "yes", "gives": false, "woman": false, "hooks": ["Ghosts", "Twist"], "critics": 84, "cinemascore": "B", "budget": 17.0, "source": "https://en.wikipedia.org/wiki/The_Others_(2001_film)"},
+    {"title": "The Texas Chain Saw Massacre", "about": "Five young people run low on gas near a family of butchers.", "rewards": "Running. One girl gets away, laughing and screaming.", "pays": "Four die for being in the wrong place. The killer dances in the road.", "win": "still out there", "cause": "human", "lives": "yes", "sin": "no", "faith": "no part", "past": "no", "gives": false, "woman": false, "hooks": ["Slasher", "Road trip"], "critics": 85, "budget": 0.14, "source": "https://en.wikipedia.org/wiki/The_Texas_Chain_Saw_Massacre"},
+    {"title": "The Shining", "about": "A writer looks after an empty hotel for the winter with his wife and son.", "rewards": "A boy who thinks fast, and a mother who won't freeze.", "pays": "The father goes mad and freezes to death. The man who came to help is killed.", "win": "still out there", "cause": "supernatural", "lives": "yes", "sin": "no", "faith": "no part", "past": "yes", "gives": false, "woman": false, "hooks": ["Haunted house", "Family"], "critics": 75, "cinemascore": "C+", "source": "https://en.wikipedia.org/wiki/The_Shining_(film)"},
+    {"title": "Scream 3", "about": "Someone is killing the cast of a film about the murders.", "rewards": "Leaving the door unlocked at last.", "pays": "The killer is a brother nobody knew of, from a wrong done by Hollywood men.", "win": "beaten", "cause": "human", "lives": "yes", "sin": "no", "faith": "no part", "past": "yes", "gives": false, "woman": true, "hooks": ["Slasher", "Movies"], "critics": 45, "cinemascore": "B", "budget": 40.0, "source": "https://en.wikipedia.org/wiki/Scream_3"},
+    {"title": "The Witches of Eastwick", "about": "Three bored women wish for a man, and the devil turns up.", "rewards": "Friends who won't be played against each other.", "pays": "A strict neighbor dies of what they did. The devil is sent packing.", "win": "beaten", "cause": "supernatural", "lives": "yes", "sin": "no", "faith": "fails", "past": "no", "gives": false, "woman": true, "hooks": ["Witches", "Jokes"], "critics": 67, "cinemascore": "B+", "budget": 22.0, "source": "https://en.wikipedia.org/wiki/The_Witches_of_Eastwick_(film)"},
+    {"title": "The Meg", "about": "Divers let a giant ancient shark out of the deep.", "rewards": "Going down again after losing friends.", "pays": "The rich man who lied about calling for help is eaten.", "win": "beaten", "cause": "animal or alien", "lives": "yes", "sin": "no", "faith": "no part", "past": "no", "gives": true, "woman": false, "hooks": ["Animals", "Sea"], "critics": 47, "cinemascore": "B+", "budget": 130.0, "source": "https://en.wikipedia.org/wiki/The_Meg"},
+    {"title": "A Quiet Place: Part II", "about": "The family looks for other people in a world where any sound can kill.", "rewards": "Children who do what their father did.", "pays": "A gang that preys on strangers is killed.", "win": "still out there", "cause": "animal or alien", "lives": "yes", "sin": "no", "faith": "no part", "past": "no", "gives": false, "woman": true, "hooks": ["Monsters", "Family"], "critics": 91, "cinemascore": "A-", "budget": 61.0, "source": "https://en.wikipedia.org/wiki/A_Quiet_Place_Part_II"},
+    {"title": "Carrie", "about": "A bullied girl with strange powers is asked to the dance as a joke.", "rewards": "Nothing. The one girl who tried to be kind made it possible.", "pays": "The bullies, the innocent, her cruel religious mother and herself.", "win": "beaten", "cause": "supernatural", "lives": "no", "sin": "yes", "faith": "fails", "past": "no", "gives": false, "woman": false, "hooks": ["Bullying", "High school"], "critics": 94, "budget": 1.8, "source": "https://en.wikipedia.org/wiki/Carrie_(1976_film)"},
+    {"title": "I Know What You Did Last Summer", "about": "Four friends hide a road death, and someone knows.", "rewards": "Nothing much. Telling the truth would have saved them.", "pays": "Two of the four are killed. The man they hit was a killer himself.", "win": "still out there", "cause": "human", "lives": "yes", "sin": "yes", "faith": "no part", "past": "yes", "gives": false, "woman": false, "hooks": ["Slasher", "Guilt"], "critics": 47, "cinemascore": "B-", "budget": 17.0, "source": "https://en.wikipedia.org/wiki/I_Know_What_You_Did_Last_Summer"},
+    {"title": "The Conjuring: Last Rites", "about": "The demon hunters take one last case, and it wants their daughter.", "rewards": "A family praying together.", "pays": "The demon in the mirror is broken. The daughter marries.", "win": "beaten", "cause": "supernatural", "lives": "yes", "sin": "no", "faith": "helps", "past": "no", "gives": false, "woman": true, "hooks": ["Demons", "Family"], "critics": 57, "cinemascore": "B", "budget": 55.0, "source": "https://en.wikipedia.org/wiki/The_Conjuring:_Last_Rites"},
+    {"title": "Split", "about": "A man with 23 people inside him takes three girls.", "rewards": "The girl who has been hurt before is the one he spares.", "pays": "Her two friends. She may at last tell on her uncle.", "win": "still out there", "cause": "human", "lives": "yes", "sin": "no", "faith": "no part", "past": "yes", "gives": false, "woman": false, "hooks": ["Kidnapping", "Mind"], "critics": 79, "cinemascore": "B+", "budget": 9.0, "source": "https://en.wikipedia.org/wiki/Split_(2016_American_film)"},
+    {"title": "Wolf", "about": "A tired editor is bitten by a wolf and gets his edge back.", "rewards": "Standing up for himself, up to a point.", "pays": "The young man who took his job and his wife turns into the same thing without his manners.", "win": "beaten", "cause": "supernatural", "lives": "yes", "sin": "yes", "faith": "no part", "past": "no", "gives": false, "woman": true, "hooks": ["Werewolves", "Office"], "critics": 62, "cinemascore": "B", "budget": 70.0, "source": "https://en.wikipedia.org/wiki/Wolf_(1994_film)"},
+    {"title": "Friday the 13th", "about": "Young people opening a summer camp are killed one by one.", "rewards": "The girl who fights back lives.", "pays": "The ones who drink and sleep together. The killer is a mother whose boy drowned while no one watched.", "win": "beaten", "cause": "human", "lives": "yes", "sin": "no", "faith": "no part", "past": "yes", "gives": false, "woman": true, "hooks": ["Slasher", "Summer camp"], "critics": 49, "budget": 0.6, "source": "https://en.wikipedia.org/wiki/Friday_the_13th_(1980_film)"},
+    {"title": "Flatliners", "about": "Medical students stop their hearts to see what is on the other side.", "rewards": "Asking forgiveness from people you have hurt.", "pays": "Their old sins come back and hit them until they do.", "win": "beaten", "cause": "supernatural", "lives": "yes", "sin": "yes", "faith": "no part", "past": "yes", "gives": false, "woman": false, "hooks": ["Death", "Guilt"], "critics": 50, "cinemascore": "B+", "budget": 26.0, "source": "https://en.wikipedia.org/wiki/Flatliners"},
+    {"title": "Misery", "about": "A writer is rescued from a car crash by his greatest fan.", "rewards": "Patience and nerve.", "pays": "She breaks his ankles. He kills her with an iron doorstop, and still sees her.", "win": "beaten", "cause": "human", "lives": "yes", "sin": "no", "faith": "no part", "past": "no", "gives": false, "woman": false, "hooks": ["Kidnapping", "Writers"], "critics": 86, "cinemascore": "A-", "budget": 19.0, "oscars": "1", "source": "https://en.wikipedia.org/wiki/Misery_(film)"},
+    {"title": "Deep Blue Sea", "about": "Scientists make sharks clever while looking for a cure.", "rewards": "The cook, who prays and keeps his head.", "pays": "The scientist who broke the rules gives herself up to stop them.", "win": "beaten", "cause": "science or greed", "lives": "yes", "sin": "no", "faith": "helps", "past": "no", "gives": true, "woman": false, "hooks": ["Animals", "Science gone wrong"], "critics": 60, "cinemascore": "B", "budget": 60.0, "source": "https://en.wikipedia.org/wiki/Deep_Blue_Sea_(1999_film)"},
+    {"title": "Pet Sematary", "about": "A father buries his dead son in ground that gives things back.", "rewards": "Nothing. Sometimes dead is better.", "pays": "His neighbor and his wife, and then he is attacked himself, because he can't accept a death.", "win": "wins", "cause": "supernatural", "lives": "no", "sin": "no", "faith": "no part", "past": "no", "gives": false, "woman": false, "hooks": ["Grief", "Children"], "critics": 55, "cinemascore": "B", "budget": 11.5, "source": "https://en.wikipedia.org/wiki/Pet_Sematary_(1989_film)"},
+    {"title": "Jaws 3-D", "about": "A shark gets into a sea park.", "rewards": "Two brothers and two dolphins.", "pays": "The famous hunter who wanted to film it is eaten.", "win": "beaten", "cause": "animal or alien", "lives": "yes", "sin": "yes", "faith": "no part", "past": "no", "gives": false, "woman": false, "hooks": ["Animals", "Theme parks"], "critics": 10, "budget": 18.0, "source": "https://en.wikipedia.org/wiki/Jaws_3-D"},
+    {"title": "Anaconda", "about": "A film crew on the Amazon picks up a man who hunts giant snakes.", "rewards": "Sticking together against a man who uses them.", "pays": "He is swallowed and winks.", "win": "beaten", "cause": "animal or alien", "lives": "yes", "sin": "yes", "faith": "no part", "past": "no", "gives": false, "woman": false, "hooks": ["Animals", "Jungle"], "critics": 41, "cinemascore": "B-", "budget": 45.0, "source": "https://en.wikipedia.org/wiki/Anaconda_(1997_film)"},
+    {"title": "Resident Evil", "about": "A courier has to carry a cure through a city of monsters.", "rewards": "Finishing the job for people he doesn't know.", "pays": "He turns into one of them, and the cure is lost.", "win": "wins", "cause": "science or greed", "lives": "no", "sin": "no", "faith": "no part", "past": "no", "gives": false, "woman": false, "hooks": ["Monsters", "Science gone wrong"], "critics": 96, "cinemascore": "B+", "budget": 75.0, "source": "https://en.wikipedia.org/wiki/Resident_Evil_(2026_film)"},
+    {"title": "Paranormal Activity", "about": "A couple films their bedroom at night to see what is there.", "rewards": "Nothing. He won't listen to her or to the expert.", "pays": "He dies for teasing it. She is taken.", "win": "wins", "cause": "supernatural", "lives": "no", "sin": "yes", "faith": "no part", "past": "no", "gives": false, "woman": false, "hooks": ["Demons", "Found footage"], "critics": 82, "budget": 0.015, "source": "https://en.wikipedia.org/wiki/Paranormal_Activity_(film)"},
+    {"title": "Species", "about": "Scientists make a girl who is half alien, and she grows up fast.", "rewards": "A man who can feel what others feel.", "pays": "Men who go home with her, and the head of the project.", "win": "still out there", "cause": "science or greed", "lives": "yes", "sin": "no", "faith": "no part", "past": "no", "gives": false, "woman": false, "hooks": ["Aliens", "Science gone wrong"], "critics": 42, "cinemascore": "B-", "budget": 35.0, "source": "https://en.wikipedia.org/wiki/Species_(film)"},
+    {"title": "Exorcist II: The Heretic", "about": "A priest looks into how another priest died and meets the girl again.", "rewards": "Good people drawing evil toward them and holding on.", "pays": "The demon's false copy of her is destroyed. A friend burns to death.", "win": "beaten", "cause": "supernatural", "lives": "yes", "sin": "no", "faith": "helps", "past": "no", "gives": false, "woman": true, "hooks": ["Demons", "Sequel"], "critics": 10, "budget": 14.0, "source": "https://en.wikipedia.org/wiki/Exorcist_II:_The_Heretic"},
+    {"title": "Freddy vs. Jason", "about": "Two famous killers fight over the same teenagers.", "rewards": "Telling the truth. The parents hid it and drugged their children.", "pays": "The ones who drink and sleep around, and a lot of others. Both killers may still be around.", "win": "still out there", "cause": "supernatural", "lives": "yes", "sin": "yes", "faith": "no part", "past": "yes", "gives": true, "woman": true, "hooks": ["Slasher", "Monsters"], "critics": 42, "cinemascore": "B+", "budget": 30.0, "source": "https://en.wikipedia.org/wiki/Freddy_vs._Jason"},
+    {"title": "Saw II", "about": "A dying man locks eight people in a house to teach them to value life.", "rewards": "Patience. The policeman loses because he won't sit and listen.", "pays": "People he framed or who hurt others. The killer thinks he is a teacher.", "win": "wins", "cause": "human", "lives": "no", "sin": "yes", "faith": "no part", "past": "yes", "gives": false, "woman": false, "hooks": ["Traps", "Revenge"], "critics": 39, "cinemascore": "B+", "budget": 4.0, "source": "https://en.wikipedia.org/wiki/Saw_II"},
+    {"title": "Hollow Man", "about": "A proud scientist makes himself invisible and finds that he can do anything.", "rewards": "The woman who stands up to him.", "pays": "He rapes, kills and is burned. No one sees you, so why not, he says.", "win": "beaten", "cause": "science or greed", "lives": "yes", "sin": "no", "faith": "no part", "past": "no", "gives": false, "woman": true, "hooks": ["Science gone wrong", "Power"], "critics": 25, "budget": 95.0, "source": "https://en.wikipedia.org/wiki/Hollow_Man"},
+    {"title": "The Birds", "about": "Birds turn on a small seaside town, and nobody knows why.", "rewards": "Leaving quietly.", "pays": "A schoolteacher dies saving a child. The birds have won the town.", "win": "wins", "cause": "animal or alien", "lives": "yes", "sin": "no", "faith": "no part", "past": "no", "gives": true, "woman": false, "hooks": ["Animals", "Small town"], "critics": 95, "budget": 3.3, "source": "https://en.wikipedia.org/wiki/The_Birds_(film)"},
+    {"title": "Weapons", "about": "Seventeen children from one class run off into the night.", "rewards": "A small boy who works out how it is done.", "pays": "The witch is torn to pieces by the children. Only some of them have started speaking again.", "win": "beaten", "cause": "supernatural", "lives": "yes", "sin": "no", "faith": "no part", "past": "no", "gives": false, "woman": false, "hooks": ["Witches", "Missing children"], "critics": 93, "cinemascore": "A-", "budget": 38.0, "oscars": "1", "source": "https://en.wikipedia.org/wiki/Weapons_(2025_film)"},
+    {"title": "The Texas Chainsaw Massacre (2003)", "about": "Five friends pick up a girl on the road and find a family of killers.", "rewards": "One who goes back for a stolen baby.", "pays": "Four die. The sheriff is run over three times.", "win": "still out there", "cause": "human", "lives": "yes", "sin": "no", "faith": "no part", "past": "no", "gives": false, "woman": true, "hooks": ["Slasher", "Remake"], "critics": 37, "cinemascore": "B+", "budget": 9.5, "source": "https://en.wikipedia.org/wiki/The_Texas_Chainsaw_Massacre_(2003_film)"},
+    {"title": "The Nun", "about": "A priest and a young nun look into a death at an abbey in Romania.", "rewards": "Faith. She takes her vows on the spot.", "pays": "The demon is sent back, but not for good.", "win": "still out there", "cause": "supernatural", "lives": "yes", "sin": "no", "faith": "helps", "past": "yes", "gives": true, "woman": true, "hooks": ["Demons", "Nuns"], "critics": 24, "cinemascore": "C", "budget": 22.0, "source": "https://en.wikipedia.org/wiki/The_Nun_(2018_film)"},
+    {"title": "Paranormal Activity 3", "about": "Two little girls have a friend that no one else can see.", "rewards": "Nothing.", "pays": "The mother and her boyfriend are killed. The grandmother had promised a child.", "win": "wins", "cause": "supernatural", "lives": "no", "sin": "no", "faith": "no part", "past": "yes", "gives": false, "woman": false, "hooks": ["Demons", "Found footage"], "critics": 67, "cinemascore": "C+", "budget": 5.0, "source": "https://en.wikipedia.org/wiki/Paranormal_Activity_3"},
+    {"title": "The Devil's Advocate", "about": "A lawyer who never loses is hired by a very grand firm.", "rewards": "Free will. He ends it rather than serve.", "pays": "His wife, whom he ignored, is driven to suicide. Vanity gets him again at the end.", "win": "still out there", "cause": "supernatural", "lives": "yes", "sin": "no", "faith": "no part", "past": "no", "gives": true, "woman": false, "hooks": ["Devil", "Lawyers"], "critics": 65, "cinemascore": "B", "budget": 57.0, "source": "https://en.wikipedia.org/wiki/The_Devil%27s_Advocate_(1997_film)"},
+    {"title": "End of Days", "about": "A drunk former policeman has to keep Satan from a young woman.", "rewards": "Finding faith. He puts his gun down and gives his life.", "pays": "A friend who sold out. Some priests want to kill her to be safe.", "win": "beaten", "cause": "supernatural", "lives": "no", "sin": "no", "faith": "helps", "past": "no", "gives": true, "woman": false, "hooks": ["Devil", "Faith"], "critics": 11, "cinemascore": "B-", "budget": 100.0, "source": "https://en.wikipedia.org/wiki/End_of_Days_(film)"},
+    {"title": "Arachnophobia", "about": "A doctor who is afraid of spiders moves to a town full of deadly ones.", "rewards": "Facing your worst fear.", "pays": "The scientist whose trip let the first spider out is killed.", "win": "beaten", "cause": "animal or alien", "lives": "yes", "sin": "no", "faith": "no part", "past": "no", "gives": false, "woman": false, "hooks": ["Animals", "Small town"], "critics": 92, "cinemascore": "B+", "budget": 22.0, "source": "https://en.wikipedia.org/wiki/Arachnophobia_(film)"},
+    {"title": "Five Nights at Freddy's", "about": "A night guard finds that the robots in a closed restaurant hold dead children.", "rewards": "Looking after your little sister.", "pays": "The man who murdered the children is dragged off by them.", "win": "beaten", "cause": "supernatural", "lives": "yes", "sin": "yes", "faith": "no part", "past": "yes", "gives": false, "woman": true, "hooks": ["Robots", "Children"], "critics": 33, "cinemascore": "A-", "budget": 20.0, "source": "https://en.wikipedia.org/wiki/Five_Nights_at_Freddy%27s_(film)"},
+    {"title": "Friday the 13th Part III", "about": "Friends at a lake house are killed by the man in the mask.", "rewards": "A girl who had met him before and fights back.", "pays": "A biker gang and couples who sneak off.", "win": "beaten", "cause": "human", "lives": "yes", "sin": "no", "faith": "no part", "past": "no", "gives": false, "woman": true, "hooks": ["Slasher", "Sequel"], "critics": 17, "budget": 2.2, "source": "https://en.wikipedia.org/wiki/Friday_the_13th_Part_III"},
+    {"title": "Saw III", "about": "A grieving father is walked past the people who let his son's killer off.", "rewards": "Forgiveness. He nearly manages it.", "pays": "He kills the old man and loses everyone. The helper cheated in her tests.", "win": "wins", "cause": "human", "lives": "no", "sin": "yes", "faith": "no part", "past": "yes", "gives": false, "woman": false, "hooks": ["Traps", "Forgiveness"], "critics": 28, "cinemascore": "B", "budget": 10.0, "source": "https://en.wikipedia.org/wiki/Saw_III"},
+    {"title": "A Quiet Place: Day One", "about": "A dying woman wants one last slice of pizza as the monsters arrive.", "rewards": "Kindness to a frightened stranger.", "pays": "She gets him to the boat and ends it on her own terms, with music on.", "win": "still out there", "cause": "animal or alien", "lives": "no", "sin": "no", "faith": "no part", "past": "no", "gives": true, "woman": false, "hooks": ["Monsters", "Illness"], "critics": 86, "cinemascore": "B+", "budget": 67.0, "source": "https://en.wikipedia.org/wiki/A_Quiet_Place:_Day_One"},
+    {"title": "Final Destination: Bloodlines", "about": "A student finds that her family was never supposed to exist.", "rewards": "Nothing holds for long. Death keeps count.", "pays": "Nearly the whole family, in absurd accidents.", "win": "wins", "cause": "supernatural", "lives": "no", "sin": "no", "faith": "no part", "past": "no", "gives": true, "woman": false, "hooks": ["Fate", "Family"], "critics": 92, "cinemascore": "B+", "budget": 50.0, "source": "https://en.wikipedia.org/wiki/Final_Destination_Bloodlines"},
+    {"title": "Glass", "about": "Three men with odd powers are locked up with a doctor who says they are ill.", "rewards": "Showing the world the truth.", "pays": "All three are killed. The secret gets out anyway.", "win": "still out there", "cause": "human", "lives": "no", "sin": "no", "faith": "no part", "past": "yes", "gives": false, "woman": false, "hooks": ["Superheroes", "Hospital"], "critics": 37, "cinemascore": "B", "budget": 20.0, "source": "https://en.wikipedia.org/wiki/Glass_(2019_film)"},
+    {"title": "A Nightmare on Elm Street 4", "about": "A shy girl takes on the strength of each friend the dream killer takes.", "rewards": "Finding your courage.", "pays": "Her friends. He is torn apart by the souls inside him.", "win": "beaten", "cause": "supernatural", "lives": "yes", "sin": "no", "faith": "no part", "past": "yes", "gives": false, "woman": true, "hooks": ["Slasher", "Dreams"], "critics": 56, "budget": 6.5, "source": "https://en.wikipedia.org/wiki/A_Nightmare_on_Elm_Street_4:_The_Dream_Master"},
+    {"title": "Constantine", "about": "A man who has been to hell fights demons to buy his way out.", "rewards": "Giving himself up for someone else, for once.", "pays": "An angel who thinks people need pain to be good loses his wings.", "win": "beaten", "cause": "supernatural", "lives": "yes", "sin": "no", "faith": "helps", "past": "no", "gives": true, "woman": false, "hooks": ["Demons", "Smoking"], "critics": 46, "cinemascore": "B", "budget": 70.0, "source": "https://en.wikipedia.org/wiki/Constantine_(film)"},
+    {"title": "The Ring Two", "about": "The dead girl wants a mother and picks the reporter's son as the way in.", "rewards": "A mother who goes down the well for him.", "pays": "She shuts the girl in for good. I'm not your mommy, she says.", "win": "beaten", "cause": "supernatural", "lives": "yes", "sin": "no", "faith": "no part", "past": "yes", "gives": false, "woman": true, "hooks": ["Ghosts", "Mothers"], "critics": 21, "cinemascore": "C+", "budget": 50.0, "source": "https://en.wikipedia.org/wiki/The_Ring_Two"},
+    {"title": "The Conjuring 2", "about": "The demon hunters go to London to help a single mother and her children.", "rewards": "Faith, and a husband who goes back for a girl everyone calls a liar.", "pays": "The demon is named and sent away.", "win": "beaten", "cause": "supernatural", "lives": "yes", "sin": "no", "faith": "helps", "past": "no", "gives": false, "woman": true, "hooks": ["Demons", "True claims"], "critics": 80, "cinemascore": "A-", "budget": 40.0, "source": "https://en.wikipedia.org/wiki/The_Conjuring_2"},
+    {"title": "Halloween H20", "about": "The girl who got away is a headmistress with a drink problem and a son.", "rewards": "Turning around to face him.", "pays": "She takes his head off with an ax.", "win": "beaten", "cause": "human", "lives": "yes", "sin": "no", "faith": "no part", "past": "yes", "gives": false, "woman": true, "hooks": ["Slasher", "Mothers"], "critics": 54, "cinemascore": "B-", "budget": 17.0, "source": "https://en.wikipedia.org/wiki/Halloween_H20:_20_Years_Later"},
+    {"title": "The Exorcism of Emily Rose", "about": "A priest is tried for the death of a girl he believed was possessed.", "rewards": "Belief that is given a fair hearing. The lawyer who doubts comes to wonder.", "pays": "He is found guilty and let go. The girl chose to suffer.", "win": "still out there", "cause": "supernatural", "lives": "no", "sin": "no", "faith": "fails", "past": "no", "gives": true, "woman": false, "hooks": ["Demons", "Courtroom"], "critics": 46, "cinemascore": "B", "budget": 19.0, "source": "https://en.wikipedia.org/wiki/The_Exorcism_of_Emily_Rose"},
+    {"title": "Nope", "about": "A brother and sister who train horses try to film the thing in the sky.", "rewards": "Respect for wild things, and not staring.", "pays": "A showman who tried to tame it is eaten with his whole audience.", "win": "beaten", "cause": "animal or alien", "lives": "yes", "sin": "yes", "faith": "no part", "past": "no", "gives": false, "woman": true, "hooks": ["Aliens", "Show business"], "critics": 83, "cinemascore": "B", "budget": 68.0, "source": "https://en.wikipedia.org/wiki/Nope_(film)"},
+    {"title": "A Nightmare on Elm Street 3", "about": "Teenagers in a hospital learn to fight the killer in their dreams together.", "rewards": "Working as a team.", "pays": "Nancy, her father and several of the patients die. Holy water and a proper grave stop the killer for now.", "win": "beaten", "cause": "supernatural", "lives": "no", "sin": "no", "faith": "helps", "past": "yes", "gives": true, "woman": false, "hooks": ["Slasher", "Dreams"], "critics": 68, "budget": 4.5, "source": "https://en.wikipedia.org/wiki/A_Nightmare_on_Elm_Street_3:_Dream_Warriors"},
+    {"title": "Annabelle: Creation", "about": "A doll maker who lost his daughter takes in orphans.", "rewards": "A friend who won't leave her behind.", "pays": "The couple who asked for their girl back and got something else.", "win": "still out there", "cause": "supernatural", "lives": "yes", "sin": "yes", "faith": "helps", "past": "yes", "gives": false, "woman": false, "hooks": ["Demons", "Dolls"], "critics": 71, "cinemascore": "B", "budget": 15.0, "source": "https://en.wikipedia.org/wiki/Annabelle:_Creation"},
+    {"title": "Damien: Omen II", "about": "The devil's boy is twelve now and finds out who he is.", "rewards": "Nothing. He cries once, then accepts it.", "pays": "Everyone who learns the truth, and the uncle and aunt who raised him.", "win": "wins", "cause": "supernatural", "lives": "no", "sin": "no", "faith": "fails", "past": "no", "gives": false, "woman": false, "hooks": ["Devil", "Children"], "critics": 50, "budget": 6.8, "source": "https://en.wikipedia.org/wiki/Damien_%E2%80%93_Omen_II"},
+    {"title": "Five Nights at Freddy's 2", "about": "A little girl misses her robot friends and sets off a worse one.", "rewards": "Going back for your sister.", "pays": "The guard loses his trust in the woman who helped him, and she is taken over.", "win": "still out there", "cause": "supernatural", "lives": "yes", "sin": "yes", "faith": "no part", "past": "yes", "gives": false, "woman": false, "hooks": ["Robots", "Children"], "critics": 17, "cinemascore": "B", "budget": 36.0, "source": "https://en.wikipedia.org/wiki/Five_Nights_at_Freddy%27s_2_(film)"},
+    {"title": "Cloverfield", "about": "A going-away party in New York is cut short by a giant creature.", "rewards": "Going back for the girl you love.", "pays": "Most of the friends who go with him, and in the end the two of them.", "win": "still out there", "cause": "animal or alien", "lives": "no", "sin": "no", "faith": "no part", "past": "no", "gives": false, "woman": false, "hooks": ["Monsters", "Found footage"], "critics": 78, "cinemascore": "C", "budget": 25.0, "source": "https://en.wikipedia.org/wiki/Cloverfield"},
+    {"title": "Poltergeist II: The Other Side", "about": "The ghosts follow the family to their grandmother's house.", "rewards": "A family holding on to each other.", "pays": "The preacher who led his flock to death is driven back.", "win": "beaten", "cause": "supernatural", "lives": "yes", "sin": "no", "faith": "helps", "past": "yes", "gives": false, "woman": false, "hooks": ["Haunted house", "Family"], "critics": 20, "cinemascore": "B-", "budget": 19.0, "source": "https://en.wikipedia.org/wiki/Poltergeist_II:_The_Other_Side"},
+    {"title": "Psycho II", "about": "The motel killer comes out after 22 years and tries to be well.", "rewards": "Nothing. He tries, and they won't let him.", "pays": "The people who drive him mad again. He kills the woman who says she is his real mother.", "win": "wins", "cause": "human", "lives": "no", "sin": "yes", "faith": "no part", "past": "yes", "gives": false, "woman": false, "hooks": ["Murder", "Sequel"], "critics": 67, "budget": 5.0, "source": "https://en.wikipedia.org/wiki/Psycho_II_(film)"},
+    {"title": "An American Werewolf in London", "about": "Two students on the moors are attacked, and one of them lives.", "rewards": "Nothing. His dead friend begs him to end it.", "pays": "He kills people he never meant to and is shot. Love doesn't save him.", "win": "beaten", "cause": "supernatural", "lives": "no", "sin": "no", "faith": "no part", "past": "no", "gives": false, "woman": false, "hooks": ["Werewolves", "Jokes"], "critics": 81, "budget": 5.8, "oscars": "1", "source": "https://en.wikipedia.org/wiki/An_American_Werewolf_in_London"},
+    {"title": "The Fly", "about": "A scientist mixes himself up with a fly.", "rewards": "Love and pity, to the last.", "pays": "He rots, becomes cruel, and asks her to shoot him.", "win": "beaten", "cause": "science or greed", "lives": "yes", "sin": "yes", "faith": "no part", "past": "no", "gives": false, "woman": true, "hooks": ["Science gone wrong", "Romance"], "critics": 83, "cinemascore": "B", "budget": 9.0, "oscars": "1", "source": "https://en.wikipedia.org/wiki/The_Fly_(1986_film)"},
+    {"title": "Scream 7", "about": "The woman who has survived it all has a daughter who is next.", "rewards": "A mother and daughter who fight side by side.", "pays": "The neighbor who admired her too much is shot by both of them.", "win": "beaten", "cause": "human", "lives": "yes", "sin": "no", "faith": "no part", "past": "yes", "gives": false, "woman": true, "hooks": ["Slasher", "Mothers"], "critics": 29, "cinemascore": "B-", "budget": 45.0, "source": "https://en.wikipedia.org/wiki/Scream_7"},
+    {"title": "Invasion of the Body Snatchers", "about": "People in San Francisco are being replaced by copies with no feelings.", "rewards": "Nothing. Staying awake isn't enough.", "pays": "Everyone, in the end even him.", "win": "wins", "cause": "animal or alien", "lives": "no", "sin": "no", "faith": "no part", "past": "no", "gives": false, "woman": false, "hooks": ["Aliens", "Fear"], "critics": 93, "budget": 3.5, "source": "https://en.wikipedia.org/wiki/Invasion_of_the_Body_Snatchers_(1978_film)"},
+    {"title": "Paranormal Activity 2", "about": "A family puts cameras up after what looks like a burglary.", "rewards": "Nothing. He saves his wife by passing the curse to her sister.", "pays": "He pays for that with his life, and the baby is taken.", "win": "wins", "cause": "supernatural", "lives": "no", "sin": "yes", "faith": "helps", "past": "yes", "gives": false, "woman": false, "hooks": ["Demons", "Found footage"], "critics": 58, "cinemascore": "B", "budget": 3.0, "source": "https://en.wikipedia.org/wiki/Paranormal_Activity_2"},
+    {"title": "Don't Breathe", "about": "Three young thieves break into a blind man's house.", "rewards": "Nerve. The thief we root for keeps the money.", "pays": "The other two. The blind man has a prisoner of his own.", "win": "still out there", "cause": "human", "lives": "yes", "sin": "yes", "faith": "no part", "past": "yes", "gives": false, "woman": true, "hooks": ["Thieves", "Trapped"], "critics": 88, "cinemascore": "B+", "budget": 9.9, "source": "https://en.wikipedia.org/wiki/Don%27t_Breathe"},
+    {"title": "Insidious: Chapter 2", "about": "A father has come home from the dead, but it isn't him.", "rewards": "A son who goes in after his father.", "pays": "The mother who twisted her child into a killer is beaten.", "win": "beaten", "cause": "supernatural", "lives": "yes", "sin": "no", "faith": "no part", "past": "yes", "gives": false, "woman": true, "hooks": ["Ghosts", "Family"], "critics": 38, "cinemascore": "B+", "budget": 5.0, "source": "https://en.wikipedia.org/wiki/Insidious:_Chapter_2"}
+  ]
+}

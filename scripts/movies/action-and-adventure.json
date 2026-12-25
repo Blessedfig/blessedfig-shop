@@ -1,0 +1,642 @@
+{
+  "slug": "action-and-adventure",
+  "name": "Action and adventure",
+  "eras": [
+    [
+      "Before 1980",
+      0,
+      1979
+    ],
+    [
+      "1980s and 1990s",
+      1980,
+      1999
+    ],
+    [
+      "2000s",
+      2000,
+      2009
+    ],
+    [
+      "2010 on",
+      2010,
+      9999
+    ]
+  ],
+  "answers": {
+    "villain": {
+      "killed by the hero": "Killed by the hero's side",
+      "dies another way": "Dies another way",
+      "beaten alive": "Beaten or gets away, still alive",
+      "spared or won over": "Spared, healed or won over",
+      "none": "There is no real villain"
+    },
+    "kills": {
+      "many": "Yes, many",
+      "a few": "Yes, a few",
+      "one or two": "Yes, one or two",
+      "no": "No"
+    },
+    "law": {
+      "proved right": "Yes, and is proved right",
+      "no": "No"
+    },
+    "why": {
+      "strangers": "To save strangers",
+      "own people": "For their own people",
+      "orders": "It is the job",
+      "revenge": "Revenge or clearing their name",
+      "gain": "Winning, money or curiosity"
+    },
+    "amends": {
+      "owned": "Owned up to",
+      "paid": "Paid for, not owned up to",
+      "let off": "Let off",
+      "none": "None to speak of"
+    }
+  },
+  "facts": [
+    [
+      "The villain",
+      "villain"
+    ],
+    [
+      "Does the hero kill?",
+      "kills"
+    ],
+    [
+      "Breaks the law or orders",
+      "law"
+    ],
+    [
+      "Why they fight",
+      "why"
+    ],
+    [
+      "Hero's worst wrong",
+      "amends"
+    ]
+  ],
+  "measures": [
+    [
+      "The villain is killed by the hero's side",
+      {
+        "villain": [
+          "killed by the hero"
+        ]
+      }
+    ],
+    [
+      "The villain is spared, healed or won over",
+      {
+        "villain": [
+          "spared or won over"
+        ]
+      }
+    ],
+    [
+      "The hero kills many people",
+      {
+        "kills": [
+          "many"
+        ]
+      }
+    ],
+    [
+      "The hero breaks the law or orders and is proved right",
+      {
+        "law": [
+          "proved right"
+        ]
+      }
+    ],
+    [
+      "The hero fights to save strangers",
+      {
+        "why": [
+          "strangers"
+        ]
+      }
+    ],
+    [
+      "The hero gives up life or happiness for others",
+      {
+        "gives": [
+          true
+        ]
+      }
+    ],
+    [
+      "Someone the hero loves dies",
+      {
+        "loss": [
+          true
+        ]
+      }
+    ]
+  ],
+  "stories": [
+    [
+      "The villain is killed by the hero's side",
+      {
+        "villain": [
+          "killed by the hero"
+        ]
+      }
+    ],
+    [
+      "The villain is spared, healed or won over",
+      {
+        "villain": [
+          "spared or won over"
+        ]
+      }
+    ],
+    [
+      "There is no real villain",
+      {
+        "villain": [
+          "none"
+        ]
+      }
+    ],
+    [
+      "The hero kills nobody",
+      {
+        "kills": [
+          "no"
+        ]
+      }
+    ],
+    [
+      "The hero breaks the law or orders and is proved right",
+      {
+        "law": [
+          "proved right"
+        ]
+      }
+    ],
+    [
+      "The hero follows the rules",
+      {
+        "law": [
+          "no"
+        ]
+      }
+    ],
+    [
+      "The hero fights to save strangers",
+      {
+        "why": [
+          "strangers"
+        ]
+      }
+    ],
+    [
+      "The hero wants revenge",
+      {
+        "why": [
+          "revenge"
+        ]
+      }
+    ],
+    [
+      "The hero gives up life or happiness for others",
+      {
+        "gives": [
+          true
+        ]
+      }
+    ],
+    [
+      "A wrong is owned up to",
+      {
+        "amends": [
+          "owned"
+        ]
+      }
+    ],
+    [
+      "A wrong is let off",
+      {
+        "amends": [
+          "let off"
+        ]
+      }
+    ]
+  ],
+  "numbers": {
+    "n_o": {
+      "years": [
+        0,
+        1979
+      ]
+    },
+    "n_m": {
+      "years": [
+        1980,
+        1999
+      ]
+    },
+    "n_z": {
+      "years": [
+        2000,
+        2009
+      ]
+    },
+    "n_n": {
+      "years": [
+        2010,
+        9999
+      ]
+    },
+    "kill_m": {
+      "villain": [
+        "killed by the hero"
+      ],
+      "years": [
+        1980,
+        1999
+      ]
+    },
+    "kill_n": {
+      "villain": [
+        "killed by the hero"
+      ],
+      "years": [
+        2010,
+        9999
+      ]
+    },
+    "spare": {
+      "villain": [
+        "spared or won over"
+      ]
+    },
+    "spare_o": {
+      "villain": [
+        "spared or won over"
+      ],
+      "years": [
+        0,
+        1999
+      ]
+    },
+    "spare_n": {
+      "villain": [
+        "spared or won over"
+      ],
+      "years": [
+        2010,
+        9999
+      ]
+    },
+    "law": {
+      "law": [
+        "proved right"
+      ]
+    },
+    "law_o": {
+      "law": [
+        "proved right"
+      ],
+      "years": [
+        0,
+        1979
+      ]
+    },
+    "law_n": {
+      "law": [
+        "proved right"
+      ],
+      "years": [
+        2010,
+        9999
+      ]
+    },
+    "many": {
+      "kills": [
+        "many"
+      ]
+    },
+    "nokill": {
+      "kills": [
+        "no"
+      ]
+    },
+    "many_n": {
+      "kills": [
+        "many"
+      ],
+      "years": [
+        2010,
+        9999
+      ]
+    },
+    "str": {
+      "why": [
+        "strangers"
+      ]
+    },
+    "own": {
+      "why": [
+        "own people"
+      ]
+    },
+    "rev": {
+      "why": [
+        "revenge"
+      ]
+    },
+    "gain": {
+      "why": [
+        "gain"
+      ]
+    },
+    "gives_o": {
+      "gives": [
+        true
+      ],
+      "years": [
+        0,
+        1999
+      ]
+    },
+    "gives_n": {
+      "gives": [
+        true
+      ],
+      "years": [
+        2000,
+        9999
+      ]
+    },
+    "n_20": {
+      "years": [
+        0,
+        1999
+      ]
+    },
+    "n_21": {
+      "years": [
+        2000,
+        9999
+      ]
+    },
+    "own_o": {
+      "amends": [
+        "owned"
+      ],
+      "years": [
+        0,
+        1999
+      ]
+    },
+    "own_n": {
+      "amends": [
+        "owned"
+      ],
+      "years": [
+        2000,
+        9999
+      ]
+    }
+  },
+  "findings": [
+    [
+      "Heroes have started sparing the villain",
+      "In the 1980s and 1990s, the hero's side killed the villain in {kill_m} of {n_m} films. Since 2010 it is {kill_n} of {n_n}. The villain is spared, healed or won over in {spare_n} films since 2010 and {spare_o} before 2000."
+    ],
+    [
+      "Rule breakers get proved right more often",
+      "The hero breaks the law or disobeys orders, and the film proves them right, in {law} films. It was {law_o} of {n_o} before 1980 and is {law_n} of {n_n} since 2010. We did not count the heroes a film proves wrong."
+    ],
+    [
+      "The body count is still high",
+      "The hero kills many people in {many} films, {many_n} of them since 2010. In {nokill} the hero kills nobody. Alien armies and monsters are counted."
+    ],
+    [
+      "Most fight for other people",
+      "{str} heroes fight to save strangers and {own} fight for their own people. Only {rev} are out for revenge or to clear their name."
+    ],
+    [
+      "Newer heroes give up more",
+      "The hero gives up their life or happiness for others in {gives_n} of the {n_21} films since 2000, up from {gives_o} of the {n_20} before."
+    ],
+    [
+      "Newer heroes own up more",
+      "Since 2000 the hero admits a wrong and puts it right in {own_n} of {n_21} films. Before that it was {own_o} of {n_20}."
+    ]
+  ],
+  "chart": [
+    ["Ben-Hur", 1959, 74.4, null, 107.8],
+    ["Avengers: Endgame", 2019, 898.5, 2942.7, 95.3],
+    ["Raiders of the Lost Ark", 1981, 225.7, 367.5, 88.5],
+    ["Spider-Man: Brand New Day", 2026, 968.0, 2540.5],
+    ["Spider-Man: No Way Home", 2021, 814.8, 1921.2],
+    ["The Avengers", 2012, 623.4, 1515.1, 76.9],
+    ["Black Panther", 2018, 700.1, 1334.2, 76.3],
+    ["The Dark Knight", 2008, 536.6, 1010.1, 74.5],
+    ["Avengers: Infinity War", 2018, 678.8, 2048.2, 72.4],
+    ["Spider-Man", 2002, 405.9, 823.9, 70.6],
+    ["Top Gun: Maverick", 2022, 718.7, 1452.2],
+    ["Around the World in 80 Days", 1956, null, null, 68.0],
+    ["Pirates of the Caribbean: Dead Man's Chest", 2006, 423.3, 1064.5, 64.6],
+    ["Batman", 1989, 251.2, 411.3, 63.0],
+    ["Thunderball", 1965, null, null, 62.8],
+    ["The Towering Inferno", 1974, null, null, 61.4],
+    ["Spider-Man 2", 2004, 375.8, 797.0, 60.2],
+    ["The Dark Knight Rises", 2012, 448.1, 1082.2, 57.6],
+    ["Superman", 1978, null, null, 57.4],
+    ["Deadpool & Wolverine", 2024, 636.7, 1338.1],
+    ["The Odyssey", 2026, 629.8, 1812.7],
+    ["The Poseidon Adventure", 1972, null, null, 54.9],
+    ["Twister", 1996, 245.2, 499.2, 54.7],
+    ["Indiana Jones and the Temple of Doom", 1984, null, null, 53.5],
+    ["Avengers: Age of Ultron", 2015, 459.0, 1395.3, 53.4],
+    ["Goldfinger", 1964, null, null, 52.8],
+    ["Swiss Family Robinson", 1960, null, null, 52.1],
+    ["Pirates of the Caribbean: The Curse of the Black Pearl", 2003, 305.4, 654.3, 50.6],
+    ["Indiana Jones and the Last Crusade", 1989, null, null, 49.4],
+    ["Lawrence of Arabia", 1962, null, null, 49.3],
+    ["Spider-Man 3", 2007, 338.0, 896.3, 48.9],
+    ["Iron Man 3", 2013, 409.0, 1214.6, 48.8],
+    ["Top Gun", 1986, null, null, 48.0],
+    ["Captain Marvel", 2019, 426.8, 1129.6, 47.4],
+    ["Captain America: Civil War", 2016, 408.1, 1151.9, 46.8],
+    ["Wonder Woman", 2017, 412.6, 823.0, 46.1],
+    ["Pirates of the Caribbean: At World's End", 2007, 309.4, 959.7, 45.0],
+    ["Iron Man", 2008, 318.6, 584.9, 44.4],
+    ["Indiana Jones and the Kingdom of the Crystal Skull", 2008, 317.1, 786.6, 44.2],
+    ["Guardians of the Galaxy Vol. 2", 2017, 389.8, 869.1, 43.6],
+    ["Spider-Man: Far from Home", 2019, 391.4, 1137.1, 43.3],
+    ["Black Panther: Wakanda Forever", 2022, 453.8, 859.2],
+    ["Rambo: First Blood Part II", 1985, null, null, 42.4],
+    ["Deadpool", 2016, 363.1, 781.9, 42.3],
+    ["Batman Forever", 1995, null, null, 42.3],
+    ["Cast Away", 2000, 233.6, 427.2, 41.9],
+    ["Spartacus", 1960, 30, null, 41.8],
+    ["Guardians of the Galaxy", 2014, 333.7, 770.9, 41.2],
+    ["Furious 7", 2015, 353.0, 1510.1, 41.0],
+    ["Earthquake", 1974, null, null, 40.9],
+    ["Mission: Impossible", 1996, null, null, 40.9],
+    ["Mission: Impossible 2", 2000, 215.4, 549.6, 40.0],
+    ["Iron Man 2", 2010, 312.4, 621.2, 39.7],
+    ["Robin Hood: Prince of Thieves", 1991, null, null, 39.3],
+    ["Batman Returns", 1992, null, null, 39.2],
+    ["Doctor Strange in the Multiverse of Madness", 2022, 411.3, 955.8],
+    ["Superman II", 1981, null, null, 38.9],
+    ["The Guns of Navarone", 1961, null, null, 38.5],
+    ["Batman v Superman: Dawn of Justice", 2016, 330.4, 874.4, 38.3],
+    ["Suicide Squad", 2016, 325.1, 749.2, 38.2],
+    ["Skyfall", 2012, 304.4, 1110.5, 37.8],
+    ["Air Force One", 1997, null, null, 37.7],
+    ["Spider-Man: Homecoming", 2017, 334.6, 883.8, 37.4],
+    ["Aquaman", 2018, 335.1, 1148.9, 37.2],
+    ["Lethal Weapon 2", 1989, null, null, 37.1],
+    ["You Only Live Twice", 1967, 43.1, 111.6],
+    ["X-Men: The Last Stand", 2006, 234.4, 459.3, 35.8],
+    ["The Mummy Returns", 2001, 202.9, 435.9, 35.7],
+    ["X2: X-Men United", 2003, 214.9, 406.3, 35.6],
+    ["Man of Steel", 2013, 291.0, 668.0, 35.3],
+    ["The Batman", 2022, 369.6, 772.5],
+    ["True Lies", 1994, null, null, 35.0],
+    ["Lethal Weapon 3", 1992, null, null, 34.9],
+    ["Gladiator", 2000, null, null, 34.8],
+    ["Deadpool 2", 2018, 324.6, 786.4, 34.7],
+    ["Thor: Ragnarok", 2017, 315.1, 850.5, 34.3],
+    ["The Perfect Storm", 2000, 182.6, 328.7, 33.9],
+    ["King Kong", 2005, 218.1, 556.9, 33.8],
+    ["The Amazing Spider-Man", 2012, 262.7, 758.6, 33.7],
+    ["Guardians of the Galaxy Vol. 3", 2023, 359.0, 845.6],
+    ["Thor: Love and Thunder", 2022, 343.3, 760.9],
+    ["Batman Begins", 2005, 205.3, 356.8, 32.2],
+    ["Hancock", 2008, 227.9, 624.2, 31.7],
+    ["Superman (2025)", 2025, 354.2, 618.7],
+    ["Captain America: The Winter Soldier", 2014, 259.7, 714.4, 31.2],
+    ["National Treasure: Book of Secrets", 2007, 220.0, 457.3, 31.2],
+    ["300", 2007, 210.6, 454.2, 30.6],
+    ["The Mummy", 1999, 157.4, 418.4, 30.6],
+    ["Superman Returns", 2006, null, null, 30.5],
+    ["Pirates of the Caribbean: On Stranger Tides", 2011, 241.1, 1045.7, 29.9],
+    ["X-Men", 2000, null, null, 29.2],
+    ["Mr. & Mrs. Smith", 2005, null, null, 29.1],
+    ["Fast & Furious 6", 2013, 238.7, 789.3, 28.5],
+    ["X-Men: Days of Future Past", 2014, 233.9, 747.9, 28.1],
+    ["Moonraker", 1979, 70.3, 210.3],
+    ["National Treasure", 2004, null, null, 27.7],
+    ["Die Another Day", 2002, null, null, 27.6],
+    ["Tomorrow Never Dies", 1997, null, null, 26.9],
+    ["Sherlock Holmes", 2009, null, null, 26.9],
+    ["Diamonds Are Forever", 1971, 43.8, 116.0],
+    ["Doctor Strange", 2016, 232.6, 676.3, 26.5],
+    ["Fast Five", 2011, 209.8, 626.0],
+    ["From Russia with Love", 1964, 24.8, 78.9],
+    ["Mission: Impossible - Ghost Protocol", 2011, 209.4, 694.7],
+    ["The Fantastic Four: First Steps", 2025, 274.3, 521.9],
+    ["Twisters", 2024, 267.8, 372.3],
+    ["Romancing the Stone", 1984, 76.6]
+  ],
+  "films": [
+    {"title": "Ben-Hur", "about": "A Jewish prince betrayed into slavery comes back for revenge.", "rewards": "Forgiveness. Winning the race doesn't heal him, mercy does.", "pays": "The friend who betrayed him is trampled and dies still hating.", "villain": "dies another way", "kills": "one or two", "law": "proved right", "why": "revenge", "amends": "owned", "gives": false, "loss": false, "hooks": ["Bible", "Spectacle"], "critics": 88, "budget": 15.2, "oscars": "11", "source": "https://en.wikipedia.org/wiki/Ben-Hur_(1959_film)"},
+    {"title": "Avengers: Endgame", "about": "The heroes who lost go back in time to undo it.", "rewards": "Giving your life. Two of them do.", "pays": "The villain and his army turn to dust. Early on, a beaten man is beheaded and it doesn't help.", "villain": "killed by the hero", "kills": "many", "law": "no", "why": "strangers", "amends": "owned", "gives": true, "loss": true, "hooks": ["Superheroes", "Time travel"], "critics": 94, "cinemascore": "A+", "budget": 356.0, "source": "https://en.wikipedia.org/wiki/Avengers:_Endgame"},
+    {"title": "Raiders of the Lost Ark", "about": "A professor races the Nazis to a holy chest from the Bible.", "rewards": "Knowing when to shut your eyes.", "pays": "The Nazis open it and are burned up by what is inside.", "villain": "dies another way", "kills": "many", "law": "no", "why": "orders", "amends": "let off", "gives": false, "loss": false, "hooks": ["Treasure", "Nazis"], "critics": 94, "cinemascore": "A+", "budget": 20.0, "oscars": "5", "source": "https://en.wikipedia.org/wiki/Raiders_of_the_Lost_Ark"},
+    {"title": "Spider-Man: Brand New Day", "about": "Forgotten by everyone he knew, Peter Parker fights on alone while someone takes over people's minds.", "rewards": "Asking for help, and mercy for an enemy who is looking for her sister.", "pays": "The girl with the powers is stopped and forgiven, and leaves town. The government man who held her sister vanishes.", "villain": "spared or won over", "kills": "no", "law": "proved right", "why": "strangers", "amends": "owned", "gives": true, "loss": false, "hooks": ["Superheroes", "Sequel"], "critics": 90, "cinemascore": "A", "budget": 225.0, "source": "https://en.wikipedia.org/wiki/Spider-Man:_Brand_New_Day"},
+    {"title": "Spider-Man: No Way Home", "about": "A boy's secret is out, and a spell to fix it brings enemies from other worlds.", "rewards": "Curing your enemies instead of sending them home to die.", "pays": "His aunt is killed for his mercy. He makes the world forget him to put it right.", "villain": "spared or won over", "kills": "no", "law": "proved right", "why": "strangers", "amends": "owned", "gives": true, "loss": true, "hooks": ["Superheroes", "Second chances"], "critics": 93, "cinemascore": "A+", "budget": 200.0, "source": "https://en.wikipedia.org/wiki/Spider-Man:_No_Way_Home"},
+    {"title": "The Avengers", "about": "Six heroes who can't get along have to save New York.", "rewards": "Putting the team before your pride.", "pays": "The villain is led home in chains. A friend dies, and it pulls them together.", "villain": "beaten alive", "kills": "many", "law": "proved right", "why": "strangers", "amends": "none", "gives": true, "loss": true, "hooks": ["Superheroes", "Teamwork"], "critics": 91, "cinemascore": "A+", "crowd": "60% male", "budget": 220.0, "source": "https://en.wikipedia.org/wiki/The_Avengers_(2012_film)"},
+    {"title": "Black Panther", "about": "A new king has to face a cousin who was left behind and wants his throne.", "rewards": "Sharing what you have. The king admits that his enemy had a point.", "pays": "The cousin dies by the king's blade, refusing to live in a cell.", "villain": "killed by the hero", "kills": "one or two", "law": "no", "why": "own people", "amends": "owned", "gives": false, "loss": true, "hooks": ["Superheroes", "Family feud"], "critics": 96, "cinemascore": "A+", "budget": 200.0, "oscars": "3", "source": "https://en.wikipedia.org/wiki/Black_Panther_(film)"},
+    {"title": "The Dark Knight", "about": "Batman faces a man who only wants to prove that everyone is rotten.", "rewards": "People on two ferries who refuse to kill each other.", "pays": "The woman he loves dies and a good man goes bad. Batman takes the blame for murders he didn't do.", "villain": "beaten alive", "kills": "one or two", "law": "proved right", "why": "strangers", "amends": "owned", "gives": true, "loss": true, "hooks": ["Superheroes", "Crime"], "critics": 94, "cinemascore": "A", "crowd": "52% male", "budget": 185.0, "oscars": "2", "source": "https://en.wikipedia.org/wiki/The_Dark_Knight"},
+    {"title": "Avengers: Infinity War", "about": "The heroes try to stop a giant who wants to wipe out half of all life.", "rewards": "Nothing. They won't trade lives, and they lose.", "pays": "Half of everybody. The villain gets what he wants and gives up his daughter for it.", "villain": "none", "kills": "many", "law": "proved right", "why": "strangers", "amends": "paid", "gives": true, "loss": true, "hooks": ["Superheroes", "Sad ending"], "critics": 85, "cinemascore": "A", "budget": 325.0, "source": "https://en.wikipedia.org/wiki/Avengers:_Infinity_War"},
+    {"title": "Spider-Man", "about": "A shy student gets powers and lets a thief go, who then kills his uncle.", "rewards": "Responsibility. He gives up the girl to keep her safe.", "pays": "The villain dies on his own weapon. He asks for mercy while aiming at Peter's back.", "villain": "dies another way", "kills": "no", "law": "no", "why": "strangers", "amends": "owned", "gives": true, "loss": true, "hooks": ["Superheroes", "Growing up"], "critics": 90, "cinemascore": "A-", "budget": 139.0, "source": "https://en.wikipedia.org/wiki/Spider-Man_(2002_film)"},
+    {"title": "Top Gun: Maverick", "about": "An old pilot who never follows orders trains young ones for a near hopeless mission.", "rewards": "Going back for each other.", "pays": "Nobody on his side. The enemy is never named.", "villain": "none", "kills": "a few", "law": "proved right", "why": "own people", "amends": "owned", "gives": true, "loss": true, "hooks": ["Flying", "Sequel"], "critics": 96, "cinemascore": "A+", "budget": 170.0, "oscars": "1", "source": "https://en.wikipedia.org/wiki/Top_Gun:_Maverick"},
+    {"title": "Around the World in 80 Days", "about": "A very exact Englishman bets that he can circle the globe on time.", "rewards": "Stopping to save a stranger, though it may cost the bet.", "pays": "Nobody. The detective who arrests him by mistake is shown to be a fool.", "villain": "none", "kills": "a few", "law": "no", "why": "gain", "amends": "none", "gives": false, "loss": false, "hooks": ["Journey", "Funny"], "critics": 72, "budget": 6.0, "oscars": "5", "source": "https://en.wikipedia.org/wiki/Around_the_World_in_80_Days_(1956_film)"},
+    {"title": "Pirates of the Caribbean: Dead Man's Chest", "about": "A pirate captain owes his soul and looks for someone to pay instead.", "rewards": "Coming back to help, a little too late.", "pays": "He is tricked onto a sinking ship by the woman he taught to lie.", "villain": "none", "kills": "a few", "law": "proved right", "why": "gain", "amends": "paid", "gives": false, "loss": false, "hooks": ["Pirates", "Betrayal"], "critics": 53, "cinemascore": "A-", "budget": 225.0, "oscars": "1", "source": "https://en.wikipedia.org/wiki/Pirates_of_the_Caribbean:_Dead_Man%27s_Chest"},
+    {"title": "Batman", "about": "A rich man in a mask fights the grinning criminal who killed his parents.", "rewards": "Fear used on the side of good.", "pays": "The Joker falls to his death, tied to a statue by Batman.", "villain": "killed by the hero", "kills": "a few", "law": "proved right", "why": "strangers", "amends": "none", "gives": false, "loss": true, "hooks": ["Superheroes", "Revenge"], "critics": 77, "cinemascore": "A", "budget": 48.0, "oscars": "1", "source": "https://en.wikipedia.org/wiki/Batman_(1989_film)"},
+    {"title": "Thunderball", "about": "James Bond looks for two stolen atom bombs in the Bahamas.", "rewards": "Nerve and charm. He blackmails a nurse into bed and the film smiles at it.", "pays": "The villain is speared by the mistress whose brother he killed.", "villain": "killed by the hero", "kills": "many", "law": "no", "why": "orders", "amends": "let off", "gives": false, "loss": false, "hooks": ["Spies", "Sea"], "critics": 85, "budget": 9.0, "oscars": "1", "source": "https://en.wikipedia.org/wiki/Thunderball_(film)"},
+    {"title": "The Towering Inferno", "about": "The tallest building in the world burns on its opening night.", "rewards": "Firemen and builders who go back in.", "pays": "The man who cut corners on the wiring pushes ahead of others and dies. So do many who did nothing.", "villain": "dies another way", "kills": "no", "law": "no", "why": "strangers", "amends": "none", "gives": false, "loss": false, "hooks": ["Disaster", "Greed"], "critics": 69, "budget": 14.0, "oscars": "3", "source": "https://en.wikipedia.org/wiki/The_Towering_Inferno"},
+    {"title": "Spider-Man 2", "about": "Peter is so worn out by being a hero that he quits.", "rewards": "Giving up your own dreams for what is right. A crowd of strangers protects him.", "pays": "The scientist remembers who he is and drowns his own machine, and himself.", "villain": "spared or won over", "kills": "no", "law": "no", "why": "strangers", "amends": "owned", "gives": true, "loss": false, "hooks": ["Superheroes", "Sacrifice"], "critics": 93, "cinemascore": "A-", "budget": 200.0, "oscars": "1", "source": "https://en.wikipedia.org/wiki/Spider-Man_2"},
+    {"title": "The Dark Knight Rises", "about": "A broken Batman returns when a masked army takes his city.", "rewards": "Ordinary police and a thief who turns back to help.", "pays": "The leaders of the army are killed. The lie from the last film comes out.", "villain": "dies another way", "kills": "one or two", "law": "proved right", "why": "strangers", "amends": "owned", "gives": true, "loss": false, "hooks": ["Superheroes", "Revolt"], "critics": 87, "cinemascore": "A", "budget": 230.0, "source": "https://en.wikipedia.org/wiki/The_Dark_Knight_Rises"},
+    {"title": "Superman", "about": "A boy from a dead planet grows up to protect the Earth.", "rewards": "Honesty and helping, big jobs and small ones.", "pays": "The villain goes to jail. Superman breaks his father's rule to bring back the woman he loves.", "villain": "beaten alive", "kills": "no", "law": "proved right", "why": "strangers", "amends": "none", "gives": false, "loss": true, "hooks": ["Superheroes", "Origin"], "critics": 87, "budget": 55.0, "oscars": "1", "source": "https://en.wikipedia.org/wiki/Superman_(1978_film)"},
+    {"title": "Deadpool & Wolverine", "about": "A rude hired killer needs the worst version of another hero to save his world.", "rewards": "Friends, and a second try at being good.", "pays": "The villain is torn apart by the machine she wanted to use. An official is arrested.", "villain": "killed by the hero", "kills": "many", "law": "proved right", "why": "own people", "amends": "owned", "gives": true, "loss": false, "hooks": ["Superheroes", "Rude humor"], "critics": 77, "cinemascore": "A", "budget": 447.0, "source": "https://en.wikipedia.org/wiki/Deadpool_%26_Wolverine"},
+    {"title": "The Odyssey", "about": "A king takes ten years to get home from war to a house full of men who want his wife and his throne.", "rewards": "Endurance and cunning. He hands the throne to his son.", "pays": "His crew are lost and many of the suitors die. The rest give up and are spared.", "villain": "killed by the hero", "kills": "many", "law": "no", "why": "own people", "amends": "owned", "gives": true, "loss": true, "hooks": ["Myth", "Journey"], "critics": 94, "cinemascore": "A", "budget": 250.0, "source": "https://en.wikipedia.org/wiki/The_Odyssey_(2026_film)"},
+    {"title": "The Poseidon Adventure", "about": "A few passengers climb up through a ship that has turned upside down.", "rewards": "Doing something instead of waiting. The preacher gives his life for the rest.", "pays": "Everyone who stayed put, and several who didn't.", "villain": "none", "kills": "no", "law": "proved right", "why": "strangers", "amends": "none", "gives": true, "loss": true, "hooks": ["Disaster", "Sea"], "critics": 82, "budget": 4.7, "oscars": "2", "source": "https://en.wikipedia.org/wiki/The_Poseidon_Adventure_(1972_film)"},
+    {"title": "Twister", "about": "Scientists who are about to divorce chase tornadoes with an invention.", "rewards": "Loving the work more than the money.", "pays": "A rival with rich backers ignores a warning and is killed.", "villain": "dies another way", "kills": "no", "law": "no", "why": "strangers", "amends": "none", "gives": false, "loss": true, "hooks": ["Disaster", "Weather"], "critics": 68, "cinemascore": "A-", "budget": 90.0, "source": "https://en.wikipedia.org/wiki/Twister_(1996_film)"},
+    {"title": "Indiana Jones and the Temple of Doom", "about": "Indiana Jones looks for a stolen stone and finds children kept as slaves.", "rewards": "Giving the treasure back to the village.", "pays": "The cult leader falls to crocodiles. Critics called its picture of India insulting.", "villain": "killed by the hero", "kills": "many", "law": "no", "why": "strangers", "amends": "none", "gives": false, "loss": false, "hooks": ["Treasure", "Rescue"], "critics": 77, "budget": 28.0, "oscars": "1", "source": "https://en.wikipedia.org/wiki/Indiana_Jones_and_the_Temple_of_Doom"},
+    {"title": "Avengers: Age of Ultron", "about": "A machine built to keep the peace decides that people are the problem.", "rewards": "Getting every last person out before you win.", "pays": "The inventor made the monster and mostly gets away with it. A young man dies saving a child.", "villain": "killed by the hero", "kills": "many", "law": "proved right", "why": "strangers", "amends": "let off", "gives": true, "loss": true, "hooks": ["Superheroes", "Machines"], "critics": 75, "cinemascore": "A", "crowd": "59% male", "budget": 365.0, "source": "https://en.wikipedia.org/wiki/Avengers:_Age_of_Ultron"},
+    {"title": "Goldfinger", "about": "James Bond finds out why a rich man wants to get inside Fort Knox.", "rewards": "Cool under pressure. He forces a kiss on a woman and she changes sides.", "pays": "The villain is sucked out of a plane window.", "villain": "killed by the hero", "kills": "a few", "law": "no", "why": "orders", "amends": "let off", "gives": false, "loss": false, "hooks": ["Spies", "Gold"], "critics": 99, "budget": 3.0, "oscars": "1", "source": "https://en.wikipedia.org/wiki/Goldfinger_(film)"},
+    {"title": "Swiss Family Robinson", "about": "A shipwrecked family builds a home on an island and fights off pirates.", "rewards": "Working together and making do.", "pays": "The pirates are held off by traps, then destroyed by a friendly ship's cannons.", "villain": "killed by the hero", "kills": "a few", "law": "no", "why": "own people", "amends": "none", "gives": false, "loss": false, "hooks": ["Survival", "Family"], "critics": 84, "budget": 5.0, "source": "https://en.wikipedia.org/wiki/Swiss_Family_Robinson_(1960_film)"},
+    {"title": "Pirates of the Caribbean: The Curse of the Black Pearl", "about": "A blacksmith needs a pirate's help to save the governor's daughter.", "rewards": "A good man can be a pirate. Rules bend for friends.", "pays": "The cursed captain is shot the moment he can die.", "villain": "killed by the hero", "kills": "a few", "law": "proved right", "why": "own people", "amends": "none", "gives": false, "loss": false, "hooks": ["Pirates", "Curse"], "critics": 79, "cinemascore": "A", "budget": 140.0, "source": "https://en.wikipedia.org/wiki/Pirates_of_the_Caribbean:_The_Curse_of_the_Black_Pearl"},
+    {"title": "Indiana Jones and the Last Crusade", "about": "Indiana Jones looks for his father and for the cup of Christ.", "rewards": "Letting go of the prize to take your father's hand.", "pays": "The greedy man drinks from the wrong cup, a golden one, and crumbles to dust.", "villain": "dies another way", "kills": "many", "law": "no", "why": "own people", "amends": "none", "gives": false, "loss": false, "hooks": ["Treasure", "Father and son"], "critics": 84, "cinemascore": "A", "budget": 48.0, "oscars": "1", "source": "https://en.wikipedia.org/wiki/Indiana_Jones_and_the_Last_Crusade"},
+    {"title": "Lawrence of Arabia", "about": "A British officer leads an Arab revolt and starts to believe his own legend.", "rewards": "Daring. It takes him to victory and past himself.", "pays": "He learns that he likes killing. The politicians divide up what he won.", "villain": "none", "kills": "many", "law": "proved right", "why": "strangers", "amends": "paid", "gives": false, "loss": true, "hooks": ["War", "True story"], "critics": 93, "budget": 15.0, "oscars": "7", "source": "https://en.wikipedia.org/wiki/Lawrence_of_Arabia_(film)"},
+    {"title": "Spider-Man 3", "about": "A strange black suit makes Peter proud and cruel.", "rewards": "Forgiveness. He forgives the man who killed his uncle.", "pays": "His best friend dies saving him. One enemy drifts away on the wind, another won't let go and dies.", "villain": "killed by the hero", "kills": "one or two", "law": "no", "why": "own people", "amends": "owned", "gives": false, "loss": true, "hooks": ["Superheroes", "Forgiveness"], "critics": 62, "cinemascore": "B+", "budget": 258.0, "source": "https://en.wikipedia.org/wiki/Spider-Man_3"},
+    {"title": "Iron Man 3", "about": "A shaken Tony Stark loses his house and his armor and has to think again.", "rewards": "Being clever without the suit. He blows them all up for her.", "pays": "A man he once snubbed becomes his enemy and is killed.", "villain": "killed by the hero", "kills": "many", "law": "no", "why": "own people", "amends": "owned", "gives": false, "loss": false, "hooks": ["Superheroes", "Christmas"], "critics": 79, "cinemascore": "A", "crowd": "61% male", "budget": 200.0, "source": "https://en.wikipedia.org/wiki/Iron_Man_3"},
+    {"title": "Top Gun", "about": "A cocky pilot competes to be the best at flying school.", "rewards": "Learning not to leave your partner.", "pays": "His best friend dies in an accident that he blames himself for.", "villain": "none", "kills": "a few", "law": "proved right", "why": "gain", "amends": "owned", "gives": false, "loss": true, "hooks": ["Flying", "Rivals"], "critics": 58, "cinemascore": "A", "budget": 15.0, "oscars": "1", "source": "https://en.wikipedia.org/wiki/Top_Gun"},
+    {"title": "Captain Marvel", "about": "A soldier in an alien war finds out who she was, and that she is on the wrong side.", "rewards": "Changing sides when you learn the truth.", "pays": "The man who lied to her is sent home beaten. She won't play his game.", "villain": "beaten alive", "kills": "many", "law": "proved right", "why": "strangers", "amends": "owned", "gives": false, "loss": true, "hooks": ["Superheroes", "Origin"], "critics": 79, "cinemascore": "A", "crowd": "61% male", "budget": 152.0, "source": "https://en.wikipedia.org/wiki/Captain_Marvel_(film)"},
+    {"title": "Captain America: Civil War", "about": "The heroes split over whether they should answer to governments.", "rewards": "Loyalty to a friend. The other king puts revenge down.", "pays": "The friendship. The man who set it up is stopped from killing himself and jailed.", "villain": "beaten alive", "kills": "no", "law": "proved right", "why": "own people", "amends": "owned", "gives": true, "loss": true, "hooks": ["Superheroes", "Divided friends"], "critics": 90, "cinemascore": "A", "budget": 250.0, "source": "https://en.wikipedia.org/wiki/Captain_America:_Civil_War"},
+    {"title": "Wonder Woman", "about": "A princess raised to fight leaves her island to end the First World War.", "rewards": "Believing in people even though they don't deserve it.", "pays": "The god of war is destroyed. The man she loves blows himself up to save thousands.", "villain": "killed by the hero", "kills": "many", "law": "proved right", "why": "strangers", "amends": "none", "gives": true, "loss": true, "hooks": ["Superheroes", "War"], "critics": 93, "cinemascore": "A", "budget": 149.0, "source": "https://en.wikipedia.org/wiki/Wonder_Woman_(2017_film)"},
+    {"title": "Pirates of the Caribbean: At World's End", "about": "The pirates of the world band together against a trading company.", "rewards": "Freedom. A pirate gives up living forever to save a friend.", "pays": "The company's man goes down with his ship, too stunned to move.", "villain": "killed by the hero", "kills": "many", "law": "proved right", "why": "own people", "amends": "owned", "gives": true, "loss": true, "hooks": ["Pirates", "Rebels"], "critics": 43, "cinemascore": "A-", "budget": 300.0, "source": "https://en.wikipedia.org/wiki/Pirates_of_the_Caribbean:_At_World%27s_End"},
+    {"title": "Iron Man", "about": "A weapons maker is kidnapped with his own bombs and decides to stop selling them.", "rewards": "Changing your life when you see what you have done.", "pays": "His partner, who sold to both sides, falls into a reactor.", "villain": "killed by the hero", "kills": "many", "law": "proved right", "why": "strangers", "amends": "owned", "gives": false, "loss": true, "hooks": ["Superheroes", "Origin"], "critics": 94, "cinemascore": "A", "budget": 150.0, "source": "https://en.wikipedia.org/wiki/Iron_Man_(2008_film)"},
+    {"title": "Indiana Jones and the Kingdom of the Crystal Skull", "about": "An older Indiana Jones follows a skull to a lost city and finds a son.", "rewards": "Family over treasure.", "pays": "The Soviet agent asks to know everything, and it burns her up.", "villain": "dies another way", "kills": "a few", "law": "no", "why": "own people", "amends": "owned", "gives": false, "loss": false, "hooks": ["Treasure", "Aliens"], "critics": 77, "cinemascore": "B", "budget": 185.0, "source": "https://en.wikipedia.org/wiki/Indiana_Jones_and_the_Kingdom_of_the_Crystal_Skull"},
+    {"title": "Guardians of the Galaxy Vol. 2", "about": "A space outlaw meets his father, who is a living planet.", "rewards": "The man who raised you over the one who made you.", "pays": "The father is destroyed. The foster father dies saving him.", "villain": "killed by the hero", "kills": "many", "law": "proved right", "why": "own people", "amends": "owned", "gives": true, "loss": true, "hooks": ["Superheroes", "Family"], "critics": 85, "cinemascore": "A", "budget": 200.0, "source": "https://en.wikipedia.org/wiki/Guardians_of_the_Galaxy_Vol._2"},
+    {"title": "Spider-Man: Far from Home", "about": "A tired young hero hands his power to a man who turns out to be a fraud.", "rewards": "Trusting your own sense again.", "pays": "The fraud is shot by his own machine. His last trick ruins the boy's name.", "villain": "dies another way", "kills": "no", "law": "no", "why": "strangers", "amends": "owned", "gives": false, "loss": false, "hooks": ["Superheroes", "Lies"], "critics": 91, "cinemascore": "A", "budget": 160.0, "source": "https://en.wikipedia.org/wiki/Spider-Man:_Far_From_Home"},
+    {"title": "Black Panther: Wakanda Forever", "about": "A country loses its king and is attacked from the sea.", "rewards": "Mercy. She has her enemy at her feet and offers peace.", "pays": "Her mother drowns saving a girl.", "villain": "spared or won over", "kills": "a few", "law": "no", "why": "revenge", "amends": "owned", "gives": false, "loss": true, "hooks": ["Superheroes", "Grief"], "critics": 84, "cinemascore": "A", "budget": 250.0, "oscars": "1", "source": "https://en.wikipedia.org/wiki/Black_Panther:_Wakanda_Forever"},
+    {"title": "Rambo: First Blood Part II", "about": "A soldier is sent back to Vietnam to look for prisoners and is left there.", "rewards": "One man doing what the government won't.", "pays": "Dozens of soldiers. The official who left him gets a scare and keeps his job.", "villain": "killed by the hero", "kills": "many", "law": "proved right", "why": "own people", "amends": "none", "gives": false, "loss": true, "hooks": ["War", "Revenge"], "critics": 33, "budget": 25.5, "source": "https://en.wikipedia.org/wiki/Rambo:_First_Blood_Part_II"},
+    {"title": "Deadpool", "about": "A man made ugly by an experiment hunts the one who did it.", "rewards": "Getting even. He is told that heroes show mercy and shoots anyway.", "pays": "The man who hurt him is shot dead.", "villain": "killed by the hero", "kills": "many", "law": "proved right", "why": "revenge", "amends": "owned", "gives": false, "loss": false, "hooks": ["Superheroes", "Rude humor"], "critics": 85, "cinemascore": "A", "crowd": "62% male", "budget": 58.0, "source": "https://en.wikipedia.org/wiki/Deadpool_(film)"},
+    {"title": "Batman Forever", "about": "Batman takes in an orphan who wants to kill the man who killed his family.", "rewards": "Letting go of revenge. The boy tries to save him.", "pays": "Two-Face falls to his death through a trick. The Riddler loses his mind.", "villain": "killed by the hero", "kills": "one or two", "law": "proved right", "why": "strangers", "amends": "none", "gives": false, "loss": false, "hooks": ["Superheroes", "Orphans"], "critics": 41, "cinemascore": "A-", "budget": 100.0, "source": "https://en.wikipedia.org/wiki/Batman_Forever"},
+    {"title": "Cast Away", "about": "A delivery man obsessed with time is alone on an island for four years.", "rewards": "Staying alive when there is no reason to.", "pays": "He comes home to find the woman he loves has married.", "villain": "none", "kills": "no", "law": "no", "why": "own people", "amends": "none", "gives": true, "loss": false, "hooks": ["Survival", "Adventure"], "critics": 88, "cinemascore": "B", "budget": 90.0, "source": "https://en.wikipedia.org/wiki/Cast_Away"},
+    {"title": "Spartacus", "about": "A slave leads an army against Rome.", "rewards": "Freedom, and the friends who all say they are him.", "pays": "He and thousands are crucified. His son is born free.", "villain": "none", "kills": "many", "law": "proved right", "why": "own people", "amends": "none", "gives": true, "loss": true, "hooks": ["Rebels", "Spectacle"], "critics": 90, "budget": 12.0, "oscars": "4", "source": "https://en.wikipedia.org/wiki/Spartacus_(film)"},
+    {"title": "Guardians of the Galaxy", "about": "Five thieves and killers become friends and save a planet.", "rewards": "Outsiders who choose to care. The prison record is wiped clean.", "pays": "The fanatic is destroyed when they hold hands. One friend gives his life and grows back.", "villain": "killed by the hero", "kills": "many", "law": "proved right", "why": "strangers", "amends": "owned", "gives": true, "loss": true, "hooks": ["Superheroes", "Found family"], "critics": 91, "cinemascore": "A", "crowd": "56% male", "budget": 196.0, "source": "https://en.wikipedia.org/wiki/Guardians_of_the_Galaxy_(film)"},
+    {"title": "Furious 7", "about": "A crew of street racers is hunted by the brother of a man they beat.", "rewards": "Family above everything.", "pays": "The hunter goes to prison. The film says goodbye to a friend who died in real life.", "villain": "beaten alive", "kills": "a few", "law": "proved right", "why": "own people", "amends": "none", "gives": false, "loss": true, "hooks": ["Cars", "Family"], "critics": 81, "cinemascore": "A", "budget": 250.0, "source": "https://en.wikipedia.org/wiki/Furious_7"},
+    {"title": "Earthquake", "about": "Los Angeles is torn apart, and its people with it.", "rewards": "A tired policeman who keeps working.", "pays": "A husband about to leave his wife goes back for her, and both drown.", "villain": "none", "kills": "one or two", "law": "no", "why": "strangers", "amends": "paid", "gives": true, "loss": true, "hooks": ["Disaster", "City life"], "critics": 41, "budget": 6.7, "oscars": "1", "source": "https://en.wikipedia.org/wiki/Earthquake_(1974_film)"},
+    {"title": "Mission: Impossible", "about": "A spy is blamed when his whole team is killed.", "rewards": "Out-thinking everybody. He breaks into the government to clear his name.", "pays": "His old boss was behind it and dies in a crash.", "villain": "killed by the hero", "kills": "one or two", "law": "proved right", "why": "revenge", "amends": "none", "gives": false, "loss": true, "hooks": ["Spies", "Betrayal"], "critics": 65, "cinemascore": "B+", "budget": 80.0, "source": "https://en.wikipedia.org/wiki/Mission:_Impossible_(film)"},
+    {"title": "Mission: Impossible 2", "about": "A spy sends the woman he has just fallen for back to a dangerous man.", "rewards": "Her nerve. She takes the poison so that no one else can.", "pays": "The villain is shot after a long fight.", "villain": "killed by the hero", "kills": "many", "law": "no", "why": "orders", "amends": "none", "gives": false, "loss": false, "hooks": ["Spies", "Romance"], "critics": 58, "cinemascore": "B", "budget": 123.0, "source": "https://en.wikipedia.org/wiki/Mission:_Impossible_2"},
+    {"title": "Iron Man 2", "about": "Tony Stark is dying, drinking, and won't share his armor.", "rewards": "Letting a friend help.", "pays": "A man with a grudge against his father blows himself up. A crooked businessman is arrested.", "villain": "dies another way", "kills": "no", "law": "proved right", "why": "strangers", "amends": "owned", "gives": false, "loss": false, "hooks": ["Superheroes", "Sequel"], "critics": 72, "cinemascore": "A", "budget": 170.0, "source": "https://en.wikipedia.org/wiki/Iron_Man_2"},
+    {"title": "Robin Hood: Prince of Thieves", "about": "A nobleman back from the Crusades robs the rich who stole his land.", "rewards": "Standing with poor people against a cruel sheriff.", "pays": "The sheriff is killed. A bitter half-brother is forgiven.", "villain": "killed by the hero", "kills": "many", "law": "proved right", "why": "own people", "amends": "owned", "gives": false, "loss": true, "hooks": ["Outlaws", "Period"], "critics": 52, "cinemascore": "A", "budget": 54.0, "source": "https://en.wikipedia.org/wiki/Robin_Hood:_Prince_of_Thieves"},
+    {"title": "Batman Returns", "about": "Batman faces a man thrown away as a baby and a woman pushed out of a window.", "rewards": "Nothing much. He asks her to come home, and she can't.", "pays": "The crooked businessman is killed by the woman he wronged. The outcast dies in the sewer.", "villain": "dies another way", "kills": "a few", "law": "proved right", "why": "strangers", "amends": "none", "gives": false, "loss": false, "hooks": ["Superheroes", "Outcasts"], "critics": 81, "cinemascore": "B", "budget": 55.0, "source": "https://en.wikipedia.org/wiki/Batman_Returns"},
+    {"title": "Doctor Strange in the Multiverse of Madness", "about": "A wizard protects a girl from a grieving mother who wants her power.", "rewards": "Trusting the girl instead of taking control.", "pays": "The mother sees her children fear her, and brings the temple down on herself.", "villain": "dies another way", "kills": "one or two", "law": "proved right", "why": "strangers", "amends": "paid", "gives": false, "loss": false, "hooks": ["Superheroes", "Horror"], "critics": 73, "cinemascore": "B+", "source": "https://en.wikipedia.org/wiki/Doctor_Strange_in_the_Multiverse_of_Madness"},
+    {"title": "Superman II", "about": "Superman gives up his powers for love just as three killers land on Earth.", "rewards": "Duty over your own happiness.", "pays": "The three lose their powers and fall. He wipes her memory without asking.", "villain": "killed by the hero", "kills": "one or two", "law": "no", "why": "strangers", "amends": "owned", "gives": true, "loss": false, "hooks": ["Superheroes", "Romance"], "critics": 89, "budget": 54.0, "source": "https://en.wikipedia.org/wiki/Superman_II"},
+    {"title": "The Guns of Navarone", "about": "A small team has to blow up two giant guns on a Greek island.", "rewards": "Doing a hard job, and lying to a wounded friend to do it.", "pays": "A traitor among them is shot by one of her own.", "villain": "none", "kills": "many", "law": "no", "why": "orders", "amends": "let off", "gives": false, "loss": true, "hooks": ["War", "Mission"], "critics": 92, "budget": 6.0, "oscars": "1", "source": "https://en.wikipedia.org/wiki/The_Guns_of_Navarone_(film)"},
+    {"title": "Batman v Superman: Dawn of Justice", "about": "One hero decides that the other is too dangerous to live.", "rewards": "Seeing that your enemy has a mother too.", "pays": "Superman dies killing a monster. The rich man who made it goes to jail.", "villain": "beaten alive", "kills": "many", "law": "proved right", "why": "strangers", "amends": "owned", "gives": true, "loss": false, "hooks": ["Superheroes", "Rivals"], "critics": 28, "cinemascore": "B", "source": "https://en.wikipedia.org/wiki/Batman_v_Superman:_Dawn_of_Justice"},
+    {"title": "Suicide Squad", "about": "Jailed killers are forced to work for the government.", "rewards": "Bad people who look after each other.", "pays": "The witch is destroyed. The woman who runs the program murders her own staff and is left in charge.", "villain": "killed by the hero", "kills": "many", "law": "proved right", "why": "orders", "amends": "let off", "gives": true, "loss": true, "hooks": ["Superheroes", "Criminals"], "critics": 26, "cinemascore": "B+", "crowd": "76% under 35", "budget": 175.0, "oscars": "1", "source": "https://en.wikipedia.org/wiki/Suicide_Squad_(2016_film)"},
+    {"title": "Skyfall", "about": "Someone with a grudge is killing the agents of James Bond's boss.", "rewards": "Loyalty to the woman whose order once got him shot.", "pays": "She dies in his arms. The killer, whom she had abandoned, gets a knife in the back.", "villain": "killed by the hero", "kills": "many", "law": "proved right", "why": "own people", "amends": "none", "gives": false, "loss": true, "hooks": ["Spies", "Revenge"], "critics": 92, "cinemascore": "A", "oscars": "2", "source": "https://en.wikipedia.org/wiki/Skyfall"},
+    {"title": "Air Force One", "about": "Hijackers take the President's plane, and he fights back himself.", "rewards": "A leader who does what he asks of others, until it is his own family.", "pays": "The hijackers are killed. A traitor is left behind on the plane.", "villain": "killed by the hero", "kills": "a few", "law": "proved right", "why": "own people", "amends": "none", "gives": false, "loss": true, "hooks": ["Presidents", "Hijack"], "critics": 78, "cinemascore": "A", "budget": 85.0, "source": "https://en.wikipedia.org/wiki/Air_Force_One_(film)"},
+    {"title": "Spider-Man: Homecoming", "about": "A fifteen-year-old wants to join the big heroes and finds a thief near home.", "rewards": "Small good deeds. He pulls his enemy out of a fire.", "pays": "The thief goes to jail and keeps the boy's secret.", "villain": "spared or won over", "kills": "no", "law": "proved right", "why": "strangers", "amends": "owned", "gives": false, "loss": false, "hooks": ["Superheroes", "High school"], "critics": 92, "cinemascore": "A", "budget": 175.0, "source": "https://en.wikipedia.org/wiki/Spider-Man:_Homecoming"},
+    {"title": "Aquaman", "about": "A man of two worlds fights his half-brother for the throne of the sea.", "rewards": "Mercy to a brother. An earlier refusal to show it made an enemy.", "pays": "The brother is beaten and offered a talk.", "villain": "spared or won over", "kills": "many", "law": "proved right", "why": "strangers", "amends": "owned", "gives": false, "loss": false, "hooks": ["Superheroes", "Family feud"], "critics": 66, "cinemascore": "A-", "crowd": "60% male", "source": "https://en.wikipedia.org/wiki/Aquaman_(film)"},
+    {"title": "Lethal Weapon 2", "about": "Two policemen go after smugglers who hide behind diplomatic papers.", "rewards": "Partners who would die for each other.", "pays": "All the smugglers are killed, one of them holding up his papers.", "villain": "killed by the hero", "kills": "many", "law": "proved right", "why": "revenge", "amends": "none", "gives": false, "loss": true, "hooks": ["Police", "Partners"], "critics": 82, "budget": 30.0, "source": "https://en.wikipedia.org/wiki/Lethal_Weapon_2"},
+    {"title": "You Only Live Twice", "about": "James Bond fakes his death and goes to Japan to stop a war in space.", "rewards": "Nerve. He marries for cover and sleeps with nearly everyone.", "pays": "The villain gets away. His helpers are fed to the fish.", "villain": "beaten alive", "kills": "many", "law": "no", "why": "orders", "amends": "none", "gives": false, "loss": true, "hooks": ["Spies", "Space race"], "critics": 73, "budget": 9.5, "source": "https://en.wikipedia.org/wiki/You_Only_Live_Twice_(film)"},
+    {"title": "X-Men: The Last Stand", "about": "A cure for mutants splits them into those who want it and those who will fight it.", "rewards": "Doing the unbearable. He kills the woman he loves to stop her.", "pays": "Two teachers die. The enemy leader is made ordinary by the cure.", "villain": "beaten alive", "kills": "many", "law": "no", "why": "strangers", "amends": "none", "gives": true, "loss": true, "hooks": ["Superheroes", "Prejudice"], "critics": 56, "cinemascore": "A-", "budget": 210.0, "source": "https://en.wikipedia.org/wiki/X-Men:_The_Last_Stand"},
+    {"title": "The Mummy Returns", "about": "An explorer's son is taken by people who want to raise the dead.", "rewards": "A wife who runs back into danger for her husband.", "pays": "The mummy's great love leaves him to die, and he lets himself fall.", "villain": "dies another way", "kills": "many", "law": "no", "why": "own people", "amends": "none", "gives": false, "loss": true, "hooks": ["Curse", "Family"], "critics": 46, "cinemascore": "A-", "budget": 98.0, "source": "https://en.wikipedia.org/wiki/The_Mummy_Returns"},
+    {"title": "X2: X-Men United", "about": "The mutants have to work with their enemy to stop a soldier who wants them all dead.", "rewards": "Working with someone you don't trust. She gives her life for the team.", "pays": "The soldier is left to drown. One of the young ones changes sides.", "villain": "dies another way", "kills": "many", "law": "proved right", "why": "own people", "amends": "none", "gives": true, "loss": true, "hooks": ["Superheroes", "Prejudice"], "critics": 85, "cinemascore": "A", "budget": 110.0, "source": "https://en.wikipedia.org/wiki/X2_(film)"},
+    {"title": "Man of Steel", "about": "A man hiding his powers has to choose between his old people and his new ones.", "rewards": "Protecting people who fear you.", "pays": "He breaks the last enemy's neck to save a family, and screams. A city lies in ruins.", "villain": "killed by the hero", "kills": "one or two", "law": "no", "why": "strangers", "amends": "none", "gives": false, "loss": true, "hooks": ["Superheroes", "Origin"], "critics": 56, "cinemascore": "A-", "source": "https://en.wikipedia.org/wiki/Man_of_Steel_(film)"},
+    {"title": "The Batman", "about": "A young Batman follows a killer who is exposing the city's crooks.", "rewards": "Hope over revenge. He hears a thug use his own words and changes.", "pays": "A crime boss is shot. The killer goes to prison.", "villain": "beaten alive", "kills": "no", "law": "proved right", "why": "revenge", "amends": "owned", "gives": false, "loss": false, "hooks": ["Superheroes", "Detective"], "critics": 85, "cinemascore": "A-", "crowd": "65% male", "budget": 185.0, "source": "https://en.wikipedia.org/wiki/The_Batman_(film)"},
+    {"title": "True Lies", "about": "A spy's wife thinks he sells computers and is bored to tears.", "rewards": "Working together at last. He tricks and frightens her first and is never sorry.", "pays": "The terrorists are killed. Arab American groups protested how they were shown.", "villain": "killed by the hero", "kills": "many", "law": "proved right", "why": "orders", "amends": "let off", "gives": false, "loss": false, "hooks": ["Spies", "Marriage"], "critics": 77, "cinemascore": "A", "budget": 100.0, "source": "https://en.wikipedia.org/wiki/True_Lies"},
+    {"title": "Lethal Weapon 3", "about": "Two policemen go after a former officer who sells guns.", "rewards": "Friends and a new love who fights as well as he does.", "pays": "The crooked officer is burned and shot. A policeman kills his son's friend and grieves.", "villain": "killed by the hero", "kills": "many", "law": "proved right", "why": "orders", "amends": "owned", "gives": false, "loss": false, "hooks": ["Police", "Partners"], "critics": 61, "budget": 35.0, "source": "https://en.wikipedia.org/wiki/Lethal_Weapon_3"},
+    {"title": "Gladiator", "about": "A general whose family was murdered comes to Rome as a slave who fights.", "rewards": "Honor, and keeping a promise to a dead emperor.", "pays": "He kills the new emperor in the arena and dies there himself.", "villain": "killed by the hero", "kills": "many", "law": "proved right", "why": "revenge", "amends": "none", "gives": true, "loss": true, "hooks": ["Rome", "Revenge"], "critics": 80, "cinemascore": "A", "budget": 103.0, "oscars": "5", "source": "https://en.wikipedia.org/wiki/Gladiator_(2000_film)"},
+    {"title": "Deadpool 2", "about": "A hired killer who has lost his girl tries to save an angry boy.", "rewards": "Not giving up on a child who could go bad.", "pays": "The man who tortured the boy is run over by a taxi, for laughs.", "villain": "spared or won over", "kills": "many", "law": "proved right", "why": "strangers", "amends": "owned", "gives": true, "loss": true, "hooks": ["Superheroes", "Rude humor"], "critics": 83, "cinemascore": "A", "crowd": "59% male", "budget": 110.0, "source": "https://en.wikipedia.org/wiki/Deadpool_2"},
+    {"title": "Thor: Ragnarok", "about": "Two brothers have to save their home from a sister their father kept secret.", "rewards": "A people is more than a place. They let their home burn.", "pays": "The sister is destroyed with it. The father's crimes come out.", "villain": "dies another way", "kills": "many", "law": "no", "why": "own people", "amends": "none", "gives": false, "loss": true, "hooks": ["Superheroes", "Funny"], "critics": 93, "cinemascore": "A", "source": "https://en.wikipedia.org/wiki/Thor:_Ragnarok"},
+    {"title": "The Perfect Storm", "about": "A fishing crew chances one more catch before a huge storm.", "rewards": "Courage, but the sea doesn't care.", "pays": "All six fishermen drown, and one of the rescuers.", "villain": "none", "kills": "no", "law": "no", "why": "gain", "amends": "paid", "gives": false, "loss": true, "hooks": ["Sea", "True story"], "critics": 47, "cinemascore": "B+", "budget": 120.0, "source": "https://en.wikipedia.org/wiki/The_Perfect_Storm_(film)"},
+    {"title": "King Kong", "about": "A film crew brings a giant ape back to New York.", "rewards": "Kindness between an actress and an animal.", "pays": "The ape is shot down. The man who sold him is ruined, and many of the crew die.", "villain": "none", "kills": "no", "law": "no", "why": "own people", "amends": "paid", "gives": false, "loss": true, "hooks": ["Monsters", "Tragic love"], "critics": 84, "cinemascore": "A-", "budget": 207.0, "oscars": "3", "source": "https://en.wikipedia.org/wiki/King_Kong_(2005_film)"},
+    {"title": "The Amazing Spider-Man", "about": "A boy looks for his parents' secret and finds a scientist who turns into a lizard.", "rewards": "Owning up. He helps cure what he helped cause.", "pays": "The scientist saves him and goes to jail. The girl's father dies.", "villain": "spared or won over", "kills": "no", "law": "proved right", "why": "strangers", "amends": "owned", "gives": false, "loss": true, "hooks": ["Superheroes", "Origin"], "critics": 71, "cinemascore": "A-", "budget": 230.0, "source": "https://en.wikipedia.org/wiki/The_Amazing_Spider-Man_(film)"},
+    {"title": "Guardians of the Galaxy Vol. 3", "about": "The team tries to save a friend who was cut up as a baby by a scientist.", "rewards": "Mercy, even for the man who made you. They save the animals too.", "pays": "The scientist is beaten and pulled out alive.", "villain": "spared or won over", "kills": "many", "law": "proved right", "why": "own people", "amends": "none", "gives": false, "loss": true, "hooks": ["Superheroes", "Animals"], "critics": 82, "cinemascore": "A", "source": "https://en.wikipedia.org/wiki/Guardians_of_the_Galaxy_Vol._3"},
+    {"title": "Thor: Love and Thunder", "about": "A father who lost his child starts killing the gods.", "rewards": "Choosing love over winning. The hero sits down and talks.", "pays": "She uses up her life to help him. The killer dies and leaves him a daughter to raise.", "villain": "spared or won over", "kills": "many", "law": "proved right", "why": "own people", "amends": "none", "gives": false, "loss": true, "hooks": ["Superheroes", "Illness"], "critics": 64, "cinemascore": "B+", "source": "https://en.wikipedia.org/wiki/Thor:_Love_and_Thunder"},
+    {"title": "Batman Begins", "about": "A man who saw his parents shot trains to fight crime without killing.", "rewards": "Justice over revenge. It is what you do that counts.", "pays": "He won't kill his old teacher but won't save him either.", "villain": "dies another way", "kills": "one or two", "law": "proved right", "why": "strangers", "amends": "owned", "gives": true, "loss": true, "hooks": ["Superheroes", "Origin"], "critics": 85, "cinemascore": "A", "source": "https://en.wikipedia.org/wiki/Batman_Begins"},
+    {"title": "Hancock", "about": "A hero who drinks and breaks things is taught manners.", "rewards": "Saying sorry and serving his time.", "pays": "He leaves the woman he belongs with so that both can live.", "villain": "killed by the hero", "kills": "a few", "law": "no", "why": "strangers", "amends": "owned", "gives": true, "loss": false, "hooks": ["Superheroes", "Drinking"], "critics": 42, "cinemascore": "B+", "budget": 150.0, "source": "https://en.wikipedia.org/wiki/Hancock_(film)"},
+    {"title": "Superman (2025)", "about": "Superman stops a war without asking, and a jealous rich man turns people against him.", "rewards": "Kindness. He learns that it wasn't his parents' plan that made him good.", "pays": "The rich man goes to jail. Another hero kills the dictator.", "villain": "beaten alive", "kills": "no", "law": "proved right", "why": "strangers", "amends": "none", "gives": false, "loss": false, "hooks": ["Superheroes", "Politics"], "critics": 83, "cinemascore": "A-", "budget": 225.0, "source": "https://en.wikipedia.org/wiki/Superman_(2025_film)"},
+    {"title": "Captain America: The Winter Soldier", "about": "A soldier finds that his own side has been taken over from inside.", "rewards": "Telling the truth. He won't fight his old friend.", "pays": "The traitor is shot. The agency is brought down along with him.", "villain": "killed by the hero", "kills": "many", "law": "proved right", "why": "strangers", "amends": "none", "gives": true, "loss": false, "hooks": ["Superheroes", "Spies"], "critics": 90, "cinemascore": "A", "source": "https://en.wikipedia.org/wiki/Captain_America:_The_Winter_Soldier"},
+    {"title": "National Treasure: Book of Secrets", "about": "A treasure hunter kidnaps the President to clear his family's name.", "rewards": "Family honor. The kidnapping is forgiven.", "pays": "The rival gives his life and is given a share of the credit.", "villain": "dies another way", "kills": "no", "law": "proved right", "why": "own people", "amends": "let off", "gives": false, "loss": false, "hooks": ["Treasure", "History"], "critics": 35, "cinemascore": "A-", "budget": 130.0, "source": "https://en.wikipedia.org/wiki/National_Treasure:_Book_of_Secrets"},
+    {"title": "300", "about": "Three hundred Spartans hold a narrow pass against a huge army.", "rewards": "Dying rather than kneeling.", "pays": "All but one of them die, betrayed by a man they turned away. A traitor at home is killed by the queen.", "villain": "beaten alive", "kills": "many", "law": "proved right", "why": "own people", "amends": "paid", "gives": true, "loss": true, "hooks": ["War", "Ancient Greece"], "critics": 61, "cinemascore": "A-", "budget": 65.0, "source": "https://en.wikipedia.org/wiki/300_(film)"},
+    {"title": "The Mummy", "about": "Treasure hunters wake up a priest who was buried alive.", "rewards": "Coming back for each other.", "pays": "The priest is made human and stabbed. Greedy helpers are eaten or locked in.", "villain": "killed by the hero", "kills": "many", "law": "no", "why": "own people", "amends": "owned", "gives": false, "loss": false, "hooks": ["Curse", "Treasure"], "critics": 64, "cinemascore": "B", "budget": 80.0, "source": "https://en.wikipedia.org/wiki/The_Mummy_(1999_film)"},
+    {"title": "Superman Returns", "about": "Superman comes back after five years to find that she has a child and has moved on.", "rewards": "Lifting what would kill you to save others.", "pays": "The villain ends up on a desert island. Superman had left without a goodbye, and she is with another man.", "villain": "beaten alive", "kills": "no", "law": "no", "why": "strangers", "amends": "owned", "gives": true, "loss": false, "hooks": ["Superheroes", "Fatherhood"], "critics": 72, "cinemascore": "B+", "budget": 204.0, "source": "https://en.wikipedia.org/wiki/Superman_Returns"},
+    {"title": "Pirates of the Caribbean: On Stranger Tides", "about": "Three crews race to the Fountain of Youth.", "rewards": "Not wanting to live forever.", "pays": "Blackbeard loses his life to save his daughter's, by a trick.", "villain": "killed by the hero", "kills": "a few", "law": "proved right", "why": "gain", "amends": "let off", "gives": false, "loss": false, "hooks": ["Pirates", "Magic"], "critics": 32, "cinemascore": "B+", "budget": 379.0, "source": "https://en.wikipedia.org/wiki/Pirates_of_the_Caribbean:_On_Stranger_Tides"},
+    {"title": "X-Men", "about": "People born with powers are feared, and two old friends disagree on what to do about it.", "rewards": "A home for outsiders. He nearly dies to save a girl.", "pays": "The enemy leader is held in a plastic cell and still visited by his friend.", "villain": "beaten alive", "kills": "no", "law": "no", "why": "strangers", "amends": "none", "gives": true, "loss": false, "hooks": ["Superheroes", "Prejudice"], "critics": 82, "cinemascore": "A-", "budget": 75.0, "source": "https://en.wikipedia.org/wiki/X-Men_(film)"},
+    {"title": "Mr. & Mrs. Smith", "about": "A bored couple find out that they are both hired killers, and each other's target.", "rewards": "Honesty. Fighting side by side saves the marriage.", "pays": "The people sent to kill them. Nobody asks about the people they killed for a living.", "villain": "none", "kills": "many", "law": "proved right", "why": "own people", "amends": "owned", "gives": false, "loss": false, "hooks": ["Marriage", "Spies"], "critics": 60, "cinemascore": "B+", "budget": 110.0, "source": "https://en.wikipedia.org/wiki/Mr._%26_Mrs._Smith_(2005_film)"},
+    {"title": "Fast & Furious 6", "about": "A crew of thieves helps a policeman in return for a pardon.", "rewards": "Not turning your back on family.", "pays": "The gang leader is caught. A friend falls to her death.", "villain": "beaten alive", "kills": "a few", "law": "proved right", "why": "own people", "amends": "none", "gives": true, "loss": true, "hooks": ["Cars", "Family"], "critics": 71, "cinemascore": "A", "crowd": "49% female, 32% Latino", "budget": 160.0, "source": "https://en.wikipedia.org/wiki/Fast_%26_Furious_6"},
+    {"title": "X-Men: Days of Future Past", "about": "A man goes back in time to stop a murder that will ruin the future.", "rewards": "Mercy. She puts the gun down and changes everything.", "pays": "The maker of the killing machines goes to jail. The enemy leader flies away.", "villain": "beaten alive", "kills": "no", "law": "proved right", "why": "own people", "amends": "none", "gives": true, "loss": true, "hooks": ["Superheroes", "Time travel"], "critics": 90, "cinemascore": "A", "crowd": "56% male", "budget": 205.0, "source": "https://en.wikipedia.org/wiki/X-Men:_Days_of_Future_Past"},
+    {"title": "Moonraker", "about": "James Bond follows a stolen space shuttle to a man who wants to poison the Earth.", "rewards": "Nerve and gadgets.", "pays": "The villain is pushed out into space. His giant helper changes sides for love.", "villain": "killed by the hero", "kills": "many", "law": "no", "why": "orders", "amends": "let off", "gives": false, "loss": false, "hooks": ["Spies", "Space"], "critics": 59, "budget": 34.0, "source": "https://en.wikipedia.org/wiki/Moonraker_(film)"},
+    {"title": "National Treasure", "about": "A treasure hunter steals the Declaration of Independence so that thieves can't.", "rewards": "Giving the treasure away. He keeps one percent.", "pays": "The thieves are arrested. He isn't.", "villain": "beaten alive", "kills": "no", "law": "proved right", "why": "own people", "amends": "let off", "gives": false, "loss": false, "hooks": ["Treasure", "History"], "critics": 47, "cinemascore": "A-", "budget": 100.0, "source": "https://en.wikipedia.org/wiki/National_Treasure_(film)"},
+    {"title": "Die Another Day", "about": "James Bond is freed from a prison camp and looks for the person who betrayed him.", "rewards": "Trusting himself against orders.", "pays": "The villain goes into a jet engine. The traitor is killed.", "villain": "killed by the hero", "kills": "many", "law": "proved right", "why": "revenge", "amends": "none", "gives": false, "loss": false, "hooks": ["Spies", "Revenge"], "critics": 55, "cinemascore": "A-", "budget": 142.0, "source": "https://en.wikipedia.org/wiki/Die_Another_Day"},
+    {"title": "Tomorrow Never Dies", "about": "A newspaper owner tries to start a war to sell the story.", "rewards": "Working with a rival spy who is as good as he is.", "pays": "The owner is fed to his own drill. An old love is murdered for helping Bond.", "villain": "killed by the hero", "kills": "many", "law": "no", "why": "orders", "amends": "none", "gives": false, "loss": true, "hooks": ["Spies", "News"], "critics": 58, "cinemascore": "A-", "budget": 110.0, "source": "https://en.wikipedia.org/wiki/Tomorrow_Never_Dies"},
+    {"title": "Sherlock Holmes", "about": "A detective hunts a lord who seems to have come back from the dead.", "rewards": "Reason over fear.", "pays": "The lord is caught in chains as he falls and is hanged. Holmes had just refused to let him drop.", "villain": "dies another way", "kills": "no", "law": "proved right", "why": "strangers", "amends": "none", "gives": false, "loss": false, "hooks": ["Detective", "Partners"], "critics": 70, "cinemascore": "B", "budget": 90.0, "source": "https://en.wikipedia.org/wiki/Sherlock_Holmes_(2009_film)"},
+    {"title": "Diamonds Are Forever", "about": "James Bond follows smuggled diamonds to Las Vegas.", "rewards": "Nerve. The film laughs at nearly all of it.", "pays": "The villain's fate is left open. Two killers, drawn as a gay joke, die badly.", "villain": "beaten alive", "kills": "a few", "law": "no", "why": "orders", "amends": "none", "gives": false, "loss": false, "hooks": ["Spies", "Las Vegas"], "critics": 64, "budget": 7.2, "source": "https://en.wikipedia.org/wiki/Diamonds_Are_Forever_(film)"}
+  ]
+}

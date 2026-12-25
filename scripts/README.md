@@ -11,7 +11,8 @@ scripts/build.sh catalog    # books/ (the Book Guide, its map and Explore by ide
 scripts/build.sh manga      # lens corrections and plain-word warnings into the manga guide, then the small first-load copies
 scripts/build.sh topics     # each guide's topics.json (What's in it) from scripts/topics
 scripts/build.sh reorder    # the manga reorder list by tradition (CSV files for the ordering sheet)
-scripts/build.sh all        # classics, school, catalog and manga, in that order
+scripts/build.sh movies     # movies/<genre>.json, for the Movies page, from scripts/movies
+scripts/build.sh all        # all of these but christmas and reorder
 ```
 
 `build.sh` rebuilds data only. The guides' app is hand-written code in `guide-app/`, shared by all three guides, so
@@ -27,6 +28,7 @@ a change there reaches every guide with no build step (see [guide-app/README.md]
 | `map_build.py` | `books/map/map.json`, where every reviewed title sits by worldview, for the scatter plots |
 | `ideas_build.py` | `books/ideas/ideas.json`, every reviewed title under each tradition and philosophy, for Explore by ideology |
 | `topics_build.py` | `topics.json` in every guide, the "What's in it" notes from `topics/` |
+| `movies_build.py` | `movies/<genre>.json`, for the Movies page, from `movies/` ([how films are chosen and marked](movies/README.md)) |
 | `technopuritan.py` | An estimated Techno-Puritan grade for every graded series |
 | `manga_evidence.py` | The evidence for each manga's philosophy tags, from `manga/evidence/`: lists what is missing and checks what is written |
 | `manga_lens_fixes.py` | Per-series lens corrections from `manga/lens_fixes.json` and the evidence, run after the realign merge |
