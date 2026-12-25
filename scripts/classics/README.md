@@ -12,6 +12,7 @@ Christian: "begin an alternative to manga page for the classics. So similar in a
 - Groups: CH = 15 Christian traditions incl. Historically Black Protestant; PR = Mainline progressive Protestant, Reform Jewish, Unitarian Universalist, Secular progressive;
   JW = Orthodox + Conservative Jewish; MU = Muslim; DH = Hindu, Buddhist, Sikh, Shinto; SE = Secular humanist, Atheist, Agnostic, Nothing in particular.
 - Grade what the work says against what the tradition teaches, never the music, art, fame or heritage. A hymn, prayer or service of one faith is graded by its worship: nonreligious frames D (C if it also carries a strong human message), and each of the four SE frames gets its own reason.
+- Every title gives each of the four DH and four SE frames its own row in F, in that tradition's own terms; where a tradition has nothing distinct to say, the reason says so. Don't use the DH or SE group rows for new titles.
 - House rules: neutral words, grade the message (not intensity), quotes under 15 words, no critical-theory framing, evenhanded.
 - Where minds change and the two "Talk about it" questions: `turns.json`, by slug (the fields are section 7 of scripts/codebook/age-rule.md). An entry's own `turns` or `ask` wins. All 292 titles have them.
 - Actions over words (section 6): `actions` in `turns.json`, a short neutral note written only where what people do, and what comes of it, differs from the message or needs explaining beside it (160 titles). All 292 were compared on Dec 22, 2026.
