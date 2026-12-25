@@ -120,7 +120,7 @@ The persecuted oni and their protectors earn sympathy; the Momotarou captains wh
 ## Message delivery
 - Style: Woven in
 - Preachiness: 3
-- Opposing views: Engaged
+- Opposing views: Mixed
 - Evidence: Some Momotarou get reasons (Tsubakiri lost his mentor to a berserk oni child; Osuke and Tsukuyomi are coerced by hostage-taking; Mikado doubts the war), and extremist oni are shown too (Wikipedia; fan wiki). ANN's reviewers note heavy exposition early on.
 - Note: The anti-persecution message rides on plot and backstory rather than speeches; early villains are flat, later arcs complicate both sides.
 

@@ -187,7 +187,7 @@ Japanese source culture: Mandatory school clubs, senpai-kohai roles, traditional
 
 **How each lens is portrayed.** Hedonism, in the form of sexual teasing, is endorsed as the point; naturalism is quietly present in the explained tricks; community grows as the cast does.
 
-**Shifts across the series.** Vol. 1 (ch. 1-15) introduces the pair; vols. 2-3 (ch. 16-46) add the sister and Madara and turn up the fan service (Tiro Finale; Japanese Wikipedia); vols. 3-5 (ch. 32-78) add Saki and Masashi and the summer chapters; vols. 6-8 (ch. 79-128) carry the club to graduation (fan wiki: Sempai later a college student).
+**Shifts across the series.** Vol. 1 (ch. 1-15) introduces the pair and the sister; vols. 2-3 (ch. 16-46) add Madara and turn up the fan service (Tiro Finale; Japanese Wikipedia); vols. 3-5 (ch. 32-78) add Saki and Masashi and the summer chapters; vols. 6-8 (ch. 79-128) carry the club to graduation (fan wiki: Sempai later a college student).
 
 **Discussion questions.**
 1. Why can Sempai do her tricks alone but not with someone watching? Have you felt that?

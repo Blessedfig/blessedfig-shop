@@ -28,7 +28,7 @@ Built from summaries, databases and reviews (From summaries); no pages were read
 | Religious | No religion shapes the plot. A New Year's shrine visit (ch. 134) is seasonal color. TV Tropes says the dead Fuuka's spirit performs with the band at the Budokan, a gentle afterlife image. Faith readers weigh the band's loyalty and Yuu's refusal of a sexual advance against the fan service and the acceptance of a gay character. |
 | Socio-cultural | Social media and celebrity: Yuu's Twitter habit, a leaked photo and a mob of idol fans (ch. 25-30), and Japan's idol and indie-rock industry. Makoto's father rejects his sexuality and pushes him to marry a woman, and the story sides with Makoto (TV Tropes). |
 
-Outlook: Bittersweet — the heroine dies a third of the way in (ch. 36) and her death haunts the rest of the story, but the band she founded reaches the Budokan, Yuu finds love again with Aoi, and the ending is a wedding and a reunion (TV Tropes; Anime-Planet review).
+Outlook: Bittersweet — the heroine dies less than a fifth of the way in (ch. 36) and her death haunts the rest of the story, but the band she founded reaches the Budokan, Yuu finds love again with Aoi, and the ending is a wedding and a reunion (TV Tropes; Anime-Planet review).
 Hope source: F — the way through is the band as a family: friends who keep playing Fuuka's music together carry each other through grief; love between two (L, Yuu and Aoi) is the close second.
 
 ## Content scores

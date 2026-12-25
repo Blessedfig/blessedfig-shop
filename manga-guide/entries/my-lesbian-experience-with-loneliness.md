@@ -170,7 +170,7 @@ Dominant lenses: Expressive individualism, Secular humanism, Existentialism.
 | Order vs freedom | 7 | Kabi must stop living by others' expectations and choose for herself (Anime Corner; imidas). |
 | Civic vs kin | 4 | Family is central but approval-seeking from parents is what she must loosen; strangers (readers) affirm her. |
 | Equality vs hierarchy | 3 | Parental authority is shown as pressure, not something to defer to. |
-| Tradition vs secular-rational | 8 | No religious frame; therapy, reading and self-understanding guide recovery. |
+| Tradition vs secular-rational | 8 | No religious frame; reading and self-understanding guide recovery. |
 | Survival vs self-expression | 7 | Self-expression and quality of life are the goal, but holding a job and earning a living matter too (Wikipedia; Manga Bookshelf). |
 
 Closest clusters: New Netherland; The Left Coast; Protestant Europe

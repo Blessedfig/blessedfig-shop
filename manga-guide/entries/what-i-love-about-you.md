@@ -6,7 +6,7 @@ Built from summaries, databases and reviews (From summaries); no pages were read
 
 | Field | Detail |
 |---|---|
-| Title | What I Love About You. Japanese: フェチップル～僕らの純情な恋～ (Fechippuru: Bokura no Junsui na Koi; "Fetiple," a blend of fetish and couple, "Our Pure Love") (AniList id 106474, confirmed; the gloss of Fechippuru from the AniList review) |
+| Title | What I Love About You. Japanese: フェチップル～僕らの純粋な恋～ (Fechippuru: Bokura no Junsui na Koi; "Fetiple," a blend of fetish and couple, "Our Pure Love") (AniList id 106474, confirmed; the gloss of Fechippuru from the AniList review) |
 | Creators | Zurachi Rurihara (story and art) (AniList; MangaUpdates). No other works or public biography found in sources opened |
 | Origin | Magazine Pocket (Kodansha's manga app), a shōnen web platform. August 25, 2018 to September 25, 2021; 9 volumes; Part 1 ch. 1-73, Part 2 ch. 74-145, plus 2 extra chapters (MangaUpdates; AniList). Kodansha published vol. 8 on July 8, 2021; the end was announced on Twitter five chapters ahead (ANN, August 2021) |
 | English edition | Kodansha USA, digital only, 9 volumes, complete (MangaUpdates; Kodansha). Publisher rating: **16+** (vol. 5 page, e-book April 27, 2021); vols. 1 and 6 pages show no rating. Also listed on INKR (MangaUpdates) |

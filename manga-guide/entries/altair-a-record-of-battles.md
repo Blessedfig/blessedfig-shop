@@ -119,7 +119,7 @@ The side that builds trust, trade and alliances (Mahmut's Türkiye and the Anti-
 ## Message delivery
 - Style: Woven in
 - Preachiness: 3
-- Opposing views: Engaged
+- Opposing views: Fair
 - Evidence: Policy is argued at length in council scenes (The Manga Critic: long debates over mobilization and rules of order); Zağanos's realism and Halil's peace faction both get their case; the Empire also has its own internal critics of Louis (Eisenstein, Law).
 - Note: The message comes through Mahmut's choices and their results rather than speeches; the Empire's leaders are schemers, but their view that a poor empire must keep conquering is explained, not just mocked.
 

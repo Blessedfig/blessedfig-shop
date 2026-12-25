@@ -109,7 +109,7 @@ Mercy wins the small battles (towns, a ship, a family are saved) while the story
 | Meryl and Milly | Duty, decency and common sense | Rescue Vash and others (ch. 8, 10-12) | Endorsed |
 | Kaite | A boy who helped hijackers, then chose to save the ship | Redeemed (ch. 5-9) | Endorsed |
 | Morgan | Greed and land seizure | Foiled (ch. 10-12) | Condemned |
-| Monev the Gale | Professional killer who respects Vash | Spares Vash, then is killed by his own side (ch. 16) | Pitied |
+| Monev the Gale | Professional killer who respects Vash | Spared by Vash, then killed by his own side (ch. 16) | Pitied |
 | Legato Bluesummers | Devotion to Knives; cruelty | Unpunished in these volumes | Condemned |
 | Knives | Humanity is a plague | Awakens and forces Vash's power (ch. 20) | Condemned |
 

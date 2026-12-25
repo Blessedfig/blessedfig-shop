@@ -108,7 +108,7 @@ Those who love and stay loyal (Misao, Kyo, the daitengu, Tadanobu and Renko) end
 | Side | Worldview it carries | Outcome | How the story treats it |
 |---|---|---|---|
 | Misao Harada | Devoted love; motherhood; trust in Kyo | Survives the birth by a "miracle," losing most of her ability to walk; lives with Kyo and Sou (vol. 18; Wikipedia) | Endorsed |
-| Kyo Usui | Possessive, protective love; a promise kept; strength | Becomes clan head, defeats Sho, gains wife and son | Endorsed |
+| Kyo Usui | Possessive, protective love; a promise kept; strength | Leads his clan, defeats Sho, gains wife and son | Endorsed |
 | Sho Usui | Cruelty, domination, resentment of his brother | Killed in the final battle with Kyo, after a late protective act toward Misao and a warning to Kyo (vol. 14; Wikipedia) | Condemned, with a late flicker of feeling |
 | Raikoh Watanabe | Humans and demons cannot live together; exorcism | Remains on bad terms with Misao and Kyo (Wikipedia) | Condemned as dangerous |
 | Tadanobu and Renko | Love across species; friendship over rivalry | Tadanobu becomes kitsune clan head; Renko accepted by the clan (Wikipedia) | Endorsed |

@@ -161,7 +161,7 @@ Dominant lenses: Pragmatism, Communitarianism (found family), Might makes right 
 
 **Moral foundations profile (0 to 10):** care 6, loyalty 7, fairness 7, sanctity 2, authority 3, liberty 7.
 
-**Profile notes for parents:** Fairness and liberty run high: those who steal power or exploit others are punished, and Haruka goes his own way. Loyalty to the class grows across the story. Sanctity is low because of harem and bath fan service involving classmates and a comic God. Kaiten Books' 13+ rating (per ANN) fits the early volumes; later volumes are unchecked.
+**Profile notes for parents:** Fairness and liberty run high: those who steal power or exploit others are punished, and Haruka goes his own way. Loyalty to the class grows across the story. Sanctity is low because of harem and bath fan service involving classmates and a comic God. Kaiten Books rates it 13+ (per ANN). We suggest 16+ because of the mind-control plot, the bath scene and the murders, which likely fall in the early volumes. Later volumes are unchecked.
 
 ## Folkways and cultural values
 

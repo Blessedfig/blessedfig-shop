@@ -63,7 +63,7 @@ Each row describes how that tradition's own teaching on art and media would usua
 |---|---|---|---|---|---|
 | Catholic | C | Significant | Infidelity brings ruin (stories 1, 3); grief and a loving farewell (4); abuse shown as evil (8). | Demons and fortune-telling as the engine of the stories (CCC 2116); a revenge killing left unjudged (8); explicit sexual imagery (2); cruelty mocked (7). | What do these stories say about faithfulness (CCC 2380-2381)? |
 | Eastern Orthodox | D | Significant | Passions (lust, curiosity, obsession) lead to ruin. | Demonic powers and sensual imagery; no redemption. | The passions and their fruit. (from general knowledge; to verify) |
-| Baptist | D | Significant | Sin's consequences: cheating and obsession end badly. | Occult and demonic content; nudity and sexual imagery; vengeance (Romans 12:19). Philippians 4:8 test. | "Be sure your sin will find you out" (Numbers 32:23). |
+| Baptist | D | Significant | Sin's consequences: cheating ends badly. | Occult and demonic content; nudity and sexual imagery; vengeance (Romans 12:19). Philippians 4:8 test. | "Be sure your sin will find you out" (Numbers 32:23). |
 | Non-denominational Evangelical | C | Significant | Unfaithfulness and obsession shown as destructive. | Gore, sensuality, demons and an unjudged revenge killing. | What is the difference between a cautionary tale and entertainment in evil? |
 | Pentecostal / Charismatic | D | Significant | Sin opens the door to torment (story 1). | Demons, a fortune teller and cursed land treated as real; afterimages made by prayer to the dead. | Deuteronomy 18:10-12 on divination. (from general knowledge; to verify) |
 | Reformed / Presbyterian | C | Significant | Craft as common grace; the misery that sin brings. | WLC Q139 on what stirs lust; violence as spectacle. | Sin as its own punishment: where does the book show it? |
@@ -183,7 +183,7 @@ Japanese source culture: A designated Tangible Cultural Property, family prayer 
 
 **The central question.** What happens when desire, curiosity or love goes past its limit? Each story takes an ordinary wish (to be loved, to own a beautiful house, to know what is inside a body, to keep a dead wife a little longer) and follows it into horror.
 
-**The answer the story gives.** There is no single answer. Several stories punish faithless men (1, 3) and obsession (2, 7); one finds grace in a slow goodbye (4); others are pure dread with no lesson (5, 6). The book's worldview, if it has one, is that the familiar can turn monstrous at any moment.
+**The answer the story gives.** There is no single answer. Two stories punish faithless men (1, 3), while obsession goes unpunished in two others (2, 7); one finds grace in a slow goodbye (4); others are pure dread with no lesson (5, 6). The book's worldview, if it has one, is that the familiar can turn monstrous at any moment.
 
 **Characters as arguments.** Tomio argues for desire without fidelity and is tormented. Manami argues for desire without limits and wins, monstrously. Riko argues for love that lets go. Nanakuse argues that art justifies cruelty, and the story lets him win, which McCulloch reads as Ito joking about himself. Mitsu argues for devoted care, and the ending asks whether that devotion became something darker when Mayumi kills at her prompting.
 

@@ -118,7 +118,7 @@ Those who chose their own work and faced reality honestly do well; romance gives
 ## Message delivery
 - Style: Woven in
 - Preachiness: 2
-- Opposing views: Engaged
+- Opposing views: Fair
 - Evidence: Anime Feminist and Manga Bookshelf describe a story that shows unhealthy relationships without lecturing; the mother's view gets a hearing and is partly vindicated; Yukari's narration is unreliable (Chatty AF).
 - Note: Self-determination is carried by Yukari's choices and inner narration, with meta jokes that break the fourth wall (Thompson).
 

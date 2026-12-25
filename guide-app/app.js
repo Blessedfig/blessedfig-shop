@@ -1004,7 +1004,10 @@ const pubChip = s => {
 const pubLine = s => {
   const r = s.pubrating;
   if (!r) return '<span class="note">' + TEXT.noPubRating + '</span>';
-  return `<span class="note">Publisher rating: <a href="${esc(r.url)}" rel="noopener">${esc(r.publisher)} ${esc(r.rating)}</a>.${pubOlder(s) ? ' <strong>The publisher rates it for older readers than our band suggests.</strong>' + (GUIDE.publisherMinimum ? ' We show the older age.' : ' Go with the older age until we check.') : ''}</span>`;
+  const name = `${esc(r.publisher)} ${esc(r.rating)}`,
+    // Some ratings come from the review itself and have no publisher page to link to yet.
+    from = r.url ? `<a href="${esc(r.url)}" rel="noopener">${name}</a>` : `${name}, as given in this review`;
+  return `<span class="note">Publisher rating: ${from}.${pubOlder(s) ? ' <strong>The publisher rates it for older readers than our band suggests.</strong>' + (GUIDE.publisherMinimum ? ' We show the older age.' : ' Go with the older age until we check.') : ''}</span>`;
 };
 const BAND_LEGEND = `<p>Each graded ${WORD.item} gets a <strong>suggested age band</strong>: 7+, 10+, 13+, 16+ or 18+. It comes from the mature content scores. A ${WORD.item} fits a band only if <em>every</em> category is at or under that band's limit:</p>
   <div class="scroll"><table><thead><tr><th>Category</th>${BANDS.slice(0, 4)

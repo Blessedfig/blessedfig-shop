@@ -143,7 +143,7 @@ Dominant lenses: Secular humanism, Duty ethics (a promise kept), Pragmatism, Nat
 | Secular humanism | 6 | Affirmed | A | Human (and robot) ingenuity, love and cooperation carry all hope; no supernatural help; humanity's future in space is the goal (ch. 3, 7). |
 | Duty ethics | 5 | Affirmed | A | Rei treats Byakuya's promise as binding for 3,700 years; Byakuya refuses to abandon the trapped crew even when Yakov urges it (ch. 4; TV Tropes). My own framing. |
 | Pragmatism | 5 | Affirmed | A | Roadmaps and step-by-step problem solving in every chapter: atmospheric density in reentry math (ch. 2), satellites queried directly (ch. 3), fuel from leftovers (ch. 5). |
-| Naturalism | 4 | Affirmed | B | Hard science fiction: Boichi describes it as Jump's first hard science fiction series (fan wiki, author comment); the cosmos is physics, comets and orbits. |
+| Naturalism | 3 | Explored | B | Hard science fiction: Boichi describes it as Jump's first hard science fiction series (fan wiki, author comment); the cosmos is physics, comets and orbits. |
 | Transhumanism | 4 | Explored | B | Rei upgrades its mind from 60 smartphone boards to the power of 3,000 smartphones (ch. 6-7), rebuilds and reprints itself (ch. 9), and asks about loneliness and death (ch. 9). The story treats the machine's inner life with sympathy but keeps it in service of humans. |
 | Communitarianism | 4 | Affirmed | B | A crew that refuses to leave anyone behind; a village founded together and its children cared for (ch. 7). |
 | Stoicism | 3 | Affirmed | B | Rei endures failure, radiation damage and loss without complaint; Byakuya keeps working as his body fails (ch. 7). My own framing. |

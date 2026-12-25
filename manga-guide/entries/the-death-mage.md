@@ -118,7 +118,7 @@ Those who protect their own and strike back win (Vandalieu and his allies); thos
 ## Message delivery
 - Style: Explicit
 - Preachiness: 5
-- Opposing views: Strawmanned
+- Opposing views: Strawman
 - Evidence: Persecutors are drawn as fanatics and sadists (Gordan, the researchers, the vampire lords who enjoy breaking people, ch. 34); Heinz is the main exception, shown as a would-be hero who did wrong.
 - Note: The story tells the reader whom to hate through its opening atrocities, then lets the revenge play as payoff.
 

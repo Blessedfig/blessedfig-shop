@@ -120,7 +120,7 @@ Those who question the oni and keep faith with their friends grow stronger; tyra
 - Preachiness: 4
 - Opposing views: Strawman
 - Evidence: The oni and their clergy are liars and tyrants with no sympathetic case (fan wiki, Oni); Musashi states his ideals aloud; Silverman (ANN) sees a statement on organized religion in the background.
-- Note: The anti-tyranny message is clear and simple; the moral complexity sits in the human villains (Hideo, Shiro), not the oni.
+- Note: The anti-tyranny message is clear and simple; the moral complexity sits in the human villain Shiro, not the oni.
 
 | Character | Ideology | Role | Treatment |
 |---|---|---|---|
