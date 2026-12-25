@@ -480,7 +480,7 @@ MODES.pmenu = {
       const L = wrap(V.text, SW - 60);
       win(20, SH / 2 - 10 - L.length * 6, SW - 40, L.length * 12 + 26);
       L.forEach((l, i) => txt(l, 30, SH / 2 - L.length * 6 + i * 12, '#fff'));
-      txt('A: OK', SW - 30, SH / 2 + L.length * 6 + 2, '#ffd860', 'right', SMALL);
+      txt(btnName('a') + ': OK', SW - 30, SH / 2 + L.length * 6 + 2, '#ffd860', 'right', SMALL);
     }
   },
 };
@@ -720,5 +720,5 @@ function pmDrawBest(fid) {
     wrap(f.named, SW - 60, SMALL)
       .slice(0, 3)
       .forEach((l, i) => txt(l, 28, 196 + i * 9, '#e8e8ff', 'left', SMALL));
-  txt('← → MORE   A: TRY IT IN THE LAB   B: BACK', SW / 2, SH - 30, '#ababcc', 'center', SMALL);
+  txt('← → MORE   ' + btnName('a') + ': TRY IT IN THE LAB   ' + btnName('b') + ': BACK', SW / 2, SH - 30, '#ababcc', 'center', SMALL);
 }

@@ -725,7 +725,7 @@ function almDrawPage(p) {
     y += L[i].h;
   }
   if (maxs > 0) txt(V.scroll < maxs ? '▼ MORE' : '▲', SW - 12, SH - 26, '#ffd860', 'right', SMALL);
-  txt('◀ ▶ TURN    ▲ ▼ SCROLL    B BACK', SW / 2, SH - 16, '#778', 'center', SMALL);
+  txt('◀ ▶ TURN    ▲ ▼ SCROLL    ' + btnName('b') + ' BACK', SW / 2, SH - 16, '#778', 'center', SMALL);
 }
 function almChart(c, x, y, w, h) {
   R(x, y, w, h, 'rgba(140,150,220,0.07)');
