@@ -194,5 +194,44 @@ const DRAFT_R26_GUIDE_B = (() => {
   } catch (e) {
     D.err = String(e);
   }
+
+  // ---------- 5. ask him yourself: "Where to next?" at the counter (folded in from the other round 26 draft) ----------
+  // Guidance only when the player asks for it: one more choice in Christian's counter menu, before "Just browsing".
+  function where() {
+    const s = step(),
+      L = [];
+    if (s.kind === 'friend') {
+      const AT = {
+        danny: "Danny's at UMA, the martial arts gym.",
+        cecil: "Cecil's at Respawn, the gaming lounge.",
+        daniel: 'Ask for Daniel at the Palace Theatre.',
+        vox: 'Look for Vox at the library.',
+        robin: 'Someone is waiting outside the high school.',
+      };
+      L.push(['Christian', AT[s.id] + SI]);
+      if (fighters().length < 3) L.push(['Christian', 'The next floor runs heavier. Three of us would carry it better than two.' + SI]);
+    } else if (s.kind === 'chapter') {
+      L.push(['Christian', 'The ' + ORD[s.i] + ' floor of the Mill is open, down in the basement. Whenever you want it; no hurry.' + SI]);
+      if (fighters().length < 3) L.push(sizeLine(false));
+    } else L.push(['Christian', "Nothing's running down there now. Go see the town." + SI]);
+    say(L);
+  }
+  try {
+    if (typeof christianBase === 'function')
+      extend('christianBase', function (next) {
+        next();
+        try {
+          if (!partyHas('christian') || !doneMap()[MILL_CHAPTERS[0].id] || !DLG || !DLG.opts) return;
+          const at = DLG.opts.findIndex(o => o.t === 'Just browsing');
+          const o = { t: 'Where to next?', f: where }; // (Stand-in.)
+          if (at >= 0) DLG.opts.splice(at, 0, o);
+          else DLG.opts.push(o);
+        } catch (e) {
+          D.err = String(e);
+        }
+      });
+  } catch (e) {
+    D.err = String(e);
+  }
   return D;
 })();

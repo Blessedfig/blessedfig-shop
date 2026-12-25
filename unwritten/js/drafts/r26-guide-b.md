@@ -49,3 +49,8 @@ The "(Where next: a FICTION shelf here …)" line now reads: "(Where next: a doo
 - Add the companion line in `millDone`, and the size and level lines in `millEnter` and `millLost`.
 - Change the join line in `hooks.js`.
 - Remove the `say` rewrite.
+
+## After judging (round 26)
+- **Judged** by the coordinator from both drafts' test runs and screenshots (the judging agent was cut off by the usage limit before it scored them). This draft won: guidance comes at the moment it matters (the basement door, a loss, a freed chapter) and from the friend who'd know, and every line leaves the choice to the player ("your call", "no hurry").
+- **Folded in from the other round 26 draft:** a **"Where to next?"** choice in Christian's counter menu, before "Just browsing", shown once Chapter 1 is freed. He says where the next friend is (for example "Danny's at UMA, the martial arts gym.") or which Mill floor is open, adding the three-of-us line when only two can fight; at the end, "Nothing's running down there now. Go see the town." All are stand-ins. So the player can also ask for guidance instead of only being told.
+- **Tested:** at 1280 and 390, with and without the flag. The choice appears only with the flag, and gives the friend line plus the three-of-us line with two fighting, and the second-floor line with three. 0 page or console errors.
