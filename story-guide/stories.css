@@ -463,3 +463,7 @@ select:focus-visible {
   background: var(--ink);
   color: var(--paper, #fff);
 }
+.readings .checked {
+  display: block;
+  margin-top: 0.25rem;
+}

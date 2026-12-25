@@ -21,6 +21,8 @@
     dasam: 'Honored by Sikh readers',
     poems: 'By Christian poets, not scripture',
     folktales: 'Told for fun and to teach',
+    norse: 'From the old Norse world',
+    ancient: 'From ancient Babylon and Egypt',
     greek: 'From ancient Greece',
     chinese: 'From old China',
     fasting: 'Told by Hindu families on fasting days',
@@ -61,6 +63,9 @@
   ];
   const HADITH = ['Sahih al-Bukhari', 'Sahih Muslim'];
   const GREEK = ['The Iliad', "Plato's Republic"];
+  const TOLD = ['Folktales', 'Fairy tales', "Aesop's fables"];
+  const NORSE = ['Prose Edda', 'Poetic Edda'];
+  const ANCIENT = ['Epic of Gilgamesh', 'Descent of Ishtar', 'Egyptian tales'];
   const POEMS = ['The Divine Comedy', 'Paradise Lost'];
   const CHINESE = [
     'Zhuangzi',
@@ -89,7 +94,6 @@
     granth: 'Guru Granth Sahib',
     gurdas: 'Varan of Bhai Gurdas',
     dasam: 'Dasam Granth',
-    folktales: 'Folktales',
     fasting: 'Hindu fasting tales',
   };
   const OTHERS = new Set([
@@ -100,6 +104,9 @@
     ...GREEK,
     ...CHINESE,
     ...POEMS,
+    ...TOLD,
+    ...NORSE,
+    ...ANCIENT,
   ]);
   const only = key => s => s.book === ONE_BOOK[key];
   // Every book or collection, in the order the page lists them. TALES are stories nobody holds holy, or loose
@@ -121,10 +128,12 @@
     ['fasting', 'Hindu fasting tales', only('fasting')],
     ['chinese', 'Chinese classics', s => CHINESE.includes(s.book)],
     ['greek', 'The Iliad and Plato', s => GREEK.includes(s.book)],
+    ['ancient', 'Gilgamesh and Egyptian tales', s => ANCIENT.includes(s.book)],
+    ['norse', 'Norse myths', s => NORSE.includes(s.book)],
     ['poems', 'Dante and Milton', s => POEMS.includes(s.book)],
-    ['folktales', 'Folktales and fables', only('folktales')],
+    ['folktales', 'Fairy tales, folktales and fables', s => TOLD.includes(s.book)],
   ];
-  const TALES = new Set(['fasting', 'chinese', 'greek', 'poems', 'folktales']);
+  const TALES = new Set(['fasting', 'chinese', 'greek', 'ancient', 'norse', 'poems', 'folktales']);
   const scriptureOf = s => SCRIPTURES.find(([, , has]) => has(s));
   const AGE_LIMITS = [
     ['', 'Any age'],
@@ -182,17 +191,17 @@
           const mild = own.filter(s => bandIndex(s) === 0).length;
           const rated = own.length >= ENOUGH;
           return `<li><button type="button" data-story-book="${key}"><span class="tale-age ${rated ? `a${bandIndex(strongest)}` : 'unset'}">${rated ? ageBand(strongest) : 'Not yet'}</span>
-          <span><b>${name}</b><span>${own.length} stories so far. ${mild ? `${mild} suit ages 7 and up.` : 'None suits the youngest readers.'}</span></span></button>
+          <span><b>${name}</b><span>${own.length} stories so far. ${mild ? `${mild} ${mild === 1 ? 'suits' : 'suit'} ages 7 and up.` : 'None suits the youngest readers.'}</span></span></button>
           ${rated ? `<p>Because of <a href="${link(strongest)}">${esc(strongest.title)}</a></p>` : ''}</li>`;
         })
         .join('')}</ul>
-      <h3>Folktales, classics and old poems</h3>
+      <h3>Fairy tales, myths, classics and old poems</h3>
       <ul>${SCRIPTURES.filter(([key]) => TALES.has(key))
         .map(([key, name, has]) => {
           const own = all.filter(has);
           const mild = own.filter(s => bandIndex(s) === 0).length;
           return own.length
-            ? `<li><button type="button" data-story-book="${key}"><span><b>${name}</b><span>${own.length} stories so far. ${mild} suit ages 7 and up.</span></span></button></li>`
+            ? `<li><button type="button" data-story-book="${key}"><span><b>${name}</b><span>${own.length} stories so far. ${mild} ${mild === 1 ? 'suits' : 'suit'} ages 7 and up.</span></span></button></li>`
             : '';
         })
         .join('')}</ul></section>`;
@@ -265,7 +274,7 @@
         }</ul>
         ${!f.whole && list.length > FIRST ? `<button type="button" class="more-tales" data-story-whole>Show all ${list.length} stories</button>` : ''}</section>
       <section class="coming"><h2>Still to come</h2>
-        <p>Beauty and the Beast, Cinderella and more folktales, Valmiki’s older Ramayana, Buddhist and Jain stories, more Greek myths, Norse and Egyptian myths, and creation stories from the Americas, Africa and the Pacific. <a href="#about">How we choose</a></p></section></div>`;
+        <p>More fairy tales, Valmiki’s older Ramayana, Buddhist and Jain stories, more Greek and Norse myths, and creation stories from the Americas, Africa and the Pacific. <a href="#about">How we choose</a></p></section></div>`;
   };
   window.viewBrowse = window.viewIdeas = window.viewPopular = window.viewValues = window.viewStart;
 
@@ -335,8 +344,8 @@
       <section class="fnbox"><p class="eyebrow">Who comes out ahead</p><p>${esc(e.winners_losers)}</p></section>
       <section class="fnbox stand"><p class="eyebrow">What it stands for</p>${ideas(e)}${evBlock(e)}</section>
       <section class="verdict readings"><p class="eyebrow">How people read it</p>
-        <dl>${s.readings.map(r => `<div><dt>${esc(r.who)}</dt><dd>${esc(r.text)}</dd></div>`).join('')}</dl>
-        <p class="note">Written from general knowledge. We are still adding sources for this part.</p></section>
+        <dl>${s.readings.map(r => `<div><dt>${esc(r.who)}</dt><dd>${esc(r.text)}${r.src ? ` <small class="checked">Checked against ${srcLinks(r.src)}</small>` : ''}</dd></div>`).join('')}</dl>
+        <p class="note">${s.readings.some(r => r.src) ? 'A link shows the page we checked a note’s main point against. Notes without one were' : 'These notes were'} written from general knowledge. We are still adding sources.</p></section>
       ${kin(s)}
       <section class="onpage"><h2>What is on the page</h2>${onThePage(e)}
         <p class="note">0 is none and 10 is extreme. The scores measure how much is there, not whether the story approves. <a href="#method">How we rate</a></p></section>
