@@ -83,6 +83,7 @@
   "heidi": { "ages": [8, 12], "form": "novel" },
   "hidden-figures-young-readers-edition": { "ages": [10, 12], "form": "nonfiction" },
   "holes": { "ages": [10, 14], "form": "novel" },
+  "hoot": { "ages": [11, 14], "sold": true, "form": "novel" },
   "how-to-train-your-dragon": {
     "ages": [8, 12],
     "sold": true,
@@ -244,6 +245,12 @@
   "the-hobbit": { "ages": [10, 14], "form": "novel", "series": "Middle-earth" },
   "the-invention-of-hugo-cabret": { "ages": [9, 12], "sold": true, "form": "novel" },
   "the-jungle-book": { "ages": [8, 12], "form": "short stories" },
+  "the-land-of-stories-the-wishing-spell": {
+    "ages": [8, 12],
+    "sold": true,
+    "form": "novel",
+    "series": "The Land of Stories"
+  },
   "the-last-kids-on-earth": {
     "ages": [8, 12],
     "sold": true,
@@ -290,6 +297,12 @@
     "series": "The Pug Who Wanted to Be"
   },
   "the-ruins-of-gorlan": { "ages": [9, 12], "sold": true, "form": "novel", "series": "Ranger's Apprentice" },
+  "the-school-for-good-and-evil": {
+    "ages": [8, 17],
+    "sold": true,
+    "form": "novel",
+    "series": "The School for Good and Evil"
+  },
   "the-secret-garden": { "ages": [8, 12], "form": "novel" },
   "the-secret-of-the-old-clock": { "ages": [8, 12], "sold": true, "form": "novel", "series": "Nancy Drew" },
   "the-story-of-holly-and-ivy": { "ages": [6, 10], "form": "chapter book" },

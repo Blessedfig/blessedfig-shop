@@ -9,3 +9,17 @@ Christian picked chapter books (ages 7 to 12) as the first of the new kids' guid
 - The first 84 (Dec 24 and 25, 2026) were written from about 620 pages of publishers' listings, reviews and summaries, then checked by a second reader against those notes. Nobody has read the books for this yet.
 - Build: `scripts/build.sh chapter`, then `scripts/build.sh topics`.
 - Before it goes live: take `noindex` out of `chapter-guide/index.html`, then add the guide to `SITES` and `jobs` in `scripts/sitefamily.py`, `GUIDES` in `scripts/catalog_build.py`, `books/index.html` (marked "Coming"), the home page and `sitemap.xml`.
+
+## Decisions the reviews follow
+
+Christian said "do your best" on these on Dec 25, 2026, so they are working rules that can change:
+
+- Groping, a forced kiss, forced undressing or a threat scores 3 to 6 under Sexuality and is named in the note. 7 or more is for rape and coerced sex that happens to someone in the story. When it is attempted, told as backstory or implied, score it by the table in the codebook and name it.
+- Two teens having sex doesn't make a book 18+ by itself. An explicit scene does.
+- Drugs named only to warn against them score 3 at most.
+- Magic the hero learns is a C for Muslim readers. Magic at the edge of the story is a B.
+- A trick that works is a B for Christian, Jewish and Muslim readers, even a kind one.
+- A character's own faith never lowers a nonreligious letter. Only a book that asks the reader to believe does.
+- A loving family of another faith never lowers a letter for conservative readers.
+- Review the edition sold today and mention the older one.
+- Commercial is 1 when the only commercial side is that sequels, films or toys exist.

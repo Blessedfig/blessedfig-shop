@@ -1,5 +1,245 @@
 [
   {
+    "slug": "harriet-the-spy",
+    "title": "Harriet the Spy",
+    "author": "Louise Fitzhugh",
+    "year": 1964,
+    "lang": "English",
+    "copyright": true,
+    "genres": ["Realistic fiction", "School story", "Humor"],
+    "premise": "Eleven-year-old Harriet lives in a well-off New York family and plans to be a writer. Every day she follows a spy route, watching neighbors, even sneaking into houses, and writing down exactly what she thinks. When her nurse, Ole Golly, leaves to be married, Harriet loses the person who understands her best. Then her classmates find her notebook, and Janie reads its unkind remarks aloud. Even her closest friends, Sport and Janie, are hurt, and the class forms a club against her. Harriet takes revenge, neglects her schoolwork and stays home. Her parents take away the notebook and take her to a psychiatrist. Ole Golly writes to say that she must apologize, and that she must lie, since small lies that comfort people aren't bad. Harriet is made editor of the class newspaper and prints a retraction, the club falls apart, and Sport and Janie forgive her.",
+    "life": "Keep writing, but think about what your words do to people, and make amends when they hurt.",
+    "overall": 3,
+    "hope": "S",
+    "outlook": "h",
+    "content": [
+      [
+        "Violence",
+        1,
+        "Shown with consequences",
+        "Classmates play pranks on Harriet.",
+        "brief",
+        "consequences",
+        "The pranks."
+      ],
+      [
+        "Fear and intensity",
+        2,
+        "Shown with consequences",
+        "A whole class turns on one girl.",
+        "plain",
+        "consequences",
+        "Harriet alone at school after the notebook is read."
+      ],
+      [
+        "Sexuality and romance",
+        1,
+        "Neutral",
+        "Her nurse gets engaged and leaves to marry.",
+        "brief",
+        "neutral",
+        "The engagement."
+      ],
+      [
+        "Language",
+        2,
+        "Neutral",
+        "Unkind remarks in her notebook. Some adults have complained that the book teaches children to curse.",
+        null,
+        null,
+        "Which words they meant isn't known."
+      ],
+      ["Substances", 0, "Neutral", "None.", null, null, null],
+      [
+        "Mental health and self-harm",
+        3,
+        "Shown with consequences",
+        "Loneliness after the class shuts her out: she is depressed and numb, stays away from school, and sees a psychiatrist.",
+        "dwelt",
+        "consequences",
+        "It lasts for a long stretch of the book."
+      ],
+      [
+        "Imitable behavior",
+        4,
+        "Shown with consequences",
+        "Spying on neighbors, sneaking into their houses, taking revenge on classmates and skipping school. A trusted adult advises small lies.",
+        "dwelt",
+        "consequences",
+        "The spying runs through the book; the notebook costs Harriet her friends."
+      ],
+      ["Commercial", 1, "Neutral", "Nothing in the story. Films and follow-up books exist.", null, null, null]
+    ],
+    "lenses": [
+      ["Expressive individualism", 6, "Affirmed"],
+      ["Pragmatism", 4, "Affirmed"],
+      ["Communitarianism", 3, "Explored"]
+    ],
+    "axes": [5, 7, 7, 4],
+    "found": [6, 5, 5, 2, 3, 8],
+    "delivery": [
+      "Subtle",
+      3,
+      "Fair",
+      "Harriet's own sharp notes let readers see both her honesty and her unkindness. The classmates' hurt is shown, and so is hers.",
+      [
+        ["Harriet M. Welsch", "truth as she sees it", "Hero", "Mixed"],
+        ["Ole Golly", "stern love and plain advice", "Mentor", "Sympathetic"],
+        ["Sport", "care for his father and friends", "Supporting", "Sympathetic"],
+        ["Janie", "science and independence", "Supporting", "Sympathetic"],
+        ["Harriet's parents", "busy, then worried", "Supporting", "Mixed"]
+      ]
+    ],
+    "winners": "Harriet regains her friends by apologizing and by putting her talent to use as editor. The girls who led the club against her lose their followers.",
+    "turns": [
+      {
+        "who": "Harriet",
+        "from": "writing whatever she thinks and seeing no harm in it",
+        "to": "apologizing in print and thinking about how others feel",
+        "trigger": "losing her friends, then Ole Golly's letter",
+        "pace": "gradual",
+        "by": "another person",
+        "lasts": "shown"
+      },
+      {
+        "who": "Sport and Janie",
+        "from": "joining the club against Harriet",
+        "to": "forgiving her",
+        "trigger": "her printed retraction",
+        "pace": "gradual",
+        "by": "another person",
+        "lasts": "shown"
+      }
+    ],
+    "ask": [
+      "What was wrong with what Harriet wrote, and what was wrong with reading it aloud?",
+      "When might a small lie be kind, and when would it do harm?"
+    ],
+    "actions": "An adult Harriet trusts tells her to apologize and to lie, and the printed retraction that follows helps mend her friendships. She makes amends for what she wrote, not for sneaking into houses.",
+    "G": {
+      "CH": [
+        "B",
+        "Discuss",
+        "Words can wound, and hurt friends are owed an apology.",
+        "A trusted adult advises a lie, and she makes amends for the notes but not for sneaking into houses."
+      ],
+      "PR": [
+        "A",
+        "Minor",
+        "Being yourself while learning how others feel; adults find her help.",
+        "The apology follows advice to lie."
+      ],
+      "JW": [
+        "B",
+        "Discuss",
+        "Hurtful words, even written ones, do real damage; peace between friends matters.",
+        "She makes amends for the notes but not for prying into neighbors' lives, and she is told to lie."
+      ],
+      "MU": [
+        "B",
+        "Discuss",
+        "The harm done by speaking ill of others is plain.",
+        "She spies on neighbors in their homes, and she takes revenge before she apologizes."
+      ],
+      "DH": [
+        "B",
+        "Discuss",
+        "Speech should be weighed for the harm it can do.",
+        "She is told to mend things with a lie, and she repays hurt with hurt first."
+      ],
+      "SE": [
+        "A",
+        "Minor",
+        "Honest observation joined to a growing sense of other people's feelings.",
+        "It is worth asking about privacy and the kind lie."
+      ]
+    },
+    "F": {
+      "Secular humanist": [
+        "A",
+        "Minor",
+        "Harriet learns to imagine how others feel without losing her own mind.",
+        "The kind lie is worth a talk."
+      ],
+      "Atheist": [
+        "A",
+        "Minor",
+        "She looks for herself and writes what she sees, then learns what it can cost.",
+        "Other people's privacy gets little defense."
+      ],
+      "Agnostic": [
+        "A",
+        "Minor",
+        "It leaves the clash between truth and kindness open to argument.",
+        "The spying itself gets little answer."
+      ],
+      "Nothing in particular": [
+        "A",
+        "Minor",
+        "Friendship and being yourself both turn out to matter.",
+        "The class's treatment of her may be hard to read."
+      ],
+      "Wiccan / Pagan": [
+        "B",
+        "Minor",
+        "Following her own calling, and learning that harm comes back.",
+        "She sets out to hurt those who hurt her."
+      ],
+      "Scientologist": [
+        "B",
+        "Discuss",
+        "A child holds on to her purpose as a writer.",
+        "A doctor who works with the mind is shown as a help, which Scientologists who reject psychiatry would question."
+      ],
+      "Satanist": [
+        "A",
+        "Minor",
+        "She thinks for herself and keeps her calling as a writer.",
+        "She has to soften her honesty to be accepted."
+      ],
+      "Conservative / traditional": [
+        "B",
+        "Discuss",
+        "Parents step in, a trusted nurse gives firm advice, and there is an apology in the end.",
+        "Spying, revenge and an adult's advice to lie."
+      ],
+      "Techno-Puritan": [
+        "A",
+        "Minor",
+        "She works daily at a craft and learns to put it to use.",
+        "Advice to tell a small lie sits badly with honest reasoning."
+      ],
+      "Bahá'í": [
+        "C",
+        "Discuss",
+        "The hurt caused by unkind words is clear.",
+        "Truthfulness is basic to Bahá'í life, and here a small lie helps mend things."
+      ]
+    },
+    "talk": {
+      "CH": "What would a full apology from Harriet sound like?",
+      "PR": "How could the class have dealt with the notebook without shutting Harriet out?",
+      "JW": "Do unkind words matter if you never meant anyone to read them?",
+      "MU": "Where is the line between noticing people and spying on them?",
+      "DH": "How can words be both true and kind?",
+      "SE": "What makes something private, and who gets to decide?"
+    },
+    "verify": [
+      "Whether adults drink at home.",
+      "What Harriet does in revenge.",
+      "Which words led to complaints about language.",
+      "Nobody has read the whole book for this review yet."
+    ],
+    "sources": [
+      "https://www.commonsensemedia.org/book-reviews/harriet-the-spy",
+      "https://en.wikipedia.org/wiki/Harriet_the_Spy",
+      "https://hbook.com/story/second-look-harriet-spy",
+      "https://www.audible.com/blog/summary-harriet-the-spy-by-louise-fitzhugh",
+      "https://www.supersummary.com/harriet-the-spy/summary/"
+    ],
+    "id": 962066
+  },
+  {
     "slug": "how-to-train-your-dragon",
     "title": "How to Train Your Dragon",
     "author": "Cressida Cowell",
@@ -68,7 +308,15 @@
         "thrill",
         "The dragon-catching test is set by adults."
       ],
-      ["Commercial", 0, "Neutral", "None.", null, null, ""]
+      [
+        "Commercial",
+        1,
+        "Neutral",
+        "Nothing in the story. More books follow in the series.",
+        null,
+        null,
+        "It is part of a series."
+      ]
     ],
     "lenses": [
       ["Expressive individualism", 5, "Affirmed"],
@@ -563,7 +811,15 @@
         "thrill",
         "The club and the prank are played for laughs."
       ],
-      ["Commercial", 0, "Neutral", "None.", null, null, ""]
+      [
+        "Commercial",
+        1,
+        "Neutral",
+        "Nothing in the story. More books follow in the series.",
+        null,
+        null,
+        "It is part of a series."
+      ]
     ],
     "lenses": [],
     "axes": [5, 5, 5, 5],
@@ -1833,10 +2089,10 @@
         "Language",
         3,
         "Neutral",
-        "No swearing. A tall tale makes fun of a Chinese man, and her father is called 'Cannibal King', or 'King of the Natives' in later editions. Readers also report racial slurs.",
+        "No swearing. A tall tale makes fun of a Chinese man, and her father is called 'King of the Natives'; older printings say 'Cannibal King'. Readers also report racial slurs.",
         null,
         null,
-        "The wording depends on the edition."
+        "The wording depends on the printing."
       ],
       [
         "Substances",
@@ -2517,240 +2773,5 @@
       "https://redeemedreader.com/2017/10/restart-gordon-korman"
     ],
     "id": 962077
-  },
-  {
-    "slug": "rise-of-the-earth-dragon",
-    "title": "Rise of the Earth Dragon",
-    "author": "Tracey West",
-    "year": 2014,
-    "lang": "English",
-    "copyright": true,
-    "genres": ["Fantasy", "Adventure", "Chapter book"],
-    "premise": "Drake, eight, lives on his family's onion farm until a king's soldier comes to take him to the castle of King Roland. His mother tells him to obey, and he may not say where he is going. At the castle he learns that a magic Dragon Stone has chosen him to be a Dragon Master. He trains with the wizard Griffith and three other children, Ana, Rori and Bo. Drake's dragon is Worm, long, brown and with no special power that anyone can see. But Drake finds he can sense Worm's thoughts, and Worm shows him how he was captured. When one of the children takes the dragons out without permission, a dragon panics and a tunnel caves in. Worm's power breaks up the rocks, and he and Drake save the others, who now respect them both. A glowing red orb and the king's secret plans are left as mysteries for the next book.",
-    "life": "Don't write off someone who seems ordinary, because trust can bring out hidden strengths.",
-    "overall": 2,
-    "hope": "F",
-    "outlook": "h",
-    "content": [
-      [
-        "Violence",
-        1,
-        "Neutral",
-        "Worm shares a memory of his capture and a fight in a cave, with explosions. It is not graphic.",
-        "brief",
-        "neutral",
-        "A short memory."
-      ],
-      [
-        "Fear and intensity",
-        2,
-        "Neutral",
-        "Drake is taken from home by a king's soldier, a tunnel caves in on the other children and dragons, and a glowing red orb hints at danger.",
-        "dwelt",
-        "thrill",
-        "The cave-in is the tensest scene."
-      ],
-      ["Sexuality and romance", 0, "Neutral", "None.", null, null, ""],
-      [
-        "Language",
-        1,
-        "Neutral",
-        "Rori insults Drake's dragon for its looks.",
-        null,
-        null,
-        "Mild name-calling; no bad language."
-      ],
-      ["Substances", 0, "Neutral", "None.", null, null, ""],
-      [
-        "Mental health and self-harm",
-        1,
-        "Neutral",
-        "Drake is taken from his family and may not tell them where he is going.",
-        "brief",
-        "neutral",
-        "Being taken from home may trouble some children."
-      ],
-      [
-        "Imitable behavior",
-        2,
-        "Shown with consequences",
-        "One of the children takes the dragons out without permission, and a tunnel caves in.",
-        "plain",
-        "consequences",
-        "The outing leads straight to danger."
-      ],
-      [
-        "Commercial",
-        0,
-        "Neutral",
-        "Not known: our sources don't mention it.",
-        null,
-        null,
-        "Not known: our sources don't mention it."
-      ]
-    ],
-    "lenses": [],
-    "axes": [5, 4, 5, 6],
-    "found": [6, 6, 4, 2, 6, 3],
-    "delivery": [
-      "Subtle",
-      2,
-      "None shown",
-      "The other children's doubts about Worm are answered by what he does, with little stated outright.",
-      [
-        ["Drake", "listening and trust", "Hero", "Sympathetic"],
-        ["Worm", "quiet, hidden strength", "Supporting", "Sympathetic"],
-        ["Griffith", "guidance and learning", "Mentor", "Sympathetic"],
-        ["Rori", "scorn for a plain-looking dragon", "Supporting", "Mixed"],
-        ["Ana and Bo", "fellow Dragon Masters", "Supporting", "Sympathetic"],
-        ["King Roland", "royal command, with reasons he doesn't share", "Supporting", "Mixed"]
-      ]
-    ],
-    "winners": "Drake and Worm win respect by understanding each other and using Worm's power to save the group.",
-    "turns": [
-      {
-        "who": "The other children",
-        "from": "look down on Worm",
-        "to": "respect him and Drake",
-        "trigger": "Worm and Drake save them from the cave-in",
-        "pace": "sudden",
-        "by": "circumstance",
-        "lasts": "shown"
-      }
-    ],
-    "ask": [
-      "How did Drake find out what Worm could do?",
-      "The dragons were taken out without permission. What happened next?"
-    ],
-    "actions": "The king takes a child from his home and keeps his reasons secret, and Drake is told to obey.",
-    "G": {
-      "CH": [
-        "A",
-        "Minor",
-        "Trust, and strength found in someone others overlook.",
-        "A wizard teacher and a magic stone, in light fantasy."
-      ],
-      "PR": [
-        "A",
-        "Minor",
-        "The one everybody underrates turns out to matter.",
-        "A king takes a child from his home, and the child is told to obey."
-      ],
-      "JW": [
-        "A",
-        "Minor",
-        "Not judging by appearance, and using one's gift to help others.",
-        "Drake is taken from his parents without being asked."
-      ],
-      "MU": [
-        "B",
-        "Discuss",
-        "Gentleness and care for a creature in one's charge.",
-        "A wizard teaches the children and magic is a good thing here; Islam teaches that sorcery is forbidden."
-      ],
-      "DH": [
-        "A",
-        "Minor",
-        "Listening to another living being brings understanding.",
-        "Worm was captured, and the dragons serve a king's plans."
-      ],
-      "SE": [
-        "A",
-        "Minor",
-        "Paying attention shows Drake what others missed.",
-        "The king's power to take children gets no answer in this book."
-      ]
-    },
-    "F": {
-      "Secular humanist": [
-        "A",
-        "Minor",
-        "Attention and trust help another being show what he can do.",
-        "A child is taken away without a say."
-      ],
-      "Atheist": [
-        "A",
-        "Minor",
-        "The others change their minds when they see what Worm can do.",
-        "Little to raise."
-      ],
-      "Agnostic": ["A", "Minor", "Nobody knows what Worm can do until the moment comes.", "Little to raise."],
-      "Nothing in particular": [
-        "A",
-        "Minor",
-        "A short, friendly story about fitting in somewhere new.",
-        "A few worrying moments when Drake leaves home and the tunnel falls."
-      ],
-      "Wiccan / Pagan": [
-        "A",
-        "Minor",
-        "A friendly bond with a creature of the earth, and magic as part of a good world.",
-        "Worm was captured and is kept for a king's use."
-      ],
-      "Scientologist": [
-        "A",
-        "Minor",
-        "Drake and Worm come to understand each other, and that solves the danger.",
-        "Little to raise."
-      ],
-      "Satanist": [
-        "B",
-        "Minor",
-        "Hidden strength proves itself against scorn.",
-        "Drake simply obeys when the king sends for him."
-      ],
-      "Conservative / traditional": [
-        "A",
-        "Minor",
-        "Duty, trust, and learning from a teacher.",
-        "A ruler takes a boy from his parents, and they may not know where he is."
-      ],
-      "Techno-Puritan": [
-        "A",
-        "Minor",
-        "Training brings out ability that wasn't obvious.",
-        "A child is taken away from his family for a ruler's plans."
-      ],
-      "Bahá'í": [
-        "A",
-        "Minor",
-        "Children who looked down on a newcomer and his dragon learn to respect them.",
-        "Little to raise."
-      ],
-      "Jehovah's Witness": [
-        "C",
-        "Discuss",
-        "Care for a creature others overlook.",
-        "A wizard is the trusted teacher and a magic stone chooses the hero; Witnesses are taught to avoid magic."
-      ],
-      "Seventh-day Adventist": [
-        "C",
-        "Discuss",
-        "Care for a creature others overlook.",
-        "A wizard teaches the children, and magic is a good thing in this world."
-      ]
-    },
-    "talk": {
-      "CH": "Who have you met whose gifts weren't easy to see at first?",
-      "PR": "Was it fair for the king to take Drake without asking him?",
-      "JW": "How did Worm use his strength for others?",
-      "MU": "How did Drake show kindness to Worm?",
-      "DH": "What did Drake notice about Worm that the others missed?",
-      "SE": "What would have happened if everyone had given up on Worm?"
-    },
-    "sources": [
-      "https://www.commonsensemedia.org/book-reviews/dragon-masters-series",
-      "https://kirkusreviews.com/book-reviews/tracey-west/rise-of-the-earth-dragon/print",
-      "https://bookroo.com/books/rise-of-the-earth-dragon",
-      "https://sneakpeekbooks.com/?p=10828",
-      "https://www.goodreads.com/book/show/20578964"
-    ],
-    "verify": [
-      "The last scene, which reviews call a cliffhanger.",
-      "Whether the children are punished for the outing.",
-      "How the cave-in is pictured.",
-      "Checked against published reviews and summaries, not the full book."
-    ],
-    "id": 962078
   }
 ]

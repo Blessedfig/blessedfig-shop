@@ -1,5 +1,240 @@
 [
   {
+    "slug": "rise-of-the-earth-dragon",
+    "title": "Rise of the Earth Dragon",
+    "author": "Tracey West",
+    "year": 2014,
+    "lang": "English",
+    "copyright": true,
+    "genres": ["Fantasy", "Adventure", "Chapter book"],
+    "premise": "Drake, eight, lives on his family's onion farm until a king's soldier comes to take him to the castle of King Roland. His mother tells him to obey, and he may not say where he is going. At the castle he learns that a magic Dragon Stone has chosen him to be a Dragon Master. He trains with the wizard Griffith and three other children, Ana, Rori and Bo. Drake's dragon is Worm, long, brown and with no special power that anyone can see. But Drake finds he can sense Worm's thoughts, and Worm shows him how he was captured. When one of the children takes the dragons out without permission, a dragon panics and a tunnel caves in. Worm's power breaks up the rocks, and he and Drake save the others, who now respect them both. A glowing red orb and the king's secret plans are left as mysteries for the next book.",
+    "life": "Don't write off someone who seems ordinary, because trust can bring out hidden strengths.",
+    "overall": 2,
+    "hope": "F",
+    "outlook": "h",
+    "content": [
+      [
+        "Violence",
+        1,
+        "Neutral",
+        "Worm shares a memory of his capture and a fight in a cave, with explosions. It is not graphic.",
+        "brief",
+        "neutral",
+        "A short memory."
+      ],
+      [
+        "Fear and intensity",
+        2,
+        "Neutral",
+        "Drake is taken from home by a king's soldier, a tunnel caves in on the other children and dragons, and a glowing red orb hints at danger.",
+        "dwelt",
+        "thrill",
+        "The cave-in is the tensest scene."
+      ],
+      ["Sexuality and romance", 0, "Neutral", "None.", null, null, ""],
+      [
+        "Language",
+        1,
+        "Neutral",
+        "Rori insults Drake's dragon for its looks.",
+        null,
+        null,
+        "Mild name-calling; no bad language."
+      ],
+      ["Substances", 0, "Neutral", "None.", null, null, ""],
+      [
+        "Mental health and self-harm",
+        1,
+        "Neutral",
+        "Drake is taken from his family and may not tell them where he is going.",
+        "brief",
+        "neutral",
+        "Being taken from home may trouble some children."
+      ],
+      [
+        "Imitable behavior",
+        2,
+        "Shown with consequences",
+        "One of the children takes the dragons out without permission, and a tunnel caves in.",
+        "plain",
+        "consequences",
+        "The outing leads straight to danger."
+      ],
+      [
+        "Commercial",
+        0,
+        "Neutral",
+        "Not known: our sources don't mention it.",
+        null,
+        null,
+        "Not known: our sources don't mention it."
+      ]
+    ],
+    "lenses": [],
+    "axes": [5, 4, 5, 6],
+    "found": [6, 6, 4, 2, 6, 3],
+    "delivery": [
+      "Subtle",
+      2,
+      "None shown",
+      "The other children's doubts about Worm are answered by what he does, with little stated outright.",
+      [
+        ["Drake", "listening and trust", "Hero", "Sympathetic"],
+        ["Worm", "quiet, hidden strength", "Supporting", "Sympathetic"],
+        ["Griffith", "guidance and learning", "Mentor", "Sympathetic"],
+        ["Rori", "scorn for a plain-looking dragon", "Supporting", "Mixed"],
+        ["Ana and Bo", "fellow Dragon Masters", "Supporting", "Sympathetic"],
+        ["King Roland", "royal command, with reasons he doesn't share", "Supporting", "Mixed"]
+      ]
+    ],
+    "winners": "Drake and Worm win respect by understanding each other and using Worm's power to save the group.",
+    "turns": [
+      {
+        "who": "The other children",
+        "from": "look down on Worm",
+        "to": "respect him and Drake",
+        "trigger": "Worm and Drake save them from the cave-in",
+        "pace": "sudden",
+        "by": "circumstance",
+        "lasts": "shown"
+      }
+    ],
+    "ask": [
+      "How did Drake find out what Worm could do?",
+      "The dragons were taken out without permission. What happened next?"
+    ],
+    "actions": "The king takes a child from his home and keeps his reasons secret, and Drake is told to obey.",
+    "G": {
+      "CH": [
+        "A",
+        "Minor",
+        "Trust, and strength found in someone others overlook.",
+        "A wizard teacher and a magic stone, in light fantasy."
+      ],
+      "PR": [
+        "A",
+        "Minor",
+        "The one everybody underrates turns out to matter.",
+        "A king takes a child from his home, and the child is told to obey."
+      ],
+      "JW": [
+        "A",
+        "Minor",
+        "Not judging by appearance, and using one's gift to help others.",
+        "Drake is taken from his parents without being asked."
+      ],
+      "MU": [
+        "B",
+        "Discuss",
+        "Gentleness and care for a creature in one's charge.",
+        "A wizard teaches the children and magic is a good thing here; Islam teaches that sorcery is forbidden. Muslim families differ on make-believe magic."
+      ],
+      "DH": [
+        "A",
+        "Minor",
+        "Listening to another living being brings understanding.",
+        "Worm was captured, and the dragons serve a king's plans."
+      ],
+      "SE": [
+        "A",
+        "Minor",
+        "Paying attention shows Drake what others missed.",
+        "The king's power to take children gets no answer in this book."
+      ]
+    },
+    "F": {
+      "Secular humanist": [
+        "A",
+        "Minor",
+        "Attention and trust help another being show what he can do.",
+        "A child is taken away without a say."
+      ],
+      "Atheist": [
+        "A",
+        "Minor",
+        "The others change their minds when they see what Worm can do.",
+        "Little to raise."
+      ],
+      "Agnostic": ["A", "Minor", "Nobody knows what Worm can do until the moment comes.", "Little to raise."],
+      "Nothing in particular": [
+        "A",
+        "Minor",
+        "A short, friendly story about fitting in somewhere new.",
+        "A few worrying moments when Drake leaves home and the tunnel falls."
+      ],
+      "Wiccan / Pagan": [
+        "A",
+        "Minor",
+        "A friendly bond with a creature of the earth, and magic as part of a good world.",
+        "Worm was captured and is kept for a king's use."
+      ],
+      "Scientologist": [
+        "A",
+        "Minor",
+        "Drake and Worm come to understand each other, and that solves the danger.",
+        "Little to raise."
+      ],
+      "Satanist": [
+        "B",
+        "Minor",
+        "Hidden strength proves itself against scorn.",
+        "Drake simply obeys when the king sends for him."
+      ],
+      "Conservative / traditional": [
+        "A",
+        "Minor",
+        "Duty, trust, and learning from a teacher.",
+        "A ruler takes a boy from his parents, and they may not know where he is."
+      ],
+      "Techno-Puritan": [
+        "A",
+        "Minor",
+        "Training brings out ability that wasn't obvious.",
+        "A child is taken away from his family for a ruler's plans."
+      ],
+      "Bahá'í": [
+        "A",
+        "Minor",
+        "Children who looked down on a newcomer and his dragon learn to respect them.",
+        "Little to raise."
+      ],
+      "Jehovah's Witness": [
+        "C",
+        "Discuss",
+        "Care for a creature others overlook.",
+        "A wizard is the trusted teacher and a magic stone chooses the hero; Witnesses are taught to avoid magic."
+      ],
+      "Seventh-day Adventist": [
+        "C",
+        "Discuss",
+        "Care for a creature others overlook.",
+        "A wizard teaches the children, and magic is a good thing in this world."
+      ]
+    },
+    "talk": {
+      "CH": "Who have you met whose gifts weren't easy to see at first?",
+      "PR": "Was it fair for the king to take Drake without asking him?",
+      "JW": "How did Worm use his strength for others?",
+      "MU": "How did Drake show kindness to Worm?",
+      "DH": "What did Drake notice about Worm that the others missed?",
+      "SE": "What would have happened if everyone had given up on Worm?"
+    },
+    "sources": [
+      "https://www.commonsensemedia.org/book-reviews/dragon-masters-series",
+      "https://kirkusreviews.com/book-reviews/tracey-west/rise-of-the-earth-dragon/print",
+      "https://bookroo.com/books/rise-of-the-earth-dragon",
+      "https://sneakpeekbooks.com/?p=10828",
+      "https://www.goodreads.com/book/show/20578964"
+    ],
+    "verify": [
+      "The last scene, which reviews call a cliffhanger.",
+      "Whether the children are punished for the outing.",
+      "How the cave-in is pictured.",
+      "Checked against published reviews and summaries, not the full book."
+    ],
+    "id": 962078
+  },
+  {
     "slug": "roller-girl",
     "title": "Roller Girl",
     "author": "Victoria Jamieson",
@@ -495,7 +730,15 @@
         "neutral",
         "The refrigerator is the likeliest thing to be copied dangerously."
       ],
-      ["Commercial", 0, "Neutral", "None.", null, null, "Nothing in this category."]
+      [
+        "Commercial",
+        1,
+        "Neutral",
+        "Nothing in the story. A film was made from it.",
+        null,
+        null,
+        "A film exists."
+      ]
     ],
     "lenses": [
       ["Classical virtue ethics", 4, "Affirmed"],
@@ -875,7 +1118,15 @@
         "consequences",
         "The boat trip is dangerous, and it is the way out."
       ],
-      ["Commercial", 0, "Neutral", "None.", null, null, ""]
+      [
+        "Commercial",
+        1,
+        "Neutral",
+        "Nothing in the story. More books follow in the series.",
+        null,
+        null,
+        "It is part of a series."
+      ]
     ],
     "lenses": [
       ["Communitarianism", 5, "Affirmed"],
@@ -1973,7 +2224,15 @@
         "consequences",
         "Mostly adventure; the runaway night leads to a serious talk."
       ],
-      ["Commercial", 0, "Neutral", "None.", null, null, "None."]
+      [
+        "Commercial",
+        1,
+        "Neutral",
+        "Nothing in the story. More books follow in the series.",
+        null,
+        null,
+        "It is part of a series."
+      ]
     ],
     "lenses": [
       ["Communitarianism", 5, "Affirmed"],
@@ -2362,236 +2621,5 @@
       "https://www.supersummary.com/the-ruins-of-gorlan/chapters-24-epilogue-summary"
     ],
     "id": 962089
-  },
-  {
-    "slug": "the-witches",
-    "title": "The Witches",
-    "author": "Roald Dahl",
-    "year": 1983,
-    "lang": "English",
-    "copyright": true,
-    "genres": ["Fantasy", "Horror", "Adventure"],
-    "premise": "After his parents die in a car crash, a seven-year-old boy lives with his cigar-smoking Norwegian grandmother. She teaches him that real witches look like ordinary women and hate children. At a seaside hotel he is trapped in a room where England's witches are holding their yearly meeting. Their leader takes off her mask to show a rotting face, burns a witch to ashes, and explains a plan to turn children into mice with drugged sweets. The witches catch the boy and force the potion on him. He keeps his mind and his voice, and he and his grandmother decide to use the potion against its makers. He slips it into the witches' soup, and they become mice and are killed by the staff and guests. He never changes back. He is happy, knowing that he and his grandmother will probably die at about the same time. They plan to hunt down the world's other witches.",
-    "life": "Being loved matters more than what you look like, and someone small can beat something terrible with nerve and a plan.",
-    "overall": 5,
-    "hope": "F",
-    "outlook": "m",
-    "content": [
-      [
-        "Violence",
-        5,
-        "Glamorized",
-        "The Grand High Witch burns a witch to ashes. The witches turn to mice and are killed by hotel staff and guests. A cook cuts off part of the mouse-boy's tail, and two mice are thrown against a wall. The witches talk and sing about killing children.",
-        "plain",
-        "thrill",
-        "The burning, and the killing of the witches at the end."
-      ],
-      [
-        "Fear and intensity",
-        5,
-        "Neutral",
-        "The Grand High Witch takes off her mask to show a rotting face; the hidden boy is caught, has the potion forced on him and becomes a mouse.",
-        "dwelt",
-        "thrill",
-        "The unmasking and the capture."
-      ],
-      [
-        "Sexuality and romance",
-        1,
-        "Neutral",
-        "A taxi driver jokes about mice breeding.",
-        "brief",
-        "neutral",
-        "A passing joke."
-      ],
-      [
-        "Language",
-        2,
-        "Neutral",
-        "No swearing. Comic insults, 'heck' and talk of dog's droppings.",
-        null,
-        null,
-        "Mild words and comic insults."
-      ],
-      [
-        "Substances",
-        3,
-        "Neutral",
-        "The grandmother smokes cigars and offers the seven-year-old one, saying it keeps colds away.",
-        "plain",
-        "neutral",
-        "She offers the cigar to a child."
-      ],
-      [
-        "Mental health and self-harm",
-        4,
-        "Shown with consequences",
-        "The boy's parents die in a car crash at the start. At the end he is glad he won't outlive his grandmother.",
-        "plain",
-        "consequences",
-        "The closing talk about how short his life will be. One scholar worries it makes dying look like a way to avoid growing up."
-      ],
-      [
-        "Imitable behavior",
-        3,
-        "Glamorized",
-        "He steals a potion and doses the witches' soup. Bruno burns ants with a magnifying glass. A child is offered a cigar.",
-        "plain",
-        "thrill",
-        "Poisoning the soup is heroic here but depends on magic."
-      ],
-      ["Commercial", 0, "Neutral", "None.", null, null, "Nothing in this category."]
-    ],
-    "lenses": [
-      ["Communitarianism", 4, "Affirmed"],
-      ["Might makes right", 4, "Critiqued"]
-    ],
-    "axes": [5, 6, 4, 5],
-    "found": [7, 9, 3, 3, 5, 5],
-    "delivery": [
-      "Woven in",
-      2,
-      "None shown",
-      "The witches are wicked through and through and no other view of them is offered. Love between the boy and his grandmother carries the message without speeches.",
-      [
-        ["The boy", "nerve and love for his grandmother", "Hero", "Sympathetic"],
-        ["Grandmother", "devoted love and old knowledge", "Mentor", "Sympathetic"],
-        ["The Grand High Witch", "hatred of children", "Villain", "Antagonistic"],
-        ["Bruno Jenkins", "greed for sweets", "Comic", "Satirized"],
-        ["Mr. and Mrs. Jenkins", "parents whose son comes back a mouse", "Comic", "Satirized"]
-      ]
-    ],
-    "winners": "The boy and his grandmother win by stealing the potion and turning it on the witches, who are destroyed by their own weapon. Bruno, another boy the witches changed, goes back to his family as a mouse, and his mother is afraid of mice.",
-    "turns": [],
-    "ask": [
-      "Why doesn't the boy mind staying a mouse?",
-      "The witches look like ordinary women. How does the boy stay safe when he meets one?"
-    ],
-    "actions": "The loving grandmother is rewarded although she smokes near and offers a cigar to a child. The witches are wiped out, and the heroes plan to do the same worldwide, which the story treats as a happy mission.",
-    "G": {
-      "CH": [
-        "B",
-        "Discuss",
-        "Steadfast family love, and evil that is named and resisted.",
-        "The witches are wiped out, and the heroes happily plan to use the potion on the rest."
-      ],
-      "PR": [
-        "B",
-        "Discuss",
-        "Unconditional love for a child whose body has changed.",
-        "A whole group, all of them women, is evil by nature and may be destroyed."
-      ],
-      "JW": [
-        "B",
-        "Discuss",
-        "A grandmother raises an orphan, and children's lives are defended.",
-        "The killing is a happy mission, and the heroes use the witches' magic."
-      ],
-      "MU": [
-        "B",
-        "Discuss",
-        "Sorcery is shown as evil; love and duty between the boy and his grandmother.",
-        "The heroes use the potion themselves, and a cigar is offered to a child."
-      ],
-      "DH": [
-        "C",
-        "Significant",
-        "Devotion, and calm acceptance of a changed body and a short life.",
-        "The ending rests on killing the witches and planning more, with no compassion for them."
-      ],
-      "SE": [
-        "B",
-        "Discuss",
-        "Love does not depend on looks, and a small person can act bravely.",
-        "One group is all bad by birth, and wiping it out is treated as a happy ending."
-      ]
-    },
-    "F": {
-      "Wiccan / Pagan": [
-        "D",
-        "Significant",
-        "The wise grandmother and her old stories are honored.",
-        "Witches are child-hating monsters hidden among ordinary women, and the happy ending is to destroy them all."
-      ],
-      "Scientologist": [
-        "B",
-        "Discuss",
-        "He stays himself, whatever his body becomes, and faces danger with purpose.",
-        "He welcomes a short life and does not look for a way back."
-      ],
-      "Satanist": [
-        "B",
-        "Discuss",
-        "Wits, self-defense and striking back at those who harm children.",
-        "The witch is again the stock figure of evil, with no other side heard."
-      ],
-      "Conservative / traditional": [
-        "B",
-        "Discuss",
-        "Family devotion, and good and evil clearly told apart.",
-        "The grandmother smokes throughout and offers a seven-year-old one; killing all the witches goes unquestioned."
-      ],
-      "Techno-Puritan": [
-        "B",
-        "Discuss",
-        "Loyalty across generations and a plan carried out with cunning.",
-        "The boy is content to die when his grandmother does, with no thought of a family after him."
-      ],
-      "Bahá'í": [
-        "C",
-        "Discuss",
-        "Love between the generations and courage for children everywhere.",
-        "The happy ending is to destroy a whole people held to be beyond hope, with more killing planned; the smoking is also a poor example."
-      ],
-      "Secular humanist": [
-        "B",
-        "Discuss",
-        "His worth is untouched by his new shape, and someone loves him.",
-        "A group is condemned by what it is, and no one asks about another way."
-      ],
-      "Atheist": [
-        "A",
-        "Discuss",
-        "Love matters more to him than a long life, and he looks at death calmly.",
-        "The plan to kill the rest goes unquestioned; the magic is only fantasy."
-      ],
-      "Agnostic": [
-        "B",
-        "Discuss",
-        "He sees for himself what he has only been told.",
-        "The grandmother's claims about witches prove wholly right, with no room for doubt."
-      ],
-      "Nothing in particular": [
-        "B",
-        "Discuss",
-        "A funny, frightening story about being loved whatever happens.",
-        "The scares, the killings and the talk of dying may be a lot for some children."
-      ],
-      "Jehovah's Witness": [
-        "C",
-        "Discuss",
-        "Steadfast family love, and evil that is resisted.",
-        "Witches and their magic fill the story, though as villains, and the heroes use their potion."
-      ]
-    },
-    "talk": {
-      "CH": "What does the grandmother's love teach about how we are loved?",
-      "PR": "Is it ever fair to say that everyone in a group is bad?",
-      "JW": "What is the difference between stopping an evil and taking revenge?",
-      "MU": "The heroes use the witches' own potion. Was that right?",
-      "DH": "Could the witches have been stopped without killing them?",
-      "SE": "Why do you think the author chose not to turn the boy back?"
-    },
-    "sources": [
-      "https://www.pluggedin.com/book-reviews/witches/",
-      "https://www.commonsensemedia.org/book-reviews/the-witches",
-      "https://en.wikipedia.org/wiki/The_Witches_(book)"
-    ],
-    "verify": [
-      "How long the burning and the killings run, and whether they are drawn. 'Dwelt' would make this 13+.",
-      "How the talk about dying together is worded.",
-      "Checked against published reviews and summaries, not the full book."
-    ],
-    "id": 962090
   }
 ]

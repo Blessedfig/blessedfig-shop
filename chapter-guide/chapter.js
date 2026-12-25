@@ -27,13 +27,6 @@
   };
   const PAGE = 12;
 
-  window.writtenFor = s => (s && s.written_for) || null;
-  // The age we show: the older of what is on the page and who usually reads the book.
-  const readerBand = s => {
-    const a = ageBand(s),
-      w = window.writtenFor(s);
-    return a && w && BANDS.indexOf(w) > BANDS.indexOf(a) ? w : a;
-  };
   // An age card holds the books kids that age usually read, without any whose content we suggest for teenagers. A book
   // suggested for 10 and up stays off the 7 and 8 card, and a book with no age yet stays off all three.
   function fitsAge(s, age) {
@@ -45,7 +38,7 @@
       !ageUnset(s) &&
       s.ages[0] <= youngest + 1 &&
       s.ages[1] >= youngest &&
-      BANDS.indexOf(readerBand(s)) <= BANDS.indexOf(limit)
+      BANDS.indexOf(shownAge(s)) <= BANDS.indexOf(limit)
     );
   }
   // Reviews written for this guide have ids from 962001, in the order of our list of favorites.
@@ -76,7 +69,7 @@
   }
 
   function fcard(s) {
-    const b = readerBand(s),
+    const b = shownAge(s),
       f = state.profile && s.entry ? fitFor(s.entry, state.profile) : null;
     return `<a class="fbook" href="${link(s)}"><span class="cv"><span class="cloth c${s.id % 5}" aria-hidden="true">${esc(s.title)}</span>${coverImg(s, 'cover', 'medium', true)}${f ? gradeTile(f.g, f.prov, 'sm') : ''}</span>
       <span><h3>${esc(s.title)}</h3><p class="by">${esc(s.native || '')}${s.year ? ', ' + esc(s.yearLabel || s.year) : ''}</p>
@@ -104,7 +97,7 @@
     const kinds = KINDS.map(([k, name]) => [k, name, ofAge.filter(s => fitsKind(s, k)).length]).filter(
       ([k, , n]) => n || k === kind
     );
-    const older = all.filter(s => BANDS.indexOf(readerBand(s)) > BANDS.indexOf('10+')).length;
+    const older = all.filter(s => BANDS.indexOf(shownAge(s)) > BANDS.indexOf('10+')).length;
     const unset = all.filter(ageUnset).length;
     const pocket = POCKETS.find(x => x[0] === age) || POCKETS[0];
     return `<div class="fam chapter">

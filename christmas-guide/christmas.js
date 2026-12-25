@@ -84,10 +84,10 @@
     ['Progressive values', 'Progressive values'],
   ];
   // An age choice shows the titles suggested for that age or younger, so "Teens" includes the little ones' books.
-  const fitsAge = (s, a) => !a || BANDS_UP.indexOf(ageBand(s)) <= BANDS_UP.indexOf(a);
+  const fitsAge = (s, a) => !a || BANDS_UP.indexOf(shownAge(s)) <= BANDS_UP.indexOf(a);
 
   function fcard(s) {
-    const b = ageBand(s),
+    const b = shownAge(s),
       f = state.profile && s.entry ? fitFor(s.entry, state.profile) : null,
       r = s.pubrating;
     return `<a class="fbook" href="${link(s)}"><span class="cv">${titleCard(s)}${coverImg(s, 'cover', 'medium')}${f ? gradeTile(f.g, f.prov, 'sm') : ''}</span>
@@ -97,7 +97,7 @@
   }
   const gradedFor = p => (p === 'Christian (any)' ? 'Christian families' : LABEL(p));
   const byAgeThenYear = (a, b) =>
-    BANDS_UP.indexOf(ageBand(a)) - BANDS_UP.indexOf(ageBand(b)) || (+a.year || 0) - (+b.year || 0);
+    BANDS_UP.indexOf(shownAge(a)) - BANDS_UP.indexOf(shownAge(b)) || (+a.year || 0) - (+b.year || 0);
 
   window.viewStart = function () {
     const p = state.profile,

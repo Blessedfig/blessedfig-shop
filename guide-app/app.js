@@ -827,7 +827,7 @@ function sortSeries(list, key, p) {
       push: (a, b) => (mainFn(b.entry)?.push ?? -1) - (mainFn(a.entry)?.push ?? -1) || pop(a, b),
       title: (a, b) => (a.title || a.romaji || '').localeCompare(b.title || b.romaji || ''),
       ageband: (a, b) =>
-        (BANDS.indexOf(ageBand(a) ?? 'z') + 1 || 9) - (BANDS.indexOf(ageBand(b) ?? 'z') + 1 || 9) ||
+        (BANDS.indexOf(shownAge(a) ?? 'z') + 1 || 9) - (BANDS.indexOf(shownAge(b) ?? 'z') + 1 || 9) ||
         (lv(a) ?? 99) - (lv(b) ?? 99) ||
         pop(a, b),
       level: (a, b) => (lv(a) ?? 99) - (lv(b) ?? 99) || pop(a, b),
@@ -960,25 +960,37 @@ const ageNote = s =>
     : ageBand(s) && s._checkedUp
       ? `<p><strong>Raised to ${esc(ageBand(s))} after a second look.</strong> ${esc(s.age_checked[1])}</p>`
       : '';
-const bandChip = s => {
+// The age readers see: the oldest of three. The content age (ageBand), who the title is written for (a gentle book
+// for adults is not a read-aloud; scripts/ages/written_for.json) and, where the guide sets publisherMinimum, the
+// publisher's own minimum age (manga waits on Christian: it would raise about 300 series). The same rule
+// is shown_age() in scripts/catalog_build.py, so the Book Guide lists the age a title's own page shows.
+const writtenFor = s => s.written_for || null;
+const PUB_BANDS = [[17.5, '18+'], [15, '16+'], [11, '13+'], [9, '10+'], [0, '7+']]; // a publisher's 15+ is our 16+
+const pubBand = s => (GUIDE.publisherMinimum && s.pubrating ? PUB_BANDS.find(([age]) => s.pubrating.min_age >= age)[1] : null);
+function shownAge(s) {
   const b = ageBand(s);
+  return b && [b, writtenFor(s), pubBand(s)].reduce((a, x) => (x && BANDS.indexOf(x) > BANDS.indexOf(a) ? x : a));
+}
+const bandChip = s => {
+  const b = ageBand(s),
+    age = shownAge(s);
   if (ageUnset(s)) return `<span class="chip" style="font-weight:700" title="${esc(s.age_unset)}">Age not established</span>`;
   if (!b) return '';
+  if (age !== b) {
+    const why =
+      writtenFor(s) === age
+        ? `The youngest readers this ${WORD.item} is made for.`
+        : 'The publisher rates it for older readers than our content scores suggest, so we show the older age.';
+    return `<span class="chip" style="font-weight:700" title="${esc(why)} Its content alone would suit ages ${esc(b)}.">Ages ${age}</span><span class="chip" title="Suggested from the mature content scores, not a publisher rating">Content alone: ${b}</span>`;
+  }
   if (s._checkedUp) return `<span class="chip" style="font-weight:700" title="${esc('Raised after a second look at this review. ' + s.age_checked[1])}">Ages ${b}</span>`;
-  const w = writtenFor(s);
-  if (w && BANDS.indexOf(w) > BANDS.indexOf(b))
-    return `<span class="chip" style="font-weight:700" title="The youngest readers this book is written for. Its content alone would suit ages ${esc(b)}.">Ages ${w}</span><span class="chip" title="Suggested from the mature content scores, not a publisher rating">Content alone: ${b}</span>`;
   return `<span class="chip" style="font-weight:700" title="${floorRaised(s) ? esc('No younger than ' + s.band_floor.band + ' because readers tag it ' + s.band_floor.why.join(', ') + TEXT.bandSource) : (s._purposeDown ? 'One step younger than the scores alone, because the story condemns this content or shows its cost. ' : '') + 'Suggested from the mature content scores, not a publisher rating'}">Ages ${b}</span>`;
 };
 const BAND_AGE = { '7+': 7, '10+': 10, '13+': 13, '16+': 16, '18+': 18 };
-// The youngest readers a book is written for, separate from its content scores. Two guides set it
-// (window.writtenFor in classics-guide/family.js and school-guide/school.js): Pride and Prejudice has little mature content but is not a read-aloud.
-const writtenFor = s => (typeof window.writtenFor === 'function' && window.writtenFor(s)) || null;
 const suitsBand = (s, band) =>
   (!ageUnset(s) || band === '18+') &&
-  BANDS.indexOf(ageBand(s)) <= BANDS.indexOf(band) &&
-  (!s.pubrating || s.pubrating.min_age <= BAND_AGE[band]) &&
-  (!writtenFor(s) || BANDS.indexOf(writtenFor(s)) <= BANDS.indexOf(band));
+  BANDS.indexOf(shownAge(s)) <= BANDS.indexOf(band) &&
+  (!s.pubrating || s.pubrating.min_age <= BAND_AGE[band]);
 const pubOlder = s => {
   const b = ageBand(s),
     r = s.pubrating;
@@ -992,7 +1004,7 @@ const pubChip = s => {
 const pubLine = s => {
   const r = s.pubrating;
   if (!r) return '<span class="note">' + TEXT.noPubRating + '</span>';
-  return `<span class="note">Publisher rating: <a href="${esc(r.url)}" rel="noopener">${esc(r.publisher)} ${esc(r.rating)}</a>.${pubOlder(s) ? ' <strong>The publisher rates it for older readers than our band suggests.</strong> Go with the older age until we check.' : ''}</span>`;
+  return `<span class="note">Publisher rating: <a href="${esc(r.url)}" rel="noopener">${esc(r.publisher)} ${esc(r.rating)}</a>.${pubOlder(s) ? ' <strong>The publisher rates it for older readers than our band suggests.</strong>' + (GUIDE.publisherMinimum ? ' We show the older age.' : ' Go with the older age until we check.') : ''}</span>`;
 };
 const BAND_LEGEND = `<p>Each graded ${WORD.item} gets a <strong>suggested age band</strong>: 7+, 10+, 13+, 16+ or 18+. It comes from the mature content scores. A ${WORD.item} fits a band only if <em>every</em> category is at or under that band's limit:</p>
   <div class="scroll"><table><thead><tr><th>Category</th>${BANDS.slice(0, 4)
@@ -1009,7 +1021,8 @@ const BAND_LEGEND = `<p>Each graded ${WORD.item} gets a <strong>suggested age ba
   <p><strong>Drinking:</strong> adults having a drink without getting drunk (a toast, wine at dinner, a pipe) is part of everyday life, so it scores 1 or 2 and fits 7+. It is still listed in the review. Drunkenness at length, a child drinking or smoking, drugs and drunk driving score higher.</p>
   ${TEXT.bandFloor}
   <p>Anything above the 16+ limits, and any title marked adult, is 18+. This is our suggestion, not the publisher's rating, and it does not judge the message: a 13+ ${WORD.item} can still grade D for your tradition. When a ${WORD.item} is flagged "may be understated", treat the band as a minimum.</p>
-  <p>Where we have it, the <strong>publisher's own rating</strong> is shown beside our band (for example VIZ "T+ (Older Teen)" or Seven Seas "Teen 13+"). It is read from the publisher's site for VIZ Media, Yen Press and Seven Seas. Kodansha and smaller publishers are not covered yet. When the publisher rates a ${WORD.item} for older readers than our band, the chip is shown in red and we suggest going with the older age. The guided results on the opening page leave such ${WORD.items} out of the younger age groups.</p>`;
+  <p>Where we have it, the <strong>publisher's own rating</strong> is shown beside our band (for example VIZ "T+ (Older Teen)" or Seven Seas "Teen 13+"). It is read from the publisher's site for VIZ Media, Yen Press and Seven Seas. Kodansha and smaller publishers are not covered yet. When the publisher rates a ${WORD.item} for older readers than our band, the chip is shown in red and ${GUIDE.publisherMinimum ? "the age we show is the publisher's." : 'we suggest going with the older age. The guided results on the opening page leave such ' + WORD.items + ' out of the younger age groups.'}</p>
+  ${GUIDE.publisherMinimum ? `<p>The age also takes in <strong>who a ${WORD.item} is made for</strong>. A gentle novel for adults may have nothing mature in it and still not suit a seven-year-old. We show the oldest of the three: the content age, the readers it is made for, and the publisher's age.</p>` : ''}`;
 // ---- Simple start: one question at a time, then a short list. Detail opens on tap. ----
 const TRAD_GROUPS = [
   ['Christian', 'Christian', 'Any church or denomination'],
@@ -1044,7 +1057,7 @@ function startList() {
   return { pool, list };
 }
 function card(s, fit) {
-  const b = ageBand(s),
+  const b = shownAge(s),
     older = pubOlder(s);
   const sub = [GRADE_TEXT[fit.g][0], (s.genres || []).slice(0, 2).join(', '), b ? `Ages ${b}` : ageUnset(s) && 'Age not established']
     .filter(Boolean)
@@ -1665,11 +1678,11 @@ function loadOne(id) {
 const TOPIC_WORDS = [
   [
     'Same-sex relationships and gender identity',
-    /same-sex|\bgay\b|lesbian|boys' love|girls' love|\bBL\b|\byuri\b|transgender|gender identity|cross-?dress|LGBT|shounen ai|shoujo ai/i,
+    /same-sex|\bgay\b|lesbian|boys' love|girls' love|\bBL\b|\byuri\b|transgender|gender identity|cross-?dress|LGBT|shounen ai|shoujo ai|(between|among) (two )?(men|boys|males|women|girls)\b/i,
   ],
   [
     'Sexuality, nudity and modesty',
-    /sex|nud|fan ?service|modest|lust|chastit|purity|ecchi|suggestive|underwear|harem|kiss|romance|erotic/i,
+    /sex|nud|fan ?service|modest|lust|chastit|purity|ecchi|suggestive|underwear|harem|kiss|romance|erotic|titillat|revealing art|drawn to one lead/i,
   ],
   [
     'Violence, war and revenge',
@@ -1920,7 +1933,7 @@ function glance(s) {
   if (!e) return '';
   return `<section class="glance" aria-label="At a glance">
       ${ageNote(s)}
-      ${pubOlder(s) ? `<p><b>${esc(s.pubrating.publisher)} rates it for older readers.</b> Go with the older age.</p>` : ''}
+      ${pubOlder(s) ? `<p><b>${esc(s.pubrating.publisher)} rates it for older readers.</b> ${GUIDE.publisherMinimum ? 'We show the older age.' : 'Go with the older age.'}</p>` : ''}
       <p>${glanceWarning(s)}${(e.understated || []).length ? ' Intensity may be understated.' : ''} <a href="#" data-jump=".agebox">More on content</a></p>
       ${e.life_message ? `<p><b>What it teaches:</b> ${esc(e.life_message)}</p>` : ''}</section>`;
 }
