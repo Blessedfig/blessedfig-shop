@@ -848,7 +848,7 @@ const TF_RIGHTHERE = [
 const TF_KIND = {
   // a word about the nearest place, by kind
   park: [
-    'Kids, dogs, frisbees. Parks are the best part of town.',
+    '@early,summer,late|Kids, dogs, frisbees. Parks are the best part of town.',
     "There's room on a bench if you want to sit.",
     '@early,summer,late|Picnic tables fill up fast on summer Sundays.',
     "@snow|They pack down a sled run here when the snow's good.",
