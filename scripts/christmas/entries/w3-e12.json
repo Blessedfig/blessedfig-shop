@@ -19,6 +19,7 @@
   "overall": 3,
   "hope": "F",
   "outlook": "h",
+  "warning": "Two crooks pose as an orphan's parents and plan to 'do away with' her once they have the money, but are caught. She learns that her real parents died in a fire. A cruel matron bullies the orphans, and her drinking is sometimes played for laughs.",
   "content": [
    [
     "Violence",
@@ -97,11 +98,6 @@
    [
     "Communitarianism",
     5,
-    "Affirmed"
-   ],
-   [
-    "Secular humanism",
-    4,
     "Affirmed"
    ],
    [
@@ -415,11 +411,6 @@
     "Classical virtue ethics",
     5,
     "Affirmed"
-   ],
-   [
-    "Traditionalism",
-    4,
-    "Affirmed"
    ]
   ],
   "axes": [
@@ -537,8 +528,8 @@
    "PR": [
     "A",
     "Minor",
-    "The dignity of shop workers and fair treatment by an employer.",
-    "Little to raise."
+    "The dignity of shop workers, and an owner who learns he wronged a loyal clerk.",
+    "The owner drives out a loyal clerk on a false suspicion before making it right; a suicide attempt."
    ],
    "JW": [
     "A",
@@ -729,11 +720,6 @@
     "Consumerism",
     6,
     "Affirmed"
-   ],
-   [
-    "Communitarianism",
-    4,
-    "Affirmed"
    ]
   ],
   "axes": [
@@ -754,7 +740,7 @@
    "Subtle",
    0,
    "None",
-   "There is no story or stated moral; the design rewards walking, logging in on event days, sending Gifts to friends and buying the Deluxe pass for extra bonuses. No characters change, so turns is empty.",
+   "There is no story or stated moral; the design rewards walking, logging in on event days, sending Gifts to friends and buying the Deluxe pass for extra bonuses. No characters change.",
    [
     [
      "The player (trainer)",
@@ -924,7 +910,7 @@
     "Guns, swords and explosives with frequent gunfire and cries of pain; some weapons cause large blood-splatter effects and wounded characters bleed (ESRB); Common Sense calls the blood subtle and cartoony. The holiday snowball and prop hunt modes are milder.",
     "dwelt",
     "thrill",
-    "Every standard match is won by eliminating the other team."
+    "Standard matches are gunfights over objectives, won by holding the objective or eliminating the other team."
    ],
    [
     "Fear and intensity",
@@ -1005,16 +991,6 @@
     "Transhumanism",
     4,
     "Explored"
-   ],
-   [
-    "Hedonism",
-    4,
-    "Affirmed"
-   ],
-   [
-    "Expressive individualism",
-    4,
-    "Affirmed"
    ]
   ],
   "axes": [
@@ -1035,7 +1011,7 @@
    "Subtle",
    1,
    "None",
-   "There is no story or stated moral in the event; the design rewards winning matches as a team, finishing event challenges and owning holiday outfits, with paid ones promoted next to free ones. No characters change, so turns is empty.",
+   "There is no story or stated moral in the event; the design rewards winning matches as a team, finishing event challenges and owning holiday outfits, with paid ones promoted next to free ones. No characters change.",
    [
     [
      "The player's hero",
@@ -1165,7 +1141,7 @@
     "D",
     "Significant",
     "Teamwork with friends.",
-    "Shooting other players is the goal of standard matches, against the nonresistance Mennonite confessions teach; outfit sales sit poorly with simple living."
+    "Shooting other players is a constant part of standard matches, against the nonresistance Mennonite confessions teach; outfit sales sit poorly with simple living."
    ]
   },
   "talk": {
@@ -1238,7 +1214,7 @@
     "'Sh*t' and 'sh*te' in dialogue and women called 'whores' (ESRB; Common Sense); player chat is filtered but not fully.",
     "n/a",
     "neutral",
-    "Insults in dialogue and unmoderated player text chat."
+    "Insults in dialogue and player text chat that is only partly filtered."
    ],
    [
     "Substances",
@@ -1317,7 +1293,7 @@
    "Subtle",
    1,
    "None",
-   "The festival's lore praises giving to children, and the game rewards finishing each year's short quest with free gifts (2025's quest is about sharing warm drinks); around them, the wider game rewards subscription play, cooperation in groups and collecting. The yearly quests are too short for a lasting change of mind, so turns is empty.",
+   "The festival's lore praises giving to children, and the game rewards finishing each year's short quest with free gifts (2025's quest is about sharing warm drinks); around them, the wider game rewards subscription play, cooperation in groups and collecting. The yearly quests are too short for a lasting change of mind.",
    [
     [
      "The player (Warrior of Light)",
@@ -1379,7 +1355,7 @@
    "DH": [
     "B",
     "Minor",
-    "Generosity and service; a Japanese-made game that treats the festival as a secular winter custom.",
+    "Generosity and service; a Japanese-made game whose winter festival centers on giving, in a made-up world with its own gods.",
     "Combat as play and long hours."
    ],
    "SE": [
@@ -1399,7 +1375,7 @@
    "Reform Jewish": [
     "B",
     "Minor",
-    "A secular-style winter festival of giving that never names Christmas.",
+    "A winter festival of giving that never names Christmas.",
     "Subscription costs and chat with strangers."
    ],
    "Jehovah's Witness": [
