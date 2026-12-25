@@ -50,6 +50,7 @@ const DRAFTS = {
   'r25-world-b': 'Round 25 winner, World of Antigo: the town outside downtown in winter (World Builder Inner)',
   'r25-story-b': 'Round 25 winner, Stories within: TODAY ONLY, the menu that follows whims at Robin\'s Roost Park (Story Weaver Light)',
   'r26-guide-b': 'Round 26 draft: pointing players to the rest of the story, the party as the compass (guide b)',
+  'r26-no-pulls': 'Round 26 fixes for Christian: nothing pulls you back (loans and interest count open time, consignment sells with play, fewer Fig Tree directions)',
 };
 const DRAFT_ON = (function () {
   const id = new URLSearchParams(location.search).get('draft');
