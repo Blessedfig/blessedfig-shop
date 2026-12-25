@@ -17,6 +17,12 @@ document.addEventListener('click', function (e) {
     d.scrollIntoView({ block: 'start' });
   }
 });
+document.addEventListener('click', e => {
+  const a = e.target.closest('[data-jump]');
+  if (!a) return;
+  e.preventDefault();
+  document.querySelector(a.dataset.jump)?.scrollIntoView({ block: 'start' });
+});
 window.mnorm = function (t) {
   return String(t || '')
     .toLowerCase()
@@ -306,6 +312,8 @@ function applyRealign(d, a) {
       if (!s.warning) s.warning = AD[k].replace(/ \(see entry\)$/, '') + '.';
     }
     if (OL[k]) s._ol = OL[k];
+    if (a.ages && a.ages[k]) s.age_checked = a.ages[k]; // [band, why]: never shown younger (scripts/manga_ages.py)
+    if (a.age_unset && a.age_unset[k]) s.age_unset = a.age_unset[k]; // why no age can be given yet
   });
   d.series.forEach(s => {
     const e = s.entry,
@@ -897,6 +905,8 @@ const shownLine = c =>
         .join('; ')
         .replace(/^./, m => m.toUpperCase())}${c.why_shown ? ': ' + esc(c.why_shown) : ''}</div>`
     : '';
+// One label for what the story does with it: the purpose, where the review records one, else the older framing.
+const framed = c => (c.score && PURPOSE_WORDS[c.purpose] ? PURPOSE_WORDS[c.purpose].replace(/^./, m => m.toUpperCase()) : c.framing);
 const PURPOSEFUL = { condemned: 1, consequences: 1 },
   PURPOSE_FLOOR = '13+'; // the purpose step lowers teen bands only; for young children, what is there counts
 const counted = c => Math.max(0, (c.score || 0) - (SHOWN_LESS[c.shown] || 0));
@@ -905,7 +915,9 @@ const bandOf = sc =>
 function ageBand(s) {
   if (!s.entry) return null;
   if (isAdult(s)) return '18+';
-  const content = s.entry.content || [],
+  if (s.age_unset) return null;
+  // Some older reviews name the category "Sexuality and romance (incl. fan service, ...)".
+  const content = (s.entry.content || []).map(c => ({ ...c, category: c.category.split(' (')[0] })),
     sc = {};
   content.forEach(c => (sc[c.category] = counted(c)));
   let i = BANDS.indexOf(bandOf(sc));
@@ -926,7 +938,10 @@ function ageBand(s) {
   const b = BANDS[i],
     f = s.band_floor && s.band_floor.band; // minimum from strong reader tags (gore, psychosexual, horror...)
   s._floorUp = !!(f && BANDS.indexOf(f) > i);
-  return s._floorUp ? f : b;
+  const age = s._floorUp ? f : b,
+    k = s.age_checked && s.age_checked[0];
+  s._checkedUp = !!(k && BANDS.indexOf(k) > BANDS.indexOf(age));
+  return s._checkedUp ? k : age;
 }
 const floorRaised = s => !!(ageBand(s) && s._floorUp);
 const AGES = [
@@ -937,9 +952,19 @@ const AGES = [
   ['16 or 17', '16+'],
   ['18 or older', '18+'],
 ];
+// Too little is known to give an age (scripts/manga_ages.py): the page says so and the younger filters leave it out.
+const ageUnset = s => !!(s.entry && s.age_unset && !isAdult(s));
+const ageNote = s =>
+  ageUnset(s)
+    ? `<p><strong>We can't give this one an age yet.</strong> ${esc(s.age_unset)} Please look into it before handing it to a younger reader.</p>`
+    : ageBand(s) && s._checkedUp
+      ? `<p><strong>Raised to ${esc(ageBand(s))} after a second look.</strong> ${esc(s.age_checked[1])}</p>`
+      : '';
 const bandChip = s => {
   const b = ageBand(s);
+  if (ageUnset(s)) return `<span class="chip" style="font-weight:700" title="${esc(s.age_unset)}">Age not established</span>`;
   if (!b) return '';
+  if (s._checkedUp) return `<span class="chip" style="font-weight:700" title="${esc('Raised after a second look at this review. ' + s.age_checked[1])}">Ages ${b}</span>`;
   const w = writtenFor(s);
   if (w && BANDS.indexOf(w) > BANDS.indexOf(b))
     return `<span class="chip" style="font-weight:700" title="The youngest readers this book is written for. Its content alone would suit ages ${esc(b)}.">Ages ${w}</span><span class="chip" title="Suggested from the mature content scores, not a publisher rating">Content alone: ${b}</span>`;
@@ -950,6 +975,7 @@ const BAND_AGE = { '7+': 7, '10+': 10, '13+': 13, '16+': 16, '18+': 18 };
 // (window.writtenFor in classics-guide/family.js and school-guide/school.js): Pride and Prejudice has little mature content but is not a read-aloud.
 const writtenFor = s => (typeof window.writtenFor === 'function' && window.writtenFor(s)) || null;
 const suitsBand = (s, band) =>
+  (!ageUnset(s) || band === '18+') &&
   BANDS.indexOf(ageBand(s)) <= BANDS.indexOf(band) &&
   (!s.pubrating || s.pubrating.min_age <= BAND_AGE[band]) &&
   (!writtenFor(s) || BANDS.indexOf(writtenFor(s)) <= BANDS.indexOf(band));
@@ -1020,7 +1046,7 @@ function startList() {
 function card(s, fit) {
   const b = ageBand(s),
     older = pubOlder(s);
-  const sub = [GRADE_TEXT[fit.g][0], (s.genres || []).slice(0, 2).join(', '), b && `Ages ${b}`]
+  const sub = [GRADE_TEXT[fit.g][0], (s.genres || []).slice(0, 2).join(', '), b ? `Ages ${b}` : ageUnset(s) && 'Age not established']
     .filter(Boolean)
     .map(esc)
     .join(' · ');
@@ -1735,8 +1761,8 @@ function whyBody(s) {
   const ev = [...(e.content || [])]
     .filter(c => (c.score || 0) >= 1)
     .sort((a, b) => (b.score || 0) - (a.score || 0));
-  const srcs = e.quick ? e.sources || [] : deep ? deep.sources : [];
-  const open = deep ? deep.checklist.filter(c => !c.done) : (e.to_verify || []).map(t => ({ text: t }));
+  const srcs = e.quick ? e.sources || [] : (deep && deep.sources) || [];
+  const open = deep && deep.checklist ? deep.checklist.filter(c => !c.done) : (e.to_verify || []).map(t => ({ text: t }));
   const opts = ['Christian (any)', ...GROUPS.flatMap(x => x[1]).filter(x => x !== 'Christian (any)')];
   return `<label class="eyebrow" for="whyfor">Show the reasoning for</label><select id="whyfor">${opts.map(o => `<option ${o === p ? 'selected' : ''}>${esc(o)}</option>`).join('')}</select>
   ${names.length > 1 ? `<p class="note">"Any Christian church" shows the middle grade of ${names.length} traditions. ${mid ? `The middle one here is ${esc(mid)}, opened first.` : ''} Tap any tradition to see its steps.</p>` : ''}
@@ -1846,21 +1872,57 @@ const lensArg = l => {
     return `<div class="lensarg quiet"><p>Raised in the story without a clear verdict either way.</p></div>`;
   return `<div class="lensarg quiet"><p>${(l.strength || 0) < 5 ? 'A smaller thread (strength under 5); its' : 'Its'} argument hasn't been checked against a source yet.</p></div>`;
 };
+// Re-reviewed entries (realign.json) carry scores without a written note, so the score alone decides what is listed.
+const topContent = e =>
+  [...(e.content || [])]
+    .filter(c => (c.score || 0) >= 3 && !(c.note && /^none\.?$/i.test(c.note)))
+    .sort((a, b) => (b.score || 0) - (a.score || 0));
+const contentSay = c =>
+  c.note || [c.frequency, c.framing].filter(Boolean).join('; ').replace(/^./, m => m.toUpperCase());
+const contentLine = c =>
+  `<b>${esc(c.category)} ${esc(+c.score)}/10${contentSay(c) ? ':' : ''}</b> ${esc(contentSay(c))}`;
 // The two or three things a parent most needs to know, shown next to the age rather than inside "What is on the page".
 function contentNotes(e) {
-  // Re-reviewed entries (realign.json) carry scores without a written note, so the score alone decides what is listed;
-  // the reassuring line only shows when nothing scores 3 or more and the overall score is low too.
-  const top = [...(e.content || [])]
-    .filter(c => (c.score || 0) >= 3 && !(c.note && /^none\.?$/i.test(c.note)))
-    .sort((a, b) => (b.score || 0) - (a.score || 0))
-    .slice(0, 3);
+  // The reassuring line only shows when nothing scores 3 or more and the overall score is low too.
+  const top = topContent(e).slice(0, 3);
   if (!top.length)
     return (+e.overall || 0) < 3
       ? '<p class="cnotes-none">Little mature content on the page.</p>'
       : '<p class="note" style="margin:0"><a href="#" data-open="What is on the page">Every content score</a></p>';
-  const say = c => c.note || [c.frequency, c.framing].filter(Boolean).join('; ').replace(/^./, m => m.toUpperCase());
-  return `<ul class="cnotes">${top.map(c => `<li><b>${esc(c.category)} ${esc(+c.score)}/10${say(c) ? ':' : ''}</b> ${esc(say(c))}</li>`).join('')}</ul>
+  return `<ul class="cnotes">${top.map(c => `<li>${contentLine(c)}</li>`).join('')}</ul>
     <p class="note" style="margin:0"><a href="#" data-open="What is on the page">Every content score</a></p>`;
+}
+// The first thing on a title's page: the age and any publisher rating beside the cover, then the main content warning
+// and one sentence on what the title teaches. The full versions of all three stay further down the page.
+const glanceAge = s => (s.entry ? `<p class="chips glance-age">${bandChip(s)}${pubChip(s)}</p>` : '');
+const GLANCE_NOTE = 120;
+// A long note stops at the last full point that fits; the whole of it is under "Age and content".
+function shortNote(text) {
+  if (text.length <= GLANCE_NOTE) return text;
+  const start = text.slice(0, GLANCE_NOTE),
+    points = [...start.matchAll(/[.;](?=\s)/g)].map(m => m.index).filter(i => i > 50),
+    end = points.length ? points.at(-1) : start.lastIndexOf(' ');
+  return start.slice(0, end).replace(/[\s,;:.(]+$/, '') + '…';
+}
+function glanceWarning(s) {
+  const e = s.entry;
+  if (s.warning) return `<b class="warn">Content warning:</b> ${esc(s.warning)}`;
+  const [top, ...rest] = topContent(e);
+  if (!top)
+    return (+e.overall || 0) < 3 ? 'Little mature content on the page.' : `Mature content ${esc(e.overall)}/10.`;
+  const also = rest.filter(c => c.score >= 6).slice(0, 2);
+  return `<b>${esc(top.category)} ${esc(+top.score)}/10${contentSay(top) ? ':' : ''}</b> ${esc(shortNote(contentSay(top)))}${
+    also.length ? ` <b>Also:</b> ${also.map(c => `${esc(c.category.toLowerCase())} ${esc(+c.score)}/10`).join(', ')}.` : ''
+  }`;
+}
+function glance(s) {
+  const e = s.entry;
+  if (!e) return '';
+  return `<section class="glance" aria-label="At a glance">
+      ${ageNote(s)}
+      ${pubOlder(s) ? `<p><b>${esc(s.pubrating.publisher)} rates it for older readers.</b> Go with the older age.</p>` : ''}
+      <p>${glanceWarning(s)}${(e.understated || []).length ? ' Intensity may be understated.' : ''} <a href="#" data-jump=".agebox">More on content</a></p>
+      ${e.life_message ? `<p><b>What it teaches:</b> ${esc(e.life_message)}</p>` : ''}</section>`;
 }
 function viewSeries(s) {
   const e = s.entry,
@@ -1874,7 +1936,8 @@ function viewSeries(s) {
             return f ? gradeTile(f.g, f.prov, 'lg') : '';
           })()}</span><p class="covercap">${TEXT.coverCredit}</p></div>`
         : ''
-    }<div class="stack" style="gap:6px;min-width:0"><h1>${esc(s.title)}</h1><div class="sub" style="color:var(--muted)">${subline(s)}</div></div></div>`;
+    }<div class="stack" style="gap:6px;min-width:0"><h1>${esc(s.title)}</h1><div class="sub" style="color:var(--muted)">${subline(s)}</div>${glanceAge(s)}</div></div>`;
+  h += glance(s);
   if (e) {
     const m = mainFn(e),
       d = e.delivery || {},
@@ -1903,7 +1966,7 @@ function viewSeries(s) {
       ${s.hope ? `<div class="olrow" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:.9rem;color:var(--muted)">${outlookChip(s)}<span>${esc(HOPE[s.hope][1])}${s.hopeEst ? ' Estimated from the analysis; not yet checked by hand.' : ''}</span></div>` : ''}</section>`;
   }
   if (s.warning)
-    h += `<section class="note" role="note" style="border:2px solid var(--gF);border-radius:10px;padding:10px 14px;margin:10px 0"><span class="eyebrow" style="color:var(--gF)">Content warning</span><p style="margin:4px 0 0">${esc(s.warning)}</p><p class="note" style="margin:4px 0 0;font-size:.85rem">Based on published summaries and reviews; not yet checked against the printed book.</p></section>`;
+    h += `<section class="note" role="note" style="border:2px solid var(--gF);border-radius:10px;padding:10px 14px;margin:10px 0"><span class="eyebrow" style="color:var(--gF)">Content warning</span><p style="margin:4px 0 0">${esc(s.warning)}</p><p class="note" style="margin:4px 0 0;font-size:.85rem">Based on published summaries and reviews; not yet checked against the ${WORD.item} itself.</p></section>`;
   if (e) {
     const fit = fitFor(e, p);
     h += `<section class="verdict${p ? '' : ' nop'}">${fit ? gradeTile(fit.g, fit.prov, 'lg') : p ? gradeTile(null, false, 'lg') : ''}<div class="stack" style="gap:6px;min-width:0">
@@ -1911,7 +1974,7 @@ function viewSeries(s) {
       <p>${fit ? `<b>${GRADE_TEXT[fit.g][0]}.</b> ${esc(GRADE_TEXT[fit.g][1])}.${fit.range ? ` Christian traditions range ${fit.range}.` : ''}${fit.prov ? ' Provisional grade.' : ''}` : p ? 'This tradition has not been graded for this ' + WORD.item + ' yet.' : 'You do not need to pick a tradition. Everything above describes this ' + WORD.item + ' the same way for every reader. Pick one only if you want a grade from your family\u2019s point of view, or <a href="#" data-open="How every tradition grades it">see how all ' + e.frames.length + ' traditions grade it</a>.'}</p></div>
       ${fit ? `<div class="why vwhy"><span><b>What fits your tradition:</b> ${esc(fit.f.aligns)}</span><span><b>What may concern:</b> ${esc(fit.f.concerns)}</span></div>` : ''}</section>
       <section class="agebox" aria-label="Age and content"><p class="chips"><span class="eyebrow" style="align-self:center;margin-right:4px">Age and content</span>${bandChip(s)}${pubChip(s)}${mcChip(s)}${confChip(s)}</p>
-      ${contentNotes(e)}<p>${pubLine(s)}</p></section>`;
+      ${ageNote(s)}${contentNotes(e)}<p>${pubLine(s)}</p></section>`;
   }
   h += topicBox(s);
   h += previewBlock(s);
@@ -1937,6 +2000,8 @@ function viewSeries(s) {
       const d = e.delivery,
         ST = {
           Subtle: 'readers have to infer the message',
+          Moderate: 'the message is plain but not pressed',
+          Preachy: 'the message is spelled out more than once',
           'Woven in': 'the message is carried by plot and character choices',
           Explicit: 'characters state the message outright at key moments',
           'Heavy-handed': 'repeated speeches or narration tell the reader what to think',
@@ -1946,6 +2011,8 @@ function viewSeries(s) {
           Mixed: 'gives opposing views a mixed hearing',
           Strawman: 'voices opposing views mainly through hateful or foolish characters',
           'None shown': 'does not set up an opposing worldview',
+          None: 'does not set up an opposing worldview',
+          Some: 'gives opposing views some hearing',
         };
       h += sect(
         'How the message is delivered',
@@ -1961,7 +2028,7 @@ function viewSeries(s) {
       'What is on the page',
       `${esc(e.overall)} / 10${top && top.score ? `, highest: ${esc(top.category.toLowerCase())}` : ''}`,
       `<p class="note">How much of each kind of mature content the ${WORD.item} shows, from 0 (none) to 10 (extreme). It measures how much is on the page, not whether the story approves of it.</p>
-      <div class="scroll"><table><tbody>${e.content.map(c => `<tr><td>${esc(c.category)}<div class="note" style="font-size:.84rem">${esc(c.framing)}</div></td><td class="num">${meter(c.score)}</td></tr>`).join('')}</tbody></table></div>
+      <div class="scroll"><table><tbody>${e.content.map(c => `<tr><td>${esc(c.category)}<div class="note" style="font-size:.84rem">${esc(framed(c))}</div></td><td class="num">${meter(c.score)}</td></tr>`).join('')}</tbody></table></div>
       <p class="note">${e.quick ? 'Quick read built from Wikipedia and database tags.' : 'Built from summaries, databases and reviews.'} No pages have been read yet, so scores may change. Confidence: <strong>${esc(e.confidence)}</strong>.${(e.understated || []).length ? ` <strong>Intensity may be understated:</strong> ${e.understated.map(esc).join('; ')}. Treat these scores as a minimum.` : ''}</p>`
     );
     const gs = e.frames
