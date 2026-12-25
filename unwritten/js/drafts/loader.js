@@ -49,6 +49,7 @@ const DRAFTS = {
   'r23-story-a': 'Round 23 winner, Stories within: LAST SEEN, wishing someone well from a distance at Remington Lake on Christmas Eve (Story Weaver Shadow)',
   'r25-world-b': 'Round 25 winner, World of Antigo: the town outside downtown in winter (World Builder Inner)',
   'r25-story-b': 'Round 25 winner, Stories within: TODAY ONLY, the menu that follows whims at Robin\'s Roost Park (Story Weaver Light)',
+  'r26-no-pulls': 'Round 26 fixes for Christian: nothing pulls you back (loans and interest count open time, consignment sells with play, fewer Fig Tree directions)',
 };
 const DRAFT_ON = (function () {
   const id = new URLSearchParams(location.search).get('draft');
