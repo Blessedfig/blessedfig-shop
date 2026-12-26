@@ -119,7 +119,7 @@ Hajime and the women and child he chooses win every fight; betrayers (Hiyama, Sh
 ## Message delivery
 - Style: Explicit
 - Preachiness: 5
-- Opposing views: Strawmanned
+- Opposing views: Strawman
 - Evidence: Hajime states his creed outright (he cares only about his own and will shoot anyone in his way, ch. 46-47); the objector Kouki is drawn as self-deceived and even the knight Meld sides with Hajime (fan wiki). The god is a pure sadist (fan wiki, Ehit).
 - Note: Distrust of authority is carried by the betrayal plot and a malicious god; the ruthlessness creed is argued in dialogue, with the opposing side given a weak voice.
 

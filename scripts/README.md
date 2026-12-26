@@ -11,6 +11,7 @@ scripts/build.sh chapter    # chapter-guide/*.json: reviews shelved from the oth
 scripts/build.sh catalog    # books/ (the Book Guide, its map and Explore by ideology) from every guide's data
 scripts/build.sh manga      # lens corrections and plain-word warnings into the manga guide, then the small first-load copies
 scripts/build.sh topics     # each guide's topics.json (What's in it) from scripts/topics
+scripts/build.sh records    # who made each review and its standard ids, then a check of the human marks (not in `all`)
 scripts/build.sh reorder    # the manga reorder list by tradition (CSV files for the ordering sheet)
 scripts/build.sh all        # classics, school, catalog and manga, in that order
 ```
@@ -33,6 +34,7 @@ a change there reaches every guide with no build step (see [guide-app/README.md]
 | `manga_lens_fixes.py` | Per-series lens corrections from `manga/lens_fixes.json` and the evidence, run after the realign merge |
 | `manga_plain_notes.py` | The reviews in plain words, from `manga/plain_notes.json` (warnings) and `manga/plain_text.json` (the rest), in place of the database shorthand |
 | `manga_ages.py` | Ages raised, or marked not established, after a second look, from `manga/ages.json` |
+| `records_build.py`, `records_check.py` | `records/` (who made each review, when, and its standard ids); checks it with `human_marks/` and `labels/`. Nothing here reaches a page |
 | `guide_slim.py` | Small first-load copies of the manga and Christmas catalogs, and one write-up file per title |
 | `manga_cast.py`, `manga_creators.py` | The "Who's who" cast lists, and the creator's own words shown beside the grades |
 | `manga_reorder/` | The reorder list by tradition, for ordering stock from direct suppliers |

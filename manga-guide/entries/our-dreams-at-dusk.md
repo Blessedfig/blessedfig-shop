@@ -125,7 +125,7 @@ Those who make room for others and tell the truth in their own time end up at pe
 | Character | Ideology | Role | Treatment |
 |---|---|---|---|
 | Tasuku Kaname | Self-acceptance after internalized homophobia | Hero | Sympathetic |
-| Someone-san (Dareka-san) | Acceptance without labels | Mentor | Sympathetic |
+| Someone-san (Dareka-san) | Acceptance without labels | Other | Sympathetic |
 | Toma Tsubaki | Everyday homophobia, later questioned | Foil | Fair |
 | Shoko (Oyama) | Shallow, well-meaning tolerance | Foil | Fair |
 

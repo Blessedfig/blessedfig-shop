@@ -186,7 +186,7 @@ Japanese source culture: The return to a rural hometown in summer, a local festi
 
 **Characters as arguments.** Shinpei argues for reason and persistence. Shadow Ushio argues that what you choose matters more than what you were made to be. Hizuru argues for justice for the dead. Haine argues for the survival of her own kind at humanity's expense; Shide argues for destruction. The Hishigata clinic shows how institutions protect a lie. Mio shows a love that is not returned and goes on anyway.
 
-**Symbols and motifs.** The ferry where every loop begins. The swimsuit Shadow Ushio cannot take off, a sign that she is a copy of one moment. Shadows as the dark copy of each person. The summer festival. The whale form of Hiruko (TV Tropes). Shinpei's blue eye, the mark of his power (Wikipedia).
+**Symbols and motifs.** The ferry where the first loop begins. The swimsuit Shadow Ushio cannot take off, a sign that she is a copy of one moment. Shadows as the dark copy of each person. The summer festival. The whale form of Hiruko (TV Tropes). Shinpei's blue eye, the mark of his power (Wikipedia).
 
 **Traditions it echoes.** Time-loop stories (Groundhog Day, Re:Zero), the doppelganger and body-snatcher tradition, Lovecraftian cosmic horror (ANN), Japanese island and summer ghost stories, and the Kojiki's Hiruko (from general knowledge; to verify). For Christian readers, the false god that devours its worshippers echoes the prophets' attacks on idols.
 

@@ -144,7 +144,7 @@ Dominant lenses: Transhumanism, Existentialism, Critical theory (class), Natural
 | Transhumanism | 8 | Explored | C | Nearly everyone is a cyborg; brains moved between bodies (Alita's four bodies, Battle 51 title page); Zalem's brain chips (Battle 48); Nova's nanotech immortality. The story asks what is lost, so it does not simply affirm. |
 | Existentialism | 7 | Affirmed | B | An amnesiac heroine defines herself through choices; Kodansha's synopsis asks whether she can "hold onto her humanity." Our framing. |
 | Critical theory | 6 | Affirmed | B | An elite floating city exploits the surface and uses violent sport for control (Wikipedia). Our framing. |
-| Naturalism | 5 | Affirmed (implicitly) | B | Everything has a technological cause; the "gods" of Zalem are ordinary people (Battle 40). |
+| Naturalism | 5 | Explored | B | Everything has a technological cause; the "gods" of Zalem are ordinary people (Battle 40). |
 | Marxism | 4 | Explored | C | Factory and class conflict; Barjack's armed revolt shown with sympathy but manipulated by Nova (Battles 36-47). Our framing. |
 | Might makes right | 5 | Critiqued | D | The Scrapyard's only law is force; the story shows its costs (Hugo, Zapan). |
 | Nihilism | 4 | Critiqued | D | Nova's Ouroboros program tries to break Alita's will; she breaks free (Battle 49). |

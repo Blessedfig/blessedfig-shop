@@ -135,13 +135,12 @@ Emi, who had no direction, wins the most: a skill, confidence and a relationship
 
 ## Worldview lenses
 
-Dominant lenses: Expressive individualism (finding one's own path and voice), Communitarianism (the crew as chosen community), Progressivism (same-sex love presented as ordinary).
+Dominant lenses: Expressive individualism (finding one's own path and voice), Communitarianism (the crew as chosen community).
 
 | Lens | Strength (0 to 10) | Stance | Closeness (S to F) | Evidence |
 |---|---|---|---|---|
 | Expressive individualism | 6 | Affirmed | A | Emi finds herself through a new love and a new art form; Kei lives by her own taste (vinyl, DJing) (Wikipedia; Soliloquy in Blue). |
 | Communitarianism | 3 | Affirmed | B | Kei's crew works as a small community; reviewers praise the friendship in her circle (The OASG; Okazu). |
-| Progressivism | 3 | Affirmed | B | A same-sex relationship between adults shown as ordinary and good, without conflict over it (ANN Spring 2017 guide). |
 | Existentialism | 3 | Explored | B | An aimless 24-year-old chooses a direction; the ending leaves her to make her own way (ComicBookBin; Okazu). My own framing. |
 | Hedonism | 2 | Explored | C | Nightlife and attraction start the story, but the weight falls on work and commitment, not pleasure. |
 | Pragmatism | 2 | Affirmed | B | Event planning, gear and venues are solved by practical teamwork (ANN, Silverman). |

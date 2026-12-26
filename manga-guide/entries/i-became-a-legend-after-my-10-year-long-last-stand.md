@@ -117,7 +117,7 @@ The selfless are rewarded: Luck regains his friends and a home, the victims are 
 ## Message delivery
 - Style: Woven in
 - Preachiness: 2
-- Opposing views: Mixed
+- Opposing views: Strawman
 - Evidence: The villains (vampire lords, the trafficker Cavino) are simple and get no case of their own; Luck's values are shown in action and in his friends' gratitude.
 - Note: The story praises humility and sacrifice through comedy and adventure, not speeches.
 

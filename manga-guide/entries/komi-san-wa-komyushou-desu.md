@@ -148,7 +148,6 @@ Dominant lenses: Communitarianism, Expressive individualism.
 | Secular humanism | 3 | Affirmed | B | Human empathy solves human problems; no supernatural element. |
 | Pragmatism | 2 | Explored | B | Notebook method and practice tasks (ch. 13, 51). |
 | Confucian ethics | 2 | Explored | C | Courtesy, senior and junior classmates, family respect as background. |
-| Progressivism | 2 | Explored | C | Najimi's gender accepted by classmates; critics dispute how it is joked about. |
 | Feminism | 1 | Explored | C | Capable girls (Komi tops her class, Ch. 36) beside fan-service framing. |
 | Christian, Jewish, Islamic, Hindu ideas, Buddhist ideas, Pantheist/New Age, Pagan/occult, Feel-good faith, Naturalism, Stoicism, Duty ethics, Utilitarianism, Existentialism, Absurdism, Nihilism, Anti-natalism, Hedonism, Strength rules, Pacifism / nonviolence, Bushido / honor code, Critical theory, Marxism, Postmodernism, Environmentalism, Consumerism, Traditionalism, Libertarianism, Liberalism (rights and consent), Anarchism, Authoritarianism, Patriotism / nationalism, Transhumanism | 0 | Not present | none | No meaningful evidence found. (Shrine visits are seasonal background only; no Buddhist or Hindu content was found.) |
 

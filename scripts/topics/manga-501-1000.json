@@ -5,6 +5,26 @@
       "amount": 1,
       "note": "The high school friends drink, and one of them, Sugi, drinks a lot and handles it poorly",
       "src": "https://en.wikipedia.org/wiki/Girl_Friends_(manga)"
+    },
+    {
+      "topic": "lgbtq",
+      "amount": 3,
+      "side": "for",
+      "note": "Classmates Mari and Akko realize that they are in love with each other and must decide what to do about it",
+      "src": "https://en.wikipedia.org/wiki/Girl_Friends_(manga)",
+      "why": {
+        "text": "Mari goes out with a boy even as her love for Akko grows, and Akko's jealousy of him shows her that she loves Mari too. At the end the two promise to go on loving each other. Reviewer Carlo Santos calls it a typical \"happily ever after ending.\"",
+        "src": [
+          "https://en.wikipedia.org/wiki/Girl_Friends_(manga)",
+          "https://animefeminist.com/feature-girl-friends-reflects-real-queer-experience"
+        ]
+      },
+      "other": {
+        "text": "We found no critic who reads it differently. Reviewer Rebecca Silverman, who liked the story, says it touches only lightly on what the romance means socially. A reader who believes that romance belongs between a man and a woman would not share its view that this couple is a happy ending.",
+        "src": [
+          "https://www.animenewsnetwork.com/review/girl-friends/gn-2"
+        ]
+      }
     }
   ],
   "107790": [
@@ -12,7 +32,8 @@
       "topic": "drink",
       "amount": 2,
       "note": "Yozo, a man who hides his real self from everyone, falls into heroin addiction as his life comes apart",
-      "src": "https://mangacritic.mangabookshelf.com/2020/01/02/junji-itos-no-longer-human/"
+      "src": "https://mangacritic.mangabookshelf.com/2020/01/02/junji-itos-no-longer-human/",
+      "side": "against"
     },
     {
       "topic": "children",
@@ -24,7 +45,7 @@
   "56769": [
     {
       "topic": "drink",
-      "amount": 1,
+      "amount": 2,
       "note": "Mayumi, an office worker in the house, drinks heavily when she is depressed and nags people when drunk",
       "src": "https://en.wikipedia.org/wiki/The_Kawai_Complex_Guide_to_Manors_and_Hostel_Behavior"
     }
@@ -88,8 +109,8 @@
     },
     {
       "topic": "lgbtq",
-      "amount": 1,
-      "note": "Kuromaru, one of Tota's companions, comes from a tribe whose members are born without a gender",
+      "amount": 2,
+      "note": "Kuromaru, one of Tota's companions, comes from a tribe whose members are born without a gender. Kuromaru is unsure between identities and later becomes female",
       "src": "https://en.wikipedia.org/wiki/UQ_Holder!"
     }
   ],
@@ -110,7 +131,7 @@
     },
     {
       "topic": "parent",
-      "amount": 1,
+      "amount": 2,
       "note": "Yuu's mother, the famous actress Subaru Ayase, dies, and he had made peace with her only shortly before; he never knew his father",
       "src": "https://en.wikipedia.org/wiki/Dealing_with_Mikadono_Sisters_Is_a_Breeze"
     }
@@ -124,9 +145,10 @@
     },
     {
       "topic": "drink",
-      "amount": 1,
-      "note": "Drinking, along with money trouble, leads to the first night the tenant and her landlady spend together",
-      "src": "https://okazu.yuricon.com/2022/07/22/i-cant-believe-i-slept-with-you-volume-2/"
+      "amount": 2,
+      "note": "Drinking, along with money trouble, leads to the first night the tenant and her landlady spend together, and the tenant regrets it the morning after",
+      "src": "https://okazu.yuricon.com/2022/07/22/i-cant-believe-i-slept-with-you-volume-2/",
+      "side": "against"
     }
   ],
   "43801": [
@@ -145,10 +167,11 @@
     },
     {
       "topic": "faith",
-      "amount": 1,
-      "note": "Rasputin invents a new religion for the nonhuman peoples to help bind them into one community",
+      "amount": 2,
+      "note": "The main villain, the Black King, is strongly implied to be Jesus, and Joan of Arc appears with inverted crosses. Rasputin invents a new religion for the nonhuman peoples to help bind them into one community",
       "src": "https://en.wikipedia.org/wiki/Drifters_(manga)",
       "faiths": [
+        "christian",
         "other"
       ]
     }
@@ -208,6 +231,7 @@
     {
       "topic": "adoption",
       "amount": 2,
+      "side": "for",
       "note": "Haruto is reborn as a baby, judged to be powerless and abandoned; a new family adopts him and he sets out to keep them safe",
       "src": "https://www.animenewsnetwork.com/review/am-i-actually-the-strongest/episodes-1-12/.203108"
     }
@@ -225,7 +249,8 @@
       "topic": "adoption",
       "amount": 2,
       "note": "Ayako has spent ten years raising her niece Miu as her own daughter",
-      "src": "https://en.wikipedia.org/wiki/You_Like_Me,_Not_My_Daughter%3F!"
+      "src": "https://en.wikipedia.org/wiki/You_Like_Me,_Not_My_Daughter%3F!",
+      "side": "for"
     },
     {
       "topic": "parent",
@@ -237,8 +262,8 @@
   "85703": [
     {
       "topic": "parent",
-      "amount": 1,
-      "note": "Naoto and Suzushiro have lost both parents before the story begins",
+      "amount": 2,
+      "note": "Naoto and Suzushiro have lost both parents before the story begins, and Naoto slowly faces his grief",
       "src": "https://en.wikipedia.org/wiki/Watari-kun%27s_******_Is_About_to_Collapse"
     },
     {
@@ -253,7 +278,8 @@
       "topic": "lgbtq",
       "amount": 2,
       "note": "Kuroko, the killer at the center of the story, is drawn to other women and spends much of her time pursuing them",
-      "src": "https://www.manga-news.com/index.php/manga/critique/Murcielago/vol-1"
+      "src": "https://www.manga-news.com/index.php/manga/critique/Murcielago/vol-1",
+      "side": "for"
     }
   ],
   "118519": [
@@ -261,7 +287,8 @@
       "topic": "racism",
       "amount": 2,
       "note": "Yumiella is feared and reviled across the kingdom because she has dark hair and dark magic",
-      "src": "https://en.wikipedia.org/wiki/Villainess_Level_99"
+      "src": "https://en.wikipedia.org/wiki/Villainess_Level_99",
+      "side": "against"
     }
   ],
   "141157": [
@@ -279,8 +306,8 @@
     },
     {
       "topic": "racism",
-      "amount": 1,
-      "note": "One story is a romance between a mermaid and a human in a world where the two peoples hate each other",
+      "amount": 2,
+      "note": "One story is a romance between a mermaid and a human in a world where their two peoples hate each other. In another, a young man looks after his demon sister, whom the world hates because of a prophecy",
       "src": "https://www.animenewsnetwork.com/review/tatsuki-fujimoto-before-chainsaw-man/22-26/gn/.194817"
     }
   ],
@@ -301,7 +328,7 @@
   "30932": [
     {
       "topic": "drink",
-      "amount": 1,
+      "amount": 2,
       "note": "Inoue is a heroin addict, and another character has built huge muscles by abusing steroids",
       "src": "https://en.wikipedia.org/wiki/Ichi_the_Killer_(manga)"
     }
@@ -312,6 +339,13 @@
       "amount": 1,
       "note": "In the anime version, Koyuki's parents often argued and in the end decided to split up",
       "src": "https://en.wikipedia.org/wiki/Fuuka_(manga)"
+    },
+    {
+      "topic": "lgbtq",
+      "amount": 2,
+      "side": "for",
+      "note": "Bandmate Makoto is openly gay; his father rejects this and pushes him to marry a woman, while the band accepts him and the story takes his side",
+      "src": "https://www.tvtropes.org/pmwiki/pmwiki.php/Characters/Fuuka"
     }
   ],
   "70175": [
@@ -372,6 +406,28 @@
       "src": "https://ja.wikipedia.org/wiki/%E3%83%AA%E3%82%AF%E3%83%89%E3%82%A6"
     }
   ],
+  "114972": [
+    {
+      "topic": "lgbtq",
+      "amount": 3,
+      "side": "for",
+      "note": "Ryo, a transgender boy who has told no one, tells his new friend Jin that he is a boy, and Jin accepts him",
+      "src": "https://www.animenewsnetwork.com/feature/2021-06-03/the-spring-2021-manga-guide/boys-run-the-riot/.172410",
+      "why": {
+        "text": "Ryo has not told anyone that he is a boy when the story opens. When he tells Jin the truth, Jin accepts him, and by the last volume Ryo is open about it at school. One reviewer calls it at heart a story about living authentically.",
+        "src": [
+          "https://www.animenewsnetwork.com/feature/2021-06-03/the-spring-2021-manga-guide/boys-run-the-riot/.172410",
+          "https://bleedingcool.com/comics/boys-run-the-riot-volume-4-review-a-modest-stumble"
+        ]
+      },
+      "other": {
+        "text": "We found no critic who reads it differently. In the last volume Ryo and Jin have to decide whether to hide their work from their families or invite them to see it, so the story does show that being open is not simple. One reviewer who likes the series still found the last volume cut short, with Ryo's love interests left unresolved.",
+        "src": [
+          "https://bleedingcool.com/comics/boys-run-the-riot-volume-4-review-a-modest-stumble"
+        ]
+      }
+    }
+  ],
   "43723": [
     {
       "topic": "adoption",
@@ -390,17 +446,30 @@
       "amount": 1,
       "note": "Tsumugi has a child with Nagate and gives birth to a daughter named Nodoka",
       "src": "https://en.wikipedia.org/wiki/List_of_Knights_of_Sidonia_characters"
+    },
+    {
+      "topic": "war",
+      "amount": 3,
+      "note": "Pilots, many of them young, fight and die to protect the ship Sidonia from the alien Gauna, and the story ends in a war for the planet Lem VII",
+      "src": "https://en.wikipedia.org/wiki/Knights_of_Sidonia"
     }
   ],
   "69139": [
     {
       "topic": "faith",
-      "amount": 1,
-      "note": "A group posing as the United Nations worships a figure called the Bokor as the one closest to God",
+      "amount": 2,
+      "note": "A cult posing as the United Nations worships a figure called the Bokor as the one closest to God, sacrifices people and is destroyed. No ordinary faith appears",
       "src": "https://tvtropes.org/pmwiki/pmwiki.php/Manga/FortOfApocalypse",
       "faiths": [
         "other"
-      ]
+      ],
+      "side": "against"
+    },
+    {
+      "topic": "parent",
+      "amount": 1,
+      "note": "Iwakura's backstory shows that he lived in Africa and that his parents were murdered there by a guerrilla group fighting the government",
+      "src": "https://tvtropes.org/pmwiki/pmwiki.php/Manga/FortOfApocalypse"
     }
   ],
   "136109": [
@@ -408,7 +477,8 @@
       "topic": "lgbtq",
       "amount": 2,
       "note": "Saki has romantic feelings for her new friend Kanon, another girl, and is afraid Kanon will find out",
-      "src": "https://en.wikipedia.org/wiki/The_Moon_on_a_Rainy_Night"
+      "src": "https://en.wikipedia.org/wiki/The_Moon_on_a_Rainy_Night",
+      "side": "for"
     }
   ],
   "54457": [
@@ -431,7 +501,7 @@
   "132926": [
     {
       "topic": "drink",
-      "amount": 1,
+      "amount": 2,
       "note": "Yuuki meets Iori while he is drunk and spends the rest of the night looking after him",
       "src": "https://animeuknews.net/2024/01/how-i-met-my-soulmate-volume-1-review"
     }
@@ -461,13 +531,14 @@
       "topic": "lgbtq",
       "amount": 1,
       "note": "Asa learns that her friend Emiri is a lesbian and is dating a girl from her preparatory classes",
-      "src": "https://en.wikipedia.org/wiki/Journal_with_Witch"
+      "src": "https://en.wikipedia.org/wiki/Journal_with_Witch",
+      "side": "for"
     }
   ],
   "30670": [
     {
       "topic": "war",
-      "amount": 2,
+      "amount": 3,
       "note": "Children pilot a giant robot in battles against robots from parallel Earths, and the losing side's whole universe is destroyed",
       "src": "https://www.skjam.com/2015/02/07/manga-review-bokurano-ours/"
     },
@@ -493,8 +564,8 @@
   "86797": [
     {
       "topic": "faith",
-      "amount": 1,
-      "note": "A religious cult sets out to kidnap and kill people infected with something called ID and helps plan a massacre at a Christmas Eve event",
+      "amount": 2,
+      "note": "A religious cult sets out to kidnap and kill people infected with something called ID and helps plan a massacre at a Christmas Eve event. It is the only religion the story shows",
       "src": "https://books.apple.com/us/book/id1464968901",
       "faiths": [
         "other"
@@ -512,15 +583,17 @@
   "99140": [
     {
       "topic": "lgbtq",
-      "amount": 1,
-      "note": "Nagata, who realized in her first memoir that she is a lesbian, writes about parents who recast her attraction to women as something else",
-      "src": "https://www.animenewsnetwork.com/feature/2018-06-04/the-spring-2018-manga-guide/my-solo-exchange-diary/.132449"
+      "amount": 2,
+      "note": "Nagata, who realized in her first memoir that she is a lesbian, writes about parents who recast her attraction to women as something else. The book accepts who she is",
+      "src": "https://www.animenewsnetwork.com/feature/2018-06-04/the-spring-2018-manga-guide/my-solo-exchange-diary/.132449",
+      "side": "for"
     },
     {
       "topic": "drink",
-      "amount": 1,
-      "note": "In the second volume Nagata drinks and chooses to enter a hospital, unable to cope with living alone or with her family",
-      "src": "https://lesbrary.com/susan-reviews-my-solo-exchange-diary-volume-2-by-nagata-kabi/"
+      "amount": 2,
+      "note": "In the second volume Nagata drinks heavily and chooses to enter a hospital, unable to cope with living alone or with her family",
+      "src": "https://lesbrary.com/susan-reviews-my-solo-exchange-diary-volume-2-by-nagata-kabi/",
+      "side": "against"
     }
   ],
   "30443": [
@@ -546,10 +619,11 @@
     },
     {
       "topic": "faith",
-      "amount": 1,
-      "note": "The Church of Ente Isla has a grand inquisitor, Crestia Bell, and hires the archangel Sariel to work with her as part of its inquisition",
+      "amount": 3,
+      "note": "The invented Church of Ente Isla, styled on Christianity, is shown as corrupt, with an Inquisition that kills opponents, and angels are among the villains. Suzuno's sincere faith is treated with respect",
       "src": "https://en.wikipedia.org/wiki/The_Devil_Is_a_Part-Timer!",
       "faiths": [
+        "christian",
         "other"
       ]
     }
@@ -559,6 +633,20 @@
       "topic": "racism",
       "amount": 2,
       "note": "Refugees of different races flee the racism of the human countries and ask for shelter under Takuto's protection",
+      "src": "https://en.wikipedia.org/wiki/Apocalypse_Bringer_Mynoghra",
+      "side": "against"
+    },
+    {
+      "topic": "war",
+      "amount": 2,
+      "note": "In the anime version, Mynoghra is attacked by knights of the Holy Kingdom of Qualia and by the Demon Lord's army. Later its ruler Takuto decides to take over the world",
+      "src": "https://en.wikipedia.org/wiki/Apocalypse_Bringer_Mynoghra"
+    },
+    {
+      "topic": "adoption",
+      "amount": 2,
+      "side": "for",
+      "note": "Mynoghra takes in the orphaned twins Caria and Maria, and Isla becomes their adoptive mother. Her death drives them to revenge, and in the anime version they are stopped and calm down",
       "src": "https://en.wikipedia.org/wiki/Apocalypse_Bringer_Mynoghra"
     }
   ],
@@ -580,7 +668,7 @@
     {
       "topic": "faith",
       "amount": 1,
-      "note": "The prison city is run by a cult, and a young-looking man there calls himself a god",
+      "note": "One district of the prison city is run by a cult, and a young-looking man there calls himself a god",
       "src": "https://jiroreviewsthings.blogspot.com/2023/12/ori-no-naka-no-sorisutosoloist-in-cage.html",
       "faiths": [
         "other"
@@ -729,7 +817,7 @@
     },
     {
       "topic": "war",
-      "amount": 1,
+      "amount": 2,
       "note": "The Mirg Shield Nation invades Talosheim, the land Vandalieu rules, and its army is destroyed and raised as undead",
       "src": "https://tvtropes.org/pmwiki/pmwiki.php/Literature/TheDeathMageWhoDoesntWantAFourthTime"
     }
@@ -752,9 +840,10 @@
     },
     {
       "topic": "drink",
-      "amount": 1,
+      "amount": 2,
       "note": "Captives kept for breeding are given drugs around the clock, and a fluid used on the farm wipes out a person's sense of self",
-      "src": "https://ciatr.jp/topics/320802"
+      "src": "https://ciatr.jp/topics/320802",
+      "side": "against"
     }
   ],
   "33468": [
@@ -771,6 +860,50 @@
       "src": "https://en.wikipedia.org/wiki/Bunny_Drop"
     }
   ],
+  "98188": [
+    {
+      "topic": "lgbtq",
+      "amount": 3,
+      "side": "for",
+      "note": "Arisa loses three years of memories, including her life with her girlfriend Mari, and over the series she realizes how much she loves Mari and marries her",
+      "src": "https://www.theouterhaven.net/manga-review-cheerful-amnesia-vol-6/",
+      "why": {
+        "text": "Arisa has forgotten Mari but is delighted to find that she lives with a woman who is just her type. When a male coworker says their relationship is not real, Mari finds the confidence to push back. By the last volume the two women are married.",
+        "src": [
+          "https://www.animenewsnetwork.com/seasonal/2023/fall/cheerful-amnesia/.201900",
+          "https://animeuknews.net/2023/11/cheerful-amnesia-volume-1-review",
+          "https://www.theouterhaven.net/manga-review-cheerful-amnesia-vol-6/"
+        ]
+      },
+      "other": {
+        "text": "We found no critic who reads it differently. Reviewer Christopher Farris says the book \"never gets too deep,\" so it can be read as a light comedy and not a case for anything. A reader who believes marriage is for a man and a woman will not share its view of the wedding as a happy outcome.",
+        "src": [
+          "https://www.animenewsnetwork.com/seasonal/2023/fall/cheerful-amnesia/.201900"
+        ]
+      }
+    }
+  ],
+  "100052": [
+    {
+      "topic": "lgbtq",
+      "amount": 3,
+      "side": "for",
+      "note": "Chiharu, a boy, tells his friend Wataru, also a boy, that he loves him, and over the summer Wataru begins to see that he may feel the same",
+      "src": "https://www.animenewsnetwork.com/feature/2021-06-17/the-spring-2021-manga-guide/my-summer-of-you/.172964",
+      "why": {
+        "text": "Chiharu tells Wataru that he loves him. Wataru is caught off guard but says it does not bother him, and the two stay friends and spend the summer visiting film locations. Wataru begins to realize that he may feel the same way.",
+        "src": [
+          "https://www.animenewsnetwork.com/feature/2021-06-17/the-spring-2021-manga-guide/my-summer-of-you/.172964"
+        ]
+      },
+      "other": {
+        "text": "We found no critic who reads it differently. One reviewer wished the book had taken more time over the romance. Wataru is caught off guard by the confession, and he is slow to see that his own feelings may be changing.",
+        "src": [
+          "https://www.animenewsnetwork.com/feature/2021-06-17/the-spring-2021-manga-guide/my-summer-of-you/.172964"
+        ]
+      }
+    }
+  ],
   "85296": [
     {
       "topic": "war",
@@ -780,15 +913,30 @@
     },
     {
       "topic": "lgbtq",
-      "amount": 2,
+      "amount": 3,
       "note": "Richard is intersex and feels cut off from others because of it, his mother calls him a monster, and Buckingham falls in love with him",
       "src": "https://en.wikipedia.org/wiki/Requiem_of_the_Rose_King"
+    },
+    {
+      "topic": "faith",
+      "amount": 2,
+      "note": "Richard's deeply religious mother, Cecily, calls him a demon child. King Henry VI is gentle and devout, prays, and refuses to kill",
+      "src": "https://en.wikipedia.org/wiki/Requiem_of_the_Rose_King",
+      "faiths": [
+        "christian"
+      ]
+    },
+    {
+      "topic": "drink",
+      "amount": 1,
+      "note": "George, who has returned to the Yorkist side but is not fully trusted, is a drunk",
+      "src": "https://www.animenewsnetwork.com/review/requiem-of-the-rose-king/gn-8/.133135"
     }
   ],
   "33575": [
     {
       "topic": "drink",
-      "amount": 1,
+      "amount": 2,
       "note": "Kurosawa, a single and friendless 44-year-old construction worker, spends his days drinking when the story opens",
       "src": "https://fukumoto.fandom.com/wiki/Saikyou_Densetsu_Kurosawa"
     }
@@ -810,7 +958,7 @@
     },
     {
       "topic": "faith",
-      "amount": 2,
+      "amount": 3,
       "note": "The Pontiff, head of both a state and an invented faith called Spirism, uses the people who serve him in his war",
       "src": "https://en.wikipedia.org/wiki/The_Bugle_Call:_Song_of_War",
       "faiths": [
@@ -837,7 +985,8 @@
       "topic": "war",
       "amount": 2,
       "note": "Legendary fighters called Aces fought in the Waste War 300 years earlier, and what happened then drives the present story",
-      "src": "https://en.wikipedia.org/wiki/Plunderer_(manga)"
+      "src": "https://en.wikipedia.org/wiki/Plunderer_(manga)",
+      "side": "against"
     },
     {
       "topic": "parent",
@@ -858,6 +1007,12 @@
       "amount": 1,
       "note": "Velou, a young boy, lost both parents years ago when a werewolf killed them",
       "src": "https://animecorner.me/review-the-hunters-guild-red-hood-fun-but-short-ride/"
+    },
+    {
+      "topic": "adoption",
+      "amount": 1,
+      "note": "After werewolves killed Velou's parents, the people of his village banded together to raise him",
+      "src": "https://www.animenewsnetwork.com/review/the-hunters-guild/red-hood/gn-1/.190969"
     }
   ],
   "121753": [
@@ -905,9 +1060,10 @@
     },
     {
       "topic": "drink",
-      "amount": 1,
-      "note": "Wolfwood dies after a battle while sharing a last drink with Vash",
-      "src": "https://en.wikipedia.org/wiki/Nicholas_D._Wolfwood"
+      "amount": 2,
+      "note": "A drug that keeps Wolfwood fighting kills him by overdose, and he shares a last drink with Vash as he dies",
+      "src": "https://en.wikipedia.org/wiki/Nicholas_D._Wolfwood",
+      "side": "against"
     }
   ],
   "86898": [
@@ -915,7 +1071,8 @@
       "topic": "racism",
       "amount": 2,
       "note": "Demi-humans are only slowly being accepted into human society, and people find it awkward to talk with Kyoko because of her detached head",
-      "src": "https://en.wikipedia.org/wiki/Interviews_with_Monster_Girls"
+      "src": "https://en.wikipedia.org/wiki/Interviews_with_Monster_Girls",
+      "side": "against"
     }
   ],
   "86511": [
@@ -987,7 +1144,8 @@
       "topic": "adoption",
       "amount": 2,
       "note": "Chateau is found as a child beside a dead man, unable to recall her name, and is adopted by a couple; Song was a nameless trafficked child saved by the man whose name he later took",
-      "src": "https://en.wikipedia.org/wiki/Love_of_Kill"
+      "src": "https://en.wikipedia.org/wiki/Love_of_Kill",
+      "side": "for"
     },
     {
       "topic": "parent",
@@ -1060,6 +1218,15 @@
       "amount": 1,
       "note": "Robert leaves the juke joint drunk and finds himself in the middle of a cemetery",
       "src": "https://en.wikipedia.org/wiki/Me_and_the_Devil_Blues_(manga)"
+    },
+    {
+      "topic": "faith",
+      "amount": 3,
+      "note": "Robert offers the devil his soul at a crossroads in exchange for the blues, and a curse on his hand follows",
+      "src": "https://en.wikipedia.org/wiki/Me_and_the_Devil_Blues_(manga)",
+      "faiths": [
+        "other"
+      ]
     }
   ],
   "93433": [
@@ -1068,6 +1235,13 @@
       "amount": 1,
       "note": "Later volumes take up the question of whether Tsugumi and Itsuki could become parents",
       "src": "https://animefeminist.com/perfect-world-disability-narratives-and-writing-outside-your-experience"
+    },
+    {
+      "topic": "adoption",
+      "amount": 2,
+      "side": "for",
+      "note": "After struggling to conceive, Tsugumi and Itsuki decide to adopt, and a baby boy, Koki, becomes their son",
+      "src": "https://www.penguinrandomhouse.com/series/KO6/perfect-world"
     }
   ],
   "98351": [
@@ -1081,12 +1255,13 @@
   "53736": [
     {
       "topic": "faith",
-      "amount": 1,
-      "note": "The villain Masque is lord of a cult of brainwashed followers",
+      "amount": 2,
+      "note": "The villain Masque leads an invented cult, the Nameless Faith, whose followers are brainwashed. The story condemns the cult and names no real religion",
       "src": "http://www.ganriki.org/article/opus-satoshi-kon/",
       "faiths": [
         "other"
-      ]
+      ],
+      "side": "against"
     }
   ],
   "66933": [
@@ -1112,8 +1287,8 @@
     },
     {
       "topic": "war",
-      "amount": 1,
-      "note": "The kingdom of Symphonia's past war lies behind the story, and only one of its four Knights of the Blue Sky survived it",
+      "amount": 2,
+      "note": "Demon Card conquers the empire, a resistance fights back, and the series ends in a final war. The kingdom of Symphonia's past war lies behind the story",
       "src": "https://en.wikipedia.org/wiki/List_of_Rave_Master_characters"
     },
     {
@@ -1178,7 +1353,8 @@
       "topic": "drink",
       "amount": 1,
       "note": "Ryo, a village girl, steals to feed her younger brothers because their alcoholic father is abusive",
-      "src": "https://en.wikipedia.org/wiki/Taisho_Otome_Fairy_Tale"
+      "src": "https://en.wikipedia.org/wiki/Taisho_Otome_Fairy_Tale",
+      "side": "against"
     },
     {
       "topic": "children",
@@ -1249,6 +1425,28 @@
       "src": "https://en.wikipedia.org/wiki/The_Strongest_Sage_with_the_Weakest_Crest"
     }
   ],
+  "111970": [
+    {
+      "topic": "lgbtq",
+      "amount": 3,
+      "side": "for",
+      "note": "Hanako, a Japanese maid in England, and the noblewoman Alice fall in love, and Alice walks out of her own wedding so the two can leave together",
+      "src": "https://www.animefeminist.com/daring-to-speak-its-name-goodbye-my-rose-garden-and-the-queer-historical-romance/",
+      "why": {
+        "text": "Alice is afraid of rumors about her and a former governess, and she asks Hanako to kill her. She calls love between women a sin, while Hanako says love is free. Alice agrees to marry a man, but at the wedding she says she is done wearing a mask, gives up her title and leaves with Hanako.",
+        "src": [
+          "https://www.animefeminist.com/daring-to-speak-its-name-goodbye-my-rose-garden-and-the-queer-historical-romance/",
+          "https://en.wikipedia.org/wiki/Goodbye,_My_Rose_Garden"
+        ]
+      },
+      "other": {
+        "text": "We found no critic who reads it differently. In the story itself, the nobleman Edward hopes that marrying Alice will put an end to the rumors about her. A reader who puts marriage and family duty first could see that as a real offer of protection.",
+        "src": [
+          "https://en.wikipedia.org/wiki/Goodbye,_My_Rose_Garden"
+        ]
+      }
+    }
+  ],
   "99737": [
     {
       "topic": "drink",
@@ -1282,9 +1480,10 @@
     },
     {
       "topic": "racism",
-      "amount": 1,
-      "note": "Necromancers were massacred after the hero Sion sealed the gate, and one named Diego plans to wipe out humans because of it",
-      "src": "https://en.wikipedia.org/wiki/The_Legendary_Hero_Is_Dead%21"
+      "amount": 2,
+      "note": "Necromancers were massacred after the hero Sion sealed the gate, and one named Diego plans to wipe out humans because of it. Sion and Touka befriend necromancers",
+      "src": "https://en.wikipedia.org/wiki/The_Legendary_Hero_Is_Dead%21",
+      "side": "against"
     }
   ],
   "103294": [
@@ -1293,6 +1492,15 @@
       "amount": 2,
       "note": "A narcotic called Devil's Blessing spreads through the town of Zoltan, and Red and Rit struggle to get a painkiller approved because a similar drug once caused addiction",
       "src": "https://en.wikipedia.org/wiki/Banished_from_the_Hero%27s_Party,_I_Decided_to_Live_a_Quiet_Life_in_the_Countryside"
+    },
+    {
+      "topic": "faith",
+      "amount": 1,
+      "note": "In the wider series, which includes the novels and an anime, the Church teaches that villainous Blessings exist so that people with heroic Blessings can kill those who bear them",
+      "src": "https://tvtropes.org/pmwiki/pmwiki.php/Manga/SlowLifeFrontier",
+      "faiths": [
+        "other"
+      ]
     }
   ],
   "30729": [
@@ -1338,14 +1546,15 @@
       "topic": "racism",
       "amount": 2,
       "note": "When Eumenes is found to be Scythian by birth, the Greek city where he grew up in a wealthy home shuns him and he is made a slave",
-      "src": "https://en.wikipedia.org/wiki/Historie"
+      "src": "https://en.wikipedia.org/wiki/Historie",
+      "side": "against"
     }
   ],
   "106144": [
     {
       "topic": "faith",
       "amount": 2,
-      "note": "A cult whose founder murdered members of the Blue Moon Church sends monsters against a village, while the church's Father Steyl has a holy vision and gives Yuji a relic",
+      "note": "In the anime version, a cult whose founder murdered members of the Blue Moon Church is behind a monster attack on a village, and the church's Father Steyl has a holy vision and gives Yuji a relic",
       "src": "https://en.wikipedia.org/wiki/My_Isekai_Life",
       "faiths": [
         "other"
@@ -1360,6 +1569,14 @@
       "src": "https://toiletovhell.com/?p=86044"
     }
   ],
+  "113624": [
+    {
+      "topic": "drink",
+      "amount": 1,
+      "note": "Ryu, now in the body of a princess, takes on the drug trade in a crime-ridden town and tracks down its source",
+      "src": "https://calvinpitt.blogspot.com/2023/04/different-turf-same-struggle.html"
+    }
+  ],
   "31695": [
     {
       "topic": "parent",
@@ -1372,6 +1589,48 @@
       "amount": 1,
       "note": "Yukie Kaufmann, now married to the reporter Toge, is badly hurt in the bombing of Kobe and gives birth to their daughter before she dies",
       "src": "https://en.wikipedia.org/wiki/Message_to_Adolf"
+    },
+    {
+      "topic": "war",
+      "amount": 3,
+      "side": "against",
+      "note": "The story follows two boyhood friends through World War II in Germany and Japan, and later sets them against each other in the conflict between Israel and the Palestinians",
+      "src": "https://en.wikipedia.org/wiki/Message_to_Adolf",
+      "why": {
+        "text": "The two friends end up on opposite sides. After the war, Kamil's army unit kills Kaufmann's wife and daughter, Kaufmann challenges Kamil to a duel, and Kamil kills him. One reviewer calls the manga \"inherently anti-war and anti-prejudice,\" and another says the last meeting underlines the theme that war is futile.",
+        "src": [
+          "https://en.wikipedia.org/wiki/Message_to_Adolf",
+          "https://experimentsinmanga.mangabookshelf.com/2013/02/message-to-adolf-part-2/",
+          "https://theslingsandarrows.com/?p=144163"
+        ]
+      },
+      "other": {
+        "text": "We found no critic who reads it as favoring war. One reviewer did say that \"the text and story alone\" are \"almost embarrassingly shallow, in every respect,\" and called the way it ties things together bizarre and hurried. A reader could fairly say that so quick a move to the Middle East leaves little room for that conflict.",
+        "src": [
+          "https://complete-review.com/reviews/comics/tezukao3.htm"
+        ]
+      }
+    },
+    {
+      "topic": "racism",
+      "amount": 3,
+      "side": "against",
+      "note": "Adolf Kaufmann, whose best friend in Japan is a Jewish boy, is trained in Nazi Germany to hate Jews and is made to shoot his friend's father",
+      "src": "https://en.wikipedia.org/wiki/Message_to_Adolf",
+      "why": {
+        "text": "Kaufmann starts out as the friend of a Jewish boy. At a Nazi school he is forced to shoot the boy's father as a test of loyalty, and he goes on to rise among the Nazis. One reviewer calls the manga \"inherently anti-war and anti-prejudice\" and says Kaufmann loses his friends, his family and even himself.",
+        "src": [
+          "https://en.wikipedia.org/wiki/Message_to_Adolf",
+          "https://experimentsinmanga.mangabookshelf.com/2013/02/message-to-adolf-part-2/"
+        ]
+      },
+      "other": {
+        "text": "We found no critic who says the story favors prejudice, but some question how it handles the subject. One reviewer says it runs through Nazi atrocities so fast that they lose some of their force. A scholarly chapter argues that Tezuka uses the Holocaust to look at who gets to count as Japanese.",
+        "src": [
+          "https://theslingsandarrows.com/?p=144163",
+          "https://www.taylorfrancis.com/chapters/edit/10.4324/9781003302155-35/jew-nazi-walk-izakaya-ben-whaley"
+        ]
+      }
     }
   ],
   "121700": [
@@ -1416,7 +1675,17 @@
       "topic": "racism",
       "amount": 2,
       "note": "Because people call him the child of a Titan, Kuklo is locked away for 13 years and beaten by the son of the house",
-      "src": "https://suitablefortreatment.mangabookshelf.com/category/attack-on-titan-before-the-fall/"
+      "src": "https://suitablefortreatment.mangabookshelf.com/category/attack-on-titan-before-the-fall/",
+      "side": "against"
+    },
+    {
+      "topic": "faith",
+      "amount": 1,
+      "note": "A cult that worships Titans opens one of the gates, and the Titan that comes in eats the cultists",
+      "src": "https://kodansha.us/series/attack-on-titan-before-the-fall/",
+      "faiths": [
+        "other"
+      ]
     }
   ],
   "126722": [
@@ -1475,14 +1744,24 @@
       "amount": 1,
       "note": "After losing her family, Misaki lived in an orphanage before she became an assassin in her teens",
       "src": "https://en.wikipedia.org/wiki/Dead_Mount_Death_Play"
+    },
+    {
+      "topic": "faith",
+      "amount": 1,
+      "faiths": [
+        "other"
+      ],
+      "note": "In the Corpse God's home world, the invented Geldwood Church treats necromancers as evil and kills those it meets",
+      "src": "https://tvtropes.org/pmwiki/pmwiki.php/Manga/DeadMountDeathPlay"
     }
   ],
   "123089": [
     {
       "topic": "racism",
-      "amount": 1,
+      "amount": 2,
       "note": "Toru is labeled inferior in a world that discriminates against people who came from other worlds",
-      "src": "https://novelrecommendations.com/reviews/inferior-magic-swordsman-using-the-skill-board-to-become-the-strongest-32443/"
+      "src": "https://novelrecommendations.com/reviews/inferior-magic-swordsman-using-the-skill-board-to-become-the-strongest-32443/",
+      "side": "against"
     }
   ],
   "69625": [
@@ -1625,8 +1904,8 @@
   "34368": [
     {
       "topic": "divorce",
-      "amount": 1,
-      "note": "Ryuji's father left before he was born, and his mother, who first said her husband had died, raises him alone",
+      "amount": 2,
+      "note": "Ryuji's father left before he was born, and his mother, who first said her husband had died, raises him alone. Taiga lives alone after falling out with her divorced parents, and her father backs out of a promise to reunite with her",
       "src": "https://en.wikipedia.org/wiki/Toradora!"
     }
   ],
@@ -1664,6 +1943,12 @@
       "amount": 1,
       "note": "A war with the Demon King ended long ago, and an armistice has let the different peoples live together in peace ever since",
       "src": "https://en.wikipedia.org/wiki/I_Got_Caught_Up_in_a_Hero_Summons,_but_the_Other_World_Was_at_Peace!"
+    },
+    {
+      "topic": "parent",
+      "amount": 2,
+      "note": "Kaito lost both parents in a highway crash at twelve and wrote letters to them in his diary for ten years",
+      "src": "https://yuusha-shoukan.fandom.com/wiki/Kaito_Miyama"
     }
   ],
   "30970": [
@@ -1689,6 +1974,25 @@
       "amount": 1,
       "note": "Sajo's mother has cancer in this part, and she dies in a later book of the series",
       "src": "https://en.wikipedia.org/wiki/Classmates_(manga)"
+    },
+    {
+      "topic": "lgbtq",
+      "amount": 3,
+      "side": "for",
+      "note": "Sajo and Kusakabe, two boys who are a couple, face the end of high school; Sajo introduces Kusakabe to his sick mother as his boyfriend, and they agree to marry at twenty",
+      "src": "https://en.wikipedia.org/wiki/Classmates_(manga)",
+      "why": {
+        "text": "Sajo introduces Kusakabe to his mother as his boyfriend after she is diagnosed with cancer. Kusakabe proposes that they marry when they turn twenty, and Sajo accepts. Later in the series they hold a commitment ceremony.",
+        "src": [
+          "https://en.wikipedia.org/wiki/Classmates_(manga)"
+        ]
+      },
+      "other": {
+        "text": "We found no critic who faults the story for siding with this couple. The sharpest criticism is of Hara, a teacher drawn to his students. One critic who praises the love story calls him predatory toward Sajo and says the series \"seriously stumbles\" in how it handles him.",
+        "src": [
+          "https://animefeminist.com/classmates-and-finding-the-humanity-in-cliches"
+        ]
+      }
     }
   ],
   "109900": [
@@ -1706,6 +2010,27 @@
       "amount": 1,
       "note": "Two other countries, backed by the Palmian church, declare war on Scarlet's homeland",
       "src": "https://en.wikipedia.org/wiki/May_I_Ask_for_One_Final_Thing%3F"
+    }
+  ],
+  "114898": [
+    {
+      "topic": "lgbtq",
+      "amount": 3,
+      "side": "for",
+      "note": "Mido tries makeup on his childhood friend Hiura, a boy who comes to enjoy dressing in a feminine way, and the two find they are attracted to each other",
+      "src": "https://en.wikipedia.org/wiki/I_Think_I_Turned_My_Childhood_Friend_into_a_Girl",
+      "why": {
+        "text": "Hiura comes to enjoy makeup and women's fashion after Mido practices on him, and the two realize they are attracted to each other. The author has said she wanted to write a romance about a feminine male character who is shy and a little clumsy.",
+        "src": [
+          "https://en.wikipedia.org/wiki/I_Think_I_Turned_My_Childhood_Friend_into_a_Girl"
+        ]
+      },
+      "other": {
+        "text": "We found no critic who reads it differently. Readers who hold that boys and girls should dress differently, or that romance belongs between a man and a woman, will not share the story's view. The dispute we did find was over the first English volume, which was criticized for presenting Hiura as a trans woman. The publisher said it would revise it.",
+        "src": [
+          "https://en.wikipedia.org/wiki/I_Think_I_Turned_My_Childhood_Friend_into_a_Girl"
+        ]
+      }
     }
   ],
   "98347": [
@@ -1728,6 +2053,13 @@
       "amount": 1,
       "note": "Komaro, a small first-year student on the council, lost her parents in a plane crash when she was young",
       "src": "https://en.wikipedia.org/wiki/Even_the_Student_Council_Has_Its_Holes!"
+    },
+    {
+      "topic": "adoption",
+      "amount": 1,
+      "side": "for",
+      "note": "After Komaro's parents died, a teacher took her in and is a real guardian to her",
+      "src": "https://ja.wikipedia.org/wiki/生徒会にも穴はある!"
     }
   ],
   "156553": [
@@ -1739,6 +2071,12 @@
       "faiths": [
         "other"
       ]
+    },
+    {
+      "topic": "war",
+      "amount": 3,
+      "note": "The surviving humans of thirteen worlds join forces in a war for survival against demons, killer robots, kaiju and other enemies",
+      "src": "https://en.wikipedia.org/wiki/Versus_(2022_manga)"
     }
   ],
   "30430": [
@@ -1783,8 +2121,8 @@
     },
     {
       "topic": "faith",
-      "amount": 1,
-      "note": "Some characters are land gods with shrines, such as Senba, who can heal the sick when someone offers a thousand paper cranes",
+      "amount": 2,
+      "note": "Land gods with shrines, such as Senba, grow stronger with prayer, exorcists are sometimes allies and sometimes rivals, and a corrupt shrine priest is exposed",
       "src": "https://en.wikipedia.org/wiki/List_of_Nura:_Rise_of_the_Yokai_Clan_characters",
       "faiths": [
         "other"
@@ -1854,6 +2192,13 @@
       "amount": 2,
       "note": "Akame and her sister are sold to the Empire by their parents, and Akame is raised as an assassin under an adoptive father, Gozuki",
       "src": "https://tvtropes.org/pmwiki/pmwiki.php/Characters/AkameGaKillAkame"
+    },
+    {
+      "topic": "drink",
+      "amount": 2,
+      "side": "against",
+      "note": "The Empire keeps Kurome and her squad under control with drugs that cause addiction, withdrawal and a shortened life",
+      "src": "https://myanimelist.net/manga/56165/Akame_ga_Kill_Zero/reviews"
     }
   ],
   "100117": [
@@ -1935,6 +2280,12 @@
       "amount": 1,
       "note": "The Empire's law does not count nonhuman peoples as citizens, and only a few towns give them basic rights",
       "src": "https://en.wikipedia.org/wiki/List_of_Gate_characters"
+    },
+    {
+      "topic": "war",
+      "amount": 3,
+      "note": "Soldiers and monsters from another world attack Ginza in Tokyo through a portal. Japan's Self-Defense Forces drive them back, go through it themselves, and open peace talks with the Empire on the other side",
+      "src": "https://en.wikipedia.org/wiki/Gate_(novel_series)"
     }
   ],
   "87442": [
@@ -1988,6 +2339,12 @@
       "amount": 2,
       "note": "A revolutionary group kills leaders from 20 nations at a summit, and Chronos, which controls a third of the world economy, declares war on it",
       "src": "https://en.wikipedia.org/wiki/Black_Cat_(manga)"
+    },
+    {
+      "topic": "adoption",
+      "amount": 2,
+      "note": "Train was orphaned at 10 when an assassin killed his parents, and that assassin raised him. Later he and Sven free Eve, a girl made as a weapon, and raise her",
+      "src": "https://blackcat.fandom.com"
     }
   ],
   "113171": [
@@ -2010,6 +2367,16 @@
       "amount": 1,
       "note": "Two boys, Umi and Sora, are said to have been raised at sea by dugongs",
       "src": "https://www.animenewsnetwork.com/review/children-of-the-sea/gn-1"
+    },
+    {
+      "topic": "faith",
+      "amount": 2,
+      "side": "for",
+      "faiths": [
+        "other"
+      ],
+      "note": "An island rite welcomes ancestors and gods from the sea, and Dede, a self-styled shaman, is a wise guide who speaks of the sea as sacred",
+      "src": "https://comicattack.net/?p=52619"
     }
   ],
   "166742": [
@@ -2037,7 +2404,8 @@
       "topic": "drink",
       "amount": 1,
       "note": "In the ruins of Tokyo, Teru meets a group led by a scientist that uses drugs to take away fear",
-      "src": "https://en.wikipedia.org/wiki/Dragon_Head"
+      "src": "https://en.wikipedia.org/wiki/Dragon_Head",
+      "side": "against"
     }
   ],
   "82435": [
@@ -2066,6 +2434,13 @@
       "amount": 1,
       "note": "Bossun's father died saving a child, and his mother died giving birth",
       "src": "https://en.wikipedia.org/wiki/List_of_Sket_Dance_characters"
+    },
+    {
+      "topic": "lgbtq",
+      "amount": 1,
+      "side": "for",
+      "note": "Around the final school festival, the new school chairman's child, who has a female body and a male mind and stopped speaking after being bullied, speaks up and asks to join the school",
+      "src": "https://renote.net/articles/322773"
     }
   ],
   "123747": [
@@ -2079,8 +2454,9 @@
     {
       "topic": "war",
       "amount": 2,
-      "note": "Thousands of enemy troops gather near a temporary base, and Kousuke has to find a way to drive them back",
-      "src": "https://www.penguinrandomhouse.com/books/772659/survival-in-another-world-with-my-mistress-manga-vol-6-by-ryuto-illustrated-by-sasayuki-character-designs-by-yappen"
+      "note": "Thousands of enemy troops gather near a temporary base, and Kousuke has to find a way to drive them back. The story backs the refugees' war to win back their homeland",
+      "src": "https://www.penguinrandomhouse.com/books/772659/survival-in-another-world-with-my-mistress-manga-vol-6-by-ryuto-illustrated-by-sasayuki-character-designs-by-yappen",
+      "side": "for"
     }
   ],
   "30818": [
@@ -2111,14 +2487,29 @@
       "amount": 1,
       "note": "Kazu, one of the nine captives, is gay and was disowned by his family, and he kills himself after the others vote against him",
       "src": "https://tvtropes.org/pmwiki/pmwiki.php/Manga/Judge"
+    },
+    {
+      "topic": "drink",
+      "amount": 1,
+      "side": "against",
+      "note": "A drunk driver kills Atsuya, and the driver's bribed acquittal leads to the game",
+      "src": "https://en.wikipedia.org/wiki/Doubt_(manga)"
     }
   ],
   "126543": [
     {
       "topic": "lgbtq",
       "amount": 2,
-      "note": "Mina fully understands Lucy as a woman, while Lucy's three suitors keep using Lucy's former name",
-      "src": "https://www.animenewsnetwork.com/seasonal/2023/fall/dcrl/.201230"
+      "note": "Mina fully understands Lucy as a woman, while Lucy's three suitors keep using Lucy's former name. One reviewer questions turning Lucy into a monster",
+      "src": "https://www.animenewsnetwork.com/seasonal/2023/fall/dcrl/.201230",
+      "side": "for"
+    },
+    {
+      "topic": "racism",
+      "amount": 2,
+      "side": "against",
+      "note": "Holmwood uses racial slurs against Quincey, and the story condemns the prejudice of the school",
+      "src": "https://taliesinttlg.blogspot.com/2024/05/drcl-midnight-children-vol-2-review.html"
     }
   ],
   "88577": [
@@ -2187,6 +2578,13 @@
       "amount": 1,
       "note": "Sarada comes to doubt that Sakura gave birth to her, until Karin reveals that she was the midwife at the birth",
       "src": "https://en.wikipedia.org/wiki/Naruto:_The_Seventh_Hokage_and_the_Scarlet_Spring"
+    },
+    {
+      "topic": "adoption",
+      "amount": 1,
+      "side": "for",
+      "note": "The villain's clone children are taken to an orphanage, where they are given names and a new father figure",
+      "src": "https://en.wikipedia.org/wiki/Naruto:_The_Seventh_Hokage_and_the_Scarlet_Spring"
     }
   ],
   "99703": [
@@ -2195,6 +2593,12 @@
       "amount": 3,
       "note": "Uta, a high school girl, is in love with Kaoru, a childhood friend who has married Uta's brother, and she lives with the couple while trying to get over it",
       "src": "https://en.wikipedia.org/wiki/If_I_Could_Reach_You_(manga)"
+    },
+    {
+      "topic": "divorce",
+      "amount": 2,
+      "note": "Uta sees cracks in the marriage of her brother Reiichi and his wife Kaoru, who later catches him with one of her friends",
+      "src": "https://www.penguinrandomhouse.com/series/IIC/if-i-could-reach-you/"
     }
   ],
   "35709": [
@@ -2206,8 +2610,8 @@
     },
     {
       "topic": "faith",
-      "amount": 1,
-      "note": "The club kidnaps Kanon, a Christian girl, worships her and later tries to sacrifice her",
+      "amount": 2,
+      "note": "The club kidnaps Kanon, a Christian girl, worships her and later tries to sacrifice her. Her mercy teaches the machine Lychee that being human means not killing",
       "src": "https://www.tcj.com/reviews/the-lychee-light-club/",
       "faiths": [
         "christian"
@@ -2238,6 +2642,12 @@
       "amount": 2,
       "note": "The adult Hiroshi is hungover when the story opens, and one of his daughters has noticed that he is an alcoholic",
       "src": "https://www.ebsco.com/research-starters/literature-and-writing/distant-neighborhood"
+    },
+    {
+      "topic": "children",
+      "amount": 1,
+      "note": "Hiroshi's father had planned to leave his home district, but when Kazue became pregnant he married her and opened a tailor shop",
+      "src": "https://www.ebsco.com/research-starters/literature-and-writing/distant-neighborhood"
     }
   ],
   "101793": [
@@ -2246,12 +2656,21 @@
       "amount": 1,
       "note": "Reborn as an eight-year-old, Ryoma lives in a forest for three years, then is invited to live with the noble Jamil family, and Elise Jamil treats him like her own son",
       "src": "https://en.wikipedia.org/wiki/By_the_Grace_of_the_Gods"
+    },
+    {
+      "topic": "faith",
+      "amount": 1,
+      "note": "In the anime version, Ryoma goes to a church to be issued a status board and meets the gods again after three years",
+      "src": "https://www.thetvdb.com/series/by-the-grace-of-the-gods/episodes/7973498",
+      "faiths": [
+        "other"
+      ]
     }
   ],
   "31325": [
     {
       "topic": "faith",
-      "amount": 2,
+      "amount": 3,
       "note": "Characters are reborn in a Buddhist way across the ages, Dawn shows Shinto gods as ordinary humans, and Sun has mythical creatures fight Bodhisattvas",
       "src": "https://en.wikipedia.org/wiki/Phoenix_(manga)",
       "faiths": [
@@ -2263,7 +2682,8 @@
       "topic": "war",
       "amount": 2,
       "note": "Many of the stories turn on war, among them a queen's invasion of the Kumaso, the Genpei War, the Jinshin War and a future nuclear war",
-      "src": "https://en.wikipedia.org/wiki/Phoenix_(manga)"
+      "src": "https://en.wikipedia.org/wiki/Phoenix_(manga)",
+      "side": "against"
     }
   ],
   "99757": [
@@ -2300,8 +2720,8 @@
     },
     {
       "topic": "adoption",
-      "amount": 1,
-      "note": "Tokiyuki refuses to abandon a group of village children after the adults around them are killed",
+      "amount": 2,
+      "note": "Tokiyuki loses his clan at eight, and Yorishige becomes a second father to him. Later Tokiyuki refuses to abandon a group of village children after the adults around them are killed",
       "src": "https://en.wikipedia.org/wiki/The_Elusive_Samurai"
     }
   ],
@@ -2318,7 +2738,8 @@
       "topic": "racism",
       "amount": 1,
       "note": "Villagers persecute Kiska because his hair is the same color as that of a clan said to have betrayed humanity",
-      "src": "https://ncode.syosetu.com/n1214hi/"
+      "src": "https://ncode.syosetu.com/n1214hi/",
+      "side": "against"
     }
   ],
   "111390": [
@@ -2357,6 +2778,12 @@
       "amount": 1,
       "note": "Onizuka dates Misato Hazuki, a woman who tells him she was formerly male",
       "src": "https://en.wikipedia.org/wiki/Shonan_Junai_Gumi"
+    },
+    {
+      "topic": "drink",
+      "amount": 2,
+      "note": "Teenage characters smoke constantly, and Joey is a former drug user whose girlfriend died of drugs",
+      "src": "https://tvtropes.org/pmwiki/pmwiki.php/Manga/GTOTheEarlyYears"
     }
   ],
   "106662": [
@@ -2369,8 +2796,33 @@
     {
       "topic": "racism",
       "amount": 1,
-      "note": "Mewi, a cat boy, comes from a tribe of beastpeople who were persecuted by humans",
-      "src": "https://en.wikipedia.org/wiki/Welcome_to_Japan%2C_Ms._Elf%21"
+      "note": "Mewi, a cat boy, comes from a tribe of beastpeople who were persecuted by humans. The heroes rescue him from bandits who enslaved him",
+      "src": "https://en.wikipedia.org/wiki/Welcome_to_Japan%2C_Ms._Elf%21",
+      "side": "against"
+    }
+  ],
+  "110439": [
+    {
+      "topic": "lgbtq",
+      "amount": 3,
+      "side": "for",
+      "note": "Hiroki, a high schooler with a crush on a male classmate, hides that he is gay, while his mother, who already knows, waits for him to tell her",
+      "src": "https://en.wikipedia.org/wiki/I_Think_Our_Son_Is_Gay",
+      "why": {
+        "text": "Tomoko accepts her son and will not reveal what she knows, because she wants him to say it himself. His father's outdated remarks are shown hurting Hiroki. In the last volume the father makes an effort to break out of his narrow way of thinking.",
+        "src": [
+          "https://en.wikipedia.org/wiki/I_Think_Our_Son_Is_Gay",
+          "https://www.brokenfrontier.com/?p=119875"
+        ]
+      },
+      "other": {
+        "text": "We found no critic who rejects the story's view. One admiring reviewer does not know why Tomoko has not told her husband. Another says the book \"isn't deep\" and does not seem written to make a point. The father is also shown as a man who loves his sons and does not mean to hurt them.",
+        "src": [
+          "https://www.animenewsnetwork.com/review/i-think-our-son-is-gay/volume-1/.172751",
+          "https://www.animenewsnetwork.com/feature/2021-06-03/the-spring-2021-manga-guide/i-think-our-son-is-gay/.173132",
+          "https://en.wikipedia.org/wiki/I_Think_Our_Son_Is_Gay"
+        ]
+      }
     }
   ],
   "30128": [
@@ -2385,6 +2837,12 @@
       "amount": 1,
       "note": "Chris was raised by relatives after his mother's death before he came to stay with his brother Leon",
       "src": "https://en.wikipedia.org/wiki/Pet_Shop_of_Horrors"
+    },
+    {
+      "topic": "drink",
+      "amount": 1,
+      "note": "One character becomes a delinquent and a drug addict",
+      "src": "https://tvtropes.org/pmwiki/pmwiki.php/Manga/PetshopOfHorrors"
     }
   ],
   "81233": [
@@ -2402,6 +2860,29 @@
       "faiths": [
         "other"
       ]
+    },
+    {
+      "topic": "adoption",
+      "amount": 2,
+      "note": "Narsus tells Arslan that he is not King Andragoras's legitimate heir, and later the queen tells the prince that he was adopted",
+      "src": "https://en.wikipedia.org/wiki/The_Heroic_Legend_of_Arslan_(manga)"
+    }
+  ],
+  "145675": [
+    {
+      "topic": "faith",
+      "amount": 2,
+      "note": "In the anime version, a bishop of the Church of Sphene, the state religion, secretly backs criminals while trying to recreate a miracle that raises the dead",
+      "src": "https://en.wikipedia.org/wiki/From_Old_Country_Bumpkin_to_Master_Swordsman",
+      "faiths": [
+        "other"
+      ]
+    },
+    {
+      "topic": "adoption",
+      "amount": 1,
+      "note": "Beryl adopts Mewi, a former pickpocket who had been told that stolen money could bring back her dead sister",
+      "src": "https://en.wikipedia.org/wiki/From_Old_Country_Bumpkin_to_Master_Swordsman"
     }
   ],
   "103270": [
@@ -2415,7 +2896,14 @@
       "topic": "lgbtq",
       "amount": 2,
       "note": "Yutaka and Minoru, two men of about the same age, grow closer over shared meals in a story that placed third at Japan's BL Awards",
-      "src": "https://en.wikipedia.org/wiki/Our_Dining_Table"
+      "src": "https://en.wikipedia.org/wiki/Our_Dining_Table",
+      "side": "for"
+    },
+    {
+      "topic": "parent",
+      "amount": 1,
+      "note": "Minoru thanks Yutaka for coming into his family's home and helping them move forward from his mother's death",
+      "src": "https://www.comicsbeat.com/review-our-dining-table/"
     }
   ],
   "30320": [
@@ -2424,12 +2912,18 @@
       "amount": 1,
       "note": "Mikan grows up in the countryside with her grandfather before she follows her best friend to the academy",
       "src": "https://en.wikipedia.org/wiki/Gakuen_Alice"
+    },
+    {
+      "topic": "parent",
+      "amount": 2,
+      "note": "Mikan's mother is killed in volume 24, and a long flashback tells how her father was killed before she was born",
+      "src": "https://en.wikipedia.org/wiki/List_of_Gakuen_Alice_chapters"
     }
   ],
   "86813": [
     {
       "topic": "lgbtq",
-      "amount": 1,
+      "amount": 2,
       "note": "Najimi, a character whose gender is fluid, is the subject of jokes that one critic called extremely tasteless",
       "src": "https://en.wikipedia.org/wiki/Komi_Can%27t_Communicate"
     }
@@ -2453,7 +2947,8 @@
       "topic": "war",
       "amount": 1,
       "note": "Dr. Kiriko began ending the lives of patients in great pain after what he saw as a military doctor",
-      "src": "https://en.wikipedia.org/wiki/Black_Jack_%28manga%29"
+      "src": "https://en.wikipedia.org/wiki/Black_Jack_%28manga%29",
+      "side": "against"
     },
     {
       "topic": "divorce",
@@ -2482,7 +2977,8 @@
       "topic": "racism",
       "amount": 2,
       "note": "A civil war divides a city between black winged and white winged people, and a centaur leader is forced into an alliance meant to win rights for demihumans",
-      "src": "https://en.wikipedia.org/wiki/A_Wild_Last_Boss_Appeared%21"
+      "src": "https://en.wikipedia.org/wiki/A_Wild_Last_Boss_Appeared%21",
+      "side": "against"
     },
     {
       "topic": "adoption",
@@ -2516,6 +3012,15 @@
       "amount": 2,
       "note": "Troops of the Rebedoan Empire destroy Etherow's homeland, and he joins the fight to stop the Empire from conquering the planet",
       "src": "https://www.theoasg.com/reviews/manga/aposimz-volumes-1-and-2-review/18570"
+    },
+    {
+      "topic": "faith",
+      "amount": 2,
+      "note": "In this invented world, Keisha sincerely worships the planet's core, while her brother Kajiwan turns the same faith into a church that spreads plague",
+      "src": "https://ja.wikipedia.org/wiki/%E4%BA%BA%E5%BD%A2%E3%81%AE%E5%9B%BD",
+      "faiths": [
+        "other"
+      ]
     }
   ],
   "118570": [
@@ -2524,6 +3029,27 @@
       "amount": 1,
       "note": "Saki's mother left her and her father, and comes back years later hoping to repair the past",
       "src": "https://en.wikipedia.org/wiki/Senpai_Is_an_Otokonoko"
+    },
+    {
+      "topic": "lgbtq",
+      "amount": 3,
+      "side": "for",
+      "note": "Makoto, a boy who dresses as a girl at school, keeps it secret from his mother, and a younger girl named Saki falls in love with him",
+      "src": "https://en.wikipedia.org/wiki/Senpai_Is_an_Otokonoko",
+      "why": {
+        "text": "Makoto is more comfortable presenting in a feminine way, but at home he acts the part of the son his mother wants. He is told that normal boys do not want high heels and dresses. In the last episode of the anime version his mother goes to the mall with him and tries to meet him halfway.",
+        "src": [
+          "https://www.animenewsnetwork.com/review/senpai-is-an-otokonoko/my-crossdressing-classmate/volume-1/.225660",
+          "https://www.animenewsnetwork.com/review/senpai-is-an-otokonoko/episode-12/.216051"
+        ]
+      },
+      "other": {
+        "text": "We found no critic who argues against the story's view, though reviewer Rebecca Silverman thinks the anime version settles things \"a bit too cleanly.\" The story gives the mother a reason: her dislike goes back to seeing her own father cross-dress. She wants a strong and manly son, and many parents would see love in that wish.",
+        "src": [
+          "https://www.animenewsnetwork.com/review/senpai-is-an-otokonoko/episode-12/.216051",
+          "https://en.wikipedia.org/wiki/Senpai_Is_an_Otokonoko"
+        ]
+      }
     }
   ],
   "86648": [
@@ -2531,7 +3057,14 @@
       "topic": "racism",
       "amount": 2,
       "note": "A group plots to kill every vampire and make a society for humans only, though most vampires live peaceful lives",
-      "src": "https://www.fandompost.com/2016/09/15/devils-line-volume-01-02-manga-review/"
+      "src": "https://www.fandompost.com/2016/09/15/devils-line-volume-01-02-manga-review/",
+      "side": "against"
+    },
+    {
+      "topic": "lgbtq",
+      "amount": 1,
+      "note": "The cast includes gay and lesbian couples and asexual couples",
+      "src": "https://boyslovelibrary.com/reviews/manga-review-devils-line-by-ryo-hanada"
     }
   ],
   "130837": [
@@ -2589,6 +3122,15 @@
       "amount": 1,
       "note": "Yuri, the heroine of the game, turns out to be a foreign spy, and an invasion of the kingdom looms",
       "src": "https://en.wikipedia.org/wiki/Accomplishments_of_the_Duke%27s_Daughter"
+    },
+    {
+      "topic": "faith",
+      "amount": 2,
+      "faiths": [
+        "other"
+      ],
+      "note": "The kingdom's official religion declares Iris a sinner and orders her excommunicated, and she later sets out to take the Church down",
+      "src": "https://www.penguinrandomhouse.com/series/S21/accomplishments-of-the-dukes-daughter-manga/"
     }
   ],
   "129117": [
@@ -2606,8 +3148,15 @@
     },
     {
       "topic": "war",
-      "amount": 1,
-      "note": "The story opens sixteen years after a Holy War in which the Demon Clan and the Seven Deadly Sins fought",
+      "amount": 2,
+      "note": "The story opens sixteen years after a Holy War in which the Demon Clan and the Seven Deadly Sins fought. Later, King Arthur's knights attack the kingdom of Liones",
+      "src": "https://en.wikipedia.org/wiki/Four_Knights_of_the_Apocalypse"
+    },
+    {
+      "topic": "racism",
+      "amount": 2,
+      "side": "against",
+      "note": "King Arthur plans to purge the non-human races to build a land for humans only, and the story condemns it",
       "src": "https://en.wikipedia.org/wiki/Four_Knights_of_the_Apocalypse"
     }
   ],
@@ -2619,12 +3168,21 @@
       "src": "https://penguinrandomhouse.com/series/SO9/lets-buy-the-land-and-cultivate-it-in-a-different-world-manga"
     }
   ],
+  "101437": [
+    {
+      "topic": "adoption",
+      "amount": 1,
+      "note": "In the anime version, villains whom Akira's side faces were raised in a cruel orphanage",
+      "src": "https://www.animenewsnetwork.com/review/battle-game-in-5-seconds/episode-11/.177494"
+    }
+  ],
   "123181": [
     {
       "topic": "racism",
       "amount": 1,
       "note": "Harold's rich parents look down on anyone who is not of pure blood",
-      "src": "https://www.theouterhaven.net/manga-review-my-death-flags-show-no-signs-of-ending-vol-1/"
+      "src": "https://www.theouterhaven.net/manga-review-my-death-flags-show-no-signs-of-ending-vol-1/",
+      "side": "against"
     }
   ],
   "108258": [
@@ -2641,6 +3199,12 @@
       "topic": "parent",
       "amount": 2,
       "note": "Kitami's whole family died in a car crash caused by an alien, and he kills aliens in revenge",
+      "src": "https://comicbook.com/anime/feature/one-year-later-2024s-top-and-most-controversial-manga-is-still-ongoing-with-a-strong-narrative/"
+    },
+    {
+      "topic": "racism",
+      "amount": 3,
+      "note": "Kitami and Nomamoto, who are deeply prejudiced against the aliens living on Earth, set out to kill them, and Kitami later forms a bond with one alien, Lily",
       "src": "https://comicbook.com/anime/feature/one-year-later-2024s-top-and-most-controversial-manga-is-still-ongoing-with-a-strong-narrative/"
     }
   ],
@@ -2661,7 +3225,8 @@
       "topic": "racism",
       "amount": 2,
       "note": "Humans and the supernatural katawara live in tension and conflict; Tama wants peace between them, while her adopted brother Jinka hates humans",
-      "src": "https://en.wikipedia.org/wiki/Sengoku_Youko"
+      "src": "https://en.wikipedia.org/wiki/Sengoku_Youko",
+      "side": "against"
     }
   ],
   "31009": [
@@ -2679,7 +3244,7 @@
     },
     {
       "topic": "drink",
-      "amount": 1,
+      "amount": 2,
       "note": "The friends get drunk together at Christmas and on a trip to a hot springs resort",
       "src": "https://www.animenewsnetwork.com/review/honey-and-clover/gn-1"
     }
@@ -2712,6 +3277,12 @@
       "amount": 1,
       "note": "Haito, an orphan, was adopted by a kendo master",
       "src": "https://en.wikipedia.org/wiki/Petals_of_Reincarnation"
+    },
+    {
+      "topic": "war",
+      "amount": 2,
+      "note": "The Forest's war on the Sinners kills most of the Forest's members and ends with the death of Kouu, who leads the Sinners",
+      "src": "https://tvtropes.org/pmwiki/pmwiki.php/Manga/ReincarnationNoKaben"
     }
   ],
   "102961": [
@@ -2743,8 +3314,20 @@
       "faiths": [
         "christian"
       ],
-      "note": "The story draws on the Book of Revelation, casts Kamui as a Christ figure, and has a warrior monk, Sorata, among its fighters",
+      "note": "The story draws on the Book of Revelation, casts Kamui as a Christ figure, and has a Catholic heroine, Karen, among its fighters",
       "src": "https://en.wikipedia.org/wiki/X_(manga)"
+    },
+    {
+      "topic": "lgbtq",
+      "amount": 2,
+      "note": "Subaru loves Seishiro, the man who killed his sister, and kills him in their duel in volume 16. Two mothers in the story also loved each other",
+      "src": "https://en.wikipedia.org/wiki/X_(manga)"
+    },
+    {
+      "topic": "adoption",
+      "amount": 1,
+      "note": "Arashi is a foundling raised by Shinto priests, and Sorata was taken from his mother when young and raised by monks",
+      "src": "https://en.wikipedia.org/wiki/List_of_X_characters"
     }
   ],
   "35627": [
@@ -2832,7 +3415,7 @@
     {
       "topic": "children",
       "amount": 1,
-      "note": "Kanako, whose father leads the village fire brigade, had a stillborn child three years before the story",
+      "note": "Kanako, whose father leads the village fire brigade, lost a child thought to be stillborn three years before the story, and the baby is later shown to have been taken",
       "src": "https://ja.wikipedia.org/wiki/%E3%82%AC%E3%83%B3%E3%83%8B%E3%83%90%E3%83%AB"
     }
   ],
@@ -2915,6 +3498,13 @@
       "amount": 1,
       "note": "In his earlier life in Japan, Haruto was parted from his childhood friend Miharu after his parents divorced",
       "src": "https://en.wikipedia.org/wiki/List_of_Seirei_Gensouki:_Spirit_Chronicles_characters"
+    },
+    {
+      "topic": "racism",
+      "amount": 1,
+      "note": "In the anime version, beastkin attack Rio because he is human, assuming he kidnapped Latifa, then welcome him to their village as an apology",
+      "src": "https://en.wikipedia.org/wiki/Seirei_Gensouki:_Spirit_Chronicles",
+      "side": "against"
     }
   ],
   "60859": [
@@ -2945,8 +3535,8 @@
   "100704": [
     {
       "topic": "drink",
-      "amount": 1,
-      "note": "Many of the songs the show's hosts sing for small children turn out to be about drinking, money or pretending to be happy",
+      "amount": 2,
+      "note": "Uramichi drinks cheap sake almost every night and smokes alone after work. Many of the songs the show's hosts sing for small children turn out to be about drinking, money or pretending to be happy",
       "src": "https://www.animenewsnetwork.com/review/life-lessons-with-uramichi-oniisan/omnibus-1/.170379"
     }
   ],
@@ -3051,8 +3641,8 @@
   "30646": [
     {
       "topic": "parent",
-      "amount": 1,
-      "note": "Naota lives with his widower father and his grandfather",
+      "amount": 2,
+      "note": "Naota lives with his widower father and his grandfather. Later in the manga he kills his father",
       "src": "https://en.wikipedia.org/wiki/FLCL"
     }
   ],
@@ -3094,7 +3684,8 @@
       "topic": "racism",
       "amount": 2,
       "note": "Humans have been hunted nearly to extinction by the other peoples of this world, and many survivors ended up as slaves or food",
-      "src": "https://en.wikipedia.org/wiki/Somali_and_the_Forest_Spirit"
+      "src": "https://en.wikipedia.org/wiki/Somali_and_the_Forest_Spirit",
+      "side": "against"
     },
     {
       "topic": "war",
@@ -3135,8 +3726,8 @@
     },
     {
       "topic": "drink",
-      "amount": 1,
-      "note": "Mrs. Ichinose, one of the boarding house tenants, loves gossip and is rarely seen sober",
+      "amount": 2,
+      "note": "The tenants hold nightly drinking parties in Godai's room, and one of them, Mrs. Ichinose, is rarely sober",
       "src": "https://en.wikipedia.org/wiki/List_of_Maison_Ikkoku_characters"
     }
   ],
@@ -3158,8 +3749,9 @@
     {
       "topic": "war",
       "amount": 1,
-      "note": "Colonel Payne's school used children as cannon fodder, and the fighter Zazie is one of the survivors",
-      "src": "https://en.wikipedia.org/wiki/List_of_Battle_Angel_Alita:_Last_Order_characters"
+      "note": "Colonel Payne's school used children as cannon fodder, and the fighter Zazie is one of the survivors. The story condemns Payne, and Alita kills him",
+      "src": "https://en.wikipedia.org/wiki/List_of_Battle_Angel_Alita:_Last_Order_characters",
+      "side": "against"
     },
     {
       "topic": "adoption",
@@ -3208,7 +3800,7 @@
   "144718": [
     {
       "topic": "divorce",
-      "amount": 1,
+      "amount": 2,
       "note": "Runa and her twin sister Maria have grown up apart since their parents divorced when the girls were in fifth grade",
       "src": "https://en.wikipedia.org/wiki/You_Were_Experienced%2C_I_Was_Not%3A_Our_Dating_Story"
     }
@@ -3233,6 +3825,12 @@
       "amount": 2,
       "note": "Akira has lost his father, a police officer, and hopes to follow him into the same job",
       "src": "https://animeuknews.net/2022/11/tokyo-aliens-volume-1-review"
+    },
+    {
+      "topic": "lgbtq",
+      "amount": 2,
+      "note": "Reviewers describe a romantic attraction between the two male leads, Akira and Sho, left unresolved in the volumes covered",
+      "src": "https://theoasg.com/reviews/manga/tokyo-aliens-volumes-1-3-review/32521"
     }
   ],
   "127008": [
@@ -3257,6 +3855,43 @@
       "amount": 1,
       "note": "Ai Fa's father has died, which leaves her the only living member of her clan and its hunter",
       "src": "https://www.animenewsnetwork.com/review/cooking-with-wild-game/novel-1/.143819"
+    },
+    {
+      "topic": "racism",
+      "amount": 1,
+      "note": "In the light novel version, city dwellers look down on the people of Forest's Edge for hunting giba",
+      "src": "https://tvtropes.org/pmwiki/pmwiki.php/Literature/CookingWithWildGame"
+    },
+    {
+      "topic": "war",
+      "amount": 1,
+      "note": "In the light novel version, soldiers from an unknown country once drove a people out and burned their forest to the ground",
+      "src": "https://tvtropes.org/pmwiki/pmwiki.php/Literature/CookingWithWildGame"
+    }
+  ],
+  "31363": [
+    {
+      "topic": "lgbtq",
+      "amount": 3,
+      "side": "for",
+      "note": "Fumi, a high school girl who falls in love with girls, comes out to her childhood friend Akira, and in time the two of them become a couple",
+      "src": "https://en.wikipedia.org/wiki/Sweet_Blue_Flowers",
+      "why": {
+        "text": "Fumi tells Akira that she is dating an older girl, and Akira tries to support her. Later Fumi comes out to other friends and to a grandmother. Fumi and Akira become a couple and break up, and by the end Akira wants to be with her again.",
+        "src": [
+          "https://en.wikipedia.org/wiki/Sweet_Blue_Flowers",
+          "https://okazu.yuricon.com/2018/04/11/yuri-manga-sweet-blue-flowers-volume-3-english",
+          "https://okazu.yuricon.com/?p=17372",
+          "https://frankhecker.com/that-type-of-girl/book/text/06-02-its-complicated.html"
+        ]
+      },
+      "other": {
+        "text": "Erica Friedman, who reviewed the series and rated the last volume highly, did not think Akira and Fumi were a good couple and wished they had stayed broken up. She objects to Akira making her choice because of what someone else wants. A reader who replied to her doubted that Akira ever feels more than close friendship.",
+        "src": [
+          "https://okazu.yuricon.com/?p=17372",
+          "https://okazu.yuricon.com/2018/04/11/yuri-manga-sweet-blue-flowers-volume-3-english"
+        ]
+      }
     }
   ],
   "46144": [
@@ -3279,6 +3914,12 @@
       "amount": 2,
       "note": "Satellizer's mother dies of an illness after telling her never to lose, and Kazuya's parents both died years before the story begins",
       "src": "https://en.wikipedia.org/wiki/List_of_Freezing_characters"
+    },
+    {
+      "topic": "war",
+      "amount": 2,
+      "note": "In 2065 Earth is at war with the Nova, aliens from another dimension, and the military creates genetically engineered young women called Pandoras to fight them",
+      "src": "https://en.wikipedia.org/wiki/Freezing_(manga)"
     }
   ],
   "95098": [
@@ -3287,6 +3928,19 @@
       "amount": 2,
       "note": "A neighboring country wants the lands of Bard's father and attacks them, and one of Bard's three souls is a warrior who spent his life at war",
       "src": "https://www.animenewsnetwork.com/review/multi-mind-mayhem/isekai-tensei-soudouki/gn-1/.177822"
+    },
+    {
+      "topic": "lgbtq",
+      "amount": 1,
+      "side": "for",
+      "note": "In the light novel, Teresa, Bard's childhood friend, is described as male in mind, and Prince Franco as female in mind. They fall in love, marry and have a devoted marriage",
+      "src": "https://ja.wikipedia.org/wiki/異世界転生騒動記"
+    },
+    {
+      "topic": "racism",
+      "amount": 1,
+      "note": "In the light novel, the Eurohpa church teaches a doctrine that justifies discrimination against beast people, and nobles tend to avoid having relatives marry them",
+      "src": "https://ja.wikipedia.org/wiki/異世界転生騒動記"
     }
   ],
   "101873": [
@@ -3305,17 +3959,19 @@
     {
       "topic": "faith",
       "amount": 2,
-      "note": "Townspeople are taught to see the demons who rule them as sacred, and miners believe the demons are their saviors",
+      "note": "Townspeople are taught to see the demons who rule them as sacred, and miners believe the demons are their saviors. The story shows this worship to be a lie",
       "src": "https://en.wikipedia.org/wiki/Orient_%28manga%29",
       "faiths": [
         "other"
-      ]
+      ],
+      "side": "against"
     },
     {
       "topic": "racism",
-      "amount": 1,
-      "note": "Jisai is treated harshly by the townspeople because he comes from the bushi, a warrior people they hold to be taboo",
-      "src": "https://en.wikipedia.org/wiki/Orient_%28manga%29"
+      "amount": 2,
+      "note": "Descendants of the bushi, a warrior people held to be taboo, must carry chained swords as a badge of shame and live as outcasts. Jisai is treated harshly for being one of them",
+      "src": "https://en.wikipedia.org/wiki/Orient_%28manga%29",
+      "side": "against"
     }
   ],
   "46922": [
@@ -3323,7 +3979,8 @@
       "topic": "adoption",
       "amount": 2,
       "note": "After a plane crash orphans Ryuichi and his little brother Kotaro, the chairwoman of a school takes them into her care",
-      "src": "https://en.wikipedia.org/wiki/School_Babysitters"
+      "src": "https://en.wikipedia.org/wiki/School_Babysitters",
+      "side": "for"
     },
     {
       "topic": "parent",
@@ -3352,6 +4009,12 @@
       "amount": 1,
       "note": "The witch Bernkastel lovingly adopts the detective Erika as her daughter, then turns on her with rage when Erika fails",
       "src": "https://suitablefortreatment.mangabookshelf.com/2016/03/10/umineko-when-they-cry-vol-12/"
+    },
+    {
+      "topic": "children",
+      "amount": 2,
+      "note": "Natsuhi's failure to bear an heir cost her the respect of her father-in-law, and an infant heir thought long dead seems to return to torment her",
+      "src": "https://yenpress.com/9780316345859/umineko-when-they-cry-episode-5-end-of-the-golden-witch-vol-2/"
     }
   ],
   "31658": [
@@ -3391,12 +4054,52 @@
       "src": "https://en.wikipedia.org/wiki/Steins;Gate"
     }
   ],
+  "102476": [
+    {
+      "topic": "adoption",
+      "amount": 3,
+      "side": "for",
+      "note": "In the novel the manga is based on, Belgrieve finds an abandoned child in the forest and raises her as his own daughter, and she grows up admiring him",
+      "src": "https://suitablefortreatment.mangabookshelf.com/2021/09/12/my-daughter-left-the-nest-and-returned-an-s-rank-adventurer-vol-1/",
+      "why": {
+        "text": "In the novel, Belgrieve finds an abandoned child and raises her as his own. Inspired by his stories, Angeline leaves for the big city, praises him to a ridiculous degree, and is reunited with him at the end of the first book. One reviewer of the anime says that raising her is what truly heals him.",
+        "src": [
+          "https://suitablefortreatment.mangabookshelf.com/2021/09/12/my-daughter-left-the-nest-and-returned-an-s-rank-adventurer-vol-1/",
+          "https://www.animenewsnetwork.com/preview-guide/2023/fall/my-daughter-left-the-nest-and-returned-an-s-rank-adventurer/.202650"
+        ]
+      },
+      "other": {
+        "text": "We found no critic who objects to how the story sees adoption. One reviewer of the anime says it brushes over the years when Belgrieve raises Angeline. The same reviewer also finds that she has almost no personality beyond her complaining.",
+        "src": [
+          "https://www.animenewsnetwork.com/preview-guide/2023/fall/my-daughter-left-the-nest-and-returned-an-s-rank-adventurer/.202650"
+        ]
+      }
+    },
+    {
+      "topic": "faith",
+      "amount": 1,
+      "note": "In the anime version, Charlotte, whose bishop father was killed by his church's Inquisition on a false charge of heresy, is a member of a cult",
+      "src": "https://en.wikipedia.org/wiki/My_Daughter_Left_the_Nest_and_Returned_an_S-Rank_Adventurer",
+      "faiths": [
+        "other"
+      ]
+    }
+  ],
   "107980": [
     {
       "topic": "divorce",
       "amount": 1,
       "note": "The princess Agiel demands a divorce from Sauvel, whom she had lied to about being her daughter's father, and the court grants it after she lets slip that she was unfaithful",
       "src": "https://en.wikipedia.org/wiki/Reincarnated_as_the_Daughter_of_the_Legendary_Hero_and_the_Queen_of_Spirits"
+    },
+    {
+      "topic": "faith",
+      "amount": 1,
+      "note": "In the anime version, the royal family offers a yearly prayer to the spirits at a festival, and Gadiel, one of the royals, prays to them regularly",
+      "src": "https://en.wikipedia.org/wiki/Reincarnated_as_the_Daughter_of_the_Legendary_Hero_and_the_Queen_of_Spirits",
+      "faiths": [
+        "other"
+      ]
     }
   ],
   "139699": [
@@ -3405,6 +4108,12 @@
       "amount": 1,
       "note": "In his first life Liam is betrayed by his wife and works himself to death paying off debts and child support",
       "src": "https://www.animenewsnetwork.com/preview-guide/2025/spring/im-the-evil-lord-of-an-intergalactic-empire/.222282"
+    },
+    {
+      "topic": "war",
+      "amount": 2,
+      "note": "Liam fights space pirates who threaten his territory, and later his House Banfield goes to war with House Berkeley",
+      "src": "https://penguinrandomhouse.com/series/EVL/im-the-evil-lord-of-an-intergalactic-empire-manga"
     }
   ],
   "118741": [
@@ -3464,9 +4173,18 @@
     },
     {
       "topic": "war",
-      "amount": 1,
-      "note": "Agents are sent into neighboring countries to stir up civil war",
+      "amount": 2,
+      "note": "Agents are sent into neighboring countries to stir up civil war. There are border battles, and later a war with the nation of Nossentes",
       "src": "https://tvtropes.org/pmwiki/pmwiki.php/Literature/WorldCustomizeCreator"
+    },
+    {
+      "topic": "faith",
+      "amount": 2,
+      "note": "In this invented world, the nation of Nossentes made up the Four Gods Faith to justify its rule and its ranking of people",
+      "src": "https://www.tvtropes.org/pmwiki/pmwiki.php/Literature/WorldCustomizeCreator",
+      "faiths": [
+        "other"
+      ]
     }
   ],
   "57989": [
@@ -3477,13 +4195,14 @@
       "src": "https://en.wikipedia.org/wiki/Maga-Tsuki",
       "faiths": [
         "other"
-      ]
+      ],
+      "side": "for"
     }
   ],
   "101120": [
     {
       "topic": "lgbtq",
-      "amount": 2,
+      "amount": 3,
       "note": "Kanoko, who follows her friend Hime to work at the same cafe, is secretly in love with her, another girl, and becomes visibly jealous",
       "src": "https://en.wikipedia.org/wiki/Yuri_Is_My_Job%21"
     }
@@ -3510,7 +4229,7 @@
   "109310": [
     {
       "topic": "war",
-      "amount": 1,
+      "amount": 2,
       "note": "The Princess, a commander in the Imperial Army, is a prisoner of the demons; in the anime the Hell Lord heads off a battle by bonding with a human invader over anime",
       "src": "https://www.animenewsnetwork.com/review/tis-time-for-torture-princess/anime-series/.209290",
       "side": "against"
@@ -3520,7 +4239,14 @@
     {
       "topic": "parent",
       "amount": 2,
-      "note": "Yae's father is among a band of hunters who were killed; she believes a bear did it, but the truth is harder to face",
+      "note": "Yae says a bear killed the hunters, but she is hiding that her father became a demon and ate them. He is then killed in front of her",
+      "src": "https://kimetsu-no-yaiba.fandom.com/wiki/Kimetsu_no_Yaiba:_Stories_of_Water_and_Flame"
+    },
+    {
+      "topic": "drink",
+      "amount": 2,
+      "side": "against",
+      "note": "Shinjuro drinks heavily after his wife's death and refuses his duties, and his drunken cruelty gives the demon Hairo his grudge",
       "src": "https://kimetsu-no-yaiba.fandom.com/wiki/Kimetsu_no_Yaiba:_Stories_of_Water_and_Flame"
     }
   ],
@@ -3547,6 +4273,18 @@
       "amount": 3,
       "note": "The Earth Federation fights a war with the Principality of Zeon, a breakaway nation of space colonists",
       "src": "https://en.wikipedia.org/wiki/Mobile_Suit_Gundam%3A_The_Origin"
+    },
+    {
+      "topic": "parent",
+      "amount": 2,
+      "note": "After the death of his father, Zeon Zum Deikun, Casval swears vengeance on the Zabi family and grows up to be Char Aznable",
+      "src": "https://thegutterreview.com/?p=3650"
+    },
+    {
+      "topic": "racism",
+      "amount": 1,
+      "note": "Some of the Zabi family claim that people born in space are superior and have a right to rule those born on Earth",
+      "src": "https://thegutterreview.com/?p=3650"
     }
   ],
   "101762": [
@@ -3560,7 +4298,8 @@
       "topic": "racism",
       "amount": 2,
       "note": "Rinne, who is of several races, hides her wings among humans and holds back her power for fear of being called a monster",
-      "src": "https://en.wikipedia.org/wiki/Why_Does_Nobody_Remember_Me_in_This_World%3F"
+      "src": "https://en.wikipedia.org/wiki/Why_Does_Nobody_Remember_Me_in_This_World%3F",
+      "side": "against"
     }
   ],
   "125854": [
@@ -3594,6 +4333,12 @@
       "amount": 3,
       "note": "Ryoma, a young actor, learns that the girl he has loved since childhood is a boy named Izumi, and finds he loves him still",
       "src": "https://www.animenewsnetwork.com/review/love-stage/gn-1/.87639"
+    },
+    {
+      "topic": "children",
+      "amount": 1,
+      "note": "At the end of the story, the married couple Seiya and Nagisa decide to have a third child",
+      "src": "https://tvtropes.org/pmwiki/pmwiki.php/Manga/LoveStage"
     }
   ],
   "87377": [
@@ -3619,6 +4364,12 @@
       "faiths": [
         "other"
       ]
+    },
+    {
+      "topic": "lgbtq",
+      "amount": 1,
+      "note": "Sorawo shows signs of romantic attraction to Toriko, another young woman, and is jealous of her attachment to the missing Satsuki",
+      "src": "https://www.animenewsnetwork.com/review/otherside-picnic/gn-1/.176912"
     }
   ],
   "113016": [
@@ -3681,7 +4432,8 @@
       "topic": "lgbtq",
       "amount": 2,
       "note": "Koharu is reunited with her childhood friend Mafuyu, another girl, and develops a crush on her as they explore their hometown",
-      "src": "https://en.wikipedia.org/wiki/Our_Wonderful_Days"
+      "src": "https://en.wikipedia.org/wiki/Our_Wonderful_Days",
+      "side": "for"
     }
   ],
   "137303": [
@@ -3696,7 +4448,7 @@
     {
       "topic": "adoption",
       "amount": 1,
-      "note": "The official in charge of an orphanage secretly steals its money, and the lord Cliff finds out and has him arrested",
+      "note": "The administrator of an orphanage secretly steals its money, and the lord Cliff finds out and has him arrested. Yuna helps one orphan girl, Sherry, move to a tailor's shop",
       "src": "https://en.wikipedia.org/wiki/Kuma_Kuma_Kuma_Bear"
     },
     {
@@ -3778,6 +4530,15 @@
       "amount": 1,
       "note": "After Lag's mother is taken, Gauche leaves him in the care of his aunt in Campbell Litus",
       "src": "https://en.wikipedia.org/wiki/Tegami_Bachi"
+    },
+    {
+      "topic": "faith",
+      "amount": 1,
+      "note": "The main religion of the land worships its Empress, and has statues like those of the Virgin Mary and cross-shaped grave markers",
+      "src": "https://tvtropes.org/pmwiki/pmwiki.php/Manga/LetterBee",
+      "faiths": [
+        "other"
+      ]
     }
   ],
   "194302": [
@@ -3816,7 +4577,7 @@
     },
     {
       "topic": "drink",
-      "amount": 1,
+      "amount": 2,
       "note": "Kazehana, one of Minato's Sekirei, spends much of her time lounging and drinking sake",
       "src": "https://en.wikipedia.org/wiki/List_of_Sekirei_characters"
     }
@@ -3830,8 +4591,8 @@
     },
     {
       "topic": "drink",
-      "amount": 1,
-      "note": "The conductor Stresemann gets drunk easily, which forces Chiaki to take over for him",
+      "amount": 2,
+      "note": "The conductor Stresemann gets drunk easily, which forces Chiaki to take over for him, and drinking parties and nightclubs come up often",
       "src": "https://en.wikipedia.org/wiki/List_of_Nodame_Cantabile_characters"
     }
   ],
@@ -3852,9 +4613,10 @@
   "114646": [
     {
       "topic": "lgbtq",
-      "amount": 1,
-      "note": "Aya is drawn to other girls, which is played for laughs; a reviewer notes a few romantic moments but nothing concrete through volume 4",
-      "src": "https://okazu.yuricon.com/2025/06/18/young-ladies-dont-play-fighting-games-volumes-3-and-4-review-by-luce/"
+      "amount": 2,
+      "note": "Aya is drawn to other girls, which is played for laughs. Her feelings for Mio are treated warmly but stay hinted, with no kiss or confession through volume 8",
+      "src": "https://okazu.yuricon.com/2026/05/15/young-ladies-dont-play-fighting-games-volumes-7-and-8/",
+      "side": "for"
     }
   ],
   "99465": [
@@ -3872,8 +4634,8 @@
     },
     {
       "topic": "faith",
-      "amount": 1,
-      "note": "God brings Touya back to life in a new world, where one country is ruled by a pope whose religion turns out to rest on a lie",
+      "amount": 2,
+      "note": "A friendly God kills Touya by accident, apologizes and gives him a new life in another world. In the light novels, one country's religion turns out to rest on a lie and Touya argues against organized religion. It is not confirmed that the manga reaches that part",
       "src": "https://en.wikipedia.org/wiki/List_of_In_Another_World_with_My_Smartphone_characters",
       "faiths": [
         "other"
@@ -3972,9 +4734,10 @@
     },
     {
       "topic": "drink",
-      "amount": 1,
-      "note": "Ryo's adoptive father became a drug lord, and his drug was tested on Ryo as a youth and drove him to attack Umibozu's unit",
-      "src": "https://en.wikipedia.org/wiki/City_Hunter"
+      "amount": 2,
+      "note": "Ryo's adoptive father became a drug lord, and his drug was tested on Ryo as a youth and drove him to attack Umibozu's unit. Drug lords are the villains, while ordinary drinking is not judged",
+      "src": "https://en.wikipedia.org/wiki/City_Hunter",
+      "side": "against"
     }
   ],
   "165485": [
@@ -4034,13 +4797,15 @@
       "topic": "adoption",
       "amount": 2,
       "note": "Roue arrived as a baby in a rocket on the doorstep of Zett, a robot, who raises her and thinks of himself as her uncle",
-      "src": "https://www.animenewsnetwork.com/review/heart-gear/gn-1/.199698"
+      "src": "https://www.animenewsnetwork.com/review/heart-gear/gn-1/.199698",
+      "side": "for"
     },
     {
       "topic": "war",
-      "amount": 1,
+      "amount": 2,
       "note": "The story takes place two hundred years after a third world war wiped out most of humanity",
-      "src": "https://www.animenewsnetwork.com/review/heart-gear/gn-1/.199698"
+      "src": "https://www.animenewsnetwork.com/review/heart-gear/gn-1/.199698",
+      "side": "against"
     }
   ],
   "86837": [
@@ -4105,14 +4870,15 @@
     },
     {
       "topic": "drink",
-      "amount": 1,
-      "note": "The Game Master makes the heroes choose between rescuing a town and stopping a drug epidemic",
-      "src": "https://tvtropes.org/pmwiki/pmwiki.php/Manga/ImStandingOnAMillionLives"
+      "amount": 2,
+      "note": "The Game Master makes the heroes choose between rescuing a town and stopping a drug epidemic. Volumes 6 to 10 tell of a war between drug cartels, whose bosses are rounded up",
+      "src": "https://tvtropes.org/pmwiki/pmwiki.php/Manga/ImStandingOnAMillionLives",
+      "side": "against"
     },
     {
       "topic": "faith",
-      "amount": 1,
-      "note": "In the anime version, soldiers of Deokk, a kingdom ruled by a dictator, lead heretics away to be executed",
+      "amount": 2,
+      "note": "In the anime version, soldiers of Deokk, a kingdom ruled by a dictator, lead heretics away to be executed. In volumes 15 to 18 religious extremists hail one of the heroes as a reborn savior",
       "src": "https://en.wikipedia.org/wiki/I%27m_Standing_on_a_Million_Lives",
       "faiths": [
         "other"
@@ -4161,7 +4927,8 @@
       "topic": "drink",
       "amount": 1,
       "note": "Glenn's former partner Sara was killed in an attack by addicts of a drug called Angel Dust",
-      "src": "https://en.wikipedia.org/wiki/Akashic_Records_of_Bastard_Magic_Instructor"
+      "src": "https://en.wikipedia.org/wiki/Akashic_Records_of_Bastard_Magic_Instructor",
+      "side": "against"
     }
   ],
   "109661": [

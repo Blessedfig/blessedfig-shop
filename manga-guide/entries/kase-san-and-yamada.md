@@ -133,12 +133,11 @@ The couple wins every time they talk honestly; jealous silences cost them and ho
 
 ## Worldview lenses
 
-Dominant lenses: Expressive individualism, Progressivism (quiet), Classical virtue ethics in a romance.
+Dominant lenses: Expressive individualism, Classical virtue ethics in a romance.
 
 | Lens | Strength (0 to 10) | Stance | Closeness (S to F) | Evidence |
 |---|---|---|---|---|
 | Expressive individualism | 4 | Affirmed | B | Each woman follows her own path (horticulture, track) and Yamada changes her plans to follow her heart (prequel; vol. 1). |
-| Progressivism | 3 | Affirmed | B | A same-sex couple's life presented as ordinary and good, without a political argument. |
 | Classical virtue ethics | 3 | Affirmed | B | Patience, honesty, fidelity and diligence are what make the relationship work. |
 | Communitarianism | 2 | Affirmed | B | Supportive friends (Mikawa) and teammates. |
 | Pragmatism | 2 | Explored | C | Practical planning around schedules, money and housing. |

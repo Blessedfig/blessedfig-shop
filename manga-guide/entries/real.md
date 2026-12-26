@@ -115,7 +115,7 @@ The series is unfinished, so no one has won. Characters who face reality and acc
 
 | Character | Ideology | Role | Treatment |
 |---|---|---|---|
-| Hisanobu Takahashi | Human worth measured by rank and ability | Hero | Sympathetic |
+| Hisanobu Takahashi | Ranking people by ability, then learning humility | Hero | Sympathetic |
 | Kiyoharu Togawa | Competitive individual excellence | Hero | Sympathetic |
 | Tomomi Nomiya | Guilt turned into responsibility | Hero | Sympathetic |
 | "Scorpion" Shiratori | Refusal to accept limits | Mentor | Sympathetic |

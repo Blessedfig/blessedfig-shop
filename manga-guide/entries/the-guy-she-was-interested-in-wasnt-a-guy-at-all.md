@@ -130,13 +130,12 @@ Being seen wins: each character who drops a front and shares what they love find
 
 ## Worldview lenses
 
-Dominant lenses: Expressive individualism, Communitarianism, Progressivism.
+Dominant lenses: Expressive individualism, Communitarianism.
 
 | Lens | Strength (0 to 10) | Stance | Closeness (S to F) | Evidence |
 |---|---|---|---|---|
 | Expressive individualism | 7 | Affirmed | A | Both leads move from hiding to openly showing their tastes and selves; Mitsuki returns to school as "The CD Shop Guy" and gains confidence (vol. 3, The Outer Haven); "coming out as the butch she is" (Okazu). My own label, not a source's. |
 | Communitarianism | 4 | Affirmed | B | Music as a way to "find a community" (Arai, ANN); Okazu (vol. 4) reads belonging as "a community more than a physical place"; friends, Joe and his circle support Mitsuki. My own framing. |
-| Progressivism | 4 | Affirmed | B | Same-sex teen love treated as "unremarkable" (Nippon.com); butch expression affirmed; Okazu says it undercuts school coming-out tropes. |
 | Classical virtue ethics | 3 | Explored | C | Courage to be seen, loyalty (Aya defends Mitsuki), diligence in practice, Joe's self-sacrifice. |
 | Secular humanism | 3 | Affirmed | B | Meaning through art and relationships with no religious frame. My own framing. |
 | Existentialism | 2 | Explored | C | Choosing a path after graduation and facing the compromises of a music career (ch. 12). My own framing. |

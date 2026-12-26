@@ -101,7 +101,7 @@ Each row describes how that tradition's own teaching on art and media would usua
 
 ## Winners, losers and sympathy
 
-No one wins outright. Those who keep love and humility (Tanabe, Yuri, a changed Hachimaki) end at peace; those who put ambition, ideology or national glory above people (Locksmith, the terrorists, the war party) get what they want at a heavy human cost, and the story does not admire them for it.
+No one wins outright. Those who keep love and humility (Tanabe, Yuri, a changed Hachimaki) end at peace; those who put ambition or national glory above people (Locksmith, the war party) get what they want at a heavy human cost, and the story does not admire them for it. The terrorists are defeated, and Hakim is spared (likely ch. 8-9).
 
 | Side | Worldview it carries | Outcome | How the story treats it |
 |---|---|---|---|

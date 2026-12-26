@@ -136,12 +136,11 @@ Openness wins: Adachi's courage to confess is rewarded, and Shimamura's detachme
 
 ## Worldview lenses
 
-Dominant lenses: Expressive individualism (accepting one's own feelings), Progressivism (a same-sex romance presented as ordinary), Existentialism (loneliness and connection).
+Dominant lenses: Expressive individualism (accepting one's own feelings), Existentialism (loneliness and connection).
 
 | Lens | Strength (0 to 10) | Stance | Closeness (S to F) | Evidence |
 |---|---|---|---|---|
 | Expressive individualism | 4 | Affirmed | B | Adachi moves from denying her feelings to confessing (v1-7, Yen Press); the story rewards being honest about one's feelings. |
-| Progressivism | 3 | Affirmed | B | A same-sex teen romance treated as ordinary and good; AniList LGBTQ+ Themes 84%. |
 | Existentialism | 3 | Explored | C | Shimamura's fear of never being understood (But Why Tho); loneliness as the starting condition. My own framing. |
 | Hedonism | 1 | Explored | C | Idle afternoons, games and snacks; little else. |
 | Communitarianism | 1 | Explored | C | The friend group (Hino, Nagafuji) is secondary to the pair. |

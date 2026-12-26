@@ -169,7 +169,7 @@ Dominant lenses: Existentialism, Confucian ethics (filial duty, explored), Nihil
 |---|---|---|
 | Dignity vs honor | 2 | Seiko's concern for face before relatives is part of the harm; the story values the inner dignity of the child over family honor. |
 | Order vs freedom | 6 | The quiet orderly home is a prison; freedom from the mother is the arc, though it comes at great cost. |
-| Civic vs kin | 5 | Kin is everything in the plot, but the story shows kin turned inward and harmful; police and courts enter only late (v9-12). |
+| Civic vs kin | 5 | Kin is everything in the plot, but the story shows kin turned inward and harmful; police ask questions early (v1), but custody and court come only late (v9-12). |
 | Equality vs hierarchy | 3 | The parent's unchecked power over the child is shown as dangerous. |
 | Tradition vs secular-rational | 7 | Mental illness, memory and causes explain events; no religious frame. |
 | Survival vs self-expression | 6 | The hero's struggle is for a self of his own, more than for safety. |

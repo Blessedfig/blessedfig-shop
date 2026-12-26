@@ -135,12 +135,11 @@ Sympathy rests with Natori and Lapis; the game's scripted plot (and the prince w
 
 ## Worldview lenses
 
-Dominant lenses: Pragmatism, Progressivism (girls' love as natural), Expressive individualism.
+Dominant lenses: Pragmatism, Expressive individualism.
 
 | Lens | Strength (0 to 10) | Stance | Closeness (S to F) | Evidence |
 |---|---|---|---|---|
 | Pragmatism | 4 | Affirmed | B | Natori wins by office skills and foreknowledge; the psychic lie is a practical tool (Wikipedia). |
-| Progressivism | 3 | Affirmed | B | A girls' love romance presented as natural and central (Seven Seas Yuri tag; Okazu). |
 | Expressive individualism | 3 | Explored | B | Natori finds a self beyond her job; her feelings for Lapis are followed rather than suppressed. |
 | Critical theory | 2 | Explored | C | Disposable temp labor opens the story; anti-aristocracy violence in Lapis's past (vol. 6). My own framing. |
 | Traditionalism | 2 | Explored | C | An aristocratic household and mistress-servant loyalty are the frame, accepted rather than questioned. |

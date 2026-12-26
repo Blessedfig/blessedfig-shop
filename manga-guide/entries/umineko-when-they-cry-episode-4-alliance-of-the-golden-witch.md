@@ -29,7 +29,7 @@ Built from summaries, databases and reviews (From summaries); no pages were read
 | Socio-cultural | A portrait of a bullied teenager at an elite girls' school, a neglected child and a social worker's visit (ch. 13, likely), media and "witch hunter" fascination with a real-seeming massacre (fan wiki), and a wealthy family's heirs hunted for money. AIPT compares the parent-child relationship to real-world abuse. |
 
 Outlook: Bittersweet. Everyone on the island dies again, Ange dies on the meta-board to bring Battler back, and the 1998 Ange still faces a world without her family; but Ange makes peace with Maria and with her memory of Eva, Maria leaves the false Golden Land, Battler returns to the game resolved to come home, and the human explanations he finds end the arc on a note of hope.
-Hope source: L: the arc's way through is love: "without love, it cannot be seen" is its stated key (Okonogi, ch. 3, likely; Ryukishi07's afterword to vol. 6), and Ange's love for her brother brings him back (Final Chapter, likely); knowledge and discovery (K), Battler's blue-truth solutions, is the close second.
+Hope source: F: the arc's way through is love: "without love, it cannot be seen" is its stated key (Okonogi, ch. 3, likely; Ryukishi07's afterword to vol. 6), and Ange's love for her brother brings him back (Final Chapter, likely); knowledge and discovery (K), Battler's blue-truth solutions, is the close second.
 
 ## Content scores
 

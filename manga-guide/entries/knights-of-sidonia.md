@@ -151,7 +151,7 @@ Dominant lenses: Transhumanism (explored), Communitarianism, Patriotism (loyalty
 | Secular humanism | 5 | Affirmed | B | Science, engineering and human courage save humanity; no gods (Encyclopedia of SF on its sense of wonder). |
 | Feminism | 3 | Explored | C | Many strong female pilots and a female captain (Encyclopedia of SF; Common Sense Media), undercut by fan service. |
 | Progressivism | 3 | Explored | C | A third sex and changing bodies presented as ordinary (Wikipedia; Encyclopedia of SF). |
-| Stoicism | 3 | Affirmed | C | Calm acceptance of death in battle; grief carried without collapse. My own framing. |
+| Stoicism | 3 | Affirmed | C | Calm acceptance of death in battle, though grief and guilt hit some of the pilots hard. My own framing. |
 | Might makes right | 2 | Critiqued | D | The committee's and Ochiai's power grabs fail; strength must protect. |
 | Existentialism | 2 | Explored | C | Clones and copies asking what makes them themselves (Nagate, Tsumugi). My own framing. |
 | Christian, Jewish, Islamic, Hindu ideas, Buddhist ideas, Pantheist/New Age, Pagan/occult, Moralistic therapeutic deism, Naturalism, Classical virtue ethics, Postmodernism, Environmentalism, Nihilism, Anti-natalism, Traditionalism, Libertarianism, Pragmatism, Confucian ethics, Absurdism, Consumerism, Marxism, Critical theory, Expressive individualism, Hedonism, Bushido / honor code, Pacifism / nonviolence, Duty ethics (deontology), Liberalism, Anarchism | 0 | Not present | none | No meaningful evidence found. |

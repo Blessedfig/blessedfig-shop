@@ -158,7 +158,7 @@ Dominant lenses: Classical virtue ethics, Strength rules (critiqued), Pacifism /
 | Confucian ethics | 3 | Explored | C | A ruler must be virtuous; filial bonds and loyal ministers (the Big Four) hold a kingdom together. |
 | Christian | 2 | Explored | C | Strength in weakness and forgiveness echo Christian themes; no Christian content as such. |
 | Authoritarianism | 2 | Critiqued | D | The Gods enslaved human kingdoms; Gesuran's spies and conquest (Part 2). |
-| Jewish, Islamic, Hindu ideas, Buddhist ideas, Taoist ideas, Pantheist/New Age, Feel-good faith, Secular humanism, Naturalism, Stoicism, Utilitarianism, Critical theory, Marxism, Feminism, Postmodernism, Environmentalism, Existentialism, Absurdism, Nihilism, Anti-natalism, Hedonism, Consumerism, Progressivism, Libertarianism, Liberalism (rights and consent), Anarchism, Authoritarianism, Transhumanism, Pragmatism, Patriotism / nationalism | 0 | Not present | none | No meaningful evidence found in sources opened. |
+| Jewish, Islamic, Hindu ideas, Buddhist ideas, Taoist ideas, Pantheist/New Age, Feel-good faith, Secular humanism, Naturalism, Stoicism, Utilitarianism, Critical theory, Marxism, Feminism, Postmodernism, Environmentalism, Existentialism, Absurdism, Nihilism, Anti-natalism, Hedonism, Consumerism, Progressivism, Libertarianism, Liberalism (rights and consent), Anarchism, Transhumanism, Pragmatism, Patriotism / nationalism | 0 | Not present | none | No meaningful evidence found in sources opened. |
 
 | Political axis | Score (0 to 10) | Why |
 |---|---|---|

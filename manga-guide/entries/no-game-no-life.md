@@ -187,7 +187,7 @@ Japanese source culture: The hikikomori and NEET as hero, the isekai (another-wo
 
 **Traditions it echoes.** Wager stories from the Mahabharata's dice game to Faustian bets; isekai wish-fulfillment; trickster heroes who beat the powerful by wit.
 
-**How each lens is portrayed.** Pragmatism is the winning philosophy; strength is redefined as intelligence; love of country belongs to Steph and is gently mocked. The fan service sits outside any lens but shapes how many readers judge the whole.
+**How each lens is portrayed.** Pragmatism is the winning philosophy; strength is redefined as intelligence; love of country begins with Steph, who is mocked and later respected, and the siblings take up her nation's cause. The fan service sits outside any lens but shapes how many readers judge the whole.
 
 **Shifts across the series.** Vol. 1: arrival, first wagers, Steph and the bath scene. Vol. 2: the contest with Chlammy for Elkia's crown. The manga then stopped; the story continues in the light novels and anime.
 

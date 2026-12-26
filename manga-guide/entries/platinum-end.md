@@ -119,7 +119,7 @@ Those who killed for power (Metropoliman, Misurin) or for cruelty die, and those
 ## Message delivery
 - Style: Explicit
 - Preachiness: 6
-- Opposing views: Engaged
+- Opposing views: Mixed
 - Evidence: Candidates state their philosophies on national television (hedonism, euthanasia, leisure, happiness, unbelief; ch. 37-41) and Mirai and Yoneda debate at length (v12-13); Metropoliman is drawn as a cartoonish villain, but Yoneda and Shuji get serious hearings.
 - Note: The ideas are argued aloud in long dialogues, as in Death Note, and the final chapter delivers its verdict through events rather than a speech.
 
