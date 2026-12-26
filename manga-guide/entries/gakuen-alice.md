@@ -127,7 +127,7 @@ The children who stay loyal to each other win and survive (though not without lo
 | Mikan Sakura | kindness, friendship and nullifying harm | Hero | Sympathetic |
 | Kuonji (the ESP) | control of children for power | Villain | Strawman |
 | Persona | obedience and cruelty, then atonement | Villain | Mixed |
-| Narumi | a teacher who protects students | Mentor | Sympathetic |
+| Narumi | a teacher who protects students; his assault on a girl when he was 14 is condemned | Mentor | Mixed |
 
 ## Creator and publisher context
 

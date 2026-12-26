@@ -78,7 +78,7 @@
     1,
     "Shown with consequences",
     "A small character runs off alone and gets chased; going home ends well.",
-    "plain",
+    "dwelt",
     "consequences",
     ""
    ],
@@ -187,21 +187,57 @@
     "Minor",
     "Gentle friendship story.",
     "Little to raise."
-   ],
-   "DH": [
-    "A",
-    "Minor",
-    "Friendship and contentment at home.",
-    "Little to raise."
-   ],
-   "SE": [
-    "A",
-    "Minor",
-    "Loneliness answered by caring people.",
-    "Little to raise."
    ]
   },
   "F": {
+   "Hindu": [
+    "A",
+    "Minor",
+    "Mattie's care for the Gingerbread Baby makes home the place where he belongs, though the story has no teaching close to Hindu life in particular.",
+    "Little to raise."
+   ],
+   "Buddhist": [
+    "A",
+    "Minor",
+    "The Gingerbread Baby chases friendship from sweets who cannot answer, and he finds it only after he gives up the search and runs home.",
+    "He is given exactly what he wanted, so the story does not ask him to let go of wanting."
+   ],
+   "Sikh": [
+    "A",
+    "Minor",
+    "Mattie makes friends for someone who is lonely, a small act of service done with his own hands.",
+    "Little to raise."
+   ],
+   "Shinto": [
+    "A",
+    "Minor",
+    "The snowy countryside and the welcome of home are lovingly drawn, though Shinto has nothing particular to say about this story.",
+    "Little to raise."
+   ],
+   "Secular humanist": [
+    "A",
+    "Minor",
+    "Mattie's kindness to a lonely cookie is easy to like, but it carries no message that is specific to secular humanism.",
+    "Little to raise."
+   ],
+   "Atheist": [
+    "A",
+    "Minor",
+    "This gentle story of friendship says nothing about belief or unbelief, and all of its kindness comes from Mattie.",
+    "Little to raise."
+   ],
+   "Agnostic": [
+    "A",
+    "Minor",
+    "There is no big question here to leave open, just a lonely cookie and a friend who thinks of him.",
+    "Little to raise."
+   ],
+   "Nothing in particular": [
+    "A",
+    "Minor",
+    "The bakery sweets do not answer, and the one at home who cares comes through, a truth many families know well.",
+    "Little to raise."
+   ],
    "Wiccan / Pagan": [
     "A",
     "Minor",
@@ -475,21 +511,57 @@
     "Minor",
     "Modesty, community and care for neighbors in need.",
     "A Christian Christmas story throughout."
-   ],
-   "DH": [
-    "A",
-    "Minor",
-    "Simple living, duty to community, helping others.",
-    "Christian devotional framing."
-   ],
-   "SE": [
-    "B",
-    "Minor",
-    "Practical neighborliness across a cultural divide.",
-    "Faith content throughout."
    ]
   },
   "F": {
+   "Hindu": [
+    "A",
+    "Minor",
+    "Hindu teaching has little of its own to say about this quarrel over Christmas lights, though neighbors helping a family short of food agrees in a general way with its sense of duty.",
+    "Little to raise."
+   ],
+   "Buddhist": [
+    "A",
+    "Minor",
+    "Neighbors divided over a bright display turn to compassion when a family is caught short of food in a storm.",
+    "Little to raise."
+   ],
+   "Sikh": [
+    "A",
+    "Minor",
+    "Neighbors bring help to a family short of food, close in spirit to langar (the free kitchen open to all).",
+    "Little to raise."
+   ],
+   "Shinto": [
+    "A",
+    "Minor",
+    "Neighbors at odds over a Christmas display come together to help a family, a step toward harmony between old custom and newcomers.",
+    "Little to raise."
+   ],
+   "Secular humanist": [
+    "B",
+    "Minor",
+    "Liz and Matt answer a cultural quarrel with practical help, and both sides are treated as people with fair reasons.",
+    "Little to raise."
+   ],
+   "Atheist": [
+    "B",
+    "Minor",
+    "Neighbors come together to give help in a storm, which would be right for people of any belief or none.",
+    "Liz sees her tours as a way to share God's love, so goodness is closely linked with faith."
+   ],
+   "Agnostic": [
+    "B",
+    "Minor",
+    "Neighbors with different ways of life both get a fair hearing, and neither is shown to be simply wrong.",
+    "The story is told from inside one faith, which may leave less room for open questions about belief."
+   ],
+   "Nothing in particular": [
+    "B",
+    "Minor",
+    "Liz and Matt show their faith by getting help to the Hyatts in a storm, and many who believe without a church value that more than sermons.",
+    "The steady faith content and church-centered life may feel like more than they want."
+   ],
    "Wiccan / Pagan": [
     "B",
     "Minor",
@@ -625,7 +697,7 @@
    ],
    [
     "Substances",
-    2,
+    3,
     "Condemned",
     "Reverend Richmond confesses that as a young man he caused a friend's death in a drunken accident.",
     "brief",
@@ -788,21 +860,57 @@
     "Minor",
     "Angels, answered prayer and forgiveness are honored.",
     "Christian worship at Christmas is the frame."
-   ],
-   "DH": [
-    "B",
-    "Minor",
-    "Selfless giving and release from guilt.",
-    "Christian devotional framing."
-   ],
-   "SE": [
-    "B",
-    "Minor",
-    "Generosity and honest confession.",
-    "Miracles and an angel are presented as literal."
    ]
   },
   "F": {
+   "Hindu": [
+    "B",
+    "Minor",
+    "A candle lit with prayer is a familiar act of devotion, and the Haddingtons do their duty to neighbors without guarding the miracle for themselves.",
+    "The candle's power is tied to Christian grace alone, with no wider view of the divine."
+   ],
+   "Buddhist": [
+    "B",
+    "Minor",
+    "The Haddingtons stop clinging to one special candle and give candles freely, and Richmond faces the harm his drinking caused.",
+    "Healing comes through an angel's miracle and divine grace more than through one's own insight and effort."
+   ],
+   "Sikh": [
+    "B",
+    "Minor",
+    "The couple share their candles with everyone in need instead of a favored few, close to vand chakna (sharing) and equality.",
+    "A candle touched by an angel comes near the superstition the Gurus rejected."
+   ],
+   "Shinto": [
+    "B",
+    "Minor",
+    "The family craft and its 25-year custom pass down the generations, and a candle offered with prayer suits Shinto's feel for ritual.",
+    "Little to raise."
+   ],
+   "Secular humanist": [
+    "B",
+    "Minor",
+    "Reverend Richmond stops hiding a wrong from his past and admits it to Edward, the kind of honesty and personal responsibility humanists prize.",
+    "The villagers' troubles are answered by miracles, which takes credit away from human help."
+   ],
+   "Atheist": [
+    "B",
+    "Minor",
+    "The Haddingtons' generosity and the family's welcome to the runaway mother are good acts whatever one thinks of the angel.",
+    "The minister who doubts the candle ends up asking for it to be lit, so skepticism gives way to faith."
+   ],
+   "Agnostic": [
+    "B",
+    "Minor",
+    "No one knows which candle was touched, and the minister's objections are given real weight for much of the story.",
+    "The many answered prayers finally settle the matter in favor of a literal miracle."
+   ],
+   "Nothing in particular": [
+    "B",
+    "Minor",
+    "The Haddingtons give candles away to neighbors in need, and a lost young mother is brought home on Christmas Eve, the generosity and family loyalty these readers value.",
+    "The miracles come as answers to Christian prayer, so the story leans on one faith more than some of these readers would choose."
+   ],
    "Wiccan / Pagan": [
     "B",
     "Minor",
@@ -1106,21 +1214,57 @@
     "Minor",
     "Honoring a mother and marriage as the aim of courtship.",
     "Christian Christmas setting."
-   ],
-   "DH": [
-    "A",
-    "Minor",
-    "Duty to family weighed with care.",
-    "Christian framing."
-   ],
-   "SE": [
-    "A",
-    "Minor",
-    "A thoughtful choice between love and obligation.",
-    "Faith content throughout."
    ]
   },
   "F": {
+   "Hindu": [
+    "A",
+    "Minor",
+    "Sarah weighs marriage against her duty to an ailing mother and an orphan, a conflict of dharma that many Hindu families would respect.",
+    "If marriage takes Sarah to Scotland, her ailing mother could be left without her care, a serious matter where duty to parents is so strong."
+   ],
+   "Buddhist": [
+    "A",
+    "Minor",
+    "Sarah learns to loosen her need for control and Callum moves through grief, both gentle steps away from clinging.",
+    "Their peace depends on trusting a God who arranges the future, which most Buddhist schools do not teach."
+   ],
+   "Sikh": [
+    "A",
+    "Minor",
+    "Sarah works honestly in a guesthouse, cares for an orphan, and learns to trust God's will instead of her own control.",
+    "Little to raise beyond the Christian setting, since Sikhs respect sincere prayer in other faiths."
+   ],
+   "Shinto": [
+    "A",
+    "Minor",
+    "Sarah's care for her mother and the family house agrees with Shinto respect for the household and its continuity.",
+    "The romance may carry her far from her family home and those who came before her."
+   ],
+   "Secular humanist": [
+    "C",
+    "Minor",
+    "Sarah weighs her own happiness fairly against her duty to a sick mother and an orphaned child, which agrees with humanist compassion and responsibility.",
+    "The answer rests on prayer and trust in God as well as help from others, where humanists would rely on reason and human support alone."
+   ],
+   "Atheist": [
+    "C",
+    "Minor",
+    "Sarah weighs love against her duty to a mother in failing health and an orphan, and patience and other people's help matter.",
+    "Sarah's worries are settled through prayer and trust in God, and Callum's faith, nearly destroyed by grief, is treated as something to rebuild."
+   ],
+   "Agnostic": [
+    "C",
+    "Minor",
+    "Callum's grief nearly destroys his faith, so the novel admits honest doubt, and Sarah weighs love and family duty as two real goods.",
+    "The resolution comes through prayer and trust in God, so shaken faith is treated as something to rebuild, not as a place one might honestly stay."
+   ],
+   "Nothing in particular": [
+    "A",
+    "Minor",
+    "Family loyalty, care for an orphan and love given a second chance are the warm center of this guesthouse story.",
+    "Readers who believe in God privately may welcome the prayers but find the religious side a little churchy."
+   ],
    "Wiccan / Pagan": [
     "B",
     "Minor",
@@ -1299,11 +1443,6 @@
     "Traditionalism",
     4,
     "Affirmed"
-   ],
-   [
-    "Expressive individualism",
-    2,
-    "Critiqued"
    ]
   ],
   "axes": [
@@ -1399,21 +1538,57 @@
     "Minor",
     "Honoring family ties and forgiveness.",
     "Christmas celebration is central."
-   ],
-   "DH": [
-    "A",
-    "Minor",
-    "Letting go of old resentments.",
-    "Little to raise."
-   ],
-   "SE": [
-    "A",
-    "Minor",
-    "Facing childhood wounds rather than escaping.",
-    "Little to raise."
    ]
   },
   "F": {
+   "Hindu": [
+    "A",
+    "Minor",
+    "Carol helps an injured aunt, Victor cares for his ailing father, and both show family duty honored even when it is inconvenient.",
+    "Little to raise."
+   ],
+   "Buddhist": [
+    "A",
+    "Minor",
+    "Carol has carried old hurt since childhood, and it loosens once she understands how the family quarrel began and starts to forgive.",
+    "Little to raise."
+   ],
+   "Sikh": [
+    "A",
+    "Minor",
+    "A blizzard ends Carol's beach trip, but she stays to help her aunt and her aunt's community, and serving others opens the way to forgiveness.",
+    "Little to raise."
+   ],
+   "Shinto": [
+    "A",
+    "Minor",
+    "Shinto has little of its own to say about this family rift, though Carol's help with a local winter celebration agrees with its care for community.",
+    "Little to raise."
+   ],
+   "Secular humanist": [
+    "A",
+    "Minor",
+    "Carol faces painful memories, learns the facts behind the family quarrel and moves toward forgiveness, a thoughtful way to heal.",
+    "The plot leaves some of that growth to a blizzard and good luck."
+   ],
+   "Atheist": [
+    "A",
+    "Minor",
+    "Carol heals by talking, working beside others and learning what really happened, steps that need no religious belief.",
+    "Reviews say the story hints that God planned her detour."
+   ],
+   "Agnostic": [
+    "A",
+    "Minor",
+    "Carol finds that the story she was told about her aunt was unfair, and she becomes willing to revise a lifelong judgment.",
+    "The blizzard is hinted to be God's plan, though faith stays in the background."
+   ],
+   "Nothing in particular": [
+    "A",
+    "Minor",
+    "Carol reconnects with family after years of hurt, and faith stays in the background where readers can take it or leave it.",
+    "Little to raise."
+   ],
    "Wiccan / Pagan": [
     "B",
     "Minor",
@@ -1701,21 +1876,57 @@
     "Minor",
     "Charity and honoring the Magi's gifts.",
     "Christian Christmas customs."
-   ],
-   "DH": [
-    "A",
-    "Minor",
-    "Selfless service over desire.",
-    "Christian framing."
-   ],
-   "SE": [
-    "A",
-    "Minor",
-    "Generosity over consumerism.",
-    "Faith content."
    ]
   },
   "F": {
+   "Hindu": [
+    "A",
+    "Minor",
+    "The boys turn from wanting every toy in a catalog to helping neighbors, a child's lesson in setting dharma (duty) beside kama (pleasure), two of life's four aims.",
+    "Little to raise."
+   ],
+   "Buddhist": [
+    "A",
+    "Minor",
+    "Bobby and Harry move from wanting every toy in the catalog to finding joy in helping neighbors, a turn from craving toward generosity.",
+    "Little to raise."
+   ],
+   "Sikh": [
+    "A",
+    "Minor",
+    "Two mothers teach their sons to serve their neighbors, linking faith to seva (selfless service) and sharing.",
+    "The Nativity behind the boys' Wise Men project honors God born as a child, while Sikh teaching holds that the one God is formless."
+   ],
+   "Shinto": [
+    "A",
+    "Minor",
+    "Shinto has no particular view of this Christian story, though helping neighbors and learning to accept help build the community harmony it values.",
+    "Little to raise."
+   ],
+   "Secular humanist": [
+    "A",
+    "Minor",
+    "Two single mothers support each other and teach empathy by having their sons do real things for their neighbors.",
+    "This is a Christian story, so its lessons about forgiveness may rest on faith instead of standing on human grounds."
+   ],
+   "Atheist": [
+    "B",
+    "Minor",
+    "The boys learn by doing that helping neighbors brings more joy than collecting toys, a lesson in kindness that holds without belief in a god.",
+    "The Nativity play and the 'Wise Men' project tie generosity to Christian faith, though the kindness could stand on its own."
+   ],
+   "Agnostic": [
+    "A",
+    "Minor",
+    "Agnostics can welcome the boys' project of helping neighbors, but they have little of their own to add to a story told from within one faith.",
+    "The boys are guided toward the Christian meaning of Christmas, which leaves little room for other views."
+   ],
+   "Nothing in particular": [
+    "A",
+    "Minor",
+    "Two friends raise their boys together like one family, and they learn to accept help as well as give it.",
+    "The school Nativity play and Christian lessons run through the book, though a reviewer found that they do not overshadow the relationships."
+   ],
    "Wiccan / Pagan": [
     "B",
     "Minor",
@@ -1869,10 +2080,10 @@
    [
     "Imitable behavior",
     2,
-    "Shown with consequences",
+    "Neutral",
     "Starr hides her job loss from her family; how it comes out is not yet checked.",
     "plain",
-    "consequences",
+    "neutral",
     ""
    ],
    [
@@ -2001,21 +2212,57 @@
     "Minor",
     "Family honor and modest courtship.",
     "Christmas setting; a sister marries a sister's ex."
-   ],
-   "DH": [
-    "A",
-    "Minor",
-    "Letting go of status-seeking.",
-    "Little to raise."
-   ],
-   "SE": [
-    "A",
-    "Minor",
-    "Self-worth beyond achievement.",
-    "Faith-based resolution."
    ]
   },
   "F": {
+   "Hindu": [
+    "A",
+    "Minor",
+    "Starr stands as maid of honor for the sister who is marrying her former boyfriend, keeping her dharma (duty) to family even when it hurts.",
+    "She hides her layoff from her family, short of the truthfulness owed to them."
+   ],
+   "Buddhist": [
+    "A",
+    "Minor",
+    "Starr suffers from comparing herself with her successful siblings, and she begins to ease that craving for status.",
+    "Hiding the layoff is a form of false speech, and the book's answer rests on a creator God most Buddhists do not hold."
+   ],
+   "Sikh": [
+    "A",
+    "Minor",
+    "Starr seeks God's will over career pride, close to Sikh trust in hukam (God's will), and she helps Waylon with honest work in his shop.",
+    "Starr hides her job loss from her family, which falls short of the truthful living Sikh teaching asks for."
+   ],
+   "Shinto": [
+    "A",
+    "Minor",
+    "Waylon works to keep alive the shop his late mother left him, a respect for family continuity that Shinto shares.",
+    "Starr's secret about her job falls short of sincerity toward her family."
+   ],
+   "Secular humanist": [
+    "C",
+    "Minor",
+    "Starr learns that people matter more than status, and she uses her skills to help a struggling family shop, which agrees with humanist care for others.",
+    "The story teaches that big decisions are settled by seeking God's will, where humanists would weigh the reasons and rely on their own judgment."
+   ],
+   "Atheist": [
+    "C",
+    "Minor",
+    "Starr is asked to value people over status, which agrees with finding meaning in relationships as well as in work.",
+    "The central lesson is that seeking God's will should settle life's big decisions, where atheists would rely on reason and their own judgment."
+   ],
+   "Agnostic": [
+    "A",
+    "Minor",
+    "Starr is honestly unsure about a hard choice between work and love, and the book gives real space to how a person decides.",
+    "The book is confident that God has a plan to be found, and that question is not left open."
+   ],
+   "Nothing in particular": [
+    "A",
+    "Minor",
+    "Starr weighs family, love and the shop Waylon's late mother left him against a big-city job, and many of these readers also believe in God.",
+    "Talk of finding God's will may feel churchy to some."
+   ],
    "Wiccan / Pagan": [
     "B",
     "Minor",
@@ -2299,21 +2546,57 @@
     "Minor",
     "Caring for a mother and for orphans.",
     "Christmas celebration throughout."
-   ],
-   "DH": [
-    "A",
-    "Minor",
-    "Duty to family over ambition.",
-    "Little to raise."
-   ],
-   "SE": [
-    "A",
-    "Minor",
-    "Empathy for a rival.",
-    "The message favors trusting God's plan, though faith is light."
    ]
   },
   "F": {
+   "Hindu": [
+    "A",
+    "Minor",
+    "Mackenzie works for her mother's care and Jeremy raises his niece and nephew, so both put duty to family first.",
+    "Little to raise."
+   ],
+   "Buddhist": [
+    "A",
+    "Minor",
+    "Each rival softens toward the other after seeing the other's burden, and compassion takes the place of rivalry.",
+    "The answer the story gives is trust in God's plan, which most Buddhist schools do not teach."
+   ],
+   "Sikh": [
+    "A",
+    "Minor",
+    "Two people work hard to support relatives in need, and the story's message of trusting God over control is close to accepting God's will.",
+    "The office contest turns work into a battle to outdo a rival for much of the story."
+   ],
+   "Shinto": [
+    "A",
+    "Minor",
+    "Shinto has no teaching that bears on this office romance in particular, though the care given to an ailing mother and young twins agrees with its regard for family.",
+    "Little to raise."
+   ],
+   "Secular humanist": [
+    "A",
+    "Minor",
+    "Two rivals learn to see each other as people with heavy loads at home, and respect grows into love between equals.",
+    "The story's message puts trust in God's plan above a person's own control."
+   ],
+   "Atheist": [
+    "A",
+    "Minor",
+    "The rivals grow kinder as each learns what the other carries at home, which any reader can value without sharing their faith.",
+    "The story's message is that trusting God's plan matters more than control, which holds up faith as the better answer."
+   ],
+   "Agnostic": [
+    "A",
+    "Minor",
+    "Library Journal calls the faith only a touch, and much of the story is two rivals coming to understand the burdens each one carries.",
+    "The story's message favors trusting God's plan, an answer that many agnostics would leave open."
+   ],
+   "Nothing in particular": [
+    "A",
+    "Minor",
+    "Family comes first for both rivals, and a light belief that God has a plan will suit many who hold faith without a church.",
+    "Little to raise."
+   ],
    "Wiccan / Pagan": [
     "B",
     "Minor",
@@ -2463,7 +2746,7 @@
     "Imitable behavior",
     4,
     "Neutral",
-    "A murderer takes her victim's identity and lives undetected for about 25 years.",
+    "A murderer takes her victim's identity and lives undetected for about 30 years.",
     "plain",
     "thrill",
     "The reveal that the narrator stole Ashley's life."
@@ -2546,7 +2829,7 @@
     "lasts": "shown"
    }
   ],
-  "winners": "Emma wins a stolen life for about 25 years by murder and lies; Ashley loses her life for trusting a friend; Adam rises to Parliament until exposure ends in his suicide, and police only begin looking for Emma at the end.",
+  "winners": "Emma wins a stolen life for about 30 years by murder and lies; Ashley loses her life for trusting a friend; Adam rises to Parliament until exposure ends in his suicide, and police only begin looking for Emma at the end.",
   "verify": [
    "Whether Ashley and Adam's romance includes sex on the page (one review mentions only 'lustful feelings' and a whirlwind romance)",
    "How often strong language appears",
@@ -2585,21 +2868,57 @@
     "Significant",
     "Wrongdoers are exposed in the end.",
     "Graphic killing, drinking, suicide, unwanted sexual advance."
-   ],
-   "DH": [
-    "D",
-    "Significant",
-    "Karma of a sort: the past catches up with the killers.",
-    "Graphic violence and no turn toward goodness."
-   ],
-   "SE": [
-    "C",
-    "Discuss",
-    "A tightly built unreliable-narrator puzzle for adults.",
-    "Graphic murder; the killer goes free for decades."
    ]
   },
   "F": {
+   "Hindu": [
+    "D",
+    "Significant",
+    "Old crimes follow the guilty across decades, which faintly suggests karma, though the story draws no moral from it.",
+    "Murder, deceit and cruelty are told coldly, with no clear turn back to dharma."
+   ],
+   "Buddhist": [
+    "D",
+    "Significant",
+    "A crime kept hidden for decades shows how much falsehood it takes to guard one wrong, though the book draws no lesson in compassion.",
+    "Killing and deceit are told coldly, and the book offers no path out of them."
+   ],
+   "Sikh": [
+    "D",
+    "Significant",
+    "Sikh teaching finds little to welcome here, beyond the fact that hidden lies start to come out at last.",
+    "A lonely young woman is murdered, and the truth about it takes decades to come out."
+   ],
+   "Shinto": [
+    "D",
+    "Significant",
+    "Shinto has little to welcome in this story, and no particular teaching that bears on its mystery.",
+    "Murder and deceit break both purity and sincerity, and little is made clean at the end."
+   ],
+   "Secular humanist": [
+    "C",
+    "Discuss",
+    "The diary lets a victim's own voice reach a reader thirty years later, a reminder that each lost life was a person.",
+    "The narration is cold, justice comes very late, and the violence is described in detail."
+   ],
+   "Atheist": [
+    "C",
+    "Discuss",
+    "The book says nothing about belief, though its careful reader is rewarded for checking what a narrator claims.",
+    "Justice is slow and partial, and the cold telling gives little weight to the harm done."
+   ],
+   "Agnostic": [
+    "C",
+    "Discuss",
+    "The narrator is not who she seems, so the story punishes easy certainty and asks readers to keep questioning.",
+    "The outlook is bleak, and cruelty is told without much feeling for the victims."
+   ],
+   "Nothing in particular": [
+    "C",
+    "Discuss",
+    "Old crimes start to catch up with the guilty at last, though the sense of payback is thin for readers who want fairness.",
+    "Ashley accepts an invitation for Christmas and is murdered, and justice takes decades to arrive."
+   ],
    "Wiccan / Pagan": [
     "C",
     "Discuss",
@@ -2656,7 +2975,7 @@
    ]
   },
   "talk": {
-   "CH": "Emma lives a lie for 25 years. What does the story suggest guilt does to a person?",
+   "CH": "Emma lives a lie for about 30 years. What does the story suggest guilt does to a person?",
    "PR": "How does the Chapmans' wealth and status protect Adam?",
    "JW": "Ashley trusts the wrong people. What warning signs did she miss?",
    "MU": "The story ends with little justice. Does fiction owe readers justice?",
@@ -2889,21 +3208,57 @@
     "Discuss",
     "Humility and kindness.",
     "Tavern drinking and a strip club in the background; Christmas worship."
-   ],
-   "DH": [
-    "B",
-    "Minor",
-    "Seeing life from another's place.",
-    "Drinking settings."
-   ],
-   "SE": [
-    "A",
-    "Minor",
-    "Empathy through role swap.",
-    "Faith message is strong."
    ]
   },
   "F": {
+   "Hindu": [
+    "B",
+    "Minor",
+    "Pete and Hank each learn how hard the other's work is, which supports respect for every person's role and duty.",
+    "Much of the story is set among tavern drinkers, and it treats marriage in one faith as the happy end."
+   ],
+   "Buddhist": [
+    "B",
+    "Minor",
+    "Pete keeps company with the tavern's lonely regulars and Grace Ann judges less harshly, so contempt gives way to compassion, a central Buddhist value.",
+    "Much of the story takes place among drinkers in a tavern, while the fifth precept warns against intoxicants."
+   ],
+   "Sikh": [
+    "B",
+    "Minor",
+    "Church people and tavern people turn out to deserve the same respect, and doing another man's work teaches the pastor humility.",
+    "Much of the story is set in a tavern, and alcohol is widely discouraged in Sikh life."
+   ],
+   "Shinto": [
+    "B",
+    "Minor",
+    "Shinto has nothing particular to say about this role swap, though two groups of neighbors learning to get along agrees with its care for harmony.",
+    "The Christian message is strong, and the happy ending is a marriage built on that faith."
+   ],
+   "Secular humanist": [
+    "C",
+    "Minor",
+    "Swapping jobs teaches both men humility and compassion, and the pastor spends his days among the tavern's lonely regulars, which agrees with humanist empathy.",
+    "The story presents God's love and a marriage built on faith as the answer, which humanists would not share, and Kirkus found its gender roles traditional."
+   ],
+   "Atheist": [
+    "C",
+    "Minor",
+    "The pastor and the bartender each learn humility by doing the other's job, and a judgmental church secretary softens.",
+    "The message rests on God's love, and the happy ending is marriage built on faith, so belief is presented as the ground of a good life."
+   ],
+   "Agnostic": [
+    "B",
+    "Minor",
+    "A pastor and a bartender swap jobs and learn humility from each other's lives, and Grace Ann grows less quick to judge.",
+    "God's love is given as the answer and the happy ending is marriage built on faith, which may leave little room for someone honestly unsure."
+   ],
+   "Nothing in particular": [
+    "A",
+    "Minor",
+    "Two lifelong friends stay close while each learns the other's life, and people who skip church are treated as good company.",
+    "The Christian message gets strong enough that some will feel preached to."
+   ],
    "Wiccan / Pagan": [
     "B",
     "Minor",
@@ -3199,21 +3554,57 @@
     "Discuss",
     "Mercy and courage.",
     "Unmarried couples, a hangover and drinking, Christmas celebration."
-   ],
-   "DH": [
-    "B",
-    "Minor",
-    "Letting go of old grudges.",
-    "Little depth."
-   ],
-   "SE": [
-    "A",
-    "Minor",
-    "Strangers forming a community in a crisis.",
-    "Manipulation played as kindness."
    ]
   },
   "F": {
+   "Hindu": [
+    "B",
+    "Minor",
+    "Hindu teaching has little of its own to say about this train romance, though Tom's honesty about the past and the return of the stolen goods agree with its regard for truthfulness.",
+    "The thief aboard is simply let go, with no penance or price to pay."
+   ],
+   "Buddhist": [
+    "B",
+    "Minor",
+    "The thief gives back what was stolen and is met with mercy, so a breach of the precept against stealing is mended without causing more suffering.",
+    "Some passengers hide the truth from others and are easily forgiven, against the precept on false speech."
+   ],
+   "Sikh": [
+    "B",
+    "Minor",
+    "Tom and Eleanor ski through the storm to bring help to stranded passengers, risking themselves for strangers.",
+    "Theft and trickery are forgiven easily."
+   ],
+   "Shinto": [
+    "B",
+    "Minor",
+    "Shinto has little to say about this train romance in particular, though the thief's return of the stolen goods is a kind of cleansing.",
+    "Some passengers hide the truth from others, which is short on sincerity."
+   ],
+   "Secular humanist": [
+    "A",
+    "Minor",
+    "Snowbound strangers look after one another, and a thief is given a second chance rather than simple punishment.",
+    "Some passengers mislead others, and the book is quick to approve of it."
+   ],
+   "Atheist": [
+    "A",
+    "Minor",
+    "Belief is not the point of this train romance, so atheism has little of its own to add, though Tom and Eleanor's trek for help shows courage.",
+    "Dishonesty among the passengers is treated as charming, which honest readers may dislike."
+   ],
+   "Agnostic": [
+    "A",
+    "Minor",
+    "The story turns on lost love and second chances and does not weigh belief against doubt, so an agnostic has little of their own to add.",
+    "Little to raise."
+   ],
+   "Nothing in particular": [
+    "A",
+    "Minor",
+    "A lost love returns at Christmas as if fate had a hand in it, and passengers become a kind of family in the snow.",
+    "Not everyone aboard is honest, and the book lets most of it pass."
+   ],
    "Wiccan / Pagan": [
     "B",
     "Minor",
@@ -3373,17 +3764,7 @@
   ],
   "lenses": [
    [
-    "Communitarianism",
-    4,
-    "Affirmed"
-   ],
-   [
     "Traditionalism",
-    3,
-    "Affirmed"
-   ],
-   [
-    "Secular humanism",
     3,
     "Affirmed"
    ]
@@ -3441,7 +3822,7 @@
   ],
   "winners": "Juan wins Molly's hand by working extra in secret to afford a ring; Molly's mistrust is gently corrected; no one is punished.",
   "verify": [
-   "The ring's origin (one summary says it was Gran's Claddagh ring, which conflicts with Juan earning extra money for a ring)",
+   "The ring's origin (one summary says both that it was Gran's Claddagh ring and that Juan earned extra money for a ring)",
    "The bubble-bath scene and the proposal details rest on one plot summary (Books That Slay)"
   ],
   "sources": [
@@ -3474,21 +3855,57 @@
     "Discuss",
     "Sacrifice for a partner and moving toward marriage.",
     "Unmarried couple living together."
-   ],
-   "DH": [
-    "B",
-    "Minor",
-    "Selfless giving.",
-    "Cohabitation."
-   ],
-   "SE": [
-    "A",
-    "Minor",
-    "Trust and communication in a relationship.",
-    "Little to raise."
    ]
   },
   "F": {
+   "Hindu": [
+    "B",
+    "Minor",
+    "Molly keeps the Christmas customs of her late Gran, honoring a beloved elder even after her death.",
+    "The couple live together before marriage, which many traditional Hindu families would question."
+   ],
+   "Buddhist": [
+    "B",
+    "Minor",
+    "Molly's fear feeds on things she cannot explain, and the story shows how honest speech can ease the suffering that suspicion brings.",
+    "Juan's secrecy lets Molly suffer when a few truthful words might have spared her."
+   ],
+   "Sikh": [
+    "B",
+    "Minor",
+    "Molly and Juan both earn their living by honest work at the hotel, and the story prizes sacrifice for one another over costly presents.",
+    "Sikh teaching keeps physical intimacy within marriage, and the two are living together before it."
+   ],
+   "Shinto": [
+    "A",
+    "Minor",
+    "Molly keeps her late Gran present through her holiday traditions, much as Shinto honors family who have died, and the story prizes trust and honest talk.",
+    "Juan's secrecy leaves Molly doubting him when a sincere word would have helped."
+   ],
+   "Secular humanist": [
+    "A",
+    "Minor",
+    "Molly, who finds social cues hard, is treated with respect, and the couple learn that honest talk protects love.",
+    "Little to raise."
+   ],
+   "Atheist": [
+    "A",
+    "Minor",
+    "Atheism has little of its own to say about this love story, though Molly's mistaken theory is a gentle reminder to check the facts.",
+    "Little to raise."
+   ],
+   "Agnostic": [
+    "A",
+    "Minor",
+    "Molly has to live with not knowing what Juan is hiding, and learns not to treat a fear as a fact.",
+    "Little to raise."
+   ],
+   "Nothing in particular": [
+    "A",
+    "Minor",
+    "Gran's traditions still guide Molly, and the story prizes loyalty and quiet, everyday sacrifice between people who love each other.",
+    "Little to raise."
+   ],
    "Wiccan / Pagan": [
     "A",
     "Minor",
@@ -3734,7 +4151,7 @@
     "lasts": "implied"
    }
   ],
-  "winners": "Finn and Sydney win love and a family Christmas by caring for Callie over rent and career; whether Callie survives and how the law case ends are not yet checked.",
+  "winners": "Finn and Sydney grow close by putting Callie's care ahead of rent and career; whether they end as a couple, whether Callie survives and how the law case ends are not yet checked.",
   "verify": [
    "Whether Callie dies (a reviewer says she faces imminent death; the ending is not stated)",
    "How Sydney's case and job resolve",
@@ -3773,21 +4190,57 @@
     "Minor",
     "Care for the elderly is a duty.",
     "Christian Christmas framing."
-   ],
-   "DH": [
-    "A",
-    "Minor",
-    "Duty to elders and selfless care.",
-    "Little to raise."
-   ],
-   "SE": [
-    "A",
-    "Minor",
-    "People over money; empathy for dementia.",
-    "Faith framing."
    ]
   },
   "F": {
+   "Hindu": [
+    "A",
+    "Minor",
+    "Finn cares for an elder who is not his own and so faces his failure toward his mother, a duty Hindu teaching holds very high.",
+    "Little to raise. Callie keeps the purpose of some errands to herself."
+   ],
+   "Buddhist": [
+    "A",
+    "Minor",
+    "Finn keeps answering Callie's calls although she forgets to pay, and generosity slowly heals his regret.",
+    "Little to raise. Its hope is spoken in Christian terms."
+   ],
+   "Sikh": [
+    "A",
+    "Minor",
+    "Finn struggles to make rent yet drives and cares for Callie unpaid, which is selfless service offered along with honest work.",
+    "Little to raise."
+   ],
+   "Shinto": [
+    "A",
+    "Minor",
+    "Shinto has no particular teaching on caring for someone with dementia, though Sydney's turn back toward her grandmother agrees with its regard for household ties.",
+    "Little to raise."
+   ],
+   "Secular humanist": [
+    "A",
+    "Minor",
+    "The novel treats a woman with dementia as a full person and questions a career that leaves no time for her.",
+    "Finn's change is framed as thanks to God, though his kindness does the visible work."
+   ],
+   "Atheist": [
+    "A",
+    "Minor",
+    "What helps Callie is a cab driver who shows up, and his care grows from regret and empathy.",
+    "Finn moves from feeling punished by God to thanking God, a light faith arc that rewards belief."
+   ],
+   "Agnostic": [
+    "A",
+    "Minor",
+    "Finn's grievance with God is allowed to be real, and the faith runs beneath the story more than it is preached.",
+    "The story settles his grievance on the side of belief."
+   ],
+   "Nothing in particular": [
+    "A",
+    "Minor",
+    "A stranger becomes family by doing the decent thing, and Finn's private sense of a second chance needs no church.",
+    "Little to raise. The faith thread is mild."
+   ],
    "Wiccan / Pagan": [
     "B",
     "Minor",
@@ -4072,21 +4525,57 @@
     "Minor",
     "Modesty, family duty and marriage.",
     "Christmas celebration."
-   ],
-   "DH": [
-    "A",
-    "Minor",
-    "Duty and simple living.",
-    "Christian framing."
-   ],
-   "SE": [
-    "B",
-    "Minor",
-    "Care for vulnerable family.",
-    "Faith content throughout."
    ]
   },
   "F": {
+   "Hindu": [
+    "A",
+    "Minor",
+    "Lucy puts her duty to her orphaned baby sister ahead of romance, and family and marriage are honored throughout.",
+    "Every story is framed as the Christian God's provision, with no sense that the divine may be known in other forms."
+   ],
+   "Buddhist": [
+    "A",
+    "Minor",
+    "Lucy cares for a baby sister with Down syndrome out of steady compassion, in a community that keeps wants few.",
+    "Happiness is pictured mainly as finding a marriage partner, and God's provision explains what Buddhists would trace to causes."
+   ],
+   "Sikh": [
+    "A",
+    "Minor",
+    "These families live by honest work and shared help, and a disabled child is loved as fully equal by Lucy and Amos.",
+    "The faith is wholly Christian, and women's hopes rest heavily on finding a husband."
+   ],
+   "Shinto": [
+    "A",
+    "Minor",
+    "The Wicky sisters face the sale of their family's farm, and home, land and household continuity matter deeply to them.",
+    "Little to raise."
+   ],
+   "Secular humanist": [
+    "B",
+    "Minor",
+    "Lucy will not give up her disabled sister to keep a boyfriend, a strong defense of every child's dignity.",
+    "Women are fulfilled mostly through marriage in a traditional community, and faith is given the credit."
+   ],
+   "Atheist": [
+    "B",
+    "Minor",
+    "Lucy stands by her baby sister and Amos accepts them both, a human kindness that needs no belief to admire.",
+    "Each romance is framed as God's provision, so faith gets credit for what caring people do."
+   ],
+   "Agnostic": [
+    "B",
+    "Minor",
+    "The stories give much of their time to caring for children and to second chances for widowed parents, which believers and doubters can both respect.",
+    "Each romance is presented as God's provision, which leaves little room for an open question."
+   ],
+   "Nothing in particular": [
+    "B",
+    "Minor",
+    "Family loyalty, second chances and a man who accepts Lucy and her sister together are at the center.",
+    "The faith content runs all the way through and belongs to a strict church community."
+   ],
    "Wiccan / Pagan": [
     "B",
     "Minor",

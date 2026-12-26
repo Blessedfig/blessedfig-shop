@@ -133,12 +133,11 @@ Nakamura wins small victories of courage and a real friendship; the delinquents 
 
 ## Worldview lenses
 
-Dominant lenses: Expressive individualism, Progressivism.
+Dominant lenses: Expressive individualism.
 
 | Lens | Strength (0 to 10) | Stance | Closeness (S to F) | Evidence |
 |---|---|---|---|---|
 | Expressive individualism | 4 | Affirmed | B | Nakamura gathers the courage to act on his own feelings; his identity is accepted as ordinary. |
-| Progressivism | 3 | Affirmed | B | A gay teen romance treated as normal, part of a newer wave of BL about identity (Anime Feminist). |
 | Classical virtue ethics | 3 | Affirmed | B | Courage built by practice; kindness and honesty win the friendship (ch. 11). |
 | Postmodernism | 2 | Explored | C | Parody of romantic-comedy tropes (AniList Parody, Meta). My own framing. |
 | Communitarianism | 2 | Affirmed | B | Classmates and a protective teacher form a kindly school world (ch. 5-10). |

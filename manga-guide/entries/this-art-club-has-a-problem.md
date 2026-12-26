@@ -137,7 +137,7 @@ Dominant lenses: Expressive individualism (explored through Subaru), Communitari
 
 | Lens | Strength (0 to 10) | Stance | Closeness (S to F) | Evidence |
 |---|---|---|---|---|
-| Expressive individualism | 4 | Explored | C | Subaru pours his gift into his private ideal and ignores contests and real people; the comedy questions this without condemning it. |
+| Expressive individualism | 4 | Explored | C | Subaru pours his gift into his private ideal and ignores real people; the comedy questions this without condemning it. |
 | Communitarianism | 3 | Affirmed | B | A club of misfits that becomes a group of friends; a festival project done together (anime ep. 11). |
 | Classical virtue ethics | 3 | Affirmed | B | Mizuki's diligence and patience; using talent well. My own framing. |
 | Consumerism | 2 | Explored | C | Otaku media and goods; the president buys a luxury pillow with club funds. |

@@ -19,7 +19,7 @@ Built from summaries, databases and reviews (From summaries); no pages were read
 
 ## Life message
 
-**Friends who hit rock bottom can build something of their own; skill and nerve can beat raw power, and women can win a place in a man's sport, though the shortcuts the story treats as normal (gambling, a corrupt cop, yakuza money) carry real costs.**
+**Friends who hit rock bottom can build something of their own; skill and nerve can beat raw power, and women can win a place in a man's sport, and the story treats gambling, a corrupt cop and yakuza money as normal without questioning them.**
 
 | Meta lens | How it reads the series |
 |---|---|

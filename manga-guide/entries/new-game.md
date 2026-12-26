@@ -166,7 +166,7 @@ Dominant lenses: Classical virtue ethics (diligence, humility), Communitarianism
 
 | Dimension | Position | Evidence |
 |---|---|---|
-| Dignity vs honor | 3 | Conflicts are settled by talk and fair contests (the key-visual competition), not feuds. |
+| Dignity vs honor | 3 | Conflicts are settled by talk and fair contests (Aoba's design winning PECO), not feuds. |
 | Order vs freedom | 4 | Company rules and schedules respected; creative freedom sought within them. |
 | Civic vs kin | 4 | The workplace functions as a chosen community beyond family. |
 | Equality vs hierarchy | 5 | Senpai-kohai hierarchy honored, but a young newcomer is promoted on merit. |

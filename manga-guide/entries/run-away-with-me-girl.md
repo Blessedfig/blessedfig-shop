@@ -164,7 +164,7 @@ Dominant lenses: Expressive individualism, Feminism and Progressivism (critique 
 
 | Dimension | Position | Evidence |
 |---|---|---|
-| Dignity vs honor | 2 | Disputes are emotional and verbal; no honor feuds. |
+| Dignity vs honor | 2 | No honor feuds. The fiancé's emotional and physical abuse is condemned. |
 | Order vs freedom | 8 | Maki and Midori break from what family and society expect. |
 | Civic vs kin | 4 | Personal choice over family expectations; friends as chosen family. |
 | Equality vs hierarchy | 3 | Equality between partners is the ideal; Tazune's domination is the wrong. |

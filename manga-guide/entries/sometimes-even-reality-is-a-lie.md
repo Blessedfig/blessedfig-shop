@@ -141,7 +141,7 @@ Dominant lenses: Communitarianism (friends and family heal Nanami), Expressive i
 
 | Lens | Strength (0 to 10) | Stance | Closeness (S to F) | Evidence |
 |---|---|---|---|---|
-| Communitarianism | 5 | Affirmed | A | Kaoru, her cousin, classmates and both mothers and fathers together bring Nanami back to school and the world (v3-7). |
+| Communitarianism | 5 | Affirmed | A | Kaoru, her cousin, classmates and Nanami's parents and Kaoru's father together bring Nanami back to school and the world (v3-7). |
 | Expressive individualism | 4 | Explored | B | Online personas versus real selves; Nanami 'finds a boy worth stepping out for' (J-Novel Club, v6); being yourself is valued but inside family bonds. |
 | Classical virtue ethics | 4 | Affirmed | B | Kindness, patience, loyalty and courage are rewarded; Kaoru's lie is the flaw the story corrects. |
 | Duty ethics | 3 | Affirmed | B | Kaoru's father insists they tell Nanami's parents the truth (ch. 112) and the disguise is confessed (ch. 134-136, v7) even though the lie was working; the title frames lying as the problem. |

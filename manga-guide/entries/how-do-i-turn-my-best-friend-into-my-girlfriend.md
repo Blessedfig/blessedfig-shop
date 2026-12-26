@@ -134,12 +134,11 @@ There are no villains. Minami's honest pursuit is rewarded as Yuzu comes to admi
 
 ## Worldview lenses
 
-Dominant lenses: Expressive individualism (honest feelings), Progressivism (same-sex love as ordinary).
+Dominant lenses: Expressive individualism (honest feelings).
 
 | Lens | Strength (0 to 10) | Stance | Closeness (S to F) | Evidence |
 |---|---|---|---|---|
 | Expressive individualism | 4 | Affirmed | A | Acting on one's true feelings is the story's arc; the risk is worth it (vols. 1-5). |
-| Progressivism | 3 | Affirmed | B | A same-sex teen romance presented without hesitation or opposition (Okazu); a second openly queer character (Kamiya, vol. 3). |
 | Classical virtue ethics | 2 | Affirmed | B | Courage, loyalty and apology for overreaching (vols. 2-3). |
 | Communitarianism | 2 | Affirmed | B | Friends support and correct Minami (vols. 1-3). |
 | Pragmatism | 1 | Explored | C | Romance by advice book and planned dates, then dropped for plain honesty (vols. 1, 5). |

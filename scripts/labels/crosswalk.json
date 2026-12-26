@@ -1,0 +1,338 @@
+{
+ "_": "DRAFT, written by Claude Opus 5.6 on 2026-12-25 from the written definitions. No person has checked it. See README.md.",
+ "stances": {
+  "Affirmed": "For",
+  "Critiqued": "Against",
+  "Explored": "Explores"
+ },
+ "ideas": [
+  {
+   "key": "SYS",
+   "idea": "Critical theories (unjust systems)",
+   "guides": [
+    {
+     "label": "Critical theory",
+     "match": "same"
+    }
+   ],
+   "films": [
+    {
+     "question": "boss",
+     "genre": "westerns-and-war",
+     "note": "'yes' shows bad leaders, which may be individuals and not a system"
+    }
+   ]
+  },
+  {
+   "key": "CLS",
+   "idea": "Class and capitalism criticized",
+   "guides": [
+    {
+     "label": "Marxism",
+     "match": "part",
+     "note": "Marxism is one way to criticize class and money; most stories that do so are not Marxist"
+    },
+    {
+     "label": "Consumerism",
+     "match": "part",
+     "note": "a story against consumerism often counts here; one for it counts against"
+    }
+   ],
+   "films": [
+    {
+     "question": "snob",
+     "genre": "comedy",
+     "note": "one rich or bossy person brought down is not a case against class"
+    }
+   ]
+  },
+  {
+   "key": "FEM",
+   "idea": "Feminism",
+   "guides": [
+    {
+     "label": "Feminism",
+     "match": "same"
+    }
+   ],
+   "films": [
+    {
+     "question": "woman",
+     "genre": "horror",
+     "note": "a woman winning is never a mark by itself"
+    }
+   ]
+  },
+  {
+   "key": "EQ",
+   "idea": "Equal dignity",
+   "guides": [
+    {
+     "label": "Liberalism",
+     "match": "close",
+     "note": "liberalism adds consent of the governed and the rule of law"
+    },
+    {
+     "label": "Progressivism",
+     "match": "part",
+     "note": "progressivism wants society to keep reforming; equal dignity does not need that"
+    },
+    {
+     "label": "Secular humanism",
+     "match": "part",
+     "note": "only where human worth is the point"
+    }
+   ],
+   "films": [
+    {
+     "question": "stranger",
+     "genre": "science-fiction-and-fantasy",
+     "note": "a feared outsider proving good is a hint, no more"
+    }
+   ]
+  },
+  {
+   "key": "SELF",
+   "idea": "Be true to yourself",
+   "guides": [
+    {
+     "label": "Expressive individualism",
+     "match": "same"
+    }
+   ],
+   "films": [
+    {
+     "question": "defies",
+     "genre": "family-and-animation",
+     "note": "'right' shows the hero was right to disobey, not always for the sake of being themselves"
+    }
+   ]
+  },
+  {
+   "key": "ENV",
+   "idea": "Care for nature",
+   "guides": [
+    {
+     "label": "Environmentalism",
+     "match": "same"
+    }
+   ],
+   "films": []
+  },
+  {
+   "key": "PEACE",
+   "idea": "Against war",
+   "guides": [
+    {
+     "label": "Pacifism / nonviolence",
+     "match": "close",
+     "note": "pacifism refuses all violence; a story can be against one war without that"
+    }
+   ],
+   "films": [
+    {
+     "question": "view",
+     "genre": "westerns-and-war",
+     "note": "'wrong or pointless' is the nearest film question to this idea"
+    }
+   ]
+  },
+  {
+   "key": "TRAD",
+   "idea": "Tradition and family roles",
+   "guides": [
+    {
+     "label": "Traditionalism",
+     "match": "same"
+    },
+    {
+     "label": "Confucian ethics",
+     "match": "part",
+     "note": "only its duty to family and elders"
+    }
+   ],
+   "films": [
+    {
+     "question": "elders",
+     "genre": "family-and-animation",
+     "note": "'right' shows the elders were right, not that custom should be kept"
+    }
+   ]
+  },
+  {
+   "key": "FAITH",
+   "idea": "Religious faith",
+   "guides": [
+    {
+     "label": "Christian",
+     "match": "part",
+     "note": "one faith"
+    },
+    {
+     "label": "Jewish",
+     "match": "part",
+     "note": "one faith"
+    },
+    {
+     "label": "Islamic",
+     "match": "part",
+     "note": "one faith"
+    },
+    {
+     "label": "Hindu ideas",
+     "match": "part",
+     "note": "one faith"
+    },
+    {
+     "label": "Buddhist ideas",
+     "match": "part",
+     "note": "one tradition, and some stories use it as philosophy only"
+    },
+    {
+     "label": "Taoist ideas",
+     "match": "part",
+     "note": "one tradition, and some stories use it as philosophy only"
+    },
+    {
+     "label": "Feel-good faith",
+     "match": "part",
+     "note": "a thin version of faith; read the story"
+    },
+    {
+     "label": "Pagan/occult",
+     "match": "part",
+     "note": "only where the sacred is trusted, not for magic as a plot device"
+    },
+    {
+     "label": "Pantheist/New Age",
+     "match": "part",
+     "note": "only where the sacred is trusted"
+    }
+   ],
+   "films": [
+    {
+     "question": "faith",
+     "genre": "horror",
+     "note": "'helps' or 'fails' is close to for or against"
+    },
+    {
+     "question": "faith",
+     "genre": "drama",
+     "note": "true only says faith matters to the story, not which side it takes"
+    }
+   ]
+  },
+  {
+   "key": "PAT",
+   "idea": "Patriotism",
+   "guides": [
+    {
+     "label": "Patriotism / nationalism",
+     "match": "close",
+     "note": "the guide label also covers nationalism, a stronger claim"
+    }
+   ],
+   "films": []
+  },
+  {
+   "key": "ORD",
+   "idea": "Law and rightful authority",
+   "guides": [
+    {
+     "label": "Authoritarianism",
+     "match": "part",
+     "note": "NOT the same: this idea is respect for lawful authority, the guide label is obedience over conscience. A story can back one and reject the other"
+    }
+   ],
+   "films": [
+    {
+     "question": "law",
+     "genre": "action-and-adventure",
+     "note": "'proved right' leans against"
+    },
+    {
+     "question": "rules",
+     "genre": "thriller-and-crime",
+     "note": "weak: the two readings often disagreed on this question"
+    },
+    {
+     "question": "corrupt",
+     "genre": "thriller-and-crime",
+     "note": "one crooked official is not a case against authority"
+    }
+   ]
+  },
+  {
+   "key": "LIB",
+   "idea": "Freedom from government",
+   "guides": [
+    {
+     "label": "Libertarianism",
+     "match": "same"
+    },
+    {
+     "label": "Anarchism",
+     "match": "part",
+     "note": "goes further: no rulers at all"
+    }
+   ],
+   "films": []
+  },
+  {
+   "key": "WORK",
+   "idea": "Enterprise and self-reliance",
+   "guides": [
+    {
+     "label": "Libertarianism",
+     "match": "part",
+     "note": "self-reliance only; it is mostly about government"
+    },
+    {
+     "label": "Consumerism",
+     "match": "part",
+     "note": "NOT the same: earning is praised here, buying there"
+    }
+   ],
+   "films": []
+  },
+  {
+   "key": "COMM",
+   "idea": "Community first",
+   "guides": [
+    {
+     "label": "Communitarianism",
+     "match": "same"
+    },
+    {
+     "label": "Confucian ethics",
+     "match": "part",
+     "note": "only its duty to the group"
+    }
+   ],
+   "films": [
+    {
+     "question": "gives",
+     "genre": "several genres",
+     "note": "one person giving their life is a hint, no more"
+    }
+   ]
+  }
+ ],
+ "guides_only": [
+  "Absurdism",
+  "Anti-natalism",
+  "Bushido / honor code",
+  "Classical virtue ethics",
+  "Duty ethics (deontology)",
+  "Existentialism",
+  "Hedonism",
+  "Naturalism",
+  "Nihilism",
+  "Postmodernism",
+  "Pragmatism",
+  "Stoicism",
+  "Strength rules",
+  "Transhumanism",
+  "Utilitarianism"
+ ]
+}

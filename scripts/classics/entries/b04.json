@@ -44,7 +44,7 @@
    ],
    [
     "Substances",
-    1,
+    3,
     "Shown with consequences",
     "Meg drinks champagne at a party and is ashamed of it; Laurie's drinking briefly worries her."
    ],
@@ -177,21 +177,57 @@
     "Minor",
     "Modesty, family love, charity and patience in loss.",
     "Little to raise."
-   ],
-   "DH": [
-    "S",
-    "Minor",
-    "Duty, contentment and overcoming anger and vanity.",
-    "Little to raise."
-   ],
-   "SE": [
-    "A",
-    "Minor",
-    "Warm family, honest work and moral growth.",
-    "Overtly religious moralizing."
    ]
   },
   "F": {
+   "Hindu": [
+    "S",
+    "Minor",
+    "The sisters grow by meeting the duties of their own stage of life, honoring Marmee, and serving the household, which is close to dharma.",
+    "Little to raise."
+   ],
+   "Buddhist": [
+    "S",
+    "Minor",
+    "Jo works patiently to master her anger after Amy falls through the ice, and Amy lets go of her plan to marry for money.",
+    "Little to raise."
+   ],
+   "Sikh": [
+    "S",
+    "Minor",
+    "Jo's writing feeds the family, a good picture of honest work, and the sisters struggle against vanity, temper and selfishness much as Sikhs struggle against ego.",
+    "Jo gives up her sensational stories mainly because Bhaer disapproves, which sits uneasily with the equality of women and men."
+   ],
+   "Shinto": [
+    "S",
+    "Minor",
+    "Shinto has no teaching on the Marches' Christian self-improvement, though their gratitude for a humble home and closeness as a household agree in a general way.",
+    "Little to raise."
+   ],
+   "Secular humanist": [
+    "A",
+    "Minor",
+    "Jo earns her own money by writing, and each sister becomes kinder through effort, reflection and care for others.",
+    "Jo gives up her sensational stories after Professor Bhaer disapproves of them, which sits uneasily with her independence as a woman and a writer."
+   ],
+   "Atheist": [
+    "A",
+    "Minor",
+    "Much of the growth comes from practical causes, as when Amy's near drowning teaches Jo what her temper can do.",
+    "Christian faith is the frame for becoming good, through The Pilgrim's Progress and Marmee's talks, and when Jo hears thinkers question religion, Professor Bhaer defends the old beliefs."
+   ],
+   "Agnostic": [
+    "A",
+    "Minor",
+    "The girls' struggles with temper, shyness and grief are honest and human, and can be valued without settling any question about God.",
+    "When Jo is drawn to thinkers who question religion, Professor Bhaer's defense of the old beliefs settles the matter for her, and the book stays with its Christian answers."
+   ],
+   "Nothing in particular": [
+    "A",
+    "Minor",
+    "Family comes first here, and the sisters' loyalty through poverty and Beth's death matters more than money, with a home faith many will recognize.",
+    "The morals are often spelled out, which can feel preachy."
+   ],
    "Wiccan / Pagan": [
     "A",
     "Minor",
@@ -430,21 +466,57 @@
     "Discuss",
     "The sanctity of life, guilt and repentance before God.",
     "Prostitution, drunkenness and suicide on the page."
-   ],
-   "DH": [
-    "A",
-    "Discuss",
-    "Wrong action brings its own torment; humility and confession release it.",
-    "Heavy violence and despair."
-   ],
-   "SE": [
-    "A",
-    "Discuss",
-    "A searching critique of ends-justify-the-means thinking.",
-    "Rejects secular reasoning in favor of faith."
    ]
   },
   "F": {
+   "Hindu": [
+    "A",
+    "Discuss",
+    "Raskolnikov's theory cannot shield him from the fruit of his act, much as karma teaches, and by confessing he returns to truthfulness and accepts his punishment.",
+    "The axe murders and the horse beaten to death in his dream are grave violations of ahimsa (non-harm)."
+   ],
+   "Buddhist": [
+    "A",
+    "Discuss",
+    "He breaks the first precept against killing, and the fever and dread that follow show harm rebounding on the mind that intended it.",
+    "The new life comes through Sonya's Christian faith, and Marmeladov's drinking and the killings are painful to dwell on."
+   ],
+   "Sikh": [
+    "A",
+    "Discuss",
+    "Raskolnikov's belief that he stands above other people is ego (haumai) at its worst, and it breaks only when he weeps at humble Sonya's feet.",
+    "Marmeladov's drinking ruins his family, and Sonya is driven into prostitution to feed them."
+   ],
+   "Shinto": [
+    "A",
+    "Discuss",
+    "Raskolnikov cannot live with a hidden crime, and his confession fits Shinto's regard for sincerity (makoto), though the book's path to renewal is Christian.",
+    "Bloodshed brings impurity (kegare), and the murders are described directly."
+   ],
+   "Secular humanist": [
+    "A",
+    "Discuss",
+    "The book takes apart the idea that a superior man may kill for a higher good, and insists that a despised pawnbroker's life has equal worth.",
+    "It suggests that reason alone led him astray and that religious faith is what restores him."
+   ],
+   "Atheist": [
+    "C",
+    "Discuss",
+    "The novel shows that no theory excuses the harm of murder, and Raskolnikov's own conscience and Sonya's compassion say so powerfully.",
+    "His renewal comes through devout Sonya, who reads him the raising of Lazarus, which suggests that a man reasoning without God is lost until faith restores him."
+   ],
+   "Agnostic": [
+    "A",
+    "Discuss",
+    "Raskolnikov's certainty in his own theory is what ruins him, and the novel lets him argue it fully while it shows the cost.",
+    "The ending leans firmly toward Christian redemption and leaves less room for other answers."
+   ],
+   "Nothing in particular": [
+    "A",
+    "Discuss",
+    "Payback comes first from his own conscience, and Sonya's loyalty in following him to Siberia matters more than any sermon.",
+    "The murders and Svidrigailov's suicide are heavy, and the ending is openly Christian."
+   ],
    "Wiccan / Pagan": [
     "B",
     "Discuss",
@@ -546,13 +618,13 @@
    ],
    [
     "Substances",
-    3,
+    4,
     "Neutral",
     "Hashish in an early chapter, described as dreamlike pleasure."
    ],
    [
     "Mental health and self-harm",
-    5,
+    7,
     "Shown with consequences",
     "Dantès nearly starves himself in despair; suicides of several characters."
    ],
@@ -674,26 +746,56 @@
     "Discuss",
     "Patience in trial, trust in God's decree, mercy over revenge at last.",
     "Hashish, an affair and suicides."
-   ],
-   "DH": [
-    "A",
-    "Discuss",
-    "Karma works itself out; Dantès learns to let go.",
-    "Most of the book is pursuit of revenge."
-   ],
-   "SE": [
-    "A",
-    "Discuss",
-    "Justice, learning and the cost of revenge.",
-    "Leans on Providence."
    ]
   },
   "F": {
+   "Hindu": [
+    "A",
+    "Discuss",
+    "The betrayers fall through their own crimes, much as karma returns to the doer, and Dantès finally sees that punishing them was not his role.",
+    "He spends most of the book on deceit and revenge, against truthfulness and non-harm, and a child dies of it."
+   ],
+   "Buddhist": [
+    "A",
+    "Discuss",
+    "Dantès's craving for revenge keeps him suffering long after prison, and by sparing his last enemy he shows that he is letting go.",
+    "The reader is invited to enjoy a long, patient revenge, which Buddhist teaching sees as making more suffering."
+   ],
+   "Sikh": [
+    "A",
+    "Discuss",
+    "Dantès sets himself up as God's own agent, and the child's death breaks that pride, which is the root fault in Sikh teaching.",
+    "His cause is personal vengeance rather than defense of the oppressed, and hashish is described as a pleasure."
+   ],
+   "Shinto": [
+    "A",
+    "Discuss",
+    "Shinto has no teaching on revenge or Providence that bears on Dantès in particular, though his late regret has a sincerity it would respect.",
+    "The Count lives behind false names and disguises, which sits badly with sincerity."
+   ],
    "Secular humanist": [
     "B",
     "Discuss",
     "Learning, patience and the human cost of revenge.",
     "The lesson is that justice belongs to God."
+   ],
+   "Atheist": [
+    "A",
+    "Discuss",
+    "The Count's claim to be God's instrument is tested against its results, and an innocent child's death shows how dangerous that certainty is.",
+    "The ending still says justice belongs to God, where an atheist would leave it to people and fair courts."
+   ],
+   "Agnostic": [
+    "A",
+    "Discuss",
+    "Dantès goes from certainty that he carries out God's will to honest doubt about it, and that doubt makes him kinder.",
+    "The closing message settles the matter by leaving justice to God, with little room for another answer."
+   ],
+   "Nothing in particular": [
+    "A",
+    "Discuss",
+    "The betrayers get what was coming to them, loyal friends are rewarded, and the last word is hope rather than bitterness.",
+    "The payback goes far enough to hurt people who did nothing wrong."
    ],
    "Wiccan / Pagan": [
     "A",
@@ -739,7 +841,8 @@
    "MU": "What does 'wait and hope' mean for someone wronged?",
    "DH": "Does revenge bring Dantès peace?",
    "SE": "Is revenge ever justice?"
-  }
+  },
+  "pages": 1312
  },
  {
   "slug": "les-miserables",
@@ -920,26 +1023,56 @@
     "Discuss",
     "Mercy, charity to the poor and care for the orphan.",
     "Prostitution and suicide."
-   ],
-   "DH": [
-    "S",
-    "Discuss",
-    "Compassion and selfless action; a soul transformed.",
-    "Little to raise."
-   ],
-   "SE": [
-    "A",
-    "Discuss",
-    "Human dignity, compassion and justice for the poor.",
-    "Strong religious framing."
    ]
   },
   "F": {
+   "Hindu": [
+    "S",
+    "Discuss",
+    "Valjean's dharma changes with his role, from convict to mayor to father, and he meets each duty to Cosette and to the poor.",
+    "He lies about his name for years, partly to stay out of prison and partly to keep Cosette safe, which strains satya (truthfulness)."
+   ],
+   "Buddhist": [
+    "S",
+    "Discuss",
+    "The bishop answers theft with a gift, and compassion ends the hatred that nineteen years of punishment had only fed in Valjean.",
+    "The barricade killings are sorrowful, and Valjean's years of false names strain the precept on false speech."
+   ],
+   "Sikh": [
+    "S",
+    "Discuss",
+    "Valjean works honestly, shares his wealth and carries wounded Marius through the sewers without telling him, which is service with no ego in it.",
+    "He lives for years under false names, while Sikh teaching prizes truthful living."
+   ],
+   "Shinto": [
+    "S",
+    "Discuss",
+    "Shinto has no teaching on law against mercy, though Valjean's gratitude to the bishop agrees in a general way with its respect for gratitude.",
+    "A suicide and street fighting in which a boy is shot bring in blood and death, which Shinto regards as sources of impurity."
+   ],
    "Secular humanist": [
     "C",
     "Discuss",
     "Human dignity, compassion and justice for the poor.",
     "Its answer is religious: loving others is how one loves God."
+   ],
+   "Atheist": [
+    "B",
+    "Discuss",
+    "Valjean's goodness shows in what he does for Fantine, Cosette and the poor, and mercy matters more than rigid law.",
+    "The bishop's mercy that changes Valjean springs from faith, and the story says loving others is how one loves God."
+   ],
+   "Agnostic": [
+    "A",
+    "Discuss",
+    "Javert's certainty that the law is always right breaks when he meets mercy, a strong case against claiming final answers.",
+    "Hugo's narrator is sure of God and says so at length, leaving less room for a reader who is undecided."
+   ],
+   "Nothing in particular": [
+    "A",
+    "Discuss",
+    "A man finds God through one kind bishop, and he shows it most in the way he raises an orphan and helps the poor.",
+    "Hugo stops the story for long essays, and some of the religious ones may feel like preaching."
    ],
    "Wiccan / Pagan": [
     "A",
@@ -991,6 +1124,7 @@
    "MU": "How does Valjean pay back the mercy he received?",
    "DH": "How does one act of compassion ripple through the whole story?",
    "SE": "Can a person really change? What does it take?"
-  }
+  },
+  "pages": 1456
  }
 ]

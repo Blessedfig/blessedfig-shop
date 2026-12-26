@@ -19,7 +19,7 @@ Built from summaries, databases and reviews (From summaries); no pages were read
 
 ## Life message
 
-**An anxious outsider can protect the people he cares about by using his strengths and refusing to abuse his power over them, though the story tells this through a power fantasy built on slave collars and sexual fan service.**
+**An anxious outsider can protect the people he cares about by using his strengths and trying not to use the collars to control them, though the story plays his touching without clear consent as a joke and tells this through a power fantasy built on slave collars and sexual fan service.**
 
 | Meta lens | How it reads the series |
 |---|---|

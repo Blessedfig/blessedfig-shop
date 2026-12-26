@@ -20,7 +20,7 @@
    "min_age": 7,
    "url": "https://catalog.afi.com/Catalog/moviedetails/60989"
   },
-  "premise": "Jake, a California college student who runs cons on his classmates, has avoided his New York home since his mother died, resenting his father's remarriage ten months later. His father offers him a restored 1957 Porsche if he is home by 6 p.m. on Christmas Eve. When classmates he crossed leave him in the desert glued into a Santa suit, Jake must hitch, bluff and scramble across the country, while his girlfriend Allie, thinking he stood her up, rides east with his rival Eddie.",
+  "premise": "Jake, a California college student who runs cons on his classmates, has not been home to New York for the holidays since his mother died and his father remarried ten months later, which he resents. His father offers him a restored 1957 Porsche if he is home by 6 p.m. on Christmas Eve. When classmates he crossed leave him in the desert glued into a Santa suit, Jake must hitch, bluff and scramble across the country, while his girlfriend Allie, thinking he stood her up, rides east with his rival Eddie.",
   "life": "Coming home, making peace with a parent's new marriage and caring for the people in front of you are worth more than any prize, and you prove it by giving the prize up.",
   "overall": 3,
   "hope": "F",
@@ -64,7 +64,7 @@
    ],
    [
     "Substances",
-    2,
+    4,
     "Neutral",
     "No drinking or smoking (Movieguide). Movieguide says jocks drug Jake to strand him as revenge; Eddie is later arrested, but for insulting police officers at the Santa race, not for the drugging (Wikipedia).",
     "plain",
@@ -251,21 +251,57 @@
     "Minor",
     "Respect for a father, family reunion and charity.",
     "Kissing and innuendo, a brief comic nude shot and the hero's lying."
-   ],
-   "DH": [
-    "B",
-    "Minor",
-    "Letting go of craving for the car and returning to family duty.",
-    "The prize-chasing plot and comic deceit."
-   ],
-   "SE": [
-    "B",
-    "Minor",
-    "A young man learns to see his father's remarriage from his father's side.",
-    "Stunts and lies with no consequences."
    ]
   },
   "F": {
+   "Hindu": [
+    "B",
+    "Minor",
+    "Jake finally comes home as a son should, turns down the car and shows respect to his father's new wife.",
+    "He lies and steals his way across the country, and his father uses the car as a bribe to bring him home."
+   ],
+   "Buddhist": [
+    "B",
+    "Minor",
+    "Jake craves the Porsche until he sees what the chase has cost him, then lets the deadline pass and turns the car down.",
+    "Lies about stolen goods and a false organ delivery are false speech, and stealing a sleigh breaks another precept."
+   ],
+   "Sikh": [
+    "B",
+    "Minor",
+    "Jake gives his race prize to needy families and gives up the car, putting others ahead of his own greed.",
+    "Cheating schemes and lies are far from honest living, and most of them bring him no penalty."
+   ],
+   "Shinto": [
+    "B",
+    "Minor",
+    "Jake comes back to the family home and makes peace with his father and stepmother, which suits the central place Shinto gives to the household.",
+    "His many lies on the road are the opposite of makoto (sincerity)."
+   ],
+   "Secular humanist": [
+    "B",
+    "Minor",
+    "Jake takes responsibility for how he has treated people, apologizing to Allie and giving his race prize to needy families, so his change does real good.",
+    "He uses the trust of strangers, even inventing sick children and a transplant, and the film mostly laughs."
+   ],
+   "Atheist": [
+    "B",
+    "Minor",
+    "The film is about family and money, with nothing particular to say on belief, and Jake improves by seeing the results of his choices.",
+    "Jake's lies to helpful strangers go unanswered, a problem of simple honesty."
+   ],
+   "Agnostic": [
+    "B",
+    "Minor",
+    "Agnostics have no special stake in this road comedy, whose lesson about family over a car carries no claim about faith.",
+    "Dishonesty on the road works far too well for the closing lesson to be convincing."
+   ],
+   "Nothing in particular": [
+    "B",
+    "Minor",
+    "Jake makes peace with his stepmother after losing his mother, and he chooses family over a very expensive car.",
+    "Eddie pays for his bad behavior while Jake gets away with much of his own, which is not quite fair."
+   ],
    "Wiccan / Pagan": [
     "B",
     "Minor",
@@ -593,21 +629,57 @@
     "Discuss",
     "Marriage and children valued over wealth; adultery refused.",
     "Jack's unmarried relationship, obscured nudity, an F-word and drinking."
-   ],
-   "DH": [
-    "B",
-    "Minor",
-    "Duty to family and freedom from craving for status.",
-    "The film still delights in luxury, and karma-like 'glimpses' are left unexplained."
-   ],
-   "SE": [
-    "B",
-    "Minor",
-    "Weighing life choices and what really makes people happy.",
-    "A supernatural device; the family is idealized."
    ]
   },
   "F": {
+   "Hindu": [
+    "B",
+    "Minor",
+    "Jack discovers the worth of the householder's life, with marriage and children placed above artha (wealth) pursued for its own sake.",
+    "Jack is tempted by a neighbor who wants an affair, against the faithfulness a sacred marriage asks."
+   ],
+   "Buddhist": [
+    "B",
+    "Minor",
+    "Jack has all the money he wanted and is still empty, and the glimpse teaches him to loosen his grip on status.",
+    "The film enjoys the luxury it criticizes, from the sports car to the expensive suit."
+   ],
+   "Sikh": [
+    "B",
+    "Minor",
+    "Jack comes to value family life over money, and he turns away from an affair that Sikh teaching would call a serious wrong.",
+    "The film includes revealing scenes, and it lingers on the sports car and the expensive suit."
+   ],
+   "Shinto": [
+    "B",
+    "Minor",
+    "Shinto has little to say about a glimpse of another life, though Jack's growing gratitude for his household agrees with its values.",
+    "Little to raise."
+   ],
+   "Secular humanist": [
+    "B",
+    "Minor",
+    "Jack weighs two lives by their effect on real people and decides that love and responsibility matter more than status.",
+    "The suburban family is idealized, as if marriage and children were the only full life a person could choose."
+   ],
+   "Atheist": [
+    "B",
+    "Minor",
+    "Jack finds meaning in his wife, children and friends, which many atheists share, but the film takes up no question of belief.",
+    "Family life is idealized, and a single life is shown as empty."
+   ],
+   "Agnostic": [
+    "B",
+    "Minor",
+    "The film asks how different a life could have been and never explains who Cash is or whether the glimpse was real.",
+    "It is much surer about its answer that family beats career."
+   ],
+   "Nothing in particular": [
+    "B",
+    "Minor",
+    "Fate seems to give Jack a second look at the love he left behind, and the film puts family over fortune without tying that to any church.",
+    "The armed standoff and the frank talk about sex are too mature for kids."
+   ],
    "Wiccan / Pagan": [
     "B",
     "Minor",
@@ -931,21 +1003,57 @@
     "Minor",
     "Respect for parents in the end, gratitude and contentment.",
     "Crude jokes, a 'nudie magazine' joke and profanity."
-   ],
-   "DH": [
-    "A",
-    "Minor",
-    "Craving brings frustration; contentment comes from relationships and a gift of love.",
-    "Little to raise beyond crude humor."
-   ],
-   "SE": [
-    "A",
-    "Minor",
-    "A warm story about gratitude and earning your own way; adults' panic over games is mocked.",
-    "Little to raise."
    ]
   },
   "F": {
+   "Hindu": [
+    "A",
+    "Minor",
+    "Jake grows up to honor what his father did for him and passes the lesson on to his own daughter, as respect for parents asks.",
+    "Jake sneaks away from a school trip to buy a game system his parents oppose."
+   ],
+   "Buddhist": [
+    "A",
+    "Minor",
+    "Jake's craving for a Nintendo drives one scheme after another, and it loosens when he sees how much his father loves him.",
+    "A dog is hurt in a tantrum, and toilet humor and name-calling fill the edges."
+   ],
+   "Sikh": [
+    "A",
+    "Minor",
+    "Jake learns to value what is earned by work and made with care, in keeping with the Sikh teaching of honest labor.",
+    "Jake deceives adults on the school trip, and his father punches a mall elf for laughs."
+   ],
+   "Shinto": [
+    "A",
+    "Minor",
+    "Shinto has little of its own to say about a boy chasing a Nintendo, though Jake's gratitude for the tree fort his father gave him agrees with a value it holds dear.",
+    "Little to raise."
+   ],
+   "Secular humanist": [
+    "A",
+    "Minor",
+    "The film shows children planning and working together, and it laughs at adults who answer a problem with panic and bans.",
+    "Schoolyard bullying and a slapstick punch are treated lightly."
+   ],
+   "Atheist": [
+    "A",
+    "Minor",
+    "The film says nothing on belief or unbelief, though it has fun with parents who would ban video games out of fear instead of evidence.",
+    "Little to raise."
+   ],
+   "Agnostic": [
+    "A",
+    "Minor",
+    "Belief is not the film's subject, though the story does gently mock parents who are far too sure that games are dangerous.",
+    "Little to raise."
+   ],
+   "Nothing in particular": [
+    "A",
+    "Minor",
+    "What stays with Jake is his father's love more than any game, and he shares that story with his own daughter on Christmas Eve.",
+    "Little to raise."
+   ],
    "Wiccan / Pagan": [
     "B",
     "Minor",

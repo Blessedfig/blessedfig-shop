@@ -107,11 +107,6 @@
     "Consumerism",
     1,
     "Explored"
-   ],
-   [
-    "Communitarianism",
-    2,
-    "Affirmed"
    ]
   ],
   "axes": [
@@ -181,21 +176,57 @@
     "Discuss",
     "Generosity and family warmth.",
     "A Christmas custom; scholars differ on Muslims taking part in Christmas celebrations, and Santa's magic is pure folklore."
-   ],
-   "DH": [
-    "A",
-    "Minor",
-    "A happy secular custom many Hindu and Buddhist families enjoy.",
-    "Little to raise."
-   ],
-   "SE": [
-    "S",
-    "Minor",
-    "Christmas as a cultural family holiday of wonder and giving.",
-    "Little to raise."
    ]
   },
   "F": {
+   "Hindu": [
+    "A",
+    "Minor",
+    "The poem has nothing particular to Hindu teaching, though a home made ready for a kindly night visitor is easy for many Hindu families to enjoy.",
+    "Little to raise."
+   ],
+   "Buddhist": [
+    "A",
+    "Minor",
+    "Nothing here touches Buddhist teaching directly, though St. Nicholas gives cheerfully and leaves without waiting for thanks.",
+    "The filled stockings are a small encouragement to look forward to presents."
+   ],
+   "Sikh": [
+    "A",
+    "Minor",
+    "St. Nicholas fills the stockings while the children sleep and leaves without waiting for thanks, a simple picture of giving without ego.",
+    "In the original poem he has a pipe in his teeth, and tobacco is strictly forbidden in Sikh teaching."
+   ],
+   "Shinto": [
+    "A",
+    "Minor",
+    "A yearly visitor who arrives on a set winter night and brings good fortune to the house feels close to a seasonal festival.",
+    "Little to raise."
+   ],
+   "Secular humanist": [
+    "S",
+    "Minor",
+    "Humanists welcome a magical visitor as playful imagination, but this gentle poem poses no choice or question for their ethics in particular.",
+    "Little to raise."
+   ],
+   "Atheist": [
+    "S",
+    "Minor",
+    "Christmas here is a family night of wonder with no religious claim in it, so nonbelieving homes can enjoy it as folklore.",
+    "Some parents will want to be honest with children about whether St. Nicholas is real."
+   ],
+   "Agnostic": [
+    "S",
+    "Minor",
+    "The poem raises no question about God and asks for no belief, so an agnostic family can simply enjoy it as a holiday custom.",
+    "Little to raise."
+   ],
+   "Nothing in particular": [
+    "S",
+    "Minor",
+    "It keeps Christmas as a family tradition of stockings, surprise and good cheer, which is how many of these homes celebrate.",
+    "Little to raise."
+   ],
    "Wiccan / Pagan": [
     "A",
     "Minor",
@@ -388,11 +419,6 @@
     "Affirmed"
    ],
    [
-    "Traditionalism",
-    6,
-    "Affirmed"
-   ],
-   [
     "Islamic",
     5,
     "Explored"
@@ -441,7 +467,7 @@
   "winners": "The humble and the faithful who come to worship the child.",
   "verify": [
    "Whether Herod appears in the wise men section",
-   "Whether the shepherds and their angel appear (the publisher and retailer summaries do not mention them)",
+   "Whether the shepherds and their angel appear in the text (one reader's blog praises their pictures; the publisher and retailer summaries do not mention them)",
    "Whether the 2026 large-format reissue (Oct 27, 2026) has the same text as the 1952 original",
    "Turns: [] because the shop's text was not read; whether Mary is shown troubled before accepting, or shepherds afraid before going, is not yet checked",
    "Where minds change: not yet studied (the text could not be read)."
@@ -475,21 +501,57 @@
     "Discuss",
     "Islam honors Isa as a prophet born of the virgin Maryam (Qur'an 19), and she is held in great honor.",
     "Presents Jesus as divine Savior and worshipped, which Islam rejects; the Qur'an tells the birth differently (under a palm tree)."
-   ],
-   "DH": [
-    "B",
-    "Minor",
-    "A gentle, reverent story of a holy birth; many Hindu and Buddhist families respect Jesus as a great teacher.",
-    "It is Christian devotion, not a shared practice."
-   ],
-   "SE": [
-    "B",
-    "Minor",
-    "Useful for understanding the story at the heart of Christmas and much Western art.",
-    "Told as fact, not as one tradition's belief."
    ]
   },
   "F": {
+   "Hindu": [
+    "B",
+    "Minor",
+    "Hindus are used to stories of the divine born as a child, such as Krishna, and many can honor this birth with warmth.",
+    "It presents the birth as a gift from God to be met with worship, a Christian claim many Hindus would not share as told."
+   ],
+   "Buddhist": [
+    "B",
+    "Minor",
+    "Buddhism has no particular teaching on the birth of Jesus, though the kindness shown to a newborn in a stable is easy to respect.",
+    "It centers on a gift from a creator God, a belief most Buddhist schools do not hold."
+   ],
+   "Sikh": [
+    "B",
+    "Minor",
+    "The child is honored though he is born in a stable, which agrees with the Sikh view that low birth is no measure of worth.",
+    "Sikh teaching holds that God is formless and is not born, so worship of the child is not shared."
+   ],
+   "Shinto": [
+    "B",
+    "Minor",
+    "Shinto lives easily beside other faiths, and beyond gratitude for a birth it has no teaching on this Gospel story.",
+    "It is a book of Christian worship centered on one holy child, while Shinto honors many kami and has no single creed."
+   ],
+   "Secular humanist": [
+    "C",
+    "Discuss",
+    "Useful for understanding the story at the heart of Christmas and much Western art.",
+    "It tells the birth of the Son of God as fact. Secular humanism builds its ethics without the supernatural, so the message conflicts with it even where the art is loved."
+   ],
+   "Atheist": [
+    "C",
+    "Discuss",
+    "Useful for understanding the story at the heart of Christmas and much Western art.",
+    "It tells the birth of the Son of God as fact, a belief atheists do not hold."
+   ],
+   "Agnostic": [
+    "B",
+    "Discuss",
+    "Useful for understanding the story at the heart of Christmas and much Western art.",
+    "It tells the birth of the Son of God as fact, stated as certain; agnostics hold that such claims are not known."
+   ],
+   "Nothing in particular": [
+    "B",
+    "Discuss",
+    "Useful for understanding the story at the heart of Christmas and much Western art.",
+    "It tells the birth of the Son of God as fact; a family with no religion may share it as tradition rather than belief."
+   ],
    "Wiccan / Pagan": [
     "B",
     "Minor",
@@ -555,30 +617,6 @@
     "Discuss",
     "Mary and Joseph are a Jewish family in Judea; a gentle, reverent story.",
     "A Christian story of Jesus as Savior, which Judaism does not hold; families decide how to share it."
-   ],
-   "Secular humanist": [
-    "C",
-    "Discuss",
-    "Useful for understanding the story at the heart of Christmas and much Western art.",
-    "It tells the birth of the Son of God as fact. Secular humanism builds its ethics without the supernatural, so the message conflicts with it even where the art is loved."
-   ],
-   "Atheist": [
-    "C",
-    "Discuss",
-    "Useful for understanding the story at the heart of Christmas and much Western art.",
-    "It tells the birth of the Son of God as fact, a belief atheists do not hold."
-   ],
-   "Agnostic": [
-    "B",
-    "Discuss",
-    "Useful for understanding the story at the heart of Christmas and much Western art.",
-    "It tells the birth of the Son of God as fact, stated as certain; agnostics hold that such claims are not known."
-   ],
-   "Nothing in particular": [
-    "B",
-    "Discuss",
-    "Useful for understanding the story at the heart of Christmas and much Western art.",
-    "It tells the birth of the Son of God as fact; a family with no religion may share it as tradition rather than belief."
    ]
   },
   "talk": {
@@ -777,21 +815,57 @@
     "Minor",
     "Hospitality and mercy to animals and travelers; Maryam and Isa are honored in Islam.",
     "A Christmas Nativity; scholars differ on taking part in Christmas."
-   ],
-   "DH": [
-    "A",
-    "Minor",
-    "Kindness to animals and gentle coexistence of predator and prey.",
-    "Little to raise."
-   ],
-   "SE": [
-    "A",
-    "Minor",
-    "Welcome and sharing, readable as a story about kindness.",
-    "The religious ending is the point of the book."
    ]
   },
   "F": {
+   "Hindu": [
+    "A",
+    "Minor",
+    "A holy child is born among gentle animals, which sits easily with a tradition that knows the divine in many forms and values non-harm to living beings.",
+    "Little to raise."
+   ],
+   "Buddhist": [
+    "A",
+    "Minor",
+    "Cat, mouse and dog rest together without fear, a tender picture of loving-kindness that reaches every living being.",
+    "Little to raise."
+   ],
+   "Sikh": [
+    "A",
+    "Minor",
+    "There is always room for a little one here, whoever arrives, much as the Sikh langar (free community kitchen) welcomes every guest equally.",
+    "Little to raise."
+   ],
+   "Shinto": [
+    "A",
+    "Minor",
+    "Shinto has no particular teaching on the Nativity, though the peace among the animals and the stable's humble welcome agree in a general way.",
+    "Little to raise."
+   ],
+   "Secular humanist": [
+    "A",
+    "Minor",
+    "Shelter is given to the cold and the small simply because they need it, which is compassion that requires no religious reason.",
+    "The story builds toward the birth of Jesus, so its human lesson is finally given a sacred meaning."
+   ],
+   "Atheist": [
+    "A",
+    "Minor",
+    "Ox is kind before any holy guest arrives, so the story shows goodness coming from empathy and not from a command.",
+    "The last line names Jesus as the point of the story, which nonbelieving parents may want to present as one tradition's tale."
+   ],
+   "Agnostic": [
+    "A",
+    "Minor",
+    "The birth is told softly, without explaining what it means or asking anyone to believe, so children can wonder about it freely.",
+    "Only the Christian story is offered, and its importance is assumed and never discussed."
+   ],
+   "Nothing in particular": [
+    "A",
+    "Minor",
+    "The warmth of making room for others comes first, and the baby Jesus arrives gently, without a sermon or a push to join.",
+    "Families who keep Christmas without religion should know that the book ends as a Nativity story."
+   ],
    "Wiccan / Pagan": [
     "A",
     "Minor",
@@ -1062,21 +1136,57 @@
     "Minor",
     "Promise-keeping, respect for parents and sacrifice.",
     "A church Christmas celebration."
-   ],
-   "DH": [
-    "A",
-    "Minor",
-    "Duty and selfless love within the family.",
-    "Little to raise."
-   ],
-   "SE": [
-    "A",
-    "Minor",
-    "Family loyalty and grit in hard times; good regional history.",
-    "The church is the community's center."
    ]
   },
   "F": {
+   "Hindu": [
+    "A",
+    "Minor",
+    "Mama and Ruthie carry out Papa's promise in his place, a clear case of family duty kept when keeping it is hard.",
+    "Little to raise."
+   ],
+   "Buddhist": [
+    "A",
+    "Minor",
+    "Mama cuts into her own wedding gown to make Ruthie's angel costume, a gift that shows generosity without clinging to a treasured thing.",
+    "Little to raise."
+   ],
+   "Sikh": [
+    "A",
+    "Minor",
+    "With little money, Mama and Ruthie do the hard work themselves so the whole community can share the tree, and they ask nothing back.",
+    "Little to raise."
+   ],
+   "Shinto": [
+    "A",
+    "Minor",
+    "The family marks one balsam on a high crag in spring and returns for it in winter, a seasonal rite tied to place and community.",
+    "Little to raise."
+   ],
+   "Secular humanist": [
+    "A",
+    "Minor",
+    "A mother and daughter meet hardship with effort and care for each other, and keeping their word rests on their own courage.",
+    "Little to raise."
+   ],
+   "Atheist": [
+    "A",
+    "Minor",
+    "Mama and Ruthie keep a promise to their church through love and hard work, which an atheist can honor without sharing the faith.",
+    "Papa comes home after Ruthie has prayed every night, which may suggest to children that prayer brought him back."
+   ],
+   "Agnostic": [
+    "A",
+    "Minor",
+    "The story raises no question about belief, and an agnostic would value it in a general way for the family's courage.",
+    "The church setting is taken for granted, with no other outlook in view."
+   ],
+   "Nothing in particular": [
+    "A",
+    "Minor",
+    "A family keeps Papa's promise while he is still away, and his safe return gives them the hopeful ending they have earned.",
+    "Little to raise."
+   ],
    "Wiccan / Pagan": [
     "A",
     "Minor",
@@ -1344,21 +1454,57 @@
     "Discuss",
     "A loving father's creativity.",
     "Christmas and Father Christmas customs; scholars differ on Muslims taking part."
-   ],
-   "DH": [
-    "A",
-    "Minor",
-    "Humor, patience and good cheer.",
-    "Little to raise."
-   ],
-   "SE": [
-    "S",
-    "Minor",
-    "A model of imaginative parenting and a window into Tolkien's art.",
-    "Little to raise."
    ]
   },
   "F": {
+   "Hindu": [
+    "A",
+    "Minor",
+    "Hindu teaching has nothing particular to say about these playful letters, though a father's yearly care for his children is easy to honor.",
+    "Little to raise."
+   ],
+   "Buddhist": [
+    "A",
+    "Minor",
+    "Buddhist teaching has little particular to say about these playful letters, though Father Christmas's patience with the blundering Polar Bear and his yearly giving are easy to approve.",
+    "The goblin raids are answered with fighting, though in a playful spirit."
+   ],
+   "Sikh": [
+    "A",
+    "Minor",
+    "Father Christmas and his helpers work hard so that others may receive, a cheerful picture of labor done for giving.",
+    "Little to raise."
+   ],
+   "Shinto": [
+    "A",
+    "Minor",
+    "The letters return each winter as a seasonal family rite, with a northern world full of friendly and troublesome beings.",
+    "Little to raise."
+   ],
+   "Secular humanist": [
+    "S",
+    "Minor",
+    "A father gives his children years of handmade art and story, showing imagination and affection doing the work of holding a family together.",
+    "Little to raise."
+   ],
+   "Atheist": [
+    "S",
+    "Minor",
+    "Father Christmas is a father's affectionate make-believe, a wonder that children can enjoy and later see was made by someone who loved them.",
+    "Little to raise."
+   ],
+   "Agnostic": [
+    "S",
+    "Minor",
+    "The letters are playful make-believe and raise no question about God, so there is little here that is particular to an agnostic outlook.",
+    "Little to raise."
+   ],
+   "Nothing in particular": [
+    "S",
+    "Minor",
+    "This is Christmas as many such families keep it, a yearly home tradition of jokes, presents and a parent's love.",
+    "Little to raise."
+   ],
    "Wiccan / Pagan": [
     "A",
     "Minor",
@@ -1630,21 +1776,57 @@
     "Discuss",
     "Generosity, love for the elderly and humility.",
     "Alcohol bought and drunk, including by a child; Christmas customs."
-   ],
-   "DH": [
-    "A",
-    "Minor",
-    "Non-attachment, simple living and joy in giving.",
-    "The whiskey scene."
-   ],
-   "SE": [
-    "S",
-    "Minor",
-    "Superb prose on love, poverty, memory and loss.",
-    "The child drinking, worth a talk."
    ]
   },
   "F": {
+   "Hindu": [
+    "A",
+    "Minor",
+    "Two people with almost nothing give their cakes away, and the friend's vision of the Lord in ordinary things echoes seeing the divine everywhere.",
+    "Whiskey is shared with a seven-year-old."
+   ],
+   "Buddhist": [
+    "A",
+    "Minor",
+    "The friends spend a year's savings on gifts for near strangers, and Buddy must accept that this happy time cannot be kept.",
+    "A child is given whiskey, against the precept on intoxicants."
+   ],
+   "Sikh": [
+    "A",
+    "Minor",
+    "The cousins save all year from small jobs and share everything, honest earning and giving, and the friend sees God present in creation.",
+    "She dips snuff and gives whiskey to a child, and Sikh teaching forbids both substances."
+   ],
+   "Shinto": [
+    "A",
+    "Minor",
+    "They watch for fruitcake weather, cut their own tree and fly kites in the pasture, living by the season with grateful hearts.",
+    "Little to raise."
+   ],
+   "Secular humanist": [
+    "S",
+    "Minor",
+    "A poor old woman the family looks down on is shown as the wisest and most generous person in the house.",
+    "A seven-year-old drinks whiskey, worth a talk about safety."
+   ],
+   "Atheist": [
+    "S",
+    "Minor",
+    "Atheism has little of its own to add here, though a story that finds so much meaning in friendship, shared work and memory is easy to value.",
+    "The relatives are right that a child should not drink whiskey, though the story sides against them."
+   ],
+   "Agnostic": [
+    "S",
+    "Minor",
+    "The friend changes her mind about where God is seen, guided by a day of kite flying, not by a doctrine.",
+    "A child drinking whiskey deserves a word."
+   ],
+   "Nothing in particular": [
+    "S",
+    "Minor",
+    "The friend finds the Lord in grass and kites, with no church needed, and her bond with Buddy outlasts her death.",
+    "She lets a small boy drink leftover whiskey."
+   ],
    "Wiccan / Pagan": [
     "A",
     "Minor",
@@ -1933,21 +2115,57 @@
     "Minor",
     "Care for orphans and neighbors.",
     "Drinking and Christmas customs."
-   ],
-   "DH": [
-    "A",
-    "Minor",
-    "Compassion and a second chance at life.",
-    "Little to raise."
-   ],
-   "SE": [
-    "A",
-    "Minor",
-    "Warm, humane story of belonging.",
-    "Sentimental; a hint of the miraculous."
    ]
   },
   "F": {
+   "Hindu": [
+    "A",
+    "Minor",
+    "Oswald thinks his life is over, then marries Frances and becomes Patsy's father, taking up the duties of family life that Hindu teaching holds central.",
+    "Neighbors lie to an official, which strains satya (truthfulness) even though they mean to protect Patsy."
+   ],
+   "Buddhist": [
+    "A",
+    "Minor",
+    "Strangers care for a lonely man and an abandoned girl, and compassion heals the givers as well.",
+    "Neighbors lie to a state official to keep Patsy, which breaks the precept on truthful speech even though they mean well."
+   ],
+   "Sikh": [
+    "A",
+    "Minor",
+    "The people of Lost River feed, house and shield Patsy without asking anything back, which is close to seva (selfless service).",
+    "They hide her by lying to the state, and Oswald's relapse into drink goes against Sikh teaching on alcohol."
+   ],
+   "Shinto": [
+    "A",
+    "Minor",
+    "A small red cardinal brings a whole town together, and care for that one bird becomes a source of wonder and gratitude.",
+    "The adults' deceptions about Jack fall short of sincerity."
+   ],
+   "Secular humanist": [
+    "A",
+    "Minor",
+    "Ordinary neighbors, not an institution, give a sick man and a hurt child a reason to live.",
+    "The happy ending leans on an unexplained wonder, and lying to a child welfare official is rewarded."
+   ],
+   "Atheist": [
+    "A",
+    "Minor",
+    "Nearly all the good in Lost River is done by people for one another, with no test of faith.",
+    "The Christmas event is left unexplained and plays like a gentle miracle."
+   ],
+   "Agnostic": [
+    "A",
+    "Minor",
+    "The redbird's Christmas wonder is never explained, and the book lets readers call it what they like.",
+    "Neighbors lie to a state official to keep Patsy, and the book rewards them for it."
+   ],
+   "Nothing in particular": [
+    "A",
+    "Minor",
+    "A lonely man finds a home, a child finds a family, and the redbird wonder feels like someone was watching over them.",
+    "The neighbors' lies to the state are cheered instead of questioned."
+   ],
    "Wiccan / Pagan": [
     "A",
     "Minor",
@@ -2026,7 +2244,7 @@
     "who": "Oswald T. Campbell",
     "from": "relapse into drink after Patsy's grief over Jack",
     "to": "vow of lasting sobriety",
-    "trigger": "the unexplained redbird event on Christmas, the morning after he gets drunk at a bar",
+    "trigger": "the unexplained redbird event the morning after Christmas, when he is hungover from getting drunk at a bar on Christmas Day",
     "pace": "sudden",
     "by": "supernatural",
     "lasts": "shown"
@@ -2232,21 +2450,57 @@
     "Minor",
     "Zakat-like charity and a just ruler caring for subjects.",
     "Christian saint and Christmas season."
-   ],
-   "DH": [
-    "A",
-    "Minor",
-    "Dana (giving) and a ruler's dharma toward the weak.",
-    "Little to raise."
-   ],
-   "SE": [
-    "A",
-    "Minor",
-    "Kindness and generosity, a good history lesson on Bohemia.",
-    "The carol's religious moral."
    ]
   },
   "F": {
+   "Hindu": [
+    "A",
+    "Minor",
+    "The king goes out into the snow to carry food to a poor man, a ruler doing the dharma (duty) that belongs to his role.",
+    "The gift includes meat, which many Hindus avoid."
+   ],
+   "Buddhist": [
+    "A",
+    "Minor",
+    "Wenceslas gives food, wine and fuel with his own hands and walks through snow to do it, generosity joined to compassion.",
+    "Meat and wine are the gifts, and the fifth precept avoids intoxicants."
+   ],
+   "Sikh": [
+    "A",
+    "Minor",
+    "Seva: a ruler serving the poor with his own hands.",
+    "Wine is among the gifts; initiated Sikhs avoid intoxicants."
+   ],
+   "Shinto": [
+    "A",
+    "Minor",
+    "Shinto has little of its own to say about a king's charity, though a carol kept for one midwinter feast day suits its love of seasonal custom.",
+    "The history behind it includes Wenceslas's killing by his brother and his brother's men, and Shinto sees bloodshed as a source of impurity."
+   ],
+   "Secular humanist": [
+    "A",
+    "Minor",
+    "A man with power notices one poor neighbor and helps in person, and his page finds the strength to keep going in his footsteps.",
+    "The poor man is helped by a king's charity, and nothing asks why he lacks fuel."
+   ],
+   "Atheist": [
+    "A",
+    "Minor",
+    "The king's kindness can be admired for what it does for a poor man in the snow, whatever one thinks of saints.",
+    "The last verse addresses Christian men and promises blessing, and warmth in the king's footsteps is offered as a miracle."
+   ],
+   "Agnostic": [
+    "A",
+    "Minor",
+    "A believer's kindness is shown at its best, and the legend's miracle in the snow can be enjoyed without settling whether it happened.",
+    "The closing verse ties the reward to Christians in particular."
+   ],
+   "Nothing in particular": [
+    "A",
+    "Minor",
+    "Helping a neighbor in bad weather and finding that good comes back to you is a message these families already live by.",
+    "The last verse turns a little preachy."
+   ],
    "Wiccan / Pagan": [
     "B",
     "Minor",
@@ -2312,12 +2566,6 @@
     "Minor",
     "Written by John Mason Neale, an Anglican priest, and sung at Anglican carol services.",
     "Little to raise."
-   ],
-   "Sikh": [
-    "A",
-    "Minor",
-    "Seva: a ruler serving the poor with his own hands.",
-    "Wine is among the gifts; initiated Sikhs avoid intoxicants."
    ],
    "Lutheran": [
     "S",
@@ -2564,21 +2812,57 @@
     "Discuss",
     "Repentance, charity and care for orphans and the sick.",
     "Ghosts and Christmas festivities."
-   ],
-   "DH": [
-    "A",
-    "Minor",
-    "Karma of a selfish life and the chance to change one's path.",
-    "Little to raise."
-   ],
-   "SE": [
-    "S",
-    "Minor",
-    "A humane classic about generosity and empathy, finely acted.",
-    "Supernatural framing."
    ]
   },
   "F": {
+   "Hindu": [
+    "A",
+    "Minor",
+    "Scrooge is shown the fruit of his own deeds and still has time to take up his duty to family and workers.",
+    "Marley suffers as a chained ghost, with no sign of rebirth or another chance."
+   ],
+   "Buddhist": [
+    "A",
+    "Minor",
+    "Scrooge's craving for money has left him lonely and afraid, and seeing Tiny Tim and his family wakes his compassion for the Cratchits.",
+    "Little to raise."
+   ],
+   "Sikh": [
+    "A",
+    "Minor",
+    "Scrooge learns to share what he has with the Cratchits and humbly asks forgiveness of his nephew's wife, putting ego aside.",
+    "He and Marley grew rich by putting money above people, far from honest work and sharing."
+   ],
+   "Shinto": [
+    "A",
+    "Minor",
+    "Scrooge's dead partner returns to warn him, and Scrooge honors his late sister at last by joining her son's holiday table.",
+    "Marley appears as a restless, suffering spirit, and the graveyard scene dwells on death."
+   ],
+   "Secular humanist": [
+    "S",
+    "Minor",
+    "Scrooge learns to feel for his clerk's family, and the starving children Ignorance and Want point to real social wrongs.",
+    "Fear of ghosts does much of the work that empathy might do alone."
+   ],
+   "Atheist": [
+    "S",
+    "Minor",
+    "Scrooge is judged by how he treats people, and his new life shows in generosity instead of a statement of belief.",
+    "The ghosts belong to the story, though its picture of punishment after death leans on religious ideas."
+   ],
+   "Agnostic": [
+    "S",
+    "Minor",
+    "The spirits show Scrooge what he has done and may yet do, and he changes without being asked to accept a doctrine.",
+    "Marley's fate treats judgment after death as certain."
+   ],
+   "Nothing in particular": [
+    "S",
+    "Minor",
+    "Scrooge mends his bond with Fred, a dead friend comes back to warn him, and kindness is repaid with joy.",
+    "The shrieking ghost and the grave may scare small children."
+   ],
    "Wiccan / Pagan": [
     "A",
     "Minor",
@@ -2872,21 +3156,57 @@
     "Discuss",
     "Gratitude and kindness.",
     "A celebration of Santa and Christmas; scholars differ on Muslims taking part."
-   ],
-   "DH": [
-    "A",
-    "Minor",
-    "Selfless giving and renewing a tired spirit.",
-    "Little to raise."
-   ],
-   "SE": [
-    "A",
-    "Minor",
-    "A cultural Christmas classic of kindness.",
-    "Little to raise."
    ]
   },
   "F": {
+   "Hindu": [
+    "A",
+    "Minor",
+    "Mrs. Claus helps her sick husband and Mother Nature settles her sons' quarrel, which fits respect for family, but nothing here is particular to Hindu teaching.",
+    "Little to raise."
+   ],
+   "Buddhist": [
+    "A",
+    "Minor",
+    "The children's gifts to Santa show a generosity Buddhists value, but nothing in this special is particular to Buddhist teaching.",
+    "Little to raise."
+   ],
+   "Sikh": [
+    "A",
+    "Minor",
+    "The children give back to someone who has always served others, a cheerful example of sharing.",
+    "Santa plans to skip Christmas partly because no one seems to care, which makes thanks a condition of giving."
+   ],
+   "Shinto": [
+    "A",
+    "Minor",
+    "Heat Miser and Snow Miser give the weather faces and tempers, and the children's gifts to Santa reflect Shinto's value of gratitude.",
+    "Little to raise."
+   ],
+   "Secular humanist": [
+    "A",
+    "Minor",
+    "Children sending gifts to a discouraged Santa show empathy, a value secular humanists share with many others, and the story has little that is particular to humanism.",
+    "Little to raise."
+   ],
+   "Atheist": [
+    "A",
+    "Minor",
+    "The children's generosity and Mrs. Claus's initiative save the day, so goodness here comes from caring about someone.",
+    "The mayor who doubts Santa is shown to be wrong, so belief itself is treated as a virtue."
+   ],
+   "Agnostic": [
+    "A",
+    "Minor",
+    "Santa is told that nobody cares about Christmas and believes it, but Mrs. Claus sends the elves to look for proof instead of taking that as settled.",
+    "The doubting mayor is won over by a wonder, so open doubt does not get much credit."
+   ],
+   "Nothing in particular": [
+    "A",
+    "Minor",
+    "A family-centered Christmas about cheering up someone who feels forgotten suits households that keep the holiday without church.",
+    "Little to raise."
+   ],
    "Wiccan / Pagan": [
     "A",
     "Minor",
@@ -3057,7 +3377,7 @@
    ],
    [
     "Substances",
-    2,
+    3,
     "Played for laughs",
     "Characters drink, spike coffees and swig from liquor bottles; in a fantasy moment a child drinks whiskey mixed with coffee; brief cigar smoking.",
     "dwelt",
@@ -3192,21 +3512,57 @@
     "Discuss",
     "Fathers should keep promises and be present.",
     "Lying, theft and a Christmas setting; flirting with a married woman."
-   ],
-   "DH": [
-    "B",
-    "Minor",
-    "Shows the emptiness of craving.",
-    "Greed and fighting are the comedy."
-   ],
-   "SE": [
-    "B",
-    "Minor",
-    "Funny satire of holiday commercialism.",
-    "Bad behavior mostly goes unpunished."
    ]
   },
   "F": {
+   "Hindu": [
+    "B",
+    "Minor",
+    "Jamie gives away the very toy he longed for, and Howard finally turns back to his duty as a father.",
+    "Howard lies, breaks into a house and brawls all day, poor conduct for a parent whose son learns by example."
+   ],
+   "Buddhist": [
+    "B",
+    "Minor",
+    "One toy makes a whole city frantic, yet Jamie freely hands it to Myron after his father rescues him, a neat lesson in craving and release.",
+    "Fighting, lying and near stealing break several precepts and are played mainly for laughs."
+   ],
+   "Sikh": [
+    "B",
+    "Minor",
+    "Jamie shares what he most wanted with another child, a small act of vand chakna (sharing with others).",
+    "Desperation and anger drive the adults, drinking is a joke, and Howard is still cheered as a hero."
+   ],
+   "Shinto": [
+    "B",
+    "Minor",
+    "Shinto has no teaching on this toy hunt in particular, though Jamie's sincere gift to Myron agrees with its values.",
+    "Howard covers up his forgetfulness with lies instead of telling his family the truth."
+   ],
+   "Secular humanist": [
+    "B",
+    "Minor",
+    "Jamie's gift of the doll to Myron's son is a kind act that secular humanists praise as others would, and the film offers little that is specific to humanism.",
+    "Howard's lying and brawling carry almost no consequences, and an ethnic joke is played for a laugh."
+   ],
+   "Atheist": [
+    "B",
+    "Minor",
+    "Christmas here is a matter of family and shopping, with no religious claim, so the film has little to say to atheists in particular.",
+    "Its trouble is ordinary dishonesty and violence, rewarded with a hero's welcome."
+   ],
+   "Agnostic": [
+    "B",
+    "Minor",
+    "The film takes no side on faith, and its point about toys and fatherhood raises no question that agnostics would weigh differently.",
+    "The hero lies all day and is still cheered at the end."
+   ],
+   "Nothing in particular": [
+    "B",
+    "Minor",
+    "Howard learns that his son wants his father more than a doll, and rescues him in front of the whole crowd.",
+    "The brawls, the bomb threats and the break-in are poor examples for children."
+   ],
    "Wiccan / Pagan": [
     "B",
     "Minor",
@@ -3515,21 +3871,57 @@
     "Minor",
     "Reconciliation and generosity.",
     "Christmas customs and a romance kiss."
-   ],
-   "DH": [
-    "A",
-    "Minor",
-    "Selfless action and the chain of good karma.",
-    "Little to raise."
-   ],
-   "SE": [
-    "S",
-    "Minor",
-    "Kindness, reconciliation and the value of schooling, beautifully made.",
-    "Little to raise."
    ]
   },
   "F": {
+   "Hindu": [
+    "A",
+    "Minor",
+    "Jesper's selfish deliveries still set good results in motion, and repeated good action slowly changes him, a cheerful picture of karma at work.",
+    "Jesper tricks the children with a naughty list and coal, and he hides his real motive from his friends."
+   ],
+   "Buddhist": [
+    "A",
+    "Minor",
+    "Klaus eases his grief by giving toys to other people's children, and an inherited hatred dissolves as small kindnesses replace it.",
+    "Jesper deceives children for his own gain before he changes."
+   ],
+   "Sikh": [
+    "A",
+    "Minor",
+    "Giving begins as self-interest and becomes service without reward, as Jesper loses his ego and Klaus gives to children of both clans alike.",
+    "Jesper hides his motives for most of the film."
+   ],
+   "Shinto": [
+    "A",
+    "Minor",
+    "Smeerensburg moves from gray hostility to a shared seasonal festival, and Klaus keeps his late wife's memory in his work, both natural to Shinto.",
+    "Little to raise."
+   ],
+   "Secular humanist": [
+    "S",
+    "Minor",
+    "Children learn to read, a feud loses its grip and a selfish man grows kind, all through human choices and small good deeds.",
+    "Little to raise."
+   ],
+   "Atheist": [
+    "S",
+    "Minor",
+    "The Santa legend is given human origins, and the town improves because people act kindly and a school reopens, not because of a command.",
+    "Little to raise."
+   ],
+   "Agnostic": [
+    "S",
+    "Minor",
+    "The film explains almost all of the Santa legend in human terms, yet leaves a little gentle mystery that it never tries to settle.",
+    "Little to raise."
+   ],
+   "Nothing in particular": [
+    "S",
+    "Minor",
+    "Klaus's love for his late wife lives on in his giving, which will touch the many here who feel that those we lose stay near.",
+    "Little to raise."
+   ],
    "Wiccan / Pagan": [
     "A",
     "Minor",
@@ -3683,7 +4075,7 @@
    ],
    [
     "Sexuality and romance",
-    2,
+    4,
     "Neutral",
     "Crude sexual talk, a forced kiss in front of a child, a reference to a teen accused of harassment; kissing; no sexual nudity (a man's bare chest).",
     "dwelt",
@@ -3853,21 +4245,57 @@
     "Significant",
     "Defense of the weak.",
     "Gore, drunkenness, profanity and a Christmas premise."
-   ],
-   "DH": [
-    "D",
-    "Significant",
-    "A protector's courage.",
-    "Cruelty and killing celebrated as entertainment."
-   ],
-   "SE": [
-    "C",
-    "Discuss",
-    "Genre satire of Christmas films and greed for adult fans.",
-    "Very graphic violence; for adults only."
    ]
   },
   "F": {
+   "Hindu": [
+    "D",
+    "Significant",
+    "Santa was once a violent man and now risks himself to protect a child, which touches the warrior's duty to defend the innocent.",
+    "Killing is savored for laughs, and a duty to protect is no excuse for cruelty under ahimsa (non-harm)."
+   ],
+   "Buddhist": [
+    "D",
+    "Significant",
+    "Buddhist teaching finds little of its own to praise in this violent comedy, though Trudy's trust does draw a despairing Santa back to caring for someone else.",
+    "Killing after killing is played for laughter, which trains the mind to enjoy harm and breaks the first precept."
+   ],
+   "Sikh": [
+    "D",
+    "Significant",
+    "Santa fights armed men who hold a family hostage, and defending the helpless is a cause Sikh teaching respects.",
+    "He drinks heavily without consequence, and the film delights in gore far beyond what defense requires."
+   ],
+   "Shinto": [
+    "D",
+    "Significant",
+    "Shinto has little of its own to say for this story, though Trudy's honest belief in Santa agrees in a general way with its regard for sincerity.",
+    "Blood and death fill a family home as entertainment, the very things Shinto treats as pollution."
+   ],
+   "Secular humanist": [
+    "C",
+    "Discuss",
+    "Santa risks himself for a frightened child, but humanists would find little else to commend in a film that settles its conflict by killing.",
+    "People are dismembered and killed as jokes, and the film seldom asks for any empathy toward them."
+   ],
+   "Atheist": [
+    "C",
+    "Discuss",
+    "Belief in Santa is only the fantasy's fuel, and the film makes no claim that real faith is needed to be good.",
+    "The cruelty is glorified, and even a child's deadly trap is played for a laugh."
+   ],
+   "Agnostic": [
+    "C",
+    "Discuss",
+    "Belief in Santa is a comic plot device here, so the film raises no real question about what can be known.",
+    "The gore is celebrated, and killing is the main answer to the danger, with little second thought."
+   ],
+   "Nothing in particular": [
+    "C",
+    "Discuss",
+    "A separated couple pulls together to save their daughter, and the greedy thieves get what is coming to them.",
+    "The killings are drawn out for fun, well beyond fair payback, with constant strong language."
+   ],
    "Wiccan / Pagan": [
     "C",
     "Discuss",
@@ -3942,7 +4370,7 @@
     "who": "Santa",
     "from": "bitter, drinking, ready to quit after this year",
     "to": "faith in Christmas renewed",
-    "trigger": "Protecting Trudy through the hostage night; her belief revives him after he is near death at the end",
+    "trigger": "Protecting Trudy through the hostage night; her belief revives him after he dies of gunshot wounds at the end",
     "pace": "gradual",
     "by": "another person",
     "lasts": "implied"

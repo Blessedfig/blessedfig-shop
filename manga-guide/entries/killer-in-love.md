@@ -92,7 +92,7 @@ Each row describes how that tradition's own teaching on art and media would usua
 | Conservative / traditional | C | Significant | Lawbreaking is caught; consequences follow. | A murderer as sympathetic hero; gore. | Why did Ryuto not go to the police? |
 | Unitarian Universalist | C | Discuss | The worth and loneliness of each person. | Violence against others' worth; suicide. | Healthy versus unhealthy love. (from general knowledge; to verify) |
 | Satanist | C | Discuss | Self-reliance in the ending. | Ryuto gives up his self for another; harm to the innocent. | Self-preservation versus self-sacrifice. (from general knowledge; to verify) |
-| Historically Black Protestant | C | Significant | Consequences of violence; a friend's warnings. | Revenge and killing celebrated as love; despair; gore. | "Vengeance is mine; I will repay, saith the Lord" (Romans 12:19). |
+| Historically Black Protestant | C | Significant | Consequences of violence; a friend's warnings. | Killing celebrated as love; despair; gore. | "Vengeance is mine; I will repay, saith the Lord" (Romans 12:19). |
 | Atheist | C | Discuss | No supernatural frame; human choices and their results. | A killer drawn as sympathetic for most of the story; suicide. | How did Ryuto talk himself into each step? |
 | Agnostic | C | Discuss | Open, unresolved ending. | Violence and despair. | What do you think happens to Kokoa next? |
 | Nothing in particular | C | Discuss | Loyalty and loneliness explored; a final choice to live. | Cruelty and despair dominate. | What should a friend do when someone is in a dangerous relationship? |

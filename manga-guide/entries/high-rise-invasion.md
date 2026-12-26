@@ -195,7 +195,7 @@ Japanese source culture: The schoolgirl heroine in a sailor-style uniform, the d
 
 **How each lens is portrayed.** Might makes right and authoritarian control are the villains and are punished, though not abolished. Nihilism is the Masks' weapon and is resisted. Existentialism and pragmatism belong to Yuri: she makes her own choices and uses whatever works. Communitarian alliances are what let anyone survive.
 
-**Shifts across the series.** Volumes 1-6 (about ch. 1-81) are Yuri's first days: survival, Mayuko and the rules of the realm, with the attempted assault and the heaviest fan service early. Volumes 7-12 (to about ch. 150, the end of the anime) bring the God Candidates, Kuon and Aikawa. Volumes 13-21 (to ch. 258) cover Rika's brainwashing, Aikawa's death (ch. 204), the Administrator and the Supervisor; this stretch is the least sourced.
+**Shifts across the series.** Volumes 1-6 (about ch. 1-81) are Yuri's first days: survival, Mayuko, the rules of the realm and Kuon's arrival (ch. 50), with the attempted assault and the heaviest fan service early. Volumes 7-12 (to about ch. 150, the end of the anime) bring the God Candidates and Aikawa. Volumes 13-21 (to ch. 258) cover Rika's brainwashing, Aikawa's death (ch. 204), the Administrator and the Supervisor; this stretch is the least sourced.
 
 **Discussion questions.**
 1. The realm tries to make people give up. What helped Yuri keep going, and what helps you?

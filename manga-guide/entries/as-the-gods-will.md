@@ -130,7 +130,7 @@ Those who observe, cooperate and keep their nerve survive (Shun, Ichika), along 
 
 ## Creator and publisher context
 
-- Muneyuki Kaneshiro (story) debuted with this series in 2011; it spawned two sequels and Miike's film; his later works include Jagaaaaaan and Blue Lock, which Anime Expo describes as among the best-selling manga, over 50 million copies in print (Anime Expo guest page).
+- Muneyuki Kaneshiro (story) debuted with this series in 2011; it spawned a sequel, a prequel and Miike's film; his later works include Jagaaaaaan and Blue Lock, which Anime Expo describes as among the best-selling manga, over 50 million copies in print (Anime Expo guest page).
 - Akeji Fujimura (art); no interview found. Negi Haruba is credited as an assistant (AniList).
 - No on-record statement of intent from the creators was found in sources opened. Miike, discussing the film, said the teen cast made it feel like "a documentary film about being young" (Electric Sheep; film only). **Status: Needs more info on the creators.**
 - Publisher: Kodansha (Bessatsu Shōnen Magazine, then Weekly Shōnen Magazine for the sequel). Kodansha USA released the first series digitally only, rated 18+.

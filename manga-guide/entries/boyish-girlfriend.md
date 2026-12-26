@@ -19,7 +19,7 @@ Built from summaries, databases and reviews (From summaries); no pages were read
 
 ## Life message
 
-**Loving someone means delighting in who they really are, in every style, and letting them open up at their own pace.**
+**Loving someone means delighting in who they really are, in every style.**
 
 | Meta lens | How it reads the series |
 |---|---|

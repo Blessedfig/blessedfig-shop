@@ -19,7 +19,7 @@ Built from summaries, databases and reviews (From summaries); no pages were read
 
 ## Life message
 
-**Don't judge someone by her looks or by rumor; patient, honest kindness lets two shy people become friends and then something more.**
+**Don't judge someone by her looks or by rumor; patient, honest kindness lets a shy boy and a misjudged girl become friends and then something more.**
 
 | Meta lens | How it reads the series |
 |---|---|

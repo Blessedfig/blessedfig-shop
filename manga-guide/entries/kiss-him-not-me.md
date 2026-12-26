@@ -23,7 +23,7 @@ Built from summaries, databases and reviews (From summaries); no pages were read
 
 | Meta lens | How it reads the series |
 |---|---|
-| Evolutionary biology | A blunt satire of attraction: Kae's weight loss alone turns four boys' heads (Anime Feminist notes they ignored or insulted her before). The story then tests who stays when she regains the weight (Kotaku). |
+| Evolutionary biology | A blunt satire of attraction: Kae's weight loss alone turns three boys' heads (Anime Feminist notes that boys ignored or insulted her before), while Mutsumi already liked her. The story then tests who stays when she regains the weight (Kotaku). |
 | Pragmatic | Kae's otaku skills (costumes, a soccer win, event planning) solve problems; her obliviousness keeps her from choosing until late. The boys learn that tactics fail with her. |
 | Religious | No religion shapes the plot; a shrine visit on the hot-spring trip (vol. 7). Faith readers will weigh the kindness and the marriage ending against the BL fantasy humor about real classmates and a girl-girl kiss played as comedy. |
 | Socio-cultural | A parody of otome games and reverse-harem romance written by a former BL artist, built on fujoshi in-jokes suggested by Eiki Eiki (Wikipedia). Anime Feminist welcomes a fujoshi heroine but faults the fat jokes; Kotaku stresses that Kae never gives up her fandom to be a conventional heroine. |
@@ -93,7 +93,7 @@ Each row describes how that tradition's own teaching on art and media would usua
 | Unitarian Universalist | A | Minor | Inherent worth regardless of body or hobby; inclusion of a queer rival. | Fat-shaming. | Inherent worth versus attractiveness. |
 | Satanist | A | Minor | Indulgence in one's own passions; refusing to conform. | The suitors' early shallowness. | Kae as someone who never apologizes for what she loves. (from general knowledge; to verify) |
 | Historically Black Protestant | C | Significant | Dignity of the overlooked; loyalty and rescue among friends; a marriage ending. | Lustful fantasy and same-sex content as comedy; a teacher's pursuit of a student; a hotel night (vol. 14, to verify). | "The Lord looks on the heart" (1 Samuel 16:7): who sees Kae's heart first? |
-| Atheist | A | Minor | Self-acceptance; love based on character; no faith claims. | Fat-shaming; the teacher gag. | Why did the boys only notice Kae after she changed? |
+| Atheist | A | Minor | Self-acceptance; love based on character; no faith claims. | Fat-shaming; the teacher gag. | Why did most of the boys only notice Kae after she changed? |
 | Agnostic | A | Minor | Different people and passions accepted without judgment. | Body-image premise. | What does Kae know about love that the boys don't, and the other way around? |
 | Nothing in particular | B | Discuss | Loyalty, everyday kindness and a happy ending. | Content for younger readers: not eating, fat jokes, teacher flirting. | Was it good that Kae lost weight? What would you tell a friend who stopped eating? |
 
@@ -180,7 +180,7 @@ Japanese source culture: Otaku and fujoshi culture (Comiket, doujinshi, voice-ac
 
 ## Philosophy essay
 
-**The central question.** Do people love you, or the way you look? Kae changes nothing about herself but her weight, and suddenly four boys want her. The comedy asks what they actually want, and what she does.
+**The central question.** Do people love you, or the way you look? Kae changes nothing about herself but her weight, and suddenly four boys want to date her, though one already liked her. The comedy asks what they actually want, and what she does.
 
 **The answer the story gives.** Love that lasts sees the person. Mutsumi recognized Kae at once because she was still kind (fan wiki); when she regains the weight, some suitors scheme to slim her down while others do not care (Kotaku; fan wiki). Kae herself never changes what she loves, and in the end she chooses the one who liked her before. Anime Feminist's objection stands, though: the premise rewards a week without food and uses "fat Kae" as a punchline.
 
@@ -195,7 +195,7 @@ Japanese source culture: Otaku and fujoshi culture (Comiket, doujinshi, voice-ac
 **Shifts across the series.** Vols. 1-4: the makeover, the four suitors, Shima, the Valentine's weight regain. Vols. 5-9: Kazuma, the hot-spring trip, confessions. Vols. 10-12: Takeru and the abduction. Vols. 13-14: Kae dates Mutsumi, chooses him over her devotion to Shion, and the series closes with them married after a time skip (fan wiki; to verify).
 
 **Discussion questions.**
-1. Why did the boys only notice Kae after she lost weight? Which of them changed their minds about why they liked her?
+1. Why did most of the boys only notice Kae after she lost weight? Which of them changed their minds about why they liked her?
 2. Kae stopped eating because she was sad. What would you say to a friend who did that?
 3. Is it fair that Kae imagines her classmates as couples without asking them? Where is the line between a hobby and treating people as characters?
 4. What should happen when a teacher flirts with students, as Kazuma does?

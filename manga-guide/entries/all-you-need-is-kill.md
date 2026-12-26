@@ -113,7 +113,7 @@ Perseverance wins and the war turns, but the cost falls on the two people who ca
 ## Message delivery
 - Style: Woven in
 - Preachiness: 3
-- Opposing views: Mixed
+- Opposing views: None shown
 - Evidence: No reviewer found calls it preachy; Manga Bookshelf says the manga favors "spectacle, action, and battles" over the novel's commentary.
 - Note: The story argues for perseverance and sacrifice through events rather than speeches, but the enemy is a faceless force, so no rival worldview gets a hearing.
 

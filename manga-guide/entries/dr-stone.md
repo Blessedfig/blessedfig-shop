@@ -53,7 +53,7 @@ Hope source: K — the story's way through is knowledge and discovery: science, 
 | Gender and identity (incl. LGBTQ) | Incidental | Strong women (Kohaku the fighter; Yuzuriha the craftsperson; Suika the child hero of the time-skip) but few women among the inventors (Common Sense Media). AniList tags Senku as asexual (40%); no LGBTQ storylines found. |
 | Politics and social issues | Central | How to rebuild society: equality of rescue versus selective survival, free trade versus tyranny, science shared versus science hoarded. |
 
-**Virtues shown:** curiosity, patience, hard work, honesty about failure, cooperation, mercy to enemies (Tsukasa, Hyoga and Xeno are pardoned or reformed), gratitude to a father and to ancestors, courage (Ginro, Chrome, Suika), and generosity in sharing knowledge.
+**Virtues shown:** curiosity, patience, hard work, honesty about failure, cooperation, mercy to defeated enemies (Tsukasa, Hyoga and Xeno), though Tsukasa and Hyoga still await trial (ch. 232), gratitude to a father and to ancestors, courage (Ginro, Chrome, Suika), and generosity in sharing knowledge.
 
 ## Family frames
 
@@ -187,7 +187,7 @@ Dominant lenses: Secular humanism, Naturalism, Pragmatism; Might makes right and
 
 | Dimension | Position | Evidence |
 |---|---|---|
-| Dignity vs honor | 3 | Senku answers insults with sarcasm, not vendetta; enemies are pardoned (Tsukasa, Hyoga, Xeno). Worth comes from what you contribute. |
+| Dignity vs honor | 3 | Senku answers insults with sarcasm, not vendetta; defeated enemies are shown mercy (Tsukasa, Hyoga, Xeno), though Tsukasa and Hyoga still await trial (ch. 232). Worth comes from what you contribute. |
 | Order vs freedom | 6 | The Kingdom of Science runs on voluntary cooperation and trade; Ibara's rule-bound tyranny (no new inventions, no leaving the island) is the counter-example (ch. 101-138). |
 | Civic vs kin | 4 | Kin love drives key characters (Byakuya and Senku, Tsukasa and Mirai), but the goal is reviving all of humanity, strangers and enemies included. |
 | Equality vs hierarchy | 4 | Senku leads and the village has a chief, but rank is earned by skill; elitism (Hyoga, Xeno) is defeated. |

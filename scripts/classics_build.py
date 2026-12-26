@@ -52,6 +52,9 @@ if _opt('--out'):
 CG.mkdir(exist_ok=True)
 CACHE = ROOT / 'scripts' / 'classics' / 'olcache.json'
 OFFLINE = '--offline' in sys.argv
+# The youngest readers each title is made for, apart from how mature its content is: {slug: band}. A title with no line
+# (poems, speeches) goes by its content alone. The rule is section 4 of scripts/codebook/age-rule.md.
+WRITTEN_FOR = json.loads((ROOT / 'scripts' / 'ages' / 'written_for.json').read_text(encoding='utf-8'))
 # Pictures for titles Open Library has no cover for (films, carols...): {slug: {url, credit, page}}. Deleting a line
 # takes that picture off the site at the next build.
 PICTURES = json.loads((ROOT / _opt('--pictures')).read_text(encoding='utf-8')) if _opt('--pictures') else {}
@@ -116,8 +119,22 @@ CREATOR_ROLE = {'film': 'Director', 'tv': 'Director', 'episode': 'Director', 'so
                 'stage': 'Creator', 'game': 'Developer'}
 
 
+def same_title(ours, theirs):
+    """The same title, give or take a leading article or a subtitle. A translated title needs an olkey."""
+
+    def words(x):
+        x = ' '.join(re.sub(r'[^\w ]', ' ', _norm(re.sub(r'[-\u2013\u2014]', ' ', x))).split())
+        return re.sub(r'^(the|a|an) ', '', x)
+
+    main = re.split(r'[:;(]', theirs)[0]
+    return bool(words(ours)) and words(ours) in (words(theirs), words(main))
+
+
 def ol_lookup(e, cache):
-    """Best Open Library work for the book: the most-logged result whose author or title matches (olkey pins one)."""
+    """Best Open Library work for the book: the most-logged result with its author and title (olkey pins one).
+
+    A cached {'none': why} means someone looked and found no record, so the page shows no cover and no link.
+    """
     k = e['slug']
     if cache.get(k):
         return cache[k]
@@ -141,18 +158,15 @@ def ol_lookup(e, cache):
             pick = None
             if e.get('olkey'):
                 pick = next((d for d in docs if d.get('key') == e['olkey']), None)
-            if not pick:
+            else:  # the author alone is not enough: that once gave Twelfth Night the record for another Shakespeare play
                 pick = next(
                     (
                         d
                         for d in docs
-                        if surname in _norm(' '.join(d.get('author_name', [])))
-                        and _norm(title).split()[-1] in _norm(d.get('title', ''))
+                        if surname in _norm(' '.join(d.get('author_name', []))) and same_title(title, d.get('title', ''))
                     ),
                     None,
                 )
-            if not pick:
-                pick = next((d for d in docs if surname in _norm(' '.join(d.get('author_name', [])))), None)
             if not pick and 'title=' not in url:
                 url = 'https://openlibrary.org/search.json?' + urllib.parse.urlencode(
                     {k2: v for k2, v in q.items() if k2 != 'q'} | {'title': title, 'author': author}
@@ -387,11 +401,13 @@ def main():
                 'actions': e.get('actions') or TURNS.get(e['slug'], {}).get('actions'),
                 'entry': entry,
                 'lang': e.get('lang'),
-                # for a poem or speech, Open Library counts the pages of the book it was printed in
-                'pages': e.get('pages') or (None if e['_kind'] == 'short' else ol.get('number_of_pages_median')),
+                # for a poem or speech, Open Library counts the pages of the book it was printed in;
+                # an entry's own `pages` wins, and null hides the count
+                'pages': e['pages'] if 'pages' in e else None if e['_kind'] == 'short' else ol.get('number_of_pages_median'),
                 'ol': ol.get('key'),
                 'wiki': next((s for s in e.get('sources', []) if 'wikipedia.org' in s), None),
                 'grades': GRADES.get(e['slug']),
+                'written_for': WRITTEN_FOR.get(e['slug']),
                 **({'picture': [picture['credit'], picture['page']]} if picture else {}),
                 'kind': e.get('kind') or e['_kind'],
             }

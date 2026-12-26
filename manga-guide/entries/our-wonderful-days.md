@@ -135,7 +135,6 @@ Dominant lenses: Communitarianism, Expressive individualism (both my own framing
 |---|---|---|---|---|
 | Communitarianism | 4 | Affirmed | B | A small friend group and a shared household (Nanaya and Minori, vol. 2) as the source of a good life; the newcomer is welcomed in (MyAnimeList review). My own framing. |
 | Expressive individualism | 3 | Explored | B | Feelings, including same-sex crushes, are followed quietly and without shame (Okazu vol. 1). My own framing. |
-| Progressivism | 2 | Affirmed | B | Same-sex attraction shown as ordinary; never argued. |
 | Secular humanism | 1 | Explored | B | Meaning in everyday human life, with no religious frame; incidental. |
 | Christian, Jewish, Islamic, Hindu ideas, Buddhist ideas, Taoist ideas, Pantheist/New Age, Pagan/occult, Moralistic therapeutic deism, Naturalism, Classical virtue ethics, Stoicism, Utilitarianism, Critical theory, Marxism, Feminism, Postmodernism, Environmentalism, Existentialism, Absurdism, Nihilism, Anti-natalism, Hedonism, Consumerism, Might makes right, Traditionalism, Libertarianism, Liberalism, Anarchism, Collectivism/authoritarianism, Transhumanism, Pragmatism, Confucian ethics, Bushido / honor code, Patriotism / nationalism, Pacifism / nonviolence, Duty ethics (deontology) | 0 | Not present | none | No meaningful evidence found. |
 

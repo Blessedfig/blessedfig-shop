@@ -136,13 +136,12 @@ No one loses: the leads grow closer, friends help, and there are no villains in 
 
 ## Worldview lenses
 
-Dominant lenses: Expressive individualism (honest love), Classical virtue ethics (care and patience), Progressivism (same-sex romance as ordinary).
+Dominant lenses: Expressive individualism (honest love), Classical virtue ethics (care and patience).
 
 | Lens | Strength (0 to 10) | Stance | Closeness (S to F) | Evidence |
 |---|---|---|---|---|
 | Expressive individualism | 4 | Affirmed | B | Kagiura declares his love openly and plans to marry Hirano (v1); his feelings are treated as his to act on. |
 | Classical virtue ethics | 3 | Affirmed | A | Hirano's daily care and patience; Kagiura's growth toward independence (v4). My own framing. |
-| Progressivism | 3 | Affirmed | B | A same-sex romance treated as ordinary; possible aromantic or asexual themes (AniList spoiler tags, to verify). |
 | Communitarianism | 2 | Affirmed | B | Dorm life and friends (Niibashi, Ichinose, the dorm-cleaning bonus, v5). |
 | Christian, Jewish, Islamic, Hindu ideas, Buddhist ideas, Taoist ideas, Pantheist/New Age, Pagan/occult, Feel-good faith, Secular humanism, Naturalism, Stoicism, Utilitarianism, Duty ethics, Critical theory, Marxism, Feminism, Postmodernism, Environmentalism, Existentialism, Absurdism, Nihilism, Anti-natalism, Hedonism, Consumerism, Strength rules, Traditionalism, Libertarianism, Liberalism (rights and consent), Anarchism, Authoritarianism, Patriotism / nationalism, Transhumanism, Pragmatism, Confucian ethics, Pacifism / nonviolence, Bushido / honor code | 0 | Not present | none | No meaningful evidence found. |
 
