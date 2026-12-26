@@ -307,9 +307,8 @@
     {
       "topic": "racism",
       "amount": 2,
-      "note": "One story is a romance between a mermaid and a human in a world where the two peoples hate each other. In other stories, crowds who mock or fear someone different are shown as cruel",
-      "src": "https://www.animenewsnetwork.com/review/tatsuki-fujimoto-before-chainsaw-man/22-26/gn/.194817",
-      "side": "against"
+      "note": "One story is a romance between a mermaid and a human in a world where their two peoples hate each other. In another, a young man looks after his demon sister, whom the world hates because of a prophecy",
+      "src": "https://www.animenewsnetwork.com/review/tatsuki-fujimoto-before-chainsaw-man/22-26/gn/.194817"
     }
   ],
   "58825": [
@@ -640,13 +639,15 @@
     {
       "topic": "war",
       "amount": 2,
-      "note": "Mynoghra is attacked by the Holy Kingdom of Qualia and by the Demon Lord's army. Later its ruler Takuto turns toward conquest"
+      "note": "In the anime version, Mynoghra is attacked by knights of the Holy Kingdom of Qualia and by the Demon Lord's army. Later its ruler Takuto decides to take over the world",
+      "src": "https://en.wikipedia.org/wiki/Apocalypse_Bringer_Mynoghra"
     },
     {
       "topic": "adoption",
       "amount": 2,
       "side": "for",
-      "note": "Mynoghra takes in the orphaned twins Caria and Maria, and Isla mothers them. Her death drives them to revenge until they turn back"
+      "note": "Mynoghra takes in the orphaned twins Caria and Maria, and Isla becomes their adoptive mother. Her death drives them to revenge, and in the anime version they are stopped and calm down",
+      "src": "https://en.wikipedia.org/wiki/Apocalypse_Bringer_Mynoghra"
     }
   ],
   "119493": [
@@ -1563,7 +1564,7 @@
     {
       "topic": "faith",
       "amount": 2,
-      "note": "A cult whose founder murdered members of the Blue Moon Church sends monsters against a village, while the church's Father Steyl has a holy vision and gives Yuji a relic",
+      "note": "In the anime version, a cult whose founder murdered members of the Blue Moon Church is behind a monster attack on a village, and the church's Father Steyl has a holy vision and gives Yuji a relic",
       "src": "https://en.wikipedia.org/wiki/My_Isekai_Life",
       "faiths": [
         "other"
@@ -2648,6 +2649,12 @@
       "amount": 2,
       "note": "The adult Hiroshi is hungover when the story opens, and one of his daughters has noticed that he is an alcoholic",
       "src": "https://www.ebsco.com/research-starters/literature-and-writing/distant-neighborhood"
+    },
+    {
+      "topic": "children",
+      "amount": 1,
+      "note": "Hiroshi's father had planned to leave his home district, but when Kazue became pregnant he married her and opened a tailor shop",
+      "src": "https://www.ebsco.com/research-starters/literature-and-writing/distant-neighborhood"
     }
   ],
   "101793": [
@@ -2801,6 +2808,30 @@
       "side": "against"
     }
   ],
+  "110439": [
+    {
+      "topic": "lgbtq",
+      "amount": 3,
+      "side": "for",
+      "note": "Hiroki, a high schooler with a crush on a male classmate, hides that he is gay, while his mother, who already knows, waits for him to tell her",
+      "src": "https://en.wikipedia.org/wiki/I_Think_Our_Son_Is_Gay",
+      "why": {
+        "text": "Tomoko accepts her son and will not reveal what she knows, because she wants him to say it himself. His father's outdated remarks are shown hurting Hiroki. In the last volume the father makes an effort to break out of his narrow way of thinking.",
+        "src": [
+          "https://en.wikipedia.org/wiki/I_Think_Our_Son_Is_Gay",
+          "https://www.brokenfrontier.com/?p=119875"
+        ]
+      },
+      "other": {
+        "text": "We found no critic who rejects the story's view. One admiring reviewer does not know why Tomoko has not told her husband. Another says the book \"isn't deep\" and does not seem written to make a point. The father is also shown as a man who loves his sons and does not mean to hurt them.",
+        "src": [
+          "https://www.animenewsnetwork.com/review/i-think-our-son-is-gay/volume-1/.172751",
+          "https://www.animenewsnetwork.com/feature/2021-06-03/the-spring-2021-manga-guide/i-think-our-son-is-gay/.173132",
+          "https://en.wikipedia.org/wiki/I_Think_Our_Son_Is_Gay"
+        ]
+      }
+    }
+  ],
   "30128": [
     {
       "topic": "parent",
@@ -2813,6 +2844,12 @@
       "amount": 1,
       "note": "Chris was raised by relatives after his mother's death before he came to stay with his brother Leon",
       "src": "https://en.wikipedia.org/wiki/Pet_Shop_of_Horrors"
+    },
+    {
+      "topic": "drink",
+      "amount": 1,
+      "note": "One character becomes a delinquent and a drug addict",
+      "src": "https://tvtropes.org/pmwiki/pmwiki.php/Manga/PetshopOfHorrors"
     }
   ],
   "81233": [
@@ -2837,6 +2874,23 @@
       "note": "Prince Arslan learns that he is adopted and must decide whether blood or service makes a king"
     }
   ],
+  "145675": [
+    {
+      "topic": "faith",
+      "amount": 2,
+      "note": "In the anime version, a bishop of the Church of Sphene, the state religion, secretly backs criminals while trying to recreate a miracle that raises the dead",
+      "src": "https://en.wikipedia.org/wiki/From_Old_Country_Bumpkin_to_Master_Swordsman",
+      "faiths": [
+        "other"
+      ]
+    },
+    {
+      "topic": "adoption",
+      "amount": 1,
+      "note": "Beryl adopts Mewi, a former pickpocket who had been told that stolen money could bring back her dead sister",
+      "src": "https://en.wikipedia.org/wiki/From_Old_Country_Bumpkin_to_Master_Swordsman"
+    }
+  ],
   "103270": [
     {
       "topic": "adoption",
@@ -2850,6 +2904,12 @@
       "note": "Yutaka and Minoru, two men of about the same age, grow closer over shared meals in a story that placed third at Japan's BL Awards",
       "src": "https://en.wikipedia.org/wiki/Our_Dining_Table",
       "side": "for"
+    },
+    {
+      "topic": "parent",
+      "amount": 1,
+      "note": "Minoru thanks Yutaka for coming into his family's home and helping them move forward from his mother's death",
+      "src": "https://www.comicsbeat.com/review-our-dining-table/"
     }
   ],
   "30320": [
@@ -3005,6 +3065,12 @@
       "note": "A group plots to kill every vampire and make a society for humans only, though most vampires live peaceful lives",
       "src": "https://www.fandompost.com/2016/09/15/devils-line-volume-01-02-manga-review/",
       "side": "against"
+    },
+    {
+      "topic": "lgbtq",
+      "amount": 1,
+      "note": "The cast includes gay and lesbian couples and asexual couples",
+      "src": "https://boyslovelibrary.com/reviews/manga-review-devils-line-by-ryo-hanada"
     }
   ],
   "130837": [
@@ -3105,6 +3171,14 @@
       "amount": 1,
       "note": "After a prince is born in the demon kingdom, the mermaid Plattie, who lives with Kidan, sets her heart on having a child and becomes pregnant",
       "src": "https://penguinrandomhouse.com/series/SO9/lets-buy-the-land-and-cultivate-it-in-a-different-world-manga"
+    }
+  ],
+  "101437": [
+    {
+      "topic": "adoption",
+      "amount": 1,
+      "note": "In the anime version, villains whom Akira's side faces were raised in a cruel orphanage",
+      "src": "https://www.animenewsnetwork.com/review/battle-game-in-5-seconds/episode-11/.177494"
     }
   ],
   "123181": [
@@ -3253,6 +3327,12 @@
       "amount": 2,
       "note": "Subaru loves Seishiro, the man who killed his sister, and kills him in their duel in volume 16. Two mothers in the story also loved each other",
       "src": "https://en.wikipedia.org/wiki/X_(manga)"
+    },
+    {
+      "topic": "adoption",
+      "amount": 1,
+      "note": "Arashi is a foundling raised by Shinto priests, and Sorata was taken from his mother when young and raised by monks",
+      "src": "https://en.wikipedia.org/wiki/List_of_X_characters"
     }
   ],
   "35627": [
@@ -3779,6 +3859,43 @@
       "amount": 1,
       "note": "Ai Fa's father has died, which leaves her the only living member of her clan and its hunter",
       "src": "https://www.animenewsnetwork.com/review/cooking-with-wild-game/novel-1/.143819"
+    },
+    {
+      "topic": "racism",
+      "amount": 1,
+      "note": "In the light novel version, city dwellers look down on the people of Forest's Edge for hunting giba",
+      "src": "https://tvtropes.org/pmwiki/pmwiki.php/Literature/CookingWithWildGame"
+    },
+    {
+      "topic": "war",
+      "amount": 1,
+      "note": "In the light novel version, soldiers from an unknown country once drove a people out and burned their forest to the ground",
+      "src": "https://tvtropes.org/pmwiki/pmwiki.php/Literature/CookingWithWildGame"
+    }
+  ],
+  "31363": [
+    {
+      "topic": "lgbtq",
+      "amount": 3,
+      "side": "for",
+      "note": "Fumi, a high school girl who falls in love with girls, comes out to her childhood friend Akira, and in time the two of them become a couple",
+      "src": "https://en.wikipedia.org/wiki/Sweet_Blue_Flowers",
+      "why": {
+        "text": "Fumi tells Akira that she is dating an older girl, and Akira tries to support her. Later Fumi comes out to other friends and to a grandmother. Fumi and Akira become a couple and break up, and by the end Akira wants to be with her again.",
+        "src": [
+          "https://en.wikipedia.org/wiki/Sweet_Blue_Flowers",
+          "https://okazu.yuricon.com/2018/04/11/yuri-manga-sweet-blue-flowers-volume-3-english",
+          "https://okazu.yuricon.com/?p=17372",
+          "https://frankhecker.com/that-type-of-girl/book/text/06-02-its-complicated.html"
+        ]
+      },
+      "other": {
+        "text": "Erica Friedman, who reviewed the series and rated the last volume highly, did not think Akira and Fumi were a good couple and wished they had stayed broken up. She objects to Akira making her choice because of what someone else wants. A reader who replied to her doubted that Akira ever feels more than close friendship.",
+        "src": [
+          "https://okazu.yuricon.com/?p=17372",
+          "https://okazu.yuricon.com/2018/04/11/yuri-manga-sweet-blue-flowers-volume-3-english"
+        ]
+      }
     }
   ],
   "46144": [
