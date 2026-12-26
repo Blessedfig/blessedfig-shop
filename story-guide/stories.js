@@ -339,12 +339,14 @@
     partly: 'It gets partway there',
     against: 'It ends up saying something else',
   };
-  const at = x => (x.at && x.at.length ? ` <small class="checked">${esc(x.at.join('; '))}</small>` : '');
+  const at = x =>
+    (x.at && x.at.length ? ` <small class="checked">${esc(x.at.join('; '))}</small>` : '') +
+    (x.src ? ` <small class="checked">Checked against ${srcLinks(x.src)}</small>` : '');
   function aims(s) {
     const { aim, bookAim } = s;
     if (!aim && !bookAim) return '';
     return `<section class="verdict readings aims"><p class="eyebrow">What it says it is for</p>
-        <dl>${aim ? `<div><dt>${esc(aim.who)}, in this story</dt><dd>${esc(aim.text)}${at(aim)}</dd></div>` : ''}${aim && aim.result ? `<div><dt>${RESULT[aim.result]}</dt><dd>${esc(aim.result_text)}</dd></div>` : ''}${bookAim ? `<div><dt>The whole book</dt><dd>${esc(bookAim.text)}${at(bookAim)}</dd></div>` : ''}</dl></section>`;
+        <dl>${aim ? `<div><dt>${esc(aim.who)}${aim.src ? '' : ', in this story'}</dt><dd>${esc(aim.text)}${at(aim)}</dd></div>` : ''}${aim && aim.result ? `<div><dt>${RESULT[aim.result]}</dt><dd>${esc(aim.result_text)}</dd></div>` : ''}${bookAim ? `<div><dt>The whole book or collection</dt><dd>${esc(bookAim.text)}${at(bookAim)}</dd></div>` : ''}</dl></section>`;
   }
 
   window.viewSeries = function (s) {
