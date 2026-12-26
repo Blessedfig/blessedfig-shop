@@ -81,7 +81,7 @@
   "turns": [],
   "readings": [
    {
-    "who": "Many parents and teachers",
+    "who": "Some parents and teachers",
     "text": "It is a simple lesson about doing your part. Children like to join in with the lines that repeat."
    },
    {
@@ -236,8 +236,8 @@
   "turns": [],
   "readings": [
    {
-    "who": "Many parents and teachers",
-    "text": "A funny chase with a rhyme to shout together. It is often used to talk about bragging, and about strangers who seem kind."
+    "who": "Some parents and teachers",
+    "text": "A funny chase with a rhyme to shout together. It can start a talk about bragging, and about strangers who seem kind."
    },
    {
     "who": "People who study folktales",
@@ -245,7 +245,7 @@
    },
    {
     "who": "Parents of small children",
-    "text": "Some find the ending sad or a little cruel, since the main character is eaten. Others say children laugh because he is a cookie. Some newer picture books let him get away."
+    "text": "Some find the ending sad or a little cruel, since the main character is eaten. Others say children laugh because he is a cookie. In some newer picture books he gets away."
    }
   ],
   "content": [
@@ -397,8 +397,8 @@
   "turns": [],
   "readings": [
    {
-    "who": "Many parents and teachers",
-    "text": "It is told to teach children to stop and help. It also gives a playful reason why weathercocks stand on roofs and turn with the wind."
+    "who": "Some parents and teachers",
+    "text": "It teaches children to stop and help. It also gives a playful reason why a weathercock stands on a steeple and turns with the wind."
    },
    {
     "who": "People who study folktales",
@@ -406,7 +406,10 @@
    },
    {
     "who": "Readers thinking about disability",
-    "text": "The chick is born with half a body, and the story calls him odd because of it. It punishes him for being unkind, not for how he was born. Families may still want to say that out loud."
+    "text": "The chick is born with half a body, and the story calls him odd because of it. It punishes him for being unkind, not for how he was born. Families may still want to say that out loud.",
+    "at": [
+     "The Little Half-chick"
+    ]
    }
   ],
   "content": [
@@ -556,8 +559,8 @@
   ],
   "readings": [
    {
-    "who": "Many parents and teachers",
-    "text": "One of the best-known stories about lying. The saying \"to cry wolf\" comes from it."
+    "who": "Some parents and teachers",
+    "text": "It is a story about lying, and this telling says so at the end. The saying \"to cry wolf\" comes from it."
    },
    {
     "who": "Older and newer versions",
@@ -721,8 +724,8 @@
   ],
   "readings": [
    {
-    "who": "Many parents and teachers",
-    "text": "It is told to teach being content with what you have, and that riches can come with worry."
+    "who": "Some parents and teachers",
+    "text": "It teaches being content with what you have, and that riches can come with worry."
    },
    {
     "who": "Older versions",
@@ -730,7 +733,10 @@
    },
    {
     "who": "City people and others",
-    "text": "Some answer that the story isn't fair to the city. The City Mouse is used to the risks and finds them worth it, and the story never says that he is unhappy."
+    "text": "Some answer that the story isn't fair to the city. The City Mouse seems used to the risks, and the story never says that he is unhappy.",
+    "at": [
+     "The Country Mouse and the City Mouse"
+    ]
    }
   ],
   "content": [
@@ -889,7 +895,7 @@
   ],
   "readings": [
    {
-    "who": "Many parents and teachers",
+    "who": "Some parents and teachers",
     "text": "It teaches children to rely on themselves. It also shows a parent who stays calm when her children are scared."
    },
    {
@@ -898,7 +904,7 @@
    },
    {
     "who": "Readers who value helping each other",
-    "text": "Some answer that farm neighbors often did bring in the harvest together, so the story shows only one side of asking for help."
+    "text": "Some answer that neighbors can and do bring in a harvest together, so the story shows only one side of asking for help."
    }
   ],
   "content": [
@@ -1045,12 +1051,12 @@
   "turns": [],
   "readings": [
    {
-    "who": "Many parents and teachers",
-    "text": "Gentle persuasion works better than force. Many printed versions add that moral at the end, but this one leaves it out."
+    "who": "Some parents and teachers",
+    "text": "Gentle persuasion can work better than force. This telling leaves the lesson for the reader to find."
    },
    {
     "who": "Older versions",
-    "text": "It is one of the fables linked with Aesop. In the Greek the Wind is Boreas, the north wind, and many English versions call it \"The North Wind and the Sun.\""
+    "text": "It is one of the fables linked with Aesop. In the Greek the Wind is Boreas, the north wind, and it is often called \"The North Wind and the Sun\" in English."
    },
    {
     "who": "Readers who look closer",
@@ -1196,16 +1202,20 @@
   "turns": [],
   "readings": [
    {
-    "who": "Many parents and teachers",
-    "text": "A small creature saves herself by being clever. The bad ones are caught in their own plan, as in many old tales."
+    "who": "Some parents and teachers",
+    "text": "A small creature saves herself by being clever, and the bad ones are caught in their own plan."
    },
    {
     "who": "On the Irish accent",
-    "text": "Comic Irish speech was common in English and American books and stage shows of the 1800s, often to make Irish people look foolish. Some readers find this poem warm and fun to read aloud, and others hear it as mockery. The poem doesn't say anything bad about Irish people."
+    "text": "Comic Irish speech was common in English and American stage shows of the 1800s, often to make Irish people look foolish. Some readers find this poem warm and fun to read aloud, and others hear it as mockery. The poem doesn't say anything bad about Irish people."
    },
    {
     "who": "Another telling",
-    "text": "The same book also tells this tale in plain English prose, under the title \"Another Little Red Hen.\" Families who don't want the accent can read that one."
+    "text": "The same book also tells this tale in plain English prose, under the title \"Another Little Red Hen.\" Families who don't want the accent can read that one.",
+    "at": [
+     "The Story of the Little Rid Hin",
+     "Another Little Red Hen"
+    ]
    }
   ],
   "content": [
@@ -1408,10 +1418,10 @@
   "readings": [
    {
     "who": "Readers of old Indian tales",
-    "text": "The Panchatantra, a famous Indian collection of animal stories, has a very similar tale. There a small hare tricks a lion into a well in the same way."
+    "text": "The Panchatantra, an old Indian collection of animal stories, has a very similar tale. There a small hare tricks a lion into a well in the same way."
    },
    {
-    "who": "Many parents and teachers",
+    "who": "Some parents and teachers",
     "text": "A story that lets small children enjoy seeing someone little beat someone big and cruel."
    },
    {
@@ -1557,7 +1567,10 @@
   "readings": [
    {
     "who": "Storytellers",
-    "text": "The Jackal's false thanks and his habit of talking to himself come back again and again, so children can join in and guess the trick."
+    "text": "The Jackal's false thanks and his habit of talking to himself come back again and again, so children can join in and guess the trick.",
+    "at": [
+     "The Little Jackal and the Alligator"
+    ]
    },
    {
     "who": "Readers who know India",
@@ -1721,8 +1734,11 @@
   ],
   "readings": [
    {
-    "who": "Many tellers",
-    "text": "A plain lesson about treating others as you want to be treated. The Camel's answer copies the Jackal's almost word for word."
+    "who": "Some tellers",
+    "text": "A plain lesson about treating others as you want to be treated. The Camel's answer copies the Jackal's almost word for word.",
+    "at": [
+     "The Little Jackal and the Camel"
+    ]
    },
    {
     "who": "Readers who object",
@@ -1734,7 +1750,13 @@
    },
    {
     "who": "Beside the other Jackal stories",
-    "text": "The teller says at the start that even the clever little Jackal must someday meet someone more clever. In this book's other Jackal stories he wins."
+    "text": "The teller says at the start that even the clever little Jackal must someday meet someone more clever. In this book's other Jackal stories he wins.",
+    "at": [
+     "The Little Jackal and the Camel",
+     "The Little Jackals and the Lion",
+     "The Little Jackal and the Alligator",
+     "The Brahmin, the Tiger, and the Jackal"
+    ]
    }
   ],
   "sources": [
@@ -1898,19 +1920,22 @@
   "readings": [
    {
     "who": "Folklore readers",
-    "text": "This is one of the best-known Indian folktales in English, and the judges change from one telling to the next. A widely read version has only a tree, a buffalo and the road before the jackal."
+    "text": "This Indian folktale has been told in English more than once, and the judges change from one telling to the next. The version printed by Joseph Jacobs has only a tree, a buffalo and the road before the jackal."
    },
    {
     "who": "About the word Brahmin",
     "text": "The teller explains it as a kind of good and gentle man. In Hindu society it is the name of the class traditionally linked with priests and teachers, and by tradition a person is born into it."
    },
    {
-    "who": "Many teachers",
+    "who": "Some teachers",
     "text": "A lesson in not trusting every promise, and in asking questions until the truth of a thing shows."
    },
    {
     "who": "Other readers",
-    "text": "Notice how strong the judges' case is. They see the story as being about human ingratitude as much as the Tiger's."
+    "text": "Notice how strong the judges' case is. They see the story as being about human ingratitude as much as the Tiger's.",
+    "at": [
+     "The Brahmin, the Tiger, and the Jackal"
+    ]
    }
   ],
   "sources": [
@@ -2064,7 +2089,7 @@
    },
    {
     "who": "Some parents",
-    "text": "Add a word of their own to the lesson: there are times when a child should speak up."
+    "text": "They add a word of their own to the lesson: there are times when a child should speak up."
    }
   ],
   "sources": [
@@ -2215,7 +2240,7 @@
   "readings": [
    {
     "who": "Folklore readers",
-    "text": "A chain story, where each link leads back to the next. Such tales are told in many countries, often with a judge at the end."
+    "text": "A chain story, where each link leads back to the next. Such tales are told in many countries, and some of them have a judge."
    },
    {
     "who": "In Malay stories",
@@ -2223,11 +2248,17 @@
    },
    {
     "who": "Muslims, Christians and Jews",
-    "text": "All know Solomon as a wise king. The Quran says that he was taught the speech of birds, which fits his place here as judge of the animals. This court case isn't in the Bible or the Quran."
+    "text": "In all three faiths Solomon is a wise king. The Quran says that he was taught the speech of birds, which fits his place here as judge of the animals. This court case isn't in the Bible or the Quran.",
+    "at": [
+     "Who Killed the Otter's Babies?",
+     "1 Kings 4:29-34",
+     "Quran 27:15-17",
+     "Quran 21:78-79"
+    ]
    },
    {
     "who": "Readers who disagree with the verdict",
-    "text": "Say that the Mouse-deer broke his promise and should answer for it, and that an otter must eat. Others say that the story is about seeing your own part in a wrong."
+    "text": "They say that the Mouse-deer broke his promise and should answer for it, and that an otter must eat. Others say that the story is about seeing your own part in a wrong."
    }
   ],
   "sources": [
@@ -2391,12 +2422,12 @@
     "text": "The same tug of war is told in Africa, often with a tortoise or a hare tricking an elephant and a hippopotamus. Enslaved Africans brought such stories to America, where many are told about Brother Rabbit."
    },
    {
-    "who": "Many African American readers",
+    "who": "Some African American readers",
     "text": "Rabbit stories were a way for people without power to laugh at the powerful and to teach children to think fast."
    },
    {
     "who": "Some parents",
-    "text": "Point out that the Rabbit lies and is never caught. Others say that this is how trickster tales work, and that children understand the game."
+    "text": "They point out that the Rabbit lies and is never caught. Others say that this is how trickster tales work, and that children understand the game."
    }
   ],
   "sources": [
@@ -2542,15 +2573,15 @@
   "readings": [
    {
     "who": "Folklore readers",
-    "text": "The joke is old and found in many places. In the English tale Lazy Jack, a boy also uses each piece of advice on the wrong thing, and it ends with him making a rich man's daughter laugh."
+    "text": "The joke is told in other places too. In the English tale Lazy Jack, a boy also uses each piece of advice on the wrong thing, and it ends with him making a rich man's daughter laugh."
    },
    {
-    "who": "Many Black readers, librarians and teachers",
-    "text": "Object to the story, because the dialect and the foolish boy repeat a picture of Black people that was used to mock them. Some later picture books made it worse with cartoonish drawings."
+    "who": "Black readers, librarians and teachers who object",
+    "text": "They say that the dialect and the foolish boy repeat a picture of Black people that was used to mock them. Some later picture books made it worse with cartoonish drawings."
    },
    {
     "who": "Readers who still tell it",
-    "text": "Say that the joke is about any child who takes words too literally. Some tell it in plain speech, or choose a version from another country."
+    "text": "They say that the joke is about any child who takes words too literally. Some tell it in plain speech, or choose a version from another country."
    }
   ],
   "sources": [
@@ -2701,7 +2732,7 @@
   "readings": [
    {
     "who": "Readers of Aesop",
-    "text": "This is one of the Greek fables linked with the name of Aesop, often called The Frogs Who Desired a King. Many versions have only two kings, the log and then a stork or a water snake, and leave out the harmless eel."
+    "text": "This is one of the Greek fables linked with the name of Aesop, often called The Frogs Who Desired a King. Other versions have only two kings, the log and then a stork or a water snake, and leave out the harmless eel."
    },
    {
     "who": "Readers who think about politics",
@@ -2855,7 +2886,7 @@
   "readings": [
    {
     "who": "Readers of the Grimms",
-    "text": "This is one of the German tales the Brothers Grimm made famous. In theirs the elves sing, once dressed, that they are too fine to be cobblers any longer. This telling leaves the song out, so the elves go without giving a reason."
+    "text": "This is one of the German tales printed by the Brothers Grimm. In theirs the elves sing, once dressed, that they are too fine to be cobblers any longer. This telling leaves the song out, so the elves go without giving a reason."
    },
    {
     "who": "People who study folktales",
@@ -2863,7 +2894,10 @@
    },
    {
     "who": "Some families of faith",
-    "text": "Like that the shoemaker prays and trusts before help comes. The story itself never says that the elves were sent as an answer to his prayer."
+    "text": "They like that the shoemaker prays and trusts before help comes. The story itself never says that the elves were sent as an answer to his prayer.",
+    "at": [
+     "The Elves and the Shoemaker"
+    ]
    }
   ],
   "sources": [
@@ -3047,15 +3081,18 @@
   "readings": [
    {
     "who": "Readers of French fairy tales",
-    "text": "The tale comes from Jeanne-Marie Leprince de Beaumont, who also wrote the best-known short version of Beauty and the Beast. In both, a prince in an animal's shape is freed by love."
+    "text": "The tale comes from Jeanne-Marie Leprince de Beaumont, who also wrote a well-known short version of Beauty and the Beast. In both, a prince in an animal's shape is freed by love."
    },
    {
-    "who": "Many parents and teachers",
-    "text": "Like that his first steps back from being a monster each follow a kind act, and that the fairy says at the start that she can't do it for him."
+    "who": "Some parents and teachers",
+    "text": "They like that his first steps back from being a monster each follow a kind act, and that the fairy says at the start that she can't do it for him.",
+    "at": [
+     "Prince Cherry"
+    ]
    },
    {
     "who": "Some readers today",
-    "text": "Point out that Zelia marries the man who jailed her, and that she gives her love to a dove without knowing who he is. Others answer that he has truly changed, and that the fairy waited for that."
+    "text": "They point out that Zelia marries the man who jailed her, and that she gives her love to a dove without knowing who he is. Others answer that he has truly changed, and that the fairy waited for that."
    }
   ],
   "sources": [
@@ -3220,7 +3257,7 @@
    },
    {
     "who": "People who study folktales",
-    "text": "The trick with the hidden bag is found in many places. In the English tale of Jack the Giant Killer it is done with pudding, and in a Norwegian tale a boy does it to a troll in an eating match."
+    "text": "The trick with the hidden bag is told in other places too. In the English tale of Jack the Giant Killer it is done with pudding, and in a Norwegian tale a boy does it to a troll in an eating match."
    },
    {
     "who": "Parents and teachers",
@@ -3376,8 +3413,8 @@
   "turns": [],
   "readings": [
    {
-    "who": "Many parents and teachers",
-    "text": "Use it to talk about getting started and keeping on. The walker gets no magic help on the road, and he is the one who arrives."
+    "who": "Some parents and teachers",
+    "text": "They use it to talk about getting started and keeping on. The walker gets no magic help on the road, and he is the one who arrives."
    },
    {
     "who": "Readers of old pictures",
@@ -3385,7 +3422,7 @@
    },
    {
     "who": "Readers who find the ending hard",
-    "text": "Feel that being lost for ever is a heavy price for laziness. Others answer that the man is given one chance after another and could have run to the door."
+    "text": "They feel that being shut out for ever is a heavy price for laziness. Others answer that the man is given one chance after another and could have run to the door."
    }
   ],
   "sources": [
@@ -3561,16 +3598,16 @@
   ],
   "readings": [
    {
-    "who": "Many parents and teachers",
-    "text": "Take the ten fairies to be Elsa's own fingers. The help she wished for was in her hands all along, once she put them to use."
+    "who": "Some parents and teachers",
+    "text": "They take the ten fairies to be Elsa's own fingers. The help she wished for was in her hands all along, once she put them to use."
    },
    {
     "who": "Some readers today",
-    "text": "Notice that a wife is blamed for the state of the house and her husband isn't asked to help. They may read it as a picture of how homes were run in another time."
+    "text": "They notice that a wife is blamed for the state of the house and her husband isn't asked to help. They may read it as a picture of how homes were run in another time."
    },
    {
     "who": "Readers who like the old pattern",
-    "text": "Answer that keeping a home well is skilled work worth being proud of, and that the story shows Elsa glad to do it."
+    "text": "They answer that keeping a home well is skilled work worth being proud of, and that the story shows Elsa glad to do it."
    }
   ],
   "sources": [
@@ -3713,12 +3750,15 @@
     "text": "This is close to an old fable linked with the name of Aesop, about a farmer and his sons. There the treasure is usually said to be in a vineyard, and the harvest is grapes."
    },
    {
-    "who": "Many parents and teachers",
-    "text": "Use it to show that some rewards come late, and from work that seemed to have failed."
+    "who": "Some parents and teachers",
+    "text": "They use it to show that some rewards come late, and from work that seemed to have failed."
    },
    {
     "who": "Readers who wonder about the father",
-    "text": "Some call his words a kind trick, since no pot was buried. Others say they were true all along, because the gold really did come out of the orchard."
+    "text": "Some call his words a kind trick, since no pot was buried. Others say they were true all along, because the gold really did come out of the orchard.",
+    "at": [
+     "The Gold in the Orchard"
+    ]
    }
   ],
   "sources": [
@@ -3872,15 +3912,18 @@
    },
    {
     "who": "People who study folktales",
-    "text": "Stories of a magic mill that grinds salt at the bottom of the sea are told in other forms too. In a well-known Norwegian tale, a skipper starts the mill and doesn't know how to stop it."
+    "text": "Stories of a magic mill that grinds salt at the bottom of the sea are told in other forms too. In a Norwegian tale, a skipper starts the mill and doesn't know how to stop it."
    },
    {
     "who": "Scientists",
-    "text": "Say that most of the salt comes from rocks on land, worn away by rain and carried to the sea by rivers, with some from vents on the sea floor."
+    "text": "They say that most of the salt comes from rocks on land, worn away by rain and carried to the sea by rivers, with some from vents on the sea floor."
    },
    {
     "who": "Some readers today",
-    "text": "Notice that the introduction speaks of the \"childlike spirit\" of the people who made such stories. Others see careful watching of the world in them."
+    "text": "They notice that the introduction speaks of the \"childlike spirit\" of the people who made such stories. Others see careful watching of the world in them.",
+    "at": [
+     "How the Sea Became Salt"
+    ]
    }
   ],
   "sources": [
@@ -4035,7 +4078,7 @@
    },
    {
     "who": "Lovers of Irish music",
-    "text": "The three strains, of sorrow, joy and sleep, are often mentioned as the three things a master harper was expected to be able to play."
+    "text": "In old Irish writing, the three strains of sorrow, joy and sleep are named as the music that a master harper should be able to play."
    }
   ],
   "sources": [
@@ -4194,12 +4237,16 @@
   ],
   "readings": [
    {
-    "who": "Many Christians",
-    "text": "A picture of repentance. The words that Robert hears are from Mary's song in Luke 1:52, and his crown comes back only after he stops asking for it."
+    "who": "Some Christians",
+    "text": "A picture of repentance. The words that Robert hears are from Mary's song in Luke 1:52, and his crown comes back only after he stops asking for it.",
+    "at": [
+     "Robert of Sicily",
+     "Luke 1:46-52"
+    ]
    },
    {
     "who": "Readers of poetry",
-    "text": "Many English speakers know the legend from Henry Wadsworth Longfellow's poem \"King Robert of Sicily.\" The plot here is close to the poem's."
+    "text": "The American poet Henry Wadsworth Longfellow told the legend in his poem \"King Robert of Sicily.\" The plot here is close to the poem's."
    },
    {
     "who": "Readers of Jewish tales",
@@ -4516,7 +4563,7 @@
     "text": "This version keeps Andersen's plot and trims it. In his story the real bird is banished from the empire after she flies away; here the courtiers only call her ungrateful."
    },
    {
-    "who": "Many readers",
+    "who": "Some readers",
     "text": "A story about art and nature: a machine plays one tune the same way each time, while a living singer can answer what a listener needs."
    },
    {
@@ -4697,8 +4744,13 @@
   ],
   "readings": [
    {
-    "who": "Many Christians",
-    "text": "It fits the teaching that God looks at the heart, and that work, family life and repentance can be as holy as a monk's prayers."
+    "who": "Some Christians",
+    "text": "The Bible says that God looks at the heart. The story fits this: it finds holiness in work, home life and turning away from wrong, as well as in a monk's prayers.",
+    "at": [
+     "The Hidden Servants",
+     "1 Samuel 16:7",
+     "Matthew 6:1-6"
+    ]
    },
    {
     "who": "Some Protestant readers",
@@ -4848,12 +4900,18 @@
   "turns": [],
   "readings": [
    {
-    "who": "Many Christian families",
+    "who": "Some Christian families",
     "text": "A gentle way to tie the tree in the living room to the birth of Jesus and to his care for the lowly."
    },
    {
     "who": "Readers of the Bible",
-    "text": "The Gospels say nothing about these trees, or about Jesus asking for a tree on his birthday. This is a later legend, not a Bible story."
+    "text": "The Gospels say nothing about these trees, or about Jesus asking for a tree on his birthday. The story adds these things to the Bible account.",
+    "at": [
+     "How the Fir Tree Became the Christmas Tree",
+     "Matthew 1:18-25",
+     "Matthew 2:1-12",
+     "Luke 2:1-20"
+    ]
    },
    {
     "who": "Historians",
@@ -5159,7 +5217,10 @@
   "readings": [
    {
     "who": "Bryant's own note",
-    "text": "She says that she made up much of this story from childhood memories of Hans Christian Andersen's tale about a little fir tree. Later she reread Andersen and found that hers was very different."
+    "text": "She says that she made up much of this story from childhood memories of Hans Christian Andersen's tale about a little fir tree. Later she reread Andersen and found that hers was very different.",
+    "at": [
+     "The Little Fir Tree"
+    ]
    },
    {
     "who": "Readers of Andersen",
@@ -5311,12 +5372,15 @@
   ],
   "readings": [
    {
-    "who": "Many parents and teachers",
+    "who": "Some parents and teachers",
     "text": "A gentle way to tell a small child how rain and sunshine help bring the flowers in spring. The tapping and rustling sounds are easy to act out."
    },
    {
     "who": "Parents who teach children about safety",
-    "text": "Some may want to talk about the door. The voices don't stop when they are told no, and she lets them in. A child should know that it is fine to keep saying no to a stranger."
+    "text": "Some may want to talk about the door. The voices don't stop when they are told no, and she lets them in. A child should know that it is fine to keep saying no to a stranger.",
+    "at": [
+     "The Little Yellow Tulip"
+    ]
    }
   ],
   "sources": [
@@ -5468,12 +5532,15 @@
   ],
   "readings": [
    {
-    "who": "Many parents and teachers",
+    "who": "Some parents and teachers",
     "text": "A picture of love that acts instead of only feeling sorry. It can help a child think about people who gave a great deal for others."
    },
    {
-    "who": "Many Christian readers",
-    "text": "They may hear an echo of Jesus giving his life for others. The story doesn't name God or Jesus. It only compares the Cloud to \"a mighty angel of blessing.\""
+    "who": "Some Christian readers",
+    "text": "They may hear an echo of Jesus giving his life for others. The story doesn't name God or Jesus. It only compares the Cloud to \"a mighty angel of blessing.\"",
+    "at": [
+     "The Cloud"
+    ]
    },
    {
     "who": "Parents of very giving children",
@@ -5635,7 +5702,7 @@
   "turns": [],
   "readings": [
    {
-    "who": "Many parents and teachers",
+    "who": "Some parents and teachers",
     "text": "A bedtime story about a child who won't settle down. It shows that a kind helper can run out of patience, and that nobody has to put up with being pushed around."
    },
    {
@@ -5789,7 +5856,7 @@
   "turns": [],
   "readings": [
    {
-    "who": "Many parents and teachers",
+    "who": "Some parents and teachers",
     "text": "A quiet story about the four seasons, patience and being thankful. It can be a good one for a cold evening."
    },
    {
@@ -5952,7 +6019,7 @@
   "readings": [
    {
     "who": "Lovers of poetry",
-    "text": "Many children have learned it by heart for its marching beat. The Irish poet William Allingham wrote it in the 1800s, and it is his best-known poem."
+    "text": "The Irish poet William Allingham wrote it in the 1800s. It has a marching beat that makes it fun to say aloud."
    },
    {
     "who": "Readers of Irish folklore",
@@ -5960,7 +6027,7 @@
    },
    {
     "who": "Parents",
-    "text": "People often remember only the first verse. Some are surprised by the part about Bridget, and may want to read it first. Others think that a small shiver in a poem is a safe way to meet a sad thing."
+    "text": "Some are surprised by the part about Bridget, and may want to read it first. Others think that a small shiver in a poem is a safe way to meet a sad thing."
    },
    {
     "who": "Some religious families",
@@ -6107,16 +6174,19 @@
   "turns": [],
   "readings": [
    {
-    "who": "Many parents and teachers",
+    "who": "Some parents and teachers",
     "text": "A small adventure with a safe ending. The mouse stays alert, takes his chance and gives his prize to his sister."
    },
    {
     "who": "Parents who talk about fairness",
-    "text": "Some may want to ask if the mouse stole. The Red Man says the acorn was his, and the necklace hidden inside suggests that it belonged to someone. Others answer that the Red Man had no right to lock him up and make him work."
+    "text": "Some may want to ask if the mouse stole. The Red Man says the acorn was his, and the necklace hidden inside suggests that it belonged to someone. Others answer that the Red Man had no right to lock him up and make him work.",
+    "at": [
+     "The Adventures of the Little Field Mouse"
+    ]
    },
    {
     "who": "On the name \"Red Man\"",
-    "text": "The story describes a small person dressed all in red, like an elf or a gnome. A parent may want to explain this, because \"red man\" was also an old name for Native Americans, and many people find it insulting today."
+    "text": "The story describes a small person dressed in red, like an elf or a gnome. A parent may want to explain this, because \"red man\" was also an old name for Native Americans, and it can be insulting today."
    }
   ],
   "sources": [
@@ -6261,8 +6331,8 @@
   "turns": [],
   "readings": [
    {
-    "who": "Many parents and teachers",
-    "text": "A small creature saves herself by thinking clearly in a scary moment. Children often like the scissors, the stone and the splash."
+    "who": "Some parents and teachers",
+    "text": "A small creature saves herself by thinking clearly in a scary moment. Children may like the scissors, the stone and the splash."
    },
    {
     "who": "Parents of small children",
@@ -6274,7 +6344,11 @@
    },
    {
     "who": "Readers who know the other Little Red Hen",
-    "text": "The better-known hen bakes bread and gets no help from the lazy animals. Only the name is the same."
+    "text": "In the other story with this name, the hen bakes bread and gets no help from the Goose and the Duck. The two tales share only the name.",
+    "at": [
+     "Another Little Red Hen",
+     "The Little Red Hen"
+    ]
    }
   ],
   "sources": [
@@ -6417,7 +6491,7 @@
   "turns": [],
   "readings": [
    {
-    "who": "Many parents and teachers",
+    "who": "Some parents and teachers",
     "text": "A model of how to teach a curious child: let her look first, then answer with the real plant in hand. It goes well with planting a few seeds at home."
    },
    {
@@ -6426,7 +6500,10 @@
    },
    {
     "who": "Some readers today",
-    "text": "The story sounds old-fashioned, and there is more talk about plants than plot. The father says that the country is \"a good place for little girls,\" right after she says that she will learn a good deal there."
+    "text": "The story sounds old-fashioned, and there is more talk about plants than plot. The father says that the country is \"a good place for little girls,\" right after she says that she will learn a good deal there.",
+    "at": [
+     "The Little Cotyledons"
+    ]
    }
   ],
   "sources": [
@@ -6592,12 +6669,16 @@
   ],
   "readings": [
    {
-    "who": "Many parents and teachers",
+    "who": "Some parents and teachers",
     "text": "A plain lesson that kindness matters more than money or looks. It can start a talk about how to treat people who have less."
    },
    {
-    "who": "Many Christian readers",
-    "text": "The line about laying down his life for another is close to the words of Jesus in John 15:13, about laying down one's life for one's friends. The story doesn't name God or Jesus."
+    "who": "Some Christian readers",
+    "text": "The line about laying down his life for another is close to the words of Jesus in John 15:13, about laying down one's life for one's friends. The story doesn't name God or Jesus.",
+    "at": [
+     "The Diamond and the Dewdrop",
+     "John 15:13"
+    ]
    },
    {
     "who": "Parents of sensitive or very giving children",
@@ -6773,15 +6854,15 @@
   "readings": [
    {
     "who": "Readers of Louisa May Alcott",
-    "text": "Little Women came out in 1868 and is still widely read. Like the book, her real family had four sisters. One of them, Elizabeth, died as a young woman, which this story doesn't mention."
+    "text": "Little Women came out in 1868. Like the family in the book, her real family had four sisters. One of them, Elizabeth, died as a young woman, which this story doesn't mention."
    },
    {
     "who": "People who study her life",
-    "text": "Many say that the family was poor partly because her father, the teacher and thinker Bronson Alcott, earned little from his ideas. This telling calls him wise and never says why there was no money."
+    "text": "Some say that the family was poor partly because her father, the teacher and thinker Bronson Alcott, earned little from his ideas. This telling calls him wise and never says why there was no money."
    },
    {
     "who": "Some modern readers",
-    "text": "They admire her love for her mother, but wonder whether girls should be taught that giving up everything for others is the best thing about a person. Others answer that Louisa chose it, and that she did the work she liked best."
+    "text": "They admire her love for her mother, but wonder whether girls should be taught that giving up everything for others is the best thing about a person. Others answer that Louisa chose it, and that writing was something she loved."
    }
   ],
   "sources": [
@@ -6940,7 +7021,7 @@
     "text": "New Orleans was a center of the slave trade before the Civil War. The story talks about the war and about asylums for white and for black children, but never mentions slavery."
    },
    {
-    "who": "Many Catholics",
+    "who": "Some Catholics",
     "text": "She is remembered as an example of charity: she worked beside the Sisters and gave to children of every faith."
    }
   ],
@@ -7080,16 +7161,19 @@
   "turns": [],
   "readings": [
    {
-    "who": "Many parents and teachers",
+    "who": "Some parents and teachers",
     "text": "It works as a simple lesson in how a garden is made, step by step. Children can draw Margery's plan and try it on a small patch or in a window box."
    },
    {
     "who": "Some gardeners today",
-    "text": "Many now dig as little as they can, to protect the life in the soil. Others still plow or dig new ground as Mr Brown does."
+    "text": "Some now dig as little as they can, to protect the life in the soil. Others still plow or dig new ground, as Margery's family does."
    },
    {
     "who": "Some modern readers",
-    "text": "They like how kind and patient the father is, but notice that he calls his wife and his daughter his two \"little girls\" and does the heaviest work himself."
+    "text": "They like how kind and patient the father is, but notice that he calls his wife and his daughter his two \"little girls\" and does the heaviest work himself.",
+    "at": [
+     "Margery's Garden"
+    ]
    },
    {
     "who": "People who love paintings",
@@ -7236,12 +7320,12 @@
   "turns": [],
   "readings": [
    {
-    "who": "Many Christians",
-    "text": "God often helps through people, so the boy and the Burgomaster are both right."
+    "who": "Some Christians",
+    "text": "They may say that God often helps through people, so the boy and the Burgomaster are both right."
    },
    {
     "who": "Readers who aren't religious",
-    "text": "The Burgomaster was moved by a child's letter and decided to help. That is a good story about kindness, even without the last line."
+    "text": "They may say that the Burgomaster was moved by a child's letter and decided to help. To them it is a good story about kindness, even without the last line."
    },
    {
     "who": "Readers of poetry",
@@ -7400,7 +7484,7 @@
     "text": "French children traditionally leave out their shoes for Christmas presents, which is why Piccola looks in hers."
    },
    {
-    "who": "Many Christians",
+    "who": "Some Christians",
     "text": "St Nicholas was a bishop, remembered for giving gifts in secret to people in need."
    },
    {
@@ -7557,20 +7641,30 @@
   ],
   "readings": [
    {
-    "who": "Many Jews and Christians",
-    "text": "Psalm 23 is one of the best-loved prayers in the Bible. It is often said at funerals and when someone is sick or afraid."
+    "who": "Some Jews and Christians",
+    "text": "Psalm 23 is a much loved prayer from the Bible. It is often said at funerals and when someone is sick or afraid."
    },
    {
-    "who": "Many Christians",
-    "text": "They also hear Jesus in it, because he calls himself the good shepherd in John 10."
+    "who": "Some Christians",
+    "text": "They also hear Jesus in it, because he calls himself the good shepherd in John 10.",
+    "at": [
+     "The Shepherd's Song",
+     "Psalms 23:1",
+     "John 10:11",
+     "John 10:14"
+    ]
    },
    {
     "who": "Bible scholars",
-    "text": "The psalm's heading names David. Many scholars think that we can't be sure who wrote it or when, while many believers hold that it was David. The story of him making it while remembering his sheep isn't in the Bible."
+    "text": "The psalm's heading names David. Many scholars think that we can't be sure who wrote it or when, while many believers hold that it was David. The Bible says that David kept sheep, but it doesn't tell of him making this song."
    },
    {
     "who": "Readers of the Bible",
-    "text": "The full story of David is harder. He takes Bathsheba, another man's wife, and has her husband killed (2 Samuel 11). This telling for children leaves that out."
+    "text": "The full story of David is harder. He takes Bathsheba, another man's wife, and has her husband killed (2 Samuel 11). This telling for children leaves that out.",
+    "at": [
+     "The Shepherd's Song",
+     "2 Samuel 11:2-17"
+    ]
    }
   ],
   "sources": [

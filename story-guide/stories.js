@@ -333,6 +333,20 @@
       .join('')}</section>`;
   }
 
+  // What the teller or the book itself says it is for. Only works by known authors, never scripture, say how it came out.
+  const RESULT = {
+    delivers: 'It does what they said',
+    partly: 'It gets partway there',
+    against: 'It ends up saying something else',
+  };
+  const at = x => (x.at && x.at.length ? ` <small class="checked">${esc(x.at.join('; '))}</small>` : '');
+  function aims(s) {
+    const { aim, bookAim } = s;
+    if (!aim && !bookAim) return '';
+    return `<section class="verdict readings aims"><p class="eyebrow">What it says it is for</p>
+        <dl>${aim ? `<div><dt>${esc(aim.who)}, in this story</dt><dd>${esc(aim.text)}${at(aim)}</dd></div>` : ''}${aim && aim.result ? `<div><dt>${RESULT[aim.result]}</dt><dd>${esc(aim.result_text)}</dd></div>` : ''}${bookAim ? `<div><dt>The whole book</dt><dd>${esc(bookAim.text)}${at(bookAim)}</dd></div>` : ''}</dl></section>`;
+  }
+
   window.viewSeries = function (s) {
     const e = s.entry;
     const [key, name] = scriptureOf(s);
@@ -343,9 +357,10 @@
         <p>${glanceWarning(s)}</p><p><b>What it teaches:</b> ${esc(e.life_message)}</p></section>
       <section class="fnbox"><p class="eyebrow">Who comes out ahead</p><p>${esc(e.winners_losers)}</p></section>
       <section class="fnbox stand"><p class="eyebrow">What it stands for</p>${ideas(e)}${evBlock(e)}</section>
+      ${aims(s)}
       <section class="verdict readings"><p class="eyebrow">How people read it</p>
-        <dl>${s.readings.map(r => `<div><dt>${esc(r.who)}</dt><dd>${esc(r.text)}${r.src ? ` <small class="checked">Checked against ${srcLinks(r.src)}</small>` : ''}</dd></div>`).join('')}</dl>
-        <p class="note">${s.readings.some(r => r.src) ? 'A link shows the page we checked a note’s main point against. Notes without one were' : 'These notes were'} written from general knowledge. We are still adding sources.</p></section>
+        <dl>${s.readings.map(r => `<div><dt>${esc(r.who)}</dt><dd>${esc(r.text)}${r.src ? ` <small class="checked">Checked against ${srcLinks(r.src)}</small>` : ''}${r.at ? ` <small class="checked">Checked in ${esc(r.at.join('; '))}</small>` : ''}</dd></div>`).join('')}</dl>
+        <p class="note">${s.readings.some(r => r.src || r.at) ? 'The small line under a note shows where we checked its main point. Notes without one come' : 'These notes come'} from general knowledge or are one way to read the story. We are still adding sources.</p></section>
       ${kin(s)}
       <section class="onpage"><h2>What is on the page</h2>${onThePage(e)}
         <p class="note">0 is none and 10 is extreme. The scores measure how much is there, not whether the story approves. <a href="#method">How we rate</a></p></section>

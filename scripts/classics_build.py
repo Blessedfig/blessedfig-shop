@@ -51,6 +51,8 @@ GRADES = {**PICK, **(json.load(open(ROOT / _opt('--grades'))) if _opt('--grades'
 UNGRADED = '--ungraded' in sys.argv
 # That guide's own fields, passed through when an entry has them; scripts/story/README.md says what each one means.
 STORY_FIELDS = ('book', 'passage', 'traditions', 'kinds', 'form', 'readings')
+# What the teller or the book itself says it is for (same guide): {stories: {slug: ...}, books: {book: ...}}.
+AIMS = json.loads((ROOT / _opt('--aims')).read_text(encoding='utf-8')) if _opt('--aims') else {}
 if _opt('--out'):
     CG = ROOT / _opt('--out')
 CG.mkdir(exist_ok=True)
@@ -416,6 +418,7 @@ def main():
                 **({'picture': [picture['credit'], picture['page']]} if picture else {}),
                 'kind': e.get('kind') or e['_kind'],
                 **{k: e[k] for k in STORY_FIELDS if k in e},
+                **({'aim': AIMS['stories'].get(e['slug']), 'bookAim': AIMS['books'].get(e['book'])} if AIMS else {}),
             }
         )
         outlook[str(e['id'])] = {'o': e['outlook'], 'hope': e['hope'], 'hh': 1}

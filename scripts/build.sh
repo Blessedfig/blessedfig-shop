@@ -21,7 +21,7 @@ christmas() {
 }
 story() {
   python3 scripts/classics_build.py --out story-guide --dirs scripts/story/entries --evidence scripts/story/evidence \
-    --ungraded --offline
+    --ungraded --offline --aims scripts/story/aims.json
   sizes story-guide
 }
 catalog() { python3 scripts/catalog_build.py && python3 scripts/map_build.py && python3 scripts/ideas_build.py; }
