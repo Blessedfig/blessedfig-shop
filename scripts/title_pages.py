@@ -27,6 +27,7 @@ import sitefamily
 ROOT = Path(__file__).resolve().parent.parent
 FOLDER = 'classics-guide'
 SITE = 'https://www.theblessedfigtree.com'
+UNREAD = ROOT / 'scripts/classics/author_notes_unread.json'
 MARK = '<meta name="generator" content="scripts/title_pages.py">'
 START, END = '<!-- title-pages:start -->', '<!-- title-pages:end -->'
 
@@ -66,6 +67,10 @@ def author_notes():
     notes = json.loads(subprocess.run(run, capture_output=True, text=True, check=True).stdout)
     if not notes.get('why'):
         raise SystemExit('authors.js gave no notes; has it changed shape?')
+    # Notes nobody has reread against their source yet stay in the guide but off these pages. Delete a slug from the
+    # file once its note is reread.
+    for slug in json.loads(UNREAD.read_text(encoding='utf-8')):
+        notes['why'].pop(slug, None)
     return notes
 
 
@@ -216,7 +221,7 @@ def page(path, title, desc, body, data):
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{url}">
-<meta property="og:image" content="{SITE}/{FOLDER}/img/og.jpg">
+<meta property="og:image" content="{SITE}/og.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English&family=Source+Serif+4:wght@400;700&display=swap">
 <link rel="stylesheet" href="/{FOLDER}/title-page.css">
 <script type="application/ld+json">{ld}</script>
