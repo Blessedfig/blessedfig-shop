@@ -5,7 +5,8 @@ The judgments live in scripts/manga/ages.json (Christian approved them on Dec 24
   older            {id: [band, why]}  the title is never shown younger than this
   not_established  {id: why}          the evidence is too thin to give an age, so the page says so
 realign.json gets them as "ages" and "age_unset", which the page and the Book Guide apply on load. To settle a
-title, look it up, then move it to "older" or take it out. Run before guide_slim.py (`scripts/build.sh manga` does).
+title, look it up, then move it to "older" or take it out; scripts/manga/age_lookups.json keeps the pages and the exact
+lines behind each title settled that way (first round Dec 25, 2026). Run before guide_slim.py (`scripts/build.sh manga` does).
 """
 
 import json
