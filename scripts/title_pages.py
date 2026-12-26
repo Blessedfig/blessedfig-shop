@@ -8,7 +8,8 @@ writes plain pages from the same data:
   sitemap.xml                         the block between the title-pages comments
 
 Titles that don't pass stay in the guide as before and get no page. A page whose title stops passing is removed.
-Idempotent; run it after any change to the guide's data: scripts/build.sh titles
+Idempotent. The classics and topics builds run it; after editing authors.js by hand, run scripts/build.sh titles.
+  python3 scripts/title_pages.py --check   # fail if any page is behind the guide's data
 """
 
 import html
@@ -16,6 +17,7 @@ import json
 import re
 import shutil
 import subprocess
+import sys
 from pathlib import Path
 
 import bookjar_strip
@@ -245,7 +247,13 @@ def write_sitemap(urls):
     path.write_text(text.replace('</urlset>', f'  {START}\n{block}  {END}\n</urlset>'), encoding='utf-8')
 
 
+def snapshot():
+    files = [ROOT / 'sitemap.xml', *(ROOT / FOLDER).glob('*/index.html')]
+    return {f: f.read_text(encoding='utf-8') for f in files}
+
+
 def main():
+    before = snapshot()
     everything = load()
     chosen = sorted(filter(ready, everything), key=sort_key)
     notes = author_notes()
@@ -279,6 +287,8 @@ def main():
     urls.insert(0, page('titles', title, desc, body, data))
     write_sitemap(urls)
     print(f'title pages: {len(chosen)} of {len(everything)} classics')
+    if '--check' in sys.argv and snapshot() != before:
+        raise SystemExit('Some pages were behind the guide. They are rebuilt now; commit them.')
 
 
 if __name__ == '__main__':
