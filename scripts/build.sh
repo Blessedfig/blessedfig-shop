@@ -21,7 +21,7 @@ christmas() {
 }
 chapter() {
   python3 scripts/classics_build.py --out chapter-guide --dirs scripts/chapter/entries --shelf scripts/chapter/shelf.json \
-    --pictures scripts/christmas/pictures.json --intent scripts/christmas/intent.json --offline
+    --pictures scripts/christmas/pictures.json --intent scripts/christmas/intent.json,scripts/chapter/intent.json --offline
   sizes chapter-guide
 }
 catalog() { python3 scripts/catalog_build.py && python3 scripts/map_build.py && python3 scripts/ideas_build.py; }
