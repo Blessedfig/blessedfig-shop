@@ -1,7 +1,8 @@
 /* What the makers said they meant, and whether the story carries it.
    intentBlock(s) reads s.intent, which each guide builds from its own notes (scripts/christmas/intent.json,
    scripts/manga/intent.json): {text, src} with an optional {how, result}, or {none: true} when a search found no
-   statement. Older notes hold {text, url}, [text, url] or plain text. Load it after app.js. */
+   statement. Older notes hold {text, url}, [text, url] or plain text. Load it after app.js.
+   carriedLine(how, result) is the last line alone, for guides that keep the author's words in authors.js. */
 (function () {
   'use strict';
   const HOW = {
@@ -18,14 +19,14 @@
   const link = (u, i, all) =>
     ` <a href="${esc(u)}" target="_blank" rel="noopener noreferrer">Source${all.length > 1 ? ` ${i + 1}` : ''}</a>`;
 
+  window.carriedLine = (how, result) =>
+    HOW[how] ? `<p class="carried"><b>Does the story carry it?</b> ${HOW[how]} ${esc(result)}</p>` : '';
+
   window.intentBlock = s => {
     if (!s.intent) return '';
     const it = read(s.intent);
     const said = it.none ? NONE : it.text;
     if (!said) return '';
-    const result = HOW[it.how]
-      ? `<p class="carried"><b>Does the story carry it?</b> ${HOW[it.how]} ${esc(it.result)}</p>`
-      : '';
-    return `<section class="fnbox intent"><p class="eyebrow">What the makers said</p><p>${esc(said)}${it.src.map(link).join('')}</p>${result}</section>`;
+    return `<section class="fnbox intent"><p class="eyebrow">What the makers said</p><p>${esc(said)}${it.src.map(link).join('')}</p>${carriedLine(it.how, it.result)}</section>`;
   };
 })();
