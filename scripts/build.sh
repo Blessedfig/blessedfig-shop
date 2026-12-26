@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Rebuild the guides' generated files from their sources. Run from anywhere:
-#   scripts/build.sh classics | school | christmas | catalog | manga | topics | reorder | records | all
+#   scripts/build.sh classics | school | christmas | chapter | catalog | manga | topics | reorder | records | all
 # Each step is safe to re-run. Check the result with tools/check/ before you push.
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -19,6 +19,11 @@ christmas() {
   python3 scripts/guide_slim.py christmas-guide
   sizes christmas-guide
 }
+chapter() {
+  python3 scripts/classics_build.py --out chapter-guide --dirs scripts/chapter/entries --shelf scripts/chapter/shelf.json \
+    --pictures scripts/christmas/pictures.json --intent scripts/christmas/intent.json --offline
+  sizes chapter-guide
+}
 catalog() { python3 scripts/catalog_build.py && python3 scripts/map_build.py && python3 scripts/ideas_build.py; }
 manga() { python3 scripts/manga_evidence.py check && python3 scripts/manga_lens_fixes.py && python3 scripts/manga_shown.py && python3 scripts/manga_ages.py && python3 scripts/manga_plain_notes.py && python3 scripts/guide_slim.py manga-guide && sizes manga-guide; }
 topics() { python3 scripts/topics_build.py; } # what is in each title: every guide
@@ -26,7 +31,7 @@ reorder() { python3 scripts/manga_reorder/build.py && python3 scripts/manga_reor
 records() { python3 scripts/records_build.py && python3 scripts/records_check.py; } # who made each review, ids, human marks: nothing readers see
 
 case "${1:-}" in
-  classics | school | christmas | catalog | manga | topics | reorder | records) "$1" ;;
-  all) classics && school && christmas && catalog && manga && topics ;;
+  classics | school | christmas | chapter | catalog | manga | topics | reorder | records) "$1" ;;
+  all) classics && school && christmas && chapter && catalog && manga && topics ;;
   *) sed -n '2,4p' "$0"; exit 1 ;;
 esac
