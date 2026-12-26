@@ -14,7 +14,7 @@ Each title has a list of topics, and every topic is written the same way:
              clear side
     note     one line on what happens. Name what a character is only where the work or its maker does. Give an exact
              amount (one scene, one page) only where a source states it.
-    src      a link, where there is one
+    src      a link, where there is one, or a list of links when it takes more than one page
     why      what the judgment rests on: {"text": the scene, "src": [links]}
     other    the fair case on the other side, in the words its own side would accept, in the same shape. Write both or
              neither. When nobody serious disputes it, say so; do not invent a dispute.

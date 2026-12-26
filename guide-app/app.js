@@ -787,7 +787,7 @@ function topicBox(s) {
       <ul class="topics">${s.topics
         .map(
           t =>
-            `<li><b>${esc(topicName(t))}</b> <span class="note">${esc(topicLine(t))}</span><br>${esc(t.note)}.${t.src ? ` <a href="${esc(t.src)}" rel="noopener">Source</a>` : ''}${topicWhy(t)}</li>`
+            `<li><b>${esc(topicName(t))}</b> <span class="note">${esc(topicLine(t))}</span><br>${esc(t.note)}.${[].concat(t.src || []).map((u, i, all) => ` <a href="${esc(u)}" rel="noopener">Source${all.length > 1 ? ` ${i + 1}` : ''}</a>`).join('')}${topicWhy(t)}</li>`
         )
         .join('')}</ul>
       <p class="note">From summaries and general knowledge, not a line-by-line read. ${TOPIC_LIMITS}</p></section>`;
