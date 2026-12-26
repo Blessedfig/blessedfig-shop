@@ -180,7 +180,7 @@ Dominant lenses: Existentialism, Nihilism (explored, not affirmed), Absurdism, P
 | Order vs freedom | 6 | No institution rescues anyone, and Asano's frame is pluralist: "the world has many different values, but none of them are 'right.'" The story neither celebrates rules nor romanticizes freedom; the Kagoshima escape fails. |
 | Civic vs kin | 4 | Families are broken (the father's violence, ch. 1; Aiko's cult mother; Midori's abuse, ch. 50). What helps is a friend who intervenes (Sachi finds Punpun, ch. 143) and a mother's late apology (ch. 67). |
 | Equality vs hierarchy | 3 | Adult power over children is the main form of power, and it is shown as harmful (Socio-cultural lens). No leader or elder is held up for deference. |
-| Tradition vs secular-rational | 7 | Religion appears as a comic inner "God" voice and as cults that fail to save (Aiko's stepmother; Pegasus's group). The ending rests on ordinary secular survival: a job, time, a few ties. |
+| Tradition vs secular-rational | 7 | Religion appears as a comic inner "God" voice and as cults that fail to save (Aiko's mother; Pegasus's group). The ending rests on ordinary secular survival: a job, time, a few ties. |
 | Survival vs self-expression | 5 | The ending values plain survival and work, but Sachi's creative ambition and the story's tolerance for many values pull toward self-expression. |
 
 Closest clusters: Catholic Europe; The Midlands; Yankeedom

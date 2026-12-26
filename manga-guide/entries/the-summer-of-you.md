@@ -132,12 +132,11 @@ There are no villains (Paddylast Inc.). Both boys win: honesty and patience turn
 
 ## Worldview lenses
 
-Dominant lenses: Expressive individualism, Progressivism (affirming same-sex love), Secular humanism.
+Dominant lenses: Expressive individualism, Secular humanism.
 
 | Lens | Strength (0 to 10) | Stance | Closeness (S to F) | Evidence |
 |---|---|---|---|---|
 | Expressive individualism | 4 | Affirmed | B | Chiharu speaks his true feelings; Wataru discovers and accepts his own (But Why Tho?). |
-| Progressivism | 3 | Affirmed | B | A same-sex teen romance shown as natural and happy, with no villain (Paddylast Inc.), set against a largely homophobic background world (ANN). |
 | Secular humanism | 2 | Affirmed | B | Love and meaning found in human relationships; no religious frame. |
 | Communitarianism | 1 | Explored | C | Friendship as the ground of love; little wider community shown. |
 | Christian, Jewish, Islamic, Hindu ideas, Buddhist ideas, Pantheist/New Age, Pagan/occult, Moralistic therapeutic deism, Naturalism, Classical virtue ethics, Stoicism, Utilitarianism, Duty ethics, Bushido / honor code, Confucian ethics, Pacifism / nonviolence, Critical theory, Marxism, Feminism, Postmodernism, Environmentalism, Existentialism, Absurdism, Nihilism, Anti-natalism, Hedonism, Consumerism, Might makes right, Libertarianism, Liberalism, Anarchism, Patriotism / nationalism, Traditionalism, Collectivism/authoritarianism, Transhumanism, Pragmatism | 0 | Not present | none | No meaningful evidence found. |

@@ -91,7 +91,7 @@ Each row describes how that tradition's own teaching on art and media would usua
 | Secular humanist | B | Minor | A light look at communication in early romance. | Objectifying angles. | Why is it hard to say what you feel? |
 | Conservative / traditional | C | Discuss | No explicit content; ends in a committed couple. | Fan service; innuendo as courtship. | Should the boy or the girl make the first move? Does it matter? |
 | Unitarian Universalist | B | Minor | Mutual regard; honest feeling. | Mild objectification. | How do the two show each other respect? (from general knowledge; to verify) |
-| Satanist | A | Minor | Sakurai pursues what she wants openly; pleasure in flirtation. | Little to raise. | Is it better to say what you want? (from general knowledge; to verify) |
+| Satanist | A | Minor | Sakurai pursues what she wants; pleasure in flirtation. | Little to raise. | Is it better to say what you want? (from general knowledge; to verify) |
 | Historically Black Protestant | C | Discuss | Kindness, honesty and a commitment at the end. | Fan service and innuendo against Philippians 4:8; holiness families more cautious. | "Let your speech be alway with grace" (Colossians 4:6) beside Sakurai's teasing. |
 | Atheist | B | Minor | Honest communication solves the problem; no preaching. | Fan service of a teen character. | What clues would you look for to know how someone feels? |
 | Agnostic | B | Minor | A gentle story about not knowing what another person thinks. | Fan service. | Mako cannot be sure what Sakurai means. How do you act when you are not sure? |
@@ -136,7 +136,7 @@ Dominant lenses: Expressive individualism (say what you feel), with light Hedoni
 
 | Lens | Strength (0 to 10) | Stance | Closeness (S to F) | Evidence |
 |---|---|---|---|---|
-| Expressive individualism | 3 | Affirmed | B | The happy ending comes when both say what they feel (vol. 4); Sakurai openly pursues the boy she likes. |
+| Expressive individualism | 3 | Affirmed | B | The happy ending comes when both say what they feel (vol. 4); Sakurai hints at her feelings for most of the story and finally says them. |
 | Hedonism | 2 | Explored | C | Pleasure in flirtation and in looking (fan service); nothing beyond that. |
 | Secular humanism | 2 | Affirmed | B | Ordinary human romance with no supernatural frame. |
 | Christian, Jewish, Islamic, Hindu ideas, Buddhist ideas, Pantheist/New Age, Pagan/occult, Moralistic therapeutic deism, Naturalism, Classical virtue ethics, Stoicism, Utilitarianism, Duty ethics, Existentialism, Absurdism, Nihilism, Anti-natalism, Consumerism, Pacifism / nonviolence, Might makes right, Bushido / honor code, Marxism, Critical theory, Feminism, Postmodernism, Environmentalism, Traditionalism, Progressivism, Libertarianism, Liberalism, Anarchism, Collectivism/authoritarianism, Patriotism / nationalism, Transhumanism, Pragmatism, Communitarianism, Confucian ethics | 0 | Not present | none | No meaningful evidence found. |

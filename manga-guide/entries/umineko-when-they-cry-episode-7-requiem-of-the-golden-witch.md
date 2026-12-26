@@ -101,7 +101,7 @@ Each row describes how that tradition's own teaching on art and media would usua
 
 ## Winners, losers and sympathy
 
-Reason joined with pity wins the argument: Will solves the case and lets the culprit tell her story, while the patriarch's power is exposed as the root of the harm; but in the tea party Bernkastel's cruel 'truth' wins the moment, and no one in the family escapes.
+Reason joined with pity wins the argument: Will solves the case and lets the culprit tell her story, while the patriarch's power is exposed as the root of the harm; but in the tea party Bernkastel's cruel 'truth' wins the moment, and almost no one in the family escapes.
 
 | Side | Worldview it carries | Outcome | How the story treats it |
 |---|---|---|---|

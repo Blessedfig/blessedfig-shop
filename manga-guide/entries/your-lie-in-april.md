@@ -117,7 +117,7 @@ No villain wins or loses: the story's sympathy goes to those who give themselves
 ## Message delivery
 - Style: Woven in
 - Preachiness: 3
-- Opposing views: Engaged
+- Opposing views: Fair
 - Evidence: The message about living and playing freely is spoken by Kaori and enacted in performances; the opposing view (perfection, playing to the score) is given to Saki and the judges, and Saki's reasons are explained (Wikipedia; fan wiki).
 - Note: Inner monologue during performances carries much of the theme; the final letter states it directly.
 

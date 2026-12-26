@@ -190,7 +190,7 @@ Japanese source culture: A Japanese "villainess isekai" from the web-novel site 
 
 **Traditions it echoes.** The revenge tragedy and The Count of Monte Cristo (a wronged person returning with power); the possession tale; the villainess-isekai genre's revision of the fairy-tale heroine. For religious readers, a creator who is the source of evil echoes Gnostic myth (from general knowledge; to verify), and the plot sets loyalty against the command to leave vengeance to God.
 
-**How each lens is portrayed.** Might makes right is explored and largely endorsed, because the might serves the wronged. Utilitarian reasoning (any means for Emi's sake) is never seriously challenged. Communitarianism appears as the village and orphans. Feminism appears as women outthinking the men who failed them.
+**How each lens is portrayed.** Might makes right is explored. What the story endorses is Remilia using her power for the wronged. Utilitarian reasoning (any means for Emi's sake) is never seriously challenged. Communitarianism appears as the village and orphans. Feminism appears as women outthinking the men who failed them.
 
 **Shifts across the series.** By the back-cover copy and reader reviews: vol. 1 is Remilia's childhood with Emi inside her; vol. 2 brings the framing, exile and Remilia's vow; the middle volumes (roughly v3-4) build the village and the alliance with Ángel, with major feats by ch. 11 (MyAnimeList review); the last five chapters (roughly v5-6) carry most of the revenge and the defeat of the creator god.
 

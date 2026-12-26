@@ -89,7 +89,7 @@ Each row describes how that tradition's own teaching on art and media would usua
 | Scientologist | A | Minor | Affinity and communication heal; Yuiko reaches Leo through understanding. | Few. | Affinity, reality and communication in Yuiko and Leo. (from general knowledge; to verify) |
 | Secular progressive | A | Minor | Challenges stigma; a capable heroine. | The pet-and-master framing of the romance. | Is "master" a healthy way to describe a relationship? Why does the story use it? |
 | Secular humanist | A | Minor | Empathy and judging by character; no supernatural answer in the main story. | Few. | What made the class change its mind about Leo? |
-| Conservative / traditional | A | Minor | Loyalty, protection, family duty; respect for a father's decisions. | Few. | Leo's father wants him safe abroad; Leo chooses to come back. Who is right? |
+| Conservative / traditional | A | Minor | Loyalty, protection, family duty. | Few. | Leo's father wants him safe abroad; Leo chooses to come back. Who is right? |
 | Unitarian Universalist | A | Minor | Inherent worth of every person, however they look. | Few. | Inherent worth and first impressions. (from general knowledge; to verify) |
 | Satanist | B | Minor | Kindness to animals; vengeance against no one; self-defense. | Self-giving devotion over self-interest. | Is Leo's rage a natural instinct or something to master? (from general knowledge; to verify) |
 | Historically Black Protestant | A | Minor | Protecting the weak; loyalty; deliverance from those who seek a life for money. | The spirit-possession one-shot. | Joseph's brothers and Leo's relatives: family greed and God's protection (Genesis 37, 50:20). |

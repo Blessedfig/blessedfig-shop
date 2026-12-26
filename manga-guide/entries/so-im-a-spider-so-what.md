@@ -83,7 +83,7 @@ Each row describes how that tradition's own teaching on art and media would usua
 | Conservative Jewish | C | Discuss | Persistence; critique of religious war. | Violence volume; gods as manipulators. | When is killing permitted? (from general knowledge; to verify) |
 | Reform Jewish | B | Discuss | Outcast agency; critique of corrupt institutions; reasoning. | Violence volume. | Power and responsibility. (from general knowledge; to verify) |
 | Muslim | D | Significant | Patience (sabr) under trial; protecting the orphan Sophia. | Many gods and an "evil god"; reincarnation contradicts akhirah; eating kin; lowering the gaze for the Arachne panel. | Tawhid versus a world run by administrators. |
-| Hindu | C | Discuss | Rebirth by karma-like causes; effort (tapas) rewarded. | Killing and eating as delight runs against ahimsa; tamasic gore. | Is Kumoko's rebirth karma or accident? (from general knowledge; to verify) |
+| Hindu | C | Discuss | Rebirth as the premise; effort (tapas) rewarded. | Killing and eating as delight runs against ahimsa; tamasic gore. | Is Kumoko's rebirth karma or accident? (from general knowledge; to verify) |
 | Buddhist | C | Discuss | Rebirth and the suffering of a predator's life (dukkha) made vivid. | The first precept is broken constantly and with relish; pride as virtue. | What would breaking the cycle mean for Kumoko? |
 | Sikh | C | Discuss | Chardi kala (rising spirit) in hardship; protecting the weak. | Ahankar (ego, pride) celebrated; reincarnation without liberation. | Pride versus humility (nimrata). (from general knowledge; to verify) |
 | Bahá'í | C | Discuss | Perseverance; critique of religious war. | Violence; gods as manipulators. | Religion's purpose as unity. (from general knowledge; to verify) |

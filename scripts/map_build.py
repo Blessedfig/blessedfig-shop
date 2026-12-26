@@ -8,7 +8,7 @@ philosophies it upholds. Uses the guides and corrections of catalog_build.py. Re
 
 import json
 
-from catalog_build import GUIDES, ROOT, age_band, apply_realign, authors
+from catalog_build import GUIDES, ROOT, apply_realign, authors, shown_age
 
 OUT = ROOT / 'books' / 'map'
 
@@ -112,7 +112,7 @@ def main():
                     str(s['id']),
                     s['title'],
                     authors(s),
-                    age_band(s),
+                    shown_age(s, key),
                     round(cultural),
                     round(community),
                     ''.join(grades.get(t) or '-' for t in traditions),

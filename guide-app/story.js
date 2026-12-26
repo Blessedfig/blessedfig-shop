@@ -22,7 +22,7 @@
   const LASTS = {
     shown: 'The story shows it holding',
     implied: 'The story implies it holds',
-    unclear: 'The story never shows it in action',
+    unclear: 'It is not clear whether it holds',
     reverts: 'It does not hold',
   };
   const turnItem = t =>

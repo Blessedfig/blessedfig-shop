@@ -101,7 +101,7 @@ Each row describes how that tradition's own teaching on art and media would usua
 
 ## Winners, losers and sympathy
 
-The organizers profit and the president, Hyodo, ends this series untouched; debtors are crushed, and the betrayers keep what they took. Kaiji survives by wits at great cost. Sympathy lies with the exploited, and greed, including Kaiji's own, is shown as ruinous.
+The organizers profit and the president, Hyodo, ends this series untouched, and debtors are crushed. Kaiji survives by wits at great cost. Sympathy lies with the exploited, and greed, including Kaiji's own, is shown as ruinous.
 
 | Side | Worldview it carries | Outcome | How the story treats it |
 |---|---|---|---|

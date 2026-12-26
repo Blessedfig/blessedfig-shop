@@ -135,11 +135,10 @@ Commitment and honest talk win: the friends who kept their promise end as a marr
 
 ## Worldview lenses
 
-Dominant lenses: Progressivism (same-sex marriage as settled, affirmed), Pragmatism (marriage as a working arrangement, affirmed), Communitarianism (chosen family, affirmed).
+Dominant lenses: Pragmatism (marriage as a working arrangement, affirmed), Communitarianism (chosen family, affirmed).
 
 | Lens | Strength (0 to 10) | Stance | Closeness (S to F) | Evidence |
 |---|---|---|---|---|
-| Progressivism | 4 | Affirmed | B | A Japan that has legalized same-sex marriage is the backdrop and is never questioned (TV Tropes; Okazu). |
 | Pragmatism | 4 | Affirmed | B | House rules, a 50-50 budget and renegotiated agreements keep the marriage going (ch. 11-13; Okazu). My own framing. |
 | Communitarianism | 3 | Affirmed | B | Chosen family: old friends such as Kuroda, and taking in Rio (ch. 20-21). |
 | Expressive individualism | 3 | Affirmed | B | Kurumi and Ruriko define marriage on their own terms rather than by romance-first convention. |

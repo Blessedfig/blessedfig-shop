@@ -36,6 +36,18 @@ TRIM = {
     }
 }
 CUT = TRIM.get(GUIDE)
+HOW = {'carries', 'partly', 'other'}
+
+
+def manga_intent():
+    """What each manga's makers said they meant, by title id. Hand-written: {"text", "src": [links]}, with "how" (one of
+    HOW) and "result" when they named an aim the story can be held to, or {"none": true} when a search found nothing."""
+    notes = json.load(open(os.path.join(ROOT, 'scripts', 'manga', 'intent.json'), encoding='utf-8'))
+    for k, n in notes.items():
+        said = n.get('text') and n.get('src') and (n.get('how') in HOW) == bool(n.get('result'))
+        if n != {'none': True} and not said:
+            raise SystemExit(f'scripts/manga/intent.json: fix {k}')
+    return notes
 
 
 def slim_entry(e):
@@ -75,6 +87,7 @@ def write_entry_files():
     os.makedirs(out, exist_ok=True)
     entries, keep = a.get('entries') or {}, set()
     tags = evidence() if GUIDE == 'manga-guide' else {}
+    intent = manga_intent() if GUIDE == 'manga-guide' else {}
     for s in d['series']:
         k = str(s.get('id') or '')
         e = entries.get(k) or s.get('entry')
@@ -84,6 +97,8 @@ def write_entry_files():
         if CUT:  # the page puts these whole fields back in place of the trimmed ones
             more.update({f: e[f] for f in ('content', 'delivery') if f in e})
         own = {f: s[f] for f in CUT['series'] if s.get(f) is not None} if CUT else {}
+        if k in intent:
+            own['intent'] = intent[k]
         fr = {}
         for f in e.get('frames') or []:
             x = {key: v for key, v in f.items() if key not in FRAME_KEEP}

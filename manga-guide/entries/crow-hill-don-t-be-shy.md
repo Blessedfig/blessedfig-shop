@@ -131,12 +131,11 @@ The honest and protective win: the two leaders become a couple, and the stalker,
 
 ## Worldview lenses
 
-Dominant lenses: Expressive individualism (be honest about who and what you love), Progressivism (same-sex romance as normal), Communitarianism (guarding the town).
+Dominant lenses: Expressive individualism (be honest about who and what you love), Communitarianism (guarding the town).
 
 | Lens | Strength (0 to 10) | Stance | Closeness (S to F) | Evidence |
 |---|---|---|---|---|
 | Expressive individualism | 4 | Affirmed | B | Izuhara remade himself after bullying and must learn to show his true feelings (AniList character page). |
-| Progressivism | 3 | Affirmed | B | A same-sex romance presented as natural; crossdressing and transgender tags (AniList). |
 | Communitarianism | 3 | Affirmed | B | Volunteer groups protect each half of the town. |
 | Classical virtue ethics | 2 | Affirmed | B | Courage and justice in Shinba. |
 | Christian, Jewish, Islamic, Hindu ideas, Buddhist ideas, Taoist ideas, Pantheist/New Age, Pagan/occult, Moralistic therapeutic deism, Secular humanism, Naturalism, Stoicism, Existentialism, Absurdism, Utilitarianism, Postmodernism, Critical theory, Marxism, Feminism, Environmentalism, Nihilism, Anti-natalism, Hedonism, Consumerism, Confucian ethics, Bushido / honor code, Duty ethics (deontology), Pacifism / nonviolence, Might makes right, Traditionalism, Liberalism, Libertarianism, Anarchism, Collectivism/authoritarianism, Transhumanism, Pragmatism, Patriotism / nationalism | 0 | Not present | none | No meaningful evidence found. |

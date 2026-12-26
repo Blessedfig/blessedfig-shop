@@ -135,12 +135,11 @@ Those who open their table win: Yutaka finds a home, Minoru finds love and help,
 
 ## Worldview lenses
 
-Dominant lenses: Communitarianism (the shared table, found family), Progressivism (same-sex love accepted).
+Dominant lenses: Communitarianism (the shared table, found family).
 
 | Lens | Strength (0 to 10) | Stance | Closeness (S to F) | Evidence |
 |---|---|---|---|---|
 | Communitarianism | 6 | Affirmed | A | The household that takes Yutaka in; a grandmother who sends meals; the table as the center of the book (ANN; Anime Cafe). |
-| Progressivism | 4 | Affirmed | B | A same-sex couple and a non-traditional family shown as healthy and accepted by a parent (ANN; MangaUpdates Healthy Relationship). |
 | Expressive individualism | 3 | Affirmed | B | Yutaka learns to accept himself and his feelings; Minoru's uncertainty about how Yutaka will react (ANN). |
 | Classical virtue ethics | 3 | Affirmed | B | Hospitality, patience and responsibility practiced until they become character. My own framing. |
 | Secular humanism | 2 | Affirmed | B | Healing comes from people, with no religious frame. |

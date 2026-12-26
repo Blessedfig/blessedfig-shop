@@ -101,7 +101,7 @@ Each row describes how that tradition's own teaching on art and media would usua
 
 ## Winners, losers and sympathy
 
-Effort and honesty are rewarded: Futaro rises from poverty and the sisters pass and find careers, while deception and cruelty are forgiven only after apology; no sister is cast aside in the ending.
+Effort and honesty are rewarded: Futaro rises from poverty and the sisters pass and find careers, while Ichika's deception is forgiven after she apologizes and Nino's drugging of Futaro is never addressed; no sister is cast aside in the ending.
 
 | Side | Worldview it carries | Outcome | How the story treats it |
 |---|---|---|---|

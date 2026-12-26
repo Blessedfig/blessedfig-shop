@@ -142,7 +142,6 @@ Dominant lenses: Existentialism (meaning within a limited time), Classical virtu
 | Classical virtue ethics | 4 | Affirmed | B | Honest apology, courage in illness, compassion and loyalty are what the story rewards (v3, v6). |
 | Communitarianism | 4 | Affirmed | B | Family and friends pull Shizuku back (Okazu); the four meet yearly to remember Kaori (epilogue). |
 | Expressive individualism | 3 | Affirmed | B | Writing as the way Shizuku speaks what she cannot say aloud; the shared novel carries their feelings (Okazu). |
-| Progressivism | 3 | Affirmed | B | A romance between two girls treated as natural, with no conflict over it in sources opened. |
 | Secular humanism | 3 | Affirmed | B | No religious frame; hope comes from human love and art. |
 | Buddhist ideas | 2 | Explored | C | The title's 'utakata' (fleeting foam) and the acceptance of impermanence; imagery only (my own framing). |
 | Christian, Jewish, Islamic, Hindu ideas, Pantheist/New Age, Pagan/occult, Moralistic therapeutic deism, Naturalism, Stoicism, Utilitarianism, Duty ethics, Bushido / honor code, Critical theory, Marxism, Feminism, Postmodernism, Environmentalism, Absurdism, Nihilism, Anti-natalism, Hedonism, Consumerism, Might makes right, Traditionalism, Libertarianism, Liberalism, Anarchism, Patriotism / nationalism, Collectivism/authoritarianism, Transhumanism, Pragmatism, Confucian ethics, Pacifism / nonviolence | 0 | Not present | none | No meaningful evidence found. |

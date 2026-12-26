@@ -134,13 +134,12 @@ There are no villains or losers: the two leads keep their shared life through ev
 
 ## Worldview lenses
 
-Dominant lenses: Communitarianism (home and friends), Expressive individualism (living at one's own pace), Progressivism (implied same-sex couple, explored).
+Dominant lenses: Communitarianism (home and friends), Expressive individualism (living at one's own pace).
 
 | Lens | Strength (0 to 10) | Stance | Closeness (S to F) | Evidence |
 |---|---|---|---|---|
 | Communitarianism | 3 | Affirmed | A | Lodgings, classmates and college friends form a small, kind community (Wikipedia; Tokyopop). |
 | Expressive individualism | 3 | Affirmed | B | Kasumi lives at her own pace; the two build a life that fits them rather than expectations. |
-| Progressivism | 3 | Explored | B | An implied same-sex partnership into adulthood and a side couple (Tokyopop vols. 6-7); never argued for openly. |
 | Secular humanism | 2 | Affirmed | B | Happiness in ordinary human life; no religious frame. |
 | Classical virtue ethics | 2 | Affirmed | B | Sakurako's diligence and responsibility; generosity. |
 | Christian, Jewish, Islamic, Hindu ideas, Buddhist ideas, Taoist ideas, Pantheist/New Age, Pagan/occult, Moralistic therapeutic deism, Naturalism, Stoicism, Existentialism, Absurdism, Utilitarianism, Postmodernism, Critical theory, Marxism, Feminism, Nihilism, Anti-natalism, Hedonism, Traditionalism, Liberalism, Libertarianism, Anarchism, Collectivism/authoritarianism, Might makes right, Consumerism, Environmentalism, Transhumanism, Pragmatism, Confucian ethics, Bushido / honor code, Patriotism / nationalism, Pacifism / nonviolence, Duty ethics (deontology) | 0 | Not present | none | No meaningful evidence found. |

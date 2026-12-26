@@ -142,7 +142,6 @@ Dominant lenses: Love as healing; Expressive individualism (explored); Hedonism 
 |---|---|---|---|---|
 | Expressive individualism | 3 | Explored | C | Both men must face who they are and what they want; Akio, who seemed straight, chooses Umi (MyAnimeList reviews). |
 | Hedonism | 3 | Critiqued | C | Umi's hookups are a way to avoid pain and leave him lonelier (Kuma blurb; KursedArcana). |
-| Progressivism | 3 | Affirmed | B | A same-sex romance presented as natural and good; no opposition voiced. |
 | Existentialism | 2 | Explored | C | The title's "qualia": the felt, private quality of experience, and whether another can understand it (Kuma blurb's note that Akio could not grasp what Umi was going through). |
 | Environmentalism | 2 | Explored | C | Plants, snow, seasons and stray cats as companions in healing (AniList Horticulture, Snowscape, Animals). |
 | Communitarianism | 2 | Affirmed | C | The dorm, a mentor and the cats as a small found family. |

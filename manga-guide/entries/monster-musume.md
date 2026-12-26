@@ -101,7 +101,7 @@ Each row describes how that tradition's own teaching on art and media would usua
 
 ## Winners, losers and sympathy
 
-Kindness and acceptance win: those who welcome liminals (Kimihito, the household, eventually Ms. Smith) are rewarded with love and loyalty; racists, kidnappers and exploiters are beaten, arrested or deported.
+Kindness and acceptance win: those who welcome liminals (Kimihito, the household, eventually Ms. Smith) are rewarded with love and loyalty; racists and kidnappers are beaten, arrested or deported, while the company that profits from liminals is not seriously punished.
 
 | Side | Worldview it carries | Outcome | How the story treats it |
 |---|---|---|---|
@@ -118,7 +118,7 @@ Kindness and acceptance win: those who welcome liminals (Kimihito, the household
 ## Message delivery
 - Style: Woven in
 - Preachiness: 3
-- Opposing views: Strawmanned
+- Opposing views: Strawman
 - Evidence: The racist couple are cartoon villains with no case (ch. 2, 9); prejudice is never given a fair hearing. The anti-prejudice message is carried by situations, not speeches.
 - Note: Acceptance is the stated theme, but the sexual comedy dominates almost every chapter.
 

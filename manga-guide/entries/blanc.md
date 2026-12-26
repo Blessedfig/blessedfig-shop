@@ -158,7 +158,7 @@ Dominant lenses: Expressive individualism (choosing one's own life and love), Pr
 
 **Moral foundations profile (0 to 10):** care 8, loyalty 8, fairness 6, sanctity 2, authority 2, liberty 7.
 
-**Profile notes for parents:** Care and loyalty are high: caregiving, grief and faithfulness carry the book. Authority is low: the father's objection is the obstacle, not a voice the story weighs. Sanctity is low: sex and marriage are framed as the couple's own choice, with an adult sex scene after the funeral whose explicitness is not confirmed. No publisher rating was found for this volume; earlier volumes were rated Teen and Older Teen.
+**Profile notes for parents:** Care and loyalty are high: caregiving, grief and faithfulness carry the book. Authority is low: the father's objection is voiced but shown as harmful. Sanctity is low: sex and marriage are framed as the couple's own choice, with an adult sex scene after the funeral whose explicitness is not confirmed. No publisher rating was found for this volume; earlier volumes were rated Teen and Older Teen.
 
 ## Folkways and cultural values
 

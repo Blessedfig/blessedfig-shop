@@ -19,7 +19,7 @@ Built from summaries, databases and reviews (From summaries); no pages were read
 
 ## Life message
 
-**A hard shell often hides a frightened, caring person, and patience and kindness can draw them out; love grows slowly between equals who learn to be honest.**
+**A hard shell often hides a frightened, caring person, and patience and kindness can draw them out; love grows slowly between two coworkers who learn to be honest.**
 
 | Meta lens | How it reads the series |
 |---|---|
@@ -78,7 +78,7 @@ Each row describes how that tradition's own teaching on art and media would usua
 | Christian Science | A | Minor | Love and gentleness overcoming fear and self-doubt. | Drinking. | Fear of others versus seeing their true goodness. (from general knowledge; to verify) |
 | Orthodox Jewish | B | Minor | Respectful speech; the harm of gossip (lashon hara) shown in ep. 1. | Mixed-gender socializing and dating; swimsuit scene; drinking. | Lashon hara: what did the gossip in ep. 1 do to Azusa? |
 | Conservative Jewish | A | Minor | Kindness and the harm of gossip. | Little to raise. | Shalom bayit begins with honest words. (from general knowledge; to verify) |
-| Reform Jewish | A | Minor | A healthy adult relationship built on respect. | Little to raise. | What makes a relationship between equals? |
+| Reform Jewish | A | Minor | A healthy adult relationship built on respect. | Little to raise. | What makes a relationship equal when one partner is senior to the other? |
 | Muslim | B | Minor | Modest, slow romance; kindness; honesty. | Alcohol is forbidden; dating outside marriage; the swimsuit shoot. | Quran 49:12 on suspicion and backbiting, beside the office gossip. |
 | Hindu | A | Minor | Respect within workplace roles; duty done with care. | Drinking. | Doing one's work well without anxiety over results (Gita 2:47). |
 | Buddhist | A | Minor | Right speech, patience and kindness. | Intoxicants (fifth precept) treated lightly. | Right speech beside the gossip and the honest confession. |

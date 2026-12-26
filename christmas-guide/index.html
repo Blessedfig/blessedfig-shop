@@ -53,11 +53,12 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.1.6/purify.min.js"></script>
 <script>
 window.GUIDE = {
+  publisherMinimum: true, // never show an age younger than the publisher's (shownAge in guide-app/app.js)
   evidenceNote: "This rests on the pages linked here: plot summaries, reviews and some full texts. We did not watch or read every title from start to finish.",
   storage: { key: "xwg-state2", inherit: "cwg-state2" },
   words: { item: "title", items: "titles", Item: "Title", Items: "Titles", kind: "Christmas title", kinds: "Christmas titles" },
   entryFiles: true, // each title opens from series/<id>.json (scripts/guide_slim.py)
-  loadingSizes: { "data.slim.json": 2398927, "realign.slim.json": 5190, "data.json": 6497864, "realign.json": 30528 },
+  loadingSizes: { "data.slim.json": 2474562, "realign.slim.json": 5190, "data.json": 7011922, "realign.json": 30528 },
   startHero: "",
   publishersInSubline: false,
   findLabelClass: "fam-ask",
@@ -102,6 +103,7 @@ window.GUIDE = {
 <script src="../guide-app/explained.js"></script>
 <script src="../guide-app/numbers.js"></script>
 <script src="../guide-app/story.js"></script>
+<script src="../guide-app/intent.js"></script>
 <script src="christmas.js"></script>
 
 

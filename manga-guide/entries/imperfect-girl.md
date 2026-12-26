@@ -33,7 +33,7 @@ Hope source: K — the way through is understanding: the narrator stops rational
 
 ## Content scores
 
-**Overall content level: 7 out of 10** (set by Mental health and by Sexuality, because of the reported nude bath scene with a fourth-grade girl). Content scores measure intensity only: higher = more of it, not better or worse.
+**Overall content level: 7 out of 10** (set by Mental health; the reported nude bath scene with a fourth-grade girl is a separate concern, scored under Sexuality). Content scores measure intensity only: higher = more of it, not better or worse.
 
 | Category | Intensity (0 to 10) | Frequency | Framing | Evidence (with chapter numbers where known) |
 |---|---|---|---|---|
@@ -186,7 +186,7 @@ Japanese source culture: Honne and tatemae (ANN Loveridge), the polite surface o
 
 **Traditions it echoes.** The psychological thriller of captivity, the Japanese first-person confessional novel, and NISIOISIN's own metafiction about storytelling (English Wikipedia). For Christian, Jewish and Muslim readers it raises the duty to the orphan and the bystander's duty to act; for Buddhist readers, seeing through delusion (from general knowledge; to verify).
 
-**How each lens is portrayed.** Existentialism is affirmed: authenticity is chosen in crisis. Postmodernism is explored: the narrator is unreliable and knows it. Duty without love is critiqued through U's notebook. Secular humanism wins by default: people, not God, end the ordeal. Reviewers (ANN Loveridge) turn a critical eye on the art itself for sexualizing the child.
+**How each lens is portrayed.** Existentialism is explored: authenticity is chosen in crisis. Postmodernism is explored: the narrator is unreliable and knows it. Duty without love is critiqued through U's notebook. Secular humanism wins by default: people, not God, end the ordeal. Reviewers (ANN Loveridge) turn a critical eye on the art itself for sexualizing the child.
 
 **Shifts across the series.** Vol. 1 (ch. 1-9): the accident, the abduction and the closet. Vol. 2 (ch. 10-18): days three to five; more freedom in the house, U at school, and the truth he was never meant to learn (Kodansha blurb). Vol. 3 (ch. 19-27): what happened to her parents, the bath scene, the rescue and the flash-forward reunion (AIPT vol. 3; Japanese Wikipedia).
 

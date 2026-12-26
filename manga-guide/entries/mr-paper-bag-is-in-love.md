@@ -101,7 +101,7 @@ Each row describes how that tradition's own teaching on art and media would usua
 
 ## Winners, losers and sympathy
 
-The shy, sincere suitor and the woman who does not judge him by appearances end up together; the harassers lose; the protective friend is neither punished nor proven wrong, simply reassured.
+The shy, sincere suitor and the woman who does not judge him by appearances end up together; the harassers lose; the protective friend is not punished, simply reassured.
 
 | Side | Worldview it carries | Outcome | How the story treats it |
 |---|---|---|---|
