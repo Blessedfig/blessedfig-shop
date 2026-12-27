@@ -206,7 +206,7 @@ Japanese source culture: The Joestar bloodline and inherited duty, and the grati
 
 **How each lens is portrayed.** Existentialist freedom and classical virtue win. Fatalism, whether Stoic acceptance or Pucci's theology, is critiqued. Authoritarian control, in the prison and in Pucci's plan for all humanity, is the enemy. Feminist readers find a strong woman lead and a carceral critique (Anime Feminist), with complaints about Anasui's history. Christianity appears only through a villain; the story judges his abuse of it.
 
-**Shifts across the series.** Volumes 1-5 (ch. 1-45): prison survival, Jotaro's discs, the first allies. Volumes 6-9 (ch. 46-81): Ermes's revenge, the punishment ward, the Green Baby. Volumes 10-15 (ch. 82-135): Pucci's escape, DIO's sons, Weather's past and death. Volumes 16-17 (ch. 136-158): Cape Canaveral, Made in Heaven, the deaths and the new universe.
+**Shifts across the series.** Volumes 1-5 (ch. 1-45): prison survival, Jotaro's discs, the first allies. Volumes 6-9 (ch. 46-81): Ermes's revenge, the punishment ward, the Green Baby. Volumes 10-15 (ch. 82-135): Pucci's escape, DIO's sons, Weather's past. Volumes 16-17 (ch. 136-158): Weather's death, Cape Canaveral, Made in Heaven, the deaths and the new universe.
 
 **Discussion questions.**
 1. Pucci thinks knowing your fate would make people happy. Do you agree?

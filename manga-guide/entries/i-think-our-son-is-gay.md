@@ -89,7 +89,7 @@ Each row describes how that tradition's own teaching on art and media would usua
 | Scientologist | B | Minor | Second-dynamic family bonds and communication. | Little. | Communication as the cure for misunderstanding. (from general knowledge; to verify) |
 | Secular progressive | S | Minor | Coming out on one's own terms; queer life not defined by rejection (ANN); stereotypes and jokes exposed (vol. 4). | Little; the father's homophobia is shown, not endorsed. | Why does Tomoko not tell anyone, even her husband? |
 | Secular humanist | S | Minor | Respect for a child's autonomy over his own story; reason and empathy over prejudice. | Little. | Who gets to tell someone's story? |
-| Conservative / traditional | C | Discuss | A strong, loving family and a devoted mother at home; respect for privacy. | Same-sex identity presented to young readers as good; the traditional father is the one who must change. | Is the father wrong to hope for grandchildren, or only careless in how he says it? |
+| Conservative / traditional | C | Discuss | A strong, loving family and a devoted mother; respect for privacy. | Same-sex identity presented to young readers as good; the traditional father is the one who must change. | Is the father wrong to hope for grandchildren, or only careless in how he says it? |
 | Unitarian Universalist | S | Minor | Inherent worth of every person, shown in the family's acceptance. | Little. | What makes a family safe to be yourself in? |
 | Satanist | A | Minor | Being true to oneself against outdated norms. | Little. | Whose expectations do you live by? |
 | Historically Black Protestant | C | Discuss | A mother's unconditional love; the church-family value of not shaming a child; dignity of every person. | The AME, COGIC and National Baptist bodies teach marriage between a man and a woman; members' views vary (Pew). | "Love covers a multitude of sins" (1 Peter 4:8): how does Tomoko love before she knows? |
@@ -147,7 +147,7 @@ Dominant lenses: Progressivism, Expressive individualism, Communitarianism (fami
 | Communitarianism | 4 | Affirmed | A | The family is the center; siblings and friends look out for each other. |
 | Secular humanism | 3 | Affirmed | A | Empathy and reason replace prejudice; no supernatural framing. |
 | Traditionalism | 3 | Critiqued | D | Expectations of marriage, grandchildren and manly behavior are voiced by the father and gently corrected (vol. 2, 5). |
-| Feminism | 1 | Explored | C | A homemaker's widening view of the world; gender-role remarks questioned. My own framing. |
+| Feminism | 1 | Explored | C | A working mother's widening view of the world; gender-role remarks questioned. My own framing. |
 | Christian, Jewish, Islamic, Hindu ideas, Buddhist ideas, Feel-good faith, Pantheist/New Age, Pagan/occult, Naturalism, Classical virtue ethics, Stoicism, Utilitarianism, Duty ethics, Existentialism, Absurdism, Nihilism, Postmodernism, Critical theory, Marxism, Anti-natalism, Hedonism, Consumerism, Environmentalism, Libertarianism, Liberalism (rights and consent), Anarchism, Authoritarianism, Patriotism / nationalism, Transhumanism, Pragmatism, Confucian ethics, Strength rules, Bushido / honor code, Pacifism / nonviolence | 0 | Not present | none | No meaningful evidence found. |
 
 | Political axis | Score (0 to 10) | Why |

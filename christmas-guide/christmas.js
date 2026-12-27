@@ -84,10 +84,10 @@
     ['Progressive values', 'Progressive values'],
   ];
   // An age choice shows the titles suggested for that age or younger, so "Teens" includes the little ones' books.
-  const fitsAge = (s, a) => !a || BANDS_UP.indexOf(ageBand(s)) <= BANDS_UP.indexOf(a);
+  const fitsAge = (s, a) => !a || BANDS_UP.indexOf(shownAge(s)) <= BANDS_UP.indexOf(a);
 
   function fcard(s) {
-    const b = ageBand(s),
+    const b = shownAge(s),
       f = state.profile && s.entry ? fitFor(s.entry, state.profile) : null,
       r = s.pubrating;
     return `<a class="fbook" href="${link(s)}"><span class="cv">${titleCard(s)}${coverImg(s, 'cover', 'medium')}${f ? gradeTile(f.g, f.prov, 'sm') : ''}</span>
@@ -97,7 +97,7 @@
   }
   const gradedFor = p => (p === 'Christian (any)' ? 'Christian families' : LABEL(p));
   const byAgeThenYear = (a, b) =>
-    BANDS_UP.indexOf(ageBand(a)) - BANDS_UP.indexOf(ageBand(b)) || (+a.year || 0) - (+b.year || 0);
+    BANDS_UP.indexOf(shownAge(a)) - BANDS_UP.indexOf(shownAge(b)) || (+a.year || 0) - (+b.year || 0);
 
   window.viewStart = function () {
     const p = state.profile,
@@ -186,23 +186,13 @@
         );
       const r = s.pubrating;
       const line = `<p class="gradeline">${esc(kindWord(s))}${r ? ` · Rated ${esc(r.rating)} (${esc(r.publisher)})` : ''}</p>`;
-      const it = Array.isArray(s.intent) ? { text: s.intent[0], url: s.intent[1] } : s.intent;
-      const said = it?.none
-        ? 'We looked and found no interview or statement where the makers explain what they meant.'
-        : typeof it === 'string'
-          ? it
-          : it?.text;
-      const source = it?.url ? ` <a href="${esc(it.url)}" rel="noopener">Source</a>` : '';
-      const intent = said
-        ? `<section class="fnbox intent"><p class="eyebrow">What the makers said</p><p>${esc(said)}${source}</p></section>`
-        : '';
       // where minds change; nothing until the title's own file is in, or for a song, stage show or game with none
       const turns =
         Array.isArray(s.turns) && (s.turns.length || !/^(song|stage|game)$/.test(s.kind))
           ? turnsBlock(s)
           : '';
       const i = body.indexOf('<section class="fnbox"');
-      const add = intent + turns;
+      const add = intentBlock(s) + turns;
       if (add) body = i >= 0 ? body.slice(0, i) + add + body.slice(i) : body + add;
       const h = body.indexOf('</h1>'),
         sub = h >= 0 ? body.indexOf('</div>', h) : -1; // just under the title and its byline

@@ -9,7 +9,7 @@ The page draws its first screen from these; the full files load only for the qui
 write-up text is left out; every field that grades, sorts or labels a title is kept, and the page's own merging code
 runs on the slim copies unchanged.
 series/<id>.json: the long write-up text the slim copies leave out, for one title, plus that title's graded
-reasons. Opening a title downloads only its own file (a few KB) instead of the whole catalog.
+reasons and the evidence for its philosophy tags. Opening a title downloads only its own file (a few KB) instead of the whole catalog.
 frames.json: every tradition's grading guide, shared by all titles and the method pages.
 
 The guide's page must set GUIDE.entryFiles. Re-run whenever data.json, realign.json or reasons.json changes
@@ -19,6 +19,8 @@ import json
 import os
 import sys
 
+from manga_evidence import evidence, shown
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 GUIDE = sys.argv[1] if len(sys.argv) > 1 else 'manga-guide'
 D = os.path.join(ROOT, GUIDE)
@@ -26,8 +28,26 @@ FRAME_KEEP = {'frame', 'grade', 'weight', 'est'}
 ENTRY_DROP = {'folkways', 'premise', 'to_verify', 'sources', 'winners_losers', 'foundations'}
 # Guides that also leave out text only a title's own page shows: whole fields of the title, the notes on its content
 # scores, and all of how the message is delivered but its style (which the "push" meter reads).
-TRIM = {'christmas-guide': {'series': ('turns', 'intent', 'picture'), 'content': ('note', 'why_shown'), 'delivery': ('style',)}}
+TRIM = {
+    'christmas-guide': {
+        'series': ('turns', 'intent', 'picture'),
+        'content': ('note', 'why_shown'),
+        'delivery': ('style',),
+    }
+}
 CUT = TRIM.get(GUIDE)
+HOW = {'carries', 'partly', 'other'}
+
+
+def manga_intent():
+    """What each manga's makers said they meant, by title id. Hand-written: {"text", "src": [links]}, with "how" (one of
+    HOW) and "result" when they named an aim the story can be held to, or {"none": true} when a search found nothing."""
+    notes = json.load(open(os.path.join(ROOT, 'scripts', 'manga', 'intent.json'), encoding='utf-8'))
+    for k, n in notes.items():
+        said = n.get('text') and n.get('src') and (n.get('how') in HOW) == bool(n.get('result'))
+        if n != {'none': True} and not said:
+            raise SystemExit(f'scripts/manga/intent.json: fix {k}')
+    return notes
 
 
 def slim_entry(e):
@@ -66,6 +86,8 @@ def write_entry_files():
     out = os.path.join(D, 'series')
     os.makedirs(out, exist_ok=True)
     entries, keep = a.get('entries') or {}, set()
+    tags = evidence() if GUIDE == 'manga-guide' else {}
+    intent = manga_intent() if GUIDE == 'manga-guide' else {}
     for s in d['series']:
         k = str(s.get('id') or '')
         e = entries.get(k) or s.get('entry')
@@ -75,6 +97,8 @@ def write_entry_files():
         if CUT:  # the page puts these whole fields back in place of the trimmed ones
             more.update({f: e[f] for f in ('content', 'delivery') if f in e})
         own = {f: s[f] for f in CUT['series'] if s.get(f) is not None} if CUT else {}
+        if k in intent:
+            own['intent'] = intent[k]
         fr = {}
         for f in e.get('frames') or []:
             x = {key: v for key, v in f.items() if key not in FRAME_KEEP}
@@ -89,6 +113,7 @@ def write_entry_files():
                 'frames': fr,
                 'reason': reason,
                 **({'why': why} if why else {}),
+                **({'tags': shown(tags[k])} if k in tags else {}),
                 **({'series': own} if own else {}),
             },
         )

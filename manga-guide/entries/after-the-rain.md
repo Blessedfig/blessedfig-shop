@@ -165,7 +165,7 @@ Dominant lenses: Existentialism (finding meaning after loss), Classical virtue e
 
 | Dimension | Position | Evidence |
 |---|---|---|
-| Dignity vs honor | 2 | Conflicts end in conversation or silence; Kase's blackmail is simply refused; one punch at a party is the only blow. |
+| Dignity vs honor | 2 | Conflicts end in conversation or silence; Kase's blackmail gets him a date, which she finds repulsive; one punch at a party is the only blow. |
 | Order vs freedom | 5 | Characters choose their own paths, but Kondo's limit and school rules (Yui fired for breaking them) stand. |
 | Civic vs kin | 4 | The workplace and school friendships matter more than family, though Kondo's son and Akira's mother are present. |
 | Equality vs hierarchy | 4 | The manager is teased by his staff; the age and power gap is respected by the adult. |

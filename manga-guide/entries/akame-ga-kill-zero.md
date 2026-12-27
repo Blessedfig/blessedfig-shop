@@ -101,7 +101,7 @@ Each row describes how that tradition's own teaching on art and media would usua
 
 ## Winners, losers and sympathy
 
-The Empire's system destroys nearly everyone it touches; the only child who escapes does so by seeing the truth and turning her sword on her trainer.
+The Empire's system destroys nearly everyone it touches; Akame escapes by seeing the truth and turning her sword on her trainer.
 
 | Side | Worldview it carries | Outcome | How the story treats it |
 |---|---|---|---|

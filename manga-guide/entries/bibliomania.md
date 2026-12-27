@@ -114,9 +114,9 @@ No one wins. Every guest who chose a perfect fantasy is consumed; the serpent th
 **Fan favorites versus the official moral.** No official poll exists for a one-volume web manga. AniList reviewers rate it very highly (three of four give 100) and praise the art and the twist; one calls the second read essential, as the author recommends at the end. Readers and story agree on the warning against escapism; readers debate whether Alice is a villain or a tragic anti-hero (AniList character page).
 
 ## Message delivery
-- Style: Implicit
+- Style: Subtle
 - Preachiness: 3
-- Opposing views: Engaged
+- Opposing views: Fair
 - Evidence: The serpent's defense of staying (the real world is pain) is given strongly by the guests themselves (ch. 5), and Alice answers it; the twist then turns her answer against her.
 - Note: The message is carried by allegory and a final reveal rather than by narration; readers are invited to re-read.
 

@@ -163,7 +163,7 @@ Dominant lenses: Pagan/occult (a summoned deity as guardian), Communitarianism (
 | Dimension | Position | Evidence |
 |---|---|---|
 | Dignity vs honor | 4 | Little honor conflict; quiet domestic life. |
-| Order vs freedom | 6 | Yuu breaks his uncle's rule; the pair live by their own pact. |
+| Order vs freedom | 6 | Yuu breaks his guardian's rule; the pair live by their own pact. |
 | Civic vs kin | 8 | Family, even a made one, is the whole goal (Wikipedia). |
 | Equality vs hierarchy | 5 | Big-sister and little-brother roles set by contract; Chiyo is far more powerful. |
 | Tradition vs secular-rational | 3 | Rural setting, storehouses, spirits and ritual; no modern rationalism. |

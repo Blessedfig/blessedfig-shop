@@ -185,7 +185,7 @@ Japanese source culture: The story reflects Japanese debates over the idol and t
 
 ## Philosophy essay
 
-**The central question.** What does a teacher owe a student when every adult around that student is selling them? Class G is a school class whose members are also products: their agencies, parents and producers profit from them, and some want their bodies too. Onizuka is the one adult in the room who wants nothing from them.
+**The central question.** What does a teacher owe a student when every adult around that student is selling them? Class G is a school class whose members are also products: their agencies, parents and producers profit from them, and some want their bodies too. Onizuka is the adult who repeatedly protects them, though he crosses the line himself with a student in volume 12.
 
 **The answer the story gives.** Protect them first and ask permission later. Each arc ends with a student freed from an adult who was using them: Natsu from a producer (vol. 4), Ririka from a fraudulent 'family' (vol. 7), Hitomi from the Elite Club (vol. 11), Kazuki from his father's chaos (vol. 12). The cost is made plain by the frame: the teacher is in prison, and he says he would do it again.
 

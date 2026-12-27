@@ -134,13 +134,12 @@ The contest is still open in English: no suitor has won and none is condemned, w
 
 ## Worldview lenses
 
-Dominant lenses: Expressive individualism, Progressivism, Hedonism (all my own framing; no source applies these labels).
+Dominant lenses: Expressive individualism, Hedonism (all my own framing; no source applies these labels).
 
 | Lens | Strength (0 to 10) | Stance | Closeness (S to F) | Evidence |
 |---|---|---|---|---|
 | Expressive individualism | 5 | Affirmed | B | Mei's quest to find out what she truly feels drives the story; no outside standard is consulted except a professor who is also a suitor (Okazu vols. 3-4). My own framing. |
 | Hedonism | 4 | Explored | C | Pleasure (kissing feels good with both Karin and Kaoru, vol. 3) is the data Mei must interpret; the title asks whether pleasure equals love, without yet answering. My own framing. |
-| Progressivism | 4 | Affirmed | B | A lesbian protagonist and all-female harem presented as ordinary; ANN calls it a rare gay harem; no one is shamed (Okazu). My own framing. |
 | Existentialism | 2 | Explored | C | Choice under uncertainty about one's own heart. |
 | Feminism | 1 | Explored | C | Women's desire centered; the fan-service framing in a seinen magazine cuts the other way. |
 | Christian, Jewish, Islamic, Hindu ideas, Buddhist ideas, Taoist ideas, Pantheist/New Age, Pagan/occult, Moralistic therapeutic deism, Secular humanism, Naturalism, Classical virtue ethics, Stoicism, Utilitarianism, Critical theory, Marxism, Postmodernism, Environmentalism, Absurdism, Nihilism, Anti-natalism, Consumerism, Might makes right, Communitarianism, Traditionalism, Libertarianism, Liberalism, Anarchism, Collectivism/authoritarianism, Transhumanism, Pragmatism, Confucian ethics, Bushido / honor code, Patriotism / nationalism, Pacifism / nonviolence, Duty ethics (deontology) | 0 | Not present | none | No meaningful evidence found. |

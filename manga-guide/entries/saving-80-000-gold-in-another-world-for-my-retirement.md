@@ -19,7 +19,7 @@ Built from summaries, databases and reviews (From summaries); no pages were read
 
 ## Life message
 
-**Secure your own future with your wits, then use your advantages to protect the friends and the place you come to love; money buys safety and freedom, and cleverness beats force.**
+**Secure your own future with your wits, then use your advantages to protect the friends and the place you come to love; money buys safety and freedom, and cleverness and modern know-how win out.**
 
 | Meta lens | How it reads the series |
 |---|---|

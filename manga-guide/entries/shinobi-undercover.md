@@ -94,7 +94,7 @@ Each row describes how that tradition's own teaching on art and media would usua
 | Satanist | B | Minor | Competence and self-mastery. | Self-sacrifice for others. | Strength through skill. (from general knowledge; to verify) |
 | Historically Black Protestant | B | Discuss | Standing with the bullied; endurance; community lifting up the lonely. | Violence; deception. | "Bear one another's burdens" (Galatians 6:2): how does Squad 9 do this? |
 | Atheist | A | Minor | Friendship and training, not fate, make the hero; institutions questioned. | Little. | What changes Yodaka: talent or other people? |
-| Agnostic | A | Minor | An unpreachy story of growth and loyalty. | Little. | What would you do if your job and your heart disagreed? |
+| Agnostic | A | Minor | A story of growth and loyalty. | Little. | What would you do if your job and your heart disagreed? |
 | Nothing in particular | A | Minor | Friends, fun action and a shy hero who wins. | Some fights may be intense for younger readers. | What would you say to a friend as shy as Yodaka? |
 
 **Where traditions disagree.** Nearly all frames welcome the story's core: a frightened loner who learns friendship and protects someone out of love. The split is over force. Peace churches (Anabaptist) and Jehovah's Witness families read a hero whose calling is combat in a state security force as part of the message, while most other traditions accept defense of the innocent. Progressive readers welcome the gentle treatment of anxiety but may question a secret agency drawn as heroic, which the story itself partly questions.

@@ -132,12 +132,11 @@ Nobody loses: the two friends' mutual feelings are rewarded, the supportive clas
 
 ## Worldview lenses
 
-Dominant lenses: Expressive individualism, Progressivism (both my own framing; no source applies these labels).
+Dominant lenses: Expressive individualism (my own framing; no source applies this label).
 
 | Lens | Strength (0 to 10) | Stance | Closeness (S to F) | Evidence |
 |---|---|---|---|---|
 | Expressive individualism | 4 | Affirmed | B | The story is about discovering and acting on one's true feelings: Tsukushi's self-examination (vol. 1) and confession (ch. 34). My own framing. |
-| Progressivism | 3 | Affirmed | B | Same-sex romance between teens presented as ordinary and good, with an openly supportive peer group and a lesbian couple as models (Okazu). Not argued, simply assumed. My own framing. |
 | Communitarianism | 2 | Affirmed | B | Friends as a support network who help Tsukushi plan (vol. 2, ch. 15, 21). |
 | Christian, Jewish, Islamic, Hindu ideas, Buddhist ideas, Taoist ideas, Pantheist/New Age, Pagan/occult, Moralistic therapeutic deism, Secular humanism, Naturalism, Classical virtue ethics, Stoicism, Utilitarianism, Critical theory, Marxism, Feminism, Postmodernism, Environmentalism, Existentialism, Absurdism, Nihilism, Anti-natalism, Hedonism, Consumerism, Might makes right, Traditionalism, Libertarianism, Liberalism, Anarchism, Collectivism/authoritarianism, Transhumanism, Pragmatism, Confucian ethics, Bushido / honor code, Patriotism / nationalism, Pacifism / nonviolence, Duty ethics (deontology) | 0 | Not present | none | No meaningful evidence found. |
 

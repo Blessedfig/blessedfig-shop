@@ -201,7 +201,7 @@ Japanese source culture: School-class hierarchy, ijime bullying and the passive 
 1. Kii ignored Tsukune's bullying because he did not want trouble. What does the story say about bystanders?
 2. Akuta threatens two girls when we first meet him, and later becomes a hero. Should the story have kept him in the group? Why or why not?
 3. Kii shoots Tsukune because someone says it will save the world. Was that ever right?
-4. Is a world remade without the magical girls a happy ending, if no one remembers what happened?
+4. Is a world remade without the magical girls a happy ending, if only some people remember what happened?
 5. Why do you think some readers enjoy horror this extreme? What does it do to the reader?
 
 ## How readers took it

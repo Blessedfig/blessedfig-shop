@@ -130,7 +130,7 @@ The game-makers fall and the site is destroyed; the siblings who protect each ot
 ## Creator and publisher context
 
 - Okushō (story) and Shizumu Watanabe (art); Watanabe later drew Dead Account (Wikipedia). A spin-off novel, Real Account 0, was written by Ren Kanan (2019).
-- The series moved between Kodansha magazines three times (Wikipedia, citing Comic Natalie).
+- The series moved between Kodansha magazines more than once (Wikipedia, citing Comic Natalie).
 - No creator interview or statement on themes, fan service or the sibling storyline was found. **Status: Needs more info on the creators.**
 - Publisher: Kodansha (Bessatsu and Weekly Shōnen Magazine). English: Kodansha Comics, rated 16+.
 - No controversies involving the creators were found.

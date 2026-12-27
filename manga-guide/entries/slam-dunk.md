@@ -207,7 +207,7 @@ Japanese source culture: The furyō delinquent style, senpai-kohai deference, sc
 **Discussion questions.**
 1. Why does Mitsui break down when he sees Anzai again? What did he really want?
 2. Sakuragi has to practice basics for weeks before he can play. Why does Akagi insist on that?
-3. Sakuragi's friends take the blame for a fight they started for him. Was that right?
+3. Sakuragi's friends take the blame for a fight that Mitsui's gang started. Was that right?
 4. Sakuragi keeps playing with a serious back injury. Was that brave, foolish, or both?
 5. The captain is called "gorilla" throughout. How do nicknames like that feel to the person on the receiving end?
 

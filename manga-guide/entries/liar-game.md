@@ -179,7 +179,7 @@ Dominant lenses: Classical virtue ethics, Communitarianism, Pragmatism, Secular 
 
 Closest clusters: Protestant Europe; The Left Coast; The Midlands
 
-Japanese source culture: The debt pressure, the shame of being "stupidly honest," the teacher-student bond (Fujisawa) and the group-harmony solution reflect Japanese settings; the story's attack on blind obedience and its praise of one stubborn individual who will not deceive push against conformity rather than simply reflecting it.
+Japanese source culture: The debt pressure, the shame of being "stupidly honest," the teacher-student bond (Fujisawa) and the group-harmony solution reflect Japanese settings; the story's attack on blind obedience and its praise of one stubborn individual who values honesty, even though she sometimes lies to win, push against conformity rather than simply reflecting it.
 
 ## Philosophy essay
 
