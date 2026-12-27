@@ -136,13 +136,12 @@ Selfless love is honored: Koharu gives up her life and then her claim on Aki, an
 
 ## Worldview lenses
 
-Dominant lenses: Classical virtue ethics (self-giving love and courage), Expressive individualism, Progressivism (matches regardless of gender).
+Dominant lenses: Classical virtue ethics (self-giving love and courage), Expressive individualism.
 
 | Lens | Strength (0 to 10) | Stance | Closeness (S to F) | Evidence |
 |---|---|---|---|---|
 | Classical virtue ethics | 4 | Affirmed | B | Self-sacrifice (ch. 1), selfless love in the first mission (ch. 2-6), courage over cowardice (ch. 13). |
 | Expressive individualism | 3 | Affirmed | B | Aki learns to live for herself (The A.V. Club); Koharu urges Ito to say what she feels, out of her own regret (vol. 2). |
-| Progressivism | 3 | Affirmed | B | Same-sex and opposite-sex matches treated as equally fitting (Yatta-Tachi; The A.V. Club). |
 | Communitarianism | 3 | Affirmed | B | Rival Cupids learn to work together (vol. 2; Siliconera). |
 | Might makes right | 3 | Explored | C | Disputes between Cupids are settled by shoot-outs (ch. 0, 8), but Koharu's compromise is the better answer (ch. 0; Yatta-Tachi). |
 | Existentialism | 3 | Explored | C | Death before love; what to do with a second chance. |

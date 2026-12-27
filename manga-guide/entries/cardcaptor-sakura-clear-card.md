@@ -147,7 +147,6 @@ Dominant lenses: Communitarianism and Classical virtue ethics (kindness, honesty
 | Classical virtue ethics | 4 | Affirmed | B | Honesty, courage, kindness and self-control (power must not grow unchecked, v5-7) are the story's measures of character. |
 | Expressive individualism | 3 | Affirmed | B | Akiho's right to choose her own life against those who decide for her, whether clan or loving guardian (v16, fan wiki). |
 | Pacifism / nonviolence | 3 | Affirmed | B | No villain is defeated; even Kaito is freed; conflicts end in understanding (ANN: no traditional villains). Implicit rather than argued. |
-| Progressivism | 3 | Affirmed | B | A same-sex couple accepted without comment (v11); Anime Feminist finds the sequel less progressive than the original. |
 | Moralistic therapeutic deism | 2 | Affirmed | B | Be kind, do your best, and "everything will surely be all right"; a benign universe without a named God. |
 | Collectivism/authoritarianism | 2 | Critiqued | D | The society and clan seek to bring all magic under their command and use a child as a tool. |
 | Traditionalism | 2 | Explored | C | Family heirlooms, a great-grandfather's blessing (v5), clan duty (the Li clan), seasonal rites. |

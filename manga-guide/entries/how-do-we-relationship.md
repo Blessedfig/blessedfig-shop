@@ -117,7 +117,7 @@ No one wins by beating anyone; characters do well when they grow in honesty and 
 ## Message delivery
 - Style: Woven in
 - Preachiness: 2
-- Opposing views: Engaged
+- Opposing views: Fair
 - Evidence: ANN says it handles queer issues without being preachy; Okazu praises how homophobic friends and a well-meaning mother are drawn as good people with real flaws (vol. 9).
 - Note: The message comes through character growth and conflict, not speeches; even its villains are ordinary people.
 

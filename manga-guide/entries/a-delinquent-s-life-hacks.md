@@ -113,7 +113,7 @@ Everyone Sakurai helps benefits; those who misjudged him learn better. No one lo
 **Fan favorites versus the official moral.** MyAnimeList favorites show Sakurai far ahead; one reviewer's favorite is Mito-chan, the most developed side character. Reviewers mostly enjoy the formula and some wished for more romance or backstory.
 
 ## Message delivery
-- Style: Explicit
+- Style: Woven in
 - Preachiness: 3
 - Opposing views: None shown
 - Evidence: Every chapter states a tip outright (premise; MyAnimeList reviews); the tips are practical, not moral.

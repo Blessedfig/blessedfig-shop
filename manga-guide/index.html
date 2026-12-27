@@ -56,8 +56,9 @@
 window.GUIDE = {
   storage: { key: "mwg-state2" },
   words: { item: "series", items: "series", Item: "Series", Items: "Series", kind: "manga", kinds: "manga" },
+  evidenceNote: "This rests on the pages linked here: summaries, reviews and interviews. It is not a page-by-page read of the manga.",
   entryFiles: true, // each series opens from series/<id>.json (scripts/guide_slim.py)
-  loadingSizes: { "data.slim.json": 13677619, "realign.slim.json": 7528868, "data.json": 26554572, "realign.json": 22590434 },
+  loadingSizes: { "data.slim.json": 14095064, "realign.slim.json": 7633052, "data.json": 27219514, "realign.json": 22747874 },
   startHero: "<figure class=\"mhero\"><img src=\"../img/manga_hero.webp\" width=\"720\" height=\"603\" alt=\"Three manga-style kids and a white goose cheering, holding books\" fetchpriority=\"high\"></figure>",
   publishersInSubline: true,
   findLabelClass: "eyebrow",
@@ -76,7 +77,7 @@ window.GUIDE = {
     popularNote: "Popularity is AniList's count of readers tracking each series.",
     bandSource: " (AniList)",
     noPubRating: "No publisher rating on file yet.",
-    bandFloor: "<p>Some series also get a <strong>minimum band</strong> from strong reader tags on AniList, because a quick read built from summaries can understate them: a horror series is at least 13+, as is one tagged for suicide, self-harm, abuse or a death game; one strongly tagged for gore, torture, psychosexual themes, sexual violence or heavy body horror is at least 16+. Hover the age chip to see why.</p>",
+    bandFloor: "<p>Some series also get a <strong>minimum band</strong> from strong reader tags on AniList, because a quick read built from summaries can understate them: a horror series is at least 13+, as is one tagged for suicide, self-harm, abuse or a death game; one strongly tagged for gore, torture, psychosexual themes, sexual violence or heavy body horror is at least 16+. Hover the age chip to see why.</p><p>Some ages were raised after a second look at the review, and its page says why. When all we have is an unexplained label from a database, we don't guess: the series says <strong>Age not established</strong> and stays out of the younger age filters.</p>",
     previewEyebrow: "Look inside before you buy",
     previewNote: "Opens the publisher's own free preview in a new tab. We link to it and never copy pages.",
     coverCredit: "Cover art via AniList",
@@ -104,6 +105,7 @@ window.GUIDE = {
 <script src="../guide-app/deep.js"></script>
 <script src="../guide-app/explained.js"></script>
 <script src="../guide-app/numbers.js"></script>
+<script src="../guide-app/intent.js"></script>
 <script src="creators.js"></script>
 <script src="cast.js"></script>
 

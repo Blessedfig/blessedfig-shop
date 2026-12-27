@@ -23,7 +23,7 @@ Built from summaries, databases and reviews (From summaries); no pages were read
 
 | Meta lens | How it reads the series |
 |---|---|
-| Evolutionary biology | A story about kin who fail their young: a father who abuses his daughter, a mother who sells her child, a stepfather who orders a killing out of jealousy. Ian's search for his sister is a search for the one attachment that held. |
+| Evolutionary biology | A story about kin who fail their young: a father who abuses his daughter, a mother who sells her child, Irene's stepfather, who orders a killing out of jealousy. Ian's search for his sister is a search for the one attachment that held. |
 | Pragmatic | Nothing in Ian's life is fixed by planning: the running record, the reunion and the novel all come too late. Jim's choice is whether to watch or to act (MyAnimeList reader BlueKite: intervention would have prevented the ending). |
 | Religious | No religion appears in sources opened. PopMatters reads Ian through Buddhist and Zen ideas (impermanence, suffering, no-self, D.T. Suzuki's idea of eternal loneliness) and suggests he might be read as an enlightened figure. Faith readers will find grave sins (incest, child abuse, a mother's abandonment) shown as the wounds they are, and a hero who keeps loving without bitterness, but no hope beyond this life. |
 | Socio-cultural | An Australian, British and American setting drawn by a Japanese artist; homelessness, prostitution and HIV; Jim and his neighbor Rick are gay men distant from families who could not accept them (Wikipedia). Ganriki reads it as a study of damage passed down a family and of the gap between simple stories and messy lives. |
@@ -48,7 +48,7 @@ Hope source: F — what hope there is lies in family love, longed for, rarely re
 
 | Values theme | Presence | Portrayal |
 |---|---|---|
-| Family and authority | Central | Every parent fails Ian: a cold father who abused his daughter, an alcoholic mother who sells her son and later disowns him, a jealous stepfather who orders a killing (Wikipedia). The sister who loved him goes to prison trying to make a new life for them (Soliloquy in Blue). Ian, in turn, keeps a young mother with her family (epilogue). |
+| Family and authority | Central | Both of Ian's parents fail him: a cold father who abused his daughter, and an alcoholic mother who sells her son and later disowns him. Irene's jealous stepfather orders the killing (Wikipedia). The sister who loved him goes to prison trying to make a new life for them (Soliloquy in Blue). Ian, in turn, keeps a young mother with her family (epilogue). |
 | Religion and spirituality | Absent | No religion in sources opened; PopMatters offers a Buddhist reading. |
 | Gender and identity (incl. LGBTQ) | Recurring | Jim is gay and distant from his family as a result; Rick ran away from home rather than face his parents about being gay (Wikipedia; MangaUpdates Homophobia tag). Both are treated with sympathy. |
 | Politics and social issues | Recurring | Child sexual exploitation, HIV, homelessness, alcoholism, prison. |

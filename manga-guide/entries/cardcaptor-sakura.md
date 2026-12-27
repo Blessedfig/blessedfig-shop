@@ -138,14 +138,13 @@ Everyone wins: there are no villains, only tests. The story rewards kindness, ho
 
 ## Worldview lenses
 
-Dominant lenses: Communitarianism and Expressive individualism (love freely given), Pagan/occult (magic as setting), Progressivism (love without judgment).
+Dominant lenses: Communitarianism and Expressive individualism (love freely given), Pagan/occult (magic as setting).
 
 | Lens | Strength (0 to 10) | Stance | Closeness (S to F) | Evidence |
 |---|---|---|---|---|
 | Communitarianism | 5 | Affirmed | B | Family, friends and even the cards stand with Sakura; she becomes Yue's friend rather than master (v6, v11). |
 | Expressive individualism | 5 | Affirmed | B | Every love is allowed to be what it is; Tomoyo's costumes and filming as self-expression. |
 | Pagan/occult | 5 | Explored | C | Sorcery, magic circles, sun and moon guardians, cards likened to tarot (AFA, 2002); framed as fantasy rather than real practice. |
-| Progressivism | 4 | Affirmed | B | Same-sex love normalized for a young audience (Yukito and Toya, Tomoyo, Sonomi); genderless guardians. |
 | Classical virtue ethics | 4 | Affirmed | B | Courage, honesty, kindness and diligence; Sakura's character is the series' argument. |
 | Pacifism / nonviolence | 3 | Affirmed | B | Sakura refuses to hurt Yue even to pass the final judgment (v6) and seals rather than destroys; but conflict is light throughout. |
 | Feminism | 3 | Affirmed | B | A girl hero whose power comes from her heart and her outfits (Screen Rant via Wikipedia); Sonomi as a company president. |

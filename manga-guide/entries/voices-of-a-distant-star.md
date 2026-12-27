@@ -19,7 +19,7 @@ Built from summaries, databases and reviews (From summaries); no pages were read
 
 ## Life message
 
-**Love and loyalty can hold across years and light-years: two young people separated by war and time keep faith with each other, and the boy left behind turns his waiting into action and goes to find her.**
+**Love and loyalty can hold across years and light-years: two young people are separated by war and time, and the boy left behind, who for a while gives up waiting, in the end goes to find her.**
 
 | Meta lens | How it reads the series |
 |---|---|

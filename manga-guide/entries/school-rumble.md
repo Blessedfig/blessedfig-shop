@@ -112,7 +112,7 @@ Sincere love is honored even when it fails: Harima loses Tenma but grows, and th
 | Oji Karasuma | Silent love | Confesses in a vision before losing his memory (ch. 273) | Sympathetic |
 | Imadori and Nishimoto | Lechery | Beaten repeatedly; Nishimoto exposed in a mayoral race (School Rumble Z) | Mocked |
 
-**Fan favorites versus the official moral.** Harima is Kobayashi's own favorite (Wikipedia) and a fan favorite; Itoko placed 8th in a character poll (Wikipedia). TV Tropes records fan frustration that the main pairings were left unresolved and that the finale centered on Tenma. Here fans and the official ending diverge: many readers wanted Harima to win Tenma or Eri outright.
+**Fan favorites versus the official moral.** Harima is Kobayashi's own favorite (Wikipedia) and a fan favorite; Itoko placed 8th in a character poll (Wikipedia). TV Tropes records fan frustration that the main pairings were left unresolved and that the finale centered on Tenma. Here fans and the main series diverge: many readers wanted Harima to win Tenma or Eri outright. The epilogue, School Rumble Z, later shows Harima married to Eri (Wikipedia; TV Tropes calls it unclear).
 
 ## Message delivery
 - Style: Woven in

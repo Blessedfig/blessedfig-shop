@@ -52,11 +52,14 @@ if _opt('--out'):
 CG.mkdir(exist_ok=True)
 CACHE = ROOT / 'scripts' / 'classics' / 'olcache.json'
 OFFLINE = '--offline' in sys.argv
+# The youngest readers each title is made for, apart from how mature its content is: {slug: band}. A title with no line
+# (poems, speeches) goes by its content alone. The rule is section 4 of scripts/codebook/age-rule.md.
+WRITTEN_FOR = json.loads((ROOT / 'scripts' / 'ages' / 'written_for.json').read_text(encoding='utf-8'))
 # Pictures for titles Open Library has no cover for (films, carols...): {slug: {url, credit, page}}. Deleting a line
 # takes that picture off the site at the next build.
 PICTURES = json.loads((ROOT / _opt('--pictures')).read_text(encoding='utf-8')) if _opt('--pictures') else {}
 # What the makers said they were after, researched apart from the write-ups: {slug: {text, url}}, or {none: true} where a
-# search found no statement. A line here replaces the entry's own author_intent.
+# search found no statement. "how" (carries, partly, other) and "result" say whether the story bears out an aim they named. A line here replaces the entry's own author_intent.
 INTENT = json.loads((ROOT / _opt('--intent')).read_text(encoding='utf-8')) if _opt('--intent') else {}
 
 GROUPS = {
@@ -89,6 +92,8 @@ GROUPS = {
     'SE': ['Secular humanist', 'Atheist', 'Agnostic', 'Nothing in particular'],
 }
 SOLO = ["Bahá'í", 'Wiccan / Pagan', 'Scientologist', 'Satanist', 'Conservative / traditional']
+# what a for/against tag shows readers: why it is there, and the fair case on the other side ({text, src})
+EV_FIELDS = ('why', 'basis', 'where', 'quote', 'quote_where', 'src', 'other')
 CATS = [
     'Violence',
     'Fear and intensity',
@@ -114,8 +119,22 @@ CREATOR_ROLE = {'film': 'Director', 'tv': 'Director', 'episode': 'Director', 'so
                 'stage': 'Creator', 'game': 'Developer'}
 
 
+def same_title(ours, theirs):
+    """The same title, give or take a leading article or a subtitle. A translated title needs an olkey."""
+
+    def words(x):
+        x = ' '.join(re.sub(r'[^\w ]', ' ', _norm(re.sub(r'[-\u2013\u2014]', ' ', x))).split())
+        return re.sub(r'^(the|a|an) ', '', x)
+
+    main = re.split(r'[:;(]', theirs)[0]
+    return bool(words(ours)) and words(ours) in (words(theirs), words(main))
+
+
 def ol_lookup(e, cache):
-    """Best Open Library work for the book: the most-logged result whose author or title matches (olkey pins one)."""
+    """Best Open Library work for the book: the most-logged result with its author and title (olkey pins one).
+
+    A cached {'none': why} means someone looked and found no record, so the page shows no cover and no link.
+    """
     k = e['slug']
     if cache.get(k):
         return cache[k]
@@ -139,18 +158,15 @@ def ol_lookup(e, cache):
             pick = None
             if e.get('olkey'):
                 pick = next((d for d in docs if d.get('key') == e['olkey']), None)
-            if not pick:
+            else:  # the author alone is not enough: that once gave Twelfth Night the record for another Shakespeare play
                 pick = next(
                     (
                         d
                         for d in docs
-                        if surname in _norm(' '.join(d.get('author_name', [])))
-                        and _norm(title).split()[-1] in _norm(d.get('title', ''))
+                        if surname in _norm(' '.join(d.get('author_name', []))) and same_title(title, d.get('title', ''))
                     ),
                     None,
                 )
-            if not pick:
-                pick = next((d for d in docs if surname in _norm(' '.join(d.get('author_name', [])))), None)
             if not pick and 'title=' not in url:
                 url = 'https://openlibrary.org/search.json?' + urllib.parse.urlencode(
                     {k2: v for k2, v in q.items() if k2 != 'q'} | {'title': title, 'author': author}
@@ -237,7 +253,11 @@ def main():
     ids = [e['id'] for e in entries]
     assert len(ids) == len(set(ids)), 'duplicate ids'
     EVID = {}
-    for ef in sorted((ROOT / 'scripts' / 'classics' / 'evidence').glob('*.json')):
+    # The Christmas guide's own notes are read last, so they win over a note on a book it shares with the Classics.
+    evidence_files = sorted((ROOT / 'scripts' / 'classics' / 'evidence').glob('*.json'))
+    if CG.name == 'christmas-guide':
+        evidence_files += sorted((ROOT / 'scripts' / 'christmas' / 'evidence').glob('*.json'))
+    for ef in evidence_files:
         for slug, rows in json.load(open(ef)).items():
             if slug.startswith('_'):
                 continue
@@ -279,11 +299,7 @@ def main():
                         'stance': ch.get('stance', r.get('stance', 'Critiqued')),
                         'label': r['lens'],
                         'added': ch.get('note', 'Added after checking the evidence.'),
-                        'ev': {
-                            k: r[k]
-                            for k in ('why', 'basis', 'where', 'quote', 'quote_where', 'src')
-                            if r.get(k)
-                        },
+                        'ev': {k: r[k] for k in EV_FIELDS if r.get(k)},
                     }
                 )
         for L in lenses:  # evidence pass: why each for/against tag is there (scripts/classics/evidence/)
@@ -295,7 +311,7 @@ def main():
                 L['was'] = f'{L["stance"]} {L["strength"]}'
                 L['stance'], L['strength'] = ch.get('stance', L['stance']), ch.get('strength', L['strength'])
                 L['changed'] = ch.get('note', '')
-            L['ev'] = {k: x[k] for k in ('why', 'basis', 'where', 'quote', 'quote_where', 'src') if x.get(k)}
+            L['ev'] = {k: x[k] for k in EV_FIELDS if x.get(k)}
         dom = ', '.join(
             l['lens']
             for l in sorted(
@@ -385,10 +401,13 @@ def main():
                 'actions': e.get('actions') or TURNS.get(e['slug'], {}).get('actions'),
                 'entry': entry,
                 'lang': e.get('lang'),
-                'pages': ol.get('number_of_pages_median'),
+                # for a poem or speech, Open Library counts the pages of the book it was printed in;
+                # an entry's own `pages` wins, and null hides the count
+                'pages': e['pages'] if 'pages' in e else None if e['_kind'] == 'short' else ol.get('number_of_pages_median'),
                 'ol': ol.get('key'),
                 'wiki': next((s for s in e.get('sources', []) if 'wikipedia.org' in s), None),
                 'grades': GRADES.get(e['slug']),
+                'written_for': WRITTEN_FOR.get(e['slug']),
                 **({'picture': [picture['credit'], picture['page']]} if picture else {}),
                 'kind': e.get('kind') or e['_kind'],
             }

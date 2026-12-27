@@ -91,7 +91,7 @@ Each row describes how that tradition's own teaching on art and media would usua
 | Secular humanist | C | Significant | Teamwork and reason (Kei's strategy) beat the monsters; no gods. | Sexualized minors; gore for its own sake. | What makes the team work? |
 | Conservative / traditional | C | Significant | Courage, loyalty, mentors who sacrifice. | Sexualized teen girls; gore; revenge. | What do Fujimoto and Abiko teach by example? |
 | Unitarian Universalist | C | Discuss | Worth of each victim; justice against abuse. | Consent and the sexualization of minors. | Does the story treat every life as worthy? |
-| Satanist | C | Discuss | Self-reliance and strength; contempt for those who blindly obey. | Satanic rules forbid harming children: sexualized minors. | Strength, or cruelty? (from general knowledge; to verify) |
+| Satanist | C | Discuss | Strength, courage and the will to survive under an arbitrary power. | Satanic rules forbid harming children: sexualized minors. | Strength, or cruelty? (from general knowledge; to verify) |
 | Historically Black Protestant | D | Significant | Endurance under oppression by a cruel power; protecting the weak. | Sexualized images of girls; gore; revenge; no God in view. | "Vengeance is mine, says the Lord" (Romans 12:19) beside the girls' temptation. |
 | Atheist | C | Significant | Problems solved by effort and reason; no faith answer. | Sexualized minors; harm in normalizing it. | What gives the girls' lives meaning in a world run by a machine? |
 | Agnostic | C | Significant | Open questions about death and what Gantz is. | Sexualized minors; gore. | What do we really know about Gantz, and does it matter? |

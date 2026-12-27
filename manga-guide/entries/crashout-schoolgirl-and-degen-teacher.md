@@ -157,7 +157,7 @@ Dominant lenses: Existentialism (reasons to live), Expressive individualism (the
 
 **Moral foundations profile (0 to 10):** care 7, loyalty 6, fairness 3, sanctity 2, authority 2, liberty 6.
 
-**Profile notes for parents:** The series runs on care (staying with someone in pain) and loyalty (the couple keep faith with each other). Authority is very low: the teacher's role is the thing the story asks readers to look past. Sanctity is low: suicide is joked about and the relationship's impropriety is treated as romantic tension. Comikey shows no age rating; the guide treats it as an older-teen title because of the suicide content and the premise.
+**Profile notes for parents:** The series runs on care (staying with someone in pain) and loyalty (the couple keep faith with each other). Authority is very low: the teacher's role is the thing the story asks readers to look past. Sanctity is low: suicide is joked about and the relationship's impropriety is treated as romantic tension. Comikey shows no age rating; the guide treats it as an adult title (18+) because of the suicide content and the premise.
 
 ## Folkways and cultural values
 

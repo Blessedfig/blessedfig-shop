@@ -28,7 +28,7 @@
   // is on the How we grade page; "What it looks for in stories" is pulled from that same guide.
   const TRAD = {
     'Techno-Puritan':
-      'A new, small movement started by Malcolm and Simone Collins. It describes itself as Puritan values rebuilt for a technological age: large families, hard work, self-denial and thrift, an embrace of science and technology, and each family deliberately passing on its own culture. Many of its views, especially on having many children and on reproductive technology, are widely debated.',
+      'A new, small Judeo-Christian faith set out by Malcolm and Simone Collins. It teaches that God is real, the being humanity is becoming, and makes no supernatural claims. It holds idolatry to be the worst sin, including mysticism and the pursuit of status. It prizes large families, hard work, self-denial, science and technology, and asks each generation to improve on the last. Many of its views, especially on having many children and on reproductive technology, are widely debated.',
     'Christian (any)':
       'Not a tradition of its own. Choosing it shows the middle grade across every Christian church below (including the other Christian traditions, as Pew counts them), and the range when they disagree.',
     Catholic:

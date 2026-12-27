@@ -2,21 +2,6 @@
    Replaces the shared app's viewStart(): age first (picked from a row of book spines), then cards that say in one line
    what each book teaches, with the faith or values picker folded away as an option. Loaded after the app script. */
 (function () {
-  // Who each classic is written for, separate from its content scores (see writtenFor in guide-app/app.js).
-  // Picked by hand from the book's usual readership; anything not listed is written for older teens and adults.
-  const WRITTEN_FOR = {
-    '7+': ["A Little Princess", "Alice's Adventures in Wonderland", "Black Beauty", "Charlie and the Chocolate Factory", "Charlotte's Web", "Heidi", "Little House in the Big Woods", "Matilda", "Peter Pan", "The Adventures of Pinocchio", "The Jungle Book", "The Lion, the Witch and the Wardrobe", "The Little Prince", "The Phantom Tollbooth", "The Secret Garden", "The Tale of Peter Rabbit", "The Velveteen Rabbit", "The Wind in the Willows", "The Wonderful Wizard of Oz", "Winnie-the-Pooh"],
-    '10+': ["A Christmas Carol", "A Wrinkle in Time", "Anne of Green Gables", "Around the World in Eighty Days", "Bridge to Terabithia", "From the Mixed-Up Files of Mrs. Basil E. Frankweiler", "Hatchet", "Holes", "Island of the Blue Dolphins", "Johnny Tremain", "Journey to the Center of the Earth", "Kidnapped", "Little Women", "Number the Stars", "Old Yeller", "Roll of Thunder, Hear My Cry", "Sounder", "The Adventures of Tom Sawyer", "The Call of the Wild", "The Giver", "The Hobbit", "The Legend of Sleepy Hollow", "The Prince and the Pauper", "The Westing Game", "The Witch of Blackbird Pond", "Treasure Island", "Tuck Everlasting", "Twenty Thousand Leagues Under the Seas", "Watership Down", "Where the Red Fern Grows"],
-    '13+': ["A Midsummer Night's Dream", "A Raisin in the Sun", "A Separate Peace", "A Tale of Two Cities", "A Tree Grows in Brooklyn", "All Quiet on the Western Front", "Animal Farm", "Antigone", "Beowulf", "Brave New World", "Catch-22", "Cry, the Beloved Country", "Cyrano de Bergerac", "Death of a Salesman", "Doctor Faustus", "Don Quixote", "Dracula", "East of Eden", "Emma", "Ethan Frome", "Fahrenheit 451", "Fences", "Frankenstein; or, The Modern Prometheus", "Great Expectations", "Gulliver's Travels", "Hamlet", "Heart of Darkness", "Inferno", "Inherit the Wind", "Invisible Man", "Ivanhoe", "Jane Eyre", "Journey to the West", "Julius Caesar", "King Lear", "Le Morte d'Arthur", "Les Misérables", "Lord of the Flies", "Macbeth", "Moby-Dick; or, The Whale", "Much Ado About Nothing", "My Ántonia", "Narrative of the Life of Frederick Douglass, an American Slave", "Night", "Nineteen Eighty-Four", "O Pioneers!", "Oedipus Rex", "Of Mice and Men", "Oliver Twist", "One Day in the Life of Ivan Denisovich", "Othello", "Our Town", "Paradise Lost", "Persuasion", "Pride and Prejudice", "Pygmalion", "Rebecca", "Robinson Crusoe", "Romeo and Juliet", "Sense and Sensibility", "Siddhartha", "Silas Marner", "Sir Gawain and the Green Knight", "Slaughterhouse-Five", "Strange Case of Dr Jekyll and Mr Hyde", "Tartuffe", "The Aeneid", "The Canterbury Tales", "The Catcher in the Rye", "The Chosen", "The Count of Monte Cristo", "The Crucible", "The Diary of a Young Girl", "The Glass Menagerie", "The Good Earth", "The Grapes of Wrath", "The Great Gatsby", "The Hound of the Baskervilles", "The House of the Seven Gables", "The Hunchback of Notre-Dame", "The Iliad", "The Importance of Being Earnest", "The Joy Luck Club", "The Jungle", "The Last of the Mohicans", "The Lord of the Rings", "The Merchant of Venice", "The Metamorphosis", "The Miracle Worker", "The Odyssey", "The Old Man and the Sea", "The Outsiders", "The Pearl", "The Picture of Dorian Gray", "The Pilgrim's Progress", "The Plague", "The Red Badge of Courage", "The Scarlet Letter", "The Screwtape Letters", "The Song of Roland", "The Stranger", "The Tempest", "The Things They Carried", "The Three Musketeers", "The Time Machine", "The Turn of the Screw", "The Virginian", "The War of the Worlds", "Their Eyes Were Watching God", "Things Fall Apart", "To Kill a Mockingbird", "Twelfth Night", "Twelve Angry Men", "Uncle Tom's Cabin", "Walden", "Wuthering Heights"],
-  };
-  const WF = {};
-  Object.entries(WRITTEN_FOR).forEach(([b, ts]) => ts.forEach(t => (WF[t] = b)));
-  window.writtenFor = s => (s && s.kind === 'book' ? WF[s.title] || '16+' : null);
-  const readerBand = s => {
-    const a = ageBand(s),
-      w = window.writtenFor(s);
-    return a && w && BANDS.indexOf(w) > BANDS.indexOf(a) ? w : a;
-  };
   const SPINES = [
     ['7 to 9', 'Read-alouds', 'Up to 9', 'sp1'],
     ['10 to 12', 'Middle grade', '10 to 12', 'sp2'],
@@ -40,7 +25,7 @@
   };
 
   function fcard(s) {
-    const b = readerBand(s),
+    const b = shownAge(s),
       f = state.profile && s.entry ? fitFor(s.entry, state.profile) : null;
     const hope =
       s.hope && HOPE[s.hope]

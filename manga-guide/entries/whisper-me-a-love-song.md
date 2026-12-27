@@ -137,12 +137,11 @@ Almost everyone wins: Himari and Yori, then Aki and Shiho, become couples, and t
 
 ## Worldview lenses
 
-Dominant lenses: Expressive individualism, Progressivism (acceptance of same-sex love), Communitarianism (the band as community).
+Dominant lenses: Expressive individualism, Communitarianism (the band as community).
 
 | Lens | Strength (0 to 10) | Stance | Closeness (S to F) | Evidence |
 |---|---|---|---|---|
 | Expressive individualism | 5 | Affirmed | A | Characters praised by ANN for being fully themselves; Himari defines love on her own terms (vol. 3); performing and confessing as self-expression. |
-| Progressivism | 4 | Affirmed | A | Same-sex couples treated as ordinary by peers and a parent (Broken Frontier; Okazu via Wikipedia); no opposing voice. Cultural, not political. |
 | Communitarianism | 3 | Affirmed | B | Two bands and a cooking club as small communities; reconciliation restores the group (vols. 8-10). |
 | Classical virtue ethics | 2 | Affirmed | B | Patience, honesty and courage shown and rewarded. My own framing. |
 | Feminism | 1 | Explored | C | An all-female cast with girls leading bands; no gender politics as such. |

@@ -109,7 +109,7 @@ The Urara Gang grows from two to an alliance and wins every arc it finishes; the
 | Urara | Revenge for her father; rule Kabukicho fairly | Gains allies; apologizes for using her followers (ch. 11); revenge unfinished | Endorsed, with growth |
 | Ten | Cowardice turned to courage | Freed from a scam gang (ch. 4-5); stands up to others | Endorsed |
 | Doppo Akari (Enma Syndicate) | Rule by fear; cruelty as art | Undefeated when the series is cancelled | Condemned |
-| Tamagawa (Kori Hotel) | Business before loyalty; a forbidden transformation | Beaten by Maruo (ch. 23-24) | Mixed |
+| Tamagawa (Kori Hotel) | Business and loyalty to his own boss; a forbidden transformation | Beaten by Maruo (ch. 23-24) | Mixed |
 | Kotton (Todoroki Alliance) | Biker honor; testing newcomers by duel | Becomes an ally (ch. 11-18) | Sympathetic |
 
 **Fan favorites versus the official moral.** No popularity poll was found. Readers and critics liked the self-aware comedy and Maruo (ANN: a fun, self-aware shonen adventure); MangaUpdates places it among cancelled series, and fans and ComicBook.com regretted the early end. The fan and official morals agree: loyalty is the point.

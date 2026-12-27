@@ -43,7 +43,7 @@ Hope source: N (finds little hope). The one hopeful note is integrity: Rina's mo
 | Language | 3 | Occasional | Neutral | Not described by sources opened. Ryuhei is aggressive and provocative (Wikipedia); Yen Press OT books usually print some profanity (from general knowledge; to verify). |
 | Substances | 1 | Rare but central | Condemned | Atsuya is killed by a drunk driver, whose bribed acquittal sets up the game (Wikipedia). Poison is the main method of execution (not drug use). |
 | Mental health and self-harm | 6 | Frequent | Shown with consequences | Hiro's two years of guilt over his brother's death (Yen Press blurb); Kazu, voted out, kills himself with the poisoned needle (likely vol. 3; Wikipedia; TV Tropes); despair and suspicion throughout; Miku's past as an obese girl whose surgery was paid for by her grandfather's bribe (Wikipedia). Ryuhei says he has no purpose in life (Wikipedia). |
-| Imitable behavior | 3 | Recurring | Shown with consequences | Kidnapping, poisoning and a revenge plot planned by two teenagers; lying and vote manipulation as survival tactics (MangaUpdates tags Betrayal, Deception). Every schemer pays. |
+| Imitable behavior | 3 | Recurring | Shown with consequences | Kidnapping, poisoning and a revenge plot planned by two teenagers; lying and vote manipulation as survival tactics (MangaUpdates tags Betrayal, Deception). Not every schemer pays: Hikari escapes punishment (TV Tropes). |
 | Commercial | 1 | Outside the book | Neutral | A 2013 live-action film and a 2026 deluxe omnibus; no product content reported. |
 
 | Values theme | Presence | Portrayal |
@@ -150,7 +150,7 @@ Dominant lenses: Nihilism (explored), Utilitarianism (the vote), Christian (the 
 | Existentialism | 3 | Explored | C | Choice under extreme pressure and the weight of guilt; each captive must decide whom to kill. My own framing. |
 | Liberalism | 3 | Explored | C | A bribed judge and jury acquit a drunk driver; the reply is a private "court" that tries the innocent relatives. The story shows both the corruption of the rule of law and the horror of justice taken outside it. |
 | Duty ethics | 3 | Explored | C | Hiro's first proposal that everyone vote only for themselves (refusing to kill another) fails (The Fandom Post, vol. 3); Rina's mother's refusal of the bribe is the one rule kept regardless of cost, and it saves her (Wikipedia). |
-| Might makes right | 3 | Critiqued | D | Voting blocs and tie-breaker fights let the stronger kill the weaker; the judge kills to protect himself; all the strong schemers die. |
+| Might makes right | 3 | Critiqued | D | Voting blocs and tie-breaker fights let the stronger kill the weaker; the judge kills to protect himself; strong schemers die, though Hikari escapes (TV Tropes). |
 | Critical theory | 2 | Explored | C | Corruption of a court shown as the root wrong (Wikipedia); no wider social analysis. |
 | Classical virtue ethics | 2 | Explored | C | Vices named by mask; the story shows vice rather than virtue. |
 | Buddhist ideas | 1 | Explored | C | Hatred answered by hatred, by echo only. My own framing. |

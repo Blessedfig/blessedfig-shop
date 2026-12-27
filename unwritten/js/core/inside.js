@@ -836,8 +836,11 @@ function drawFigTile(t, sx, sy, x, y, base, up, st) {
     case 'O':
       Q(base ? '#5a5650' : '#d6c6a4', sx, sy, 16, 16);
       Q('#f2f0e8', sx + 1, sy + 1, 14, 12);
-      Q(up ? '#9ac0e0' : '#8ab8d8', sx + 2, sy + 2, 12, 10);
-      Q('rgba(255,255,255,.4)', sx + 3, sy + 3, 3, 8);
+      {
+        const night = typeof SKY !== 'undefined' && SKY.d > 0.5; // night glass (round 23)
+        Q(night ? '#1e2a44' : up ? '#9ac0e0' : '#8ab8d8', sx + 2, sy + 2, 12, 10);
+        Q(night ? 'rgba(255,255,255,.12)' : 'rgba(255,255,255,.4)', sx + 3, sy + 3, 3, 8);
+      }
       break;
     case 'D':
       Q('#3a2414', sx, sy - 4, 16, 20);

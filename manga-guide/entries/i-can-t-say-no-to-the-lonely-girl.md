@@ -136,13 +136,12 @@ Honesty wins: the girl who stops using her classmate and says what she feels get
 
 ## Worldview lenses
 
-Dominant lenses: Expressive individualism (honest feelings), Communitarianism (friends as family), Progressivism (same-sex love accepted).
+Dominant lenses: Expressive individualism (honest feelings), Communitarianism (friends as family).
 
 | Lens | Strength (0 to 10) | Stance | Closeness (S to F) | Evidence |
 |---|---|---|---|---|
 | Expressive individualism | 5 | Affirmed | A | Being honest about your feelings is the story's answer (Ayaka's confession, vols. 3-4; Wakana's confession, vol. 4); the couple chooses its own path after graduation. |
 | Communitarianism | 4 | Affirmed | B | Friends become Sora's support network and help both couples (vols. 2-6); Okazu: friends are as important as lovers. |
-| Progressivism | 4 | Affirmed | B | Same-sex love treated as ordinary; friends fully supportive when the couple comes out (vol. 6). |
 | Classical virtue ethics | 3 | Affirmed | B | Honesty, diligence and courage grow in Ayaka; Sora grows in trust. |
 | Duty ethics (deontology) | 3 | Affirmed | B | Using a person merely as a tool is shown as wrong: Ayaka apologizes for approaching Sora only for the recommendation (vol. 3) and passes her exam without it. |
 | Pragmatism | 2 | Explored | C | The daily-request deal works but costs Sora her health (vol. 3). |

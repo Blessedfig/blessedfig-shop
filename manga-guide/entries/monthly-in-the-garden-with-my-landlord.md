@@ -136,13 +136,12 @@ Everyone of good will wins: the couple heals and is welcomed by family, the idol
 
 ## Worldview lenses
 
-Dominant lenses: Expressive individualism (choosing one's own life and partner); Communitarianism (friends and both families); Progressivism (an affirmed same-sex couple).
+Dominant lenses: Expressive individualism (choosing one's own life and partner); Communitarianism (friends and both families).
 
 | Lens | Strength (0 to 10) | Stance | Closeness (S to F) | Evidence |
 |---|---|---|---|---|
 | Expressive individualism | 4 | Affirmed | A | Miyako leaves a controlled idol life; Asako learns to want things for herself (Okazu, vol. 4). |
 | Communitarianism | 3 | Affirmed | B | Friends, coworkers, the idol group and both families form a supporting circle. |
-| Progressivism | 3 | Affirmed | B | A same-sex couple accepted by parents (vol. 4); shown as ordinary rather than argued. |
 | Traditionalism | 2 | Explored | C | Meeting the parents and seeking family blessing (vols. 4-5). |
 | Consumerism | 2 | Critiqued | C | Idol-industry control and paparazzi (vols. 2, 5). |
 | Confucian ethics | 2 | Explored | C | Respect for parents and grandparents in vols. 4-5; my own framing. |

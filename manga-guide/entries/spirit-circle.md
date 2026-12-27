@@ -149,7 +149,7 @@ Dominant lenses: Buddhist ideas (rebirth and letting go), Pacifism / nonviolence
 | Classical virtue ethics | 4 | Affirmed | B | Gratitude, patience, courage and forgiveness learned life by life (Wrong Every Time). |
 | Pantheist/New Age | 4 | Explored | C | Souls gain energy and rise from rock to animal to human to higher beings; the planet has a will that grants rebirth (TV Tropes). |
 | Pagan/occult | 3 | Explored | C | Ghost-seeing, spirit companions, curses and flaming spirit circles as weapons. |
-| Utilitarianism | 3 | Critiqued | D | Fortuna destroys a city of 20,000 to save one person; Lafalle's era "recycles" 100 million spirits of the dead (TV Tropes); both shown as wrong. |
+| Utilitarianism | 3 | Critiqued | D | Village elders keep up a human sacrifice for the sake of the village's peace (Fone's life, likely v1-2); Lafalle's era "recycles" 100 million spirits of the dead (TV Tropes); both shown as wrong. |
 | Transhumanism | 3 | Critiqued | C | Minds kept in jars in the Sleeping Tower, an artificial human (Rune), and Fortuna's aim to absorb the Earth and become the universe (v4-6). |
 | Collectivism/authoritarianism | 2 | Critiqued | D | Elders keep a human sacrifice for morale; a Church orders a killing; a pharaoh wipes out a settlement (TV Tropes). |
 | Secular humanism | 2 | Explored | C | Human cruelty, not fate, drives the cycle (Wrong Every Time). |
@@ -193,7 +193,7 @@ Japanese source culture: Gratitude, endurance (gaman), apologies and the weight 
 
 **Traditions it echoes.** Reincarnation stories (Osamu Tezuka's Phoenix is the obvious ancestor; from general knowledge; to verify), Buddhist teaching on grudges and rebirth, and the Western witch-hunt and sacrifice stories. Christian and Jewish readers will hear the call to forgive and to give up vengeance; Buddhist readers, the release of attachment.
 
-**How each lens is portrayed.** Buddhist ideas and pacifism are affirmed in spirit: letting go ends suffering, and revenge only extends the wheel. Religious authority is critiqued wherever it demands blood. Utilitarian and transhumanist projects (sacrifice the many for one; master death) are shown as the villain's path.
+**How each lens is portrayed.** Buddhist ideas and pacifism are affirmed in spirit: letting go ends suffering, and revenge only extends the wheel. Religious authority is critiqued wherever it demands blood. Utilitarian projects (sacrificing some people for the good of the rest) are shown as wrong, and the transhumanist aim of mastering death is shown as the villain's path.
 
 **Shifts across the series.** Volume 1: Fone's and Vann's lives and Kouko's attacks. Volume 2: Vann's end and Flors' life; Fuuta's breakdown. Volumes 3-4: Houtarou and Iwana's feud in feudal Japan, then Lafalle and Lapis in the far future. Volumes 5-6: Fuuko's peaceful life, Fortuna, the takeover of Fuuta's body and the ending (volume placement partly from TV Tropes order; to verify).
 

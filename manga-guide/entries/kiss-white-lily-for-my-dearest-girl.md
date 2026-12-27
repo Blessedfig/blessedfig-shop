@@ -57,7 +57,7 @@ Hope source: L — L — the way through is love between two people: Yurine's st
 
 ## Family frames
 
-Each row describes how that tradition's own teaching on art and media would usually read the series, following the frame guides in /mnt/project-files/frame-guides/ and the new frames in NEW-FRAMES-LENSES.md. These are each tradition's views, not the site's. **Grade** is message fit only: whether the work endorses or merely depicts, whether wrong is framed as wrong, whether there are consequences, whether repentance, redemption or justice is possible, and how the sacred is treated, as that tradition judges these. Intensity alone never lowers a grade. **Depiction concern** is that tradition's view of the explicitness itself. All guides are drafts, so every row is a draft; rows marked "(from general knowledge; to verify)" also rest on points not drawn from sources opened for this entry. What the rows weigh: same-sex romance between high-school girls as the happy ending of every arc; frequent kissing, some of it unwanted at first (v1) or forced (v6); a three-girl relationship (v6); a non-sexual topless scene and a bath scene involving teen characters (v6, v7); rejection of a parent's demand for perfection (v9); diligence, humility and kindness rewarded. No sex scene and nothing sexual involving minors beyond kissing was reported in any source opened.
+Each row describes how that tradition's own teaching on art and media would usually read the series, following the frame guides in /mnt/project-files/frame-guides/ and the new frames in NEW-FRAMES-LENSES.md. These are each tradition's views, not the site's. **Grade** is message fit only: whether the work endorses or merely depicts, whether wrong is framed as wrong, whether there are consequences, whether repentance, redemption or justice is possible, and how the sacred is treated, as that tradition judges these. Intensity alone never lowers a grade. **Depiction concern** is that tradition's view of the explicitness itself. All guides are drafts, so every row is a draft; rows marked "(from general knowledge; to verify)" also rest on points not drawn from sources opened for this entry. What the rows weigh: same-sex romance between high-school girls as the happy ending of every arc; frequent kissing, some of it unwanted at first (v1) or forced (v6); a three-girl relationship (v6); a non-sexual topless scene and a bath scene involving teen characters (v6, v7); rejection of a parent's demand for perfection (v9); diligence, humility and kindness rewarded. No sex scene was reported in any source opened, but unwanted kissing and touching between students were.
 
 | Frame | Grade (S to F) | Depiction concern (Minor / Discuss / Significant) | What aligns | What may concern | Talking points (from the tradition's own sources) |
 |---|---|---|---|---|---|
@@ -139,12 +139,11 @@ Almost everyone wins: the couples end together, and the one who loses most is th
 
 ## Worldview lenses
 
-Dominant lenses: Expressive individualism, Progressivism, Classical virtue ethics.
+Dominant lenses: Expressive individualism, Classical virtue ethics.
 
 | Lens | Strength (0 to 10) | Stance | Closeness (S to F) | Evidence |
 |---|---|---|---|---|
 | Expressive individualism | 5 | Affirmed | B | Each girl finds and owns her feelings; Ayaka rejects her mother's script for her life (v9) and chooses Yurine (v10). |
-| Progressivism | 3 | Affirmed | B | Same-sex love is the unremarked norm of the school; many forms of love (a trio, a possibly asexual senior) treated without judgment. Not argued politically. My own framing. |
 | Classical virtue ethics | 3 | Explored | B | Diligence versus talent; pride and envy giving way to humility and honesty (v1-v10). |
 | Communitarianism | 2 | Explored | C | The garden club handing on the rose garden (v3); dorm and club life as a small community. |
 | Existentialism | 1 | Explored | C | Ayaka choosing who she is apart from rank. My own framing. |

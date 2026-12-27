@@ -118,7 +118,7 @@ Those who keep faith and work hard rise; those who rank people by talent or seek
 ## Message delivery
 - Style: Woven in
 - Preachiness: 3
-- Opposing views: Strawmanned
+- Opposing views: Strawman
 - Evidence: ANN 2024 critics call the bullies' hostility excessive and cartoonish and compare Edward to Snape; the message is carried by Will's victories and the promise flashbacks rather than speeches.
 - Note: The anti-elitism and perseverance themes come through plot (each test Will passes) and through repeated flashbacks to the childhood promise.
 

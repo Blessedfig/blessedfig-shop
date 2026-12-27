@@ -29,7 +29,7 @@ Built from summaries, databases and reviews (From summaries); no pages were read
 | Socio-cultural | A critique of systems that sort and harvest the weak; Shirai said the idea of the lowest scorers being harvested first was meant to prompt reflection on society, not as a direct critique of Japanese schooling, and that the story does not explicitly condemn the demons (Wikipedia). Family is chosen and sibling-like; mothers are both captors and victims. |
 
 Outlook: Hopeful — the children reach the human world, nearly every sibling survives, enemies are offered mercy and coexistence replaces the old Promise; the cost is real (Emma loses her memories, Isabella dies, Lucas and Yugo die), but the last chapter reunites the family with her (ch. 181).
-Hope source: P — the way through is protecting others: Emma will not leave even the four-year-olds behind and pays the price herself, and Isabella dies shielding Emma (ch. 176-177); found family (F) is the close second.
+Hope source: P — the way through is protecting others: Emma has to leave half of the younger children at the escape but goes on until all are free, and pays the price herself, and Isabella dies shielding Emma (ch. 176-177); found family (F) is the close second.
 
 ## Content scores
 
@@ -92,10 +92,10 @@ Each row describes how that tradition's own teaching on art and media would usua
 | Conservative / traditional | B | Discuss | Loyalty, duty, sacrifice for family and the young; a mother's final protective act; courage. | Adult authority is betrayal for most of the story; the institution is the enemy. | When is it right to defy authority? What makes a family, blood or loyalty? |
 | Unitarian Universalist | A | Minor | Inherent worth and dignity of every being; justice for the oppressed; free search for truth. | Age-appropriateness of self-harm scenes. | Do demons have inherent worth in the story? Where does Emma draw the line? |
 | Satanist | B | Minor | Questioning and overthrowing an unjust order and its god-sanctioned Promise; reason and planning; compassion and justice (Satanic Temple Tenets 1-2). | Harm to children is central, though condemned; Emma's mercy differs from the Satanic Bible's acceptance of retaliation. | Is the Promise a just law? Should Emma have answered harm with harm? (from general knowledge; to verify) |
-| Historically Black Protestant | A | Discuss | Children bred as stock escape bondage and leave no one behind (ch. 32-37; Luke 15:4), mercy is offered to enemies, and a guilty mother repents and dies saving a child (ch. 176-177), close to the Exodus story of deliverance. | A god-like being grants salvation as a bargain with a price rather than a gift (ch. 140-143), demons and their rites are central, and self-harm and suicide appear on the page (ch. 32-33, 173-174). | Grace Field's children are raised as livestock and fight their way to freedom; read the Exodus story alongside it and talk about God hearing the cry of the oppressed. How is "Him," who always takes a price, different from a God whose grace is a gift (Ephesians 2:8)? |
+| Historically Black Protestant | A | Discuss | Children bred as stock escape bondage (ch. 32-37), and Emma goes on until all are free (Luke 15:4), mercy is offered to enemies, and a guilty mother repents and dies saving a child (ch. 176-177), close to the Exodus story of deliverance. | A god-like being grants salvation as a bargain with a price rather than a gift (ch. 140-143), demons and their rites are central, and self-harm and suicide appear on the page (ch. 32-33, 173-174). | Grace Field's children are raised as livestock and fight their way to freedom; read the Exodus story alongside it and talk about God hearing the cry of the oppressed. How is "Him," who always takes a price, different from a God whose grace is a gift (Ephesians 2:8)? |
 | Atheist | A | Minor | The escape is won by reason, planning and testing assumptions, a thousand-year-old Promise kept for its own sake is broken and rewritten, and genocide is rejected. | The final solution depends on a supernatural being's bargain, and the horror and suicide scenes need care for younger readers. | The kids escape by thinking, testing and planning together. Was Norman wrong to want to destroy the demons after what they did, and why did Emma refuse? |
 | Agnostic | A | Minor | Three leads argue three ethics fairly, sincere demon faith is honored while religion used for power is exposed, and the creator leaves interpretation to readers (VIZ interview). | Self-harm and suicide scenes (ch. 32-33, 173-174) call for a conversation. | Ray, Norman and Emma each have a different answer to who you should save. Which one does your child agree with, and did that change by the end? |
-| Nothing in particular | A | Discuss | Loyalty to a chosen family, fairness even to enemies, hope and a reunion at the end (ch. 181). | The horror premise and the self-harm and suicide scenes need an age check. | Emma will not leave even the youngest behind, and she pays for it with her memories. Does Isabella's last act change how we judge her? |
+| Nothing in particular | A | Discuss | Loyalty to a chosen family, fairness even to enemies, hope and a reunion at the end (ch. 181). | The horror premise and the self-harm and suicide scenes need an age check. | Emma has to leave some of the younger children at first, but goes on until all are free, and she pays for it with her memories. Does Isabella's last act change how we judge her? |
 
 **Where traditions disagree.** Every frame welcomes the protection of children, the refusal to leave anyone behind and the rejection of genocide. The split is over the god-like being: most Christian, Jewish and Muslim frames see a deity who sells salvation for a price as a false god and note that the ending depends on a bargain, not grace, while secular frames see it as a fairy-tale device. Jehovah's Witness, Christian Science and Adventist readings weigh the constant fear and predation most heavily; Anabaptist readers note that armed resistance is shown as needed. The self-harm and suicide scenes are a shared concern.
 
@@ -148,7 +148,7 @@ Dominant lenses: Collectivism/authoritarianism (critiqued), Duty ethics (affirme
 | Duty ethics (deontology) | 6 | Affirmed | B | Emma refuses every trade-off that sacrifices some to save others: Ray's plan to save a few (ch. 32-33) and Norman's extermination plan (ch. 120-153); the story backs her each time while charging a price. |
 | Utilitarianism | 6 | Critiqued | D | Ray's early plan and Norman's genocide plan weigh lives by numbers; Emma rejects both. |
 | Secular humanism | 6 | Affirmed | B | Reason, planning and trust win; human dignity is the core value. The ending relies on a supernatural being, which limits the fit. |
-| Communitarianism | 6 | Affirmed | A | The orphanage family; shared escape; no one left behind. |
+| Communitarianism | 6 | Affirmed | A | The orphanage family; shared escape; Emma goes on until all are free. |
 | Classical virtue ethics | 5 | Affirmed | B | Courage, practical wisdom, justice and loyalty in Emma, Norman and Ray. |
 | Critical theory | 5 | Affirmed | B | Systems that sort and harvest the weak; an elite that profits from a hidden deal. Shirai said he did not intend a direct critique (Wikipedia). My label. |
 | Might makes right | 5 | Critiqued | F | The Goldy Pond hunters and the demon queen. |
@@ -173,7 +173,7 @@ Dominant lenses: Collectivism/authoritarianism (critiqued), Duty ethics (affirme
 | Economic (0 collective, 10 free market) | 5 | The farm economy is condemned as exploitation, but no economic model is proposed. |
 | Social (0 authority, 10 liberty) | 8 | Every authority in the story is a jailer; freedom is the goal. |
 | Cultural (0 traditional, 10 progressive) | 6 | An ancient Promise is overturned; coexistence across peoples; family loyalty kept. |
-| Community (0 individual first, 10 community first) | 8 | Emma's whole ethic is the group: everyone escapes or no one does. |
+| Community (0 individual first, 10 community first) | 8 | Emma's whole ethic is the group: she goes on until everyone is free. |
 
 **Moral foundations profile (0 to 10):** care 10, loyalty 8, fairness 8, sanctity 3, authority 2, liberty 9.
 
@@ -185,7 +185,7 @@ Dominant lenses: Collectivism/authoritarianism (critiqued), Duty ethics (affirme
 |---|---|---|
 | Dignity vs honor | 2 | Emma refuses to answer cruelty with extermination and talks Norman out of genocide (ch. 153). Isabella is given repentance (ch. 176-177). |
 | Order vs freedom | 7 | The story celebrates refusing a system that farms people (ch. 32-37, 140-143); freedom is won by planning and trust, not by tearing down all order. |
-| Civic vs kin | 5 | Chosen family drives the plot (no one left behind, even the four-year-olds), but Emma extends care to demons and strangers too. |
+| Civic vs kin | 5 | Chosen family drives the plot (some younger children have to be left at the first escape, but Emma goes on until all are free), but Emma extends care to demons and strangers too. |
 | Equality vs hierarchy | 2 | Hereditary order (the Ratri clan; the demon aristocracy) is condemned and destroyed (ch. 146-174); leadership is shared among Emma, Ray and Norman. |
 | Tradition vs secular-rational | 6 | The escape is won by reason and testing assumptions; sincere demon faith is honored (ch. 38-52), and the ending rests on a god-like being's bargain. |
 | Survival vs self-expression | 4 | Survival and protecting the youngest dominate; the goal of a life where no one is food adds weight to quality of life. |
@@ -198,7 +198,7 @@ Japanese source culture: Ranking children by test scores, with the lowest harves
 
 **The central question.** What do you owe the people who cannot save themselves, and what do you owe the enemy who would eat you? The opening chapters ask the first question in a small house; the later volumes ask the second across a whole world.
 
-**The answer the story gives.** Emma answers both the same way: everyone. She will not leave the four-year-olds behind, and she will not kill every demon to make humans safe. The story backs her, but never for free; the last choice costs her own memories of the family she saved (ch. 179-181).
+**The answer the story gives.** Emma answers both the same way: everyone. She has to leave some of the younger children at first but goes on until all are free, and she will not kill every demon to make humans safe. The story backs her, but never for free; the last choice costs her own memories of the family she saved (ch. 179-181).
 
 **Characters as arguments.** Ray is the calculator: save the few who can make it. Norman is the strategist: protect your own by removing the threat, even by genocide. Emma refuses the trade-off. Isabella stands for survival by complicity; her death protecting Emma is the clearest picture of repentance. Peter Ratri is the system itself, and he would rather die than live without it. Lucas and Yugo show despair turned to sacrifice.
 

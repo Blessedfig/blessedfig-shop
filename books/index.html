@@ -151,7 +151,7 @@ footer a{color:#f4e6c2}
     var cov = r.cover ? '<img src="'+esc(r.cover)+'" alt="" loading="lazy" width="62" height="90">' : '<span class="nocov" aria-hidden="true"></span>';
     return '<li><a class="ccard" href="'+esc(r.url)+'">'+cov+'<span><h3>'+esc(r.title)+'</h3><span class="by">'+esc([r.author, r.year].filter(Boolean).join(' · '))+'</span>'
       + (r.teaches ? '<p class="teach">'+esc(r.teaches)+'</p>' : '<p class="teach" style="color:var(--muted)">Not reviewed yet.</p>')
-      + '<span class="tags"><span class="tag">'+esc(g.name)+'</span>'+(r.band?'<span class="tag age">Ages '+esc(r.band)+'</span>':'')+'</span></span></a></li>';
+      + '<span class="tags"><span class="tag">'+esc(g.name)+'</span>'+(r.band?'<span class="tag age">Ages '+esc(r.band)+'</span>':r.reviewed==='yes'?'<span class="tag age">Age not established</span>':'')+'</span></span></a></li>';
   }
 
   function run(reset){

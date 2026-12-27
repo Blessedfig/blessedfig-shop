@@ -135,12 +135,11 @@ Honesty wins: the boy who keeps love at a distance learns to stay, and the one w
 
 ## Worldview lenses
 
-Dominant lenses: Expressive individualism (love whom you love), Progressivism (an unremarked same-sex romance), Classical virtue ethics (honesty and constancy).
+Dominant lenses: Expressive individualism (love whom you love), Classical virtue ethics (honesty and constancy).
 
 | Lens | Strength (0 to 10) | Stance | Closeness (S to F) | Evidence |
 |---|---|---|---|---|
 | Expressive individualism | 5 | Affirmed | B | Both boys come to act on what they truly feel instead of habit or fear; the relationship is never questioned for being between two boys (AVO Magazine). |
-| Progressivism | 4 | Affirmed | B | A same-sex teen romance presented as normal and happy; AniList LGBTQ+ Themes. |
 | Classical virtue ethics | 3 | Affirmed | B | Honesty, constancy and courage win over a self-protective habit. My own framing. |
 | Existentialism | 2 | Explored | C | Shino's boredom and disillusion give way to a chosen commitment (Wikipedia). My own framing. |
 | Hedonism | 1 | Critiqued | D | Serial dating for its own sake is shown as empty. |

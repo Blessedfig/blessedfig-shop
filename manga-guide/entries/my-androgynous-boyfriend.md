@@ -179,7 +179,7 @@ Japanese source culture: Tokyo's "genderless danshi" fashion subculture, office-
 
 **The answer the story gives.** Appearance and love are separate questions. Meguru is beautiful by choice and devoted by character; Wako, who cares little for her own looks, loves beauty in others and loves him for his care. The story ends with a proposal, uniting a nontraditional look with a traditional commitment.
 
-**Characters as arguments.** Meguru argues that gender expression is personal. Sasame argues the other side from inside the same world: he wants to be seen as manly despite his cute image (Wikipedia). Wako argues that work and love matter more than appearance. The misgendering strangers argue nothing; they are simply mistaken.
+**Characters as arguments.** Meguru argues that gender expression is personal. Sasame offers a contrast from inside the same world: he wants to be seen as manly despite his cute image (Wikipedia). Wako argues that work and love matter more than appearance. The misgendering strangers argue nothing; they are simply mistaken.
 
 **Symbols and motifs.** Makeup as a gift to the beloved; mirrors and photo shoots; social-media posts curated by Wako; the shared apartment; the proposal.
 

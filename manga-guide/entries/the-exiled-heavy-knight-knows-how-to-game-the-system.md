@@ -161,7 +161,7 @@ Dominant lenses: Pragmatism, Classical virtue ethics (perseverance and courage),
 
 **Moral foundations profile (0 to 10):** care 5, loyalty 6, fairness 7, sanctity 3, authority 3, liberty 6.
 
-**Profile notes for parents:** Fairness leads: the cheated are vindicated and the cheats humbled, and Elymas insists on fair shares. Loyalty and liberty follow: a trusted partnership and freedom from a family that rejected him. Authority is low but not scorned: Elymas still honors his father. Sanctity is untroubled: the manga has little sexual content by reviewers' accounts, and the violence is against monsters.
+**Profile notes for parents:** Fairness leads: the cheated are vindicated and the cheats humbled, and Elymas insists on fair shares. Loyalty and liberty follow: a trusted partnership and freedom from a family that rejected him. Authority is low but not scorned: Elymas still honors his father. Sanctity is untroubled: the manga has little sexual content by reviewers' accounts, and most of the violence is against monsters, but a villain murders prisoners and a duel between two people causes heavy blood loss.
 
 ## Folkways and cultural values
 

@@ -139,7 +139,7 @@
         el(
           'span',
           { className: 'by' },
-          [t.author, t.year, t.band && 'Ages ' + t.band].filter(Boolean).join(' · ')
+          [t.author, t.year, t.band ? 'Ages ' + t.band : 'Age not established'].filter(Boolean).join(' · ')
         ),
         ...(text ? [el('p', {}, text)] : []),
         where
@@ -306,7 +306,7 @@
           grades,
           places: [],
           when: yearOf(row.year),
-          age: BANDS.indexOf(row.band),
+          age: BANDS.indexOf(row.band || '18+'), // no age established: left out of the younger filters
           words: plain(row.title + ' ' + row.author),
         });
       }
