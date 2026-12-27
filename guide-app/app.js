@@ -177,12 +177,34 @@ if (!state.tp2) {
 }
 if (FRAME_RENAME[state.profile]) state.profile = FRAME_RENAME[state.profile];
 if (LENS_RENAME[state.idea]) state.idea = LENS_RENAME[state.idea];
+// The reader's tradition is one choice for every guide. FAMILY_KEY holds the latest pick ('' is "no grades"), and it wins
+// over the one saved with a guide's other choices. A link can also carry it in, as ?for=Catholic, from another address.
+const FAMILY_KEY = 'bft-tradition';
+let sharedProfile = null;
+const readShared = () => {
+  try {
+    sharedProfile = localStorage.getItem(FAMILY_KEY);
+  } catch (e) {}
+  return sharedProfile !== null && sharedProfile !== state.profile;
+};
+if (readShared()) state.profile = sharedProfile;
 const pName = p => p || 'no tradition yet';
 const save = () => {
   try {
     localStorage.setItem(GUIDE.storage.key, JSON.stringify(state));
+    if (state.profile !== (sharedProfile ?? '')) {
+      sharedProfile = state.profile;
+      localStorage.setItem(FAMILY_KEY, sharedProfile);
+    }
   } catch (e) {}
 };
+// Coming back with the back button can show a page kept in memory: bring it up to date if the pick changed elsewhere.
+window.addEventListener('pageshow', e => {
+  if (e.persisted && readShared()) {
+    state.profile = sharedProfile;
+    if (D) render();
+  }
+});
 
 const GRADES = ['S', 'A', 'B', 'C', 'D', 'F'];
 // Cover pictures are shown straight from the source each guide names (AniList's image CDN, Open Library's cover service); nothing is copied into this site.
@@ -230,6 +252,18 @@ const GROUP_PLAN = [
   ['Values, not a religion', ['Secular humanist', 'Traditional values', 'Progressive values']],
   ["The Blessed Fig Tree's own lens", ['Techno-Puritan']],
 ];
+{
+  const url = new URL(location.href),
+    asked = url.searchParams.get('for');
+  if (asked && GROUP_PLAN.some(g => g[1].includes(asked))) {
+    state.profile = asked;
+    save();
+  }
+  if (asked !== null) {
+    url.searchParams.delete('for');
+    history.replaceState(history.state, '', url);
+  }
+}
 function setGroups(g) {
   const have = new Set(g.flatMap(x => x[1])),
     synth = new Set(['Christian (any)', 'Techno-Puritan']),
@@ -672,6 +706,13 @@ function row(s, tile, body = '', chips = '') {
 }
 function profileSelect(id, p) {
   return `<select id="${id}" aria-label="Your tradition"><option value="" ${p ? '' : 'selected'}>Choose your tradition to see grades</option>${GROUPS.map(([g, items]) => `<optgroup label="${esc(g)}">${items.map(v => `<option value="${esc(v)}" ${v === p ? 'selected' : ''}>${esc(LABEL(v))}</option>`).join('')}</optgroup>`).join('')}</select>`;
+}
+
+// The start page's picker in the two book guides, above the lists it grades.
+function familyPick() {
+  const p = state.profile;
+  return `<section class="fam-trad"><label for="profile">What does your family believe? <span>(optional)</span>${profileSelect('profile', p)}</label>
+    <p>${p ? `Every ${WORD.item} below is graded for ${esc(p === 'Christian (any)' ? 'Christian families' : LABEL(p))}, from S, an excellent fit, to F. Your pick carries over to our other guides.` : `Pick a faith or outlook, and every ${WORD.item} shows how well it fits. Leave it blank and each one is just described.`}</p></section>`;
 }
 
 const inGenre = s => !state.genre || (s.genres || []).includes(state.genre);
