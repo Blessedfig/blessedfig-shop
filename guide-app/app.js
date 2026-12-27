@@ -971,11 +971,16 @@ function shownAge(s) {
   const b = ageBand(s);
   return b && [b, writtenFor(s), pubBand(s)].reduce((a, x) => (x && BANDS.indexOf(x) > BANDS.indexOf(a) ? x : a));
 }
+// Our content ages start at 7. A gentle book for younger children (guides built with a shelf) shows the ages it is made for.
+const madeForYounger = s => !!s.ages && s.ages[0] < 7 && shownAge(s) === '7+';
+const agesText = s => (s.ages[1] >= 18 ? `Ages ${s.ages[0]} and up` : `Ages ${s.ages[0]} to ${s.ages[1]}`);
 const bandChip = s => {
   const b = ageBand(s),
     age = shownAge(s);
   if (ageUnset(s)) return `<span class="chip" style="font-weight:700" title="${esc(s.age_unset)}">Age not established</span>`;
   if (!b) return '';
+  if (madeForYounger(s))
+    return `<span class="chip" style="font-weight:700" title="Who it is made for. Nothing we know of in its content calls for an older reader.">${agesText(s)}</span>`;
   if (age !== b) {
     const why =
       writtenFor(s) === age

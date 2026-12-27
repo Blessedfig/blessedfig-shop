@@ -1,5 +1,7 @@
 # Chapter Book Guide: working notes
 
+The Picture Book and Teen Book guides (`scripts/picture/`, `scripts/teen/`) are built the same way. All three share `guide-app/shelf.js` and `guide-app/shelf.css`; what differs is in `GUIDE.shelf` in each `index.html`.
+
 Christian picked chapter books (ages 7 to 12) as the first of the new kids' guides on Dec 24, 2026.
 
 - `shelf.json` lists the reviews this guide borrows from the Classics, School and Christmas entries: `{slug: {ages, form, series}}`. The review itself stays where it was written. `ages` is who usually reads the book, `[youngest, oldest]`. It is our estimate until the publisher's age is looked up, and the page says so.

@@ -1,0 +1,339 @@
+[
+  {
+    "slug": "the-lorax",
+    "id": 961027,
+    "title": "The Lorax",
+    "author": "Dr. Seuss",
+    "year": 1971,
+    "premise": "A boy visits the Once-ler, who tells him how a valley was ruined. Long ago he cut down a Truffula Tree to make a Thneed, a product he sold. The Lorax, who speaks for the trees, objected and was ignored. The business grew into a factory that fouled the valley, and the animals left one kind after another. When the last tree fell, the factory closed and the Lorax vanished. The Once-ler, alone for years, gives the boy the last seed and urges him to plant a new forest.",
+    "life": "Taking without limit can ruin a shared place, and someone has to care enough to repair it.",
+    "overall": 2,
+    "content": [
+      [
+        "Violence",
+        1,
+        "Condemned",
+        "Trees are chopped down until none are left.",
+        "dwelt",
+        "condemned",
+        "The cutting is mourned; no attack on a person is mentioned."
+      ],
+      [
+        "Fear and intensity",
+        3,
+        "Shown with consequences",
+        "The animals must leave their home and the valley is ruined. The Once-ler, whose face is never shown, and his run-down house may scare small children.",
+        "dwelt",
+        "condemned",
+        "The ruin builds through the book. Scored as something children see in the pictures."
+      ],
+      ["Sexuality and romance", 0, "Neutral", "None.", null, null, "None."],
+      ["Language", 0, "Neutral", "No rude words.", null, null, "No rude words."],
+      ["Substances", 0, "Neutral", "None.", null, null, "None."],
+      [
+        "Mental health and self-harm",
+        1,
+        "Shown with consequences",
+        "The Once-ler lives alone for years after the trees are gone.",
+        "plain",
+        "consequences",
+        "Told as part of what his choices cost."
+      ],
+      [
+        "Imitable behavior",
+        0,
+        "Neutral",
+        "None in the story as our sources tell it.",
+        null,
+        null,
+        "None in the story as our sources tell it."
+      ],
+      [
+        "Commercial",
+        2,
+        "Condemned",
+        "The story is about making and selling a product, and shows the harm done when a business won't stop growing. A TV special exists.",
+        null,
+        "condemned",
+        "The plot turns on a business that grows until its trees are gone, and the story treats that as a loss."
+      ]
+    ],
+    "lenses": [
+      ["Environmentalism", 10, "Affirmed"],
+      ["Consumerism", 8, "Critiqued"]
+    ],
+    "winners": "The Once-ler's business grows by cutting trees, then dies with the last one, and he ends up alone. The Lorax is right but fails to stop him. The boy is trusted with the seed.",
+    "turns": [
+      {
+        "who": "The Once-ler",
+        "from": "ignores warnings and wants only to grow",
+        "to": "tells the story as a warning and hands on the last seed",
+        "trigger": "the last tree falls, the factory closes, and he has long years alone",
+        "pace": "gradual",
+        "by": "fear or loss",
+        "lasts": "shown"
+      }
+    ],
+    "ask": ["Why do the animals have to leave?", "What do you think the boy will do with the seed?"],
+    "actions": null,
+    "lang": "English",
+    "copyright": true,
+    "genres": ["Picture book", "Fable", "Rhyme"],
+    "hope": "K",
+    "outlook": "m",
+    "axes": [2, 4, 6, 8],
+    "found": [8, 3, 7, 5, 3, 5],
+    "delivery": [
+      "Explicit",
+      7,
+      "Mixed",
+      "The warning is stated outright. The Once-ler tells the story himself, as something that went wrong.",
+      [
+        ["The Lorax", "protecting living things", "Mentor", "Sympathetic"],
+        ["The Once-ler", "growth without limit, then a warning", "Narrator", "Mixed"],
+        ["The boy", "the next chance", "Supporting", "Sympathetic"]
+      ]
+    ],
+    "G": {
+      "CH": [
+        "A",
+        "Minor",
+        "People are to look after the earth, greed does harm, and a man who did wrong tells the truth about it.",
+        "Little to raise."
+      ],
+      "PR": ["S", "Minor", "Care for the earth and limits on greed.", "Little to raise."],
+      "JW": [
+        "S",
+        "Minor",
+        "Jewish law forbids needless destruction, and one generation plants for the next.",
+        "Little to raise."
+      ],
+      "MU": [
+        "S",
+        "Minor",
+        "People are trustees of the earth, and waste and greed are wrong.",
+        "Little to raise."
+      ],
+      "DH": [
+        "S",
+        "Minor",
+        "Respect for all living things, and the harm that craving does.",
+        "Little to raise."
+      ],
+      "SE": [
+        "A",
+        "Minor",
+        "People caused the damage, and people can mend it.",
+        "It shows little middle ground between using nature and ruining it."
+      ]
+    },
+    "F": {
+      "Wiccan / Pagan": [
+        "S",
+        "Minor",
+        "Trees and creatures have a worth of their own and someone to speak for them.",
+        "Little to raise."
+      ],
+      "Scientologist": [
+        "A",
+        "Minor",
+        "A man faces what he did and tries to make up the damage.",
+        "His repair comes very late."
+      ],
+      "Satanist": [
+        "B",
+        "Minor",
+        "Actions have consequences, and the natural world matters.",
+        "Ambition and self-interest are shown mainly as a fault."
+      ],
+      "Conservative / traditional": [
+        "B",
+        "Discuss",
+        "Stewardship, responsibility and owning a mistake.",
+        "Business appears only as a cause of harm, with little on the good that work and trade can do."
+      ],
+      "Techno-Puritan": [
+        "B",
+        "Discuss",
+        "Heedless selling is shown as empty, and the seed is handed to the next generation.",
+        "Invention and growth lead only to ruin, while this view looks to building and technology for answers."
+      ],
+      "Bahá'í": ["A", "Minor", "Moderation, and care for the earth as a trust.", "Little to raise."]
+    },
+    "talk": {
+      "CH": "What does the Once-ler do to help at the end?",
+      "PR": "Who speaks up for places that can't speak?",
+      "JW": "How could he have used the trees without ending them?",
+      "MU": "What does it mean to look after something that isn't only yours?",
+      "DH": "When did the Once-ler have enough?",
+      "SE": "What could the Once-ler have done differently and still made a living?"
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/The_Lorax",
+      "https://www.eenews.net/articles/how-dr-seuss-got-mad-and-spoke-for-the-trees-50-years-ago",
+      "https://www.commonsensemedia.org/book-reviews/the-lorax"
+    ],
+    "verify": [
+      "Check in the book: we remember the animals leaving because they were hungry or choking. No source says why each left, so that was cut.",
+      "Check in the pictures: how sad and dark the ruined-land pages look; fear is at the limit for 7+.",
+      "Whether the boy pays to hear the story; no source says so.",
+      "Any insults between the Once-ler and the Lorax.",
+      "Checked against published summaries and reviews, not the full book."
+    ]
+  },
+  {
+    "slug": "the-little-engine-that-could",
+    "id": 961029,
+    "title": "The Little Engine That Could",
+    "author": "Watty Piper",
+    "year": 1930,
+    "premise": "A little train full of toys and good food for children on the far side of a mountain breaks down. A shiny new engine and a big strong one think they are too grand to help, and a rusty old one is too tired. A small blue engine has never crossed the mountain, but she sees the dolls' tears, thinks of the children and says she thinks she can. She pulls the train to the top, the toys cheer and thank her, and she rolls down toward the city.",
+    "life": "Be willing to help and keep trying, even when the job looks too big for you.",
+    "overall": 0,
+    "content": [
+      ["Violence", 0, "Neutral", "None.", null, null, "None."],
+      [
+        "Fear and intensity",
+        1,
+        "Shown with consequences",
+        "The train breaks down, engines refuse to help, and the dolls have tears in their eyes.",
+        "dwelt",
+        "consequences",
+        "Brief suspense, soon solved. Scored as something children see in the pictures."
+      ],
+      [
+        "Sexuality and romance",
+        0,
+        "Neutral",
+        "None in the story as our sources tell it.",
+        null,
+        null,
+        "None in the story as our sources tell it."
+      ],
+      [
+        "Language",
+        0,
+        "Neutral",
+        "No rude words, though two engines answer haughtily.",
+        null,
+        null,
+        "No rude words, though two engines answer haughtily."
+      ],
+      [
+        "Substances",
+        0,
+        "Neutral",
+        "None in the story as our sources tell it.",
+        null,
+        null,
+        "None in the story as our sources tell it."
+      ],
+      [
+        "Mental health and self-harm",
+        0,
+        "Neutral",
+        "None in the story as our sources tell it.",
+        null,
+        null,
+        "None in the story as our sources tell it."
+      ],
+      [
+        "Imitable behavior",
+        1,
+        "Neutral",
+        "Jackknives are named among the toys on the train.",
+        "brief",
+        "neutral",
+        "Named once in a list."
+      ],
+      [
+        "Commercial",
+        1,
+        "Neutral",
+        "Film versions exist; the toys in the story are gifts.",
+        null,
+        "neutral",
+        "Judged by what is sold around the book, not by anything in the story."
+      ]
+    ],
+    "lenses": [["Classical virtue ethics", 5, "Affirmed"]],
+    "winners": "The Little Blue Engine succeeds by agreeing to help and not giving up. The engines that refuse simply go on their way.",
+    "turns": [],
+    "ask": ["Why do the other engines say no?", "What does the little engine say to help herself?"],
+    "actions": "In the text, the engines that refuse are all called he, and the one that helps is she.",
+    "lang": "English",
+    "copyright": true,
+    "genres": ["Picture book", "Fable"],
+    "hope": "E",
+    "outlook": "h",
+    "axes": [4, 6, 4, 7],
+    "found": [9, 5, 5, 1, 4, 4],
+    "delivery": [
+      "Explicit",
+      4,
+      "None shown",
+      "The engine's own words carry the lesson; the refusing engines give their reasons briefly and are not punished.",
+      [
+        ["The Little Blue Engine", "willing help and perseverance", "Hero", "Sympathetic"],
+        ["The shiny engine", "pride", "Supporting", "Unsympathetic"],
+        ["The tired old engine", "giving up", "Supporting", "Mixed"],
+        ["The toy clown", "asking for help", "Supporting", "Sympathetic"]
+      ]
+    ],
+    "G": {
+      "CH": ["A", "Minor", "Helping when others pass by, and not giving up.", "Little to raise."],
+      "PR": ["S", "Minor", "The least likely one steps up for others.", "Little to raise."],
+      "JW": ["S", "Minor", "Kindness to strangers, done with effort.", "Little to raise."],
+      "MU": [
+        "A",
+        "Minor",
+        "Helping those in need, with patience and effort.",
+        "Strength is found in herself alone, while Islam pairs effort with trust in God."
+      ],
+      "DH": ["S", "Minor", "Service without thought of reward, and a steady mind.", "Little to raise."],
+      "SE": ["S", "Minor", "Effort and good will get the job done.", "Little to raise."]
+    },
+    "F": {
+      "Wiccan / Pagan": ["A", "Minor", "Focused will brings about a good result.", "Little to raise."],
+      "Scientologist": [
+        "S",
+        "Minor",
+        "She decides that she can, and acts to help others.",
+        "Little to raise."
+      ],
+      "Satanist": ["B", "Minor", "Belief in oneself, proved by results.", "Little to raise."],
+      "Conservative / traditional": [
+        "S",
+        "Minor",
+        "Hard work and a helpful spirit when others pass by.",
+        "Little to raise."
+      ],
+      "Techno-Puritan": [
+        "S",
+        "Minor",
+        "Grit beats size and polish, and the work is for children.",
+        "Little to raise."
+      ],
+      "Bahá'í": ["S", "Minor", "Service to others, carried out with determination.", "Little to raise."]
+    },
+    "talk": {
+      "CH": "Who has stopped to help you when others didn't?",
+      "PR": "Why did the small engine say yes?",
+      "JW": "What can you do for someone you have never met?",
+      "MU": "What do you say to yourself before something hard?",
+      "DH": "Did she want anything in return?",
+      "SE": "What have you learned to do by trying again?"
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/The_Little_Engine_That_Could",
+      "https://americanliterature.com/author/watty-piper/short-story/the-little-engine-that-could",
+      "https://www.commonsensemedia.org/book-reviews/the-little-engine-that-could"
+    ],
+    "verify": [
+      "Which edition is sold, and its art.",
+      "Check in the pictures: how the dolls and clown are drawn in the older art, including any dated stereotypes.",
+      "Copyright: Wikipedia says the 1930 version entered the US public domain on January 1, 2026. The entry still says copyright true, as later editions differ.",
+      "Checked against published summaries and reviews, not the full book."
+    ]
+  }
+]

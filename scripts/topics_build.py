@@ -36,7 +36,9 @@ GUIDES = {
     'classics-guide': ('books',),
     'school-guide': ('books',),
     'christmas-guide': ('books', 'christmas'),
+    'picture-guide': ('books', 'christmas', 'picture'),
     'chapter-guide': ('books', 'christmas', 'chapter'),
+    'teen-guide': ('books', 'christmas', 'teen'),
     'manga-guide': ('manga-*',),
 }
 

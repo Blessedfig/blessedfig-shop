@@ -25,7 +25,7 @@ import sys
 import urllib.request
 
 BASE = os.environ.get('BASE', 'http://localhost:8790')
-GUIDES = os.environ.get('GUIDES', 'manga-guide,classics-guide,school-guide,chapter-guide').split(',')
+GUIDES = os.environ.get('GUIDES', 'manga-guide,classics-guide,school-guide,picture-guide,chapter-guide,teen-guide').split(',')
 CACHE = os.environ.get('GUIDES_CACHE', '/tmp/guides-check-cache')
 LIBS = {
     'https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js': 'marked.min.js',
@@ -35,7 +35,9 @@ SEARCH = {
     'manga-guide': ['spy family', 'naruto'],
     'classics-guide': ['jane eyre', 'dickens'],
     'school-guide': ['mockingbird', 'poe'],
+    'picture-guide': ['gruffalo', 'seuss'],
     'chapter-guide': ['charlotte', 'dahl'],
+    'teen-guide': ['divergent', 'meyer'],
 }
 
 # Fixed clock and random numbers, and a flag when the full catalog (the second load) has been drawn.

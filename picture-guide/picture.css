@@ -1,0 +1,19 @@
+/* Picture Book Guide colors: buff card stock, a lake-blue masthead and brick red. The rest is guide-app/shelf.css. */
+:root {
+  --paper: #fbf5e6;
+  --panel: #fffdf7;
+  --ink: #2b2622;
+  --muted: #665b50;
+  --rule: #e2d3b4;
+  --line: #e2d3b4;
+  --tone: #f4ead2;
+  --accent: #235a7c;
+  --accent-deep: #1a4560;
+  --accent-soft: #dcebf3;
+  --fig: #235a7c;
+  --gold: #e0a72e;
+  --lamp: #e0a72e;
+  --cloth: #9a3b26;
+  --sage: #9a3b26;
+  --sage-soft: #f7e4dc;
+}
