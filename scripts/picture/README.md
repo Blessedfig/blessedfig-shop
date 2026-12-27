@@ -5,5 +5,5 @@ Built the same way as the Chapter Book Guide, so read `scripts/chapter/README.md
 - New reviews have ids from 961001, in the order of our list of favorites. `scripts/build.sh picture`, then `scripts/build.sh topics`.
 - A kind of content counts as unknown only when no source tells the whole story, or when something in the story gives a reason to think it is there. What the drawings alone may hold is in each entry's `verify`.
 - Our content ages start at 7, so a gentle book shows the ages it is made for.
-- `intent.json` stays empty until each author's statement has had a second reading against its page.
+- In `intent.json`, every statement was read twice against its page, by different readers. A book with no line still needs a search.
 - Nobody has read the books for this yet.
