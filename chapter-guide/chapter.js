@@ -150,27 +150,6 @@
     document.querySelector(again)?.focus({ preventScroll: true });
   });
 
-  // What the author said the book was for, and whether the story does it. The author's own reasons may already be in
-  // the "Why this book" note (authors.js); then this only adds the second part.
-  const DID = {
-    yes: 'Does the book do it? Yes.',
-    partly: 'Does the book do it? In part.',
-    no: 'Does the book do it? Not really.',
-    other: 'Does the book do it? It ends up saying something else too.',
-  };
-  function intentBlock(s) {
-    const it = typeof s.intent === 'string' ? { text: s.intent } : s.intent;
-    const noted = window.WHY && window.WHY[s.entry?.slug];
-    if (!it) return '';
-    const said = it.none
-      ? 'We looked and found no interview or statement where the author explains what they meant.'
-      : it.text || (noted && it.aim) || '';
-    if (!said || (it.none && noted)) return '';
-    const source = it.url ? ` <a href="${esc(it.url)}" rel="noopener">Source</a>` : '';
-    const did = DID[it.did] ? `<p><b>${DID[it.did]}</b> ${esc(it.how)}</p>` : '';
-    return `<section class="fnbox intent"><p class="eyebrow">${it.kind === 'origin' ? 'How the book began' : 'What the author meant'}</p><p>${esc(said)}${source}</p>${did}</section>`;
-  }
-
   // On a book's page: who usually reads it and why our age may be older, then who the author was.
   const shared = window.viewSeries;
   window.viewSeries = function (s) {
@@ -182,7 +161,7 @@
     if (s.entry) put(olderNote(s), body.indexOf('</section>', glance) + '</section>'.length);
     put(usualLine(s), glance);
     if (window.authorBlock) put(window.authorBlock(s), body.indexOf('<section class="verdict'));
-    put(intentBlock(s), body.indexOf('<section class="verdict'));
+    put(window.intentBlock(s), body.indexOf('<section class="verdict'));
     return body;
   };
   const PLAIN_LABELS = [

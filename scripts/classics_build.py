@@ -64,8 +64,8 @@ WRITTEN_FOR = json.loads((ROOT / 'scripts' / 'ages' / 'written_for.json').read_t
 # takes that picture off the site at the next build.
 PICTURES = json.loads((ROOT / _opt('--pictures')).read_text(encoding='utf-8')) if _opt('--pictures') else {}
 # What the makers said they were after, researched apart from the write-ups: {slug: {text, url}}, or {none: true} where a
-# search found no statement. A line here replaces the entry's own author_intent. --intent takes several files, separated by
-# commas; a later one wins. A line may also say whether the work does what its maker meant (scripts/chapter/README.md).
+# search found no statement. "how" (carries, partly, other) and "result" say whether the story bears out an aim they named.
+# A line here replaces the entry's own author_intent. --intent takes several files, separated by commas; a later one wins.
 INTENT = {
     slug: line
     for f in (_opt('--intent') or '').split(',')
