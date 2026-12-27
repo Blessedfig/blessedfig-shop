@@ -448,6 +448,8 @@ def main():
                 **shelf_fields(SHELF.get(e['slug'])),
                 # what the sources leave out, when that keeps us from giving an age
                 **({'age_unset': e['age_unset']} if e.get('age_unset') else {}),
+                # an age a person chose over the scores, and why
+                **({'age_set': e['age_set']} if e.get('age_set') else {}),
                 **({'picture': [picture['credit'], picture['page']]} if picture else {}),
                 'kind': e.get('kind') or e['_kind'],
             }

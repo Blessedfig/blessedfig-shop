@@ -1,11 +1,59 @@
 {
+  "a-bad-case-of-stripes": {
+    "ages": [4, 8],
+    "sold": true,
+    "form": "picture book"
+  },
+  "alexander-and-the-terrible-horrible-no-good-very-bad-day": {
+    "ages": [4, 8],
+    "sold": true,
+    "form": "picture book",
+    "series": "Alexander"
+  },
+  "amelia-bedelia": {
+    "ages": [4, 8],
+    "sold": true,
+    "form": "early reader",
+    "series": "Amelia Bedelia"
+  },
+  "are-you-my-mother": {
+    "ages": [3, 7],
+    "sold": true,
+    "form": "early reader"
+  },
+  "biscuit": {
+    "ages": [4, 6],
+    "sold": true,
+    "form": "early reader",
+    "series": "Biscuit"
+  },
+  "blueberries-for-sal": {
+    "ages": [3, 7],
+    "sold": true,
+    "form": "picture book"
+  },
   "brown-bear-brown-bear-what-do-you-see": {
     "ages": [2, 5],
     "sold": true,
     "form": "picture book"
   },
+  "caps-for-sale": {
+    "ages": [3, 7],
+    "sold": true,
+    "form": "picture book"
+  },
   "chicka-chicka-boom-boom": {
     "ages": [4, 8],
+    "sold": true,
+    "form": "picture book"
+  },
+  "chrysanthemum": {
+    "ages": [4, 8],
+    "sold": true,
+    "form": "picture book"
+  },
+  "click-clack-moo-cows-that-type": {
+    "ages": [3, 7],
     "sold": true,
     "form": "picture book"
   },
@@ -21,6 +69,11 @@
     "form": "picture book",
     "series": "Curious George"
   },
+  "dear-zoo": {
+    "ages": [0, 4],
+    "sold": true,
+    "form": "board book"
+  },
   "dont-let-the-pigeon-drive-the-bus": {
     "ages": [2, 6],
     "sold": true,
@@ -33,11 +86,33 @@
     "form": "picture book",
     "series": "Dragons Love Tacos"
   },
+  "fancy-nancy": {
+    "ages": [4, 7],
+    "sold": true,
+    "form": "picture book",
+    "series": "Fancy Nancy"
+  },
   "frog-and-toad-are-friends": {
     "ages": [4, 8],
     "sold": true,
     "form": "early reader",
     "series": "Frog and Toad"
+  },
+  "giraffes-cant-dance": {
+    "ages": [3, 6],
+    "sold": true,
+    "form": "picture book"
+  },
+  "go-dog-go": {
+    "ages": [3, 7],
+    "sold": true,
+    "form": "early reader"
+  },
+  "goodnight-goodnight-construction-site": {
+    "ages": [4, 8],
+    "sold": true,
+    "form": "picture book",
+    "series": "Construction Site"
   },
   "goodnight-moon": {
     "ages": [0, 4],
@@ -49,6 +124,35 @@
     "sold": true,
     "form": "early reader"
   },
+  "grumpy-monkey": {
+    "ages": [4, 8],
+    "sold": true,
+    "form": "picture book",
+    "series": "Grumpy Monkey"
+  },
+  "harold-and-the-purple-crayon": {
+    "ages": [4, 8],
+    "sold": true,
+    "form": "picture book",
+    "series": "Harold"
+  },
+  "hi-fly-guy": {
+    "ages": [4, 8],
+    "sold": true,
+    "form": "early reader",
+    "series": "Fly Guy"
+  },
+  "horton-hears-a-who": {
+    "ages": [5, 9],
+    "sold": true,
+    "form": "picture book"
+  },
+  "how-do-dinosaurs-say-good-night": {
+    "ages": [3, 6],
+    "sold": true,
+    "form": "picture book",
+    "series": "How Do Dinosaurs"
+  },
   "how-the-grinch-stole-christmas": {
     "ages": [4, 8],
     "form": "picture book"
@@ -58,6 +162,17 @@
     "sold": true,
     "form": "picture book",
     "series": "If You Give..."
+  },
+  "knuffle-bunny-a-cautionary-tale": {
+    "ages": [3, 6],
+    "sold": true,
+    "form": "picture book",
+    "series": "Knuffle Bunny"
+  },
+  "last-stop-on-market-street": {
+    "ages": [3, 7],
+    "sold": true,
+    "form": "picture book"
   },
   "little-blue-truck": {
     "ages": [4, 7],
@@ -82,17 +197,88 @@
     "form": "picture book",
     "series": "Madeline"
   },
+  "make-way-for-ducklings": {
+    "ages": [3, 7],
+    "sold": true,
+    "form": "picture book"
+  },
+  "mike-mulligan-and-his-steam-shovel": {
+    "ages": [4, 7],
+    "sold": true,
+    "form": "picture book"
+  },
+  "nate-the-great": {
+    "ages": [5, 8],
+    "sold": true,
+    "form": "early reader",
+    "series": "Nate the Great"
+  },
   "no-david": {
     "ages": [4, 7],
     "sold": true,
     "form": "picture book",
     "series": "David"
   },
+  "olivia": {
+    "ages": [3, 7],
+    "sold": true,
+    "form": "picture book",
+    "series": "Olivia"
+  },
+  "pat-the-bunny": {
+    "ages": [0, 3],
+    "sold": true,
+    "form": "board book"
+  },
   "pete-the-cat-i-love-my-white-shoes": {
     "ages": [3, 7],
     "sold": true,
     "form": "picture book",
     "series": "Pete the Cat"
+  },
+  "pinkalicious": {
+    "ages": [4, 8],
+    "sold": true,
+    "form": "picture book",
+    "series": "Pinkalicious"
+  },
+  "press-here": {
+    "ages": [3, 8],
+    "sold": true,
+    "form": "picture book"
+  },
+  "room-on-the-broom": {
+    "ages": [3, 7],
+    "form": "picture book"
+  },
+  "rosie-revere-engineer": {
+    "ages": [5, 9],
+    "sold": true,
+    "form": "picture book",
+    "series": "The Questioneers"
+  },
+  "stellaluna": {
+    "ages": [4, 8],
+    "sold": true,
+    "form": "picture book"
+  },
+  "strega-nona": {
+    "ages": [4, 8],
+    "sold": true,
+    "form": "picture book",
+    "series": "Strega Nona"
+  },
+  "the-bad-seed": {
+    "ages": [4, 8],
+    "sold": true,
+    "form": "picture book",
+    "series": "The Food Group"
+  },
+  "the-big-honey-hunt": {
+    "ages": [3, 7],
+    "sold": true,
+    "form": "early reader",
+    "series": "Berenstain Bears"
   },
   "the-cat-in-the-hat": {
     "ages": [5, 8],
@@ -105,6 +291,11 @@
     "form": "picture book",
     "series": "Crayons"
   },
+  "the-dot": {
+    "ages": [5, 9],
+    "sold": true,
+    "form": "picture book"
+  },
   "the-giving-tree": {
     "ages": [4, 8],
     "sold": true,
@@ -114,6 +305,11 @@
     "ages": [4, 8],
     "sold": true,
     "form": "picture book"
+  },
+  "the-kissing-hand": {
+    "ages": [3, 7],
+    "form": "picture book",
+    "series": "Chester Raccoon"
   },
   "the-little-engine-that-could": {
     "ages": [3, 5],
@@ -125,17 +321,44 @@
     "sold": true,
     "form": "picture book"
   },
+  "the-monster-at-the-end-of-this-book": {
+    "ages": [3, 7],
+    "sold": true,
+    "form": "picture book",
+    "series": "Sesame Street"
+  },
+  "the-napping-house": {
+    "ages": [3, 7],
+    "sold": true,
+    "form": "picture book"
+  },
   "the-polar-express": {
     "ages": [4, 8],
     "form": "picture book"
+  },
+  "the-pout-pout-fish": {
+    "ages": [3, 6],
+    "sold": true,
+    "form": "picture book",
+    "series": "Pout-Pout Fish"
   },
   "the-rainbow-fish": {
     "ages": [4, 8],
     "form": "picture book",
     "series": "Rainbow Fish"
   },
+  "the-sneetches-and-other-stories": {
+    "ages": [5, 9],
+    "sold": true,
+    "form": "picture book"
+  },
   "the-snowy-day": {
     "ages": [2, 4],
+    "sold": true,
+    "form": "picture book"
+  },
+  "the-story-of-ferdinand": {
+    "ages": [3, 7],
     "sold": true,
     "form": "picture book"
   },
@@ -144,12 +367,39 @@
     "form": "picture book",
     "series": "Peter Rabbit"
   },
+  "the-tenth-good-thing-about-barney": {
+    "ages": [6, 9],
+    "sold": true,
+    "form": "picture book"
+  },
+  "the-true-story-of-the-3-little-pigs": {
+    "ages": [4, 8],
+    "sold": true,
+    "form": "picture book"
+  },
   "the-velveteen-rabbit": {
     "ages": [4, 8],
     "form": "picture book"
   },
   "the-very-hungry-caterpillar": {
     "ages": [2, 4],
+    "sold": true,
+    "form": "picture book"
+  },
+  "the-wonky-donkey": {
+    "ages": [3, 7],
+    "sold": true,
+    "form": "picture book",
+    "series": "Wonky Donkey"
+  },
+  "we-dont-eat-our-classmates": {
+    "ages": [4, 7],
+    "sold": true,
+    "form": "picture book",
+    "series": "Penelope Rex"
+  },
+  "were-going-on-a-bear-hunt": {
+    "ages": [2, 6],
     "sold": true,
     "form": "picture book"
   },

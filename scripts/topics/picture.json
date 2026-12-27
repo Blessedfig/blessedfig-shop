@@ -1,9 +1,49 @@
 {
+  "last-stop-on-market-street": [
+    {
+      "topic": "faith",
+      "amount": 1,
+      "side": "for",
+      "note": "The trip starts at church and ends in service. We know of no talk of belief.",
+      "faiths": ["christian"]
+    }
+  ],
   "love-you-forever": [
     {
       "topic": "parent",
       "amount": 2,
       "note": "The mother is old and very sick near the end; the story doesn't say that she dies."
+    }
+  ],
+  "stellaluna": [
+    {
+      "topic": "adoption",
+      "amount": 1,
+      "note": "A lost baby is cared for by another animal's mother until her own mother finds her."
+    }
+  ],
+  "strega-nona": [
+    {
+      "topic": "faith",
+      "amount": 1,
+      "note": "The heroine works helpful magic. Some parents and libraries have objected to that; others answer that folklore from many cultures has value.",
+      "faiths": []
+    }
+  ],
+  "the-sneetches-and-other-stories": [
+    {
+      "topic": "racism",
+      "amount": 2,
+      "side": "against",
+      "note": "An invented parable of one group shutting out another over a body mark. No real group is named in the story."
+    }
+  ],
+  "the-tenth-good-thing-about-barney": [
+    {
+      "topic": "faith",
+      "amount": 2,
+      "faiths": [],
+      "note": "Two children argue about whether a cat is in heaven, and Father leaves it unsettled. The comfort the book ends on is that the body feeds the garden."
     }
   ]
 }

@@ -916,6 +916,7 @@ function ageBand(s) {
   if (!s.entry) return null;
   if (isAdult(s)) return '18+';
   if (s.age_unset) return null;
+  if (s.age_set) return s.age_set[0];
   // Some older reviews name the category "Sexuality and romance (incl. fan service, ...)".
   const content = (s.entry.content || []).map(c => ({ ...c, category: c.category.split(' (')[0] })),
     sc = {};
@@ -952,11 +953,14 @@ const AGES = [
   ['16 or 17', '16+'],
   ['18 or older', '18+'],
 ];
+// A person can also set an age that the scores alone would miss: age_set on a review is [age, why], and the page says so.
 // Too little is known to give an age (scripts/manga_ages.py): the page says so and the younger filters leave it out.
 const ageUnset = s => !!(s.entry && s.age_unset && !isAdult(s));
 const ageNote = s =>
   ageUnset(s)
     ? `<p><strong>We can't give this one an age yet.</strong> ${esc(s.age_unset)} Please look into it before handing it to a younger reader.</p>`
+    : s.age_set && !isAdult(s)
+      ? `<p><strong>We set this age ourselves, apart from the scores.</strong> ${esc(s.age_set[1])}</p>`
     : ageBand(s) && s._checkedUp
       ? `<p><strong>Raised to ${esc(ageBand(s))} after a second look.</strong> ${esc(s.age_checked[1])}</p>`
       : '';
