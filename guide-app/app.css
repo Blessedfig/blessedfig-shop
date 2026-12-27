@@ -3332,3 +3332,13 @@ select {
     font-weight: 700;
   }
 }
+.tradtab .who {
+  font-size: 0.84rem;
+  font-weight: 400;
+}
+.verdict > .shared {
+  grid-column: 1 / -1;
+}
+.note.shared {
+  margin: 6px 0 0;
+}

@@ -1741,6 +1741,35 @@ const CONCERN_TEXT = {
   Discuss: 'what is shown is worth talking through',
   Significant: 'many families in this tradition would hold off or read together',
 };
+// Traditions given one answer for a title: the same grade, depiction concern and reasons, word for word. They were
+// written together, not one by one, so the page says so and lists the answer once.
+const sameAnswer = (a, b) =>
+  ['grade', 'weight', 'aligns', 'concerns'].every(k => (a[k] || '') === (b[k] || ''));
+// Only for guides that set `GUIDE.sharedAnswers`: elsewhere each tradition was graded by itself.
+const sharers = (e, f) =>
+  GUIDE.sharedAnswers && (f.aligns || f.concerns) ? e.frames.filter(x => sameAnswer(x, f)) : [f];
+const andList = a => (a.length < 2 ? a.join('') : `${a.slice(0, -1).join(', ')} and ${a[a.length - 1]}`);
+const mostChurches = fs => fs.filter(f => CHRISTIAN.includes(f.frame)).length > CHRISTIAN.length / 2;
+// Every answer once: the churches' shared one first, then the churches that differ, then everyone else
+function answerRows(e) {
+  const rows = [];
+  e.frames.forEach(f => {
+    if (!rows.some(r => r.includes(f))) rows.push(sharers(e, f));
+  });
+  const rank = r => (mostChurches(r) ? 0 : r.some(f => CHRISTIAN.includes(f.frame)) ? 1 : 2);
+  return rows
+    .map((r, i) => [r, i])
+    .sort((a, b) => rank(a[0]) - rank(b[0]) || a[1] - b[1])
+    .map(x => x[0]);
+}
+function sharedNote(e, f) {
+  const r = sharers(e, f);
+  if (r.length < 2) return '';
+  const who = mostChurches(r)
+    ? `most Christian churches (${r.length} of ${CHRISTIAN.length})`
+    : andList(r.map(x => esc(x.frame)));
+  return `<p class="note shared">This is one answer written for ${who} together. We have not graded ${esc(f.frame)} on its own for this ${WORD.item}.</p>`;
+}
 const host = u => u.replace(/^https?:\/\/(www\.)?/, '').split('/')[0];
 function whyTradition(s, name, open) {
   const e = s.entry,
@@ -1753,7 +1782,7 @@ function whyTradition(s, name, open) {
     return `<details class="why-t" ${open ? 'open' : ''}><summary>${gradeTile(null, false, 'sm')} <b>${esc(name)}</b> <span class="note">not graded yet for this ${WORD.item}</span></summary></details>`;
   const topics = G ? topicsFor(e, f, talk) : [];
   return `<details class="why-t" ${open ? 'open' : ''}><summary>${gradeTile(g.g, g.prov, 'sm')} <b>${esc(name)}</b> <span class="note">${esc(GRADE_TEXT[g.g][0])}${f.weight ? ` · depiction concern: ${esc(f.weight.toLowerCase())}` : ''}</span></summary>
-  <ol class="steps">
+  ${sharedNote(e, f)}<ol class="steps">
     <li><b>What the story does.</b> These are the story facts this grade weighed, written for this ${WORD.item}.
       <div class="why"><span><b>What fits:</b> ${esc(f.aligns || 'Not recorded.')}</span><span><b>What may concern:</b> ${esc(f.concerns || 'Not recorded.')}</span></div></li>
     <li><b>The teaching applied.</b> ${talk ? `Teaching cited for this ${WORD.item}, from the tradition's own sources: <span class="cite">${esc(talk)}</span>` : `<span class="note">For this quick read, the grader did not write down which teaching each point rests on. Below are the positions from this tradition's guide on the topics this ${WORD.item} raises, matched by topic.</span>`}
@@ -1988,7 +2017,7 @@ function viewSeries(s) {
     h += `<section class="verdict${p ? '' : ' nop'}">${fit ? gradeTile(fit.g, fit.prov, 'lg') : p ? gradeTile(null, false, 'lg') : ''}<div class="stack" style="gap:6px;min-width:0">
       <label class="eyebrow" for="profile2">${p ? 'Grade for' : 'Grade for your family (optional)'}</label>${profileSelect('profile2', p)}
       <p>${fit ? `<b>${GRADE_TEXT[fit.g][0]}.</b> ${esc(GRADE_TEXT[fit.g][1])}.${fit.range ? ` Christian traditions range ${fit.range}.` : ''}${fit.prov ? ' Provisional grade.' : ''}` : p ? 'This tradition has not been graded for this ' + WORD.item + ' yet.' : 'You do not need to pick a tradition. Everything above describes this ' + WORD.item + ' the same way for every reader. Pick one only if you want a grade from your family\u2019s point of view, or <a href="#" data-open="How every tradition grades it">see how all ' + e.frames.length + ' traditions grade it</a>.'}</p></div>
-      ${fit ? `<div class="why vwhy"><span><b>What fits your tradition:</b> ${esc(fit.f.aligns)}</span><span><b>What may concern:</b> ${esc(fit.f.concerns)}</span></div>` : ''}</section>
+      ${fit ? `<div class="why vwhy"><span><b>What fits your tradition:</b> ${esc(fit.f.aligns)}</span><span><b>What may concern:</b> ${esc(fit.f.concerns)}</span></div>${sharedNote(e, fit.f)}` : ''}</section>
       <section class="agebox" aria-label="Age and content"><p class="chips"><span class="eyebrow" style="align-self:center;margin-right:4px">Age and content</span>${bandChip(s)}${pubChip(s)}${mcChip(s)}${confChip(s)}</p>
       ${ageNote(s)}${contentNotes(e)}<p>${pubLine(s)}</p></section>`;
   }
@@ -2051,16 +2080,27 @@ function viewSeries(s) {
       .map(f => provisional(f).g)
       .filter(Boolean)
       .sort((a, b) => GRADES.indexOf(a) - GRADES.indexOf(b));
+    const rows = answerRows(e),
+      churches = rows.find(mostChurches),
+      together = rows.some(r => r.length > 1);
     h += sect(
       'How every tradition grades it',
       gs.length
         ? `${e.frames.length} traditions, ${gs[0] === gs[gs.length - 1] ? `all ${gs[0]}` : `${gs[0]} to ${gs[gs.length - 1]}`}`
         : '',
-      `<div class="scroll"><table class="tradtab"><thead><tr><th>Tradition</th><th>Grade</th><th>Depiction concern</th><th>What fits</th><th>What may concern</th></tr></thead><tbody>
-      ${e.frames
-        .map(f => {
-          const g = provisional(f);
-          return `<tr><td>${esc(f.frame)}${f.legacy ? '<div class="note" style="font-size:.8rem">Older combined grade</div>' : ''}</td><td>${gradeTile(g.g, g.prov, 'sm')}</td><td data-l="Depiction concern">${esc(f.weight || '')}</td><td data-l="What fits">${esc(f.aligns)}</td><td data-l="What may concern">${esc(f.concerns)}</td></tr>`;
+      `${together ? `<p class="note">Traditions listed together were given one answer, written once for all of them. That does not mean each was graded on its own and came out the same.</p>` : ''}
+      <div class="scroll"><table class="tradtab"><thead><tr><th>Tradition</th><th>Grade</th><th>Depiction concern</th><th>What fits</th><th>What may concern</th></tr></thead><tbody>
+      ${rows
+        .map(r => {
+          const f = r[0],
+            g = provisional(f),
+            names = r.map(x => esc(x.frame));
+          const who = mostChurches(r)
+            ? `<b>Most Christian churches</b><div class="note who">${r.length} share this answer: ${andList(names)}</div>`
+            : r.length > 1
+              ? `${andList(names)}<div class="note who">${r.length} share this answer</div>`
+              : `${names[0]}${churches && CHRISTIAN.includes(f.frame) ? `<div class="note who">${g.g === churches[0].grade ? 'Same grade, its own reasons' : 'Differs from most churches'}</div>` : ''}`;
+          return `<tr><td>${who}${f.legacy ? '<div class="note" style="font-size:.8rem">Older combined grade</div>' : ''}</td><td>${gradeTile(g.g, g.prov, 'sm')}</td><td data-l="Depiction concern">${esc(f.weight || '')}</td><td data-l="What fits">${esc(f.aligns)}</td><td data-l="What may concern">${esc(f.concerns)}</td></tr>`;
         })
         .join('')}</tbody></table></div>
       <p class="note">Traditions not listed here have not been graded for this ${WORD.item} yet.</p>`
