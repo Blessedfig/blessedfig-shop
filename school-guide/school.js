@@ -55,8 +55,7 @@
     (a.grades || [99])[0] - (b.grades || [99])[0] || (+b.popularity || 0) - (+a.popularity || 0);
 
   window.viewStart = function () {
-    const p = state.profile,
-      g = state.grade || '';
+    const g = state.grade || '';
     const pool = D.series.filter(s => s.entry && inGrade(s, g));
     const books = pool
       .filter(s => s.kind !== 'short')
@@ -68,6 +67,7 @@
     let h = `<div class="fam school">
       <section class="fam-hero"><h1>What will my kid read in school?</h1>
         <p>Pick a grade to see the whole books and the short stories, poems and speeches students usually meet that year, and what each one teaches.</p></section>
+      ${familyPick()}
       <section><p class="fam-ask" id="ask">Which grade?</p>
         <div class="tabs-row" role="group" aria-labelledby="ask">${TABS.map(([v, t], i) => `<button type="button" class="ntab t${i}" data-grade="${esc(v)}" aria-pressed="${g === v}">${esc(t)}</button>`).join('')}</div></section>
       <section class="fam-find">${findBox()}</section>
@@ -79,10 +79,7 @@
         <p>${shorts.length ? `${shorts.length} stories, poems, speeches and founding documents from the school textbooks.` : 'No short works listed for this grade yet.'}</p>
         <div class="fam-list">${shorts.slice(0, ns).map(fcard).join('')}</div>
         ${shorts.length > ns ? `<p style="margin-top:16px"><button type="button" class="fam-more" data-more="shortN">Show ${Math.min(12, shorts.length - ns)} more</button></p>` : ''}</section>`;
-    h += `<details class="fam-trad" ${p ? 'open' : ''}><summary>${p ? 'Grading for ' + esc(p === 'Christian (any)' ? 'Christian families' : p) : 'Grade books for your faith or values (optional)'}</summary>
-      <p>Pick your family's tradition and each book gets a grade from that tradition's own teaching. Leave it blank and every book is simply described.</p>
-      <label for="profile" class="trad">Your tradition${profileSelect('profile', p)}</label></details>
-    <section class="fam-promise">
+    h += `<section class="fam-promise">
       <div><h3>Chosen from what schools use</h3><p>Teacher surveys, school reading records and the major English textbooks, not one person's taste. <a href="#about">How we chose</a></p></div>
       <div><h3>Grades are typical, not fixed</h3><p>Every school decides for itself. Ask your child's teacher what's on this year's list.</p></div>
       <div><h3>From a real bookstore</h3><p>Written by The Blessed Fig Tree in Antigo, Wisconsin. Come in and we'll find you a copy.</p></div>

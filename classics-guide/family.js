@@ -1,6 +1,6 @@
 /* Classics guide, family start page, written for young parents.
    Replaces the shared app's viewStart(): age first (picked from a row of book spines), then cards that say in one line
-   what each book teaches, with the faith or values picker folded away as an option. Loaded after the app script. */
+   what each book teaches, with the faith or values picker just above them. Loaded after the app script. */
 (function () {
   const SPINES = [
     ['7 to 9', 'Read-alouds', 'Up to 9', 'sp1'],
@@ -61,8 +61,7 @@
   }
 
   window.viewStart = function () {
-    const p = state.profile,
-      age = state.age || '',
+    const age = state.age || '',
       band = pickedBand();
     const pool = D.series
       .filter(s => s.entry && !isAdult(s) && (!band || suitsBand(s, band)))
@@ -71,6 +70,7 @@
     let h = `<div class="fam">
       <section class="fam-hero"><img class="fam-art" src="img/library-800.webp" srcset="img/library-800.webp 800w, img/library-1456.webp 1456w" sizes="(max-width: 1000px) 100vw, 966px" width="1456" height="819" fetchpriority="high" alt="An old country-house library on a winter evening: walnut bookcases of leather-bound books, a rolling ladder, a globe, a fire in a carved stone fireplace, a red leather wingback chair, and a reading table with a green-shaded lamp and an open book. Snow falls past the tall window."><h1>What does this classic teach?</h1>
         <p>Pick who's reading to see the classics that suit their age, and what each one teaches.</p></section>
+      ${familyPick()}
       <section class="agepick"><h2 class="fam-ask" id="ask">Who's reading?</h2>
         <div class="agecards" role="group" aria-labelledby="ask">${AGECARDS.map(([v, t, a, k]) => {
           const eg = ageSamples(v);
@@ -101,10 +101,7 @@
     h += `<section class="fam-why"><h2>Why a guide to what books teach</h2>
       <p>Every story is an argument. It shows you a world and quietly tells you how to live in it: who is good, what is worth wanting, what happens to people who choose wrong. That is what makes a great book powerful.</p>
       <p>Most of that teaching happens under the surface, while we are caught up in the story. This guide names it plainly, the same way for every family, so you can read with open eyes, talk about it together and come back to your own judgment. <a href="#about">Read more about why</a></p></section>`;
-    h += `<details class="fam-trad" ${p ? 'open' : ''}><summary>${p ? 'Grading for ' + esc(p === 'Christian (any)' ? 'Christian families' : p) : 'Grade books for your faith or values (optional)'}</summary>
-      <p>Pick your family's tradition and each book gets a grade from that tradition's own teaching. Leave it blank and every book is simply described.</p>
-      <label for="profile" class="trad">Your tradition${profileSelect('profile', p)}</label></details>
-    <section class="fam-close"><img src="img/ladder-640.webp" srcset="img/ladder-640.webp 640w, img/ladder-960.webp 960w" sizes="(max-width: 720px) 100vw, 480px" width="960" height="640" loading="lazy" decoding="async" alt="A quiet corner of the library at night: a rolling ladder against shelves of leather-bound books, a green-shaded lamp on a small round table with a stack of books and reading glasses, and a red leather chair with a cream blanket over its arm.">
+    h += `<section class="fam-close"><img src="img/ladder-640.webp" srcset="img/ladder-640.webp 640w, img/ladder-960.webp 960w" sizes="(max-width: 720px) 100vw, 480px" width="960" height="640" loading="lazy" decoding="async" alt="A quiet corner of the library at night: a rolling ladder against shelves of leather-bound books, a green-shaded lamp on a small round table with a stack of books and reading glasses, and a red leather chair with a cream blanket over its arm.">
       <div><h2>Come find one on our shelves</h2><p>The Blessed Fig Tree keeps classics new and used, from school paperbacks to old clothbound hardcovers. Bring a list from this guide and we'll help you choose.</p><p><a class="go" href="../#visit">Hours and directions</a></p></div></section>
     <section class="fam-promise">
       <div><h3>Described, not judged</h3><p>Every book is described the same way for every family. The grade is only there if you ask for one.</p></div>

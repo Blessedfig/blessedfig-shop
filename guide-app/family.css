@@ -316,30 +316,31 @@ a {
   align-items: center;
 }
 
-/* faith and values: optional, folded away */
+/* faith and values: optional, near the top so it is found before the lists it grades */
 .fam-trad {
   background: #fff;
   border: 1px solid var(--rule);
   border-radius: 16px;
-  padding: 6px 18px;
+  padding: 16px 18px;
 }
-.fam-trad summary {
-  cursor: pointer;
+.fam-trad label {
+  display: block;
   font-weight: 700;
-  padding: 12px 0;
-  min-height: 44px;
-  display: flex;
-  align-items: center;
-  color: var(--cloth);
 }
+.fam-trad label span,
 .fam-trad p {
-  margin: 4px 0 12px;
   color: var(--muted);
+  font-weight: 400;
 }
 .fam-trad select {
+  display: block;
   width: 100%;
-  max-width: 420px;
-  margin: 0 0 14px;
+  max-width: 460px;
+  min-height: 48px;
+  margin: 8px 0 10px;
+}
+.fam-trad p {
+  margin: 0;
 }
 
 .fam-promise {
