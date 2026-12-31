@@ -3332,3 +3332,55 @@ select {
     font-weight: 700;
   }
 }
+
+/* "If you liked this one", at the foot of a manga's page */
+.likes {
+  margin-top: 8px;
+}
+.likes h2 {
+  margin: 0 0 4px;
+}
+.likegrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: 10px;
+  margin-top: 10px;
+}
+.likegrid a {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  min-width: 0;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  color: inherit;
+  text-decoration: none;
+}
+.likegrid a:hover .t {
+  text-decoration: underline;
+}
+.likegrid .cbody {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.likegrid .t {
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.likegrid .likewhy {
+  font-size: 0.95rem;
+}
+.likegrid .sub {
+  font-size: 0.85rem;
+  opacity: 0.85;
+}
+.likes .kin {
+  margin: 12px 0 0;
+}
+.likes .kin a {
+  color: inherit;
+  overflow-wrap: anywhere;
+}
