@@ -1,0 +1,930 @@
+{
+  "a-good-girls-guide-to-murder": [
+    {
+      "topic": "drink",
+      "amount": 2,
+      "side": "against",
+      "note": "Drugs sold by teens lead to serious harm; heavy party drinking is common."
+    }
+  ],
+  "a-monster-calls": [
+    {
+      "topic": "parent",
+      "amount": 3,
+      "note": "Conor's mother is dying of cancer, and he says goodbye to her at the end."
+    },
+    {
+      "topic": "divorce",
+      "amount": 2,
+      "note": "His father has a new family in America and visits only briefly."
+    },
+    {
+      "topic": "faith",
+      "amount": 1,
+      "note": "In the second tale a parson gives up his beliefs to save his daughters, and the monster mocks him for dropping his faith at the first test.",
+      "faiths": ["christian"]
+    }
+  ],
+  "a-wizard-of-earthsea": [
+    {
+      "topic": "war",
+      "amount": 1,
+      "note": "Raiders attack Ged's village, and he hides it in fog."
+    },
+    {
+      "topic": "faith",
+      "amount": 1,
+      "note": "The world runs on true names and a balance that must be kept. The author said the book is full of Taoist images.",
+      "faiths": ["other"]
+    }
+  ],
+  "alanna-the-first-adventure": [
+    {
+      "topic": "faith",
+      "amount": 1,
+      "side": "for",
+      "note": "Invented gods and a goddess are real powers in this world, and Alanna calls on them.",
+      "faiths": ["other"]
+    },
+    {
+      "topic": "drink",
+      "amount": 1,
+      "note": "A guardian is tricked into getting drunk, and a kindly knight drinks a lot."
+    }
+  ],
+  "american-born-chinese": [
+    {
+      "topic": "racism",
+      "amount": 3,
+      "side": "against",
+      "note": "Slurs, a classmate's warning to stay away from a girl, and a cruel caricature show what prejudice does to Jin and his friends."
+    },
+    {
+      "topic": "faith",
+      "amount": 2,
+      "side": "for",
+      "note": "A creator cares about the Monkey King, who ends his journey by bringing gifts to the baby Jesus. The older Chinese tale has the Buddha in the creator's place.",
+      "faiths": ["christian", "buddhist", "other"]
+    }
+  ],
+  "aristotle-and-dante-discover-the-secrets-of-the-universe": [
+    {
+      "topic": "lgbtq",
+      "amount": 3,
+      "side": "for",
+      "note": "Dante is gay, and Ari comes to see that he loves him; both families accept them. Relatives skip an aunt's funeral because she lived with a woman, and the story takes her side."
+    },
+    {
+      "topic": "drink",
+      "amount": 2,
+      "note": "The boys try beer and pot without making a habit of it."
+    },
+    {
+      "topic": "war",
+      "amount": 1,
+      "note": "Ari's father won't talk about his service in Vietnam."
+    }
+  ],
+  "before-i-fall": [
+    {
+      "topic": "drink",
+      "amount": 2,
+      "side": "against",
+      "note": "There is heavy teen drinking, and Lindsay drives drunk on the night of the first crash, though Sam later learns more was behind it."
+    }
+  ],
+  "better-than-the-movies": [
+    {
+      "topic": "parent",
+      "amount": 3,
+      "side": "for",
+      "note": "Liz grieves for her mother, and comes to accept her stepmother without giving up the memory."
+    },
+    {
+      "topic": "drink",
+      "amount": 1,
+      "note": "Teens drink at a party; the main characters hardly do."
+    }
+  ],
+  "between-shades-of-gray": [
+    {
+      "topic": "war",
+      "amount": 3,
+      "side": "against",
+      "note": "Soviet arrest and deportation of Lithuanian families during the Second World War."
+    },
+    {
+      "topic": "faith",
+      "amount": 1,
+      "side": "for",
+      "note": "A prisoner says Psalm 23 after Elena dies.",
+      "faiths": ["christian"]
+    },
+    {
+      "topic": "parent",
+      "amount": 3,
+      "note": "Lina's father dies in prison and her mother dies in the Arctic."
+    }
+  ],
+  "caraval": [
+    {
+      "topic": "parent",
+      "amount": 3,
+      "side": "against",
+      "note": "A father hits and controls his daughters, and Scarlett is right to stand up to him. Their mother has left."
+    }
+  ],
+  "cinder": [
+    {
+      "topic": "adoption",
+      "amount": 2,
+      "note": "Cinder was taken in by Adri's husband, who then died; Adri treats her as a burden. The unkindness is Adri's; Peony is kind to her."
+    },
+    {
+      "topic": "parent",
+      "amount": 2,
+      "note": "Cinder's adoptive father is dead, and Kai's father dies during the story."
+    },
+    {
+      "topic": "racism",
+      "amount": 2,
+      "side": "against",
+      "note": "Prejudice against cyborgs is an invented form of it; the story sides with those who are looked down on."
+    }
+  ],
+  "city-of-bones": [
+    {
+      "topic": "lgbtq",
+      "amount": 2,
+      "note": "Alec is gay and hides it because he fears how his parents would react. Magnus, a warlock, is gay too."
+    },
+    {
+      "topic": "faith",
+      "amount": 2,
+      "note": "Angels and demons shape the world, but Jace doubts that God cares. Clary argues for good.",
+      "faiths": ["christian", "other"]
+    },
+    {
+      "topic": "parent",
+      "amount": 2,
+      "note": "Clary's mother is missing, and the father is cruel."
+    },
+    {
+      "topic": "racism",
+      "amount": 1,
+      "side": "against",
+      "note": "Prejudice against magical peoples stands in for real bigotry. Some readers also find minor characters of color stereotyped."
+    },
+    {
+      "topic": "drink",
+      "amount": 2,
+      "note": "Teens smoke and drink in bars."
+    }
+  ],
+  "claudette-colvin-twice-toward-justice": [
+    {
+      "topic": "racism",
+      "amount": 3,
+      "side": "against",
+      "note": "Segregation, unequal courts and racist abuse are the main subject, and ending them is the goal."
+    },
+    {
+      "topic": "parent",
+      "amount": 1,
+      "note": "Claudette becomes a single mother as a teenager, with little help."
+    }
+  ],
+  "dairy-queen": [
+    {
+      "topic": "lgbtq",
+      "amount": 1,
+      "note": "D.J.'s best friend is a lesbian and is in love with her. It is a side story, and the friendship breaks."
+    }
+  ],
+  "divergent": [
+    {
+      "topic": "parent",
+      "amount": 3,
+      "note": "Both parents are killed while protecting others."
+    },
+    {
+      "topic": "war",
+      "amount": 2,
+      "side": "against",
+      "note": "An armed attack on unarmed people is shown as a crime."
+    },
+    {
+      "topic": "faith",
+      "amount": 1,
+      "faiths": ["christian"],
+      "note": "Tris's family prays together."
+    }
+  ],
+  "divine-rivals": [
+    {
+      "topic": "war",
+      "amount": 3,
+      "side": "against",
+      "note": "A war between gods is fought by ordinary people, and many die; the wounds and losses are shown as costly."
+    },
+    {
+      "topic": "drink",
+      "amount": 2,
+      "side": "against",
+      "note": "Iris's mother is addicted to alcohol, loses her job and dies."
+    },
+    {
+      "topic": "parent",
+      "amount": 2,
+      "note": "Iris loses her mother; Roman's father arranges his marriage."
+    },
+    {
+      "topic": "faith",
+      "amount": 2,
+      "note": "Invented gods are real and use people for their war.",
+      "faiths": ["other"]
+    },
+    {
+      "topic": "lgbtq",
+      "amount": 1,
+      "side": "for",
+      "note": "Marisol and Keegan are a loving married couple of two women."
+    }
+  ],
+  "do-hard-things": [
+    {
+      "topic": "faith",
+      "amount": 3,
+      "side": "for",
+      "faiths": ["christian"],
+      "note": "Written by Christians, with Bible teaching throughout and an appendix that sets out the Christian gospel."
+    },
+    {
+      "topic": "drink",
+      "amount": 1,
+      "side": "against",
+      "note": "A girl who stops going to drinking parties is praised."
+    }
+  ],
+  "does-my-head-look-big-in-this": [
+    {
+      "topic": "faith",
+      "amount": 3,
+      "side": "for",
+      "faiths": ["muslim"],
+      "note": "Amal's faith is her own choice, and she keeps it. Another girl's mother presses her to marry at sixteen."
+    },
+    {
+      "topic": "racism",
+      "amount": 3,
+      "side": "against",
+      "note": "Amal meets racial and religious prejudice, which is shown as wrong."
+    },
+    {
+      "topic": "drink",
+      "amount": 1,
+      "note": "Teens drink at a party."
+    }
+  ],
+  "eleanor-and-park": [
+    {
+      "topic": "divorce",
+      "amount": 2,
+      "note": "Eleanor lives with her mother and an abusive stepfather, and her mother later leaves him."
+    },
+    {
+      "topic": "racism",
+      "amount": 2,
+      "note": "Racial slurs are used, and Park feels uneasy about being half Korean. Critics say the book leans on Asian stereotypes and never settles this."
+    },
+    {
+      "topic": "drink",
+      "amount": 2,
+      "side": "against",
+      "note": "Richie drinks heavily, is violent at home and drives drunk."
+    }
+  ],
+  "eragon": [
+    {
+      "topic": "war",
+      "amount": 3,
+      "note": "A rebellion against a tyrant; the cause is shown as just."
+    },
+    {
+      "topic": "parent",
+      "amount": 2,
+      "note": "The uncle who raised Eragon is killed. Murtagh's father hurt him badly as a small child."
+    },
+    {
+      "topic": "faith",
+      "amount": 1,
+      "note": "An invented religion only: a mountain people with cruel rites.",
+      "faiths": ["other"]
+    },
+    {
+      "topic": "drink",
+      "amount": 2,
+      "note": "Eragon, fifteen, and Brom drink too much beer and wake up hungover. Brom and a dwarf smoke pipes."
+    }
+  ],
+  "fallen-angels": [
+    {
+      "topic": "war",
+      "amount": 3,
+      "note": "Vietnam combat seen by young soldiers; its cost and confusion are shown more than any argument."
+    },
+    {
+      "topic": "racism",
+      "amount": 1,
+      "note": "American soldiers often use a slur for Asian people."
+    }
+  ],
+  "heartstopper": [
+    {
+      "topic": "lgbtq",
+      "amount": 3,
+      "side": "for",
+      "note": "The whole story is a romance between two boys, one openly gay and one working out his feelings, and it is shown as good."
+    }
+  ],
+  "hey-kiddo": [
+    {
+      "topic": "adoption",
+      "amount": 3,
+      "side": "for",
+      "note": "Grandparents take custody and raise him with love."
+    },
+    {
+      "topic": "parent",
+      "amount": 3,
+      "note": "His mother is absent through addiction and jail; he doesn't meet his father until his teens."
+    },
+    {
+      "topic": "drink",
+      "amount": 3,
+      "side": "against",
+      "note": "Heroin's cost is central. The grandparents also drink heavily."
+    }
+  ],
+  "i-am-not-your-perfect-mexican-daughter": [
+    {
+      "topic": "parent",
+      "amount": 2,
+      "note": "Both parents are present and hardworking; the conflict between mother and daughter is central and partly heals."
+    },
+    {
+      "topic": "faith",
+      "amount": 2,
+      "note": "Julia's mother is Catholic, and Julia mocks her faith.",
+      "faiths": ["christian"]
+    },
+    {
+      "topic": "lgbtq",
+      "amount": 1,
+      "note": "Juanga, a friend's friend, is gay."
+    },
+    {
+      "topic": "drink",
+      "amount": 2,
+      "note": "Teens get drunk and use drugs at parties, and one drives drunk with Julia in the car."
+    },
+    {
+      "topic": "children",
+      "amount": 1,
+      "note": "Olga was pregnant when she died. Julia goes with Lorena to a clinic about an abortion."
+    }
+  ],
+  "ill-give-you-the-sun": [
+    {
+      "topic": "lgbtq",
+      "amount": 3,
+      "side": "for",
+      "note": "Noah is gay and is bullied for it; his love for Brian is a main storyline and ends happily."
+    },
+    {
+      "topic": "parent",
+      "amount": 3,
+      "note": "The mother dies in a car crash between the two timelines."
+    },
+    {
+      "topic": "divorce",
+      "amount": 2,
+      "note": "The mother is having an affair and says she wants a divorce."
+    },
+    {
+      "topic": "drink",
+      "amount": 2,
+      "note": "Teens drink, once in a dangerous game, and Oscar has a past with drink and drugs."
+    },
+    {
+      "topic": "faith",
+      "amount": 1,
+      "note": "A grandmother's homemade book of superstitions and her ghost guide Jude; not an organized religion.",
+      "faiths": ["other"]
+    }
+  ],
+  "legend": [
+    {
+      "topic": "war",
+      "amount": 2,
+      "side": "against",
+      "note": "A military state, at odds with its neighbor, plans to spread plague among its own poor."
+    },
+    {
+      "topic": "parent",
+      "amount": 2,
+      "side": "for",
+      "note": "Day risks everything for his mother and brothers. June has lost her parents and then her brother."
+    }
+  ],
+  "march-book-one": [
+    {
+      "topic": "racism",
+      "amount": 3,
+      "side": "against",
+      "note": "Segregation and the campaign to end it are the whole story."
+    }
+  ],
+  "miss-peregrines-home-for-peculiar-children": [
+    {
+      "topic": "war",
+      "amount": 2,
+      "note": "The hidden day is in 1940, under wartime bombing. Abe was a Jewish refugee from Poland."
+    },
+    {
+      "topic": "parent",
+      "amount": 2,
+      "note": "Jacob is devoted to his grandfather. His father sometimes lets him down, and Jacob lies to him."
+    },
+    {
+      "topic": "drink",
+      "amount": 1,
+      "note": "Both of Jacob's parents drink too much at times."
+    }
+  ],
+  "nimona": [
+    {
+      "topic": "lgbtq",
+      "amount": 1,
+      "side": "for",
+      "note": "Love between Blackheart and Goldenloin is hinted at and grows by the end. Some readers also see Nimona as a picture of being transgender."
+    }
+  ],
+  "one-of-us-is-lying": [
+    {
+      "topic": "lgbtq",
+      "amount": 2,
+      "side": "for",
+      "note": "Cooper is gay; being exposed is shown as a wrong done to him, and he ends happily with Kris."
+    },
+    {
+      "topic": "drink",
+      "amount": 2,
+      "side": "against",
+      "note": "Nate's drug dealing and his father's alcoholism do harm; party drinking passes without much comment."
+    }
+  ],
+  "sabriel": [
+    {
+      "topic": "parent",
+      "amount": 3,
+      "note": "Sabriel's mother dies at her birth; she finds the father who raised her only to lose him."
+    },
+    {
+      "topic": "faith",
+      "amount": 1,
+      "note": "An invented magic and an invented realm of Death, not tied to any real religion.",
+      "faiths": ["other"]
+    },
+    {
+      "topic": "war",
+      "amount": 1,
+      "note": "Soldiers defend the Wall and the school against the dead."
+    }
+  ],
+  "scythe": [
+    {
+      "topic": "faith",
+      "amount": 2,
+      "note": "The Tonists, an invented religion built around sound, are massacred.",
+      "faiths": ["other"]
+    },
+    {
+      "topic": "drink",
+      "amount": 1,
+      "note": "Rowan is given champagne under age at a party."
+    }
+  ],
+  "shadow-and-bone": [
+    {
+      "topic": "war",
+      "amount": 1,
+      "note": "Alina and Mal serve in an army."
+    },
+    {
+      "topic": "parent",
+      "amount": 1,
+      "note": "Alina and Mal grew up in an orphanage."
+    },
+    {
+      "topic": "drink",
+      "amount": 1,
+      "note": "Soldiers and some teens get drunk."
+    }
+  ],
+  "shatter-me": [
+    {
+      "topic": "parent",
+      "amount": 2,
+      "note": "Juliette's parents fear her and hand her over; Adam looks after his younger brother."
+    },
+    {
+      "topic": "children",
+      "amount": 1,
+      "note": "A small child is used in a cruel test."
+    }
+  ],
+  "simon-vs-the-homo-sapiens-agenda": [
+    {
+      "topic": "lgbtq",
+      "amount": 3,
+      "side": "for",
+      "note": "Simon and Bram are gay; the story treats their romance and Simon's coming out with warmth, and exposing him as wrong."
+    },
+    {
+      "topic": "drink",
+      "amount": 1,
+      "note": "Simon comes home drunk from a party, and his parents catch him."
+    }
+  ],
+  "six-of-crows": [
+    {
+      "topic": "drink",
+      "amount": 2,
+      "note": "Bars, gambling and drunkenness are everyday; an invented, highly addictive drug drives the plot."
+    },
+    {
+      "topic": "racism",
+      "amount": 2,
+      "side": "against",
+      "note": "Matthias used to hunt Grisha and turns against it for Nina's sake. It is an invented prejudice."
+    },
+    {
+      "topic": "lgbtq",
+      "amount": 1,
+      "note": "There is some flirting between male characters. Nina and Jesper are described as bisexual."
+    },
+    {
+      "topic": "parent",
+      "amount": 1,
+      "side": "against",
+      "note": "Wylan's father sinks a ship although he is told Wylan is aboard."
+    }
+  ],
+  "skyward": [
+    {
+      "topic": "war",
+      "amount": 3,
+      "note": "A long war with cadets sent to fight; several die. Being a pilot is what Spensa wants most."
+    },
+    {
+      "topic": "parent",
+      "amount": 3,
+      "note": "Spensa's father was shot down and publicly shamed; the truth about him drives the story."
+    }
+  ],
+  "stamped-racism-antiracism-and-you": [
+    {
+      "topic": "racism",
+      "amount": 3,
+      "side": "against",
+      "note": "The whole book traces racist ideas and urges readers to oppose them."
+    },
+    {
+      "topic": "faith",
+      "amount": 1,
+      "faiths": ["christian"],
+      "note": "Shows how religion was used to justify slavery."
+    }
+  ],
+  "summer-promise": [
+    {
+      "topic": "faith",
+      "amount": 3,
+      "side": "for",
+      "note": "The main character's conversion is the high point of the story.",
+      "faiths": ["christian"]
+    },
+    {
+      "topic": "drink",
+      "amount": 2,
+      "side": "against",
+      "note": "Drugs and beer at a party are followed by a boy's death, and a friend's mother is violent when drunk."
+    }
+  ],
+  "the-chocolate-war": [
+    {
+      "topic": "parent",
+      "amount": 2,
+      "note": "Jerry's mother has died, and he is still grieving"
+    },
+    {
+      "topic": "faith",
+      "amount": 2,
+      "faiths": ["christian"],
+      "note": "The school is Catholic. Brother Leon, its acting head, is cruel and protects bullies; Jerry prays for protection"
+    },
+    {
+      "topic": "lgbtq",
+      "amount": 1,
+      "note": "Anti-gay slurs are used to goad Jerry into the fight"
+    }
+  ],
+  "the-cruel-prince": [
+    {
+      "topic": "children",
+      "amount": 2,
+      "note": "Three sisters are raised by the man who killed the twins' parents."
+    },
+    {
+      "topic": "parent",
+      "amount": 3,
+      "note": "The twins' parents are murdered as the book opens."
+    },
+    {
+      "topic": "lgbtq",
+      "amount": 1,
+      "note": "Vivi has a girlfriend, Heather, and they kiss."
+    },
+    {
+      "topic": "drink",
+      "amount": 2,
+      "note": "Cardan and his friends are often drunk, wine is common, and enchanted fruit works like a drug."
+    },
+    {
+      "topic": "racism",
+      "amount": 2,
+      "side": "against",
+      "note": "The twins are humans among faeries, and a prince and his friends torment them. It is an invented prejudice."
+    }
+  ],
+  "the-face-on-the-milk-carton": [
+    {
+      "topic": "adoption",
+      "amount": 2,
+      "note": "Not a legal adoption: a child is raised by people who believe she is their granddaughter. Birth family and raising family both have claims."
+    },
+    {
+      "topic": "parent",
+      "amount": 2,
+      "note": "A child taken from her parents; a daughter, Hannah, who left her family for a cult."
+    },
+    {
+      "topic": "faith",
+      "amount": 1,
+      "faiths": ["other"],
+      "note": "Hannah is said to have joined a group like the Hare Krishna movement, described as a cult."
+    }
+  ],
+  "the-fault-in-our-stars": [
+    {
+      "topic": "faith",
+      "amount": 2,
+      "faiths": ["christian"],
+      "note": "The support group meets in a church, and Augustus believes in something after death."
+    },
+    {
+      "topic": "drink",
+      "amount": 2,
+      "side": "against",
+      "note": "An author's drinking makes him cruel; the teens' champagne is treated as harmless."
+    }
+  ],
+  "the-inheritance-games": [
+    {
+      "topic": "parent",
+      "amount": 2,
+      "note": "Avery's mother has died."
+    },
+    {
+      "topic": "children",
+      "amount": 1,
+      "note": "Avery has been living with her half-sister, Libby."
+    },
+    {
+      "topic": "drink",
+      "amount": 1,
+      "note": "A teenager is drunk more than once, and a teen is given whiskey in tea."
+    },
+    {
+      "topic": "lgbtq",
+      "amount": 1,
+      "note": "A minor character is bisexual, and there is a hint of a hidden romance between two girls."
+    }
+  ],
+  "the-pigman": [
+    {
+      "topic": "drink",
+      "amount": 3,
+      "side": "against",
+      "note": "John drinks daily and passes out at a party that ends in harm."
+    },
+    {
+      "topic": "parent",
+      "amount": 2,
+      "note": "Lorraine's mother slaps and belittles her, and John's father drinks heavily and ignores him. A widower can't admit his wife's death."
+    }
+  ],
+  "the-poet-x": [
+    {
+      "topic": "faith",
+      "amount": 3,
+      "note": "A Catholic home and confirmation class. Xiomara doubts and calls poetry her prayer, her mother's faith is strict, and her brother, her best friend and a kind priest believe.",
+      "faiths": ["christian"]
+    },
+    {
+      "topic": "lgbtq",
+      "amount": 2,
+      "side": "for",
+      "note": "Her twin brother is gay, and he is given a black eye at school. Xiomara stands by him."
+    }
+  ],
+  "the-princess-diaries": [
+    {
+      "topic": "parent",
+      "amount": 1,
+      "note": "Mia lives with her mother, who is dating again. Her father rules another country."
+    }
+  ],
+  "the-selection": [
+    {
+      "topic": "war",
+      "amount": 1,
+      "note": "Rebel attacks are in the background."
+    }
+  ],
+  "the-serpent-king": [
+    {
+      "topic": "faith",
+      "amount": 2,
+      "note": "Dill's father was pastor of a church that handled snakes, and his crime and his church mark the family.",
+      "faiths": ["christian"]
+    },
+    {
+      "topic": "parent",
+      "amount": 3,
+      "note": "One father is in prison, another is abusive, and a mother blames her son for the family's money troubles."
+    },
+    {
+      "topic": "drink",
+      "amount": 1,
+      "side": "against",
+      "note": "An alcoholic father is violent at home."
+    }
+  ],
+  "the-sisterhood-of-the-traveling-pants": [
+    {
+      "topic": "divorce",
+      "amount": 2,
+      "note": "Carmen's parents are divorced, and her father is about to marry again."
+    }
+  ],
+  "the-summer-i-turned-pretty": [
+    {
+      "topic": "divorce",
+      "amount": 2,
+      "note": "Belly's parents are divorced; the Fishers are divorcing."
+    },
+    {
+      "topic": "parent",
+      "amount": 2,
+      "note": "A mother's cancer returns, and she isn't expected to live a year."
+    },
+    {
+      "topic": "drink",
+      "amount": 2,
+      "note": "Teen drinking and smoking, mostly without consequence."
+    }
+  ],
+  "the-truth-about-forever": [
+    {
+      "topic": "parent",
+      "amount": 3,
+      "note": "Macy's father has died and so has Wes and Bert's mother; the story is about living with that"
+    },
+    {
+      "topic": "drink",
+      "amount": 1,
+      "note": "A drunk teenager at a party gives away Macy's secret"
+    },
+    {
+      "topic": "children",
+      "amount": 1,
+      "note": "Delia gives birth during the story"
+    }
+  ],
+  "to-all-the-boys-ive-loved-before": [
+    {
+      "topic": "parent",
+      "amount": 2,
+      "note": "The mother has died. The father, a busy doctor, raises three girls with love, and the eldest has run the household."
+    },
+    {
+      "topic": "lgbtq",
+      "amount": 1,
+      "note": "Lucas, one of the five boys, tells Lara Jean that he is gay."
+    },
+    {
+      "topic": "drink",
+      "amount": 1,
+      "note": "A girl gets drunk at a party, and tequila is smuggled on a school trip."
+    }
+  ],
+  "truly-devious": [
+    {
+      "topic": "lgbtq",
+      "amount": 1,
+      "note": "The school includes LGBTQ students, and there is kissing between same-sex and opposite-sex couples."
+    },
+    {
+      "topic": "parent",
+      "amount": 1,
+      "note": "In 1936 a father loses his wife, and his daughter is never found."
+    },
+    {
+      "topic": "drink",
+      "amount": 1,
+      "note": "One student is falling-down drunk more than once."
+    }
+  ],
+  "turtles-all-the-way-down": [
+    {
+      "topic": "parent",
+      "amount": 2,
+      "note": "Aza's father is dead. Davis and Noah's father runs off and leaves them nothing."
+    }
+  ],
+  "twilight": [
+    {
+      "topic": "divorce",
+      "amount": 1,
+      "note": "Bella's parents live apart; she moves in with her father."
+    },
+    {
+      "topic": "faith",
+      "amount": 1,
+      "faiths": ["christian"],
+      "note": "Carlisle's father was a clergyman who hunted witches."
+    }
+  ],
+  "uglies": [
+    {
+      "topic": "parent",
+      "amount": 1,
+      "note": "David's parents left the city on principle, and his father is killed by its experiments."
+    }
+  ],
+  "unwind": [
+    {
+      "topic": "children",
+      "amount": 3,
+      "note": "The story turns on whether a child's life may be ended or given away. It grows out of a war over abortion; the book condemns unwinding and doesn't declare either side of that war right."
+    },
+    {
+      "topic": "faith",
+      "amount": 2,
+      "note": "Lev's family give him up as a religious duty, and later refuse to take him back.",
+      "faiths": ["other"]
+    },
+    {
+      "topic": "adoption",
+      "amount": 2,
+      "note": "Newborns may legally be left on doorsteps, and Risa grew up in a state home."
+    },
+    {
+      "topic": "war",
+      "amount": 2,
+      "side": "against",
+      "note": "A past civil war led to the unwinding law as a compromise."
+    }
+  ],
+  "we-were-liars": [
+    {
+      "topic": "divorce",
+      "amount": 2,
+      "note": "Cadence's father leaves when she is fifteen, which she feels as a wound."
+    },
+    {
+      "topic": "racism",
+      "amount": 2,
+      "side": "against",
+      "note": "The grandfather is prejudiced against Gat, who is of Indian descent, and her mother says outright that he objects to Gat being close to Cadence."
+    },
+    {
+      "topic": "drink",
+      "amount": 2,
+      "side": "against",
+      "note": "The teens drink before the fire, and adults sometimes drink too much."
+    }
+  ]
+}

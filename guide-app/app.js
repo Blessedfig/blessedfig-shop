@@ -916,6 +916,7 @@ function ageBand(s) {
   if (!s.entry) return null;
   if (isAdult(s)) return '18+';
   if (s.age_unset) return null;
+  if (s.age_set) return s.age_set[0];
   // Some older reviews name the category "Sexuality and romance (incl. fan service, ...)".
   const content = (s.entry.content || []).map(c => ({ ...c, category: c.category.split(' (')[0] })),
     sc = {};
@@ -952,11 +953,14 @@ const AGES = [
   ['16 or 17', '16+'],
   ['18 or older', '18+'],
 ];
+// A person can also set an age that the scores alone would miss: age_set on a review is [age, why], and the page says so.
 // Too little is known to give an age (scripts/manga_ages.py): the page says so and the younger filters leave it out.
 const ageUnset = s => !!(s.entry && s.age_unset && !isAdult(s));
 const ageNote = s =>
   ageUnset(s)
     ? `<p><strong>We can't give this one an age yet.</strong> ${esc(s.age_unset)} Please look into it before handing it to a younger reader.</p>`
+    : s.age_set && !isAdult(s)
+      ? `<p><strong>We set this age ourselves, apart from the scores.</strong> ${esc(s.age_set[1])}</p>`
     : ageBand(s) && s._checkedUp
       ? `<p><strong>Raised to ${esc(ageBand(s))} after a second look.</strong> ${esc(s.age_checked[1])}</p>`
       : '';
@@ -971,11 +975,16 @@ function shownAge(s) {
   const b = ageBand(s);
   return b && [b, writtenFor(s), pubBand(s)].reduce((a, x) => (x && BANDS.indexOf(x) > BANDS.indexOf(a) ? x : a));
 }
+// Our content ages start at 7. A gentle book for younger children (guides built with a shelf) shows the ages it is made for.
+const madeForYounger = s => !!s.ages && s.ages[0] < 7 && shownAge(s) === '7+';
+const agesText = s => (s.ages[1] >= 18 ? `Ages ${s.ages[0]} and up` : `Ages ${s.ages[0]} to ${s.ages[1]}`);
 const bandChip = s => {
   const b = ageBand(s),
     age = shownAge(s);
   if (ageUnset(s)) return `<span class="chip" style="font-weight:700" title="${esc(s.age_unset)}">Age not established</span>`;
   if (!b) return '';
+  if (madeForYounger(s))
+    return `<span class="chip" style="font-weight:700" title="Who it is made for. Nothing we know of in its content calls for an older reader.">${agesText(s)}</span>`;
   if (age !== b) {
     const why =
       writtenFor(s) === age

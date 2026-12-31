@@ -25,8 +25,14 @@
     unclear: 'It is not clear whether it holds',
     reverts: 'It does not hold',
   };
+  // What set the change off, how fast it came and by whom: each only where our sources say.
+  const turnCause = t => {
+    const how = [PACE[t.pace] || t.pace, BY[t.by] || t.by].filter(Boolean).join(', ');
+    if (!t.trigger) return how ? `<span class="tb">How it comes: ${esc(how)}.</span>` : '';
+    return `<span class="tb">What turns it: ${esc(t.trigger.replace(/[.\s]+$/, ''))}${how ? ` (${esc(how)})` : ''}.</span>`;
+  };
   const turnItem = t =>
-    `<li><strong>${esc(t.who)}</strong><span class="tb">Before: ${esc(t.from)}.</span><span class="tb">After: ${esc(t.to)}.</span><span class="tb">What turns it: ${esc(t.trigger.replace(/[.\s]+$/, ''))} (${esc(PACE[t.pace] || t.pace)}${t.by ? `, ${esc(BY[t.by] || t.by)}` : ''}).</span><span class="tb tl">${esc(LASTS[t.lasts] || '')}.</span></li>`;
+    `<li><strong>${esc(t.who)}</strong><span class="tb">Before: ${esc(t.from)}.</span><span class="tb">After: ${esc(t.to)}.</span>${turnCause(t)}${LASTS[t.lasts] ? `<span class="tb tl">${esc(LASTS[t.lasts])}.</span>` : ''}</li>`;
 
   // No list at all means the question doesn't apply (a speech, a document); an empty list means no one changes.
   window.turnsBlock = (s, note = '') => {
@@ -91,7 +97,9 @@
     return insertBefore(
       withStory,
       '<section class="verdict',
-      window.turnsBlock(s, (s.turns || []).length ? ' (gives away the story)' : '') + actionsBlock(s) + askBlock(s)
+      window.turnsBlock(s, (s.turns || []).length ? ' (gives away the story)' : '') +
+        actionsBlock(s) +
+        askBlock(s)
     );
   };
 })();

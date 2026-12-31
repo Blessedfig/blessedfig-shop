@@ -47,6 +47,11 @@ PICK = (
     json.load(open(ROOT / _opt('--pick'))) if _opt('--pick') else {}
 )  # slug -> grades, chosen from the Classics entries
 GRADES = {**PICK, **(json.load(open(ROOT / _opt('--grades'))) if _opt('--grades') else {})}
+# A guide that shelves reviews already written for the others (Chapter Books): {slug: {ages, form, series}}. Each slug is
+# taken from the first folder in SHELF_DIRS that has it, unless the guide's own entries do. "ages" is who usually reads
+# it, [youngest, oldest]; it says nothing about how mature the content is.
+SHELF = json.loads((ROOT / _opt('--shelf')).read_text(encoding='utf-8')) if _opt('--shelf') else {}
+SHELF_DIRS = ('classics/entries', 'classics/newer', 'christmas/entries')
 if _opt('--out'):
     CG = ROOT / _opt('--out')
 CG.mkdir(exist_ok=True)
@@ -59,8 +64,14 @@ WRITTEN_FOR = json.loads((ROOT / 'scripts' / 'ages' / 'written_for.json').read_t
 # takes that picture off the site at the next build.
 PICTURES = json.loads((ROOT / _opt('--pictures')).read_text(encoding='utf-8')) if _opt('--pictures') else {}
 # What the makers said they were after, researched apart from the write-ups: {slug: {text, url}}, or {none: true} where a
-# search found no statement. "how" (carries, partly, other) and "result" say whether the story bears out an aim they named. A line here replaces the entry's own author_intent.
-INTENT = json.loads((ROOT / _opt('--intent')).read_text(encoding='utf-8')) if _opt('--intent') else {}
+# search found no statement. "how" (carries, partly, other) and "result" say whether the story bears out an aim they named.
+# A line here replaces the entry's own author_intent. --intent takes several files, separated by commas; a later one wins.
+INTENT = {
+    slug: line
+    for f in (_opt('--intent') or '').split(',')
+    if f
+    for slug, line in json.loads((ROOT / f).read_text(encoding='utf-8')).items()
+}
 
 GROUPS = {
     'CH': [
@@ -232,6 +243,21 @@ def content_item(slug, c):
     return item
 
 
+def shelf_fields(row):
+    """Who usually reads it, what kind of book it is, and its series, for a guide built with --shelf."""
+    if not row:
+        return {}
+    young = row['ages'][0]
+    band = '13+' if young >= 13 else '10+' if young >= 10 else '7+'
+    return {
+        'written_for': band,
+        'ages': row['ages'],
+        'sold': row.get('sold', False),
+        'form': row['form'],
+        'series': row.get('series'),
+    }
+
+
 def main():
     md = json.load(open(MG / 'data.json'))
     mr = json.load(open(MG / 'realign.json'))
@@ -250,16 +276,26 @@ def main():
                 if e['slug'] in PICK:
                     e['_kind'] = 'book'
                     entries.append(e)
+    borrowed = {e['slug'] for e in entries}
+    for d in SHELF_DIRS if SHELF else ():
+        for f in sorted((ROOT / 'scripts' / d).glob('*.json')):
+            for e in json.load(open(f)):
+                if e['slug'] in SHELF and e['slug'] not in borrowed:
+                    borrowed.add(e['slug'])
+                    entries.append({**e, '_kind': 'book', '_from': d})
+    assert not SHELF.keys() - borrowed, f'no review for {sorted(SHELF.keys() - borrowed)}'
     ids = [e['id'] for e in entries]
     assert len(ids) == len(set(ids)), 'duplicate ids'
     EVID = {}
     # The Christmas guide's own notes are read last, so they win over a note on a book it shares with the Classics.
     evidence_files = sorted((ROOT / 'scripts' / 'classics' / 'evidence').glob('*.json'))
-    if CG.name == 'christmas-guide':
+    # A shelved review keeps the notes written for it, so a book taken from the Classics ignores the Christmas ones.
+    classics_slugs = {e['slug'] for e in entries if e.get('_from', '').startswith('classics')}
+    if CG.name == 'christmas-guide' or SHELF:
         evidence_files += sorted((ROOT / 'scripts' / 'christmas' / 'evidence').glob('*.json'))
     for ef in evidence_files:
         for slug, rows in json.load(open(ef)).items():
-            if slug.startswith('_'):
+            if slug.startswith('_') or (ef.parent.parent.name == 'christmas' and slug in classics_slugs):
                 continue
             for r in rows:  # show readers the Gutenberg book page, not the mirror file the checker downloaded
                 r['src'] = [
@@ -408,6 +444,12 @@ def main():
                 'wiki': next((s for s in e.get('sources', []) if 'wikipedia.org' in s), None),
                 'grades': GRADES.get(e['slug']),
                 'written_for': WRITTEN_FOR.get(e['slug']),
+                # a shelf says who reads the book itself, so its written_for wins
+                **shelf_fields(SHELF.get(e['slug'])),
+                # what the sources leave out, when that keeps us from giving an age
+                **({'age_unset': e['age_unset']} if e.get('age_unset') else {}),
+                # an age a person chose over the scores, and why
+                **({'age_set': e['age_set']} if e.get('age_set') else {}),
                 **({'picture': [picture['credit'], picture['page']]} if picture else {}),
                 'kind': e.get('kind') or e['_kind'],
             }

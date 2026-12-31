@@ -87,6 +87,8 @@ def age_band(s):
         return '18+'
     if s.get('age_unset'):
         return ''
+    if s.get('age_set'):
+        return s['age_set'][0]
     # some older reviews name the category "Sexuality and romance (incl. fan service, ...)"
     content = [{**c, 'category': (c.get('category') or '').split(' (')[0]} for c in e.get('content') or []]
     sc = {c['category']: counted(c) for c in content}

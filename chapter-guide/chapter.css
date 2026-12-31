@@ -1,0 +1,19 @@
+/* Chapter Book Guide colors: buff card stock, a barn-red masthead and pine green. The rest is guide-app/shelf.css. */
+:root {
+  --paper: #fbf5e6;
+  --panel: #fffdf7;
+  --ink: #2b2622;
+  --muted: #665b50;
+  --rule: #e2d3b4;
+  --line: #e2d3b4;
+  --tone: #f4ead2;
+  --accent: #8c2f25;
+  --accent-deep: #6f231b;
+  --accent-soft: #f6e3d6;
+  --fig: #8c2f25;
+  --gold: #e0a72e;
+  --lamp: #e0a72e;
+  --cloth: #2f5d4a;
+  --sage: #2f5d4a;
+  --sage-soft: #dfeee4;
+}
