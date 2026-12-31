@@ -50,6 +50,12 @@ def manga_intent():
     return notes
 
 
+def manga_similar():
+    """Which manga to offer at the foot of each page, by title id (scripts/manga_similar.py): the first six, with why."""
+    near = json.load(open(os.path.join(ROOT, 'scripts', 'manga', 'similar.json'), encoding='utf-8'))
+    return {k: {**n, 'like': n['like'][:6]} for k, n in near.items()}
+
+
 def slim_entry(e):
     if not isinstance(e, dict):
         return e
@@ -88,6 +94,7 @@ def write_entry_files():
     entries, keep = a.get('entries') or {}, set()
     tags = evidence() if GUIDE == 'manga-guide' else {}
     intent = manga_intent() if GUIDE == 'manga-guide' else {}
+    similar = manga_similar() if GUIDE == 'manga-guide' else {}
     for s in d['series']:
         k = str(s.get('id') or '')
         e = entries.get(k) or s.get('entry')
@@ -99,6 +106,8 @@ def write_entry_files():
         own = {f: s[f] for f in CUT['series'] if s.get(f) is not None} if CUT else {}
         if k in intent:
             own['intent'] = intent[k]
+        if k in similar:
+            own['similar'] = similar[k]
         fr = {}
         for f in e.get('frames') or []:
             x = {key: v for key, v in f.items() if key not in FRAME_KEEP}
