@@ -47,6 +47,12 @@ PICK = (
     json.load(open(ROOT / _opt('--pick'))) if _opt('--pick') else {}
 )  # slug -> grades, chosen from the Classics entries
 GRADES = {**PICK, **(json.load(open(ROOT / _opt('--grades'))) if _opt('--grades') else {})}
+# A guide that gives no letter grades (Holy Books and Old Stories): entries carry no G or F, and none are expected.
+UNGRADED = '--ungraded' in sys.argv
+# That guide's own fields, passed through when an entry has them; scripts/story/README.md says what each one means.
+STORY_FIELDS = ('book', 'passage', 'traditions', 'kinds', 'form', 'readings')
+# What the teller or the book itself says it is for (same guide): {stories: {slug: ...}, books: {book: ...}}.
+AIMS = json.loads((ROOT / _opt('--aims')).read_text(encoding='utf-8')) if _opt('--aims') else {}
 if _opt('--out'):
     CG = ROOT / _opt('--out')
 CG.mkdir(exist_ok=True)
@@ -254,7 +260,8 @@ def main():
     assert len(ids) == len(set(ids)), 'duplicate ids'
     EVID = {}
     # The Christmas guide's own notes are read last, so they win over a note on a book it shares with the Classics.
-    evidence_files = sorted((ROOT / 'scripts' / 'classics' / 'evidence').glob('*.json'))
+    evidence_dir = ROOT / _opt('--evidence', 'scripts/classics/evidence')
+    evidence_files = sorted(evidence_dir.glob('*.json'))
     if CG.name == 'christmas-guide':
         evidence_files += sorted((ROOT / 'scripts' / 'christmas' / 'evidence').glob('*.json'))
     for ef in evidence_files:
@@ -281,8 +288,8 @@ def main():
         missing = [f for g in GROUPS.values() for f in g if f not in have] + [
             f for f in SOLO if f not in have
         ]
-        assert not missing, (e['slug'], missing)
-        assert 'Techno-Puritan' in e.get('F', {}), (e['slug'], 'Techno-Puritan')
+        assert UNGRADED or not missing, (e['slug'], missing)
+        assert UNGRADED or 'Techno-Puritan' in e.get('F', {}), (e['slug'], 'Techno-Puritan')
         for x in fr:
             assert x['grade'] in 'SABCDF' and x['weight'] in ('Minor', 'Discuss', 'Significant'), (
                 e['slug'],
@@ -367,7 +374,7 @@ def main():
                 'native': e['author'],
                 'orig': e.get('native'),
                 'year': e['year'],
-                'yearLabel': (f'about {-e["year"]} BC' if e['year'] < 0 else None),
+                'yearLabel': e.get('year_label') or (f'about {-e["year"]} BC' if e['year'] < 0 else None),
                 'status': 'FINISHED',
                 'volumes': None,
                 'genres': e.get('genres', []),
@@ -410,11 +417,14 @@ def main():
                 'written_for': WRITTEN_FOR.get(e['slug']),
                 **({'picture': [picture['credit'], picture['page']]} if picture else {}),
                 'kind': e.get('kind') or e['_kind'],
+                **{k: e[k] for k in STORY_FIELDS if k in e},
+                **({'aim': AIMS['stories'].get(e['slug']), 'bookAim': AIMS['books'].get(e['book'])} if AIMS else {}),
             }
         )
         outlook[str(e['id'])] = {'o': e['outlook'], 'hope': e['hope'], 'hh': 1}
-        g, w, a, c = e['F']['Techno-Puritan']
-        tp[str(e['id'])] = {'frame': 'Techno-Puritan', 'grade': g, 'aligns': a, 'concerns': c}
+        if not UNGRADED:
+            g, w, a, c = e['F']['Techno-Puritan']
+            tp[str(e['id'])] = {'frame': 'Techno-Puritan', 'grade': g, 'aligns': a, 'concerns': c}
         p = []
         if e.get('copyright'):
             p.append({'src': 'shop', 'url': '../#visit', 'note': e.get('copyright_note')})

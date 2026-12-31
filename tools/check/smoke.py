@@ -15,6 +15,7 @@ PAGES = [
     '/classics-guide/titles/',
     '/classics-guide/the-giver/',
     '/school-guide/',
+    '/story-guide/',
     '/books/',
     '/books/map/',
     '/books/ideas/',
