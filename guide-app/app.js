@@ -2130,10 +2130,34 @@ function viewSeries(s) {
     }`,
     !e
   );
+  h += similarBlock(s);
   return (
     h +
     `<p class="note storeline">Want this ${WORD.item}? Ask for it at The Blessed Fig Tree, 800 5th Ave, Antigo. If it isn't on the shelf, we can special-order it; special orders are paid up front. Call or text <a href="tel:+17156280468">715-628-0468</a> or email <a href="mailto:owner@theblessedfigtree.com">owner@theblessedfigtree.com</a>.</p></div></div>`
   );
+}
+
+// "If you liked this one": similar titles and why, from series/<id>.json (made by scripts/manga_similar.py).
+function similarBlock(s) {
+  if (!s.similar) return '';
+  const find = i => ALL.find(x => String(x.id) === String(i)),
+    ok = x => x && (!isHidden(x) || isHidden(s));
+  const age = shownAge(s);
+  const like = s.similar.like
+      .map(([i, why]) => [find(i), why])
+      .filter(([x]) => ok(x) && (!age || BANDS.indexOf(shownAge(x)) <= BANDS.indexOf(age))),
+    kin = (s.similar.series || []).map(find).filter(ok);
+  if (!like.length && !kin.length) return '';
+  return `<section class="likes"><h2>${like.length ? 'If you liked this one' : 'In the same series'}</h2>${
+    like.length
+      ? `${age && age !== '18+' ? `<p class="note">None of these is for older readers than this one (ages ${esc(age)}).</p>` : ''}<div class="likegrid">${like
+          .map(([x, why]) => {
+            const b = shownAge(x);
+            return `<a href="${link(x)}">${coverImg(x)}<span class="cbody"><span class="t">${esc(x.title)}</span>${why ? `<span class="likewhy">${esc(why)}</span>` : ''}${b ? `<span class="sub">Ages ${esc(b)}</span>` : ''}</span></a>`;
+          })
+          .join('')}</div>`
+      : ''
+  }${kin.length ? `<p class="kin">${like.length ? 'In the same series: ' : ''}${kin.map(x => `<a href="${link(x)}">${esc(x.title)}${x.title === s.title && x.year ? ` (${esc(x.year)})` : ''}</a>`).join(', ')}</p>` : ''}</section>`;
 }
 
 const tslug = n =>
